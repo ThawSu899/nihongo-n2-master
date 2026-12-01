@@ -353,19 +353,23 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           accent="indigo"
           className="space-y-1.5 transition min-w-0"
         >
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="flex items-center font-medium font-sans text-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+            <span className="flex items-center font-medium font-sans text-foreground whitespace-nowrap shrink-0">
               <Calendar className="w-3.5 h-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Days Remaining
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">ကျန်ရှိရက်</span>
+            <span className="text-xs font-myanmar leading-[1.68] py-0.5 text-muted-foreground whitespace-nowrap">
+              ကျန်ရှိရက်
+            </span>
           </div>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-2xl font-bold font-mono text-foreground tracking-tight">
               {daysRemaining}
             </span>
-            <span className="text-xs text-muted-foreground">days / ရက်</span>
+            <span className="text-xs text-muted-foreground whitespace-nowrap">
+              days / <span className="font-myanmar leading-[1.68] py-0.5">ရက်</span>
+            </span>
           </div>
-          <p className="text-[11px] text-muted-foreground truncate">
+          <p className="text-xs text-muted-foreground truncate">
             Target: <span className="font-mono font-medium">{examTarget.targetDate}</span> (
             {examTarget.targetLevel})
           </p>
@@ -379,19 +383,21 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           accent="indigo"
           className="space-y-1.5 transition min-w-0"
         >
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="flex items-center font-medium font-sans text-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+            <span className="flex items-center font-medium font-sans text-foreground whitespace-nowrap shrink-0">
               <TrendingUp className="w-3.5 h-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Daily Velocity
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">သတ်မှတ်နှုန်း</span>
+            <span className="text-xs font-myanmar leading-[1.68] py-0.5 text-muted-foreground whitespace-nowrap">
+              သတ်မှတ်နှုန်း
+            </span>
           </div>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-2xl font-bold font-mono text-foreground tracking-tight">
               {requiredDailyVelocity.toFixed(2)}
             </span>
-            <span className="text-xs text-muted-foreground">lessons / day</span>
+            <span className="text-xs text-muted-foreground whitespace-nowrap">lessons / day</span>
           </div>
-          <p className="text-[11px] text-muted-foreground truncate">
+          <p className="text-xs text-muted-foreground truncate">
             {remainingLessons} uncompleted lessons remaining
           </p>
         </PaperCard>
@@ -404,19 +410,21 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           accent="indigo"
           className="space-y-1.5 transition min-w-0"
         >
-          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
             <span className="flex items-center font-medium font-sans text-foreground whitespace-nowrap shrink-0">
               <Clock className="w-3.5 h-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Est. Daily Study
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground text-right whitespace-nowrap truncate">နေ့စဉ်လေ့လာချိန်</span>
+            <span className="text-xs font-myanmar leading-[1.68] py-0.5 text-muted-foreground whitespace-nowrap">
+              နေ့စဉ်လေ့လာချိန်
+            </span>
           </div>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-2xl font-bold font-mono text-foreground tracking-tight">
               {estimatedDailyStudyMinutes}
             </span>
-            <span className="text-xs text-muted-foreground">min / day</span>
+            <span className="text-xs text-muted-foreground whitespace-nowrap">min / day</span>
           </div>
-          <p className="text-[11px] text-muted-foreground truncate" title={`Target goal: ${readinessResult.configuredDailyTargetMinutes}m immersion`}>
+          <p className="text-xs text-muted-foreground truncate" title={`Target goal: ${readinessResult.configuredDailyTargetMinutes}m immersion`}>
             {estimatedDailyStudyMinutes >= 60
               ? `~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h required pace (Target: ${readinessResult.configuredDailyTargetMinutes}m)`
               : `Required pace: ~${estimatedDailyStudyMinutes}m/d (Target: ${readinessResult.configuredDailyTargetMinutes}m)`}
@@ -431,9 +439,9 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           accent={isOnTrack ? 'emerald' : 'amber'}
           className="space-y-1.5 transition min-w-0"
         >
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex items-center justify-between gap-2 text-xs">
             <span
-              className={`flex items-center font-semibold font-sans ${
+              className={`flex items-center font-semibold font-sans whitespace-nowrap shrink-0 ${
                 isOnTrack ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'
               }`}
             >
@@ -445,7 +453,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
               Readiness Status
             </span>
             <span
-              className={`text-[10px] uppercase font-bold font-mono px-2 py-0.5 rounded-full border ${
+              className={`text-[10px] uppercase font-bold font-mono px-2 py-0.5 rounded-full border shrink-0 whitespace-nowrap ${
                 isOnTrack
                   ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-200 dark:border-emerald-700'
                   : 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/60 dark:text-amber-200 dark:border-amber-700'
@@ -455,14 +463,26 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
           </div>
           <div
-            className={`text-base font-bold font-sans tracking-tight ${
+            aria-label={readinessTextCombined}
+            className={`space-y-0.5 tracking-tight ${
               isOnTrack ? 'text-emerald-900 dark:text-emerald-200' : 'text-amber-900 dark:text-amber-200'
             }`}
           >
-            {readinessTextCombined}
+            <span
+              aria-hidden="true"
+              className="block text-lg font-bold font-sans leading-tight whitespace-nowrap"
+            >
+              {readinessResult.readinessStatusEn}
+            </span>
+            <span
+              aria-hidden="true"
+              className="block text-xs font-semibold font-myanmar leading-[1.68] py-0.5 whitespace-nowrap"
+            >
+              {readinessResult.readinessStatusMy}
+            </span>
           </div>
           <p
-            className={`text-[11px] leading-relaxed py-0.5 ${
+            className={`text-xs leading-relaxed py-0.5 ${
               isOnTrack ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'
             }`}
             title={readinessResult.explanationMy}
