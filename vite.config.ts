@@ -119,12 +119,15 @@ export default defineConfig(() => {
                 },
               },
             },
-            // 5. App UI Assets - Scripts, Stylesheets, Workers (Cache-First)
+            // 5. App UI Assets - Scripts, Stylesheets, Workers (Cache-First for production hashed bundles only)
             {
-              urlPattern: ({ request }) =>
-                request.destination === 'script' ||
-                request.destination === 'style' ||
-                request.destination === 'worker',
+              urlPattern: ({ request, url }) =>
+                (request.destination === 'script' ||
+                  request.destination === 'style' ||
+                  request.destination === 'worker') &&
+                !url.pathname.startsWith('/src/') &&
+                !url.pathname.startsWith('/@') &&
+                !url.pathname.includes('/node_modules/.vite/'),
               handler: 'CacheFirst',
               options: {
                 cacheName: 'nihongo-assets-cache',

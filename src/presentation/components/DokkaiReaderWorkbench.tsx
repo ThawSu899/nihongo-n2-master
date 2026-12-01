@@ -37,6 +37,9 @@ import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcu
 import { SRSCard } from '../../domain/models/types';
 import { KanjiDetail, getOrDecomposeKanji, isKanjiChar } from '../../domain/dictionary/kanji-catalog';
 import { KanjiDrawer } from './KanjiDrawer';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
+import { Button } from './ui/Button';
 
 export type HighlightTool = 'claim' | 'evidence' | 'contrast' | 'eraser' | null;
 
@@ -413,18 +416,18 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   return (
     <div data-component="dokkai-workbench" className={`flex flex-col h-full bg-card text-foreground ${embeddedMode ? 'rounded-2xl border border-border overflow-hidden' : ''}`}>
       {/* 1. WORKBENCH TOP COMMAND BAR */}
-      <header className="px-5 py-3 border-b border-border bg-muted/50/90 bg-card flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div className="flex items-center gap-3">
+      <header className="px-5 py-3 border-b border-border bg-[var(--surface-subtle)] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            <h1 className="text-sm font-semibold tracking-wide text-foreground font-myanmar">
+            <span className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
+            <h1 className="text-sm font-semibold tracking-wide text-foreground font-myanmar leading-relaxed">
               ဖတ်ရှုနားလည်မှု လေ့ကျင့်ခန်း (Dokkai Reader)
             </h1>
           </div>
           <span className="text-xs text-muted-foreground font-mono">·</span>
-          <span className="text-xs font-mono text-rose-700 dark:text-rose-300 font-medium bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/60">
+          <StatusBadge tone="rose" size="xs" className="font-mono font-medium">
             {activePassage.formatLabel}
-          </span>
+          </StatusBadge>
           <span className="text-xs text-muted-foreground font-mono hidden sm:inline">
             JLPT {activePassage.level}
           </span>
@@ -432,15 +435,16 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
 
         {/* Passage Format Switcher (if multiple available) */}
         {availablePassages.length > 1 && (
-          <div className="flex items-center gap-1 bg-muted bg-surface p-1 rounded-lg border border-border text-xs font-myanmar">
+          <div className="flex items-center gap-1 bg-card p-1 rounded-xl border border-border text-xs font-myanmar shadow-2xs">
             {availablePassages.map((p) => (
               <button
                 key={p.id}
+                type="button"
                 onClick={() => setSelectedPassageId(p.id)}
-                className={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg font-medium transition cursor-pointer ${
                   selectedPassageId === p.id
-                    ? 'bg-card text-foreground shadow-xs border border-border font-semibold'
-                    : 'text-muted-foreground hover:text-foreground'
+                    ? 'bg-indigo-600 text-white font-semibold shadow-2xs'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)]'
                 }`}
               >
                 {p.format === 'tanki' ? 'စာပိုဒ်တို (Tanki)' : p.format === 'chuki' ? 'စာပိုဒ်လတ် (Chuki)' : 'စာပိုဒ်ရှည် (Choubun)'}
@@ -450,61 +454,53 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
         )}
 
         {/* Action Controls & Reader Tools */}
-        <div className="flex items-center gap-2">
-          {/* Furigana Toggle */}
-          <button
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant={showFurigana ? 'tint-rose' : 'secondary'}
+            size="xs"
             onClick={() => setShowFurigana((v) => !v)}
             title="ဖူရိဂါနာ ပြောင်းလဲရန်"
-            className={`px-2.5 py-1 rounded text-xs flex items-center gap-1.5 transition border cursor-pointer ${
-              showFurigana
-                ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/60 font-medium'
-                : 'bg-card text-foreground border-border hover:text-foreground hover:bg-muted'
-            }`}
+            leftIcon={showFurigana ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
           >
-            {showFurigana ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
             <span>ふりがな</span>
-          </button>
+          </Button>
 
-          {/* Mincho vs Gothic Font Toggle */}
-          <button
+          <Button
+            variant="secondary"
+            size="xs"
             onClick={() => setFontFamily((f) => (f === 'mincho' ? 'gothic' : 'mincho'))}
             title="Switch Japanese Font (Mincho / Gothic)"
-            className="px-2.5 py-1 rounded text-xs flex items-center gap-1.5 bg-card border border-border text-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+            leftIcon={<Type className="w-3.5 h-3.5 text-muted-foreground" />}
           >
-            <Type className="w-3.5 h-3.5 text-muted-foreground" />
             <span>{fontFamily === 'mincho' ? '明朝体' : 'ゴシック'}</span>
-          </button>
+          </Button>
 
           {/* Font Size Selector */}
-          <div className="flex items-center bg-card rounded border border-border text-xs text-muted-foreground">
-            <button
-              onClick={() => setFontSize('sm')}
-              className={`px-2 py-1 cursor-pointer transition ${fontSize === 'sm' ? 'text-foreground font-bold bg-muted' : 'hover:text-foreground hover:bg-muted/60'}`}
-              title="Small Text"
-            >
-              A-
-            </button>
-            <button
-              onClick={() => setFontSize('base')}
-              className={`px-2 py-1 cursor-pointer transition ${fontSize === 'base' ? 'text-foreground font-bold bg-muted' : 'hover:text-foreground hover:bg-muted/60'}`}
-              title="Regular Text"
-            >
-              A
-            </button>
-            <button
-              onClick={() => setFontSize('lg')}
-              className={`px-2 py-1 cursor-pointer transition ${fontSize === 'lg' ? 'text-foreground font-bold bg-muted' : 'hover:text-foreground hover:bg-muted/60'}`}
-              title="Large Text"
-            >
-              A+
-            </button>
+          <div className="flex items-center bg-card rounded-lg border border-border text-xs text-muted-foreground overflow-hidden">
+            {(['sm', 'base', 'lg'] as const).map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                onClick={() => setFontSize(sz)}
+                className={`px-2.5 py-1 cursor-pointer transition ${
+                  fontSize === sz
+                    ? 'text-foreground font-bold bg-[var(--surface-subtle)]'
+                    : 'hover:text-foreground hover:bg-[var(--surface-subtle)]'
+                }`}
+                title={sz === 'sm' ? 'Small Text' : sz === 'base' ? 'Regular Text' : 'Large Text'}
+              >
+                {sz === 'sm' ? 'A-' : sz === 'base' ? 'A' : 'A+'}
+              </button>
+            ))}
           </div>
 
           {onExit && (
             <button
+              type="button"
               onClick={onExit}
-              className="p-1.5 text-muted-foreground hover:text-foreground text-muted-foreground hover:text-foreground rounded transition cursor-pointer"
+              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-muted transition cursor-pointer"
               title="Exit Dokkai Workbench"
+              aria-label="Exit Dokkai Workbench"
             >
               <X className="w-4 h-4" />
             </button>
@@ -519,90 +515,88 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="bg-emerald-950/90 border-b border-emerald-800/80 px-4 py-2 flex items-center justify-between text-xs text-emerald-200 z-20 font-myanmar"
+            className="bg-[var(--tone-emerald-bg)] border-b border-[var(--tone-emerald-border)] px-4 py-2 flex items-center justify-between text-xs text-[var(--tone-emerald-fg)] z-20 font-myanmar"
           >
             <div className="flex items-center gap-2">
-              <BookmarkCheck className="w-4 h-4 text-emerald-400" />
+              <BookmarkCheck className="w-4 h-4 shrink-0" />
               <span>{miningStatus}</span>
             </div>
-            <span className="text-[10px] text-emerald-400 font-mono">SRS သို့ ထည့်ပြီးပါပြီ</span>
+            <span className="text-[10px] font-mono">SRS သို့ ထည့်ပြီးပါပြီ</span>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* 2. MAIN SPLIT-PANE BODY */}
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
-        {/* ========================================================= */}
-        {/* LEFT PANE: JAPANESE PASSAGE & ANNOTATION WORKBENCH         */}
-        {/* ========================================================= */}
+        {/* LEFT PANE: JAPANESE PASSAGE & ANNOTATION WORKBENCH */}
         <div className="flex-1 flex flex-col border-b lg:border-b-0 lg:border-r border-border bg-card overflow-hidden">
           {/* Left Toolbar: Sentence Highlighter palette */}
-          <div className="px-5 py-2.5 bg-muted/50 border-b border-border flex items-center justify-between gap-3 text-xs font-myanmar">
+          <div className="px-5 py-2.5 bg-[var(--surface-subtle)] border-b border-border flex items-center justify-between gap-3 text-xs font-myanmar">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-foreground text-foreground font-semibold mr-1 flex items-center gap-1">
-                <Highlighter className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
+              <span className="text-foreground font-semibold mr-1 flex items-center gap-1">
+                <Highlighter className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" />
                 မီးမောင်းထိုးရန်:
               </span>
 
-              {/* 1. Author Claim (စာရေးသူ၏ သဘောထား) */}
               <button
+                type="button"
                 onClick={() => setActiveHighlightTool(activeHighlightTool === 'claim' ? null : 'claim')}
-                className={`px-2.5 py-1 rounded font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition cursor-pointer border ${
                   activeHighlightTool === 'claim'
-                    ? 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 ring-1 ring-rose-400 dark:ring-rose-500/70 font-semibold shadow-xs'
-                    : 'text-foreground hover:text-foreground hover:bg-muted'
+                    ? 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border-[var(--tone-rose-border)] font-semibold shadow-2xs'
+                    : 'text-foreground border-transparent hover:bg-muted'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 ring-1 ring-rose-600/30 dark:ring-rose-400/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-destructive" />
                 <span>စာရေးသူ၏ သဘောထား (Claim)</span>
               </button>
 
-              {/* 2. Evidence / Concrete reason (အထောက်အထား/အကြောင်းပြချက်) */}
               <button
+                type="button"
                 onClick={() => setActiveHighlightTool(activeHighlightTool === 'evidence' ? null : 'evidence')}
-                className={`px-2.5 py-1 rounded font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition cursor-pointer border ${
                   activeHighlightTool === 'evidence'
-                    ? 'bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-200 ring-1 ring-sky-400 dark:ring-sky-500/70 font-semibold shadow-xs'
-                    : 'text-foreground hover:text-foreground hover:bg-muted'
+                    ? 'bg-[var(--tone-sky-bg)] text-[var(--tone-sky-fg)] border-[var(--tone-sky-border)] font-semibold shadow-2xs'
+                    : 'text-foreground border-transparent hover:bg-muted'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-400 ring-1 ring-sky-500/30 dark:ring-sky-300/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-info" />
                 <span>အထောက်အထား/အကြောင်းပြချက် (Evidence)</span>
               </button>
 
-              {/* 3. Contrast / Counterargument (ဆန့်ကျင်ဘက်/နှိုင်းယှဉ်ချက်) */}
               <button
+                type="button"
                 onClick={() => setActiveHighlightTool(activeHighlightTool === 'contrast' ? null : 'contrast')}
-                className={`px-2.5 py-1 rounded font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1.5 transition cursor-pointer border ${
                   activeHighlightTool === 'contrast'
-                    ? 'bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-200 ring-1 ring-violet-400 dark:ring-violet-500/70 font-semibold shadow-xs'
-                    : 'text-foreground hover:text-foreground hover:bg-muted'
+                    ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
+                    : 'text-foreground border-transparent hover:bg-muted'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-violet-400 ring-1 ring-violet-500/30 dark:ring-violet-300/40" />
+                <span className="w-2.5 h-2.5 rounded-full bg-primary" />
                 <span>ဆန့်ကျင်ဘက်/နှိုင်းယှဉ်ချက် (Contrast)</span>
               </button>
 
-              {/* Eraser */}
               <button
+                type="button"
                 onClick={() => setActiveHighlightTool(activeHighlightTool === 'eraser' ? null : 'eraser')}
-                className={`px-2 py-1 rounded font-medium flex items-center gap-1 transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition cursor-pointer border ${
                   activeHighlightTool === 'eraser'
-                    ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-200 ring-1 ring-amber-400 dark:ring-amber-500/70 font-semibold'
-                    : 'text-foreground hover:text-foreground hover:bg-muted'
+                    ? 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)] font-semibold shadow-2xs'
+                    : 'text-foreground border-transparent hover:bg-muted'
                 }`}
                 title="Click a sentence to erase its highlight"
               >
-                <Eraser className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                <Eraser className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />
                 <span>ဖျက်ဆေး (Eraser)</span>
               </button>
             </div>
 
-            {/* Clear all highlights */}
             {Object.keys(userSentenceHighlights).length > 0 && (
               <button
+                type="button"
                 onClick={() => setUserSentenceHighlights({})}
-                className="text-[11px] text-muted-foreground hover:text-foreground text-muted-foreground hover:text-foreground transition cursor-pointer"
+                className="text-[11px] text-muted-foreground hover:text-foreground transition cursor-pointer"
               >
                 အားလုံးဖျက်မည် ({Object.keys(userSentenceHighlights).length})
               </button>
@@ -611,7 +605,6 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
 
           {/* Reading Passage Body */}
           <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
-            {/* Passage Header Banner */}
             <div className="border-b border-border pb-4">
               <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider block mb-1">
                 {activePassage.formatLabel} · JLPT {activePassage.level}
@@ -622,7 +615,6 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
               <p className="text-xs text-muted-foreground mt-1">{activePassage.title}</p>
             </div>
 
-            {/* Paragraphs */}
             <div
               className={`space-y-6 leading-relaxed ${
                 fontFamily === 'mincho'
@@ -632,12 +624,10 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
             >
               {activePassage.paragraphs.map((paragraph) => (
                 <div key={paragraph.index} className="relative pl-7 group">
-                  {/* Paragraph Number Indicator (¶ 1, ¶ 2) */}
-                  <span className="absolute left-0 top-1 text-xs font-mono text-muted-foreground select-none group-hover:text-muted-foreground dark:group-hover:text-foreground transition font-sans">
+                  <span className="absolute left-0 top-1 text-xs font-mono text-muted-foreground select-none group-hover:text-foreground transition font-sans">
                     ¶{paragraph.index}
                   </span>
 
-                  {/* Paragraph Sentences */}
                   <div className="inline">
                     {paragraph.sentences.map((sentence) => {
                       const userHighlight = userSentenceHighlights[sentence.id];
@@ -645,17 +635,16 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                         revealedEvidenceForQuestion &&
                         activeQuestion?.evidenceSentenceIds.includes(sentence.id);
 
-                      // Determine background highlight classes
                       let highlightStyle = '';
                       if (isEvidenceRevealed) {
                         highlightStyle =
-                          'bg-amber-500/20 ring-2 ring-amber-500/70 rounded px-1 py-0.5 shadow-lg animate-pulse';
+                          'bg-[var(--tone-amber-bg)] ring-2 ring-warning/70 rounded px-1 py-0.5 shadow-sm';
                       } else if (userHighlight?.type === 'claim') {
-                        highlightStyle = 'bg-rose-500/20 border-b-2 border-rose-500/80 px-1 py-0.5 rounded-sm';
+                        highlightStyle = 'bg-[var(--tone-rose-bg)] border-b-2 border-destructive/80 px-1 py-0.5 rounded-sm';
                       } else if (userHighlight?.type === 'evidence') {
-                        highlightStyle = 'bg-sky-500/20 border-b-2 border-sky-500/80 px-1 py-0.5 rounded-sm';
+                        highlightStyle = 'bg-[var(--tone-sky-bg)] border-b-2 border-info/80 px-1 py-0.5 rounded-sm';
                       } else if (userHighlight?.type === 'contrast') {
-                        highlightStyle = 'bg-violet-500/20 border-b-2 border-violet-500/80 px-1 py-0.5 rounded-sm';
+                        highlightStyle = 'bg-[var(--tone-indigo-bg)] border-b-2 border-primary/80 px-1 py-0.5 rounded-sm';
                       }
 
                       return (
@@ -665,16 +654,15 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                             sentenceRefs.current[sentence.id] = el;
                           }}
                           onClick={() => handleSentenceClick(sentence)}
-                          className={`inline transition cursor-pointer hover:bg-muted/60 rounded-sm relative ${highlightStyle}`}
+                          className={`inline transition cursor-pointer hover:bg-[var(--surface-subtle)] rounded-sm relative ${highlightStyle}`}
                           title={
                             activeHighlightTool
                               ? `Click to apply ${activeHighlightTool}`
                               : 'Click sentence to highlight'
                           }
                         >
-                          {/* Evidence badge when revealed */}
                           {isEvidenceRevealed && (
-                            <span className="inline-flex items-center gap-1 bg-amber-500 text-amber-950 font-sans font-bold text-[10px] px-1.5 py-0.5 rounded mr-1.5 align-middle select-none shadow">
+                            <span className="inline-flex items-center gap-1 bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)] font-sans font-bold text-[10px] px-1.5 py-0.5 rounded mr-1.5 align-middle select-none shadow-2xs">
                               <Target className="w-3 h-3 inline" />
                               မေးခွန်း {toBurmeseNumeral(currentQuestionIndex + 1)} အထောက်အထား
                             </span>
@@ -713,17 +701,14 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
           </div>
         </div>
 
-        {/* ========================================================= */}
-        {/* RIGHT PANE: CPM SPEED METER & COMPREHENSION QUESTIONS     */}
-        {/* ========================================================= */}
-        <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col bg-muted/50 overflow-hidden shrink-0 font-myanmar">
-          {/* Top Gauge: Timer & Characters Per Minute (CPM) */}
+        {/* RIGHT PANE: CPM SPEED METER & COMPREHENSION QUESTIONS */}
+        <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col bg-[var(--surface-subtle)] overflow-hidden shrink-0 font-myanmar">
           <div className="p-4 bg-card border-b border-border space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5 bg-muted bg-surface border border-border px-3 py-1.5 rounded-lg">
-                  <Clock className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
-                  <span className="font-mono font-bold text-sm text-foreground">
+                <div className="flex items-center gap-1.5 bg-[var(--surface-subtle)] border border-border px-3 py-1.5 rounded-lg">
+                  <Clock className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" />
+                  <span className="font-mono font-bold text-sm text-foreground tabular-nums">
                     {formatTimer(elapsedSeconds)}
                   </span>
                 </div>
@@ -732,7 +717,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                   <div className="flex flex-col">
                     <span className="text-[10px] text-muted-foreground font-mono uppercase">ဖတ်နှုန်း (CPM)</span>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-mono font-bold text-base text-foreground">
+                      <span className="font-mono font-bold text-base text-foreground tabular-nums">
                         {currentCpm}
                       </span>
                       <span className="text-[10px] text-muted-foreground font-mono">လုံး/မိနစ်</span>
@@ -741,7 +726,6 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                 </div>
               </div>
 
-              {/* CPM Status Indicator */}
               <div className="text-right">
                 <span className={`text-xs font-semibold ${cpmAssessment.color}`}>
                   {cpmAssessment.label}
@@ -752,7 +736,6 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
               </div>
             </div>
 
-            {/* Questions Step Progress */}
             <div className="flex items-center justify-between gap-1 pt-1">
               <span className="text-xs text-muted-foreground font-mono">
                 မေးခွန်း {toBurmeseNumeral(currentQuestionIndex + 1)} / {toBurmeseNumeral(activePassage.questions.length)}
@@ -764,20 +747,21 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                   return (
                     <button
                       key={q.id}
+                      type="button"
                       onClick={() => {
                         setCurrentQuestionIndex(idx);
                         if (submittedQuestions[q.id]) {
                           setRevealedEvidenceForQuestion(q.id);
                         }
                       }}
-                      className={`w-6 h-6 rounded text-xs font-mono font-semibold transition cursor-pointer ${
+                      className={`w-6 h-6 rounded-md text-xs font-mono font-semibold transition cursor-pointer ${
                         currentQuestionIndex === idx
-                          ? 'ring-2 ring-rose-500 bg-muted bg-muted text-foreground'
+                          ? 'ring-2 ring-primary bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)]'
                           : isSubmitted
                           ? isCorrect
-                            ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
-                            : 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800'
-                          : 'bg-muted bg-surface text-muted-foreground hover:text-foreground'
+                            ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border border-[var(--tone-emerald-border)]'
+                            : 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border border-[var(--tone-rose-border)]'
+                          : 'bg-[var(--surface-subtle)] border border-border text-muted-foreground hover:text-foreground'
                       }`}
                     >
                       {toBurmeseNumeral(idx + 1)}
@@ -792,18 +776,17 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
           <div className="flex-1 overflow-y-auto p-5 space-y-5">
             {!showSessionSummary && activeQuestion ? (
               <div className="space-y-5">
-                {/* Question Prompt */}
-                <div className="space-y-1.5 bg-card border border-border rounded-xl p-4 shadow-xs">
+                <PaperCard padding="sm" className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-rose-600 dark:text-rose-400 uppercase font-semibold">
+                    <span className="text-[10px] font-mono text-[var(--tone-rose-fg)] uppercase font-semibold">
                       မေးခွန်း {toBurmeseNumeral(currentQuestionIndex + 1)}
                     </span>
                     {submittedQuestions[activeQuestion.id] && (
                       <span
                         className={`text-xs font-mono font-semibold flex items-center gap-1 ${
                           selectedAnswers[activeQuestion.id] === activeQuestion.answer
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-rose-600 dark:text-rose-400'
+                            ? 'text-[var(--tone-emerald-fg)]'
+                            : 'text-[var(--tone-rose-fg)]'
                         }`}
                       >
                         {selectedAnswers[activeQuestion.id] === activeQuestion.answer ? (
@@ -824,7 +807,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                   {activeQuestion.promptJa && activeQuestion.promptJa !== activeQuestion.prompt && (
                     <p className="text-xs text-muted-foreground font-japanese">{activeQuestion.promptJa}</p>
                   )}
-                </div>
+                </PaperCard>
 
                 {/* Choices (with 1-4 shortcut badges) */}
                 <div className="space-y-2.5">
@@ -834,60 +817,61 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                     const isCorrectAnswer = choice === activeQuestion.answer;
 
                     let choiceStyle =
-                      'bg-card border-border text-foreground hover:border-border dark:hover:border-border hover:bg-muted/60';
+                      'bg-card border-border text-foreground hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]';
 
                     if (isSelected && !isSubmitted) {
-                      choiceStyle = 'bg-rose-50/80 bg-muted border-rose-500/80 text-foreground ring-1 ring-rose-500/50 shadow-xs';
+                      choiceStyle = 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-primary shadow-2xs';
                     } else if (isSubmitted) {
                       if (isCorrectAnswer) {
-                        choiceStyle = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 dark:border-emerald-600/80 text-emerald-900 dark:text-emerald-200 font-medium ring-1 ring-emerald-500/50';
+                        choiceStyle = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-medium ring-1 ring-success/50';
                       } else if (isSelected && !isCorrectAnswer) {
-                        choiceStyle = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 dark:border-rose-600/80 text-rose-900 dark:text-rose-200';
+                        choiceStyle = 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]';
                       } else {
-                        choiceStyle = 'bg-card/60 bg-card/60 border-border/60 border-border/60 text-muted-foreground opacity-60';
+                        choiceStyle = 'bg-card/60 border-border text-muted-foreground opacity-60';
                       }
                     }
 
                     return (
                       <button
                         key={choice}
+                        type="button"
                         onClick={() => handleSelectOption(choice)}
                         disabled={isSubmitted}
                         className={`w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${choiceStyle}`}
                       >
-                        <span className="w-5 h-5 rounded bg-muted border border-border text-foreground text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded bg-[var(--surface-subtle)] border border-border text-foreground text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {cIdx + 1}
                         </span>
                         <span className="text-xs sm:text-sm font-japanese leading-relaxed flex-1">
                           {choice}
                         </span>
                         {isSubmitted && isCorrectAnswer && (
-                          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0 mt-0.5" />
                         )}
                         {isSubmitted && isSelected && !isCorrectAnswer && (
-                          <X className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                          <X className="w-4 h-4 text-[var(--tone-rose-fg)] shrink-0 mt-0.5" />
                         )}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Evidence Linking Button & Explanation Card (Post-submission) */}
+                {/* Evidence Linking & Explanation Card */}
                 {submittedQuestions[activeQuestion.id] && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="space-y-4 pt-2"
                   >
-                    {/* Evidence Toggle Button */}
-                    <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl p-3 flex items-center justify-between">
+                    <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-xl p-3 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Target className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                        <span className="text-xs font-medium text-amber-900 dark:text-amber-200">
+                        <Target className="w-4 h-4 text-[var(--tone-amber-fg)] shrink-0" />
+                        <span className="text-xs font-medium text-[var(--tone-amber-fg)]">
                           စာပိုဒ်ပါ အထောက်အထား
                         </span>
                       </div>
                       <button
+                        type="button"
                         onClick={() => {
                           const willReveal = revealedEvidenceForQuestion !== activeQuestion.id;
                           setRevealedEvidenceForQuestion(willReveal ? activeQuestion.id : null);
@@ -901,17 +885,16 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                             }
                           }
                         }}
-                        className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 underline underline-offset-2 flex items-center gap-1 transition cursor-pointer"
+                        className="text-xs font-semibold text-[var(--tone-amber-fg)] underline underline-offset-2 flex items-center gap-1 transition cursor-pointer"
                       >
                         <span>{revealedEvidenceForQuestion === activeQuestion.id ? 'အထောက်အထားကို ပြသထားပါသည်' : 'စာပိုဒ်တွင် စစ်ဆေးရန်'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    {/* Explanation */}
-                    <div className="bg-muted/50 border border-border rounded-xl p-4 space-y-2 text-xs">
+                    <PaperCard padding="sm" className="space-y-2 text-xs">
                       <div className="flex items-center gap-1.5 text-foreground font-semibold">
-                        <HelpCircle className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
+                        <HelpCircle className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" />
                         <span>အဖြေမှန် ရှင်းလင်းချက်</span>
                       </div>
                       <p className="text-foreground font-japanese leading-relaxed">
@@ -919,48 +902,44 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                       </p>
 
                       {activeQuestion.strategyTip && (
-                        <div className="mt-2 pt-2 border-t border-border text-[11px] text-amber-800 dark:text-amber-300 font-japanese">
-                          <span className="font-semibold text-amber-600 dark:text-amber-400">⚡ ဖြေဆိုနည်း: </span>
+                        <div className="mt-2 pt-2 border-t border-border text-[11px] text-[var(--tone-amber-fg)] font-japanese">
+                          <span className="font-semibold">⚡ ဖြေဆိုနည်း: </span>
                           {activeQuestion.strategyTip === '設問で問われている主語と述語を特定し、該当箇所の前後の接続詞（しかし、だから等）に注意してください。'
                             ? 'မေးခွန်းရှိ ကတ္တရာနှင့် ကြိယာကို ရှာဖွေပြီး၊ ရှေ့နောက် စကားဆက်များကို သတိပြုပါ။'
                             : activeQuestion.strategyTip}
                         </div>
                       )}
-                    </div>
+                    </PaperCard>
                   </motion.div>
                 )}
 
                 {/* Question Action Bottom Bar */}
-                <div className="pt-3 border-t border-border flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-border flex items-center justify-between gap-3 flex-wrap">
                   <div className="text-[11px] text-muted-foreground font-mono">
-                    ကီးဘုတ်: <kbd className="bg-muted px-1 py-0.5 rounded border border-border text-foreground">1-4</kbd> ရွေးချယ်ရန် / <kbd className="bg-muted px-1 py-0.5 rounded border border-border text-foreground">Enter</kbd>
+                    ကီးဘုတ်: <kbd className="bg-card px-1 py-0.5 rounded border border-border text-foreground">1-4</kbd> ရွေးချယ်ရန် / <kbd className="bg-card px-1 py-0.5 rounded border border-border text-foreground">Enter</kbd>
                   </div>
 
                   {!submittedQuestions[activeQuestion.id] ? (
-                    <button
+                    <Button
+                      variant="urgent"
+                      size="xs"
                       onClick={handleSubmitAnswer}
                       disabled={!selectedAnswers[activeQuestion.id]}
-                      className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
-                        selectedAnswers[activeQuestion.id]
-                          ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-950/50'
-                          : 'bg-muted bg-muted text-muted-foreground cursor-not-allowed'
-                      }`}
+                      rightIcon={<ChevronRight className="w-4 h-4" />}
                     >
-                      <span>အဖြေစစ်ဆေးမည် (Submit)</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
+                      အဖြေစစ်ဆေးမည် (Submit)
+                    </Button>
                   ) : (
-                    <button
+                    <Button
+                      variant="primary"
+                      size="xs"
                       onClick={handleNextQuestion}
-                      className="px-4 py-2 rounded-xl text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground dark:hover:bg-card transition flex items-center gap-2 shadow-xs cursor-pointer"
+                      rightIcon={<ChevronRight className="w-4 h-4" />}
                     >
-                      <span>
-                        {currentQuestionIndex < activePassage.questions.length - 1
-                          ? 'နောက်မေးခွန်းသို့ (Next)'
-                          : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
-                      </span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
+                      {currentQuestionIndex < activePassage.questions.length - 1
+                        ? 'နောက်မေးခွန်းသို့ (Next)'
+                        : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
+                    </Button>
                   )}
                 </div>
               </div>
@@ -972,7 +951,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                 className="space-y-5"
               >
                 <div className="text-center space-y-2 py-2">
-                  <div className="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-500 dark:text-rose-400 flex items-center justify-center mx-auto shadow-inner">
+                  <div className="w-12 h-12 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] flex items-center justify-center mx-auto shadow-2xs">
                     <Award className="w-6 h-6" />
                   </div>
                   <h3 className="text-base font-bold text-foreground font-japanese">
@@ -983,36 +962,34 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                   </p>
                 </div>
 
-                {/* Score Cards */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-card border border-border rounded-xl p-3 text-center space-y-1 shadow-xs">
+                  <PaperCard padding="sm" className="text-center space-y-1">
                     <span className="text-[10px] text-muted-foreground font-mono uppercase">မှန်ကန်မှုနှုန်း (Accuracy)</span>
-                    <div className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
+                    <div className="text-xl font-bold font-mono text-[var(--tone-emerald-fg)] tabular-nums">
                       {summaryMetrics.accuracy}%
                     </div>
                     <span className="text-[10px] text-muted-foreground">
                       {summaryMetrics.correctCount} / {summaryMetrics.totalQuestions} ပုစ္ဆာမှန်ကန်
                     </span>
-                  </div>
+                  </PaperCard>
 
-                  <div className="bg-card border border-border rounded-xl p-3 text-center space-y-1 shadow-xs">
+                  <PaperCard padding="sm" className="text-center space-y-1">
                     <span className="text-[10px] text-muted-foreground font-mono uppercase">ဖတ်နှုန်း (CPM)</span>
-                    <div className="text-xl font-bold font-mono text-rose-600 dark:text-rose-400">
+                    <div className="text-xl font-bold font-mono text-[var(--tone-rose-fg)] tabular-nums">
                       {summaryMetrics.cpm}
                     </div>
                     <span className="text-[10px] text-muted-foreground">
                       ကြာချိန်: {formatTimer(summaryMetrics.elapsedSeconds)}
                     </span>
-                  </div>
+                  </PaperCard>
                 </div>
 
-                {/* Reading Stamina & Efficiency Assessment */}
-                <div className="bg-card border border-border rounded-xl p-4 space-y-2 text-xs shadow-xs">
-                  <div className="flex items-center gap-1.5 text-foreground text-foreground font-semibold">
-                    <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <PaperCard padding="sm" className="space-y-2 text-xs">
+                  <div className="flex items-center gap-1.5 text-foreground font-semibold">
+                    <TrendingUp className="w-4 h-4 text-[var(--tone-emerald-fg)]" />
                     <span>JLPT စာဖတ်စွမ်းရည် သုံးသပ်ချက်</span>
                   </div>
-                  <p className="text-foreground font-myanmar leading-relaxed">
+                  <p className="text-foreground font-myanmar leading-relaxed py-0.5">
                     {summaryMetrics.accuracy >= 80 && summaryMetrics.cpm >= 250
                       ? 'အလွန်ကောင်းမွန်သော စာဖတ်နှုန်း ဖြစ်ပါသည်။ အမှန်တကယ် JLPT N2 စာမေးပွဲတွင်လည်း အချိန်လုံလောက်စွာဖြင့် တိကျမှန်ကန်စွာ ဖြေဆိုနိုင်မည့် စွမ်းရည်ရှိပါသည်။'
                       : summaryMetrics.accuracy >= 70
@@ -1021,13 +998,15 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                   </p>
                   <div className="pt-2 flex items-center justify-between text-[11px] text-muted-foreground border-t border-border">
                     <span>SRS ထဲသို့ ထည့်သွင်းထားသော ဝေါဟာရ:</span>
-                    <span className="font-mono font-bold text-amber-600 dark:text-amber-300">{minedCardIds.size} လုံး</span>
+                    <span className="font-mono font-bold text-[var(--tone-amber-fg)]">{minedCardIds.size} လုံး</span>
                   </div>
-                </div>
+                </PaperCard>
 
-                {/* Action Buttons */}
                 <div className="space-y-2 pt-2">
-                  <button
+                  <Button
+                    variant="urgent"
+                    size="sm"
+                    fullWidth
                     onClick={() => {
                       if (onComplete) {
                         onComplete({
@@ -1042,13 +1021,15 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                       }
                       if (onExit) onExit();
                     }}
-                    className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition shadow-md shadow-rose-950/40 flex items-center justify-center gap-2 cursor-pointer"
+                    rightIcon={<ChevronRight className="w-4 h-4" />}
                   >
-                    <span>ရလဒ်မှတ်တမ်းတင်ပြီး အဆုံးသတ်မည် (Finish)</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                    ရလဒ်မှတ်တမ်းတင်ပြီး အဆုံးသတ်မည် (Finish)
+                  </Button>
 
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    fullWidth
                     onClick={() => {
                       setShowSessionSummary(false);
                       setCurrentQuestionIndex(0);
@@ -1057,11 +1038,10 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                       setElapsedSeconds(0);
                       setIsTimerRunning(true);
                     }}
-                    className="w-full py-2 rounded-xl bg-card border border-border text-foreground hover:text-foreground hover:bg-muted text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>နောက်တစ်ကြိမ် ပြန်ဖြေမည် (Retry Passage)</span>
-                  </button>
+                    နောက်တစ်ကြိမ် ပြန်ဖြေမည် (Retry Passage)
+                  </Button>
                 </div>
               </motion.div>
             )}
@@ -1069,9 +1049,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
         </div>
       </div>
 
-      {/* ========================================================= */}
-      {/* 3. INTERACTIVE VOCAB MINER POPOVER                         */}
-      {/* ========================================================= */}
+      {/* 3. INTERACTIVE VOCAB MINER POPOVER */}
       <AnimatePresence>
         {minerPopover && (
           <div
@@ -1085,36 +1063,36 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-sm bg-card border border-border rounded-2xl p-5 shadow-2xl text-foreground space-y-4"
             >
-              {/* Header */}
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-bold font-japanese text-foreground">
                       {minerPopover.item.term}
                     </span>
-                    <span className="text-sm font-japanese text-rose-600 dark:text-rose-300 font-medium">
+                    <span className="text-sm font-japanese text-[var(--tone-rose-fg)] font-medium">
                       【{minerPopover.item.reading}】
                     </span>
                   </div>
                   <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground font-mono">
                     <span>{minerPopover.item.pos || '語彙'}</span>
                     <span>·</span>
-                    <span className="text-amber-600 dark:text-amber-400 font-bold">{minerPopover.item.level || activePassage.level}</span>
+                    <span className="text-[var(--tone-amber-fg)] font-bold">{minerPopover.item.level || activePassage.level}</span>
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setMinerPopover(null)}
-                  className="p-1 text-muted-foreground hover:text-foreground text-muted-foreground hover:text-foreground rounded transition cursor-pointer"
+                  className="p-1 text-muted-foreground hover:text-foreground rounded transition cursor-pointer"
+                  aria-label="Close definition"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Definitions */}
-              <div className="space-y-1.5 bg-muted/50 border border-border rounded-xl p-3 text-xs font-myanmar">
+              <div className="space-y-1.5 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
                 <div>
                   <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
-                  <p className="text-amber-700 dark:text-amber-300 font-medium text-sm">{minerPopover.item.meaningMy || minerPopover.item.meaningEn}</p>
+                  <p className="text-[var(--tone-amber-fg)] font-medium text-sm leading-relaxed py-0.5">{minerPopover.item.meaningMy || minerPopover.item.meaningEn}</p>
                 </div>
                 {minerPopover.item.meaningEn && minerPopover.item.meaningMy && (
                   <div className="pt-1.5 border-t border-border">
@@ -1124,31 +1102,31 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                 )}
               </div>
 
-              {/* Sentence Context */}
-              <div className="space-y-1 bg-muted/50 border border-border/80 rounded-xl p-3 text-xs font-myanmar">
+              <div className="space-y-1 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
                 <span className="text-[10px] text-muted-foreground font-mono block">စာပိုဒ်ပါ အသုံးအနှုန်း နမူနာ (Context)</span>
                 <p className="text-foreground font-japanese leading-relaxed italic">
                   「{minerPopover.sentenceContext}」
                 </p>
               </div>
 
-              {/* 1-Click Mine to SRS Button */}
               <div className="font-myanmar">
                 {minedCardIds.has(minerPopover.item.term) ? (
-                  <div className="w-full py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2">
-                    <BookmarkCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <div className="w-full py-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center gap-2">
+                    <BookmarkCheck className="w-4 h-4 shrink-0" />
                     <span>✓ SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ (In SRS)</span>
                   </div>
                 ) : (
-                  <button
+                  <Button
+                    variant="urgent"
+                    size="sm"
+                    fullWidth
                     onClick={() => {
                       handleMineToSRS(minerPopover.item, minerPopover.sentenceContext);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition flex items-center justify-center gap-2 shadow-lg shadow-rose-950/50 cursor-pointer"
+                    leftIcon={<Plus className="w-4 h-4" />}
                   >
-                    <Plus className="w-4 h-4" />
-                    <span>SRS ထဲသို့ ထည့်မည် (Add to SRS)</span>
-                  </button>
+                    SRS ထဲသို့ ထည့်မည် (Add to SRS)
+                  </Button>
                 )}
               </div>
             </motion.div>
@@ -1309,8 +1287,8 @@ function renderSentenceWithGlossary(
           onClick={(e) => onWordClick(e, matchedItem)}
           className={`cursor-pointer inline-flex flex-col items-center mx-0.5 px-1 py-0.5 rounded transition ${
             isMined
-              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 underline decoration-emerald-500/60'
-              : 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-900/50 underline decoration-rose-500/50'
+              ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] underline decoration-success/60'
+              : 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] hover:brightness-95 underline decoration-destructive/50'
           }`}
           title={`Click to view definition: ${matchedItem.reading}`}
         >

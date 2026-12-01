@@ -15,6 +15,9 @@ import {
 } from 'lucide-react';
 import { GhostCardRecord } from '../../domain/models/types';
 import { GhostScheduler, GHOST_STAGE_INTERVALS_HOURS } from '../../domain/srs/ghost-scheduler';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
+import { EmptyStateCard } from './ui/EmptyStateCard';
 
 export interface GhostQuarantineHubProps {
   onStartGhostReview?: (ghost: GhostCardRecord) => void;
@@ -97,20 +100,18 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
   return (
     <div className="w-full space-y-6">
       {/* Quarantine Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-card border border-border p-6 shadow-sm">
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-rose-500 via-amber-500 to-rose-500 opacity-60" />
-
+      <PaperCard variant="default" radius="3xl" padding="md" accent="rose">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start space-x-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 shrink-0">
-              <Flame className="w-6 h-6 animate-pulse" />
+          <div className="flex items-start gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] flex items-center justify-center text-[var(--tone-rose-fg)] shrink-0">
+              <Flame className="w-6 h-6" />
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg font-bold text-foreground tracking-tight">Ghost Review Quarantine</h3>
-                <span className="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-[10px] font-mono text-rose-700 font-bold uppercase">
+                <StatusBadge tone="rose" size="xs" uppercase className="font-mono font-bold">
                   Leech Isolation
-                </span>
+                </StatusBadge>
               </div>
               <p className="text-xs text-muted-foreground mt-1 max-w-xl leading-relaxed">
                 Persistent leeches (&ge; 3 lapses) isolated into an accelerated 4-stage micro-schedule (4h &rarr; 8h &rarr; 24h &rarr; 48h) with rotated context sentences.
@@ -119,15 +120,15 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
           </div>
 
           {/* Quick Counter Pills */}
-          <div className="flex items-center space-x-3 shrink-0">
-            <div className="px-4 py-2.5 rounded-2xl bg-muted/50 border border-border text-center shadow-xs">
-              <span className="block text-xl font-bold font-mono text-rose-600 leading-none">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="px-4 py-2.5 rounded-2xl bg-[var(--surface-subtle)] border border-border text-center">
+              <span className="block text-xl font-bold font-mono text-[var(--tone-rose-fg)] leading-none tabular-nums">
                 {ghosts.length}
               </span>
               <span className="text-[10px] uppercase font-mono text-muted-foreground tracking-wider">Active</span>
             </div>
-            <div className="px-4 py-2.5 rounded-2xl bg-muted/50 border border-border text-center shadow-xs">
-              <span className="block text-xl font-bold font-mono text-emerald-600 leading-none">
+            <div className="px-4 py-2.5 rounded-2xl bg-[var(--surface-subtle)] border border-border text-center">
+              <span className="block text-xl font-bold font-mono text-[var(--tone-emerald-fg)] leading-none tabular-nums">
                 {conqueredCount}
               </span>
               <span className="text-[10px] uppercase font-mono text-muted-foreground tracking-wider">Conquered</span>
@@ -142,70 +143,73 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="mt-4 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-mono flex items-center space-x-2"
+              className="mt-4 px-3.5 py-2 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-mono flex items-center gap-2"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{actionMessage}</span>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </PaperCard>
 
       {/* Ghost List */}
       {ghosts.length === 0 ? (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="rounded-3xl bg-muted/50 border border-border p-8 text-center space-y-3"
-        >
-          <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <h4 className="text-base font-semibold text-foreground">Quarantine Clean</h4>
-          <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-            No active ghost cards in quarantine. Difficult cards that accumulate 3 or more lapses will automatically spawn here for targeted micro-reviews.
-          </p>
-        </motion.div>
+        <EmptyStateCard
+          dashed
+          tone="emerald"
+          icon={<ShieldCheck className="w-6 h-6" />}
+          title="Quarantine Clean"
+          description="No active ghost cards in quarantine. Difficult cards that accumulate 3 or more lapses will automatically spawn here for targeted micro-reviews."
+        />
       ) : (
         <div className="space-y-3.5">
           {ghosts.map((ghost) => {
             const dueInfo = formatDue(ghost.due);
             return (
-              <motion.div
+              <PaperCard
                 key={ghost.id}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className={`relative overflow-hidden rounded-2xl bg-card border ${
-                  dueInfo.isReady
-                    ? 'border-rose-400 shadow-sm'
-                    : 'border-border shadow-sm'
-                } p-4 sm:p-5 transition hover:border-rose-300`}
+                variant="default"
+                radius="2xl"
+                padding="md"
+                accent={dueInfo.isReady ? 'rose' : 'none'}
+                className={`transition-colors hover:border-[var(--border-strong)] ${
+                  dueInfo.isReady ? 'border-[var(--tone-rose-border)]' : ''
+                }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   {/* Left: Sentence & Pattern */}
                   <div className="space-y-2 flex-1 min-w-0">
-                    <div className="flex items-center space-x-2.5 flex-wrap gap-y-1">
-                      <span className="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-japanese font-bold text-xs tracking-wide">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="px-2.5 py-1 rounded-lg bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] font-japanese font-bold text-xs tracking-wide">
                         {ghost.clozeTarget}
                       </span>
                       <span className="text-[10px] font-mono text-muted-foreground uppercase">
                         Grammar: {ghost.grammarId}
                       </span>
                       {dueInfo.isReady ? (
-                        <span className="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-mono font-bold flex items-center space-x-1 animate-pulse">
-                          <AlertOctagon className="w-3 h-3 text-rose-600" />
-                          <span>Ready Now</span>
-                        </span>
+                        <StatusBadge
+                          tone="rose"
+                          size="xs"
+                          pulse
+                          icon={<AlertOctagon className="w-3 h-3" />}
+                          className="font-mono font-bold"
+                        >
+                          Ready Now
+                        </StatusBadge>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full bg-muted border border-border text-muted-foreground text-[10px] font-mono flex items-center space-x-1">
-                          <Clock className="w-3 h-3 text-muted-foreground" />
-                          <span>{dueInfo.text}</span>
-                        </span>
+                        <StatusBadge
+                          tone="neutral"
+                          size="xs"
+                          icon={<Clock className="w-3 h-3" />}
+                          className="font-mono"
+                        >
+                          {dueInfo.text}
+                        </StatusBadge>
                       )}
                     </div>
 
                     {/* Cloze Sentence Context */}
-                    <div className="font-japanese text-base font-semibold text-foreground tracking-wide leading-relaxed">
+                    <div className="font-japanese text-base font-semibold text-foreground tracking-wide leading-relaxed break-words">
                       {ghost.clozeSentence}
                     </div>
 
@@ -214,16 +218,16 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
                       {ghost.nuanceExplanationEn}
                     </p>
                     {ghost.nuanceExplanationMy && (
-                      <p className="text-[11px] text-amber-700 font-myanmar leading-normal">
+                      <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
                         {ghost.nuanceExplanationMy}
                       </p>
                     )}
                   </div>
 
                   {/* Right: 4-Stage Micro-Interval Timeline & Actions */}
-                  <div className="flex flex-col items-start md:items-end justify-between space-y-3 shrink-0">
+                  <div className="flex flex-col items-start md:items-end justify-between gap-3 shrink-0">
                     {/* Stage Timeline */}
-                    <div className="flex items-center space-x-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       {([1, 2, 3, 4] as const).map((s) => {
                         const isCurrent = ghost.stage === s;
                         const isPassed = ghost.stage > s;
@@ -231,17 +235,17 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
                         return (
                           <div
                             key={s}
-                            className={`px-2 py-1 rounded-lg border text-[10px] font-mono font-bold flex items-center space-x-1 transition ${
+                            className={`px-2 py-1 rounded-lg border text-[10px] font-mono font-bold flex items-center gap-1 transition ${
                               isPassed
-                                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                                ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
                                 : isCurrent
-                                ? 'bg-rose-50 border-rose-300 text-rose-700 ring-2 ring-rose-200 shadow-2xs'
+                                ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] ring-1 ring-destructive/40'
                                 : 'bg-muted border-border text-muted-foreground'
                             }`}
                             title={`Stage ${s}: +${intervalHours}h`}
                           >
                             <span>S{s}</span>
-                            <span className="text-[8px] font-normal opacity-70">
+                            <span className="text-[9px] font-normal opacity-80">
                               {intervalHours}h
                             </span>
                           </div>
@@ -250,37 +254,41 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
                     </div>
 
                     {/* Interactive Action Buttons */}
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center gap-2">
                       {onStartGhostReview && (
                         <button
+                          type="button"
                           onClick={() => onStartGhostReview(ghost)}
-                          className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold font-mono flex items-center space-x-1.5 transition active:scale-95 shadow-xs cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-destructive hover:brightness-95 text-destructive-foreground text-xs font-semibold font-mono flex items-center gap-1.5 transition active:scale-95 shadow-2xs cursor-pointer"
                         >
-                          <Play className="w-3 h-3 fill-white" />
+                          <Play className="w-3 h-3 fill-current" />
                           <span>Drill Cloze</span>
                         </button>
                       )}
 
                       <button
+                        type="button"
                         onClick={(e) => handleExorcise(ghost.id, e)}
-                        className="px-2.5 py-1.5 rounded-xl bg-card hover:bg-emerald-50 text-muted-foreground hover:text-emerald-700 border border-border hover:border-emerald-300 text-xs font-mono transition cursor-pointer flex items-center space-x-1 shadow-2xs"
+                        className="px-2.5 py-1.5 rounded-xl bg-card hover:bg-[var(--tone-emerald-bg)] text-muted-foreground hover:text-[var(--tone-emerald-fg)] border border-border hover:border-[var(--tone-emerald-border)] text-xs font-mono transition cursor-pointer flex items-center gap-1 shadow-2xs"
                         title="Force Conquer Ghost"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
                         <span className="hidden sm:inline">Exorcise</span>
                       </button>
 
                       <button
+                        type="button"
                         onClick={(e) => handleDelete(ghost.id, e)}
                         className="p-1.5 rounded-xl bg-card hover:bg-muted text-muted-foreground hover:text-foreground border border-border transition cursor-pointer shadow-2xs"
                         title="Dismiss Ghost"
+                        aria-label="Dismiss Ghost"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </PaperCard>
             );
           })}
         </div>

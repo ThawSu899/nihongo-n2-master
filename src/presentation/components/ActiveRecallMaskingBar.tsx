@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Eye, EyeOff, Sparkles, RotateCcw } from 'lucide-react';
+import { Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface ActiveRecallMaskState {
   hideFurigana: boolean;
@@ -86,111 +86,111 @@ export const ActiveRecallMaskingBar: React.FC<ActiveRecallMaskingBarProps> = ({
     <div
       className={`${
         sticky
-          ? 'sticky top-0 z-20 backdrop-blur-md bg-card/95 bg-card/95'
+          ? 'sticky top-[53px] z-10 backdrop-blur-md bg-card/95'
           : 'bg-card'
-      } border-y sm:border border-border sm:rounded-2xl p-2.5 sm:p-3 shadow-xs transition-colors ${className}`}
+      } border border-border rounded-2xl p-2.5 sm:p-3 shadow-2xs transition-colors ${className}`}
       role="region"
       aria-label="Active Recall Masking Bar"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         {/* Title & Status */}
-        <div className="flex items-center space-x-2">
-          <span className="text-base select-none">🧠</span>
-          <div className="flex items-center space-x-1.5">
-            <span className="text-xs font-bold text-foreground text-foreground font-myanmar">
+        <div className="flex items-center gap-2">
+          <span className="text-base select-none" aria-hidden="true">🧠</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-bold text-foreground font-myanmar leading-relaxed">
               Active Recall Masking
             </span>
-            <span className="text-[11px] text-muted-foreground font-myanmar hidden md:inline">
+            <span className="text-[11px] text-muted-foreground font-myanmar hidden md:inline leading-relaxed">
               (အလွတ်ပြန်လည်မှတ်မိခြင်း အကူ)
             </span>
           </div>
 
           {isAnyMaskActive && (
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300 dark:border-amber-800">
+            <StatusBadge tone="amber" size="xs" className="font-mono font-semibold">
               Active
-            </span>
+            </StatusBadge>
           )}
         </div>
 
         {/* Toggle Chips */}
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* Chip (a): Hide Furigana */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
+          <button
             type="button"
             onClick={onToggleFurigana}
-            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center space-x-1.5 transition cursor-pointer font-myanmar ${
+            aria-pressed={maskState.hideFurigana}
+            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               maskState.hideFurigana
-                ? 'bg-rose-600 text-white border-rose-600 shadow-2xs font-semibold'
-                : 'bg-muted/50 hover:bg-muted hover:bg-muted text-foreground border-border'
+                ? 'bg-destructive text-destructive-foreground border-destructive shadow-2xs font-semibold'
+                : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
             }`}
             title="Hide Furigana (ဖူရီဂါနာ ဖျောက်) — Forces Kanji reading recall"
           >
             {maskState.hideFurigana ? (
-              <EyeOff className="w-3.5 h-3.5" />
+              <EyeOff className="w-3.5 h-3.5 shrink-0" />
             ) : (
-              <Eye className="w-3.5 h-3.5 text-muted-foreground" />
+              <Eye className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             )}
             <span>Hide Furigana (ဖူရီဂါနာ ဖျောက်)</span>
-          </motion.button>
+          </button>
 
           {/* Chip (b): Hide Burmese */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
+          <button
             type="button"
             onClick={onToggleBurmese}
-            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center space-x-1.5 transition cursor-pointer font-myanmar ${
+            aria-pressed={maskState.hideBurmese}
+            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               maskState.hideBurmese
-                ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs font-semibold'
-                : 'bg-muted/50 hover:bg-muted hover:bg-muted text-foreground border-border'
+                ? 'bg-success text-success-foreground border-success shadow-2xs font-semibold'
+                : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
             }`}
             title="Hide Burmese (မြန်မာအဓိပ္ပာယ် ဖျောက်) — Forces meaning recall; tap blurred text to reveal"
           >
             {maskState.hideBurmese ? (
-              <EyeOff className="w-3.5 h-3.5" />
+              <EyeOff className="w-3.5 h-3.5 shrink-0" />
             ) : (
-              <Eye className="w-3.5 h-3.5 text-muted-foreground" />
+              <Eye className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             )}
             <span>Hide Burmese (မြန်မာအဓိပ္ပာယ် ဖျောက်)</span>
-          </motion.button>
+          </button>
 
           {/* Chip (c): Hide Kanji/Vocab */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
+          <button
             type="button"
             onClick={onToggleKanji}
-            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center space-x-1.5 transition cursor-pointer font-myanmar ${
+            aria-pressed={maskState.hideKanji}
+            className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
               maskState.hideKanji
-                ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs font-semibold'
-                : 'bg-muted/50 hover:bg-muted hover:bg-muted text-foreground border-border'
+                ? 'bg-primary text-primary-foreground border-primary shadow-2xs font-semibold'
+                : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
             }`}
             title="Hide Kanji/Vocab (ဂျပန်စာလုံး ဖျောက်) — Reverse recall from Burmese to Japanese production"
           >
             {maskState.hideKanji ? (
-              <EyeOff className="w-3.5 h-3.5" />
+              <EyeOff className="w-3.5 h-3.5 shrink-0" />
             ) : (
-              <Eye className="w-3.5 h-3.5 text-muted-foreground" />
+              <Eye className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             )}
             <span>Hide Kanji/Vocab (ဂျပန်စာလုံး ဖျောက်)</span>
-          </motion.button>
+          </button>
 
           {/* Reset button when any active */}
           {isAnyMaskActive && onResetAll && (
-            <motion.button
-              whileTap={{ scale: 0.92 }}
+            <button
               type="button"
               onClick={onResetAll}
-              className="p-1.5 rounded-xl bg-muted hover:bg-muted bg-muted hover:bg-muted text-muted-foreground text-muted-foreground border border-border transition cursor-pointer"
+              className="p-1.5 rounded-xl bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground border border-border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               title="အကုန်ပြန်ဖွင့်မည် (Reset all masks)"
+              aria-label="Reset all masks"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-            </motion.button>
+            </button>
           )}
 
           {/* Shortcut Legend */}
-          <div className="hidden lg:flex items-center space-x-1 pl-1 text-[11px] font-mono text-muted-foreground">
+          <div className="hidden lg:flex items-center gap-1 pl-1 text-[11px] font-mono text-muted-foreground">
             <span>Cycle:</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-bold text-foreground text-foreground">
+            <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-bold text-foreground">
               M
             </kbd>
           </div>

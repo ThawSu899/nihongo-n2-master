@@ -211,6 +211,11 @@ export class PWAUpdateManager {
    * Sends SKIP_WAITING to waiting worker and reloads into the fresh build
    */
   public applyUpdate(): void {
+    // Clear stale runtime script/style cache without touching IndexedDB, localStorage, or curriculum packs
+    if (typeof caches !== 'undefined' && typeof caches.delete === 'function') {
+      caches.delete('nihongo-assets-cache').catch(() => {});
+    }
+
     if (this.waitingWorker) {
       try {
         this.waitingWorker.postMessage({ type: 'SKIP_WAITING' });

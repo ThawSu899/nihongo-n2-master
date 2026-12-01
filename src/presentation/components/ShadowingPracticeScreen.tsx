@@ -28,6 +28,9 @@ import {
   JapaneseVoiceDiagnostics,
   JAPANESE_TTS_MISSING_WARNING_MY,
 } from '../../services/audio-resiliency';
+import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface ShadowingPracticeScreenProps {
   pack: LessonPack;
@@ -303,43 +306,36 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   });
 
   return (
-    <div
-      className={`bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm ${className}`}
-    >
+    <PaperCard variant="default" padding="lg" radius="3xl" className={`space-y-6 ${className}`}>
       {/* Header */}
-      <div className="space-y-1.5">
-        <span className="text-xs uppercase font-mono tracking-wider text-rose-700 font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 inline-flex items-center gap-1.5">
-          <Mic className="w-3 h-3 text-rose-600" />
-          <span>အဆင့် ၁၀ • လိုက်ဆိုလေ့ကျင့်ခြင်း (Shadowing)</span>
-        </span>
-        <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar">
+      <div className="space-y-2">
+        <StatusBadge tone="rose" size="xs" icon={<Mic className="w-3 h-3" />}>
+          အဆင့် ၁၀ • လိုက်ဆိုလေ့ကျင့်ခြင်း (Shadowing)
+        </StatusBadge>
+        <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar leading-relaxed py-0.5">
           နားထောင်ပါ၊ လိုက်ဆိုပါ၊ ကိုယ်တိုင်အကဲဖြတ်ပါ
         </h2>
-        <p className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed">
+        <p className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed py-0.5">
           ဂျပန်အသံထွက်ကို နားထောင်ပြီး ချက်ချင်းလိုက်ဆိုပါ။ မိမိအသံကို အသံဖမ်းယူပြီး လှိုင်းပုံစံနှင့် အသံအတက်အကျ (Pitch Accent) ကို စစ်ဆေးနိုင်ပါသည်။
         </p>
       </div>
 
       {/* Continuous Shadowing Loop & Audio Studio Control Bar */}
-      <div className="bg-muted/50 border border-border rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+      <PaperCard variant="subtle" padding="md" radius="2xl" className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Main Continuous Loop Toggle */}
-          <button
+          <Button
             type="button"
+            variant={isShadowingLoop ? 'tint-amber' : 'primary'}
+            size="md"
             onClick={handleToggleLoop}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold font-myanmar flex items-center justify-center space-x-2 transition cursor-pointer ${
-              isShadowingLoop
-                ? 'bg-amber-500 hover:bg-amber-400 text-amber-950 shadow-xs font-bold'
-                : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs'
-            }`}
+            leftIcon={<Repeat className={`w-4 h-4 ${isShadowingLoop ? 'animate-spin' : ''}`} />}
+            className="font-myanmar"
           >
-            <Repeat className={`w-4 h-4 ${isShadowingLoop ? 'animate-spin' : ''}`} />
-            <span>
-              {isShadowingLoop
-                ? 'Shadowing Loop ရပ်တန့်မည် (Pause)'
-                : 'Continuous Shadowing Loop စတင်မည် (Start)'}
-            </span>
-          </button>
+            {isShadowingLoop
+              ? 'Shadowing Loop ရပ်တန့်မည် (Pause)'
+              : 'Continuous Shadowing Loop စတင်မည် (Start)'}
+          </Button>
 
           {/* Speed & Visual Toggles */}
           <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
@@ -349,12 +345,12 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
               onClick={() => setShowPitchContour((prev) => !prev)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer border ${
                 showPitchContour
-                  ? 'bg-cyan-50 border-cyan-300 text-cyan-800 shadow-xs'
+                  ? 'bg-[var(--tone-sky-bg)] border-[var(--tone-sky-border)] text-[var(--tone-sky-fg)] shadow-xs'
                   : 'bg-card border-border text-muted-foreground hover:text-foreground'
               }`}
               title="Pitch Accent Contour Toggle"
             >
-              <Activity className="w-3.5 h-3.5 text-cyan-600" />
+              <Activity className="w-3.5 h-3.5" />
               <span>{`Pitch Contour: ${showPitchContour ? 'ON' : 'OFF'}`}</span>
             </button>
 
@@ -364,13 +360,13 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
               onClick={() => setShowFurigana((prev) => !prev)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer border ${
                 showFurigana
-                  ? 'bg-indigo-50 border-indigo-300 text-indigo-700 shadow-xs'
+                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shadow-xs'
                   : 'bg-card border-border text-muted-foreground hover:text-foreground'
               }`}
               title="Furigana Toggle"
             >
               {showFurigana ? (
-                <Eye className="w-3.5 h-3.5 text-indigo-600" />
+                <Eye className="w-3.5 h-3.5" />
               ) : (
                 <EyeOff className="w-3.5 h-3.5 text-muted-foreground" />
               )}
@@ -403,7 +399,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
         {/* Configurable Speaker Turn Delay Pills (1.0s, 1.5s, 2.0s, 2.5s, 3.0s) */}
         <div className="pt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center space-x-1.5 text-muted-foreground font-myanmar">
-            <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <Clock className="w-3.5 h-3.5 text-[var(--tone-amber-fg)] shrink-0" />
             <span>လိုက်ဆိုရန် ကြားကာလ (Turn Delay):</span>
           </div>
           <div className="flex items-center space-x-1 font-mono">
@@ -412,10 +408,10 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 key={delayMs}
                 type="button"
                 onClick={() => handleSelectDelay(delayMs)}
-                className={`px-2 py-0.5 rounded-lg text-[11px] transition cursor-pointer ${
+                className={`px-2 py-0.5 rounded-lg text-[11px] transition cursor-pointer border ${
                   currentDelay === delayMs
-                    ? 'bg-amber-500 text-amber-950 font-bold shadow-xs'
-                    : 'bg-card border border-border text-muted-foreground hover:text-foreground'
+                    ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-bold shadow-xs'
+                    : 'bg-card border-border text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {delayMs / 1000}s
@@ -426,8 +422,8 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
 
         {/* Live Loop Status Feedback */}
         {isShadowingLoop && (
-          <div className="pt-1 text-[11px] text-amber-700 font-myanmar flex items-center space-x-1.5 animate-pulse">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+          <div className="pt-1 text-[11px] text-[var(--tone-amber-fg)] font-myanmar flex items-center space-x-1.5 animate-pulse">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>
               {activeTurnIndex >= 0
                 ? `စကားပြောသူ ${turns[activeTurnIndex]?.speaker || 'Turn'} • သင့်အလှည့် လိုက်ဆိုပါ (${currentDelay / 1000}s ကြားကာလ)`
@@ -435,17 +431,17 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
             </span>
           </div>
         )}
-      </div>
+      </PaperCard>
 
       {/* Soft Audio Resiliency Fallback Banner when Japanese TTS is unavailable */}
       {ttsDiagnostics && !ttsDiagnostics.hasJaVoice && (
-        <div className="bg-amber-950/40 border border-amber-600/50 rounded-2xl p-4 flex items-start space-x-3 text-xs text-amber-200 shadow-md">
-          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+        <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-4 flex items-start space-x-3 text-xs text-[var(--tone-amber-fg)] shadow-xs">
+          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="font-myanmar font-semibold leading-relaxed">
+            <p className="font-myanmar font-semibold leading-relaxed py-0.5">
               {JAPANESE_TTS_MISSING_WARNING_MY}
             </p>
-            <p className="text-[11px] text-amber-400/80 font-mono">
+            <p className="text-[11px] opacity-85 font-mono">
               Visual Phonetics Mode Active • Pitch contours and mora timing available for visual shadowing.
             </p>
           </div>
@@ -475,30 +471,29 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
           const displayTranslation = burmeseText || turn.english || turn.en;
 
           return (
-            <div
+            <PaperCard
               key={i}
-              className={`bg-card border ${
+              variant="default"
+              padding="md"
+              radius="2xl"
+              className={`space-y-3 transition-colors duration-200 ${
                 isHighlighted
-                  ? 'border-amber-400 shadow-sm ring-1 ring-amber-400/30'
+                  ? 'border-[var(--tone-amber-border)] ring-2 ring-amber-400/25'
                   : isThisTurnRecording
-                  ? 'border-rose-400 shadow-sm ring-1 ring-rose-400/40'
-                  : 'border-border hover:border-border'
-              } rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs transition-colors duration-200`}
+                  ? 'border-[var(--tone-rose-border)] ring-2 ring-rose-400/30'
+                  : ''
+              }`}
             >
               {/* Speaker Header & Controls */}
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center space-x-2">
-                  <span
-                    className={`text-xs font-bold font-mono px-2 py-0.5 rounded-md ${
-                      isSensei
-                        ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                        : isKen
-                        ? 'bg-cyan-50 text-cyan-800 border border-cyan-200'
-                        : 'bg-rose-50 text-rose-800 border border-rose-200'
-                    }`}
+                  <StatusBadge
+                    tone={isSensei ? 'amber' : isKen ? 'sky' : 'rose'}
+                    size="xs"
+                    className="font-mono font-bold"
                   >
                     {turn.speaker}
-                  </span>
+                  </StatusBadge>
                   <span className="text-[10px] text-muted-foreground font-myanmar">
                     {isSensei ? 'အသံနိမ့်' : isKen ? 'အသံမြင့်' : 'မူရင်းအသံ'}
                   </span>
@@ -508,13 +503,13 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 <div className="flex items-center space-x-2">
                   {/* Play Target Audio */}
                   <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => handlePlaySingleTurn(turn, i)}
-                    className={`px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs ${
+                    className={`px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs border ${
                       isHighlighted
-                        ? 'bg-amber-500 text-amber-950 font-bold animate-pulse'
-                        : 'bg-card hover:bg-muted/50 border border-border text-foreground'
+                        ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-bold animate-pulse'
+                        : 'bg-card hover:bg-[var(--surface-subtle)] border-border text-foreground'
                     }`}
                   >
                     <Volume2 className="w-3.5 h-3.5" />
@@ -525,8 +520,8 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
 
                   {/* Mic Record Toggle */}
                   <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => {
                       if (isThisTurnRecording) {
                         handleStopRecording();
@@ -536,8 +531,8 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs ${
                       isThisTurnRecording
-                        ? 'bg-rose-600 text-white font-bold animate-pulse ring-2 ring-rose-400'
-                        : 'bg-card hover:bg-muted/50 border border-border text-foreground'
+                        ? 'bg-rose-600 text-white font-bold animate-pulse ring-2 ring-rose-400/50'
+                        : 'bg-card hover:bg-[var(--surface-subtle)] border border-border text-foreground'
                     }`}
                     title={isThisTurnRecording ? 'အသံဖမ်းယူမှု ရပ်မည်' : 'မိမိအသံ ဖမ်းယူမည်'}
                   >
@@ -548,7 +543,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                       </>
                     ) : (
                       <>
-                        <Mic className="w-3.5 h-3.5 text-rose-600" />
+                        <Mic className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
                         <span className="font-myanmar">အသံဖမ်းမည်</span>
                       </>
                     )}
@@ -557,13 +552,13 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                   {/* Play User Recording */}
                   {hasUserRecording && (
                     <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => handlePlayUserRecording(i)}
-                      className={`px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs ${
+                      className={`px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs border ${
                         isPlayingUser
-                          ? 'bg-emerald-600 text-white font-bold'
-                          : 'bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100'
+                          ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold ring-2 ring-emerald-500/30'
+                          : 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] hover:opacity-90'
                       }`}
                       title="မိမိအသံ ပြန်ဖွင့်မည်"
                     >
@@ -581,7 +576,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 {showFurigana && turn.kana && turn.kana !== turn.ja ? (
                   <ruby>
                     {turn.ja || turn.text}
-                    <rt className="text-xs text-indigo-700 font-mono font-normal opacity-85 select-none">
+                    <rt className="text-xs text-[var(--tone-indigo-fg)] font-mono font-normal opacity-85 select-none">
                       {turn.kana}
                     </rt>
                   </ruby>
@@ -607,14 +602,14 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
 
               {/* Real-time PCM Waveform & Rhythm Comparator */}
               {showWaveformComparator && (
-                <div className="bg-muted/50 border border-border rounded-xl p-3 space-y-2">
+                <div className="bg-[var(--surface-subtle)] border border-border rounded-xl p-3 space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono">
                     <span className="flex items-center gap-1.5">
-                      <Radio className="w-3.5 h-3.5 text-indigo-600" />
+                      <Radio className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                       <span>Waveform & Cadence Comparator</span>
                     </span>
                     {isThisTurnRecording && (
-                      <span className="text-rose-600 font-semibold animate-pulse flex items-center gap-1">
+                      <span className="text-[var(--tone-rose-fg)] font-semibold animate-pulse flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping inline-block" />
                         Live PCM: {pcmLevel}%
                       </span>
@@ -627,7 +622,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     <div className="bg-card rounded-lg p-2 border border-border flex flex-col justify-between h-14">
                       <div className="flex items-center justify-between text-[10px] text-muted-foreground">
                         <span>Model Target Cadence (မူရင်းပုံစံ)</span>
-                        <span className="font-mono text-indigo-600">NHK Standard</span>
+                        <span className="font-mono text-indigo-600 dark:text-indigo-400">NHK Standard</span>
                       </div>
                       <div className="flex items-end gap-1 h-6">
                         {[40, 65, 85, 60, 95, 70, 50, 80, 45, 90, 75, 55].map((val, idx) => (
@@ -636,7 +631,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                             className={`flex-1 rounded-sm transition-all duration-200 ${
                               isHighlighted
                                 ? 'bg-indigo-600 shadow-xs'
-                                : 'bg-muted'
+                                : 'bg-stone-300 dark:bg-stone-700'
                             }`}
                             style={{ height: `${val}%` }}
                           />
@@ -648,7 +643,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     <div className="bg-card rounded-lg p-2 border border-border flex flex-col justify-between h-14">
                       <div className="flex items-center justify-between text-[10px] text-muted-foreground">
                         <span>Your Voice Track (မိမိအသံ)</span>
-                        <span className="font-mono text-rose-600">
+                        <span className="font-mono text-[var(--tone-rose-fg)]">
                           {isThisTurnRecording
                             ? 'Recording...'
                             : hasUserRecording
@@ -658,7 +653,6 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                       </div>
                       <div className="flex items-end gap-1 h-6">
                         {isThisTurnRecording ? (
-                          // Real-time live PCM audio reactive waveform bars
                           [...Array(12)].map((_, idx) => {
                             const barHeight = Math.max(
                               15,
@@ -667,20 +661,17 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                             return (
                               <div
                                 key={idx}
-                                className="flex-1 rounded-sm bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)] transition-all duration-75"
+                                className="flex-1 rounded-sm bg-rose-500 transition-all duration-75"
                                 style={{ height: `${barHeight}%` }}
                               />
                             );
                           })
                         ) : hasUserRecording ? (
-                          // Saved recorded static profile
                           [50, 70, 80, 65, 90, 60, 45, 85, 65, 75, 60, 40].map((val, idx) => (
                             <div
                               key={idx}
                               className={`flex-1 rounded-sm transition-all duration-200 ${
-                                isPlayingUser
-                                  ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]'
-                                  : 'bg-emerald-700/60'
+                                isPlayingUser ? 'bg-emerald-500' : 'bg-emerald-600/60'
                               }`}
                               style={{ height: `${val}%` }}
                             />
@@ -697,24 +688,25 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
               )}
 
               {/* Translation: Burmese prioritized, fallback to English */}
-              <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed">
+              <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed py-0.5">
                 {displayTranslation}
               </div>
-            </div>
+            </PaperCard>
           );
         })}
       </div>
 
       {/* Action Footer */}
-      <motion.button
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
+      <Button
+        variant="urgent"
+        size="lg"
+        fullWidth
         onClick={onProceed}
-        className="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition shadow-lg shadow-rose-950/40 cursor-pointer"
+        rightIcon={<ArrowRight className="w-4 h-4" />}
+        className="font-myanmar font-bold"
       >
-        <span className="font-myanmar font-bold">မေးခွန်းများ ဖြေဆိုရန် ဆက်သွားမည်</span>
-        <ArrowRight className="w-4 h-4" />
-      </motion.button>
-    </div>
+        မေးခွန်းများ ဖြေဆိုရန် ဆက်သွားမည်
+      </Button>
+    </PaperCard>
   );
 };

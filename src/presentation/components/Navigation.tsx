@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Home,
   BookOpen,
@@ -13,9 +13,7 @@ import {
   Database,
   Search,
   Menu,
-  X,
   ChevronRight,
-  Zap,
   Mic,
   Flame,
   Library,
@@ -24,6 +22,9 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { UserProfile } from '../../domain/models/types';
+import { ModalShell } from './ui/ModalShell';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
 
 interface NavigationProps {
   currentView: string;
@@ -36,6 +37,17 @@ interface NavigationProps {
   profile?: UserProfile | null;
   onOpenDiagnostics?: () => void;
   onOpenSearch?: () => void;
+}
+
+interface NavItemConfig {
+  id: string;
+  label: string;
+  shortLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+  isAction?: boolean;
+  badge?: string | number;
+  mobileDescription?: string;
+  mobileIconClass?: string;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
@@ -53,7 +65,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Group 1: Core Daily Learning
-  const coreNavItems = [
+  const coreNavItems: NavItemConfig[] = [
     { id: 'home', label: 'Dashboard', icon: Home, shortLabel: 'Home' },
     { id: 'curriculum', label: 'Curriculum (174)', icon: BookOpen, shortLabel: 'Curriculum' },
     {
@@ -74,17 +86,80 @@ export const Navigation: React.FC<NavigationProps> = ({
   ];
 
   // Group 2: Mastery, Analytics & System
-  const secondaryNavItems = [
-    { id: 'ai-tutor', label: 'AI Japanese Tutor', shortLabel: 'AI Tutor', icon: Bot },
-    { id: 'my-learning', label: 'My Learning (AI 分析)', shortLabel: 'Advisor', icon: TrendingUp },
-    { id: 'level-bulk-study', label: 'Level Decks (単語帳)', shortLabel: 'Decks', icon: Library },
-    { id: 'mock-exam', label: 'JLPT Mock Exam (模試)', shortLabel: 'Mock', icon: Award },
-    { id: 'shadowing', label: 'Shadowing (発音)', shortLabel: 'Shadow', icon: Mic },
-    { id: 'quarantine', label: 'Ghost Cards (鬼)', shortLabel: 'Quarantine', icon: Flame },
+  const secondaryNavItems: NavItemConfig[] = [
+    {
+      id: 'ai-tutor',
+      label: 'AI Japanese Tutor',
+      shortLabel: 'AI Tutor',
+      icon: Bot,
+      mobileDescription: 'Interactive AI practice',
+      mobileIconClass: 'text-[var(--tone-indigo-fg)]',
+    },
+    {
+      id: 'my-learning',
+      label: 'My Learning (AI 分析)',
+      shortLabel: 'Advisor',
+      icon: TrendingUp,
+      mobileDescription: 'Weekly report & focus',
+      mobileIconClass: 'text-[var(--tone-emerald-fg)]',
+    },
+    {
+      id: 'level-bulk-study',
+      label: 'Level Decks (単語帳)',
+      shortLabel: 'Decks',
+      icon: Library,
+      mobileDescription: 'N5–N2 bulk vocabulary',
+      mobileIconClass: 'text-[var(--tone-indigo-fg)]',
+    },
+    {
+      id: 'mock-exam',
+      label: 'JLPT Mock Exam (模試)',
+      shortLabel: 'Mock',
+      icon: Award,
+      mobileDescription: 'Timed JLPT simulation',
+      mobileIconClass: 'text-[var(--tone-rose-fg)]',
+    },
+    {
+      id: 'shadowing',
+      label: 'Shadowing (発音)',
+      shortLabel: 'Shadow',
+      icon: Mic,
+      mobileDescription: 'Audio pitch & speech',
+      mobileIconClass: 'text-[var(--tone-sky-fg)]',
+    },
+    {
+      id: 'quarantine',
+      label: 'Ghost Cards (鬼)',
+      shortLabel: 'Quarantine',
+      icon: Flame,
+      mobileDescription: 'Leech recovery drills',
+      mobileIconClass: 'text-[var(--tone-amber-fg)]',
+    },
     { id: 'tests', label: 'Mock & Tests', shortLabel: 'Tests', icon: CheckSquare },
-    { id: 'progress', label: 'Progress & Radar', shortLabel: 'Progress', icon: BarChart2 },
-    { id: 'kana', label: 'Kana Trainer', shortLabel: 'Kana', icon: Sparkles },
-    { id: 'settings', label: 'Settings', shortLabel: 'Settings', icon: Settings },
+    {
+      id: 'progress',
+      label: 'Progress & Radar',
+      shortLabel: 'Progress',
+      icon: BarChart2,
+      mobileDescription: 'Skill mastery analytics',
+      mobileIconClass: 'text-[var(--tone-indigo-fg)]',
+    },
+    {
+      id: 'kana',
+      label: 'Kana Trainer',
+      shortLabel: 'Kana',
+      icon: Sparkles,
+      mobileDescription: 'Hiragana & Katakana',
+      mobileIconClass: 'text-[var(--tone-amber-fg)]',
+    },
+    {
+      id: 'settings',
+      label: 'Settings',
+      shortLabel: 'Settings',
+      icon: Settings,
+      mobileDescription: 'Anki, audio & profile',
+      mobileIconClass: 'text-muted-foreground',
+    },
   ];
 
   // Mobile bottom bar tabs (5 touch-friendly anchors + More menu)
@@ -106,6 +181,10 @@ export const Navigation: React.FC<NavigationProps> = ({
     { id: 'tests', label: 'Tests', icon: CheckSquare },
   ];
 
+  // All existing views not directly anchored on the 5-tab mobile bar
+  const mobileMoreItems = secondaryNavItems.filter((item) => item.id !== 'tests');
+  const isMoreViewActive = mobileMoreItems.some((item) => item.id === currentView);
+
   const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
 
   // Auto-hide during formal test or mock exam session to maximize screen focus
@@ -118,55 +197,53 @@ export const Navigation: React.FC<NavigationProps> = ({
     setIsMobileMenuOpen(false);
   };
 
-  const renderDesktopNavItem = (item: (typeof coreNavItems)[0]) => {
+  const renderDesktopNavItem = (item: NavItemConfig) => {
     const Icon = item.icon;
     const active = currentView === item.id;
 
     return (
       <button
         key={item.id}
+        type="button"
         onClick={() => onNavigate(item.id)}
-        className={`w-full group relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer ${
+        aria-current={active ? 'page' : undefined}
+        className={`w-full group relative flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-colors duration-150 cursor-pointer border ${
           active
-            ? 'text-indigo-700 dark:text-indigo-300 font-semibold bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 shadow-xs'
-            : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+            ? 'bg-card text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
+            : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted font-medium'
         }`}
       >
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2.5 min-w-0">
           <div
-            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
               active
                 ? item.isAction
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300'
+                  ? 'bg-primary text-primary-foreground shadow-2xs'
+                  : 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)]'
                 : item.isAction
-                ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/50'
+                ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] opacity-85 group-hover:opacity-100'
                 : 'bg-muted text-muted-foreground group-hover:text-foreground'
             }`}
           >
             <Icon className="w-4 h-4" />
           </div>
-          <span className="tracking-tight">{item.label}</span>
+          <span className="tracking-tight leading-normal text-left">{item.label}</span>
         </div>
 
-        {/* Badges */}
         {item.badge !== undefined && (
-          <span
-            className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono ${
-              typeof item.badge === 'number'
-                ? 'bg-indigo-600 text-white shadow-xs animate-pulse'
-                : 'bg-amber-100 text-amber-800 border border-amber-300'
-            }`}
+          <StatusBadge
+            tone={typeof item.badge === 'number' ? 'indigo' : 'amber'}
+            size="xs"
+            className="font-mono font-bold tabular-nums shrink-0"
           >
             {item.badge}
-          </span>
+          </StatusBadge>
         )}
 
-        {/* Active Pill Indicator */}
         {active && (
           <motion.div
             layoutId="activeDesktopNavBorder"
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-indigo-600 rounded-r-full"
+            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-r-full"
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
           />
         )}
@@ -180,60 +257,59 @@ export const Navigation: React.FC<NavigationProps> = ({
           1. PERSISTENT DESKTOP SIDEBAR (md:flex)
           ========================================================================= */}
       <aside className="hidden md:flex flex-col justify-between w-64 shrink-0 h-screen sticky top-0 bg-sidebar-background border-r border-border text-sidebar-foreground p-4 z-30 select-none">
-        <div className="space-y-5 overflow-y-auto pr-1">
+        <div className="space-y-4 overflow-y-auto pr-1">
           {/* Brand Emblem & Level Header */}
-          <div
+          <button
+            type="button"
             onClick={() => onNavigate('home')}
-            className="flex items-center space-x-3 cursor-pointer group px-1 py-1"
+            className="w-full flex items-center space-x-3 cursor-pointer group px-1.5 py-1.5 rounded-xl hover:bg-muted/60 transition-colors text-left"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 border border-indigo-500/30 flex items-center justify-center font-bold text-white shadow-xs group-hover:shadow-sm transition-all duration-200 relative overflow-hidden shrink-0">
-              <span className="absolute inset-0.5 rounded-[9px] border border-white/20 pointer-events-none" />
+            <div className="w-9 h-9 rounded-xl bg-primary border border-primary/25 flex items-center justify-center font-bold text-primary-foreground shadow-xs shrink-0">
               <span className="font-japanese font-semibold text-base">日</span>
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center space-x-2">
                 <span className="font-bold text-sm text-foreground tracking-tight font-sans truncate">
                   NIHONGO N2
                 </span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-mono font-bold border border-indigo-200 dark:border-indigo-800 shrink-0">
+                <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
                   {profile?.level || 'N2'}
-                </span>
+                </StatusBadge>
               </div>
-              <span className="text-[10px] text-muted-foreground font-sans block truncate">
+              <span className="text-[11px] text-muted-foreground font-sans block truncate">
                 JLPT OS • 174 Lessons
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Quick Search Shortcut Trigger */}
           {onOpenSearch && (
             <button
+              type="button"
               onClick={onOpenSearch}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-card hover:bg-muted border border-border text-xs text-muted-foreground hover:text-foreground transition group cursor-pointer shadow-2xs"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-card hover:bg-muted/60 border border-border text-xs text-muted-foreground hover:text-foreground transition-colors group cursor-pointer shadow-2xs"
             >
               <div className="flex items-center space-x-2">
-                <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-indigo-600 transition-colors" />
+                <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                 <span>Search curriculum...</span>
               </div>
-              <kbd className="px-1.5 py-0.2 rounded bg-muted border border-border text-[10px] font-mono text-muted-foreground">
+              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border text-[10px] font-mono text-muted-foreground">
                 ⌘K
               </kbd>
             </button>
           )}
 
           {/* Navigation Groups */}
-          <nav className="space-y-4">
-            {/* Core Learning Group */}
+          <nav aria-label="Primary sidebar navigation" className="space-y-4">
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3.5 py-1 block">
+              <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3 py-1 block">
                 Daily Study
               </span>
               {coreNavItems.map(renderDesktopNavItem)}
             </div>
 
-            {/* Assessment & Analytics Group */}
-            <div className="space-y-1 pt-2 border-t border-border">
-              <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3.5 py-1 block">
+            <div className="space-y-1 pt-3 border-t border-border">
+              <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3 py-1 block">
                 Mastery &amp; Tools
               </span>
               {secondaryNavItems.map(renderDesktopNavItem)}
@@ -243,40 +319,41 @@ export const Navigation: React.FC<NavigationProps> = ({
 
         {/* Bottom Sidebar Utility: Daily Target Meter & Storage Status */}
         <div className="space-y-3 pt-3 border-t border-border">
-          {/* Daily Study Progress Widget */}
-          <div className="bg-card p-3 rounded-2xl border border-border shadow-xs space-y-2">
+          <PaperCard padding="none" radius="xl" className="p-3 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="text-foreground font-medium flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-indigo-600" /> Daily Target
+                <Clock className="w-3.5 h-3.5 text-primary" /> Daily Target
               </span>
-              <span className="font-mono text-indigo-700 dark:text-indigo-400 font-bold text-[11px]">{progressPercent}%</span>
+              <span className="font-mono text-[var(--tone-indigo-fg)] font-bold text-[11px] tabular-nums">
+                {progressPercent}%
+              </span>
             </div>
             <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
               <div
-                className="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
+                className="bg-primary h-1.5 rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
+            <div className="flex justify-between text-[10px] text-muted-foreground font-mono tabular-nums">
               <span>{todayMinutes}m studied</span>
               <span>{goalMinutes}m goal</span>
             </div>
-          </div>
+          </PaperCard>
 
-          {/* Storage & Sync Status Indicator */}
           <div className="flex items-center justify-between px-1 text-[11px]">
-            <div className="flex items-center space-x-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 shadow-[0_0_6px_#10b981]"></span>
+            <div className="flex items-center space-x-2 text-[var(--tone-emerald-fg)] font-medium">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
               </span>
-              <span className="text-[10px] text-muted-foreground">Offline DB Primed</span>
+              <span className="text-[11px] text-muted-foreground">Offline DB Primed</span>
             </div>
             {onOpenDiagnostics && (
               <button
+                type="button"
                 onClick={onOpenDiagnostics}
-                className="text-muted-foreground hover:text-foreground transition p-1.5 hover:bg-muted rounded-lg cursor-pointer"
+                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 hover:bg-muted rounded-lg cursor-pointer"
                 title="Open Storage & Sync Diagnostics"
+                aria-label="Open Storage and Sync Diagnostics"
               >
                 <Database className="w-3.5 h-3.5" />
               </button>
@@ -288,7 +365,10 @@ export const Navigation: React.FC<NavigationProps> = ({
       {/* =========================================================================
           2. MOBILE DOCKED BOTTOM NAVIGATION (md:hidden)
           ========================================================================= */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-border px-2 py-1.5 safe-area-bottom flex items-center justify-around select-none shadow-lg text-foreground">
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-border px-2 pt-1.5 safe-area-bottom flex items-center justify-around select-none shadow-lg text-foreground"
+      >
         {mobileBottomTabs.map((item) => {
           const Icon = item.icon;
           const active = currentView === item.id;
@@ -297,11 +377,12 @@ export const Navigation: React.FC<NavigationProps> = ({
             return (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => handleMobileSelect(item.id)}
-                className="relative -top-3 p-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-md active:scale-95 transition cursor-pointer border border-indigo-700"
+                className="relative -top-3 p-3 rounded-full bg-primary hover:brightness-110 text-primary-foreground shadow-md active:scale-95 transition cursor-pointer border-2 border-surface"
                 aria-label={item.label}
               >
-                <Icon className="w-5 h-5 fill-white" />
+                <Icon className="w-5 h-5 fill-current" />
               </button>
             );
           }
@@ -309,15 +390,17 @@ export const Navigation: React.FC<NavigationProps> = ({
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => handleMobileSelect(item.id)}
-              className={`relative flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-medium transition cursor-pointer min-w-[56px] min-h-[44px] ${
-                active ? 'text-indigo-700 dark:text-indigo-300 font-semibold' : 'text-muted-foreground hover:text-foreground'
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-medium transition-colors cursor-pointer min-w-[52px] min-h-[44px] ${
+                active ? 'text-[var(--tone-indigo-fg)] font-semibold' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <div className="relative">
-                <Icon className="w-4.5 h-4.5" />
+                <Icon className="w-[18px] h-[18px]" />
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-2 px-1 py-0.2 rounded-full bg-indigo-600 text-white text-[9px] font-bold font-mono">
+                  <span className="absolute -top-1.5 -right-2 px-1 py-0.5 leading-none rounded-full bg-primary text-primary-foreground text-[9px] font-bold font-mono tabular-nums">
                     {item.badge}
                   </span>
                 )}
@@ -326,7 +409,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               {active && (
                 <motion.div
                   layoutId="activeMobileDot"
-                  className="w-1 h-1 rounded-full bg-indigo-600 mt-0.5"
+                  className="w-1 h-1 rounded-full bg-primary mt-0.5"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -336,18 +419,18 @@ export const Navigation: React.FC<NavigationProps> = ({
 
         {/* Mobile "More" Drawer Trigger */}
         <button
+          type="button"
           onClick={() => setIsMobileMenuOpen(true)}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-medium transition cursor-pointer min-w-[56px] min-h-[44px] ${
-            ['progress', 'kana', 'settings', 'shadowing', 'quarantine', 'level-bulk-study'].includes(currentView)
-              ? 'text-indigo-700 dark:text-indigo-300 font-semibold'
-              : 'text-muted-foreground hover:text-foreground'
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-medium transition-colors cursor-pointer min-w-[52px] min-h-[44px] ${
+            isMoreViewActive ? 'text-[var(--tone-indigo-fg)] font-semibold' : 'text-muted-foreground hover:text-foreground'
           }`}
           aria-label="More navigation options"
+          aria-expanded={isMobileMenuOpen}
         >
           <div className="relative">
-            <Menu className="w-4.5 h-4.5" />
-            {['progress', 'kana', 'settings', 'shadowing', 'quarantine', 'level-bulk-study'].includes(currentView) && (
-              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-indigo-600" />
+            <Menu className="w-[18px] h-[18px]" />
+            {isMoreViewActive && (
+              <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-primary" />
             )}
           </div>
           <span className="mt-0.5 tracking-tight">More</span>
@@ -357,169 +440,91 @@ export const Navigation: React.FC<NavigationProps> = ({
       {/* =========================================================================
           3. MOBILE "MORE" DRAWER MODAL
           ========================================================================= */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            />
-
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-              className="relative z-10 bg-popover text-popover-foreground border-t border-border rounded-t-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto pb-10 shadow-2xl"
-            >
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">
-                    日
-                  </div>
-                  <span className="text-sm font-bold text-foreground">Quick Navigation &amp; Tools</span>
-                </div>
-                <button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Grid of secondary destinations */}
-              <div className="grid grid-cols-2 gap-2.5">
-                <button
-                  onClick={() => handleMobileSelect('level-bulk-study')}
-                  className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition cursor-pointer text-left ${
-                    currentView === 'level-bulk-study'
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 text-foreground shadow-xs'
-                      : 'bg-card border-border text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Library className="w-5 h-5 text-indigo-600" />
-                  <div>
-                    <span className="text-xs font-semibold block text-foreground">Level Decks (単語帳)</span>
-                    <span className="text-[10px] text-muted-foreground">N5–N2 bulk vocabulary</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleMobileSelect('shadowing')}
-                  className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition cursor-pointer text-left ${
-                    currentView === 'shadowing'
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 text-foreground shadow-xs'
-                      : 'bg-card border-border text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Mic className="w-5 h-5 text-sky-600" />
-                  <div>
-                    <span className="text-xs font-semibold block text-foreground">Shadowing (発音)</span>
-                    <span className="text-[10px] text-muted-foreground">Audio pitch &amp; speech</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleMobileSelect('quarantine')}
-                  className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition cursor-pointer text-left ${
-                    currentView === 'quarantine'
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 text-foreground shadow-xs'
-                      : 'bg-card border-border text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Flame className="w-5 h-5 text-amber-600" />
-                  <div>
-                    <span className="text-xs font-semibold block text-foreground">Ghost Cards (鬼)</span>
-                    <span className="text-[10px] text-muted-foreground">Leech recovery drills</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleMobileSelect('progress')}
-                  className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition cursor-pointer text-left ${
-                    currentView === 'progress'
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 text-foreground shadow-xs'
-                      : 'bg-card border-border text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <BarChart2 className="w-5 h-5 text-indigo-600" />
-                  <div>
-                    <span className="text-xs font-semibold block text-foreground">Progress &amp; Radar</span>
-                    <span className="text-[10px] text-muted-foreground">Skill mastery analytics</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleMobileSelect('kana')}
-                  className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition cursor-pointer text-left ${
-                    currentView === 'kana'
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 text-foreground shadow-xs'
-                      : 'bg-card border-border text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Sparkles className="w-5 h-5 text-amber-600" />
-                  <div>
-                    <span className="text-xs font-semibold block text-foreground">Kana Trainer</span>
-                    <span className="text-[10px] text-muted-foreground">Hiragana &amp; Katakana</span>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleMobileSelect('settings')}
-                  className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition cursor-pointer text-left ${
-                    currentView === 'settings'
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-300 dark:border-indigo-800 text-foreground shadow-xs'
-                      : 'bg-card border-border text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Settings className="w-5 h-5 text-muted-foreground" />
-                  <div>
-                    <span className="text-xs font-semibold block text-foreground">Settings</span>
-                    <span className="text-[10px] text-muted-foreground">Anki, audio &amp; profile</span>
-                  </div>
-                </button>
-
-                {onOpenDiagnostics && (
-                  <button
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      onOpenDiagnostics();
-                    }}
-                    className="p-3.5 rounded-2xl border bg-card border-border text-card-foreground hover:bg-muted flex flex-col items-start space-y-2 transition cursor-pointer text-left"
-                  >
-                    <Database className="w-5 h-5 text-emerald-600" />
-                    <div>
-                      <span className="text-xs font-semibold block text-foreground">Storage &amp; Sync</span>
-                      <span className="text-[10px] text-muted-foreground">Offline DB diagnostics</span>
-                    </div>
-                  </button>
-                )}
-              </div>
-
-              {/* Mobile Quick Search Button */}
-              {onOpenSearch && (
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenSearch();
-                  }}
-                  className="w-full py-3 px-4 rounded-xl bg-card hover:bg-muted border border-border flex items-center justify-between text-xs text-card-foreground transition cursor-pointer"
-                >
-                  <div className="flex items-center space-x-2">
-                    <Search className="w-4 h-4 text-indigo-600" />
-                    <span>Quick Search Curriculum...</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                </button>
-              )}
-            </motion.div>
+      <ModalShell
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        placement="bottom-sheet"
+        containerClassName="md:hidden"
+        title="Quick Navigation & Tools"
+        icon={
+          <div className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-xs font-japanese">
+            日
           </div>
+        }
+        closeLabel="Close navigation drawer"
+        bodyClassName="space-y-4"
+      >
+        <div className="grid grid-cols-2 gap-2.5">
+          {mobileMoreItems.map((item) => {
+            const Icon = item.icon;
+            const active = currentView === item.id;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleMobileSelect(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`p-3.5 rounded-2xl border flex flex-col items-start space-y-2 transition-colors cursor-pointer text-left min-h-[44px] ${
+                  active
+                    ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-foreground shadow-2xs'
+                    : 'bg-card border-border text-card-foreground hover:bg-muted'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${item.mobileIconClass || 'text-primary'}`} />
+                <div className="space-y-0.5">
+                  <span className="text-xs font-semibold block text-foreground leading-snug">
+                    {item.label}
+                  </span>
+                  {item.mobileDescription && (
+                    <span className="text-[11px] text-muted-foreground block leading-snug">
+                      {item.mobileDescription}
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+
+          {onOpenDiagnostics && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenDiagnostics();
+              }}
+              className="p-3.5 rounded-2xl border bg-card border-border text-card-foreground hover:bg-muted flex flex-col items-start space-y-2 transition-colors cursor-pointer text-left min-h-[44px]"
+            >
+              <Database className="w-5 h-5 text-[var(--tone-emerald-fg)]" />
+              <div className="space-y-0.5">
+                <span className="text-xs font-semibold block text-foreground leading-snug">
+                  Storage &amp; Sync
+                </span>
+                <span className="text-[11px] text-muted-foreground block leading-snug">
+                  Offline DB diagnostics
+                </span>
+              </div>
+            </button>
+          )}
+        </div>
+
+        {onOpenSearch && (
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onOpenSearch();
+            }}
+            className="w-full py-3 px-4 rounded-xl bg-card hover:bg-muted border border-border flex items-center justify-between text-xs text-card-foreground transition-colors cursor-pointer"
+          >
+            <div className="flex items-center space-x-2">
+              <Search className="w-4 h-4 text-primary" />
+              <span>Quick Search Curriculum...</span>
+            </div>
+            <ChevronRight className="w-4 h-4 text-muted-foreground" />
+          </button>
         )}
-      </AnimatePresence>
+      </ModalShell>
     </>
   );
 };

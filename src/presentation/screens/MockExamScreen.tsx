@@ -32,6 +32,11 @@ import {
 } from '../../domain/exam/exam-engine';
 import { db, ExamResultRecord } from '../../data/db/dexie-db';
 import { ExamResultModal } from '../components/ExamResultModal';
+import { Button } from '../components/ui/Button';
+import { ModalShell } from '../components/ui/ModalShell';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { StatusBadge } from '../components/ui/StatusBadge';
 
 interface MockExamScreenProps {
   initialLevel?: JLPTLevel;
@@ -257,187 +262,196 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     const levels: JLPTLevel[] = ['N5', 'N4', 'N3', 'N2'];
 
     return (
-      <div className="min-h-screen bg-muted text-foreground p-4 sm:p-8 max-w-5xl mx-auto space-y-8 animate-fade-in">
-        {/* Header Hero */}
-        <div className="relative overflow-hidden rounded-3xl bg-card border border-border p-6 sm:p-10 shadow-sm">
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-3 max-w-xl">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
-                <Award className="w-3.5 h-3.5" />
-                <span>JLPT Official-Style Simulator</span>
+      <div className="min-h-screen bg-background text-foreground animate-fade-in">
+        <PageContainer size="standard" spacing="normal" className="space-y-8">
+          {/* Header Hero */}
+          <PaperCard variant="default" padding="lg" radius="3xl">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-xl">
+                <StatusBadge tone="indigo" size="sm" icon={<Award className="w-3.5 h-3.5" />}>
+                  JLPT Official-Style Simulator
+                </StatusBadge>
+                <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                  JLPT ပုံစံတူ စာမေးပွဲ (Mock Exam)
+                </h1>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-myanmar py-0.5">
+                  တရားဝင် JLPT အချိန်ကန့်သတ်ချက်များ၊ ကဏ္ဍအလိုက် အမှတ်ပေးစည်းမျဉ်းများနှင့် ၁၈၀ မှတ်
+                  Scaled Scoring စနစ်ဖြင့် သင့်အရည်အချင်းကို အချိန်နှင့်တပြေးညီ တိုင်းတာပါ။
+                </p>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-                JLPT ပုံစံတူ စာမေးပွဲ (Mock Exam)
-              </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-burmese">
-                တရားဝင် JLPT အချိန်ကန့်သတ်ချက်များ၊ ကဏ္ဍအလိုက် အမှတ်ပေးစည်းမျဉ်းများနှင့် ၁၈၀ မှတ်
-                Scaled Scoring စနစ်ဖြင့် သင့်အရည်အချင်းကို အချိန်နှင့်တပြေးညီ တိုင်းတာပါ။
-              </p>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onExit}
+                className="self-start md:self-auto"
+              >
+                ← ပင်မစာမျက်နှာသို့ (Home)
+              </Button>
             </div>
+          </PaperCard>
 
-            <button
-              onClick={onExit}
-              className="self-start md:self-auto px-4 py-2 rounded-xl bg-card hover:bg-muted/50 text-foreground text-xs font-medium border border-border transition cursor-pointer shadow-xs"
-            >
-              ← ပင်မစာမျက်နှာသို့ (Home)
-            </button>
-          </div>
-        </div>
-
-        {/* Level Selector Tabs */}
-        <div className="space-y-4">
-          <h2 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center space-x-2">
-            <Layers className="w-4 h-4 text-muted-foreground" />
-            <span>JLPT အဆင့် ရွေးချယ်ပါ (Select Target Level)</span>
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {levels.map((lvl) => {
-              const active = selectedLevel === lvl;
-              const lvlConfig = JLPT_EXAM_CONFIGS[lvl];
-              return (
-                <button
-                  key={lvl}
-                  onClick={() => setSelectedLevel(lvl)}
-                  className={`p-4 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between bg-card ${
-                    active
-                      ? 'border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm'
-                      : 'border-border hover:border-border text-muted-foreground hover:text-foreground shadow-xs'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`text-2xl font-black font-mono ${
-                        active ? 'text-indigo-600' : 'text-foreground'
-                      }`}
-                    >
-                      {lvl}
-                    </span>
-                    {active && <CheckCircle2 className="w-4 h-4 text-indigo-600" />}
-                  </div>
-                  <div className="mt-3 text-[11px] space-y-0.5 text-muted-foreground">
-                    <div>⏱️ {lvlConfig.durationMinutes} mins</div>
-                    <div>📝 {lvlConfig.totalQuestions} questions</div>
-                    <div className="text-emerald-700 font-mono font-medium">
-                      🎯 Pass: {lvlConfig.passThreshold}/180
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Selected Level Exam Specification Card */}
-        <div className="relative overflow-hidden rounded-3xl bg-card border border-border p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
-            <div>
-              <h3 className="text-lg sm:text-xl font-bold text-foreground flex items-center space-x-2">
-                <span>{config.titleBurmese}</span>
-              </h3>
-              <p className="text-xs text-muted-foreground mt-1">{config.descriptionBurmese}</p>
-            </div>
-
-            <button
-              onClick={handleStartExam}
-              disabled={isLoading}
-              className="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition active:scale-95 flex items-center justify-center space-x-2.5 cursor-pointer disabled:opacity-50"
-            >
-              {isLoading ? (
-                <span>မေးခွန်းများ ပြင်ဆင်နေသည်...</span>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4 text-indigo-200 animate-pulse" />
-                  <span>စာမေးပွဲ စတင်မည် (Start Exam)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* 3 Section Breakdown Badges */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-muted/50 border border-border shadow-xs">
-              <div className="text-foreground font-medium">ကဏ္ဍ ၁: 文字・語彙</div>
-              <div className="text-lg font-bold text-emerald-700 font-mono mt-1">
-                {config.sectionDistribution.vocabulary} မေးခွန်း
-              </div>
-              <div className="text-[11px] text-muted-foreground mt-0.5">
-                ဝေါဟာရ၊ ခန်ဂျီအသံထွက်နှင့် အဓိပ္ပာယ်
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-muted/50 border border-border shadow-xs">
-              <div className="text-foreground font-medium">ကဏ္ဍ ၂: 文法</div>
-              <div className="text-lg font-bold text-sky-700 font-mono mt-1">
-                {config.sectionDistribution.grammar} မေးခွန်း
-              </div>
-              <div className="text-[11px] text-muted-foreground mt-0.5">
-                သဒ္ဒါပုံစံ၊ ဝါကျဖွဲ့စည်းပုံနှင့် ကွက်လပ်ဖြည့်
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-muted/50 border border-border shadow-xs">
-              <div className="text-foreground font-medium">ကဏ္ဍ ၃: 読解</div>
-              <div className="text-lg font-bold text-amber-700 font-mono mt-1">
-                {config.sectionDistribution.reading} မေးခွန်း
-              </div>
-              <div className="text-[11px] text-muted-foreground mt-0.5">
-                သတင်းစကား၊ အီးမေးလ်နှင့် စာပိုဒ်တိုဖတ်ရှုနားလည်မှု
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Past Exam History */}
-        {examHistory.length > 0 && (
+          {/* Level Selector Tabs */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center space-x-2">
-              <Clock className="w-4 h-4 text-muted-foreground" />
-              <span>ယခင်ဖြေဆိုခဲ့သော ရလဒ်များ ({selectedLevel} Exam History)</span>
-            </h3>
+            <h2 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center space-x-2">
+              <Layers className="w-4 h-4 text-muted-foreground" />
+              <span>JLPT အဆင့် ရွေးချယ်ပါ (Select Target Level)</span>
+            </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {examHistory.slice(0, 4).map((hist) => (
-                <div
-                  key={hist.id}
-                  className="p-4 rounded-2xl bg-card border border-border shadow-xs flex items-center justify-between text-xs"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center space-x-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {levels.map((lvl) => {
+                const active = selectedLevel === lvl;
+                const lvlConfig = JLPT_EXAM_CONFIGS[lvl];
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setSelectedLevel(lvl)}
+                    className={`p-4 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between bg-card ${
+                      active
+                        ? 'border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm'
+                        : 'border-border hover:border-foreground/30 text-muted-foreground hover:text-foreground shadow-xs'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          hist.passed
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-rose-50 text-rose-800 border border-rose-200'
+                        className={`text-2xl font-black font-mono ${
+                          active ? 'text-[var(--tone-indigo-fg)]' : 'text-foreground'
                         }`}
                       >
-                        {hist.passed ? '✓ PASS' : '✗ FAIL'}
+                        {lvl}
                       </span>
-                      <span className="font-mono font-bold text-foreground text-sm">
-                        {hist.scaledScore} / 180
-                      </span>
+                      {active && <CheckCircle2 className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
                     </div>
-                    <div className="text-[10px] text-muted-foreground font-mono">
-                      {new Date(hist.completedAt).toLocaleString()}
-                    </div>
-                  </div>
-
-                  <div className="text-right text-[11px] text-muted-foreground font-mono">
-                    <div>
-                      မှန်: {hist.correctQuestions} / {hist.totalQuestions}
-                    </div>
-                    {hist.quarantinedCount > 0 && (
-                      <div className="text-amber-700 text-[10px]">
-                        🔥 {hist.quarantinedCount} quarantined
+                    <div className="mt-3 text-[11px] space-y-0.5 text-muted-foreground">
+                      <div>⏱️ {lvlConfig.durationMinutes} mins</div>
+                      <div>📝 {lvlConfig.totalQuestions} questions</div>
+                      <div className="text-[var(--tone-emerald-fg)] font-mono font-medium">
+                        🎯 Pass: {lvlConfig.passThreshold}/180
                       </div>
-                    )}
-                  </div>
-                </div>
-              ))}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        )}
+
+          {/* Selected Level Exam Specification Card */}
+          <PaperCard variant="default" padding="lg" radius="3xl" className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
+              <div>
+                <h3 className="text-lg sm:text-xl font-bold text-foreground flex items-center space-x-2">
+                  <span>{config.titleBurmese}</span>
+                </h3>
+                <p className="text-xs text-muted-foreground mt-1 font-myanmar leading-relaxed py-0.5">
+                  {config.descriptionBurmese}
+                </p>
+              </div>
+
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={handleStartExam}
+                disabled={isLoading}
+                className="font-extrabold"
+              >
+                {isLoading ? (
+                  <span>မေးခွန်းများ ပြင်ဆင်နေသည်...</span>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4 animate-pulse" />
+                    <span>စာမေးပွဲ စတင်မည် (Start Exam)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+            </div>
+
+            {/* 3 Section Breakdown Badges */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <PaperCard variant="subtle" padding="md" radius="2xl">
+                <div className="text-foreground font-medium">ကဏ္ဍ ၁: 文字・語彙</div>
+                <div className="text-lg font-bold text-[var(--tone-emerald-fg)] font-mono mt-1">
+                  {config.sectionDistribution.vocabulary} မေးခွန်း
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-0.5 font-myanmar">
+                  ဝေါဟာရ၊ ခန်ဂျီအသံထွက်နှင့် အဓိပ္ပာယ်
+                </div>
+              </PaperCard>
+
+              <PaperCard variant="subtle" padding="md" radius="2xl">
+                <div className="text-foreground font-medium">ကဏ္ဍ ၂: 文法</div>
+                <div className="text-lg font-bold text-[var(--tone-sky-fg)] font-mono mt-1">
+                  {config.sectionDistribution.grammar} မေးခွန်း
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-0.5 font-myanmar">
+                  သဒ္ဒါပုံစံ၊ ဝါကျဖွဲ့စည်းပုံနှင့် ကွက်လပ်ဖြည့်
+                </div>
+              </PaperCard>
+
+              <PaperCard variant="subtle" padding="md" radius="2xl">
+                <div className="text-foreground font-medium">ကဏ္ဍ ၃: 読解</div>
+                <div className="text-lg font-bold text-[var(--tone-amber-fg)] font-mono mt-1">
+                  {config.sectionDistribution.reading} မေးခွန်း
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-0.5 font-myanmar">
+                  သတင်းစကား၊ အီးမေးလ်နှင့် စာပိုဒ်တိုဖတ်ရှုနားလည်မှု
+                </div>
+              </PaperCard>
+            </div>
+          </PaperCard>
+
+          {/* Past Exam History */}
+          {examHistory.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center space-x-2">
+                <Clock className="w-4 h-4 text-muted-foreground" />
+                <span>ယခင်ဖြေဆိုခဲ့သော ရလဒ်များ ({selectedLevel} Exam History)</span>
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {examHistory.slice(0, 4).map((hist) => (
+                  <PaperCard
+                    key={hist.id}
+                    variant="default"
+                    padding="md"
+                    radius="2xl"
+                    className="flex items-center justify-between text-xs"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center space-x-2">
+                        <StatusBadge
+                          tone={hist.passed ? 'emerald' : 'rose'}
+                          size="xs"
+                          className="font-bold"
+                        >
+                          {hist.passed ? '✓ PASS' : '✗ FAIL'}
+                        </StatusBadge>
+                        <span className="font-mono font-bold text-foreground text-sm">
+                          {hist.scaledScore} / 180
+                        </span>
+                      </div>
+                      <div className="text-[10px] text-muted-foreground font-mono">
+                        {new Date(hist.completedAt).toLocaleString()}
+                      </div>
+                    </div>
+
+                    <div className="text-right text-[11px] text-muted-foreground font-mono">
+                      <div>
+                        မှန်: {hist.correctQuestions} / {hist.totalQuestions}
+                      </div>
+                      {hist.quarantinedCount > 0 && (
+                        <div className="text-[var(--tone-amber-fg)] text-[10px]">
+                          🔥 {hist.quarantinedCount} quarantined
+                        </div>
+                      )}
+                    </div>
+                  </PaperCard>
+                ))}
+              </div>
+            </div>
+          )}
+        </PageContainer>
       </div>
     );
   }
@@ -450,15 +464,15 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     const isDangerTime = secondsRemaining <= 60; // < 1 min
 
     return (
-      <div className="min-h-screen bg-muted text-foreground flex flex-col pb-16">
+      <div className="min-h-screen bg-background text-foreground flex flex-col pb-16">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-40 bg-card/90 backdrop-blur-xl border-b border-border px-4 py-3 shadow-xs">
+        <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-xl border-b border-border px-4 py-3 shadow-xs">
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
             {/* Left: Exam tag + Progress */}
             <div className="flex items-center space-x-3">
-              <span className="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-mono font-bold text-indigo-700">
+              <StatusBadge tone="indigo" size="sm" className="font-mono font-bold">
                 {selectedLevel} Mock
-              </span>
+              </StatusBadge>
               <div className="text-xs font-mono font-medium text-foreground">
                 {currentIndex + 1}{' '}
                 <span className="text-muted-foreground font-normal">/ {questions.length}</span>
@@ -469,10 +483,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
             <div
               className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-bold transition-all ${
                 isDangerTime
-                  ? 'bg-rose-50 border-rose-300 text-rose-700 animate-pulse shadow-xs'
+                  ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] animate-pulse shadow-xs'
                   : isWarningTime
-                  ? 'bg-amber-50 border-amber-300 text-amber-800'
-                  : 'bg-muted/50 border-border text-foreground'
+                  ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
+                  : 'bg-[var(--surface-subtle)] border-border text-foreground'
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -481,24 +495,27 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
             {/* Right: Matrix Drawer Toggle + Submit */}
             <div className="flex items-center space-x-2">
-              <button
+              <Button
+                variant="secondary"
+                size="xs"
                 onClick={() => setIsMatrixOpen(!isMatrixOpen)}
-                className="px-3 py-1.5 rounded-xl bg-card hover:bg-muted/50 text-foreground text-xs font-medium border border-border flex items-center space-x-1.5 transition cursor-pointer shadow-xs"
+                leftIcon={<ListOrdered className="w-3.5 h-3.5 text-muted-foreground" />}
                 title="မေးခွန်းများ စာရင်း"
               >
-                <ListOrdered className="w-3.5 h-3.5 text-muted-foreground" />
                 <span className="hidden sm:inline">မေးခွန်းများ</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--surface-subtle)] text-muted-foreground">
                   {answeredCount}/{questions.length}
                 </span>
-              </button>
+              </Button>
 
-              <button
+              <Button
+                variant="primary"
+                size="xs"
                 onClick={() => setShowSubmitConfirm(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer"
+                className="font-bold"
               >
                 အဖြေလွှာတင်မည်
-              </button>
+              </Button>
             </div>
           </div>
         </header>
@@ -506,42 +523,39 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         {/* Main Exam Content Container */}
         <main className="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-6 space-y-6">
           {/* Section Indicator Bar */}
-          <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border pb-3">
+          <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border pb-3 gap-2 flex-wrap">
             <div className="flex items-center space-x-2">
               <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />
               <span className="font-bold text-foreground">{currentQ.sectionTitleJa}</span>
-              <span className="text-muted-foreground font-burmese">({currentQ.sectionTitleMy})</span>
+              <span className="text-muted-foreground font-myanmar">({currentQ.sectionTitleMy})</span>
             </div>
 
-            <button
+            <Button
+              variant={currentAnswer?.isFlagged ? 'tint-amber' : 'secondary'}
+              size="xs"
               onClick={() => handleToggleFlag(currentQ.id)}
-              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
-                currentAnswer?.isFlagged
-                  ? 'bg-amber-50 border-amber-300 text-amber-800'
-                  : 'bg-card border-border text-muted-foreground hover:text-foreground shadow-xs'
-              }`}
+              leftIcon={
+                <Flag
+                  className={`w-3.5 h-3.5 ${currentAnswer?.isFlagged ? 'fill-current' : ''}`}
+                />
+              }
             >
-              <Flag
-                className={`w-3.5 h-3.5 ${
-                  currentAnswer?.isFlagged ? 'fill-amber-600 text-amber-600' : ''
-                }`}
-              />
               <span>{currentAnswer?.isFlagged ? 'အလံပြထားသည်' : 'အလံပြရန်'}</span>
-              <kbd className="hidden sm:inline text-[9px] bg-muted px-1 py-0.2 rounded text-muted-foreground">
+              <kbd className="hidden sm:inline text-[9px] bg-[var(--surface-subtle)] px-1 py-0.2 rounded text-muted-foreground border border-border">
                 F
               </kbd>
-            </button>
+            </Button>
           </div>
 
           {/* Question Card */}
-          <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <PaperCard variant="default" padding="lg" radius="3xl" className="space-y-6">
             {/* Prompt */}
             <div className="space-y-2">
-              <div className="text-lg sm:text-2xl font-bold text-foreground tracking-wide leading-relaxed whitespace-pre-wrap">
+              <div className="text-lg sm:text-2xl font-bold text-foreground font-japanese tracking-wide leading-relaxed whitespace-pre-wrap">
                 {currentQ.prompt}
               </div>
               {currentQ.promptMy && (
-                <div className="text-xs sm:text-sm text-muted-foreground font-burmese leading-relaxed">
+                <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed py-0.5">
                   {currentQ.promptMy}
                 </div>
               )}
@@ -556,11 +570,12 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 return (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => handleSelectChoice(currentQ.id, choice)}
                     className={`group relative flex items-center justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-indigo-50 border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm text-foreground'
-                        : 'bg-muted/50/70 hover:bg-card border-border hover:border-border text-foreground shadow-xs'
+                        ? 'bg-[var(--tone-indigo-bg)] border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm text-foreground'
+                        : 'bg-[var(--surface-subtle)] hover:bg-card border-border hover:border-foreground/30 text-foreground shadow-xs'
                     }`}
                   >
                     <div className="flex items-center space-x-3.5">
@@ -568,14 +583,14 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                         className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-mono font-bold border transition ${
                           isSelected
                             ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-card border-border text-muted-foreground group-hover:border-border'
+                            : 'bg-card border-border text-muted-foreground'
                         }`}
                       >
                         {hotkeyNumber}
                       </span>
                       <span
-                        className={`text-sm sm:text-base font-medium ${
-                          isSelected ? 'text-foreground font-bold' : 'text-foreground'
+                        className={`text-sm sm:text-base font-japanese ${
+                          isSelected ? 'text-foreground font-bold' : 'font-medium text-foreground'
                         }`}
                       >
                         {choice}
@@ -595,184 +610,170 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 );
               })}
             </div>
-          </div>
+          </PaperCard>
 
           {/* Bottom Navigation Buttons */}
           <div className="flex items-center justify-between gap-3 pt-2">
-            <button
+            <Button
+              variant="secondary"
+              size="md"
               onClick={() => setCurrentIndex((p) => Math.max(0, p - 1))}
               disabled={currentIndex === 0}
-              className="py-3 px-5 rounded-2xl bg-card hover:bg-muted/50 disabled:opacity-40 text-foreground border border-border text-xs font-bold flex items-center space-x-2 transition cursor-pointer shadow-xs"
+              leftIcon={<ArrowLeft className="w-4 h-4" />}
+              className="font-bold"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>ယခင် (Previous)</span>
-            </button>
+              ယခင် (Previous)
+            </Button>
 
             {currentIndex === questions.length - 1 ? (
-              <button
+              <Button
+                variant="primary"
+                size="md"
                 onClick={() => setShowSubmitConfirm(true)}
-                className="py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center space-x-2 shadow-sm transition active:scale-95 cursor-pointer"
+                rightIcon={<Check className="w-4 h-4" />}
+                className="font-extrabold"
               >
-                <span>အဖြေလွှာ စစ်ဆေးတင်မည် (Review & Submit)</span>
-                <Check className="w-4 h-4" />
-              </button>
+                အဖြေလွှာ စစ်ဆေးတင်မည် (Review &amp; Submit)
+              </Button>
             ) : (
-              <button
+              <Button
+                variant="primary"
+                size="md"
                 onClick={() => setCurrentIndex((p) => Math.min(questions.length - 1, p + 1))}
-                className="py-3 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center space-x-2 transition cursor-pointer shadow-xs"
+                rightIcon={<ArrowRight className="w-4 h-4" />}
+                className="font-bold"
               >
-                <span>နောက်တစ်ခု (Next)</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                နောက်တစ်ခု (Next)
+              </Button>
             )}
           </div>
         </main>
 
         {/* Question Matrix Drawer / Modal */}
-        {isMatrixOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in">
-            <div className="relative w-full max-w-xl bg-card border border-border rounded-3xl p-6 shadow-xl max-h-[85vh] flex flex-col text-foreground">
-              <div className="flex items-center justify-between pb-4 border-b border-border">
-                <div className="space-y-0.5">
-                  <h3 className="text-base font-bold text-foreground flex items-center space-x-2">
-                    <ListOrdered className="w-4 h-4 text-indigo-600" />
-                    <span>မေးခွန်းများ စာရင်း (Question Navigator)</span>
-                  </h3>
-                  <div className="text-xs text-muted-foreground">
-                    ဖြေဆိုပြီး: <strong className="text-emerald-700">{answeredCount}</strong> /{' '}
-                    {questions.length} | အလံပြထား: <strong className="text-amber-700">{flaggedCount}</strong>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setIsMatrixOpen(false)}
-                  className="p-2 rounded-xl bg-muted hover:bg-muted text-muted-foreground hover:text-foreground transition cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+        <ModalShell
+          isOpen={isMatrixOpen}
+          onClose={() => setIsMatrixOpen(false)}
+          size="md"
+          icon={<ListOrdered className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
+          title="မေးခွန်းများ စာရင်း (Question Navigator)"
+          subtitle={
+            <span>
+              ဖြေဆိုပြီး: <strong className="text-[var(--tone-emerald-fg)]">{answeredCount}</strong> /{' '}
+              {questions.length} | အလံပြထား: <strong className="text-[var(--tone-amber-fg)]">{flaggedCount}</strong>
+            </span>
+          }
+          footer={
+            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+              <div className="flex items-center space-x-3">
+                <span className="flex items-center space-x-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                  <span>ဖြေပြီး</span>
+                </span>
+                <span className="flex items-center space-x-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                  <span>အလံပြ</span>
+                </span>
+                <span className="flex items-center space-x-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700" />
+                  <span>မဖြေရသေး</span>
+                </span>
               </div>
-
-              {/* Matrix Grid */}
-              <div className="flex-1 overflow-y-auto py-4">
-                <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5">
-                  {questions.map((q, idx) => {
-                    const ans = answers[q.id];
-                    const isAnswered = ans?.selectedChoice !== null;
-                    const isFlagged = ans?.isFlagged;
-                    const isCurrent = idx === currentIndex;
-
-                    let bgClass = 'bg-muted/50 border-border text-muted-foreground';
-                    if (isFlagged) {
-                      bgClass = 'bg-amber-50 border-amber-300 text-amber-800 font-bold';
-                    } else if (isAnswered) {
-                      bgClass = 'bg-emerald-50 border-emerald-300 text-emerald-800 font-bold';
-                    }
-
-                    return (
-                      <button
-                        key={q.id}
-                        onClick={() => {
-                          setCurrentIndex(idx);
-                          setIsMatrixOpen(false);
-                        }}
-                        className={`p-3 rounded-xl border text-xs font-mono flex flex-col items-center justify-center transition cursor-pointer relative ${bgClass} ${
-                          isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2 ring-offset-white' : ''
-                        }`}
-                      >
-                        <span>{idx + 1}</span>
-                        {isFlagged && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500 absolute top-1.5 right-1.5" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-                <div className="flex items-center space-x-3">
-                  <span className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                    <span>ဖြေပြီး</span>
-                  </span>
-                  <span className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                    <span>အလံပြ</span>
-                  </span>
-                  <span className="flex items-center space-x-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-muted" />
-                    <span>မဖြေရသေး</span>
-                  </span>
-                </div>
-                <button
-                  onClick={() => setIsMatrixOpen(false)}
-                  className="px-4 py-1.5 rounded-xl bg-muted hover:bg-muted text-foreground font-bold border border-border cursor-pointer"
-                >
-                  ပိတ်မည်
-                </button>
-              </div>
+              <Button variant="secondary" size="xs" onClick={() => setIsMatrixOpen(false)}>
+                ပိတ်မည်
+              </Button>
             </div>
+          }
+        >
+          <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5 py-1">
+            {questions.map((q, idx) => {
+              const ans = answers[q.id];
+              const isAnswered = ans?.selectedChoice !== null;
+              const isFlagged = ans?.isFlagged;
+              const isCurrent = idx === currentIndex;
+
+              let bgClass = 'bg-[var(--surface-subtle)] border-border text-muted-foreground';
+              if (isFlagged) {
+                bgClass = 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-bold';
+              } else if (isAnswered) {
+                bgClass = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold';
+              }
+
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => {
+                    setCurrentIndex(idx);
+                    setIsMatrixOpen(false);
+                  }}
+                  className={`p-3 rounded-xl border text-xs font-mono flex flex-col items-center justify-center transition cursor-pointer relative ${bgClass} ${
+                    isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2 ring-offset-card' : ''
+                  }`}
+                >
+                  <span>{idx + 1}</span>
+                  {isFlagged && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 absolute top-1.5 right-1.5" />
+                  )}
+                </button>
+              );
+            })}
           </div>
-        )}
+        </ModalShell>
 
         {/* Submit Confirmation Modal */}
-        {showSubmitConfirm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in">
-            <div className="relative w-full max-w-md bg-card border border-border rounded-3xl p-6 shadow-xl space-y-4 text-foreground">
-              <div className="text-center space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-amber-600">
-                  <AlertCircle className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground">အဖြေလွှာ တင်သွင်းမည်လား။</h3>
-                <p className="text-xs text-muted-foreground font-burmese leading-relaxed">
-                  အဖြေလွှာတင်ပြီးပါက အမှတ်များကို တွက်ချက်ကာ အမှားများကို FSRS Quarantine သို့
-                  ပေးပို့သွားမည် ဖြစ်ပါသည်။
-                </p>
+        <ModalShell
+          isOpen={showSubmitConfirm}
+          onClose={() => setShowSubmitConfirm(false)}
+          size="sm"
+          icon={<AlertCircle className="w-5 h-5 text-[var(--tone-amber-fg)]" />}
+          title="အဖြေလွှာ တင်သွင်းမည်လား။"
+          subtitle="အဖြေလွှာတင်ပြီးပါက အမှတ်များကို တွက်ချက်ကာ အမှားများကို FSRS Quarantine သို့ ပေးပို့သွားမည် ဖြစ်ပါသည်။"
+          footer={
+            <div className="flex gap-2.5">
+              <Button
+                variant="secondary"
+                size="sm"
+                fullWidth
+                onClick={() => setShowSubmitConfirm(false)}
+              >
+                ဆက်လက်ဖြေဆိုမည်
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                fullWidth
+                onClick={() => finalizeExam(answers)}
+              >
+                အတည်ပြု တင်သွင်းမည်
+              </Button>
+            </div>
+          }
+        >
+          <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-3.5 space-y-1.5 text-xs font-mono">
+            <div className="flex justify-between text-muted-foreground">
+              <span>ဖြေဆိုပြီး မေးခွန်း:</span>
+              <span className="font-bold text-[var(--tone-emerald-fg)]">
+                {answeredCount} / {questions.length}
+              </span>
+            </div>
+            {unansweredCount > 0 && (
+              <div className="flex justify-between text-[var(--tone-rose-fg)]">
+                <span>မဖြေရသေးသော မေးခွန်း:</span>
+                <span className="font-bold">{unansweredCount}</span>
               </div>
-
-              {/* Status metrics pill */}
-              <div className="bg-muted/50 border border-border rounded-2xl p-3.5 space-y-1.5 text-xs font-mono">
-                <div className="flex justify-between text-muted-foreground">
-                  <span>ဖြေဆိုပြီး မေးခွန်း:</span>
-                  <span className="font-bold text-emerald-700">
-                    {answeredCount} / {questions.length}
-                  </span>
-                </div>
-                {unansweredCount > 0 && (
-                  <div className="flex justify-between text-rose-700">
-                    <span>မဖြေရသေးသော မေးခွန်း:</span>
-                    <span className="font-bold">{unansweredCount}</span>
-                  </div>
-                )}
-                {flaggedCount > 0 && (
-                  <div className="flex justify-between text-amber-700">
-                    <span>အလံပြထားသော မေးခွန်း:</span>
-                    <span className="font-bold">{flaggedCount}</span>
-                  </div>
-                )}
-                <div className="flex justify-between text-muted-foreground pt-1 border-t border-border">
-                  <span>ကျန်ရှိချိန်:</span>
-                  <span className="font-bold text-foreground">{formatTime(secondsRemaining)}</span>
-                </div>
+            )}
+            {flaggedCount > 0 && (
+              <div className="flex justify-between text-[var(--tone-amber-fg)]">
+                <span>အလံပြထားသော မေးခွန်း:</span>
+                <span className="font-bold">{flaggedCount}</span>
               </div>
-
-              <div className="flex gap-2.5 pt-2">
-                <button
-                  onClick={() => setShowSubmitConfirm(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-muted hover:bg-muted text-foreground text-xs font-bold border border-border transition cursor-pointer"
-                >
-                  ဆက်လက်ဖြေဆိုမည်
-                </button>
-                <button
-                  onClick={() => finalizeExam(answers)}
-                  className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer"
-                >
-                  အတည်ပြု တင်သွင်းမည်
-                </button>
-              </div>
+            )}
+            <div className="flex justify-between text-muted-foreground pt-1 border-t border-border">
+              <span>ကျန်ရှိချိန်:</span>
+              <span className="font-bold text-foreground">{formatTime(secondsRemaining)}</span>
             </div>
           </div>
-        )}
+        </ModalShell>
       </div>
     );
   }

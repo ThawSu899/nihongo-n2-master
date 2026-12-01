@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion } from 'framer-motion';
 import {
   BookOpen,
   Lock,
@@ -11,65 +10,52 @@ import {
   Layers,
   Star,
   FileText,
+  X,
 } from 'lucide-react';
 import { ContentLoader } from '../../data/content/content-loader';
 import { db } from '../../data/db/dexie-db';
 import {
-  CurriculumMapItem,
   MasteryRecord,
   SRSCard,
   AuthoringOrigin,
   VerificationStatus,
 } from '../../domain/models/types';
 import { getUserNotes, UserNotesMap } from '../../domain/notes/lesson-notes';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { StatusBadge } from '../components/ui/StatusBadge';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
+import { EmptyStateCard } from '../components/ui/EmptyStateCard';
+import { MetricCard } from '../components/ui/MetricCard';
 
 export function getAuthoringOriginBadge(origin?: AuthoringOrigin) {
   switch (origin) {
     case 'human-authored':
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium"
-          title="Human-authored content"
-        >
+        <StatusBadge tone="emerald" size="xs" title="Human-authored content">
           ✍️ Human-Authored
-        </span>
+        </StatusBadge>
       );
     case 'ai-assisted':
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-medium"
-          title="AI-assisted editorial authoring"
-        >
+        <StatusBadge tone="sky" size="xs" title="AI-assisted editorial authoring">
           🤝 AI-Assisted
-        </span>
+        </StatusBadge>
       );
     case 'ai-authored':
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border font-medium"
-          title="Fully AI-generated content"
-        >
+        <StatusBadge tone="neutral" size="xs" title="Fully AI-generated content">
           🤖 AI-Authored
-        </span>
+        </StatusBadge>
       );
     case 'unknown':
-      return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border font-medium"
-          title="Authoring origin unspecified in project records"
-        >
-          ❔ Origin Unspecified
-        </span>
-      );
     default:
       // Explicit safe fallback for undefined legacy values
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border font-medium"
-          title="Authoring origin unspecified in project records"
-        >
+        <StatusBadge tone="neutral" size="xs" title="Authoring origin unspecified in project records">
           ❔ Origin Unspecified
-        </span>
+        </StatusBadge>
       );
   }
 }
@@ -78,49 +64,37 @@ export function getVerificationStatusBadge(status?: VerificationStatus) {
   switch (status) {
     case 'native-speaker-verified':
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium"
-          title="Verified by native Japanese speaker"
-        >
+        <StatusBadge tone="emerald" size="xs" title="Verified by native Japanese speaker">
           ✅ Native-Verified
-        </span>
+        </StatusBadge>
       );
     case 'editorial-reviewed':
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium"
+        <StatusBadge
+          tone="indigo"
+          size="xs"
           title="Internal editorial pass documented; not native-speaker verified"
         >
           📝 Editorial-Reviewed
-        </span>
+        </StatusBadge>
       );
     case 'automated-structure-checked':
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium"
+        <StatusBadge
+          tone="amber"
+          size="xs"
           title="Passed automated schema & reference integrity checks; not linguistically verified"
         >
           🧪 Automated QA Passed
-        </span>
+        </StatusBadge>
       );
     case 'unverified':
-      return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-medium"
-          title="Pending review"
-        >
-          ⏳ Pending Review
-        </span>
-      );
     default:
       // Explicit safe fallback for undefined legacy values — NEVER map unknown to QA passed
       return (
-        <span
-          className="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-medium"
-          title="Pending review"
-        >
+        <StatusBadge tone="rose" size="xs" title="Pending review">
           ⏳ Pending Review
-        </span>
+        </StatusBadge>
       );
   }
 }
@@ -229,10 +203,12 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   const notesCountInLevel = useMemo(() => {
     return levelAllItems.filter((i) => Boolean(userNotes[i.id]?.notes?.trim())).length;
   }, [levelAllItems, userNotes]);
+
   const levelPublishedItems = useMemo(
     () => levelAllItems.filter((i) => i.status === 'published'),
     [levelAllItems]
   );
+
   const levelCompletedCount = useMemo(() => {
     return levelAllItems.filter((i) => {
       const m = masteryRecords[i.id];
@@ -261,395 +237,434 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
     return count;
   }, [levelAllItems, masteryRecords, cardsByLesson]);
 
-  return (
-    <div className="space-y-6 max-w-6xl mx-auto pb-28">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">Curriculum Map (174 Lessons)</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Complete N5 → N2 curriculum across 174 lesson packs. AI-assisted editorial authoring, not human-reviewed.
-          </p>
-        </div>
+  const levelOptions = (['N5', 'N4', 'N3', 'N2'] as const).map((lvl) => ({
+    value: lvl,
+    label: `${lvl} (${levelCounts[lvl]})`,
+  }));
 
-        {/* Level Switcher */}
-        <div className="flex bg-muted border border-border rounded-2xl p-1.5 shrink-0 shadow-2xs relative">
-          {(['N5', 'N4', 'N3', 'N2'] as const).map((lvl) => {
-            const isLvlActive = selectedLevel === lvl;
-            return (
-              <button
-                key={lvl}
-                onClick={() => setSelectedLevel(lvl)}
-                className={`relative px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors duration-200 cursor-pointer ${
-                  isLvlActive ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {isLvlActive && (
-                  <motion.div
-                    layoutId="activeCurriculumLevel"
-                    className="absolute inset-0 bg-primary rounded-xl shadow-xs"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">
-                  {lvl} ({levelCounts[lvl]})
-                </span>
-              </button>
-            );
-          })}
-        </div>
+  const filterOptions = [
+    {
+      value: 'all' as const,
+      label: 'အားလုံး (All)',
+    },
+    {
+      value: 'bookmarked' as const,
+      label: `★ Bookmarked (${bookmarkedCountInLevel})`,
+    },
+    {
+      value: 'notes' as const,
+      label: `📝 Notes (${notesCountInLevel})`,
+    },
+  ];
+
+  return (
+    <PageContainer size="wide" spacing="normal">
+      {/* Header & JLPT Level Switcher */}
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-border pb-4">
+        <SectionHeader
+          titleAs="h1"
+          icon={
+            <div className="w-9 h-9 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] flex items-center justify-center">
+              <BookOpen className="w-4.5 h-4.5" />
+            </div>
+          }
+          title="Curriculum Map (174 Lessons)"
+          subtitle="Complete N5 → N2 curriculum across 174 lesson packs. AI-assisted editorial authoring, not human-reviewed."
+        />
+
+        <SegmentedControl
+          ariaLabel="Select JLPT Curriculum Level"
+          variant="primary"
+          size="md"
+          layout="wrap"
+          options={levelOptions}
+          value={selectedLevel}
+          onChange={(lvl) => setSelectedLevel(lvl)}
+          className="font-mono self-start xl:self-auto max-w-full"
+        />
       </div>
 
       {/* Level Overview Progress Summary */}
-      <div className="bg-card border border-border rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold font-mono px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-              {selectedLevel} Track
-            </span>
-            <span className="text-sm font-semibold text-foreground">
-              Level Mastery Overview
-            </span>
+      <PaperCard variant="default" radius="3xl" padding="md" accent="indigo">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-2 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge tone="indigo" size="sm" className="font-mono font-bold">
+                {selectedLevel} Track
+              </StatusBadge>
+              <span className="text-sm font-bold text-foreground">
+                Level Mastery Overview
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {levelCompletedCount} of {levelPublishedItems.length} published lessons mastered ({levelPercent}%) • {levelTotalSrsMastered} SRS cards retained
+            </p>
           </div>
-          <p className="text-xs text-muted-foreground">
-            {levelCompletedCount} of {levelPublishedItems.length} published lessons mastered ({levelPercent}%) • {levelTotalSrsMastered} SRS cards retained
-          </p>
-        </div>
-        <div className="sm:w-72 space-y-2">
-          <div className="flex justify-between text-xs text-muted-foreground font-mono">
-            <span>Overall Level Progress</span>
-            <span className="text-emerald-500 font-semibold">{levelPercent}%</span>
-          </div>
-          <div className="w-full h-2.5 bg-muted border border-border rounded-full overflow-hidden p-0.5">
-            <div
-              className="h-full bg-primary rounded-full transition-all duration-500"
-              style={{ width: `${Math.max(levelPercent > 0 ? 3 : 0, levelPercent)}%` }}
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:w-[460px] shrink-0">
+            <MetricCard
+              label="Mastered"
+              value={`${levelCompletedCount}/${levelPublishedItems.length}`}
+              tone={levelCompletedCount > 0 ? 'emerald' : 'neutral'}
+              className="!p-3"
             />
+            <MetricCard
+              label="SRS Retained"
+              value={levelTotalSrsMastered}
+              tone="indigo"
+              className="!p-3"
+            />
+            <div className="col-span-2 sm:col-span-1 bg-[var(--surface-subtle)] border border-border rounded-2xl p-3 flex flex-col justify-between space-y-2">
+              <div className="flex justify-between items-center text-[11px] font-mono">
+                <span className="text-muted-foreground uppercase font-semibold">Progress</span>
+                <span className="text-[var(--tone-emerald-fg)] font-bold tabular-nums">{levelPercent}%</span>
+              </div>
+              <div className="w-full h-2 bg-muted border border-border rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-primary rounded-full transition-all duration-500"
+                  style={{ width: `${Math.max(levelPercent > 0 ? 3 : 0, levelPercent)}%` }}
+                />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Search & Filter Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
         {/* Search Input */}
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-muted-foreground absolute left-4 top-3.5" />
+        <div className="relative flex-1 min-w-0">
+          <Search className="w-4 h-4 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
+            aria-label={`Search in ${selectedLevel} lessons, topics, grammar`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search in ${selectedLevel} lessons, topics, grammar...`}
-            className="w-full bg-card border border-border rounded-2xl pl-11 pr-4 py-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary shadow-2xs font-japanese"
+            className="w-full bg-card border border-border rounded-2xl pl-11 pr-10 py-2.5 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary shadow-2xs font-japanese transition-colors"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
-        {/* Filterable '★ Bookmarked / Notes' Chips */}
-        <div className="flex items-center space-x-1.5 p-1 bg-muted border border-border rounded-2xl shadow-2xs shrink-0 font-myanmar overflow-x-auto">
-          <button
-            type="button"
-            onClick={() => setNotesFilter('all')}
-            className={`px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1 shrink-0 ${
-              notesFilter === 'all'
-                ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
-                : 'text-muted-foreground hover:text-foreground hover:bg-card/60'
-            }`}
-          >
-            <span>အားလုံး (All)</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setNotesFilter('bookmarked')}
-            className={`px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
-              notesFilter === 'bookmarked'
-                ? 'bg-amber-500 text-white font-semibold shadow-xs'
-                : 'text-muted-foreground hover:text-foreground hover:bg-card/60'
-            }`}
-          >
-            <Star className={`w-3.5 h-3.5 ${notesFilter === 'bookmarked' ? 'fill-white' : 'text-amber-500'}`} />
-            <span>★ Bookmarked ({bookmarkedCountInLevel})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setNotesFilter('notes')}
-            className={`px-3 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
-              notesFilter === 'notes'
-                ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                : 'text-muted-foreground hover:text-foreground hover:bg-card/60'
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>📝 Notes ({notesCountInLevel})</span>
-          </button>
-        </div>
+        {/* Filterable '★ Bookmarked / Notes' Segmented Control */}
+        <SegmentedControl
+          ariaLabel="Filter lessons by bookmarks or personal notes"
+          variant="primary"
+          size="md"
+          layout="wrap"
+          options={filterOptions}
+          value={notesFilter}
+          onChange={(val) => setNotesFilter(val)}
+          className="font-myanmar shrink-0 py-1.5 max-w-full"
+        />
       </div>
 
-      {/* Lessons List Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredItems.map((item) => {
-          const isPlayable = item.status === 'published';
-          const mastery = masteryRecords[item.id];
-          const isMastered =
-            mastery?.state === 'mastered' ||
-            mastery?.state === 'retained' ||
-            Boolean(mastery?.passedThresholds);
-          const isCurrentFocus = Boolean(currentLessonId && item.id === currentLessonId);
-          const isInProgress = !isMastered && (mastery?.state === 'learning' || mastery?.state === 'familiar');
-
-          // SRS card calculations
-          const lessonCards = cardsByLesson[item.id] || [];
-          const targetCardsCount = item.targetVocabCount * 2 + item.targetKanjiCount;
-          const totalPackCards = Math.max(lessonCards.length, targetCardsCount > 0 ? targetCardsCount : 24);
-
-          let masteredCardsCount = 0;
-          if (lessonCards.length > 0) {
-            masteredCardsCount = lessonCards.filter(
-              (c) => c.state === 'review' || c.repetition >= 1 || c.intervalDays >= 1
-            ).length;
-          }
-
-          let displayMastered = masteredCardsCount;
-          let masteryPercentage = 0;
-
-          if (isMastered) {
-            displayMastered = totalPackCards;
-            masteryPercentage = 100;
-          } else if (lessonCards.length > 0) {
-            displayMastered = Math.min(masteredCardsCount, totalPackCards);
-            masteryPercentage = Math.min(100, Math.round((displayMastered / totalPackCards) * 100));
-          } else if (mastery?.scores?.overall) {
-            masteryPercentage = Math.min(100, Math.round(mastery.scores.overall * 100));
-            displayMastered = Math.round((masteryPercentage / 100) * totalPackCards);
-          } else if (isInProgress) {
-            masteryPercentage = Math.max(12, Math.round((displayMastered / totalPackCards) * 100));
-            displayMastered = Math.max(displayMastered, Math.round((masteryPercentage / 100) * totalPackCards));
-          }
-
-          // Distinct card styling
-          let cardStyle = 'bg-muted/70 border-border text-muted-foreground opacity-60';
-          if (isPlayable) {
-            if (isCurrentFocus) {
-              cardStyle = 'bg-card border-primary ring-2 ring-primary/20 shadow-md';
-            } else if (isMastered) {
-              cardStyle = 'bg-card border-border hover:border-emerald-500/50 shadow-sm';
-            } else if (isInProgress) {
-              cardStyle = 'bg-card border-border hover:border-amber-500/50 shadow-sm';
-            } else {
-              cardStyle = 'bg-card border-border hover:border-border/80 shadow-sm';
-            }
-          }
-
-          return (
-            <div
-              key={item.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => onSelectLesson(item.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectLesson(item.id);
-                }
+      {/* Lessons List Grid or Empty State */}
+      {filteredItems.length === 0 ? (
+        <EmptyStateCard
+          dashed
+          tone="indigo"
+          icon={<Search className="w-6 h-6" />}
+          title={`No ${selectedLevel} lessons match your filters`}
+          description="Try clearing the search query or switching back to All lessons in this JLPT track."
+          action={
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setNotesFilter('all');
               }}
-              aria-label={`Study lesson ${item.number}: ${item.title}`}
-              className={`rounded-2xl border p-5 flex flex-col justify-between transition duration-200 cursor-pointer hover:shadow-md hover:scale-[1.01] active:scale-[0.99] select-none ${cardStyle}`}
+              className="px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition cursor-pointer"
             >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-1.5">
-                    <span className="text-[10px] font-mono text-muted-foreground uppercase font-semibold">
-                      {item.id} • Lesson {item.number}
-                    </span>
-                    {userNotes[item.id]?.bookmarked && (
-                      <span className="text-amber-500 font-bold text-xs" title="Bookmarked lesson">
-                        ★
+              Show all {selectedLevel} lessons
+            </button>
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredItems.map((item) => {
+            const isPlayable = item.status === 'published';
+            const mastery = masteryRecords[item.id];
+            const isMastered =
+              mastery?.state === 'mastered' ||
+              mastery?.state === 'retained' ||
+              Boolean(mastery?.passedThresholds);
+            const isCurrentFocus = Boolean(currentLessonId && item.id === currentLessonId);
+            const isInProgress = !isMastered && (mastery?.state === 'learning' || mastery?.state === 'familiar');
+
+            // SRS card calculations
+            const lessonCards = cardsByLesson[item.id] || [];
+            const targetCardsCount = item.targetVocabCount * 2 + item.targetKanjiCount;
+            const totalPackCards = Math.max(lessonCards.length, targetCardsCount > 0 ? targetCardsCount : 24);
+
+            let masteredCardsCount = 0;
+            if (lessonCards.length > 0) {
+              masteredCardsCount = lessonCards.filter(
+                (c) => c.state === 'review' || c.repetition >= 1 || c.intervalDays >= 1
+              ).length;
+            }
+
+            let displayMastered = masteredCardsCount;
+            let masteryPercentage = 0;
+
+            if (isMastered) {
+              displayMastered = totalPackCards;
+              masteryPercentage = 100;
+            } else if (lessonCards.length > 0) {
+              displayMastered = Math.min(masteredCardsCount, totalPackCards);
+              masteryPercentage = Math.min(100, Math.round((displayMastered / totalPackCards) * 100));
+            } else if (mastery?.scores?.overall) {
+              masteryPercentage = Math.min(100, Math.round(mastery.scores.overall * 100));
+              displayMastered = Math.round((masteryPercentage / 100) * totalPackCards);
+            } else if (isInProgress) {
+              masteryPercentage = Math.max(12, Math.round((displayMastered / totalPackCards) * 100));
+              displayMastered = Math.max(displayMastered, Math.round((masteryPercentage / 100) * totalPackCards));
+            }
+
+            const cardAccent = !isPlayable
+              ? 'none'
+              : isCurrentFocus
+              ? 'indigo'
+              : isMastered
+              ? 'emerald'
+              : isInProgress
+              ? 'amber'
+              : 'none';
+
+            return (
+              <PaperCard
+                key={item.id}
+                variant={isPlayable ? 'default' : 'subtle'}
+                radius="2xl"
+                padding="md"
+                accent={cardAccent}
+                interactive={isPlayable}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelectLesson(item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectLesson(item.id);
+                  }
+                }}
+                aria-label={`Study lesson ${item.number}: ${item.title}`}
+                className={`flex flex-col justify-between select-none ${
+                  isCurrentFocus ? 'border-primary ring-2 ring-primary/20 shadow-md' : ''
+                } ${!isPlayable ? 'opacity-65' : ''}`}
+              >
+                <div className="space-y-3">
+                  {/* Top Identifier & Bookmark/Notes Indicators */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-[11px] font-mono text-muted-foreground uppercase font-semibold truncate">
+                        {item.id} • Lesson {item.number}
                       </span>
-                    )}
-                    {userNotes[item.id]?.notes?.trim() && (
-                      <span className="text-[10px] text-primary bg-primary/10 border border-primary/20 px-1 rounded font-mono" title="Has personal notes">
-                        📝
-                      </span>
+                      {userNotes[item.id]?.bookmarked && (
+                        <span className="text-[var(--tone-amber-fg)] font-bold text-xs shrink-0" title="Bookmarked lesson">
+                          ★
+                        </span>
+                      )}
+                      {userNotes[item.id]?.notes?.trim() && (
+                        <span
+                          className="text-[10px] text-[var(--tone-indigo-fg)] bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] px-1 rounded font-mono shrink-0"
+                          title="Has personal notes"
+                        >
+                          📝
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Learning State Badge */}
+                    {!isPlayable ? (
+                      <StatusBadge tone="neutral" size="xs" icon={<Lock className="w-2.5 h-2.5" />}>
+                        Locked
+                      </StatusBadge>
+                    ) : isMastered ? (
+                      <StatusBadge tone="emerald" size="xs" icon={<CheckCircle className="w-3 h-3" />}>
+                        Completed
+                      </StatusBadge>
+                    ) : isCurrentFocus ? (
+                      <StatusBadge tone="indigo" size="xs" icon={<Sparkles className="w-3 h-3" />}>
+                        Current Focus
+                      </StatusBadge>
+                    ) : isInProgress ? (
+                      <StatusBadge tone="amber" size="xs">
+                        In Progress
+                      </StatusBadge>
+                    ) : (
+                      <StatusBadge tone="neutral" size="xs">
+                        Ready
+                      </StatusBadge>
                     )}
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
+
+                  {/* Authoring & Verification Provenance Badges */}
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     {getAuthoringOriginBadge(item.authoringOrigin)}
                     {getVerificationStatusBadge(item.verificationStatus)}
-
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                        item.status === 'published'
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-muted text-muted-foreground border border-border'
-                      }`}
+                    <StatusBadge
+                      tone={item.status === 'published' ? 'emerald' : 'neutral'}
+                      size="xs"
                     >
                       {item.status === 'published' ? 'Published' : 'Planned'}
-                    </span>
+                    </StatusBadge>
+                  </div>
 
-                    {/* Status Badges: Completed, Current Focus, In Progress, Ready, Locked */}
-                    {!isPlayable ? (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border flex items-center gap-1">
-                        <Lock className="w-2.5 h-2.5 text-muted-foreground" />
-                        Locked
-                      </span>
-                    ) : isMastered ? (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold flex items-center gap-1">
-                        <CheckCircle className="w-3 h-3 text-emerald-600" />
-                        Completed
-                      </span>
-                    ) : isCurrentFocus ? (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold flex items-center gap-1 shadow-2xs">
-                        <Sparkles className="w-3 h-3 text-primary" />
-                        Current Focus
-                      </span>
-                    ) : isInProgress ? (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold flex items-center gap-1">
-                        In Progress
-                      </span>
-                    ) : (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border font-semibold">
-                        Ready
-                      </span>
-                    )}
+                  {/* Title & Grammar Topics */}
+                  <div className="space-y-1.5">
+                    <h3 className={`text-sm sm:text-base font-bold leading-snug ${isPlayable ? 'text-foreground' : 'text-muted-foreground'}`}>
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed font-japanese">
+                      {item.grammarTopics.join(' • ')}
+                    </p>
+                  </div>
+
+                  {/* Target Counts */}
+                  <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono">
+                    <span>Target Kanji: {item.targetKanjiCount}</span>
+                    <span aria-hidden="true">•</span>
+                    <span>Target Vocab: {item.targetVocabCount}</span>
+                  </div>
+
+                  {/* Visual Progress Bar & Mastery Percentage */}
+                  <div className="pt-2.5 pb-0.5 space-y-1.5 border-t border-border">
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-1.5 text-muted-foreground font-medium">
+                        <Layers className="w-3.5 h-3.5 text-muted-foreground" />
+                        <span>SRS Mastery</span>
+                      </div>
+                      <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                        <span
+                          className={
+                            isMastered
+                              ? 'text-[var(--tone-emerald-fg)] font-bold'
+                              : isCurrentFocus
+                              ? 'text-[var(--tone-indigo-fg)] font-semibold'
+                              : isInProgress
+                              ? 'text-[var(--tone-amber-fg)] font-semibold'
+                              : 'text-muted-foreground'
+                          }
+                        >
+                          {isPlayable ? `${displayMastered} / ${totalPackCards} cards` : `${totalPackCards} cards planned`}
+                        </span>
+                        <StatusBadge
+                          tone={
+                            isMastered
+                              ? 'emerald'
+                              : isCurrentFocus
+                              ? 'indigo'
+                              : isInProgress
+                              ? 'amber'
+                              : 'neutral'
+                          }
+                          size="xs"
+                          className="font-bold font-mono tabular-nums"
+                        >
+                          {masteryPercentage}%
+                        </StatusBadge>
+                      </div>
+                    </div>
+
+                    {/* Progress Bar Track */}
+                    <div
+                      role="progressbar"
+                      aria-valuenow={masteryPercentage}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${item.title} SRS mastery: ${masteryPercentage}%`}
+                      className="w-full h-2 bg-muted border border-border rounded-full overflow-hidden"
+                    >
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          isMastered
+                            ? 'bg-success'
+                            : isCurrentFocus
+                            ? 'bg-primary'
+                            : isInProgress
+                            ? 'bg-warning'
+                            : masteryPercentage > 0
+                            ? 'bg-muted-foreground'
+                            : 'bg-transparent'
+                        }`}
+                        style={{ width: `${Math.max(masteryPercentage > 0 ? 3 : 0, masteryPercentage)}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
 
-                <h3 className={`text-sm font-semibold leading-snug ${isPlayable ? 'text-foreground' : 'text-muted-foreground'}`}>
-                  {item.title}
-                </h3>
-
-                <p className="text-[11px] text-muted-foreground">
-                  {item.grammarTopics.join(' • ')}
-                </p>
-
-                <div className="flex items-center space-x-3 text-[10px] text-muted-foreground pt-0.5">
-                  <span>Target Kanji: {item.targetKanjiCount}</span>
-                  <span>•</span>
-                  <span>Target Vocab: {item.targetVocabCount}</span>
-                </div>
-
-                {/* Visual Progress Bar & Mastery Percentage */}
-                <div className="pt-2 pb-0.5 space-y-1.5 border-t border-border">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5 text-muted-foreground font-medium">
-                      <Layers className="w-3 h-3 text-muted-foreground" />
-                      <span>SRS Mastery</span>
-                    </div>
-                    <div className="flex items-center gap-2 font-mono text-[11px]">
-                      <span
-                        className={
-                          isMastered
-                            ? 'text-emerald-500 font-bold'
-                            : isCurrentFocus
-                            ? 'text-primary font-medium'
-                            : isInProgress
-                            ? 'text-amber-500 font-medium'
-                            : 'text-muted-foreground'
-                        }
-                      >
-                        {isPlayable ? `${displayMastered} / ${totalPackCards} cards` : `${totalPackCards} cards planned`}
-                      </span>
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                          isMastered
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : isCurrentFocus
-                            ? 'bg-primary/10 text-primary border border-primary/20'
-                            : isInProgress
-                            ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                            : 'bg-muted text-muted-foreground border border-border'
+                {/* Footer Row & CTA */}
+                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between gap-2">
+                  {isPlayable ? (
+                    <>
+                      <div className="text-xs font-medium min-w-0 truncate">
+                        {isMastered ? (
+                          <span className="text-[var(--tone-emerald-fg)] flex items-center gap-1.5 text-[11px] font-semibold">
+                            <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>Mastered (100%)</span>
+                          </span>
+                        ) : isCurrentFocus ? (
+                          <span className="text-[var(--tone-indigo-fg)] flex items-center gap-1.5 text-[11px] font-semibold">
+                            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                            <span>Current Focus • {masteryPercentage}%</span>
+                          </span>
+                        ) : isInProgress ? (
+                          <span className="text-[var(--tone-amber-fg)] text-[11px] font-semibold">
+                            In Progress • {masteryPercentage}%
+                          </span>
+                        ) : (
+                          <span className="text-muted-foreground text-[11px]">Ready to start • 0%</span>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectLesson(item.id);
+                        }}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition shadow-2xs cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                          isCurrentFocus
+                            ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
+                            : isMastered
+                            ? 'bg-card hover:bg-muted text-foreground border border-border'
+                            : 'bg-primary hover:bg-primary/90 text-primary-foreground'
                         }`}
                       >
-                        {masteryPercentage}%
-                      </span>
+                        {isMastered ? (
+                          <>
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            <span>Review</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <span>{isCurrentFocus ? 'Study Now' : 'Study'}</span>
+                          </>
+                        )}
+                      </button>
+                    </>
+                  ) : (
+                    <div className="w-full flex items-center justify-between text-[11px] text-muted-foreground">
+                      <span className="italic">Outline only — content not yet available</span>
+                      <Lock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                     </div>
-                  </div>
-
-                  {/* Progress Bar Track */}
-                  <div
-                    role="progressbar"
-                    aria-valuenow={masteryPercentage}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={`${item.title} SRS mastery: ${masteryPercentage}%`}
-                    className="w-full h-2 bg-muted border border-border rounded-full overflow-hidden p-0.5"
-                  >
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        isMastered
-                          ? 'bg-emerald-600'
-                          : isCurrentFocus
-                          ? 'bg-primary'
-                          : isInProgress
-                          ? 'bg-amber-500'
-                          : masteryPercentage > 0
-                          ? 'bg-muted-foreground'
-                          : 'bg-muted'
-                      }`}
-                      style={{ width: `${Math.max(masteryPercentage > 0 ? 3 : 0, masteryPercentage)}%` }}
-                    />
-                  </div>
+                  )}
                 </div>
-              </div>
-
-              <div className="mt-3.5 pt-3 border-t border-border flex items-center justify-between">
-                {isPlayable ? (
-                  <>
-                    <div className="text-xs font-medium">
-                      {isMastered ? (
-                        <span className="text-emerald-500 flex items-center gap-1.5 text-[11px] font-semibold">
-                          <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-                          <span>Mastered (100%)</span>
-                        </span>
-                      ) : isCurrentFocus ? (
-                        <span className="text-primary flex items-center gap-1.5 text-[11px] font-semibold">
-                          <Sparkles className="w-3.5 h-3.5 text-primary" />
-                          <span>Current Focus • {masteryPercentage}%</span>
-                        </span>
-                      ) : isInProgress ? (
-                        <span className="text-amber-500 text-[11px] font-medium">
-                          In Progress • {masteryPercentage}%
-                        </span>
-                      ) : (
-                        <span className="text-muted-foreground text-[11px]">Ready to start • 0%</span>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectLesson(item.id);
-                      }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1 transition shadow-xs cursor-pointer ${
-                        isCurrentFocus
-                          ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
-                          : isMastered
-                          ? 'bg-card hover:bg-muted text-foreground border border-border'
-                          : 'bg-primary hover:bg-primary/90 text-primary-foreground'
-                      }`}
-                    >
-                      {isMastered ? (
-                        <>
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>Review</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="w-3.5 h-3.5 fill-white" />
-                          <span>{isCurrentFocus ? 'Study Now' : 'Study'}</span>
-                        </>
-                      )}
-                    </button>
-                  </>
-                ) : (
-                  <div className="w-full flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="italic">Outline only — content not yet available</span>
-                    <Lock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                  </div>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
+              </PaperCard>
+            );
+          })}
+        </div>
+      )}
+    </PageContainer>
   );
 };

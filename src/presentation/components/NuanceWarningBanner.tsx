@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface NuanceWarningBannerProps {
   enteredSynonym: string;
@@ -36,30 +37,32 @@ export const NuanceWarningBanner: React.FC<NuanceWarningBannerProps> = ({
         x: [-5, 5, -4, 4, -2, 2, 0],
       }}
       transition={{ duration: 0.38, ease: 'easeOut' }}
-      className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-900 shadow-sm flex items-start space-x-3.5 max-w-lg mx-auto select-none"
+      className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-4 text-[var(--tone-amber-fg)] shadow-2xs flex flex-col sm:flex-row items-start gap-3 max-w-lg mx-auto select-none"
     >
       {/* Amber Warning Icon */}
-      <div className="w-8 h-8 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-        <AlertTriangle className="w-4 h-4 text-amber-600" />
+      <div className="w-8 h-8 rounded-xl bg-card border border-[var(--tone-amber-border)] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+        <AlertTriangle className="w-4 h-4 text-[var(--tone-amber-fg)]" />
       </div>
 
       <div className="space-y-1.5 min-w-0 flex-1 text-left">
-        <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-          <span className="font-bold text-xs text-amber-900 font-myanmar tracking-wider">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-bold text-xs text-[var(--tone-amber-fg)] font-myanmar tracking-wider leading-relaxed">
             သဒ္ဒါအသုံးအနှုန်း ခွဲခြားခြင်း
           </span>
-          <span className="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[9px] font-myanmar text-amber-800 font-semibold shadow-xs">
+          <StatusBadge tone="amber" size="xs" className="font-myanmar font-semibold">
             အမှတ်မလျှော့ပါ
-          </span>
+          </StatusBadge>
         </div>
 
-        <p className="text-xs text-foreground font-japanese leading-relaxed">
+        <p className="text-xs text-foreground font-japanese leading-relaxed break-words">
           <span className="line-through text-muted-foreground mr-1.5 font-mono">{enteredSynonym}</span>
-          <span className="text-amber-800 font-bold">{nuanceMessageMy || nuanceMessage}</span>
+          <span className="text-[var(--tone-amber-fg)] font-bold font-myanmar leading-relaxed py-0.5">
+            {nuanceMessageMy || nuanceMessage}
+          </span>
         </p>
 
         {nuanceMessageMy && nuanceMessage && (
-          <p className="text-[11px] text-muted-foreground leading-normal font-sans">
+          <p className="text-[11px] text-muted-foreground leading-relaxed font-sans">
             {nuanceMessage}
           </p>
         )}
@@ -73,8 +76,9 @@ export const NuanceWarningBanner: React.FC<NuanceWarningBannerProps> = ({
 
       {/* Try Again CTA */}
       <button
+        type="button"
         onClick={onRetry}
-        className="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300 text-xs font-myanmar font-semibold transition active:scale-95 shrink-0 flex items-center space-x-1 cursor-pointer self-center"
+        className="px-3 py-1.5 rounded-xl bg-card hover:bg-muted text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)] text-xs font-myanmar font-semibold transition active:scale-95 shrink-0 flex items-center gap-1.5 cursor-pointer self-end sm:self-center shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <RefreshCw className="w-3 h-3" />
         <span>ပြန်လည်ကြိုးစားရန်</span>

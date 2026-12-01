@@ -50,6 +50,15 @@ import {
   AIReportData,
 } from '../../domain/ai-learning/learning-reports';
 import { ContentLoader } from '../../data/content/content-loader';
+import { Button } from '../components/ui/Button';
+import { EmptyStateCard } from '../components/ui/EmptyStateCard';
+import { MetricCard } from '../components/ui/MetricCard';
+import { ModalShell } from '../components/ui/ModalShell';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { ProgressBar } from '../components/ui/ProgressBar';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { StatusBadge } from '../components/ui/StatusBadge';
 
 interface MyLearningDashboardProps {
   profile?: UserProfile | null;
@@ -216,22 +225,31 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
 
   const currentExercise = exercises[currentExIdx];
 
+  const planPercent = studyPlan
+    ? Math.min(100, Math.round((studyPlan.completedMinutes / Math.max(1, studyPlan.totalPlannedMinutes)) * 100))
+    : 0;
+
   return (
-    <div className="max-w-6xl mx-auto w-full p-4 sm:p-6 space-y-6 pb-28 text-foreground">
+    <PageContainer size="wide" spacing="compact" className="space-y-6 pb-28 text-foreground">
       {/* 1. Header Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card border border-border p-4 sm:p-5 rounded-2xl shadow-xs">
+      <PaperCard
+        variant="default"
+        padding="md"
+        radius="2xl"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-base sm:text-lg font-bold flex items-center gap-2">
+            <h1 className="text-base sm:text-lg font-bold flex items-center flex-wrap gap-2">
               <span>My Learning Dashboard</span>
               <span className="text-xs font-normal text-muted-foreground font-myanmar">
                 (AI ကိုယ်ပိုင် လေ့လာမှု ဆန်းစစ်ချက်)
               </span>
             </h1>
-            <p className="text-xs text-muted-foreground font-myanmar">
+            <p className="text-xs text-muted-foreground font-myanmar leading-relaxed py-0.5">
               လက်ရှိ လေ့လာမှုမှတ်တမ်းများနှင့် အားနည်းချက်များကို အခြေခံ၍ သီးသန့် အကြံပြုချက်များ
             </p>
           </div>
@@ -239,14 +257,15 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
 
         {/* Level Switcher & Consent */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center rounded-lg bg-muted p-0.5">
+          <div className="flex items-center rounded-xl bg-[var(--surface-subtle)] border border-border p-0.5">
             {(['N5', 'N4', 'N3', 'N2'] as const).map((lvl) => (
               <button
                 key={lvl}
+                type="button"
                 onClick={() => setLevel(lvl)}
-                className={`px-3 py-1 text-xs font-bold rounded-md transition cursor-pointer ${
+                className={`px-3 py-1 text-xs font-bold rounded-lg transition cursor-pointer ${
                   level === lvl
-                    ? 'bg-card text-indigo-600 dark:text-indigo-400 shadow-xs'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -255,97 +274,84 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
             ))}
           </div>
 
-          <button
+          <Button
             type="button"
+            variant={hasConsent ? 'tint-emerald' : 'secondary'}
+            size="xs"
             onClick={handleToggleConsent}
-            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
-              hasConsent
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200'
-                : 'bg-muted text-muted-foreground border-border'
-            }`}
+            leftIcon={
+              hasConsent ? (
+                <ShieldCheck className="w-3.5 h-3.5" />
+              ) : (
+                <ShieldOff className="w-3.5 h-3.5 text-muted-foreground" />
+              )
+            }
             title="Toggle sending compact learning context to AI"
           >
-            {hasConsent ? (
-              <>
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>AI Personalization: ON</span>
-              </>
-            ) : (
-              <>
-                <ShieldOff className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>AI Personalization: OFF</span>
-              </>
-            )}
-          </button>
+            {hasConsent ? 'AI Personalization: ON' : 'AI Personalization: OFF'}
+          </Button>
         </div>
-      </div>
+      </PaperCard>
 
       {isLoading ? (
         <div className="p-12 text-center text-sm text-muted-foreground flex items-center justify-center space-x-2">
           <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-          <span>ဆန်းစစ်ချက်များကို တွက်ချက်နေပါသည်...</span>
+          <span className="font-myanmar">ဆန်းစစ်ချက်များကို တွက်ချက်နေပါသည်...</span>
         </div>
       ) : diagnostic ? (
         <>
           {/* 2. Overview Metrics Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <div className="p-4 rounded-xl bg-card border border-border shadow-xs">
-              <span className="text-xs text-muted-foreground font-medium block">Total Items Analyzed</span>
-              <span className="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-1 block">
-                {diagnostic.totalItemsTracked}
-              </span>
-              <span className="text-[10px] text-muted-foreground font-myanmar">ကတ်များနှင့် စစ်ဆေးချက်များ</span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-card border border-border shadow-xs">
-              <span className="text-xs text-muted-foreground font-medium block">Confirmed Weaknesses</span>
-              <span className="text-2xl font-bold font-mono text-rose-600 mt-1 block">
-                {diagnostic.confirmedWeaknesses.length}
-              </span>
-              <span className="text-[10px] text-muted-foreground font-myanmar">အမှန်တကယ် အားနည်းချက်</span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-card border border-border shadow-xs">
-              <span className="text-xs text-muted-foreground font-medium block">Strong Skills</span>
-              <span className="text-2xl font-bold font-mono text-emerald-600 mt-1 block">
-                {diagnostic.strongSkills.length}
-              </span>
-              <span className="text-[10px] text-muted-foreground font-myanmar">ကျွမ်းကျင်သော ကဏ္ဍများ</span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-card border border-border shadow-xs">
-              <span className="text-xs text-muted-foreground font-medium block">Needs More Practice</span>
-              <span className="text-2xl font-bold font-mono text-amber-600 mt-1 block">
-                {diagnostic.insufficientDataSkills.length}
-              </span>
-              <span className="text-[10px] text-muted-foreground font-myanmar">အချက်အလက် မလုံလောက်သေး</span>
-            </div>
+            <MetricCard
+              label="Total Items Analyzed"
+              value={diagnostic.totalItemsTracked}
+              hint="ကတ်များနှင့် စစ်ဆေးချက်များ"
+              tone="indigo"
+              accentTop
+            />
+            <MetricCard
+              label="Confirmed Weaknesses"
+              value={diagnostic.confirmedWeaknesses.length}
+              hint="အမှန်တကယ် အားနည်းချက်"
+              tone="rose"
+              accentTop
+            />
+            <MetricCard
+              label="Strong Skills"
+              value={diagnostic.strongSkills.length}
+              hint="ကျွမ်းကျင်သော ကဏ္ဍများ"
+              tone="emerald"
+              accentTop
+            />
+            <MetricCard
+              label="Needs More Practice"
+              value={diagnostic.insufficientDataSkills.length}
+              hint="အချက်အလက် မလုံလောက်သေး"
+              tone="amber"
+              accentTop
+            />
           </div>
 
           {/* 3. Skill Diagnosis Details */}
-          <div className="bg-card border border-border rounded-2xl p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-bold flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4 text-amber-500" />
-                  <span>Skill-by-Skill Weakness Diagnosis</span>
-                </h2>
-                <p className="text-[11px] text-muted-foreground font-myanmar">
-                  ကဏ္ဍတစ်ခုချင်းစီ၏ တိကျသော စစ်ဆေးတွေ့ရှိချက်များ
-                </p>
-              </div>
+          <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
+            <SectionHeader
+              title="Skill-by-Skill Weakness Diagnosis"
+              subtitle="ကဏ္ဍတစ်ခုချင်းစီ၏ တိကျသော စစ်ဆေးတွေ့ရှိချက်များ"
+              icon={<AlertTriangle className="w-4 h-4 text-[var(--tone-amber-fg)]" />}
+              actions={
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  onClick={handleLaunchExercises}
+                  leftIcon={<Play className="w-3.5 h-3.5" />}
+                >
+                  Start Targeted Practice
+                </Button>
+              }
+            />
 
-              <button
-                type="button"
-                onClick={handleLaunchExercises}
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer active:scale-95"
-              >
-                <Play className="w-3.5 h-3.5" />
-                <span>Start Targeted Practice</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
               {[
                 ...diagnostic.confirmedWeaknesses,
                 ...diagnostic.possibleWeaknesses,
@@ -353,16 +359,18 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
               ].map((finding, idx) => {
                 const isConfirmed = finding.classification === 'Confirmed Weakness';
                 const isPossible = finding.classification === 'Possible Weakness';
-                const isDataNeeded = finding.classification === 'Insufficient Data';
 
                 return (
-                  <div
+                  <PaperCard
                     key={idx}
-                    className="p-3.5 rounded-xl border border-border bg-muted/40 space-y-2"
+                    variant="subtle"
+                    padding="sm"
+                    radius="xl"
+                    className="space-y-2"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center space-x-2">
-                        <span className="text-xs font-bold uppercase tracking-wider">
+                        <span className="text-xs font-bold uppercase tracking-wider text-foreground">
                           {finding.skill}
                         </span>
                         {finding.accuracy !== null && (
@@ -372,76 +380,58 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                         )}
                       </div>
 
-                      <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
-                          isConfirmed
-                            ? 'bg-rose-50 text-rose-700 border-rose-200'
-                            : isPossible
-                            ? 'bg-amber-50 text-amber-700 border-amber-200'
-                            : 'bg-muted text-muted-foreground border-border'
-                        }`}
+                      <StatusBadge
+                        tone={isConfirmed ? 'rose' : isPossible ? 'amber' : 'neutral'}
+                        size="xs"
+                        className="font-semibold"
                       >
                         {finding.classification}
-                      </span>
+                      </StatusBadge>
                     </div>
 
                     <p className="text-xs text-muted-foreground leading-snug">
                       {finding.evidence}
                     </p>
 
-                    <div className="text-[11px] text-indigo-700 dark:text-indigo-400 font-medium">
+                    <div className="text-[11px] text-[var(--tone-indigo-fg)] font-medium">
                       Action: {finding.recommendedAction}
                     </div>
-                  </div>
+                  </PaperCard>
                 );
               })}
             </div>
-          </div>
+          </PaperCard>
 
           {/* 4. Personalized Daily Study Plan */}
           {studyPlan && (
-            <div className="bg-card border border-border rounded-2xl p-5 shadow-xs space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-sm font-bold flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-indigo-600" />
-                    <span>Personal Daily Study Plan</span>
-                  </h2>
-                  <p className="text-[11px] text-muted-foreground font-myanmar">
-                    ယနေ့အတွက် အချိန်နှင့် အားနည်းချက်ကို ညှိနှိုင်းထားသော လေ့လာမှု အစီအစဉ်
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleRegeneratePlan}
-                  className="flex items-center space-x-1 text-xs text-muted-foreground hover:text-indigo-600 transition cursor-pointer"
-                  title="Recalculate plan"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Refresh Plan</span>
-                </button>
-              </div>
+            <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
+              <SectionHeader
+                title="Personal Daily Study Plan"
+                subtitle="ယနေ့အတွက် အချိန်နှင့် အားနည်းချက်ကို ညှိနှိုင်းထားသော လေ့လာမှု အစီအစဉ်"
+                icon={<Calendar className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
+                actions={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="xs"
+                    onClick={handleRegeneratePlan}
+                    leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+                    title="Recalculate plan"
+                  >
+                    Refresh Plan
+                  </Button>
+                }
+              />
 
               {/* Progress Bar */}
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs text-muted-foreground font-mono">
-                  <span>
-                    Completed: {studyPlan.completedMinutes} / {studyPlan.totalPlannedMinutes} mins
-                  </span>
-                  <span>
-                    {Math.round((studyPlan.completedMinutes / Math.max(1, studyPlan.totalPlannedMinutes)) * 100)}%
-                  </span>
-                </div>
-                <div className="w-full bg-muted h-2 rounded-full overflow-hidden">
-                  <div
-                    className="bg-indigo-600 h-full transition-all duration-300"
-                    style={{
-                      width: `${Math.min(100, Math.round((studyPlan.completedMinutes / Math.max(1, studyPlan.totalPlannedMinutes)) * 100))}%`,
-                    }}
-                  />
-                </div>
-              </div>
+              <ProgressBar
+                value={planPercent}
+                max={100}
+                tone="indigo"
+                size="sm"
+                label={`Completed: ${studyPlan.completedMinutes} / ${studyPlan.totalPlannedMinutes} mins`}
+                showValue
+              />
 
               {/* Activities List */}
               <div className="space-y-2 pt-1">
@@ -450,10 +440,10 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                     key={act.id}
                     className={`flex items-center justify-between p-3 rounded-xl border transition ${
                       act.completed
-                        ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 opacity-80'
+                        ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] opacity-85'
                         : act.skipped
-                        ? 'bg-muted/50 border-border opacity-50 line-through'
-                        : 'bg-muted/40 border-border'
+                        ? 'bg-[var(--surface-subtle)] border-border opacity-50 line-through'
+                        : 'bg-[var(--surface-subtle)] border-border'
                     }`}
                   >
                     <div className="flex items-center space-x-3 min-w-0 flex-1">
@@ -466,66 +456,64 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center space-x-2">
                           <p className="text-xs font-semibold truncate">{act.title}</p>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-muted text-muted-foreground">
+                          <StatusBadge tone="neutral" size="xs" className="font-mono">
                             {act.estimatedMinutes}m
-                          </span>
+                          </StatusBadge>
                         </div>
-                        <p className="text-[11px] text-muted-foreground font-myanmar truncate">
+                        <p className="text-[11px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
                           {act.titleMy}
                         </p>
                       </div>
                     </div>
 
                     {!act.completed && !act.skipped && (
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="xs"
                         onClick={() => handleSkipActivity(act.id)}
-                        className="text-[10px] text-muted-foreground hover:text-muted-foreground px-2 py-1 cursor-pointer"
                       >
                         Skip
-                      </button>
+                      </Button>
                     )}
                   </div>
                 ))}
               </div>
-            </div>
+            </PaperCard>
           )}
 
           {/* 5. Smart Lesson Recommendations */}
-          <div className="bg-card border border-border rounded-2xl p-5 shadow-xs space-y-4">
-            <div>
-              <h2 className="text-sm font-bold flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-indigo-600" />
-                <span>Smart Lesson Recommendations</span>
-              </h2>
-              <p className="text-[11px] text-muted-foreground font-myanmar">
-                သင်၏ အားနည်းချက်များကို ဦးတည်၍ ဆက်လက်လေ့လာသင့်သော သင်ခန်းစာများ
-              </p>
-            </div>
+          <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
+            <SectionHeader
+              title="Smart Lesson Recommendations"
+              subtitle="သင်၏ အားနည်းချက်များကို ဦးတည်၍ ဆက်လက်လေ့လာသင့်သော သင်ခန်းစာများ"
+              icon={<BookOpen className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {recommendations.map((rec) => (
-                <div
+                <PaperCard
                   key={rec.lessonId}
-                  className="p-3.5 rounded-xl border border-border bg-muted/40 flex flex-col justify-between space-y-2"
+                  variant="subtle"
+                  padding="sm"
+                  radius="xl"
+                  className="flex flex-col justify-between space-y-2"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[var(--tone-indigo-fg)]">
                         {rec.level} {rec.lessonId.toUpperCase()}
                       </span>
-                      <span
-                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                          rec.priority === 'high'
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-indigo-100 text-indigo-800'
-                        }`}
+                      <StatusBadge
+                        tone={rec.priority === 'high' ? 'rose' : 'indigo'}
+                        size="xs"
+                        className="font-semibold"
                       >
                         {rec.priority.toUpperCase()} PRIORITY
-                      </span>
+                      </StatusBadge>
                     </div>
-                    <p className="text-xs font-semibold mt-1">{rec.title}</p>
-                    <p className="text-[11px] text-muted-foreground font-myanmar mt-0.5">
+                    <p className="text-xs font-semibold mt-1 text-foreground">{rec.title}</p>
+                    <p className="text-[11px] text-muted-foreground font-myanmar mt-0.5 leading-relaxed py-0.5">
                       {rec.reason.my}
                     </p>
                   </div>
@@ -533,92 +521,128 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenLesson && onOpenLesson(rec.lessonId)}
-                    className="flex items-center justify-between w-full pt-2 text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-semibold cursor-pointer"
+                    className="flex items-center justify-between w-full pt-2 text-xs text-[var(--tone-indigo-fg)] hover:underline font-semibold cursor-pointer"
                   >
                     <span>Start Lesson</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                </div>
+                </PaperCard>
               ))}
             </div>
-          </div>
+          </PaperCard>
 
           {/* 6. AI Reports & Diagnosis Persistence */}
-          <div className="bg-card border border-border rounded-2xl p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-sm font-bold flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-indigo-600" />
-                  <span>Saved AI Learning Reports</span>
-                </h2>
-                <p className="text-[11px] text-muted-foreground font-myanmar">
-                  မှတ်တမ်းတင်ထားသော ဆန်းစစ်ချက် အစီရင်ခံစာများ
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleSaveReport}
-                className="px-3 py-1.5 rounded-xl bg-muted hover:bg-indigo-50 hover:text-indigo-600 text-xs font-semibold transition cursor-pointer"
-              >
-                + Save Current Diagnosis
-              </button>
-            </div>
+          <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
+            <SectionHeader
+              title="Saved AI Learning Reports"
+              subtitle="မှတ်တမ်းတင်ထားသော ဆန်းစစ်ချက် အစီရင်ခံစာများ"
+              icon={<FileText className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
+              actions={
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="xs"
+                  onClick={handleSaveReport}
+                >
+                  + Save Current Diagnosis
+                </Button>
+              }
+            />
 
             {reports.length === 0 ? (
-              <div className="p-6 text-center text-xs text-muted-foreground font-myanmar">
-                သိမ်းဆည်းထားသော အစီရင်ခံစာ မရှိသေးပါ
-              </div>
+              <EmptyStateCard
+                icon={<FileText className="w-5 h-5" />}
+                title="သိမ်းဆည်းထားသော အစီရင်ခံစာ မရှိသေးပါ"
+                description="Save your current diagnostic snapshot to track progress across N5–N2 reviews."
+              />
             ) : (
               <div className="space-y-2">
                 {reports.map((rep) => (
                   <div
                     key={rep.id}
-                    className="p-3 rounded-xl border border-border flex items-center justify-between text-xs"
+                    className="p-3 rounded-xl border border-border bg-[var(--surface-subtle)] flex items-center justify-between text-xs"
                   >
                     <div>
-                      <p className="font-semibold">{rep.title}</p>
+                      <p className="font-semibold text-foreground">{rep.title}</p>
                       <p className="text-[10px] text-muted-foreground font-mono mt-0.5">
                         {new Date(rep.createdAt).toLocaleString()}
                       </p>
                     </div>
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="xs"
                       onClick={() => handleDeleteReport(rep.id)}
-                      className="p-1 hover:text-rose-600 transition cursor-pointer text-muted-foreground"
+                      className="hover:text-[var(--tone-rose-fg)]"
                       title="Delete Report"
+                      aria-label="Delete Report"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    </Button>
                   </div>
                 ))}
               </div>
             )}
-          </div>
+          </PaperCard>
         </>
       ) : null}
 
       {/* Targeted Exercise Modal */}
-      {isExerciseModalOpen && currentExercise && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-card rounded-2xl border border-border max-w-lg w-full p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <div>
-                <span className="text-[10px] uppercase font-mono font-bold text-indigo-600 block">
-                  Question {currentExIdx + 1} of {exercises.length}
-                </span>
-                <h3 className="text-sm font-bold">{currentExercise.prompt}</h3>
-              </div>
-              <button
+      <ModalShell
+        isOpen={Boolean(isExerciseModalOpen && currentExercise)}
+        onClose={() => setIsExerciseModalOpen(false)}
+        size="md"
+        title={currentExercise?.prompt}
+        subtitle={
+          exercises.length > 0 ? `Question ${currentExIdx + 1} of ${exercises.length}` : undefined
+        }
+        footer={
+          <div className="flex items-center justify-between">
+            {!showExplanation ? (
+              <Button
                 type="button"
-                onClick={() => setIsExerciseModalOpen(false)}
-                className="text-muted-foreground hover:text-muted-foreground text-xs cursor-pointer"
+                variant="tint-amber"
+                size="xs"
+                onClick={() => setShowHint(true)}
               >
-                Close ✕
-              </button>
-            </div>
+                Show Hint
+              </Button>
+            ) : (
+              <div />
+            )}
 
-            <div className="p-3 bg-muted/50 rounded-xl text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans">
+            {showExplanation && currentExIdx < exercises.length - 1 && (
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  setCurrentExIdx((prev) => prev + 1);
+                  setSelectedAnswer(null);
+                  setShowExplanation(false);
+                  setShowHint(false);
+                }}
+              >
+                Next Question →
+              </Button>
+            )}
+
+            {showExplanation && currentExIdx >= exercises.length - 1 && (
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                onClick={() => setIsExerciseModalOpen(false)}
+              >
+                Finish Practice ✓
+              </Button>
+            )}
+          </div>
+        }
+      >
+        {currentExercise && (
+          <div className="space-y-4">
+            <div className="p-3 bg-[var(--surface-subtle)] border border-border rounded-xl text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans text-foreground">
               {currentExercise.question}
             </div>
 
@@ -635,11 +659,11 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                   className={`w-full text-left p-2.5 rounded-xl text-xs border transition cursor-pointer ${
                     showExplanation
                       ? choice === currentExercise.answer
-                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                        ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold'
                         : selectedAnswer === choice
-                        ? 'bg-rose-50 border-rose-300 text-rose-900'
+                        ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
                         : 'border-border opacity-60'
-                      : 'border-border hover:bg-indigo-50 dark:hover:bg-indigo-950/40'
+                      : 'border-border bg-card hover:bg-[var(--tone-indigo-bg)]'
                   }`}
                 >
                   {choice}
@@ -649,14 +673,14 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
 
             {/* Hint & Explanation */}
             {showHint && !showExplanation && (
-              <div className="p-2.5 bg-amber-50 rounded-lg text-xs text-amber-800">
+              <div className="p-2.5 bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-xl text-xs text-[var(--tone-amber-fg)]">
                 Hint: {currentExercise.hintMy || currentExercise.hint}
               </div>
             )}
 
             {showExplanation && (
-              <div className="p-3 bg-indigo-50 dark:bg-indigo-950/60 rounded-xl text-xs space-y-1">
-                <span className="font-bold text-indigo-900 dark:text-indigo-200 block">
+              <div className="p-3 bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] rounded-xl text-xs space-y-1">
+                <span className="font-bold text-[var(--tone-indigo-fg)] block">
                   {selectedAnswer === currentExercise.answer ? '✓ Correct!' : '✗ Incorrect'}
                 </span>
                 <p className="text-foreground">
@@ -664,48 +688,9 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                 </p>
               </div>
             )}
-
-            <div className="flex items-center justify-between pt-2">
-              {!showExplanation ? (
-                <button
-                  type="button"
-                  onClick={() => setShowHint(true)}
-                  className="text-xs text-amber-600 hover:underline cursor-pointer"
-                >
-                  Show Hint
-                </button>
-              ) : (
-                <div />
-              )}
-
-              {showExplanation && currentExIdx < exercises.length - 1 && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCurrentExIdx((prev) => prev + 1);
-                    setSelectedAnswer(null);
-                    setShowExplanation(false);
-                    setShowHint(false);
-                  }}
-                  className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold cursor-pointer"
-                >
-                  Next Question →
-                </button>
-              )}
-
-              {showExplanation && currentExIdx >= exercises.length - 1 && (
-                <button
-                  type="button"
-                  onClick={() => setIsExerciseModalOpen(false)}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold cursor-pointer"
-                >
-                  Finish Practice ✓
-                </button>
-              )}
-            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </ModalShell>
+    </PageContainer>
   );
 };

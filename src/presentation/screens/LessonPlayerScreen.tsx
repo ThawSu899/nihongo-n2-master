@@ -76,6 +76,10 @@ import {
   CURATED_DOKKAI_CATALOG,
 } from '../../domain/assessment/dokkai-catalog';
 import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { StatusBadge } from '../components/ui/StatusBadge';
+import { Button } from '../components/ui/Button';
 
 interface LessonPlayerScreenProps {
   pack: LessonPack;
@@ -1123,97 +1127,132 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     enabled: currentStage !== 8 && currentStage !== 10 && !isKanjiDrawerOpen && !isNotesDrawerOpen,
   });
 
-  const progressPct = ((currentStage - 1) / (STAGE_NAMES.length - 1)) * 100;
+  const progressPct = Math.round(((currentStage - 1) / (STAGE_NAMES.length - 1)) * 100);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-28 px-3 sm:px-4">
-      {/* Stage Progress Bar & Navigation Header */}
-      <div className="bg-card border border-border rounded-3xl p-4 sm:p-5 shadow-sm space-y-3.5">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <button
-            type="button"
-            data-testid="lesson-player-exit-btn"
-            onClick={async () => {
-              if (currentStage === 15 && onLessonCompleted && !hasCompletedRef.current[pack.id]) {
-                hasCompletedRef.current[pack.id] = true;
-                await onLessonCompleted(pack.id);
-              }
-              onExit();
-            }}
-            className="flex items-center space-x-1.5 text-muted-foreground hover:text-foreground transition py-1 px-2.5 -ml-2 rounded-xl hover:bg-muted cursor-pointer pointer-events-auto relative z-20"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="font-medium">ထွက်မည် (Exit)</span>
-          </button>
-
-          <div className="flex items-center space-x-2 text-center">
-            <span className="font-semibold text-indigo-600 font-mono text-xs sm:text-sm">
-              အဆင့် {currentStage}/၁၅:
-            </span>
-            <span className="text-foreground font-medium text-xs sm:text-sm truncate max-w-[180px] sm:max-w-none">
-              {STAGE_NAMES[currentStage - 1]}
-            </span>
-          </div>
-
-          <div className="flex items-center space-x-1 sm:space-x-1.5">
-            {/* Star / Bookmark Toggle (★) */}
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              onClick={handleToggleBookmark}
-              className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border text-xs font-medium transition cursor-pointer flex items-center space-x-1 shadow-xs ${
-                isBookmarked
-                  ? 'bg-amber-50 border-amber-300 text-amber-600 shadow-2xs font-semibold'
-                  : 'bg-card hover:bg-muted border-border text-muted-foreground hover:text-foreground'
-              }`}
-              title={isBookmarked ? 'Bookmarked lesson (★)' : 'Bookmark lesson (☆)'}
-            >
-              <Star className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-400 text-amber-500' : ''}`} />
-              <span className="hidden sm:inline font-mono">{isBookmarked ? '★ Saved' : '☆ Save'}</span>
-            </motion.button>
-
-            {/* Personal Notes Drawer Button */}
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsNotesDrawerOpen(true)}
-              className="px-2 sm:px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-medium transition cursor-pointer flex items-center space-x-1 shadow-xs font-myanmar"
-              title="📝 ကိုယ်ပိုင်မှတ်စု (Personal Grammar & Vocab Notes)"
-            >
-              <FileText className="w-3.5 h-3.5 text-indigo-600" />
-              <span className="hidden sm:inline">📝 မှတ်စု</span>
-            </motion.button>
-
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                setReferenceTab('counters');
-                setIsReferenceOpen(true);
+    <PageContainer size="standard" spacing="normal" className="pb-20 sm:pb-12">
+      {/* Learning Header, Stage Minimap & Audio Controls */}
+      <PaperCard variant="default" radius="3xl" padding="sm" accent="indigo" className="sm:p-5 space-y-4">
+        {/* Row 1: Back/Exit, Level & Title Hierarchy, Quick Reference & Stage Stepper */}
+        <div className="flex flex-col gap-2.5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              data-testid="lesson-player-exit-btn"
+              onClick={async () => {
+                if (currentStage === 15 && onLessonCompleted && !hasCompletedRef.current[pack.id]) {
+                  hasCompletedRef.current[pack.id] = true;
+                  await onLessonCompleted(pack.id);
+                }
+                onExit();
               }}
-              className="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shadow-xs"
-              title="Open N5 Reference Workbench (Counters, Expressions & Common Traps)"
+              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition py-1.5 px-2.5 -ml-1 rounded-xl hover:bg-muted cursor-pointer pointer-events-auto relative z-20 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-              <span className="hidden sm:inline font-mono">N5 Ref</span>
-            </motion.button>
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span className="font-medium font-myanmar">ထွက်မည် (Exit)</span>
+            </button>
 
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setCurrentStage((p) => Math.max(1, p - 1))}
-              disabled={currentStage === 1}
-              className="p-1.5 rounded-lg bg-card hover:bg-muted border border-border disabled:opacity-30 text-foreground transition cursor-pointer shadow-xs"
-              title="Previous stage"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setCurrentStage((p) => Math.min(15, p + 1))}
-              disabled={currentStage === 15}
-              className="p-1.5 rounded-lg bg-card hover:bg-muted border border-border disabled:opacity-30 text-foreground transition cursor-pointer shadow-xs"
-              title="Next stage"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </motion.button>
+            {/* Desktop Inline Lesson Identity & Active Stage Summary */}
+            <div className="hidden md:flex items-center gap-2.5 min-w-0 flex-1 justify-center">
+              <StatusBadge tone="indigo" size="xs" className="font-mono font-bold uppercase shrink-0">
+                {pack.level} • {pack.id}
+              </StatusBadge>
+              <span className="font-semibold text-[var(--tone-indigo-fg)] font-mono text-xs whitespace-nowrap shrink-0">
+                အဆင့် {currentStage}/၁၅
+              </span>
+              <span className="text-foreground font-semibold text-sm truncate">
+                {pack.title}
+              </span>
+              <span className="hidden lg:inline text-muted-foreground">•</span>
+              <span className="hidden lg:inline text-muted-foreground text-xs truncate font-myanmar">
+                {STAGE_NAMES[currentStage - 1]}
+              </span>
+            </div>
+
+            {/* Right Toolbar: Bookmark, Notes, N5 Ref, Prev/Next Stage */}
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              {/* Star / Bookmark Toggle (★) */}
+              <button
+                type="button"
+                onClick={handleToggleBookmark}
+                className={`p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border text-xs font-medium transition cursor-pointer flex items-center gap-1 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  isBookmarked
+                    ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-semibold'
+                    : 'bg-card hover:bg-muted border-border text-muted-foreground hover:text-foreground'
+                }`}
+                title={isBookmarked ? 'Bookmarked lesson (★)' : 'Bookmark lesson (☆)'}
+              >
+                <Star className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
+                <span className="hidden sm:inline font-mono">{isBookmarked ? '★ Saved' : '☆ Save'}</span>
+              </button>
+
+              {/* Personal Notes Drawer Button */}
+              <button
+                type="button"
+                onClick={() => setIsNotesDrawerOpen(true)}
+                className="px-2 sm:px-2.5 py-1.5 rounded-xl bg-[var(--tone-indigo-bg)] hover:brightness-95 border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-medium transition cursor-pointer flex items-center gap-1 shadow-2xs font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                title="📝 ကိုယ်ပိုင်မှတ်စု (Personal Grammar & Vocab Notes)"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">📝 မှတ်စု</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setReferenceTab('counters');
+                  setIsReferenceOpen(true);
+                }}
+                className="px-2.5 py-1.5 rounded-xl bg-[var(--tone-amber-bg)] hover:brightness-95 border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs font-medium transition cursor-pointer flex items-center gap-1.5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                title="Open N5 Reference Workbench (Counters, Expressions & Common Traps)"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline font-mono">N5 Ref</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCurrentStage((p) => Math.max(1, p - 1))}
+                disabled={currentStage === 1}
+                className="p-1.5 rounded-lg bg-card hover:bg-muted border border-border disabled:opacity-30 text-foreground transition cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                title="Previous stage"
+                aria-label="Previous stage"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentStage((p) => Math.min(15, p + 1))}
+                disabled={currentStage === 15}
+                className="p-1.5 rounded-lg bg-card hover:bg-muted border border-border disabled:opacity-30 text-foreground transition cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                title="Next stage"
+                aria-label="Next stage"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
+
+          {/* Mobile/Compact Lesson Identity Row (Zero collision below Exit & Toolbar) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 md:hidden pt-1 border-t border-border/60">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <StatusBadge tone="indigo" size="xs" className="font-mono font-bold uppercase shrink-0">
+                {pack.level} • {pack.id}
+              </StatusBadge>
+              <span className="text-foreground font-semibold text-xs truncate">
+                {pack.title}
+              </span>
+            </div>
+            <span className="font-semibold text-[var(--tone-indigo-fg)] font-mono text-xs whitespace-nowrap shrink-0">
+              အဆင့် {currentStage}/၁၅
+            </span>
+          </div>
+        </div>
+
+        {/* Mobile/Tablet Active Stage Title & Overall Progress Readout */}
+        <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground lg:hidden">
+          <span className="font-myanmar truncate leading-relaxed">{STAGE_NAMES[currentStage - 1]}</span>
+          <span className="font-mono font-semibold text-foreground shrink-0 tabular-nums">{progressPct}%</span>
         </div>
 
         {/* 15-Stage Interactive Minimap with Completion Ticks & Accuracies */}
@@ -1227,69 +1266,65 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
           }}
         />
 
-        {/* Audio Toolbar: Multi-Speed TTS & Blind Listening Mode with Instant Controls */}
-        <div className="pt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
-          {/* Action Controls & Mode Toggles */}
+        {/* Audio Toolbar: Multi-Speed TTS & Blind Listening Mode */}
+        <div className="pt-2.5 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center flex-wrap gap-1.5">
             {/* Blind Listening Mode Toggle */}
-            <motion.button
-              whileTap={{ scale: 0.96 }}
+            <button
               type="button"
               onClick={toggleBlindListeningMode}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center space-x-1.5 transition cursor-pointer font-myanmar ${
+              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 blindListeningMode
-                  ? 'bg-purple-600 text-white border-purple-600 shadow-xs'
-                  : 'bg-muted/50 hover:bg-muted text-foreground border-border'
+                  ? 'bg-primary text-primary-foreground border-primary shadow-2xs font-semibold'
+                  : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
               }`}
               title="Blind Listening Mode: Blurs/hides Japanese and Burmese text until audio completes or clicked"
             >
-              <span>🎧</span>
+              <span aria-hidden="true">🎧</span>
               <span>Blind Listening Mode (အသံအရင်နားထောင်မည်)</span>
               {blindListeningMode && (
-                <span className="ml-1 text-[10px] bg-purple-800 text-white px-1.5 py-0.2 rounded-md font-sans">
+                <span className="ml-1 text-[10px] bg-black/25 text-white px-1.5 py-0.5 rounded-md font-sans">
                   ON
                 </span>
               )}
-            </motion.button>
+            </button>
 
-            {/* Play Button: 🔊 အသံနားထောင်မည် (Play) (Shortcut: R) */}
-            <motion.button
-              whileTap={{ scale: 0.96 }}
+            {/* Play Button */}
+            <button
               type="button"
               onClick={() => speakCurrentSpeech()}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center space-x-1.5 transition cursor-pointer font-myanmar ${
+              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isSpeakingTts && !isLooping3x
-                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs animate-pulse'
-                  : 'bg-muted/50 hover:bg-muted text-foreground border-border hover:border-border/80'
+                  ? 'bg-primary text-primary-foreground border-primary shadow-2xs animate-pulse'
+                  : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
               }`}
               title="🔊 Play Japanese Audio for current stage (Keyboard shortcut: R)"
             >
-              <span>🔊</span>
+              <span aria-hidden="true">🔊</span>
               <span>အသံနားထောင်မည် (Play)</span>
-              <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.2 rounded bg-muted text-foreground font-mono text-[10px]">
+              <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-muted text-foreground border border-border font-mono text-[10px]">
                 R
               </kbd>
-            </motion.button>
+            </button>
 
-            {/* 3x Loop Button: 🔁 3x Loop */}
-            <motion.button
-              whileTap={{ scale: 0.96 }}
+            {/* 3x Loop Button */}
+            <button
               type="button"
               onClick={handleToggle3xLoop}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center space-x-1.5 transition cursor-pointer font-myanmar ${
+              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isLooping3x
-                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs animate-pulse'
-                  : 'bg-muted/50 hover:bg-muted text-foreground border-border hover:border-border/80'
+                  ? 'bg-success text-success-foreground border-success shadow-2xs animate-pulse'
+                  : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
               }`}
               title="🔁 3x Loop: Plays Japanese text 3 times with a 1200ms pause between repetitions"
             >
-              <span className={isLooping3x ? 'animate-spin' : ''}>🔁</span>
+              <span className={isLooping3x ? 'animate-spin' : ''} aria-hidden="true">🔁</span>
               <span>{isLooping3x ? '3x Looping...' : '3x Loop'}</span>
-            </motion.button>
+            </button>
           </div>
 
           {/* Speed Presets */}
-          <div className="flex items-center space-x-1 bg-muted/50 px-2 py-1 rounded-xl border border-border">
+          <div className="flex items-center gap-1 bg-[var(--surface-subtle)] px-2 py-1 rounded-xl border border-border">
             <span className="text-[10px] text-muted-foreground font-mono mr-1">Speed:</span>
             {TTS_SPEED_PRESETS.map((preset) => (
               <button
@@ -1298,7 +1333,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 onClick={() => handleSelectSpeed(preset.rate)}
                 className={`px-2 py-0.5 rounded-lg text-[11px] transition cursor-pointer font-myanmar ${
                   playbackRate === preset.rate
-                    ? 'bg-indigo-600 text-white font-bold shadow-2xs'
+                    ? 'bg-primary text-primary-foreground font-bold shadow-2xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
                 title={preset.labelBurmese}
@@ -1308,7 +1343,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             ))}
           </div>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Sticky Multi-Layer Active Recall Masking Bar */}
       {[2, 3, 4, 5, 6, 7, 10, 12].includes(currentStage) && (
@@ -1326,71 +1361,72 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       <AnimatePresence mode="wait">
         <motion.div
           key={currentStage}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.18, ease: 'easeOut' }}
         >
           {/* STAGE 1: INTRODUCTION & CAN-DO GOALS */}
           {currentStage === 1 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-              <div className="space-y-2">
-                <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 inline-block">
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
+              <div className="space-y-2.5">
+                <StatusBadge tone="indigo" size="sm" uppercase className="font-mono font-semibold">
                   အဆင့် ၁ • ရည်မှန်းချက်များ (Can-Do Goals)
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                </StatusBadge>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight leading-snug">
                   {pack.titleMyanmar || (pack as any).titleMy || pack.title}
                 </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed font-myanmar">{pack.descriptionMy || pack.description}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed font-myanmar py-0.5">
+                  {pack.descriptionMy || pack.description}
+                </p>
               </div>
 
-              <div className="bg-muted/50 border border-border rounded-2xl p-5 space-y-3.5">
-                <h3 className="text-sm font-semibold text-foreground flex items-center">
-                  <Award className="w-4 h-4 mr-2 text-indigo-600" /> သင်ခန်းစာ ရည်မှန်းချက်များ
+              <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-3.5">
+                <h3 className="text-sm font-semibold text-foreground flex items-center font-myanmar">
+                  <Award className="w-4 h-4 mr-2 text-primary shrink-0" /> သင်ခန်းစာ ရည်မှန်းချက်များ
                 </h3>
-                <ul className="space-y-2.5 text-xs text-foreground">
-                  <li className="flex items-start space-x-2.5">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <ul className="space-y-2.5 text-xs sm:text-sm text-foreground font-myanmar leading-relaxed">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0 mt-1" />
                     <span>အဓိက ဝေါဟာရများနှင့် လက်တွေ့အသုံးအနှုန်းများကို ကျွမ်းကျင်စွာ တတ်မြောက်စေရန်။</span>
                   </li>
-                  <li className="flex items-start space-x-2.5">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0 mt-1" />
                     <span>အခြေခံ ကန်ဂျီစာလုံးများကို စကားလုံးတွဲများနှင့် အတူတကွ မှတ်မိနားလည်စေရန်။</span>
                   </li>
-                  <li className="flex items-start space-x-2.5">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0 mt-1" />
                     <span>သဒ္ဒါပုံစံများ၏ တည်ဆောက်ပုံနှင့် သတိပြုရမည့် အချက်များကို ရှင်းလင်းစွာ သဘောပေါက်စေရန်။</span>
                   </li>
-                  <li className="flex items-start space-x-2.5">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0 mt-1" />
                     <span>စာဖတ်ခြင်း၊ နားထောင်ခြင်း၊ အလွတ်မှတ်မိခြင်းနှင့် စာမေးပွဲတို့ကို အောင်မြင်စွာ ဖြေဆိုနိုင်စေရန်။</span>
                   </li>
                 </ul>
-              </div>
+              </PaperCard>
 
-              <motion.button
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+              <button
+                type="button"
                 onClick={() => setCurrentStage(2)}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition shadow-sm cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm flex items-center justify-center gap-2 transition shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring font-myanmar"
               >
                 <span>ဝေါဟာရ စတင်လေ့လာမည်</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
+                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                   Enter ↵
                 </kbd>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
-            </div>
+              </button>
+            </PaperCard>
           )}
 
           {/* STAGE 2: VOCABULARY */}
           {currentStage === 2 && (
-            <div ref={vocabContainerRef} className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div>
-                  <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold">
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
+              <div ref={vocabContainerRef} className="flex items-center justify-between flex-wrap gap-3">
+                <div className="space-y-1">
+                  <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                     အဆင့် ၂ • အဓိက ဝေါဟာရများ (Vocabulary)
-                  </span>
+                  </StatusBadge>
                   <h2 className="text-xl font-bold text-foreground font-mono">
                     ဝေါဟာရ {vocabIndex + 1} / {pack.vocabularies.length}
                     {vocabChunks.length > 1 && (
@@ -1400,7 +1436,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     )}
                   </h2>
                 </div>
-                <div className="flex items-center space-x-1.5 bg-muted px-2.5 py-1 rounded-xl border border-border  shrink-0">
+                <div className="flex items-center gap-1.5 bg-[var(--surface-subtle)] px-2.5 py-1.5 rounded-xl border border-border shrink-0">
                   <span className="text-xs text-muted-foreground font-myanmar whitespace-nowrap mr-1">အမြန်နှုန်း:</span>
                   {[0.75, 1.0, 1.25, 1.5].map((spd) => (
                     <button
@@ -1409,7 +1445,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       onClick={() => setPlaybackRate(spd)}
                       className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
                         playbackRate === spd
-                          ? 'bg-indigo-600 text-white font-bold shadow-xs'
+                          ? 'bg-primary text-primary-foreground font-bold shadow-2xs'
                           : 'bg-card text-muted-foreground hover:text-foreground hover:bg-muted border border-border'
                       }`}
                     >
@@ -1419,10 +1455,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 </div>
               </div>
 
-              {/* Sub-Batch Navigation Header / Tab Bar (Visible when total vocabulary > 15) */}
+              {/* Sub-Batch Navigation Bar */}
               {vocabChunks.length > 1 && (
-                <div className="sticky top-0 z-20 bg-muted backdrop-blur-xl border border-border  rounded-2xl p-2.5 shadow-sm flex items-center justify-between gap-2 overflow-x-auto">
-                  <div className="flex items-center space-x-2 shrink-0">
+                <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-2.5 flex items-center justify-between gap-2 overflow-x-auto">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span className="text-xs uppercase font-mono text-muted-foreground font-semibold px-2">
                       Batch:
                     </span>
@@ -1439,14 +1475,18 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                         }}
                         className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition cursor-pointer flex items-center gap-1.5 ${
                           activePartIndex === idx
-                            ? 'bg-indigo-600 text-white font-bold shadow-xs border border-indigo-600'
-                            : 'bg-card text-foreground hover:text-foreground hover:bg-muted border border-border'
+                            ? 'bg-primary text-primary-foreground font-bold shadow-2xs border border-primary'
+                            : 'bg-card text-foreground hover:bg-muted border border-border'
                         }`}
                       >
                         <span>{formatPartBadge(chunk.partNumber, chunk.startIndex, chunk.endIndex)}</span>
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                          activePartIndex === idx ? 'bg-indigo-700 text-white' : 'bg-muted text-muted-foreground'
-                        }`}>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                            activePartIndex === idx
+                              ? 'bg-black/20 text-primary-foreground'
+                              : 'bg-muted text-muted-foreground'
+                          }`}
+                        >
                           {chunk.itemCount}
                         </span>
                       </button>
@@ -1465,11 +1505,11 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={v.id}
-                      initial={{ opacity: 0, x: 20 }}
+                      initial={{ opacity: 0, x: 16 }}
                       animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -20 }}
-                      transition={{ duration: 0.2 }}
-                      className="bg-muted/50 border border-border rounded-3xl p-6 sm:p-8 text-center space-y-4"
+                      exit={{ opacity: 0, x: -16 }}
+                      transition={{ duration: 0.18 }}
+                      className="bg-[var(--surface-subtle)] border border-border rounded-3xl p-6 sm:p-8 text-center space-y-5"
                     >
                       {/* Blind Mode Reveal Trigger / Indicator */}
                       {blindListeningMode && !blindRevealed && (
@@ -1477,9 +1517,9 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           <button
                             type="button"
                             onClick={() => setBlindRevealed(true)}
-                            className="px-3.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer shadow-xs font-myanmar"
+                            className="px-3.5 py-1.5 rounded-xl bg-[var(--tone-indigo-bg)] hover:brightness-95 text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-2xs font-myanmar"
                           >
-                            <span>👁️</span>
+                            <span aria-hidden="true">👁️</span>
                             <span>စာသားဖွင့်ကြည့်မည် (Click to Reveal)</span>
                           </button>
                         </div>
@@ -1491,7 +1531,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           if (maskState.hideKanji) toggleRevealItem(v.id, 'kanji');
                           if (maskState.hideFurigana) toggleRevealItem(v.id, 'furigana');
                         }}
-                        className={`flex flex-col items-center justify-center py-2 space-y-1.5 transition duration-300 ${
+                        className={`flex flex-col items-center justify-center py-2 space-y-2 transition duration-300 ${
                           (blindListeningMode && !blindRevealed) || (maskState.hideKanji && !revealedItems[v.id]?.kanji)
                             ? 'filter blur-md select-none cursor-pointer'
                             : ''
@@ -1503,7 +1543,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           kana={v.kana}
                           furiganaMode={maskState.hideFurigana && !revealedItems[v.id]?.furigana ? 'never' : 'always'}
                           showRomaji={profile.showRomaji}
-                          className="text-4xl sm:text-5xl font-bold font-japanese text-foreground"
+                          className="text-4xl sm:text-5xl font-bold font-japanese text-foreground leading-relaxed"
                         />
                         {v.ja !== v.kana && (
                           <span
@@ -1513,7 +1553,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                                 toggleRevealItem(v.id, 'furigana');
                               }
                             }}
-                            className={`text-sm font-mono text-indigo-700 dark:text-indigo-300 font-semibold tracking-wider select-none bg-indigo-50 dark:bg-indigo-950/50 px-3 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800 transition duration-300 ${
+                            className={`text-sm font-mono text-[var(--tone-indigo-fg)] font-semibold tracking-wider select-none bg-[var(--tone-indigo-bg)] px-3 py-0.5 rounded-full border border-[var(--tone-indigo-border)] transition duration-300 ${
                               maskState.hideFurigana && !revealedItems[v.id]?.furigana
                                 ? 'filter blur-md select-none cursor-pointer'
                                 : ''
@@ -1545,9 +1585,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       </div>
 
                       <div className="flex flex-wrap items-center justify-center gap-2.5">
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
+                        <button
+                          type="button"
                           onClick={() => {
                             if (isPlaying && (currentPlayingText === v.ja || currentPlayingText === v.kana)) {
                               stop();
@@ -1557,22 +1596,23 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           }}
                           className={`px-4 py-2.5 rounded-xl ${
                             isPlaying && (currentPlayingText === v.ja || currentPlayingText === v.kana)
-                              ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-500/40 animate-pulse'
-                              : 'bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700'
-                          } text-xs font-medium flex items-center space-x-2 transition shadow-xs cursor-pointer`}
+                              ? 'bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/40 animate-pulse'
+                              : 'bg-[var(--tone-indigo-bg)] hover:brightness-95 border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)]'
+                          } text-xs font-medium flex items-center gap-2 transition shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
                           title="အသံနားထောင်မည် [Space / R]"
                         >
-                          <Volume2 className="w-4 h-4" />
-                          <span>{isPlaying && (currentPlayingText === v.ja || currentPlayingText === v.kana) ? 'ဖွင့်နေသည်...' : 'နားထောင်မည်'}</span>
-                          <kbd className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-card border border-indigo-300 font-mono text-indigo-800">
+                          <Volume2 className="w-4 h-4 shrink-0" />
+                          <span className="font-myanmar">
+                            {isPlaying && (currentPlayingText === v.ja || currentPlayingText === v.kana) ? 'ဖွင့်နေသည်...' : 'နားထောင်မည်'}
+                          </span>
+                          <kbd className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-card border border-border font-mono text-foreground">
                             {getDisplayBadge('PLAY_AUDIO')}
                           </kbd>
-                        </motion.button>
+                        </button>
 
-                        {/* 🔁 3x Shadowing Loop Button */}
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
+                        {/* 3x Shadowing Loop Button */}
+                        <button
+                          type="button"
                           onClick={() => {
                             if (isShadowing3x) {
                               stop();
@@ -1582,18 +1622,18 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           }}
                           className={`px-3 py-2.5 rounded-xl ${
                             isShadowing3x && (currentPlayingText === v.ja || currentPlayingText === v.kana)
-                              ? 'bg-amber-600 text-white shadow-sm ring-2 ring-amber-500/40 animate-pulse'
-                              : 'bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900'
-                          } text-xs font-medium flex items-center space-x-1.5 transition shadow-xs cursor-pointer font-myanmar`}
+                              ? 'bg-warning text-warning-foreground shadow-sm ring-2 ring-warning/40 animate-pulse'
+                              : 'bg-[var(--tone-amber-bg)] hover:brightness-95 border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
+                          } text-xs font-medium flex items-center gap-1.5 transition shadow-2xs cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
                           title="3x Shadowing Loop (1.5s pause between repetitions)"
                         >
-                          <span>🔁</span>
+                          <span aria-hidden="true">🔁</span>
                           <span>
                             {isShadowing3x && (currentPlayingText === v.ja || currentPlayingText === v.kana)
                               ? `3x (${shadowing3xIteration}/3)`
                               : '🔁 3x Shadowing Loop'}
                           </span>
-                        </motion.button>
+                        </button>
 
                         {(replayCount[v.ja] || replayCount[v.kana]) && (
                           <span className="text-[11px] text-muted-foreground font-mono">
@@ -1607,22 +1647,22 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
                           if (maskState.hideBurmese) toggleRevealItem(v.id, 'burmese');
                         }}
-                        className={`pt-3 border-t border-border space-y-1.5 transition duration-300 ${
+                        className={`pt-4 border-t border-border space-y-2 transition duration-300 ${
                           (blindListeningMode && !blindRevealed) || (maskState.hideBurmese && !revealedItems[v.id]?.burmese)
                             ? 'filter blur-md select-none cursor-pointer'
                             : ''
                         }`}
                         title={maskState.hideBurmese && !revealedItems[v.id]?.burmese ? 'Tap to reveal Burmese meaning' : undefined}
                       >
-                        <p className="text-xl font-bold text-foreground font-myanmar">
+                        <p className="text-xl font-bold text-foreground font-myanmar leading-relaxed py-0.5">
                           {v.meaningMyanmar || v.my || v.meaningMy || v.en}
                         </p>
                         {v.en && (v.meaningMyanmar || v.my) && (
-                          <p className="text-xs text-muted-foreground">{v.en}</p>
+                          <p className="text-xs sm:text-sm text-muted-foreground">{v.en}</p>
                         )}
-                        <span className="inline-block text-[10px] text-muted-foreground uppercase tracking-wider font-mono">
+                        <StatusBadge tone="neutral" size="xs" uppercase className="font-mono tracking-wider">
                           စကားပြောအပိုင်း: {v.pos}
-                        </span>
+                        </StatusBadge>
                       </div>
                     </motion.div>
                   </AnimatePresence>
@@ -1630,181 +1670,190 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               })()}
 
               {/* Navigation between words */}
-              <div className="flex items-center justify-between pt-2">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+              <div className="flex items-center justify-between pt-2 gap-3">
+                <button
+                  type="button"
                   onClick={() => {
                     const prev = Math.max(0, vocabIndex - 1);
                     setVocabIndex(prev);
                     setActivePartIndex(Math.floor(prev / 15));
                   }}
                   disabled={vocabIndex === 0}
-                  className="px-4 py-2.5 rounded-xl bg-card hover:bg-muted border border-border disabled:opacity-30 text-foreground text-xs font-medium transition cursor-pointer flex items-center gap-1.5 shadow-xs"
+                  className="px-4 py-2.5 rounded-xl bg-card hover:bg-muted border border-border disabled:opacity-30 text-foreground text-xs font-medium transition cursor-pointer flex items-center gap-1.5 shadow-2xs font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   title="ရှေ့ဝေါဟာရ [←]"
                 >
                   <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-muted-foreground">
                     {getDisplayBadge('PREV_ITEM')}
                   </kbd>
                   <span>ရှေ့ဝေါဟာရ</span>
-                </motion.button>
+                </button>
                 {vocabIndex < pack.vocabularies.length - 1 ? (
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                  <button
+                    type="button"
                     onClick={() => {
                       const next = vocabIndex + 1;
                       setVocabIndex(next);
                       setActivePartIndex(Math.floor(next / 15));
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-xs cursor-pointer flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition shadow-2xs cursor-pointer flex items-center gap-2 font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     title={`နောက်ဝေါဟာရ [${getDisplayBadge('NEXT_ITEM')}]`}
                   >
                     <span>နောက်ဝေါဟာရ ({vocabIndex + 1}/{pack.vocabularies.length})</span>
-                    <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
+                    <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                       {getDisplayBadge('NEXT_ITEM')}
                     </kbd>
-                  </motion.button>
+                  </button>
                 ) : (
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                  <button
+                    type="button"
                     onClick={() => setCurrentStage(3)}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-xs cursor-pointer flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl bg-success hover:brightness-95 text-success-foreground text-xs font-semibold transition shadow-2xs cursor-pointer flex items-center gap-2 font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     title={`ကန်ဂျီသို့ ဆက်သွားမည် [${getDisplayBadge('NEXT_ITEM')}]`}
                   >
                     <span>ကန်ဂျီသို့ ဆက်သွားမည် →</span>
-                    <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-700 border border-emerald-500 font-mono text-emerald-100">
+                    <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-success-foreground">
                       {getDisplayBadge('NEXT_ITEM')}
                     </kbd>
-                  </motion.button>
+                  </button>
                 )}
               </div>
-            </div>
+            </PaperCard>
           )}
 
           {/* STAGE 3: KANJI IN CONTEXT */}
           {currentStage === 3 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-              <div className="space-y-1">
-                <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold">
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
+              <div className="space-y-1.5">
+                <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                   အဆင့် ၃ • အကြောင်းအရာနှင့် ကန်ဂျီ (Kanji)
-                </span>
-                <h2 className="text-xl font-bold text-foreground">အခြေခံ ကန်ဂျီစာလုံးများ</h2>
-                <p className="text-xs text-muted-foreground">
+                </StatusBadge>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar">
+                  အခြေခံ ကန်ဂျီစာလုံးများ
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed py-0.5">
                   ကန်ဂျီကို သီးသန့်မဟုတ်ဘဲ စကားလုံးတွဲများနှင့် အတူတကွ လက်တွေ့လေ့လာပါမည်။
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {pack.kanjis.map((k) => (
-                  <motion.div
+                  <PaperCard
                     key={k.id}
-                    whileHover={{ y: -3 }}
-                    className="bg-muted/50 border border-border hover:border-border/80 rounded-2xl p-5 space-y-3.5 transition shadow-xs"
+                    variant="subtle"
+                    radius="2xl"
+                    padding="md"
+                    className="space-y-3.5 transition-colors hover:border-[var(--border-strong)]"
                   >
-                    <div className="text-center">
-                      <div className="text-5xl font-bold font-japanese text-indigo-600 mb-1">
+                    <div className="text-center space-y-1.5">
+                      <div className="text-5xl font-bold font-japanese text-primary leading-none py-1">
                         {k.char}
                       </div>
-                      <div className="text-sm font-semibold text-foreground font-myanmar">
+                      <div className="text-sm font-semibold text-foreground font-myanmar leading-relaxed">
                         {k.meaningMyanmar || k.meaningMy || k.meaning}
                       </div>
-                      <div className="text-[11px] text-muted-foreground font-mono">ဆွဲချက်: {k.strokes} ချက်</div>
+                      <StatusBadge tone="neutral" size="xs" className="font-mono">
+                        ဆွဲချက်: {k.strokes} ချက်
+                      </StatusBadge>
                     </div>
 
-                    <div className="border-t border-border pt-2.5 text-xs space-y-1">
-                      <div>
-                        <span className="text-muted-foreground">အွန်းယောမိ (Onyomi): </span>
-                        <span className="font-japanese text-foreground">{k.onyomi.join(', ')}</span>
+                    <div className="border-t border-border pt-3 text-xs space-y-1.5">
+                      <div className="flex flex-wrap justify-between gap-1">
+                        <span className="text-muted-foreground font-myanmar">အွန်းယောမိ (Onyomi):</span>
+                        <span className="font-japanese text-foreground font-medium">{k.onyomi.join(', ')}</span>
                       </div>
-                      <div>
-                        <span className="text-muted-foreground">ကွန်းယောမိ (Kunyomi): </span>
-                        <span className="font-japanese text-foreground">{k.kunyomi.join(', ')}</span>
+                      <div className="flex flex-wrap justify-between gap-1">
+                        <span className="text-muted-foreground font-myanmar">ကွန်းယောမိ (Kunyomi):</span>
+                        <span className="font-japanese text-foreground font-medium">{k.kunyomi.join(', ')}</span>
                       </div>
                     </div>
 
-                    <div className="border-t border-border pt-2.5 space-y-1.5">
-                      <span className="text-[10px] text-muted-foreground uppercase font-semibold">
+                    <div className="border-t border-border pt-3 space-y-1.5">
+                      <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider block">
                         စကားလုံးတွဲ အသုံးအနှုန်းများ:
                       </span>
                       {k.exampleVocab.map((ev, i) => (
                         <div
                           key={i}
-                          className="text-xs flex justify-between items-baseline bg-card px-2.5 py-1.5 rounded-lg border border-border"
+                          className="text-xs flex justify-between items-baseline gap-2 bg-card px-2.5 py-1.5 rounded-lg border border-border"
                         >
-                          <span className="font-japanese text-foreground font-medium">{ev.word}</span>
-                          <span className="text-muted-foreground text-[11px] font-myanmar">
+                          <span className="font-japanese text-foreground font-medium shrink-0">{ev.word}</span>
+                          <span className="text-muted-foreground text-[11px] font-myanmar text-right leading-relaxed">
                             {ev.meaningMyanmar || ev.meaningMy || ev.meaning}
                           </span>
                         </div>
                       ))}
                     </div>
-                  </motion.div>
+                  </PaperCard>
                 ))}
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+              <button
+                type="button"
                 onClick={() => setCurrentStage(4)}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition shadow-sm cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm flex items-center justify-center gap-2 transition shadow-xs cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>သဒ္ဒါပုံစံများသို့ ဆက်သွားမည် →</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
+                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                   Enter ↵
                 </kbd>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
-            </div>
+              </button>
+            </PaperCard>
           )}
 
           {/* STAGE 4: GRAMMAR */}
           {currentStage === 4 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-              <div className="space-y-1">
-                <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold">
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
+              <div className="space-y-1.5">
+                <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                   အဆင့် ၄ • သဒ္ဒါပုံစံများ (Grammar)
-                </span>
-                <h2 className="text-xl font-bold text-foreground">အဓိက သဒ္ဒါပုံစံများ</h2>
+                </StatusBadge>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar">
+                  အဓိက သဒ္ဒါပုံစံများ
+                </h2>
               </div>
 
               <div className="space-y-4">
                 {pack.grammars.map((g) => (
-                  <div
+                  <PaperCard
                     key={g.id}
-                    className="bg-muted/50 border border-border rounded-2xl p-5 space-y-3.5"
+                    variant="subtle"
+                    radius="2xl"
+                    padding="md"
+                    className="space-y-3.5"
                   >
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-bold font-japanese text-indigo-700">{g.pattern}</h3>
-                      <span className="text-xs text-muted-foreground font-myanmar">
+                    <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-1.5 md:gap-4">
+                      <h3 className="text-lg sm:text-xl font-bold font-japanese text-primary shrink-0 break-words">
+                        {g.pattern}
+                      </h3>
+                      <span className="text-xs sm:text-sm text-foreground font-semibold font-myanmar leading-relaxed py-0.5 md:text-right">
                         {g.meaningMyanmar || g.meaningMy || g.meaning}
                       </span>
                     </div>
 
-                    <div className="bg-card p-3 rounded-xl border border-border text-xs font-mono text-foreground">
-                      <span className="text-muted-foreground">ဝါကျတည်ဆောက်ပုံ: </span>
+                    <div className="bg-card px-3.5 py-2.5 rounded-xl border border-border border-l-2 border-l-primary text-xs font-mono text-foreground break-words">
+                      <span className="text-muted-foreground font-myanmar">ဝါကျတည်ဆောက်ပုံ: </span>
                       {g.formation}
                     </div>
 
-                    <p className="text-xs text-foreground font-myanmar leading-relaxed">
+                    <p className="text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5">
                       {g.explanation.my || g.explanationMy || g.explanation.en}
                     </p>
                     {g.nuanceExplanationMy && (
-                      <p className="text-xs text-amber-800 font-myanmar leading-relaxed mt-1">
+                      <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
                         {g.nuanceExplanationMy}
                       </p>
                     )}
 
                     {g.commonMistakes.length > 0 && (
-                      <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 space-y-1">
-                        <span className="font-semibold block text-amber-900">အမှားဖြစ်လေ့ရှိသော အချက်:</span>
+                      <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-xl p-3.5 text-xs text-[var(--tone-amber-fg)] space-y-1.5">
+                        <span className="font-semibold block font-myanmar">အမှားဖြစ်လေ့ရှိသော အချက်:</span>
                         {g.commonMistakes.map((m, idx) => (
-                          <p key={idx} className="text-amber-800">• {m}</p>
+                          <p key={idx} className="leading-relaxed">• {m}</p>
                         ))}
                       </div>
                     )}
-                  </div>
+                  </PaperCard>
                 ))}
               </div>
 
@@ -1813,18 +1862,19 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 const matchingTraps = getMatchingMistakes(pack);
                 if (matchingTraps.length === 0) return null;
                 return (
-                  <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2 text-amber-800 font-bold text-xs font-myanmar">
-                        <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-[var(--tone-amber-fg)] font-bold text-xs font-myanmar">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
                         <span>⚠️ သတိပြုရန် (Common Learner Trap / 言わない!)</span>
                       </div>
                       <button
+                        type="button"
                         onClick={() => {
                           setReferenceTab('mistakes');
                           setIsReferenceOpen(true);
                         }}
-                        className="text-[11px] text-amber-700 hover:text-amber-900 underline font-mono flex items-center space-x-1 cursor-pointer"
+                        className="text-[11px] text-[var(--tone-amber-fg)] hover:underline font-mono flex items-center gap-1 cursor-pointer"
                       >
                         <span>All Traps</span>
                         <ArrowRight className="w-3 h-3" />
@@ -1833,19 +1883,19 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
                     <div className="space-y-3">
                       {matchingTraps.slice(0, 2).map((m) => (
-                        <div key={m.id} className="bg-card border border-amber-200 rounded-xl p-3.5 space-y-2">
+                        <div key={m.id} className="bg-card border border-[var(--tone-amber-border)] rounded-xl p-3.5 space-y-2">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-bold font-japanese text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 line-through">
+                            <span className="text-xs font-bold font-japanese text-[var(--tone-rose-fg)] bg-[var(--tone-rose-bg)] px-2 py-0.5 rounded border border-[var(--tone-rose-border)] line-through">
                               {m.incorrect}
                             </span>
-                            <span className="text-xs font-bold font-japanese text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                            <span className="text-xs font-bold font-japanese text-[var(--tone-emerald-fg)] bg-[var(--tone-emerald-bg)] px-2 py-0.5 rounded border border-[var(--tone-emerald-border)]">
                               {m.correct}
                             </span>
                           </div>
-                          <p className="text-xs text-foreground font-myanmar leading-relaxed">
+                          <p className="text-xs text-foreground font-myanmar leading-relaxed py-0.5">
                             {m.warningBurmese}
                           </p>
-                          <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed">
+                          <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
                             {m.detailedExplanationMy}
                           </p>
                         </div>
@@ -1855,42 +1905,43 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 );
               })()}
 
-              <motion.button
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+              <button
+                type="button"
                 onClick={() => setCurrentStage(5)}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition shadow-sm cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm flex items-center justify-center gap-2 transition shadow-xs cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>နမူနာဝါကျများသို့ ဆက်သွားမည် →</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
+                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                   Enter ↵
                 </kbd>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
-            </div>
+              </button>
+            </PaperCard>
           )}
 
           {/* STAGE 5: EXAMPLE SENTENCES */}
           {currentStage === 5 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-              <div className="space-y-1">
-                <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold">
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
+              <div className="space-y-1.5">
+                <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                   အဆင့် ၅ • နမူနာဝါကျများ (Sentences)
-                </span>
-                <h2 className="text-xl font-bold text-foreground">ဝါကျတွင်း လက်တွေ့အသုံးများ</h2>
+                </StatusBadge>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar">
+                  ဝါကျတွင်း လက်တွေ့အသုံးများ
+                </h2>
               </div>
 
               {/* Blind Mode Notice in Stage 5 */}
               {blindListeningMode && !blindRevealed && (
-                <div className="bg-purple-50 border border-purple-200 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-xs">
-                  <div className="flex items-center space-x-2 text-xs text-purple-900 font-myanmar">
-                    <span>🎧</span>
+                <div className="bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+                  <div className="flex items-center gap-2 text-xs text-[var(--tone-indigo-fg)] font-myanmar leading-relaxed">
+                    <span aria-hidden="true">🎧</span>
                     <span>Blind Listening Mode ဖွင့်ထားပါသည် — အသံအရင်နားထောင်ပြီးမှ စာသားကို ဖွင့်ကြည့်ပါ</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setBlindRevealed(true)}
-                    className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shrink-0 cursor-pointer transition font-myanmar shadow-xs"
+                    className="px-3 py-1.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold shrink-0 cursor-pointer transition font-myanmar shadow-2xs"
                   >
                     စာသားဖွင့်ကြည့်မည်
                   </button>
@@ -1899,16 +1950,18 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
               <div className="space-y-3">
                 {pack.sentences.map((s) => (
-                  <motion.div
+                  <PaperCard
                     key={s.id}
-                    whileHover={{ scale: 1.005 }}
-                    className="bg-muted/50 border border-border hover:border-border/80 rounded-2xl p-4 flex items-center justify-between gap-4 transition shadow-xs"
+                    variant="subtle"
+                    radius="2xl"
+                    padding="sm"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors hover:border-[var(--border-strong)]"
                   >
                     <div
                       onClick={() => {
                         if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
                       }}
-                      className="space-y-1"
+                      className="space-y-1.5 min-w-0 flex-1"
                     >
                       <div
                         onClick={(e) => {
@@ -1917,7 +1970,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                             toggleRevealItem(s.id, 'kanji');
                           }
                         }}
-                        className={`text-base font-japanese font-medium text-foreground transition duration-300 ${
+                        className={`text-base sm:text-lg font-japanese font-medium text-foreground leading-relaxed break-words transition duration-300 ${
                           (blindListeningMode && !blindRevealed) || (maskState.hideKanji && !revealedItems[s.id]?.kanji)
                             ? 'filter blur-md select-none cursor-pointer'
                             : ''
@@ -1933,7 +1986,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                             toggleRevealItem(s.id, 'burmese');
                           }
                         }}
-                        className={`text-xs text-foreground font-myanmar transition duration-300 ${
+                        className={`text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5 transition duration-300 ${
                           (blindListeningMode && !blindRevealed) || (maskState.hideBurmese && !revealedItems[s.id]?.burmese)
                             ? 'filter blur-md select-none cursor-pointer'
                             : ''
@@ -1943,14 +1996,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                         {s.translation.my || s.translationMy || s.translation.en}
                       </div>
                       {s.translation.en && (s.translation.my || s.translationMy) && (
-                        <div className="text-[11px] text-muted-foreground">{s.translation.en}</div>
+                        <div className="text-[11px] text-muted-foreground leading-relaxed">{s.translation.en}</div>
                       )}
                     </div>
 
-                    <div className="flex items-center space-x-2 shrink-0">
-                      <motion.button
-                        whileHover={{ scale: 1.08 }}
-                        whileTap={{ scale: 0.94 }}
+                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                      <button
+                        type="button"
                         onClick={() => {
                           if (isPlaying && currentPlayingText === s.ja) {
                             stop();
@@ -1958,20 +2010,19 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                             play(s.ja, s.audio);
                           }
                         }}
-                        className={`p-3 rounded-xl transition shrink-0 ${
+                        className={`p-2.5 rounded-xl transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                           isPlaying && currentPlayingText === s.ja
-                            ? 'bg-indigo-600 text-white ring-2 ring-indigo-500/50 shadow-sm animate-pulse'
+                            ? 'bg-primary text-primary-foreground ring-2 ring-primary/40 shadow-xs animate-pulse'
                             : 'bg-card hover:bg-muted text-foreground border border-border'
                         }`}
                         aria-label="Play sentence audio"
                       >
                         <Volume2 className="w-4 h-4" />
-                      </motion.button>
+                      </button>
 
-                      {/* 🔁 3x Shadowing Loop Button */}
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                      {/* 3x Shadowing Loop Button */}
+                      <button
+                        type="button"
                         onClick={() => {
                           if (isShadowing3x && currentPlayingText === s.ja) {
                             stop();
@@ -1979,39 +2030,38 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                             play3xShadowingLoop(s.ja, s.audio);
                           }
                         }}
-                        className={`px-2.5 py-2.5 rounded-xl text-xs font-medium border flex items-center space-x-1 transition cursor-pointer font-myanmar ${
+                        className={`px-2.5 py-2 rounded-xl text-xs font-medium border flex items-center gap-1 transition cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                           isShadowing3x && currentPlayingText === s.ja
-                            ? 'bg-amber-600 text-white border-amber-600 shadow-xs animate-pulse'
-                            : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                            ? 'bg-warning text-warning-foreground border-warning shadow-2xs animate-pulse'
+                            : 'bg-[var(--tone-amber-bg)] hover:brightness-95 text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
                         }`}
                         aria-label="3x Shadowing Loop"
                         title="Replay 3 times with 1.5s pause for vocal shadowing practice"
                       >
-                        <span>🔁</span>
+                        <span aria-hidden="true">🔁</span>
                         <span className="text-[11px]">
                           {isShadowing3x && currentPlayingText === s.ja
                             ? `3x (${shadowing3xIteration}/3)`
                             : '3x Loop'}
                         </span>
-                      </motion.button>
+                      </button>
                     </div>
-                  </motion.div>
+                  </PaperCard>
                 ))}
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+              <button
+                type="button"
                 onClick={() => setCurrentStage(6)}
-                className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition shadow-sm cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm flex items-center justify-center gap-2 transition shadow-xs cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>လမ်းညွှန်လေ့ကျင့်ခန်း စတင်မည် →</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
+                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                   Enter ↵
                 </kbd>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
-            </div>
+              </button>
+            </PaperCard>
           )}
 
           {/* STAGE 8: INTERACTIVE DOKKAI (READING COMPREHENSION) WORKBENCH */}
@@ -2051,38 +2101,37 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
           {/* STAGES 6, 7, 9, 11, 13: EXERCISE RUNNER */}
           {[6, 7, 9, 11, 13].includes(currentStage) && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-border pb-4">
-                <div>
-                  <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold block">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+                <div className="space-y-1">
+                  <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                     {currentStage === 6 && 'အဆင့် ၆ • လမ်းညွှန် လေ့ကျင့်ခန်း (Guided Practice)'}
                     {currentStage === 7 && 'အဆင့် ၇ • အလွတ်ပြန်လည်မှတ်မိခြင်း (Active Recall)'}
                     {currentStage === 9 && 'အဆင့် ၉ • နားထောင်စွမ်းရည် လေ့ကျင့်ခန်း (Listening Comprehension)'}
                     {currentStage === 11 && 'အဆင့် ၁၁ • ကျွမ်းကျင်မှု စစ်ဆေးမေးခွန်းများ (Mastery Questions)'}
                     {currentStage === 13 && 'အဆင့် ၁၃ • တရားဝင် သင်ခန်းစာ စာမေးပွဲ (Mastery Test • အချိန်ကန့်သတ်)'}
-                  </span>
-                  <h2 className="text-base font-bold text-foreground mt-0.5">
+                  </StatusBadge>
+                  <h2 className="text-base sm:text-lg font-bold text-foreground font-myanmar">
                     မေးခွန်း {exerciseIndex + 1}
                   </h2>
                 </div>
                 {currentStage === 13 && (
-                  <span className="text-xs font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full font-semibold">
+                  <StatusBadge tone="indigo" size="sm" className="font-mono font-semibold">
                     စာမေးပွဲ စနစ် (Test Mode)
-                  </span>
+                  </StatusBadge>
                 )}
               </div>
 
               {/* Listening audio control if Stage 9 */}
               {currentStage === 9 && (
-                <div className="bg-muted/50 border border-border rounded-2xl p-5 text-center space-y-3 mb-4">
-                  <span className="text-[10px] text-muted-foreground uppercase font-mono block">
+                <PaperCard variant="subtle" radius="2xl" padding="md" className="text-center space-y-3 mb-4">
+                  <span className="text-[11px] text-muted-foreground uppercase font-mono block">
                     စကားပြောခန်း: {pack.listening.titleMy || pack.listening.title}
                   </span>
                   <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <motion.button
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
+                    <button
+                      type="button"
                       onClick={() => {
                         if (isPlaying && currentPlayingText === pack.listening.transcript) {
                           stop();
@@ -2090,10 +2139,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           play(pack.listening.transcript, pack.listening.audio);
                         }
                       }}
-                      className={`px-6 py-3 rounded-2xl text-white text-xs font-semibold inline-flex items-center space-x-2 transition shadow-sm cursor-pointer ${
+                      className={`px-6 py-3 rounded-2xl text-primary-foreground text-xs font-semibold inline-flex items-center gap-2 transition shadow-2xs cursor-pointer font-myanmar ${
                         isPlaying && currentPlayingText === pack.listening.transcript
-                          ? 'bg-indigo-600 ring-4 ring-indigo-500/30 animate-pulse'
-                          : 'bg-indigo-600 hover:bg-indigo-700'
+                          ? 'bg-primary ring-4 ring-primary/30 animate-pulse'
+                          : 'bg-primary hover:bg-primary/90'
                       }`}
                       title="စကားပြောအသံ ဖွင့်မည် [Space]"
                     >
@@ -2103,14 +2152,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           ? 'စကားပြောအသံ ဖွင့်နေသည်...'
                           : 'စကားပြောအသံ ဖွင့်မည်'}
                       </span>
-                      <kbd className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/30 font-mono text-white">
+                      <kbd className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                         Space
                       </kbd>
-                    </motion.button>
+                    </button>
 
-                    <motion.button
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
+                    <button
+                      type="button"
                       onClick={() => {
                         if (isShadowing3x && currentPlayingText === pack.listening.transcript) {
                           stop();
@@ -2118,26 +2166,26 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           play3xShadowingLoop(pack.listening.transcript, pack.listening.audio);
                         }
                       }}
-                      className={`px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center space-x-1.5 transition shadow-sm cursor-pointer border font-myanmar ${
+                      className={`px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer border font-myanmar ${
                         isShadowing3x && currentPlayingText === pack.listening.transcript
-                          ? 'bg-amber-600 text-white border-amber-600 ring-4 ring-amber-500/30 animate-pulse'
-                          : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                          ? 'bg-warning text-warning-foreground border-warning ring-4 ring-warning/30 animate-pulse'
+                          : 'bg-[var(--tone-amber-bg)] hover:brightness-95 text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
                       }`}
                       title="🔁 3x Shadowing Loop (1.5-second pause between repetitions)"
                     >
-                      <span>🔁</span>
+                      <span aria-hidden="true">🔁</span>
                       <span>
                         {isShadowing3x && currentPlayingText === pack.listening.transcript
                           ? `3x Loop (${shadowing3xIteration}/3)`
                           : '🔁 3x Shadowing Loop'}
                       </span>
-                    </motion.button>
+                    </button>
                   </div>
                   {hasAnsweredListening && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      className="mt-4 pt-3 border-t border-border text-left text-xs font-japanese text-foreground whitespace-pre-line bg-card p-4 rounded-xl border border-border shadow-xs"
+                      className="mt-4 pt-3 border-t border-border text-left text-xs font-japanese text-foreground whitespace-pre-line bg-card p-4 rounded-xl border shadow-2xs leading-relaxed"
                     >
                       <span className="text-[10px] text-muted-foreground uppercase font-mono block mb-1 font-sans">
                         စကားပြောစာသား (ဖွင့်ပြထားသည်):
@@ -2145,7 +2193,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       {pack.listening.transcript}
                     </motion.div>
                   )}
-                </div>
+                </PaperCard>
               )}
 
               {/* Question Box */}
@@ -2154,36 +2202,36 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 if (!q) {
                   return (
                     <div className="text-center py-8 space-y-3">
-                      <p className="text-muted-foreground text-xs">အဆင့်ပြီးဆုံးပါပြီ — နောက်ထပ်မေးခွန်း မရှိတော့ပါ။</p>
-                      <motion.button
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
+                      <p className="text-muted-foreground text-xs font-myanmar leading-relaxed">
+                        အဆင့်ပြီးဆုံးပါပြီ — နောက်ထပ်မေးခွန်း မရှိတော့ပါ။
+                      </p>
+                      <button
+                        type="button"
                         onClick={handleNextQuestion}
-                        className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-xs"
+                        className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold cursor-pointer shadow-2xs font-myanmar"
                       >
                         နောက်တစ်ဆင့်သို့ ဆက်သွားမည် →
-                      </motion.button>
+                      </button>
                     </div>
                   );
                 }
 
                 return (
                   <div className="space-y-4">
-                    <div className="text-base font-semibold text-foreground flex items-start justify-between">
-                      <div className="space-y-1">
-                        <span className="leading-snug font-myanmar block">
+                    <div className="text-base font-semibold text-foreground flex items-start justify-between gap-3">
+                      <div className="space-y-1.5 min-w-0">
+                        <span className="leading-relaxed font-myanmar block py-0.5">
                           {q.promptMy || q.questionMy || q.prompt}
                         </span>
                         {q.promptMy && q.prompt !== q.promptMy && (
-                          <span className="text-xs text-muted-foreground font-japanese block">
+                          <span className="text-xs sm:text-sm text-muted-foreground font-japanese block leading-relaxed">
                             {q.prompt}
                           </span>
                         )}
                       </div>
                       {q.audio && (
-                        <motion.button
-                          whileHover={{ scale: 1.08 }}
-                          whileTap={{ scale: 0.92 }}
+                        <button
+                          type="button"
                           onClick={() => {
                             const hasJaInPrompt = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(q.prompt);
                             const targetText = hasJaInPrompt
@@ -2198,10 +2246,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                               play(targetText, q.audio);
                             }
                           }}
-                          className={`p-2 rounded-xl transition ml-3 shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                          className={`p-2 rounded-xl transition shrink-0 cursor-pointer flex items-center gap-1.5 ${
                             isPlaying && (currentPlayingText === q.prompt || (q.explanation && currentPlayingText === q.explanation))
-                              ? 'bg-indigo-600 text-white ring-2 ring-indigo-500/50 shadow-sm animate-pulse'
-                              : 'bg-card hover:bg-muted border border-border text-foreground shadow-xs'
+                              ? 'bg-primary text-primary-foreground ring-2 ring-primary/40 shadow-xs animate-pulse'
+                              : 'bg-card hover:bg-muted border border-border text-foreground shadow-2xs'
                           }`}
                           title="Play question audio [Space]"
                         >
@@ -2209,35 +2257,67 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           <kbd className="text-[10px] px-1 rounded bg-muted border border-border font-mono text-muted-foreground">
                             {getDisplayBadge('PLAY_AUDIO')}
                           </kbd>
-                        </motion.button>
+                        </button>
                       )}
                     </div>
 
-                    {/* Multiple choice options */}
+                    {/* Multiple choice options (2×2 tactile tiles) */}
                     {q.choices && q.choices.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
                         {assessmentSession.getOptions(q).map((opt, i) => {
                           const isSelected = selectedOption?.id === opt.id;
+                          const isCorrectTile = Boolean(
+                            feedback && (opt.text === q.answer || (isSelected && feedback.isCorrect))
+                          );
+                          const isWrongSelectedTile = Boolean(
+                            feedback && isSelected && !feedback.isCorrect
+                          );
+
+                          let tileClass =
+                            'bg-card border-border border-b-[var(--border-strong)] text-foreground hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] shadow-2xs';
+                          if (isCorrectTile) {
+                            tileClass =
+                              'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] border-b-emerald-600 text-[var(--tone-emerald-fg)] ring-1 ring-emerald-500/25 shadow-2xs';
+                          } else if (isWrongSelectedTile) {
+                            tileClass =
+                              'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] border-b-rose-600 text-[var(--tone-rose-fg)] shadow-2xs';
+                          } else if (feedback) {
+                            tileClass =
+                              'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-60';
+                          } else if (isSelected) {
+                            tileClass =
+                              'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500/30 shadow-xs';
+                          }
+
                           return (
-                            <motion.button
+                            <button
                               key={opt.id}
-                              whileHover={!feedback ? { scale: 1.015, x: 2 } : {}}
-                              whileTap={!feedback ? { scale: 0.98 } : {}}
+                              type="button"
                               onClick={() => !feedback && setSelectedOption(opt)}
                               disabled={Boolean(feedback)}
-                              className={`p-3.5 rounded-2xl border text-left text-xs font-medium transition flex items-center justify-between cursor-pointer ${
-                                isSelected
-                                  ? 'bg-indigo-50 border-indigo-300 text-indigo-900 dark:text-indigo-200 ring-1 ring-indigo-500 shadow-xs'
-                                  : 'bg-muted/50 border-border text-foreground hover:bg-card hover:border-border/80 shadow-xs'
-                              }`}
+                              className={`min-h-[72px] sm:min-h-[80px] p-3.5 sm:p-4 rounded-2xl border border-b-[3px] text-left text-xs font-medium transition-all flex items-center justify-between gap-2 cursor-pointer active:translate-y-[1px] active:border-b-2 disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${tileClass}`}
                             >
-                              <span className="flex items-center">
-                                <kbd className="w-5 h-5 rounded-md bg-card border border-border text-muted-foreground text-[10px] flex items-center justify-center mr-2.5 font-mono shadow-xs">
+                              <span className="flex items-center min-w-0">
+                                <kbd
+                                  className={`w-6 h-6 rounded-lg border text-[11px] flex items-center justify-center mr-2.5 font-mono font-bold shrink-0 ${
+                                    isSelected && !feedback
+                                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                                      : isCorrectTile
+                                      ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                                      : isWrongSelectedTile
+                                      ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+                                      : 'bg-[var(--surface-subtle)] border-border text-muted-foreground'
+                                  }`}
+                                >
                                   {i + 1}
                                 </kbd>
-                                <span className="font-japanese text-sm">{opt.text}</span>
+                                <span className="font-japanese text-sm leading-relaxed break-words">
+                                  {opt.text}
+                                </span>
                               </span>
-                            </motion.button>
+                              {isCorrectTile && <Check className="w-4 h-4 shrink-0" />}
+                              {isWrongSelectedTile && <X className="w-4 h-4 shrink-0" />}
+                            </button>
                           );
                         })}
                       </div>
@@ -2251,9 +2331,9 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           placeholder="ဂျပန်ဘာသာဖြင့် ရိုက်ထည့်ပါ (Romaji ရိုက်လျှင် Kana သို့ ပြောင်းလဲပေးပါမည်)..."
                           disabled={Boolean(feedback)}
                           autoFocus
-                          className="w-full bg-muted/50 border border-border rounded-2xl px-4 py-3.5 text-sm text-foreground font-japanese focus:outline-none focus:border-indigo-500 shadow-xs"
+                          className="w-full bg-[var(--surface-subtle)] border border-border rounded-2xl px-4 py-3.5 text-sm text-foreground font-japanese focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary shadow-2xs"
                         />
-                        <span className="text-[10px] text-muted-foreground block font-myanmar">
+                        <span className="text-[10px] text-muted-foreground block font-myanmar leading-relaxed">
                           အကြံပြုချက်: Romaji တိုက်ရိုက်ရိုက်နိုင်ပါသည် (ဥပမာ &quot;watashi&quot; -&gt; &quot;わたし&quot;)။
                         </span>
                       </div>
@@ -2262,8 +2342,9 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     {/* Hint option if guided practice */}
                     {currentStage === 6 && !usedHint && !feedback && (
                       <button
+                        type="button"
                         onClick={() => setUsedHint(true)}
-                        className="text-xs text-muted-foreground hover:text-foreground flex items-center space-x-1.5 transition cursor-pointer font-myanmar"
+                        className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition cursor-pointer font-myanmar"
                       >
                         <HelpCircle className="w-3.5 h-3.5" />
                         <span>အရိပ်အမြွက် ကြည့်မည် (အမှတ်လျော့နိုင်ပါသည်)</span>
@@ -2273,109 +2354,110 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       <motion.div
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 font-myanmar"
+                        className="text-xs text-[var(--tone-amber-fg)] bg-[var(--tone-amber-bg)] p-3.5 rounded-xl border border-[var(--tone-amber-border)] font-myanmar leading-relaxed"
                       >
                         {q.hintMy || (q.hint ? `အရိပ်အမြွက်: ${q.hint}` : q.explanationMy || q.explanation)}
                       </motion.div>
                     )}
-
-                    {/* Feedback Panel */}
-                    <AnimatePresence>
-                      {feedback && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className={`p-4 rounded-2xl border space-y-1.5 text-xs ${
-                            feedback.isCorrect
-                              ? 'bg-green-50 border-green-200 text-green-800 shadow-xs'
-                              : 'bg-red-50 border-red-200 text-red-800 shadow-xs'
-                          }`}
-                        >
-                          <div className="font-bold flex items-center space-x-2 text-sm font-myanmar">
-                            {feedback.isCorrect ? (
-                              <>
-                                <Check className="w-4 h-4 text-emerald-600" />
-                                <span>အဖြေမှန် (Correct!)</span>
-                              </>
-                            ) : (
-                              <>
-                                <X className="w-4 h-4 text-rose-600" />
-                                <span>အဖြေမှား (အဖြေမှန်: {q.answer})</span>
-                              </>
-                            )}
-                          </div>
-                          <p className="leading-relaxed font-myanmar">
-                            {q.explanationMy || feedback.explanation}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
 
                     {/* Matching Learner Trap Warning Card (言わない!) */}
                     {(() => {
                       const matchingTrap = getMatchingMistakeForQuestion(q);
                       if (!matchingTrap) return null;
                       return (
-                        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1.5 text-xs font-myanmar">
-                          <div className="flex items-center justify-between text-amber-800 font-bold">
-                            <span className="flex items-center space-x-1.5">
-                              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                        <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-3.5 space-y-1.5 text-xs font-myanmar">
+                          <div className="flex items-center justify-between text-[var(--tone-amber-fg)] font-bold">
+                            <span className="flex items-center gap-1.5">
+                              <AlertCircle className="w-4 h-4 shrink-0" />
                               <span>⚠️ သတိပြုရန် (Common Learner Trap / 言わない!)</span>
                             </span>
                             <button
+                              type="button"
                               onClick={() => {
                                 setReferenceTab('mistakes');
                                 setIsReferenceOpen(true);
                               }}
-                              className="text-[11px] text-amber-700 hover:text-amber-900 underline font-mono flex items-center space-x-0.5 cursor-pointer"
+                              className="text-[11px] text-[var(--tone-amber-fg)] hover:underline font-mono flex items-center gap-0.5 cursor-pointer"
                             >
                               <span>Rule</span>
                               <ArrowRight className="w-3 h-3" />
                             </button>
                           </div>
-                          <div className="text-foreground font-medium">
+                          <div className="text-foreground font-medium leading-relaxed py-0.5">
                             {matchingTrap.warningBurmese}
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          <p className="text-[11px] text-muted-foreground leading-relaxed py-0.5">
                             {matchingTrap.detailedExplanationMy}
                           </p>
                         </div>
                       );
                     })()}
 
-                    {/* Submit / Next Button */}
-                    <div className="pt-2">
+                    {/* Submit / Docked Full-Width Feedback Bar */}
+                    <AnimatePresence mode="wait">
                       {!feedback ? (
-                        <motion.button
-                          whileHover={{ scale: 1.01 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={handleCheckAnswer}
-                          disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
-                          className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-xs tracking-wide transition shadow-sm cursor-pointer font-myanmar flex items-center justify-center gap-2"
-                        >
-                          <span>အဖြေစစ်ဆေးမည် (Check)</span>
-                          <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
-                            {getDisplayBadge('SUBMIT_ANSWER')}
-                          </kbd>
-                        </motion.button>
+                        <div key="check-cta" className="pt-2">
+                          <button
+                            type="button"
+                            onClick={handleCheckAnswer}
+                            disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
+                            className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-xs tracking-wide transition border-b-[3px] border-indigo-800 active:translate-y-[1px] active:border-b-2 shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <span>အဖြေစစ်ဆေးမည် (Check)</span>
+                            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
+                              {getDisplayBadge('SUBMIT_ANSWER')}
+                            </kbd>
+                          </button>
+                        </div>
                       ) : (
-                        <motion.button
-                          whileHover={{ scale: 1.01 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={handleNextQuestion}
-                          className="w-full py-3.5 rounded-2xl bg-card hover:bg-muted border border-border text-foreground font-semibold text-xs tracking-wide transition shadow-xs cursor-pointer font-myanmar flex items-center justify-center gap-2"
+                        <motion.div
+                          key="docked-feedback-bar"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-4 px-6 sm:px-8 py-4 sm:py-5 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                            feedback.isCorrect
+                              ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                              : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+                          }`}
                         >
-                          <span>နောက်မေးခွန်းသို့ (Next) →</span>
-                          <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-muted-foreground">
-                            {getDisplayBadge('NEXT_ITEM')}
-                          </kbd>
-                        </motion.button>
+                          <div className="space-y-1 min-w-0 flex-1">
+                            <div className="font-bold flex items-center gap-2 text-sm font-myanmar">
+                              {feedback.isCorrect ? (
+                                <>
+                                  <Check className="w-4 h-4 shrink-0" />
+                                  <span>အဖြေမှန် (Correct!)</span>
+                                </>
+                              ) : (
+                                <>
+                                  <X className="w-4 h-4 shrink-0" />
+                                  <span>အဖြေမှား (အဖြေမှန်: {q.answer})</span>
+                                </>
+                              )}
+                            </div>
+                            <p className="text-xs leading-relaxed font-myanmar py-0.5 text-foreground">
+                              {q.explanationMy || feedback.explanation}
+                            </p>
+                          </div>
+
+                          <Button
+                            type="button"
+                            variant={feedback.isCorrect ? 'primary' : 'urgent'}
+                            size="md"
+                            onClick={handleNextQuestion}
+                            className="shrink-0 w-full sm:w-auto font-myanmar"
+                          >
+                            <span>နောက်မေးခွန်းသို့ (Next) →</span>
+                            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
+                              {getDisplayBadge('NEXT_ITEM')}
+                            </kbd>
+                          </Button>
+                        </motion.div>
                       )}
-                    </div>
+                    </AnimatePresence>
                   </div>
                 );
               })()}
-            </div>
+            </PaperCard>
           )}
 
           {/* STAGE 10: SHADOWING PRACTICE */}
@@ -2400,72 +2482,63 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
           {/* STAGE 12: SRS CARD CREATION */}
           {currentStage === 12 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 text-center shadow-sm font-myanmar">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="w-20 h-20 rounded-full bg-indigo-50 border border-indigo-200 mx-auto flex items-center justify-center text-indigo-600 shadow-xs"
-              >
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6 text-center font-myanmar">
+              <div className="w-20 h-20 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] mx-auto flex items-center justify-center text-[var(--tone-indigo-fg)] shadow-2xs">
                 <Layers className="w-10 h-10" />
-              </motion.div>
+              </div>
 
-              <div className="space-y-2">
-                <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 inline-block">
+              <div className="space-y-2.5">
+                <StatusBadge tone="indigo" size="sm" uppercase className="font-mono font-semibold">
                   အဆင့် ၁၂ • SRS စနစ်သို့ ထည့်သွင်းခြင်း
-                </span>
+                </StatusBadge>
                 <h2 className="text-2xl font-bold text-foreground tracking-tight">
                   SRS ကတ်များ ထုတ်ယူခြင်း
                 </h2>
-                <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed py-0.5">
                   ရေရှည်မှတ်မိစေရန်အတွက် ဝေါဟာရနှင့် ခန်ဂျီတစ်ခုချင်းစီကို မှတ်မိစစ်ဆေးခြင်း၊ ရိုက်ထည့်ဖြေဆိုခြင်း နှင့် အသံထွက်ဖတ်ရှုခြင်း SRS ကတ်များအဖြစ် အလိုအလျောက် ခွဲခြမ်းထည့်သွင်းပေးမည် ဖြစ်ပါသည်။
                 </p>
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <button
+                type="button"
                 onClick={generateLessonCards}
-                className="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-sm inline-flex items-center space-x-2 cursor-pointer"
+                className="px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition shadow-2xs inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>SRS ကတ်များ ထုတ်ယူပြီး စာမေးပွဲ စတင်မည် →</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-500 font-mono text-indigo-100">
+                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
                   Enter ↵
                 </kbd>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
-            </div>
+              </button>
+            </PaperCard>
           )}
 
           {/* STAGE 14: REMEDIATION / OUTCOME */}
           {currentStage === 14 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm font-myanmar">
-              <div className="text-center space-y-2">
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                  className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center shadow-xs ${
+            <PaperCard variant="default" radius="3xl" padding="lg" accent={lastTestResult?.passed ? 'emerald' : 'amber'} className="space-y-6 font-myanmar">
+              <div className="text-center space-y-2.5">
+                <div
+                  className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center shadow-2xs border ${
                     lastTestResult?.passed
-                      ? 'bg-emerald-50 text-emerald-600 border border-emerald-200'
-                      : 'bg-amber-50 text-amber-600 border border-amber-200'
+                      ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border-[var(--tone-emerald-border)]'
+                      : 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
                   }`}
                 >
                   <Award className="w-10 h-10" />
-                </motion.div>
+                </div>
 
-                <h2 className="text-2xl font-bold text-foreground tracking-tight">
+                <h2 className="text-2xl font-bold text-foreground tracking-tight leading-snug">
                   {lastTestResult?.passed
                     ? `${pack.titleMyanmar || pack.title} အောင်မြင်ပါပြီ!`
                     : 'စာမေးပွဲ ပြီးဆုံးပါပြီ — အားနည်းချက်များကို ပြန်လည်လေ့လာပါ'}
                 </h2>
-                <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed py-0.5">
                   {lastTestResult?.summary}
                 </p>
               </div>
 
               {/* Score breakdown across all 5 skills */}
-              <div className="bg-muted/50 border border-border rounded-2xl p-5 space-y-2.5">
+              <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-2.5">
                 <span className="text-xs uppercase font-semibold text-muted-foreground block mb-2 font-mono">
                   ဘာသာရပ်စွမ်းရည် ၅ မျိုး ရလဒ်ခွဲခြမ်းစိတ်ဖြာချက်
                 </span>
@@ -2489,27 +2562,27 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       className="flex items-center justify-between text-xs py-2 border-b border-border last:border-0"
                     >
                       <span className="text-foreground font-medium">{skillLabelMap[skill]}</span>
-                      <div className="flex items-center space-x-3">
-                        <span className="text-muted-foreground font-mono text-xs">
+                      <div className="flex items-center gap-3">
+                        <span className="text-muted-foreground font-mono text-xs tabular-nums">
                           {data.correct}/{data.total} ({pct}%)
                         </span>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono ${
-                            passed ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
-                          }`}
+                        <StatusBadge
+                          tone={passed ? 'emerald' : 'rose'}
+                          size="xs"
+                          className="font-bold font-mono"
                         >
                           {passed ? 'အောင်မြင် (PASS)' : `ကျရှုံး (< ${threshold}%)`}
-                        </span>
+                        </StatusBadge>
                       </div>
                     </div>
                   );
                 })}
-              </div>
+              </PaperCard>
 
               {/* Review of incorrect test questions */}
               {testIncorrectQuestions.length > 0 && (
-                <div className="bg-muted/50 border border-border rounded-2xl p-5 space-y-3 text-left">
-                  <span className="text-xs uppercase font-semibold text-rose-700 block font-mono">
+                <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-3 text-left">
+                  <span className="text-xs uppercase font-semibold text-[var(--tone-rose-fg)] block font-mono">
                     ပြန်လည်သုံးသပ်ရမည့် မေးခွန်းများ ({testIncorrectQuestions.length})
                   </span>
                   <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
@@ -2518,22 +2591,21 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                         key={idx}
                         className="border-b border-border pb-2.5 last:border-0 text-xs space-y-1"
                       >
-                        <p className="text-foreground font-medium font-japanese">{q.promptMy || q.questionMy || q.prompt}</p>
-                        <p className="text-rose-700 text-[11px]">အဖြေမှန်: {q.answer}</p>
+                        <p className="text-foreground font-medium font-japanese leading-relaxed">{q.promptMy || q.questionMy || q.prompt}</p>
+                        <p className="text-[var(--tone-rose-fg)] text-[11px]">အဖြေမှန်: {q.answer}</p>
                         {(q.explanationMy || q.explanation) && (
-                          <p className="text-muted-foreground text-[10px] leading-relaxed">{q.explanationMy || q.explanation}</p>
+                          <p className="text-muted-foreground text-[11px] leading-relaxed">{q.explanationMy || q.explanation}</p>
                         )}
                       </div>
                     ))}
                   </div>
-                </div>
+                </PaperCard>
               )}
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 {!lastTestResult?.passed && (
-                  <motion.button
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.98 }}
+                  <button
+                    type="button"
                     onClick={() => {
                       setTestScores({
                         vocab: { correct: 0, total: 0 },
@@ -2548,51 +2620,43 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       setAssessmentSession(new AssessmentSession());
                       setCurrentStage(13);
                     }}
-                    className="flex-1 py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs tracking-wide transition shadow-xs cursor-pointer"
+                    className="flex-1 py-3.5 rounded-2xl bg-warning hover:brightness-95 text-warning-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer"
                   >
                     🔄 မေးခွန်းအသစ်များဖြင့် ပြန်လည်ဖြေဆိုမည်
-                  </motion.button>
+                  </button>
                 )}
-                <motion.button
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
+                  type="button"
                   onClick={() => setCurrentStage(15)}
-                  className="flex-1 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs tracking-wide transition shadow-xs cursor-pointer"
+                  className="flex-1 py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer"
                 >
                   အဆင့် ၁၅ တိုးတက်မှုရလဒ် ကြည့်မည် →
-                </motion.button>
+                </button>
               </div>
-            </div>
+            </PaperCard>
           )}
 
           {/* STAGE 15: PROGRESS UPDATE */}
           {currentStage === 15 && (
-            <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-sm font-myanmar">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="w-20 h-20 rounded-full bg-emerald-50 border border-emerald-200 mx-auto flex items-center justify-center text-emerald-600 shadow-xs"
-              >
+            <PaperCard variant="default" radius="3xl" padding="lg" accent="emerald" className="text-center space-y-6 font-myanmar">
+              <div className="w-20 h-20 rounded-full bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] mx-auto flex items-center justify-center text-[var(--tone-emerald-fg)] shadow-2xs">
                 <Check className="w-10 h-10" />
-              </motion.div>
+              </div>
 
-              <div className="space-y-2">
-                <span className="text-xs uppercase font-mono tracking-wider text-indigo-700 font-semibold px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 inline-block">
+              <div className="space-y-2.5">
+                <StatusBadge tone="indigo" size="sm" uppercase className="font-mono font-semibold">
                   အဆင့် ၁၅ • သင်ယူမှု တိုးတက်မှု သိမ်းဆည်းခြင်း
-                </span>
+                </StatusBadge>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   အဆင့် ၁၅ ဆင့်စလုံး ပြီးမြောက်ပါပြီ
                 </h2>
-                <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed py-0.5">
                   သင်၏ စာမေးပွဲမှတ်တမ်း၊ SRS ကတ်များနှင့် သင်ယူမှု အချက်အလက်များကို IndexedDB တွင် အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2 relative z-20">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="button"
                   data-testid="stage-15-return-btn"
                   onClick={async () => {
@@ -2602,12 +2666,12 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     }
                     onExit();
                   }}
-                  className="px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-xs tracking-wide transition shadow-sm cursor-pointer pointer-events-auto"
+                  className="px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   ပြီးဆုံး၍ ပင်မစာမျက်နှာသို့ ပြန်သွားမည်
-                </motion.button>
+                </button>
               </div>
-            </div>
+            </PaperCard>
           )}
         </motion.div>
       </AnimatePresence>
@@ -2628,6 +2692,6 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         isBookmarked={isBookmarked}
         onToggleBookmark={handleToggleBookmark}
       />
-    </div>
+    </PageContainer>
   );
 };
