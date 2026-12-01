@@ -855,7 +855,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
             </motion.div>
           </div>
 
-          {/* Action Controls & Rating Bar */}
+          {/* Action Controls & Tactile Rating Bar */}
           <AnimatePresence mode="wait">
             {isFlipped ? (
               <motion.div
@@ -864,13 +864,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.18 }}
-                className="space-y-2 font-myanmar"
+                className="space-y-2.5 font-myanmar bg-card border border-border rounded-2xl p-3.5 sm:p-4 shadow-2xs"
               >
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => handleRate('again')}
-                    className="py-3 px-3 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] hover:brightness-95 text-[var(--tone-rose-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] border-b-[3px] border-b-rose-500 hover:brightness-95 text-[var(--tone-rose-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex items-center gap-1.5">
                       <span>ထပ်လုပ်မည်</span>
@@ -884,7 +884,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRate('hard')}
-                    className="py-3 px-3 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] hover:brightness-95 text-[var(--tone-amber-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] border-b-[3px] border-b-amber-500 hover:brightness-95 text-[var(--tone-amber-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex items-center gap-1.5">
                       <span>ခက်သည်</span>
@@ -898,7 +898,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRate('good')}
-                    className="py-3 px-3 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] hover:brightness-95 text-[var(--tone-emerald-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] border-b-[3px] border-b-emerald-600 hover:brightness-95 text-[var(--tone-emerald-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex items-center gap-1.5">
                       <span>ကောင်းသည်</span>
@@ -912,7 +912,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRate('easy')}
-                    className="py-3 px-3 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] hover:brightness-95 text-[var(--tone-indigo-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] border-b-[3px] border-b-indigo-600 hover:brightness-95 text-[var(--tone-indigo-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex items-center gap-1.5">
                       <span>လွယ်ကူသည်</span>
@@ -938,10 +938,10 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFlipped(true)}
-                  className="w-full py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-[3px] border-indigo-800 active:translate-y-[1px] active:border-b-2 font-semibold text-xs tracking-wide transition-all shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span>အဖြေကြည့်မည် (Show Answer)</span>
-                  <kbd className="px-2 py-0.5 rounded bg-black/20 border border-white/25 text-primary-foreground text-[10px] font-mono">
+                  <kbd className="px-2 py-0.5 rounded bg-black/20 border border-white/25 text-white text-[10px] font-mono">
                     {getDisplayBadge('FLIP_CARD')}
                   </kbd>
                 </button>

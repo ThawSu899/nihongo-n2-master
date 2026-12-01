@@ -26,6 +26,9 @@ import {
 import { db } from '../../data/db/dexie-db';
 import { ContentLoader } from '../../data/content/content-loader';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
 
 interface StarScrambleTrainerProps {
   onExit?: () => void;
@@ -270,18 +273,19 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-20 select-none">
       {/* Top Header */}
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <div className="flex items-center space-x-2">
           {onExit && (
-            <button
+            <Button
+              variant="secondary"
+              size="xs"
               onClick={onExit}
-              className="flex items-center space-x-1 py-1 px-2.5 rounded-lg bg-card border border-border text-foreground hover:text-foreground hover:bg-muted/50 transition cursor-pointer shadow-2xs"
+              leftIcon={<ArrowLeft className="w-3.5 h-3.5" />}
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back</span>
-            </button>
+              Back
+            </Button>
           )}
-          <span className="font-mono text-amber-600 font-bold uppercase tracking-wider flex items-center gap-1.5">
+          <span className="font-mono text-[var(--tone-amber-fg)] font-bold uppercase tracking-wider flex items-center gap-1.5">
             <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
             <span>★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)</span>
             <span className="sr-only">★ 文法・並べ替え (Sentence Scramble)</span>
@@ -290,18 +294,19 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
 
         <div className="flex items-center space-x-2 font-mono text-xs font-myanmar">
           {/* Level Switcher */}
-          <div className="flex items-center p-0.5 bg-muted rounded-lg border border-border text-[10px]">
+          <div className="flex items-center p-0.5 bg-[var(--surface-subtle)] rounded-xl border border-border text-[10px]">
             {(['All', 'N5', 'N4', 'N3', 'N2'] as const).map((lvl) => (
               <button
                 key={lvl}
+                type="button"
                 onClick={() => {
                   setSelectedLevel(lvl);
                   setCurrentIndex(0);
                   resetPuzzleState();
                 }}
-                className={`px-2 py-0.5 rounded transition cursor-pointer font-bold ${
+                className={`px-2 py-0.5 rounded-lg transition cursor-pointer font-bold ${
                   selectedLevel === lvl
-                    ? 'bg-card text-indigo-700 shadow-2xs'
+                    ? 'bg-card text-[var(--tone-indigo-fg)] shadow-2xs border border-border'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -313,14 +318,14 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
           <span className="text-foreground">
             မေးခွန်း {currentIndex + 1} / {activePuzzlePool.length}
           </span>
-          <span className="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px]">
+          <StatusBadge tone="indigo" size="xs" className="font-mono">
             JLPT {currentPuzzle.level}
-          </span>
+          </StatusBadge>
         </div>
       </div>
 
       {/* Main Puzzle Card */}
-      <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 space-y-8 shadow-sm relative overflow-hidden font-myanmar">
+      <PaperCard variant="default" radius="3xl" padding="lg" accent="amber" className="space-y-7 font-myanmar">
         {/* Question Header & Title */}
         <div className="space-y-1.5 border-b border-border pb-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
@@ -328,18 +333,18 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
               <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
               <span>★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)</span>
             </h2>
-            <span className="text-xs font-mono text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 font-semibold">
+            <StatusBadge tone="amber" size="xs" className="font-mono font-semibold">
               အမှတ်ပေးမည့်နေရာ: 3rd Blank [★] Slot
-            </span>
+            </StatusBadge>
           </div>
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-2 flex-wrap text-xs text-muted-foreground">
             <span>မေးခွန်း: အောက်ပါဝါကျရှိ ★ နေရာတွင် ဝင်ရမည့် အသင့်တော်ဆုံးကို ရွေးချယ်ပါ။</span>
             <span className="font-japanese font-semibold text-foreground">{currentPuzzle.title}</span>
           </div>
         </div>
 
-        {/* The Sentence with 4 Blank Slots */}
-        <div className="bg-muted/50 border border-border rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+        {/* Sentence Target Assembly Zone with 4 Tactile Blank Slots */}
+        <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-4">
           <div className="text-lg sm:text-xl md:text-2xl font-japanese leading-loose text-foreground flex flex-wrap items-center gap-x-2 gap-y-3">
             {/* Sentence Prefix */}
             <span className="text-foreground font-medium">{currentPuzzle.prefix}</span>
@@ -351,12 +356,13 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
 
               let slotBorder = 'border-dashed border-border bg-card text-muted-foreground';
               if (token) {
-                slotBorder = 'border-solid border-indigo-500 bg-indigo-50 text-indigo-900 shadow-xs';
+                slotBorder =
+                  'border-solid border-[var(--tone-indigo-border)] border-b-indigo-600 bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] shadow-xs';
               }
               if (isStar) {
                 slotBorder = token
-                  ? 'border-solid border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-400/40 shadow-xs'
-                  : 'border-dashed border-amber-400 bg-amber-50/50 text-amber-700';
+                  ? 'border-solid border-[var(--tone-amber-border)] border-b-amber-500 bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] ring-2 ring-amber-400/35 shadow-xs'
+                  : 'border-dashed border-[var(--tone-amber-border)] bg-[var(--tone-amber-bg)]/60 text-[var(--tone-amber-fg)]';
               }
 
               // After evaluation
@@ -365,21 +371,24 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
                 const isThisSlotCorrect = optNum === correctOptionForThisSlot;
                 if (isStar) {
                   slotBorder = evaluation.isStarCorrect
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-800'
-                    : 'border-rose-500 bg-rose-50 text-rose-800';
+                    ? 'border-[var(--tone-emerald-border)] border-b-emerald-600 bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)]'
+                    : 'border-[var(--tone-rose-border)] border-b-rose-600 bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)]';
                 } else if (isThisSlotCorrect) {
-                  slotBorder = 'border-emerald-300 bg-emerald-50/70 text-emerald-700';
+                  slotBorder =
+                    'border-[var(--tone-emerald-border)] bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)]';
                 } else {
-                  slotBorder = 'border-rose-300 bg-rose-50/70 text-rose-700';
+                  slotBorder =
+                    'border-[var(--tone-rose-border)] bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)]';
                 }
               }
 
               return (
                 <button
                   key={slotIdx}
+                  type="button"
                   onClick={() => handleClearSlot(slotIdx)}
                   disabled={Boolean(evaluation)}
-                  className={`min-w-[90px] sm:min-w-[120px] h-12 sm:h-14 px-3 rounded-xl border-2 flex items-center justify-center font-bold text-sm sm:text-base transition cursor-pointer relative group ${slotBorder}`}
+                  className={`min-w-[90px] sm:min-w-[120px] h-12 sm:h-14 px-3 rounded-xl border-2 border-b-[3px] flex items-center justify-center font-bold text-sm sm:text-base transition-all cursor-pointer relative group ${slotBorder}`}
                   title={
                     token
                       ? `နှိပ်၍ ဖယ်ရှားရန် (ရွေးချယ်မှု ${token.optionNumber})`
@@ -387,18 +396,18 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
                   }
                 >
                   {isStar && (
-                    <span className="absolute -top-3 -right-2 w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-xs font-bold text-xs select-none">
+                    <span className="absolute -top-3 -right-2 w-6 h-6 rounded-full bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] flex items-center justify-center shadow-xs font-bold text-xs select-none">
                       ★
                     </span>
                   )}
 
                   {token ? (
                     <span className="flex items-center gap-1 font-japanese">
-                      <span className="text-[10px] font-mono opacity-60">({token.optionNumber})</span>
+                      <span className="text-[10px] font-mono opacity-65">({token.optionNumber})</span>
                       <span>{token.text}</span>
                     </span>
                   ) : (
-                    <span className="font-mono text-xs opacity-50">
+                    <span className="font-mono text-xs opacity-60">
                       {`[ ${slotIdx + 1} ]`}
                     </span>
                   )}
@@ -409,35 +418,36 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
             {/* Sentence Suffix */}
             <span className="text-foreground font-medium">{currentPuzzle.suffix}</span>
           </div>
-        </div>
+        </PaperCard>
 
-        {/* Available Phrase Tokens Tray */}
-        <div className="space-y-3 font-myanmar">
-          <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
-            <span>ရွေးချယ်ရန် စကားစုများ (Options):</span>
+        {/* Tappable Word-Bank Tray (2×2 Tactile Word Tiles) */}
+        <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-4 sm:p-5 space-y-3 font-myanmar">
+          <div className="flex items-center justify-between flex-wrap gap-2 text-xs text-muted-foreground font-mono">
+            <span>ရွေးချယ်ရန် စကားစုများ (Word Bank):</span>
             <span className="text-[11px] text-muted-foreground">
               ကီးဘုတ် <kbd className="text-foreground font-bold">[1]</kbd> <kbd className="text-foreground font-bold">[2]</kbd> <kbd className="text-foreground font-bold">[3]</kbd> <kbd className="text-foreground font-bold">[4]</kbd> သို့မဟုတ် ကလစ်နှိပ်၍ ရွေးချယ်နိုင်သည်
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 gap-3">
             {currentPuzzle.tokens.map((token) => {
               const isUsed = placedOptions.has(token.optionNumber);
               return (
                 <button
                   key={token.id}
+                  type="button"
                   onClick={() => handleAssignOption(token.optionNumber)}
                   disabled={isUsed || Boolean(evaluation)}
-                  className={`p-3.5 rounded-2xl border text-center transition cursor-pointer flex flex-col items-center justify-center space-y-1 relative shadow-2xs ${
+                  className={`min-h-[68px] p-3.5 rounded-2xl border transition-all flex items-center justify-start gap-3 text-left relative ${
                     isUsed
-                      ? 'opacity-30 bg-muted border-border text-muted-foreground cursor-not-allowed'
-                      : 'bg-card border-border hover:border-indigo-400 hover:bg-indigo-50/30 text-foreground active:scale-95'
+                      ? 'opacity-35 bg-card/40 border-dashed border-border text-muted-foreground cursor-not-allowed'
+                      : 'bg-card border-border border-b-[3px] border-b-[var(--border-strong)] hover:bg-[var(--tone-indigo-bg)] hover:border-[var(--tone-indigo-border)] text-foreground shadow-2xs cursor-pointer active:translate-y-[1px] active:border-b-2'
                   }`}
                 >
-                  <span className="w-5 h-5 rounded-full bg-muted border border-border text-[10px] font-mono text-muted-foreground flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-lg bg-[var(--surface-subtle)] border border-border text-[11px] font-mono font-bold text-muted-foreground flex items-center justify-center shrink-0">
                     {token.optionNumber}
                   </span>
-                  <span className="text-sm sm:text-base font-bold font-japanese">
+                  <span className="text-sm sm:text-base font-bold font-japanese break-words">
                     {token.text}
                   </span>
                 </button>
@@ -446,125 +456,38 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
           </div>
         </div>
 
-        {/* Action Button: Submit or Next */}
-        <div className="flex items-center justify-between pt-2 font-myanmar">
-          <button
-            onClick={() => setSlots([null, null, null, null])}
-            disabled={slots.every((s) => s === null) || Boolean(evaluation)}
-            className="flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-mono text-muted-foreground hover:text-foreground disabled:opacity-30 transition cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>ပြန်စမည် (Reset)</span>
-          </button>
-
-          {!evaluation ? (
-            <button
-              onClick={handleSubmit}
-              disabled={!isAllFilled}
-              className={`px-6 py-3 rounded-2xl font-bold text-xs flex items-center space-x-2 transition cursor-pointer shadow-xs ${
-                isAllFilled
-                  ? 'bg-amber-600 hover:bg-amber-700 text-white active:scale-95'
-                  : 'bg-muted text-muted-foreground border border-border cursor-not-allowed'
-              }`}
-            >
-              <span>အဖြေစစ်ဆေးမည် (Submit)</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          ) : (
-            <button
-              onClick={handleNextPuzzle}
-              className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center space-x-2 transition cursor-pointer active:scale-95 shadow-xs"
-            >
-              <span>
-                {currentIndex < STAR_SCRAMBLE_CATALOG.length - 1 ? 'နောက်မေးခွန်းသို့ (Next)' : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
-              </span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-
-        {/* ------------------------------------------------------------- */}
-        {/* POST-SUBMISSION RESULTS & GRAMMATICAL CHAIN LINKAGE DIAGRAM    */}
-        {/* ------------------------------------------------------------- */}
+        {/* Post-Submission Chain Explanation Details (above docked feedback footer) */}
         <AnimatePresence>
           {evaluation && (
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="space-y-6 pt-6 border-t border-border font-myanmar"
+              className="space-y-5 pt-2 font-myanmar"
             >
-              {/* Outcome Status Banner */}
-              <div
-                className={`p-5 rounded-2xl border flex items-start justify-between gap-4 shadow-sm ${
-                  evaluation.isStarCorrect
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                    : 'bg-rose-50 border-rose-200 text-rose-900'
-                }`}
-              >
-                <div className="flex items-start gap-3.5">
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-2xs ${
-                      evaluation.isStarCorrect
-                        ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                        : 'bg-rose-100 text-rose-700 border border-rose-200'
-                    }`}
-                  >
-                    {evaluation.isStarCorrect ? (
-                      <CheckCircle2 className="w-5 h-5" />
-                    ) : (
-                      <XCircle className="w-5 h-5" />
-                    )}
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`text-sm font-bold ${
-                          evaluation.isStarCorrect ? 'text-emerald-800' : 'text-rose-800'
-                        }`}
-                      >
-                        {evaluation.isStarCorrect ? '★ အဖြေမှန် (Correct) !' : '★ အဖြေမှား (Incorrect)'}
-                      </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-muted border border-border text-foreground">
-                        ရမှတ်: {evaluation.score} မှတ်
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {evaluation.feedbackMessage}
-                    </p>
-
-                    <div className="text-xs font-mono pt-1 text-muted-foreground">
-                      အဖြေမှန် စီစဉ်မှု (Correct Order):{' '}
-                      <strong className="text-foreground">
-                        {currentPuzzle.correctTokenOrder.join(' → ')}
-                      </strong>{' '}
-                      (★ = {currentPuzzle.starOptionNumber})
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => handleSpeak(currentPuzzle.fullSentenceJa)}
-                  className="p-2.5 rounded-xl bg-card border border-border text-foreground hover:text-foreground hover:bg-muted/50 transition cursor-pointer shadow-2xs"
-                  title="Speak complete sentence"
-                >
-                  <Volume2 className="w-4 h-4 text-indigo-600" />
-                </button>
-              </div>
-
               {/* Complete Correct Sentence Card */}
-              <div className="bg-muted/50 border border-border rounded-2xl p-5 space-y-2.5 shadow-2xs">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-700 block">
-                  အဖြေမှန် ဝါကျ အပြည့်အစုံ
-                </span>
+              <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--tone-indigo-fg)] font-bold">
+                    အဖြေမှန် ဝါကျ အပြည့်အစုံ
+                  </span>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => handleSpeak(currentPuzzle.fullSentenceJa)}
+                    title="Speak complete sentence"
+                    aria-label="Speak complete sentence"
+                  >
+                    <Volume2 className="w-4 h-4 text-[var(--tone-indigo-fg)]" />
+                  </Button>
+                </div>
                 <p className="text-base sm:text-lg font-bold font-japanese text-foreground leading-relaxed">
                   {currentPuzzle.fullSentenceJa}
                 </p>
                 {currentPuzzle.fullSentenceMy ? (
                   <>
-                    <p className="text-xs text-amber-800 font-myanmar leading-relaxed">
+                    <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
                       {currentPuzzle.fullSentenceMy}
                     </p>
                     {currentPuzzle.fullSentenceEn && (
@@ -578,52 +501,149 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
                     {currentPuzzle.fullSentenceEn}
                   </p>
                 )}
-              </div>
+              </PaperCard>
 
               {/* Grammatical Chain Linkage Diagram (接続チェーン解説) */}
               <div className="space-y-3">
                 <div className="flex items-center space-x-2 text-xs font-semibold text-foreground font-mono">
-                  <Layers className="w-4 h-4 text-amber-600" />
+                  <Layers className="w-4 h-4 text-[var(--tone-amber-fg)]" />
                   <span>သဒ္ဒါစကားဆက် ဆက်စပ်မှု ရှင်းလင်းချက် (Chain Logic)</span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-2.5">
                   {currentPuzzle.chainReasoning.map((link, idx) => (
-                    <div
+                    <PaperCard
                       key={idx}
-                      className="p-3.5 rounded-xl bg-card border border-border space-y-1.5 hover:border-border transition shadow-2xs"
+                      variant="default"
+                      radius="xl"
+                      padding="sm"
+                      className="space-y-1.5"
                     >
-                      <div className="flex items-center space-x-2 text-xs font-bold font-japanese text-foreground">
-                        <span className="px-1.5 py-0.5 rounded bg-muted font-mono text-[10px] text-muted-foreground">
+                      <div className="flex items-center space-x-2 text-xs font-bold font-japanese text-foreground flex-wrap">
+                        <StatusBadge tone="neutral" size="xs" className="font-mono">
                           အဆင့် {idx + 1}
-                        </span>
-                        <span className="text-indigo-700">{link.fromText}</span>
+                        </StatusBadge>
+                        <span className="text-[var(--tone-indigo-fg)]">{link.fromText}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                        <span className="text-amber-700">{link.toText}</span>
+                        <span className="text-[var(--tone-amber-fg)]">{link.toText}</span>
                       </div>
 
                       <p className="text-xs text-foreground font-japanese leading-relaxed">
                         {link.ruleJa}
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[11px] text-muted-foreground font-sans">
                         {link.ruleEn}
                       </p>
-                    </div>
+                    </PaperCard>
                   ))}
                 </div>
               </div>
 
               {/* Detailed Breakdown */}
-              <div className="p-4 rounded-2xl bg-muted/50 border border-border text-xs text-muted-foreground space-y-1 leading-relaxed shadow-2xs">
+              <PaperCard variant="subtle" radius="2xl" padding="md" className="text-xs text-muted-foreground space-y-1 leading-relaxed">
                 <span className="font-bold text-foreground block font-mono">
                   💡 ဖြေဆိုနည်း အဓိကအချက် (Strategy Insight):
                 </span>
                 <p>{currentPuzzle.detailedExplanation}</p>
-              </div>
+              </PaperCard>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+
+        {/* Action Footer: Reset + Submit OR Docked Full-Width Feedback Bar */}
+        {!evaluation ? (
+          <div className="flex items-center justify-between pt-2 font-myanmar">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setSlots([null, null, null, null])}
+              disabled={slots.every((s) => s === null)}
+              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+              className="font-mono"
+            >
+              ပြန်စမည် (Reset)
+            </Button>
+
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              onClick={handleSubmit}
+              disabled={!isAllFilled}
+              rightIcon={<ArrowRight className="w-4 h-4" />}
+            >
+              အဖြေစစ်ဆေးမည် (Submit)
+            </Button>
+          </div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-2 px-6 sm:px-8 py-5 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-myanmar ${
+              evaluation.isStarCorrect
+                ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+            }`}
+          >
+            <div className="flex items-start gap-3 min-w-0 flex-1">
+              <div
+                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 bg-card ${
+                  evaluation.isStarCorrect
+                    ? 'border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                    : 'border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+                }`}
+              >
+                {evaluation.isStarCorrect ? (
+                  <CheckCircle2 className="w-5 h-5" />
+                ) : (
+                  <XCircle className="w-5 h-5" />
+                )}
+              </div>
+
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center flex-wrap gap-2">
+                  <span className="text-sm font-bold">
+                    {evaluation.isStarCorrect ? '★ အဖြေမှန် (Correct) !' : '★ အဖြေမှား (Incorrect)'}
+                  </span>
+                  <StatusBadge
+                    tone={evaluation.isStarCorrect ? 'emerald' : 'rose'}
+                    size="xs"
+                    className="font-mono"
+                  >
+                    ရမှတ်: {evaluation.score} မှတ်
+                  </StatusBadge>
+                </div>
+
+                <p className="text-xs text-foreground leading-relaxed">
+                  {evaluation.feedbackMessage}
+                </p>
+
+                <div className="text-[11px] font-mono text-foreground/80">
+                  အဖြေမှန် စီစဉ်မှု (Correct Order):{' '}
+                  <strong className="text-foreground">
+                    {currentPuzzle.correctTokenOrder.join(' → ')}
+                  </strong>{' '}
+                  (★ = {currentPuzzle.starOptionNumber})
+                </div>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant={evaluation.isStarCorrect ? 'primary' : 'urgent'}
+              size="md"
+              onClick={handleNextPuzzle}
+              rightIcon={<ChevronRight className="w-4 h-4" />}
+              className="shrink-0 w-full sm:w-auto"
+            >
+              {currentIndex < STAR_SCRAMBLE_CATALOG.length - 1
+                ? 'နောက်မေးခွန်းသို့ (Next)'
+                : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
+            </Button>
+          </motion.div>
+        )}
+      </PaperCard>
     </div>
   );
 };

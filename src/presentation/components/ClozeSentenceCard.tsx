@@ -291,37 +291,58 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Card Footer Controls */}
-        <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pt-3 border-t border-border flex-wrap gap-2">
-          {!isEvaluated ? (
-            <>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-myanmar text-muted-foreground leading-relaxed">
-                  ဟီရဂနဖြင့် ရိုက်ထည့်ပါ • Enter ခေါက်၍ အတည်ပြုပါ
-                </span>
-                <span className="text-muted-foreground hidden sm:inline" aria-hidden="true">•</span>
-                <span className="font-myanmar text-muted-foreground hidden sm:inline leading-relaxed">
-                  Space Bar နှိပ်၍ Flashcard သို့ ပြောင်းနိုင်သည်
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={handleReveal}
-                className="flex items-center gap-1 text-muted-foreground hover:text-[var(--tone-rose-fg)] transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
-              >
-                <Eye className="w-3.5 h-3.5" />
-                <span>Give Up / Reveal</span>
-              </button>
-            </>
-          ) : (
-            <span className="text-muted-foreground text-center w-full">
+        {/* Card Footer Controls / Docked Full-Width Feedback Bar */}
+        {!isEvaluated ? (
+          <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pt-3 border-t border-border flex-wrap gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-myanmar text-muted-foreground leading-relaxed">
+                ဟီရဂနဖြင့် ရိုက်ထည့်ပါ • Enter ခေါက်၍ အတည်ပြုပါ
+              </span>
+              <span className="text-muted-foreground hidden sm:inline" aria-hidden="true">•</span>
+              <span className="font-myanmar text-muted-foreground hidden sm:inline leading-relaxed">
+                Space Bar နှိပ်၍ Flashcard သို့ ပြောင်းနိုင်သည်
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleReveal}
+              className="flex items-center gap-1 text-muted-foreground hover:text-[var(--tone-rose-fg)] transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>Give Up / Reveal</span>
+            </button>
+          </div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-4 px-6 sm:px-8 py-4 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left ${
+              isCorrect
+                ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+            }`}
+          >
+            <div className="flex items-center gap-2 text-xs font-bold font-mono">
+              {isCorrect ? (
+                <>
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>အဖြေမှန် (Correct) • 正解</span>
+                </>
+              ) : (
+                <>
+                  <XCircle className="w-4 h-4 shrink-0" />
+                  <span>အဖြေမှန် (Expected): {targetPattern}</span>
+                </>
+              )}
+            </div>
+            <span className="text-[11px] font-sans text-foreground/85">
               Rate your recall difficulty below to advance the FSRS schedule
             </span>
-          )}
-        </div>
+          </motion.div>
+        )}
       </PaperCard>
 
-      {/* Post-evaluation Rating Controls with Stone & Paper Contrast Parity */}
+      {/* Post-evaluation Tactile Rating Controls with Stone & Paper Contrast Parity */}
       {isEvaluated && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -329,11 +350,11 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
           transition={{ duration: 0.2 }}
           className="space-y-2"
         >
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => onRate('again')}
-              className="py-3 px-3 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] hover:brightness-95 text-[var(--tone-rose-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] border-b-[3px] border-b-rose-500 hover:brightness-95 text-[var(--tone-rose-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex items-center gap-1.5">
                 <span>Again</span>
@@ -347,7 +368,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
             <button
               type="button"
               onClick={() => onRate('hard')}
-              className="py-3 px-3 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] hover:brightness-95 text-[var(--tone-amber-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] border-b-[3px] border-b-amber-500 hover:brightness-95 text-[var(--tone-amber-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex items-center gap-1.5">
                 <span>Hard</span>
@@ -361,7 +382,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
             <button
               type="button"
               onClick={() => onRate('good')}
-              className="py-3 px-3 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] hover:brightness-95 text-[var(--tone-emerald-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] border-b-[3px] border-b-emerald-600 hover:brightness-95 text-[var(--tone-emerald-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex items-center gap-1.5">
                 <span>Good</span>
@@ -375,7 +396,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
             <button
               type="button"
               onClick={() => onRate('easy')}
-              className="py-3 px-3 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] hover:brightness-95 text-[var(--tone-indigo-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[64px] py-3 px-3 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] border-b-[3px] border-b-indigo-600 hover:brightness-95 text-[var(--tone-indigo-fg)] font-semibold text-xs transition-all shadow-2xs flex flex-col items-center justify-center cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex items-center gap-1.5">
                 <span>Easy</span>

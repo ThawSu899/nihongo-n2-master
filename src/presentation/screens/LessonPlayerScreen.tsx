@@ -79,6 +79,7 @@ import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcu
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import { Button } from '../components/ui/Button';
 
 interface LessonPlayerScreenProps {
   pack: LessonPack;
@@ -2260,29 +2261,62 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       )}
                     </div>
 
-                    {/* Multiple choice options */}
+                    {/* Multiple choice options (2×2 tactile tiles) */}
                     {q.choices && q.choices.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
                         {assessmentSession.getOptions(q).map((opt, i) => {
                           const isSelected = selectedOption?.id === opt.id;
+                          const isCorrectTile = Boolean(
+                            feedback && (opt.text === q.answer || (isSelected && feedback.isCorrect))
+                          );
+                          const isWrongSelectedTile = Boolean(
+                            feedback && isSelected && !feedback.isCorrect
+                          );
+
+                          let tileClass =
+                            'bg-card border-border border-b-[var(--border-strong)] text-foreground hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] shadow-2xs';
+                          if (isCorrectTile) {
+                            tileClass =
+                              'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] border-b-emerald-600 text-[var(--tone-emerald-fg)] ring-1 ring-emerald-500/25 shadow-2xs';
+                          } else if (isWrongSelectedTile) {
+                            tileClass =
+                              'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] border-b-rose-600 text-[var(--tone-rose-fg)] shadow-2xs';
+                          } else if (feedback) {
+                            tileClass =
+                              'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-60';
+                          } else if (isSelected) {
+                            tileClass =
+                              'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500/30 shadow-xs';
+                          }
+
                           return (
                             <button
                               key={opt.id}
                               type="button"
                               onClick={() => !feedback && setSelectedOption(opt)}
                               disabled={Boolean(feedback)}
-                              className={`p-3.5 rounded-2xl border text-left text-xs font-medium transition flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                                isSelected
-                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-primary shadow-2xs'
-                                  : 'bg-[var(--surface-subtle)] border-border text-foreground hover:bg-card hover:border-[var(--border-strong)] shadow-2xs'
-                              }`}
+                              className={`min-h-[72px] sm:min-h-[80px] p-3.5 sm:p-4 rounded-2xl border border-b-[3px] text-left text-xs font-medium transition-all flex items-center justify-between gap-2 cursor-pointer active:translate-y-[1px] active:border-b-2 disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${tileClass}`}
                             >
                               <span className="flex items-center min-w-0">
-                                <kbd className="w-5 h-5 rounded-md bg-card border border-border text-muted-foreground text-[10px] flex items-center justify-center mr-2.5 font-mono shrink-0">
+                                <kbd
+                                  className={`w-6 h-6 rounded-lg border text-[11px] flex items-center justify-center mr-2.5 font-mono font-bold shrink-0 ${
+                                    isSelected && !feedback
+                                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                                      : isCorrectTile
+                                      ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                                      : isWrongSelectedTile
+                                      ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+                                      : 'bg-[var(--surface-subtle)] border-border text-muted-foreground'
+                                  }`}
+                                >
                                   {i + 1}
                                 </kbd>
-                                <span className="font-japanese text-sm leading-relaxed break-words">{opt.text}</span>
+                                <span className="font-japanese text-sm leading-relaxed break-words">
+                                  {opt.text}
+                                </span>
                               </span>
+                              {isCorrectTile && <Check className="w-4 h-4 shrink-0" />}
+                              {isWrongSelectedTile && <X className="w-4 h-4 shrink-0" />}
                             </button>
                           );
                         })}
@@ -2326,38 +2360,6 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       </motion.div>
                     )}
 
-                    {/* Feedback Panel */}
-                    <AnimatePresence>
-                      {feedback && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className={`p-4 rounded-2xl border space-y-1.5 text-xs ${
-                            feedback.isCorrect
-                              ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] shadow-2xs'
-                              : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] shadow-2xs'
-                          }`}
-                        >
-                          <div className="font-bold flex items-center gap-2 text-sm font-myanmar">
-                            {feedback.isCorrect ? (
-                              <>
-                                <Check className="w-4 h-4 shrink-0" />
-                                <span>အဖြေမှန် (Correct!)</span>
-                              </>
-                            ) : (
-                              <>
-                                <X className="w-4 h-4 shrink-0" />
-                                <span>အဖြေမှား (အဖြေမှန်: {q.answer})</span>
-                              </>
-                            )}
-                          </div>
-                          <p className="leading-relaxed font-myanmar py-0.5 text-foreground">
-                            {q.explanationMy || feedback.explanation}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
                     {/* Matching Learner Trap Warning Card (言わない!) */}
                     {(() => {
                       const matchingTrap = getMatchingMistakeForQuestion(q);
@@ -2391,33 +2393,67 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                       );
                     })()}
 
-                    {/* Submit / Next Button */}
-                    <div className="pt-2">
+                    {/* Submit / Docked Full-Width Feedback Bar */}
+                    <AnimatePresence mode="wait">
                       {!feedback ? (
-                        <button
-                          type="button"
-                          onClick={handleCheckAnswer}
-                          disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
-                          className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary/90 disabled:opacity-40 text-primary-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                          <span>အဖြေစစ်ဆေးမည် (Check)</span>
-                          <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
-                            {getDisplayBadge('SUBMIT_ANSWER')}
-                          </kbd>
-                        </button>
+                        <div key="check-cta" className="pt-2">
+                          <button
+                            type="button"
+                            onClick={handleCheckAnswer}
+                            disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
+                            className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-xs tracking-wide transition border-b-[3px] border-indigo-800 active:translate-y-[1px] active:border-b-2 shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <span>အဖြေစစ်ဆေးမည် (Check)</span>
+                            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
+                              {getDisplayBadge('SUBMIT_ANSWER')}
+                            </kbd>
+                          </button>
+                        </div>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={handleNextQuestion}
-                          className="w-full py-3.5 rounded-2xl bg-card hover:bg-muted border border-border text-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        <motion.div
+                          key="docked-feedback-bar"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-4 px-6 sm:px-8 py-4 sm:py-5 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                            feedback.isCorrect
+                              ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                              : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+                          }`}
                         >
-                          <span>နောက်မေးခွန်းသို့ (Next) →</span>
-                          <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-muted-foreground">
-                            {getDisplayBadge('NEXT_ITEM')}
-                          </kbd>
-                        </button>
+                          <div className="space-y-1 min-w-0 flex-1">
+                            <div className="font-bold flex items-center gap-2 text-sm font-myanmar">
+                              {feedback.isCorrect ? (
+                                <>
+                                  <Check className="w-4 h-4 shrink-0" />
+                                  <span>အဖြေမှန် (Correct!)</span>
+                                </>
+                              ) : (
+                                <>
+                                  <X className="w-4 h-4 shrink-0" />
+                                  <span>အဖြေမှား (အဖြေမှန်: {q.answer})</span>
+                                </>
+                              )}
+                            </div>
+                            <p className="text-xs leading-relaxed font-myanmar py-0.5 text-foreground">
+                              {q.explanationMy || feedback.explanation}
+                            </p>
+                          </div>
+
+                          <Button
+                            type="button"
+                            variant={feedback.isCorrect ? 'primary' : 'urgent'}
+                            size="md"
+                            onClick={handleNextQuestion}
+                            className="shrink-0 w-full sm:w-auto font-myanmar"
+                          >
+                            <span>နောက်မေးခွန်းသို့ (Next) →</span>
+                            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
+                              {getDisplayBadge('NEXT_ITEM')}
+                            </kbd>
+                          </Button>
+                        </motion.div>
                       )}
-                    </div>
+                    </AnimatePresence>
                   </div>
                 );
               })()}
