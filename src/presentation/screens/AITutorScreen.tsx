@@ -45,6 +45,9 @@ import {
   buildLearnerDiagnosticDigest,
   getPersonalizationConsent,
 } from '../../domain/ai-learning/learner-context';
+import { Button } from '../components/ui/Button';
+import { PaperCard } from '../components/ui/PaperCard';
+import { StatusBadge } from '../components/ui/StatusBadge';
 
 export interface ChatMessage {
   id: string;
@@ -860,39 +863,46 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   }, [sessions, sessionSearchQuery]);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-140px)] md:h-[calc(100vh-120px)] max-w-7xl mx-auto w-full bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
+    <PaperCard
+      variant="default"
+      padding="none"
+      radius="2xl"
+      className="flex flex-col h-[calc(100vh-140px)] md:h-[calc(100vh-120px)] max-w-7xl mx-auto w-full overflow-hidden"
+    >
       {/* 1. Header Toolbar */}
-      <div className="p-3.5 sm:p-4 bg-surface/80 border-b border-border flex flex-wrap items-center justify-between gap-3">
+      <div className="p-3.5 sm:p-4 bg-[var(--surface-subtle)] border-b border-border flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-3">
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="xs"
             onClick={() => setIsSidebarOpen((prev) => !prev)}
-            className="p-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-primary hover:border-primary/40 transition cursor-pointer shadow-xs"
             title={isSidebarOpen ? 'Hide Chat History' : 'Show Chat History'}
+            aria-label={isSidebarOpen ? 'Hide Chat History' : 'Show Chat History'}
           >
             {isSidebarOpen ? (
               <PanelLeftClose className="w-4 h-4" />
             ) : (
               <PanelLeft className="w-4 h-4" />
             )}
-          </button>
+          </Button>
 
-          <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-xs">
+          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center flex-wrap gap-2">
               <h1 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-1.5">
                 <span>AI Japanese Tutor</span>
                 <span className="text-xs font-normal text-muted-foreground font-myanmar">
                   (AI 先生)
                 </span>
               </h1>
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+              <StatusBadge tone="indigo" size="xs" className="font-mono">
                 Gemini 3.8 Flash Streaming
-              </span>
+              </StatusBadge>
             </div>
-            <p className="text-[11px] text-muted-foreground font-myanmar">
+            <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
               JLPT N5–N2 သင်ရိုးညွှန်းတမ်း အထောက်အကူပြု မြန်မာဘာသာ ရှင်းလင်းချက် AI သင်ကြားသူ
             </p>
           </div>
@@ -901,14 +911,15 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         {/* Global Controls: Level, Lesson, Language, Clear */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Level Switcher */}
-          <div className="flex items-center rounded-lg bg-muted p-0.5">
+          <div className="flex items-center rounded-xl bg-card border border-border p-0.5">
             {(['N5', 'N4', 'N3', 'N2'] as JLPTLevel[]).map((lvl) => (
               <button
                 key={lvl}
+                type="button"
                 onClick={() => setLevel(lvl)}
-                className={`px-2.5 py-1 text-xs font-bold rounded-md transition cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition cursor-pointer ${
                   level === lvl
-                    ? 'bg-card text-primary shadow-xs'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -921,7 +932,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           <select
             value={selectedLessonId}
             onChange={(e) => setSelectedLessonId(e.target.value)}
-            className="text-xs bg-card border border-border rounded-lg px-2.5 py-1.5 text-foreground focus:outline-none focus:border-primary shadow-xs max-w-[160px] sm:max-w-[200px] truncate"
+            className="text-xs bg-card border border-border rounded-xl px-2.5 py-1.5 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[160px] sm:max-w-[200px] truncate"
           >
             {lessonsForSelectedLevel.map((l) => (
               <option key={l.id} value={l.id}>
@@ -931,25 +942,29 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           </select>
 
           {/* Explanation Language Toggle */}
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="xs"
             onClick={() => setLanguage((prev) => (prev === 'my' ? 'en' : 'my'))}
-            className="px-2.5 py-1.5 rounded-lg border border-border bg-card text-xs font-semibold text-foreground hover:bg-muted transition cursor-pointer flex items-center space-x-1 shadow-xs"
+            leftIcon={<Languages className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
             title="ရှင်းလင်းချက်ဘာသာစကား ပြောင်းလဲမည် (Language Toggle)"
           >
-            <Languages className="w-3.5 h-3.5 text-primary" />
-            <span>{language === 'my' ? 'မြန်မာ' : 'English'}</span>
-          </button>
+            {language === 'my' ? 'မြန်မာ' : 'English'}
+          </Button>
 
           {/* Clear Current Chat Messages */}
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="xs"
             onClick={handleClearChat}
-            className="p-1.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-destructive transition cursor-pointer shadow-xs"
+            className="hover:text-rose-600"
             title="စကားပြောဆိုမှု ရှင်းလင်းမည် (Clear Current Chat)"
+            aria-label="Clear Current Chat"
           >
             <RotateCcw className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -957,17 +972,20 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       <div className="flex-1 flex overflow-hidden relative">
         {/* Session Sidebar */}
         {isSidebarOpen && (
-          <aside className="w-72 sm:w-80 border-r border-border bg-surface/60 flex flex-col shrink-0">
+          <aside className="w-72 sm:w-80 border-r border-border bg-[var(--surface-subtle)] flex flex-col shrink-0">
             {/* New Chat Button */}
             <div className="p-3 border-b border-border flex items-center gap-2">
-              <button
+              <Button
                 type="button"
+                variant="primary"
+                size="sm"
+                fullWidth
                 onClick={() => handleCreateNewSession()}
-                className="flex-1 flex items-center justify-center space-x-2 px-3 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-xs font-semibold shadow-xs transition cursor-pointer active:scale-95"
+                leftIcon={<Plus className="w-4 h-4" />}
+                className="font-myanmar"
               >
-                <Plus className="w-4 h-4" />
-                <span>စကားပြောဆိုမှုအသစ် (+ New)</span>
-              </button>
+                စကားပြောဆိုမှုအသစ် (+ New)
+              </Button>
             </div>
 
             {/* Session Search Input */}
@@ -979,7 +997,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                   value={sessionSearchQuery}
                   onChange={(e) => setSessionSearchQuery(e.target.value)}
                   placeholder="စကားပြောဆိုမှု ရှာဖွေမည်..."
-                  className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                  className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -987,7 +1005,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             {/* Scrollable Session List */}
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
               {filteredSessions.length === 0 ? (
-                <div className="p-4 text-center text-xs text-muted-foreground font-myanmar">
+                <div className="p-4 text-center text-xs text-muted-foreground font-myanmar leading-relaxed py-0.5">
                   စကားပြောဆိုမှု မတွေ့ရှိပါ
                 </div>
               ) : (
@@ -1001,12 +1019,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                       onClick={() => !isEditing && handleSelectSession(session)}
                       className={`group relative flex items-center justify-between p-2.5 rounded-xl text-xs transition cursor-pointer ${
                         isActive
-                          ? 'bg-primary/10 text-primary border border-primary/20 font-medium shadow-2xs'
-                          : 'text-foreground hover:bg-muted border border-transparent'
+                          ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)] font-medium shadow-2xs'
+                          : 'text-foreground hover:bg-card border border-transparent'
                       }`}
                     >
                       <div className="flex items-start space-x-2 min-w-0 flex-1">
-                        <MessageSquare className="w-3.5 h-3.5 shrink-0 mt-0.5 text-muted-foreground group-hover:text-primary" />
+                        <MessageSquare className="w-3.5 h-3.5 shrink-0 mt-0.5 text-muted-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
                         <div className="min-w-0 flex-1">
                           {isEditing ? (
                             <div className="flex items-center space-x-1" onClick={(e) => e.stopPropagation()}>
@@ -1019,12 +1037,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                                   if (e.key === 'Escape') setEditingSessionId(null);
                                 }}
                                 autoFocus
-                                className="w-full text-xs bg-card border border-primary text-foreground rounded px-1.5 py-0.5"
+                                className="w-full text-xs bg-card border border-indigo-500 text-foreground rounded px-1.5 py-0.5"
                               />
                               <button
                                 type="button"
                                 onClick={() => handleSaveRename(session.id)}
-                                className="p-1 hover:text-emerald-500"
+                                className="p-1 hover:text-emerald-600"
                               >
                                 <Check className="w-3 h-3" />
                               </button>
@@ -1057,7 +1075,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                           <button
                             type="button"
                             onClick={(e) => handleStartRename(session, e)}
-                            className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground"
+                            className="p-1 rounded hover:bg-[var(--surface-subtle)] text-muted-foreground hover:text-foreground"
                             title="Rename"
                           >
                             <Edit2 className="w-3 h-3" />
@@ -1065,7 +1083,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                           <button
                             type="button"
                             onClick={(e) => handleDeleteSession(session.id, e)}
-                            className="p-1 rounded hover:bg-destructive/15 text-muted-foreground hover:text-destructive"
+                            className="p-1 rounded hover:bg-[var(--tone-rose-bg)] text-muted-foreground hover:text-[var(--tone-rose-fg)]"
                             title="Delete"
                           >
                             <Trash2 className="w-3 h-3" />
@@ -1090,31 +1108,34 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               return (
                 <button
                   key={m.id}
+                  type="button"
                   onClick={() => {
                     setMode(m.id);
                     if (activeSessionId) {
                       db.ai_sessions.update(activeSessionId, { mode: m.id });
                     }
                   }}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition cursor-pointer shrink-0 border ${
                     isActive
-                      ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
-                      : 'bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground'
+                      ? 'bg-indigo-600 text-white border-indigo-600 font-semibold shadow-xs'
+                      : 'bg-[var(--surface-subtle)] text-muted-foreground border-border hover:text-foreground'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{m.nameEn}</span>
-                  <span className="text-[10px] opacity-80 font-myanmar">({m.nameMy})</span>
+                  <span className="text-[10px] opacity-85 font-myanmar">({m.nameMy})</span>
                 </button>
               );
             })}
           </div>
 
           {/* 3. Active Context Notice Banner */}
-          <div className="px-3 sm:px-4 py-1.5 bg-primary/5 border-b border-border flex flex-wrap items-center justify-between text-[11px] text-foreground">
+          <div className="px-3 sm:px-4 py-1.5 bg-[var(--tone-indigo-bg)] border-b border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-foreground">
             <div className="flex items-center space-x-2 truncate">
-              <BookOpen className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span className="font-semibold">{level} {selectedLessonId.toUpperCase()}:</span>
+              <BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)] shrink-0" />
+              <span className="font-semibold text-[var(--tone-indigo-fg)]">
+                {level} {selectedLessonId.toUpperCase()}:
+              </span>
               <span className="truncate">
                 {lessonPack?.title ? `${lessonPack.title}` : 'Loading lesson pack...'}
               </span>
@@ -1131,15 +1152,16 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                   type="checkbox"
                   checked={attachContext}
                   onChange={(e) => setAttachContext(e.target.checked)}
-                  className="rounded text-primary focus:ring-0 w-3.5 h-3.5 cursor-pointer"
+                  className="rounded text-indigo-600 focus:ring-0 w-3.5 h-3.5 cursor-pointer"
                 />
                 <span className="text-[10px] font-medium">Attach Lesson Context</span>
               </label>
 
               {onOpenLesson && lessonPack && (
                 <button
+                  type="button"
                   onClick={() => onOpenLesson(selectedLessonId)}
-                  className="text-[10px] text-primary hover:underline font-semibold cursor-pointer"
+                  className="text-[10px] text-[var(--tone-indigo-fg)] hover:underline font-semibold cursor-pointer"
                 >
                   Open Lesson &rarr;
                 </button>
@@ -1149,16 +1171,16 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
           {/* 4. Offline Warning Banner */}
           {isOffline && (
-            <div className="p-2.5 bg-warning/10 border-b border-warning/30 text-foreground text-xs flex items-center space-x-2">
-              <WifiOff className="w-4 h-4 shrink-0 text-warning" />
-              <span className="font-myanmar">
+            <div className="p-2.5 bg-[var(--tone-amber-bg)] border-b border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs flex items-center space-x-2">
+              <WifiOff className="w-4 h-4 shrink-0" />
+              <span className="font-myanmar leading-relaxed py-0.5">
                 အင်တာနက်လိုင်း မရှိပါ (Offline)။ AI Tutor အသုံးပြုရန် အင်တာနက်ချိတ်ဆက်မှု လိုအပ်ပါသည်။
               </span>
             </div>
           )}
 
           {/* 5. Chat Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-background/50">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[var(--surface-subtle)]/60">
             {messages.map((message, idx) => {
               const isUser = message.role === 'user';
               const prevMessage = idx > 0 ? messages[idx - 1] : undefined;
@@ -1178,8 +1200,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                     <div
                       className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
                         isUser
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-card text-primary border border-border'
+                          ? 'bg-indigo-600 text-white'
+                          : 'bg-card text-indigo-600 dark:text-indigo-400 border border-border'
                       }`}
                     >
                       {isUser ? <HelpCircle className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
@@ -1189,15 +1211,15 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                     <div
                       className={`p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-xs transition-all ${
                         isUser
-                          ? 'bg-primary text-primary-foreground rounded-tr-xs'
-                          : 'bg-card text-card-foreground border border-border rounded-tl-xs'
+                          ? 'bg-indigo-600 text-white rounded-tr-xs'
+                          : 'bg-card text-foreground border border-border rounded-tl-xs'
                       }`}
                     >
                       {/* Message body with Markdown line breaks */}
-                      <div className="whitespace-pre-wrap font-sans break-words selection:bg-primary/20">
+                      <div className="whitespace-pre-wrap font-sans break-words selection:bg-indigo-500/20">
                         {message.content}
                         {message.isStreaming && (
-                          <span className="inline-block w-1.5 h-3.5 ml-1 bg-primary animate-pulse align-middle" />
+                          <span className="inline-block w-1.5 h-3.5 ml-1 bg-indigo-500 animate-pulse align-middle" />
                         )}
                       </div>
 
@@ -1206,7 +1228,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                         <div className="mt-3 pt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
                           <span className="font-mono">{message.timestamp}</span>
 
-                          <div className="flex items-center space-x-2">
+                          <div className="flex items-center space-x-3">
                             {/* Copy button */}
                             <button
                               type="button"
@@ -1216,8 +1238,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                             >
                               {copiedId === message.id ? (
                                 <>
-                                  <Check className="w-3 h-3 text-emerald-500" />
-                                  <span className="text-emerald-500 font-medium">Copied!</span>
+                                  <Check className="w-3 h-3 text-[var(--tone-emerald-fg)]" />
+                                  <span className="text-[var(--tone-emerald-fg)] font-medium">Copied!</span>
                                 </>
                               ) : (
                                 <>
@@ -1234,8 +1256,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                               disabled={isSaved}
                               className={`flex items-center space-x-1 cursor-pointer transition ${
                                 isSaved
-                                  ? 'text-emerald-500 font-semibold cursor-default'
-                                  : 'hover:text-primary'
+                                  ? 'text-[var(--tone-emerald-fg)] font-semibold cursor-default'
+                                  : 'hover:text-indigo-600 dark:hover:text-indigo-400'
                               }`}
                               title="Save this explanation to your local AI Notes"
                             >
@@ -1263,11 +1285,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             {/* Loading Spinner Indicator (Before first stream token arrives) */}
             {isLoading && (
               <div className="flex items-start space-x-2.5 max-w-[85%]">
-                <div className="w-7 h-7 rounded-lg bg-card text-primary border border-border flex items-center justify-center shrink-0 shadow-xs animate-pulse">
+                <div className="w-7 h-7 rounded-lg bg-card text-indigo-600 dark:text-indigo-400 border border-border flex items-center justify-center shrink-0 shadow-xs animate-pulse">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div className="p-3.5 rounded-2xl rounded-tl-xs bg-card border border-border shadow-xs flex items-center space-x-2 text-xs text-foreground">
-                  <div className="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                  <div className="w-3.5 h-3.5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
                   <span className="font-myanmar">AI 先生 ချိတ်ဆက်စဉ်းစားနေပါသည်...</span>
                 </div>
               </div>
@@ -1275,18 +1297,20 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
             {/* Error Alert Banner */}
             {errorMessage && (
-              <div className="p-3 bg-destructive/10 border border-destructive/30 text-destructive-foreground rounded-xl text-xs flex items-center justify-between gap-2 shadow-xs">
+              <div className="p-3 bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] rounded-xl text-xs flex items-center justify-between gap-2 shadow-xs">
                 <div className="flex items-center space-x-2 min-w-0">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-destructive" />
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span className="break-words text-foreground">{errorMessage}</span>
                 </div>
-                <button
+                <Button
+                  type="button"
+                  variant="tint-rose"
+                  size="xs"
                   onClick={() => handleSendMessage()}
                   disabled={isLoading || isStreaming || isOffline}
-                  className="px-2.5 py-1 bg-destructive/20 text-foreground rounded-lg text-xs font-semibold hover:bg-destructive/30 shrink-0 cursor-pointer transition active:scale-95"
                 >
                   Try Again
-                </button>
+                </Button>
               </div>
             )}
 
@@ -1305,7 +1329,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                   type="button"
                   onClick={() => handleSendMessage(chip)}
                   disabled={isLoading || isStreaming || isOffline}
-                  className="px-2.5 py-1 rounded-lg bg-muted hover:bg-primary/10 hover:text-primary border border-border text-foreground text-xs whitespace-nowrap transition cursor-pointer shrink-0 disabled:opacity-50"
+                  className="px-2.5 py-1 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--tone-indigo-bg)] hover:text-[var(--tone-indigo-fg)] border border-border text-foreground text-xs whitespace-nowrap transition cursor-pointer shrink-0 disabled:opacity-50"
                 >
                   {chip}
                 </button>
@@ -1314,17 +1338,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           </div>
 
           {/* 7. Input Form Area with Stop Generation Button */}
-          <div className="p-3 sm:p-4 bg-surface/80 border-t border-border">
+          <div className="p-3 sm:p-4 bg-[var(--surface-subtle)] border-t border-border">
             {isStreaming && (
               <div className="mb-2 flex justify-center">
-                <button
+                <Button
                   type="button"
+                  variant="tint-rose"
+                  size="xs"
                   onClick={handleStopGeneration}
-                  className="flex items-center space-x-1.5 px-3 py-1 bg-muted hover:bg-destructive/10 hover:text-destructive text-foreground rounded-full text-xs font-semibold shadow-xs transition cursor-pointer"
+                  leftIcon={<Square className="w-3 h-3 fill-current" />}
                 >
-                  <Square className="w-3 h-3 fill-current text-destructive" />
-                  <span>ထုတ်ယူမှု ရပ်တန့်မည် (Stop Generation)</span>
-                </button>
+                  ထုတ်ယူမှု ရပ်တန့်မည် (Stop Generation)
+                </Button>
               </div>
             )}
 
@@ -1358,25 +1383,27 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                       : `${level} သင်ခန်းစာ သို့မဟုတ် ဂျပန်စာအကြောင်း မေးမြန်းပါ... (Shift+Enter for newline)`
                   }
                   maxLength={1000}
-                  className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition resize-none disabled:opacity-60 shadow-xs"
+                  className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition resize-none disabled:opacity-60 shadow-xs"
                 />
                 <div className="absolute bottom-2 right-2 text-[10px] font-mono text-muted-foreground">
                   {input.length}/1000
                 </div>
               </div>
 
-              <button
+              <Button
                 type="submit"
+                variant="primary"
+                size="md"
                 disabled={!input.trim() || isLoading || isStreaming || isOffline}
-                className="px-4 py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50 flex items-center justify-center space-x-1.5 shrink-0 h-[46px]"
+                leftIcon={<Send className="w-4 h-4" />}
+                className="shrink-0 h-[46px]"
               >
-                <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">Send</span>
-              </button>
+              </Button>
             </form>
           </div>
         </div>
       </div>
-    </div>
+    </PaperCard>
   );
 };
