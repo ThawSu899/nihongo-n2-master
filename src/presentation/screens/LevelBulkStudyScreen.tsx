@@ -39,6 +39,12 @@ import {
   saveMaskState,
   cycleActiveRecallMask,
 } from '../components/ActiveRecallMaskingBar';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { StatusBadge } from '../components/ui/StatusBadge';
+import { Button } from '../components/ui/Button';
+import { ProgressBar } from '../components/ui/ProgressBar';
+import { EmptyStateCard } from '../components/ui/EmptyStateCard';
 
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
 export type StudyMode = 'list' | 'drill' | 'quiz';
@@ -898,33 +904,34 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
 
   if (isStarScrambleOpen) {
     return (
-      <div className={`space-y-6 max-w-4xl mx-auto pb-28 ${className}`}>
+      <PageContainer size="standard" className={`pb-28 ${className}`}>
         <StarScrambleTrainer
           initialLevel={selectedLevel}
           onExit={() => setIsStarScrambleOpen(false)}
         />
-      </div>
+      </PageContainer>
     );
   }
 
   return (
-    <div className={`space-y-6 max-w-7xl mx-auto pb-28 ${className}`}>
+    <PageContainer size="full" className={`pb-28 ${className}`}>
       {/* Top Header & Breadcrumb */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div className="flex items-center space-x-3">
           <button
+            type="button"
             onClick={onBack}
-            className="p-2.5 rounded-xl bg-card hover:bg-muted/50 border border-border text-muted-foreground hover:text-foreground transition cursor-pointer shadow-2xs"
+            className="p-2.5 rounded-xl bg-card hover:bg-[var(--surface-subtle)] border border-border text-muted-foreground hover:text-foreground transition cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             title="Back to Dashboard"
+            aria-label="Back to Dashboard"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <div className="flex items-center space-x-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-bold text-indigo-700">
-                <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Level Decks (単語帳)</span>
-              </span>
+            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+              <StatusBadge tone="indigo" size="xs" icon={<BookOpen className="w-3.5 h-3.5" />} className="font-bold">
+                Level Decks (単語帳)
+              </StatusBadge>
               <span className="text-xs font-mono text-muted-foreground">
                 {`JLPT ${selectedLevel} Bulk Study`}
               </span>
@@ -938,11 +945,11 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
         </div>
 
         {/* Primary Segmented Mode Selector: Vocabulary vs Kanji */}
-        <div className="flex items-center p-1 bg-muted/80 border border-border rounded-2xl shadow-2xs">
+        <div className="flex items-center p-1 bg-[var(--surface-subtle)] border border-border rounded-2xl shadow-2xs self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setBulkTab('vocab')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-burmese font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-myanmar font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
               bulkTab === 'vocab'
                 ? 'bg-indigo-600 text-white shadow-xs'
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -953,7 +960,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           <button
             type="button"
             onClick={() => setBulkTab('kanji')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-burmese font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-myanmar font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
               bulkTab === 'kanji'
                 ? 'bg-indigo-600 text-white shadow-xs'
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -966,28 +973,26 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
         {/* Header Right: Total Count Badge & Segmented 3-Mode Switcher */}
         {bulkTab === 'vocab' ? (
           <div className="flex items-center flex-wrap gap-2.5">
-            <span className="px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-mono text-foreground flex items-center gap-1.5 shadow-2xs">
-              <Layers className="w-3.5 h-3.5 text-indigo-600" />
-              <span>{`${selectedLevel} Deck: ${words.length} words`}</span>
-            </span>
+            <StatusBadge tone="neutral" size="md" icon={<Layers className="w-3.5 h-3.5 text-primary" />} className="font-mono">
+              {`${selectedLevel} Deck: ${words.length} words`}
+            </StatusBadge>
 
-            {/* Star Grammar Puzzle Launcher */}
-            <button
-              type="button"
+            <Button
+              variant="tint-amber"
+              size="xs"
               onClick={() => setIsStarScrambleOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold transition cursor-pointer flex items-center space-x-1.5 shadow-2xs"
+              leftIcon={<Star className="w-3.5 h-3.5" />}
               title="★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
             >
-              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500/30" />
-              <span>★ Star Puzzle (ဝါကျစီ)</span>
-            </button>
+              <span className="font-myanmar">★ Star Puzzle (ဝါကျစီ)</span>
+            </Button>
 
             {/* 3-Mode Segmented Switcher */}
-            <div className="flex items-center space-x-1 p-1 bg-muted/80 border border-border rounded-2xl shadow-2xs overflow-x-auto">
+            <div className="flex items-center space-x-1 p-1 bg-[var(--surface-subtle)] border border-border rounded-2xl shadow-2xs overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setStudyMode('list')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 font-myanmar ${
                   studyMode === 'list'
                     ? 'bg-indigo-600 text-white font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -1001,7 +1006,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   setStudyMode('drill');
                   setIsRevealed(false);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 font-myanmar ${
                   studyMode === 'drill'
                     ? 'bg-indigo-600 text-white font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -1015,7 +1020,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   setStudyMode('quiz');
                   startNewQuiz(filteredWords.length > 0 ? filteredWords : words);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 font-myanmar ${
                   studyMode === 'quiz'
                     ? 'bg-indigo-600 text-white font-semibold shadow-xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -1027,24 +1032,22 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           </div>
         ) : (
           <div className="flex items-center flex-wrap gap-2.5">
-            <span className="px-3.5 py-1.5 rounded-xl bg-card border border-border text-xs font-mono text-foreground flex items-center gap-1.5 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>{`${selectedLevel} Kanji: ${kanjiList.length} 字`}</span>
-            </span>
+            <StatusBadge tone="neutral" size="md" icon={<Sparkles className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />} className="font-mono">
+              {`${selectedLevel} Kanji: ${kanjiList.length} 字`}
+            </StatusBadge>
 
-            {/* Star Grammar Puzzle Launcher */}
-            <button
-              type="button"
+            <Button
+              variant="tint-amber"
+              size="xs"
               onClick={() => setIsStarScrambleOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold transition cursor-pointer flex items-center space-x-1.5 shadow-2xs"
+              leftIcon={<Star className="w-3.5 h-3.5" />}
               title="★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
             >
-              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500/30" />
-              <span>★ Star Puzzle (ဝါကျစီ)</span>
-            </button>
+              <span className="font-myanmar">★ Star Puzzle (ဝါကျစီ)</span>
+            </Button>
 
             {/* Kanji 3-Mode Segmented Switcher */}
-            <div className="flex items-center space-x-1 p-1 bg-muted/80 bg-surface border border-border border-border rounded-2xl shadow-2xs overflow-x-auto">
+            <div className="flex items-center space-x-1 p-1 bg-[var(--surface-subtle)] border border-border rounded-2xl shadow-2xs overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setKanjiViewMode('grid')}
@@ -1089,8 +1092,8 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
         )}
       </div>
 
-      {/* Header Controls: Level Selector & Sticky Search Bar (Visible across all tabs) */}
-      <div className="sticky top-0 z-30 bg-muted/95 backdrop-blur-2xl border-y border-border py-3.5 px-1 space-y-3 shadow-xs">
+      {/* Header Controls: Level Selector & Sticky Search Bar */}
+      <div className="sticky top-0 z-30 bg-card/95 backdrop-blur-xl border border-border rounded-2xl p-3.5 space-y-3 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Level Selector Pills */}
           <div className="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0">
@@ -1105,14 +1108,14 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                     setSearchQuery('');
                     setKanjiSearchQuery('');
                   }}
-                  className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center space-x-1.5 ${
+                  className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 ${
                     active
-                      ? 'bg-indigo-600 text-white shadow-xs border border-indigo-600 scale-105'
-                      : 'bg-card hover:bg-muted/50 text-muted-foreground hover:text-foreground border border-border'
+                      ? 'bg-indigo-600 text-white shadow-xs border border-transparent'
+                      : 'bg-[var(--surface-subtle)] hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
                   }`}
                 >
                   <span>{`JLPT ${lvl}`}</span>
-                  {active && <span className="w-1.5 h-1.5 rounded-full bg-card shadow-xs" />}
+                  {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
                 </button>
               );
             })}
@@ -1164,10 +1167,11 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 ? `Search ${selectedLevel} words by Kanji (例: 行く), Kana (例: いく), English, or Burmese...`
                 : `Search ${selectedLevel} kanji by Character (例: 学), Onyomi (例: ガク), Kunyomi, or Burmese...`
             }
-            className="w-full bg-card border border-border focus:border-indigo-500 rounded-xl pl-10 pr-10 py-2.5 text-xs text-foreground placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-indigo-500/40 transition font-sans shadow-2xs"
+            className="w-full bg-[var(--surface-subtle)] border border-border focus:border-primary rounded-xl pl-10 pr-10 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 transition font-sans shadow-2xs"
           />
           {(bulkTab === 'vocab' ? searchQuery : kanjiSearchQuery) && (
             <button
+              type="button"
               onClick={() => {
                 if (bulkTab === 'vocab') {
                   setSearchQuery('');
@@ -1175,82 +1179,61 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   setKanjiSearchQuery('');
                 }
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground hover:text-foreground transition cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground transition cursor-pointer"
               title="Clear search"
+              aria-label="Clear search"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        {/* Kanji Deck Specific Controls: Mastery Progress Bar & Sort/Filter Controls */}
+        {/* Kanji Deck Specific Controls */}
         {bulkTab === 'kanji' && (
           <div className="space-y-3 pt-1">
-            {/* 1. Mastery Progress Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-card p-3 rounded-2xl border border-border shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[var(--surface-subtle)] p-3 rounded-2xl border border-border">
               <div className="flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
+                <Trophy className="w-4 h-4 text-[var(--tone-amber-fg)] shrink-0" />
                 <span className="text-xs font-semibold text-foreground font-myanmar">
                   Mastered (တတ်မြောက်ပြီး):
                 </span>
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold text-[var(--tone-emerald-fg)] tabular-nums">
                   {masteredCount} / {kanjiList.length} ({masteryPercent}%)
                 </span>
               </div>
-              <div className="w-full sm:w-56 bg-muted h-2.5 rounded-full overflow-hidden border border-border">
-                <div
-                  className="bg-emerald-500 h-full rounded-full transition-all duration-500"
-                  style={{ width: `${masteryPercent}%` }}
-                />
+              <div className="w-full sm:w-56">
+                <ProgressBar value={masteryPercent} size="sm" tone="emerald" />
               </div>
             </div>
 
-            {/* 2. Sort & Filter Controls */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs">
-              {/* Filter Pills */}
-              <div className="flex items-center gap-1.5 bg-muted bg-surface p-1 rounded-xl border border-border font-myanmar">
-                <button
-                  type="button"
-                  onClick={() => setKanjiFilter('all')}
-                  className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
-                    kanjiFilter === 'all'
-                      ? 'bg-card text-foreground font-semibold shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  All (အားလုံး)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setKanjiFilter('unmastered')}
-                  className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
-                    kanjiFilter === 'unmastered'
-                      ? 'bg-card text-foreground font-semibold shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  Unmastered (လေ့လာဆဲ)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setKanjiFilter('mastered')}
-                  className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
-                    kanjiFilter === 'mastered'
-                      ? 'bg-card text-foreground font-semibold shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  Mastered (တတ်မြောက်ပြီး)
-                </button>
+              <div className="flex items-center gap-1.5 bg-[var(--surface-subtle)] p-1 rounded-xl border border-border font-myanmar">
+                {(['all', 'unmastered', 'mastered'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setKanjiFilter(f)}
+                    className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
+                      kanjiFilter === f
+                        ? 'bg-card text-foreground font-semibold shadow-2xs border border-border/60'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {f === 'all'
+                      ? 'All (အားလုံး)'
+                      : f === 'unmastered'
+                      ? 'Unmastered (လေ့လာဆဲ)'
+                      : 'Mastered (တတ်မြောက်ပြီး)'}
+                  </button>
+                ))}
               </div>
 
-              {/* Lesson Dropdown & Sort Dropdown */}
               <div className="flex items-center gap-2 flex-wrap font-sans">
                 {availableLessons.length > 0 && (
                   <select
                     value={selectedLessonFilter}
                     onChange={(e) => setSelectedLessonFilter(e.target.value)}
-                    className="bg-card border border-border text-foreground rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer shadow-2xs"
+                    className="bg-[var(--surface-subtle)] border border-border text-foreground rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring/20 cursor-pointer shadow-2xs"
                   >
                     <option value="all">All Lessons (သင်ခန်းစာအားလုံး)</option>
                     {availableLessons.map((lId) => (
@@ -1264,7 +1247,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 <select
                   value={kanjiSort}
                   onChange={(e) => setKanjiSort(e.target.value as KanjiSort)}
-                  className="bg-card border border-border text-foreground rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer shadow-2xs"
+                  className="bg-[var(--surface-subtle)] border border-border text-foreground rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring/20 cursor-pointer shadow-2xs"
                 >
                   <option value="default">Default Order (မူလအစဉ်)</option>
                   <option value="strokes_asc">Strokes: Low → High (ရေးချက် နည်း → များ)</option>
@@ -1294,32 +1277,32 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
       {bulkTab === 'kanji' ? (
         kanjiLoading ? (
           <div className="p-16 text-center space-y-3">
-            <div className="w-8 h-8 mx-auto border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 mx-auto border-2 border-primary border-t-transparent rounded-full animate-spin" />
             <p className="text-xs text-muted-foreground font-mono">
               {`Loading JLPT ${selectedLevel} Kanji Deck...`}
             </p>
           </div>
         ) : filteredKanji.length === 0 ? (
-          <div className="bg-card border border-border rounded-3xl p-12 text-center space-y-3 shadow-sm">
-            <Sparkles className="w-8 h-8 text-muted-foreground mx-auto" />
-            <h3 className="text-sm font-semibold text-foreground font-myanmar">ရှာဖွေတွေ့ရှိသော ခန်းဂျီး မရှိပါ (No matching kanji found)</h3>
-            <p className="text-xs text-muted-foreground max-w-md mx-auto">
-              Try adjusting your search query or clear the filter to view all {selectedLevel} kanji characters.
-            </p>
-            {(kanjiSearchQuery || kanjiFilter !== 'all' || selectedLessonFilter !== 'all') && (
-              <button
-                type="button"
-                onClick={() => {
-                  setKanjiSearchQuery('');
-                  setKanjiFilter('all');
-                  setSelectedLessonFilter('all');
-                }}
-                className="px-4 py-2 rounded-xl bg-card hover:bg-muted/50 hover:bg-muted text-foreground text-foreground border border-border text-xs font-medium transition cursor-pointer mt-2 shadow-2xs"
-              >
-                Clear Filters & Search
-              </button>
-            )}
-          </div>
+          <EmptyStateCard
+            icon={<Sparkles className="w-6 h-6" />}
+            title="ရှာဖွေတွေ့ရှိသော ခန်းဂျီး မရှိပါ (No matching kanji found)"
+            description={`Try adjusting your search query or clear the filter to view all ${selectedLevel} kanji characters.`}
+            action={
+              kanjiSearchQuery || kanjiFilter !== 'all' || selectedLessonFilter !== 'all' ? (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setKanjiSearchQuery('');
+                    setKanjiFilter('all');
+                    setSelectedLessonFilter('all');
+                  }}
+                >
+                  Clear Filters &amp; Search
+                </Button>
+              ) : undefined
+            }
+          />
         ) : kanjiViewMode === 'flashcard' ? (
           /* =========================================================================
              KANJI MODE 2: FLASHCARD DRILL
@@ -1420,7 +1403,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
 
                       {/* Meanings */}
                       <div className="pt-2 border-t border-border">
-                        <div className="text-sm font-burmese font-bold text-foreground">
+                        <div className="text-sm font-myanmar font-bold text-foreground leading-relaxed py-0.5">
                           {currentKanjiDrill.meaningBurmese}
                         </div>
                         <div className="text-xs font-sans text-muted-foreground mt-0.5">
@@ -1442,7 +1425,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                               <div className="truncate">
                                 <span className="font-japanese font-bold text-foreground">{ex.word}</span>
                                 <span className="text-[11px] text-muted-foreground font-japanese ml-1.5">【{ex.reading}】</span>
-                                <span className="text-[11px] text-foreground font-burmese ml-1.5">· {ex.meaningBurmese}</span>
+                                <span className="text-[11px] text-foreground font-myanmar ml-1.5">· {ex.meaningBurmese}</span>
                               </div>
                               <button
                                 type="button"
@@ -1450,7 +1433,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                                   e.stopPropagation();
                                   play(ex.word, undefined, undefined, ex.reading);
                                 }}
-                                className="p-1 text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0 cursor-pointer transition rounded"
+                                className="p-1 text-muted-foreground hover:text-primary shrink-0 cursor-pointer transition rounded"
                                 title={`TTS: ${ex.word}`}
                               >
                                 <Volume2 className="w-3.5 h-3.5" />
@@ -1464,14 +1447,14 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 </div>
 
                 {/* Bottom Action Footer */}
-                <div className="w-full pt-3 border-t border-border border-border/80 flex items-center justify-between">
+                <div className="w-full pt-3 border-t border-border flex items-center justify-between">
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedKanji(currentKanjiDrill);
                     }}
-                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer font-myanmar"
+                    className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer font-myanmar"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>ရေးချက်ကြည့်ရန် (Stroke Visualizer)</span>
@@ -1485,145 +1468,141 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
 
             {/* Navigation Controls */}
             <div className="flex items-center justify-center gap-3">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={() => {
                   setKanjiDrillIndex((prev) => Math.max(0, prev - 1));
                   setIsKanjiRevealed(false);
                 }}
                 disabled={kanjiDrillIndex === 0}
-                className="px-4 py-2 rounded-xl bg-card border border-border text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shadow-xs"
+                leftIcon={<ChevronLeft className="w-4 h-4" />}
               >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Previous</span>
-              </button>
-              <button
-                type="button"
+                Previous
+              </Button>
+              <Button
+                variant="tint-indigo"
+                size="sm"
                 onClick={() => setIsKanjiRevealed((prev) => !prev)}
-                className="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shadow-xs"
+                leftIcon={<RotateCcw className="w-4 h-4" />}
               >
-                <RotateCcw className="w-4 h-4" />
-                <span>{isKanjiRevealed ? 'Hide Details' : 'Flip Card'}</span>
-              </button>
-              <button
-                type="button"
+                {isKanjiRevealed ? 'Hide Details' : 'Flip Card'}
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={() => {
                   setKanjiDrillIndex((prev) => Math.min(kanjiDrillDeck.length - 1, prev + 1));
                   setIsKanjiRevealed(false);
                 }}
                 disabled={kanjiDrillIndex >= kanjiDrillDeck.length - 1}
-                className="px-4 py-2 rounded-xl bg-card border border-border text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer shadow-xs"
+                rightIcon={<ChevronRight className="w-4 h-4" />}
               >
-                <span>Next</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
+                Next
+              </Button>
             </div>
           </div>
         ) : kanjiViewMode === 'quiz' ? (
-          /* =========================================================================
-             KANJI MODE 3: INTERACTIVE KANJI QUIZ
-             ========================================================================= */
+          /* KANJI MODE 3: INTERACTIVE KANJI QUIZ */
           <div className="space-y-6 max-w-2xl mx-auto">
             {isKanjiQuizCompleted ? (
-              /* Quiz Completion Summary Card */
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="bg-card border border-border rounded-3xl p-6 sm:p-8 text-center space-y-6 shadow-md"
-              >
-                <div className="w-16 h-16 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-sm">
-                  <Trophy className="w-8 h-8" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold text-foreground font-myanmar">
-                    ခန်းဂျီး စစ်ဆေးမေးခွန်း ပြီးဆုံးပါပြီ!
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    JLPT {selectedLevel} Kanji Deck Quiz Session
-                  </p>
-                </div>
-
-                <div className="bg-muted/50 p-6 rounded-2xl border border-border space-y-2">
-                  <div className="text-4xl font-bold font-mono text-indigo-600 dark:text-indigo-400">
-                    {kanjiQuizScore} / {kanjiQuizQuestions.length}
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+                <PaperCard accent="indigo" padding="lg" radius="3xl" className="text-center space-y-6">
+                  <div className="w-16 h-16 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] flex items-center justify-center mx-auto shadow-2xs">
+                    <Trophy className="w-8 h-8" />
                   </div>
-                  <div className="text-xs font-medium text-muted-foreground font-myanmar">
-                    ရမှတ်: {Math.round((kanjiQuizScore / (kanjiQuizQuestions.length || 1)) * 100)}%
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-bold text-foreground font-myanmar leading-relaxed">
+                      ခန်းဂျီး စစ်ဆေးမေးခွန်း ပြီးဆုံးပါပြီ!
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      JLPT {selectedLevel} Kanji Deck Quiz Session
+                    </p>
                   </div>
-                  {kanjiQuizScore === kanjiQuizQuestions.length ? (
-                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold font-myanmar pt-1">
-                      ဂုဏ်ယူပါသည်! ဖြေဆိုခဲ့သော ခန်းဂျီးအားလုံးကို မှန်ကန်စွာ ဖြေဆိုနိုင်ခဲ့ပါသည်။
-                    </p>
-                  ) : (
-                    <p className="text-xs text-muted-foreground font-myanmar pt-1">
-                      မှားယွင်းခဲ့သော ခန်းဂျီး {missedKanjiList.length} လုံး ရှိပါသည်။
-                    </p>
-                  )}
-                </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                  {missedKanjiList.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={retryMissedKanji}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-xs font-myanmar"
+                  <PaperCard variant="subtle" padding="lg" className="space-y-2">
+                    <div className="text-4xl font-bold font-mono text-primary tabular-nums">
+                      {kanjiQuizScore} / {kanjiQuizQuestions.length}
+                    </div>
+                    <div className="text-xs font-medium text-muted-foreground font-myanmar">
+                      ရမှတ်: {Math.round((kanjiQuizScore / (kanjiQuizQuestions.length || 1)) * 100)}%
+                    </div>
+                    {kanjiQuizScore === kanjiQuizQuestions.length ? (
+                      <p className="text-xs text-[var(--tone-emerald-fg)] font-semibold font-myanmar pt-1">
+                        ဂုဏ်ယူပါသည်! ဖြေဆိုခဲ့သော ခန်းဂျီးအားလုံးကို မှန်ကန်စွာ ဖြေဆိုနိုင်ခဲ့ပါသည်။
+                      </p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground font-myanmar pt-1">
+                        မှားယွင်းခဲ့သော ခန်းဂျီး {missedKanjiList.length} လုံး ရှိပါသည်။
+                      </p>
+                    )}
+                  </PaperCard>
+
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    {missedKanjiList.length > 0 && (
+                      <Button
+                        variant="urgent"
+                        size="sm"
+                        onClick={retryMissedKanji}
+                        leftIcon={<RotateCcw className="w-4 h-4" />}
+                      >
+                        <span className="font-myanmar">မှားယွင်းခဲ့သော ခန်းဂျီးများ ပြန်လည်ဖြေဆိုမည် ({missedKanjiList.length} လုံး)</span>
+                      </Button>
+                    )}
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => startNewKanjiQuiz(filteredKanji.length > 0 ? filteredKanji : kanjiList)}
+                      leftIcon={<Zap className="w-4 h-4" />}
                     >
-                      <RotateCcw className="w-4 h-4" />
-                      <span>မှားယွင်းခဲ့သော ခန်းဂျီးများ ပြန်လည်ဖြေဆိုမည် ({missedKanjiList.length} လုံး)</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => startNewKanjiQuiz(filteredKanji.length > 0 ? filteredKanji : kanjiList)}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-xs font-myanmar"
-                  >
-                    <Zap className="w-4 h-4" />
-                    <span>မေးခွန်းအသစ် စတင်မည် (New Quiz)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setKanjiViewMode('grid')}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-muted hover:bg-muted text-foreground text-foreground text-xs font-medium transition cursor-pointer font-myanmar"
-                  >
-                    <span>ခန်းဂျီးစာရင်းသို့ ပြန်သွားမည်</span>
-                  </button>
-                </div>
+                      <span className="font-myanmar">မေးခွန်းအသစ် စတင်မည် (New Quiz)</span>
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setKanjiViewMode('grid')}
+                    >
+                      <span className="font-myanmar">ခန်းဂျီးစာရင်းသို့ ပြန်သွားမည်</span>
+                    </Button>
+                  </div>
+                </PaperCard>
               </motion.div>
             ) : currentKanjiQuizQ ? (
-              /* Active Quiz Question Card */
               <div className="space-y-4">
-                {/* Progress Header */}
                 <div className="flex items-center justify-between text-xs font-mono text-muted-foreground px-1">
-                  <span>
+                  <span className="tabular-nums">
                     Question {kanjiQuizCurrentIndex + 1} of {kanjiQuizQuestions.length}
                   </span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                      Score: {kanjiQuizScore}
-                    </span>
-                  </div>
+                  <span className="font-bold text-[var(--tone-emerald-fg)] tabular-nums">
+                    Score: {kanjiQuizScore}
+                  </span>
                 </div>
+                <ProgressBar
+                  value={kanjiQuizCurrentIndex + (isKanjiQuizSubmitted ? 1 : 0)}
+                  max={kanjiQuizQuestions.length}
+                  size="xs"
+                  tone="indigo"
+                />
 
-                {/* Question Prompt Card */}
-                <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 text-center space-y-3 shadow-md">
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-bold">
+                <PaperCard padding="lg" radius="3xl" className="text-center space-y-3">
+                  <div className="flex items-center justify-center gap-2 flex-wrap">
+                    <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
                       {currentKanjiQuizQ.kanji.jlptLevel}
-                    </span>
+                    </StatusBadge>
                     {currentKanjiQuizQ.kanji.lessonId && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold">
+                      <StatusBadge tone="emerald" size="xs" className="font-mono font-bold">
                         {currentKanjiQuizQ.kanji.lessonId.replace(/^n\d\./i, 'L').toUpperCase()}
-                      </span>
+                      </StatusBadge>
                     )}
-                    <span className="text-[10px] font-mono text-muted-foreground bg-muted px-2 py-0.5 rounded-full border border-border">
+                    <StatusBadge tone="neutral" size="xs" className="font-mono">
                       {`画数: ${currentKanjiQuizQ.kanji.strokeCount}`}
-                    </span>
+                    </StatusBadge>
                   </div>
 
                   <div className="py-2">
                     {currentKanjiQuizQ.type === 'meaning_to_kanji' ? (
                       <div className="space-y-1">
-                        <span className="text-2xl sm:text-3xl font-burmese font-bold text-foreground">
+                        <span className="text-2xl sm:text-3xl font-myanmar font-bold text-foreground leading-relaxed">
                           {currentKanjiQuizQ.prompt}
                         </span>
                         {currentKanjiQuizQ.promptSub && (
@@ -1638,14 +1617,14 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                           {currentKanjiQuizQ.prompt}
                         </span>
                         {currentKanjiQuizQ.promptSub && (
-                          <p className="text-xs text-muted-foreground font-myanmar">
+                          <p className="text-xs text-muted-foreground font-myanmar leading-relaxed">
                             {currentKanjiQuizQ.promptSub}
                           </p>
                         )}
                       </div>
                     )}
                   </div>
-                </div>
+                </PaperCard>
 
                 {/* 4-Choice Options */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1654,18 +1633,18 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                     const isCorrect = option === currentKanjiQuizQ.correctAnswer;
 
                     let btnClass =
-                      'bg-card border-border text-foreground hover:border-indigo-400 hover:bg-muted/60';
+                      'bg-card border-border text-foreground hover:border-[var(--tone-indigo-border)] hover:bg-[var(--surface-subtle)]';
 
                     if (isKanjiQuizSubmitted) {
                       if (isCorrect) {
                         btnClass =
-                          'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 dark:border-emerald-600 text-emerald-900 dark:text-emerald-200 font-semibold ring-1 ring-emerald-500/50';
+                          'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-semibold ring-1 ring-success/50';
                       } else if (isSelected && !isCorrect) {
                         btnClass =
-                          'bg-rose-50 dark:bg-rose-950/60 border-rose-500 dark:border-rose-600 text-rose-900 dark:text-rose-200';
+                          'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]';
                       } else {
                         btnClass =
-                          'bg-muted/50/50 bg-card/40 border-border text-muted-foreground opacity-60';
+                          'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-60';
                       }
                     }
 
@@ -1678,7 +1657,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                         className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 cursor-pointer shadow-2xs ${btnClass}`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-lg bg-muted border border-border text-foreground text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-lg bg-[var(--surface-subtle)] border border-border text-foreground text-xs font-mono font-bold flex items-center justify-center shrink-0">
                             {optIdx + 1}
                           </span>
                           <span className={`text-sm ${currentKanjiQuizQ.type === 'meaning_to_kanji' ? 'text-2xl font-japanese font-bold' : 'font-japanese'}`}>
@@ -1686,10 +1665,10 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                           </span>
                         </div>
                         {isKanjiQuizSubmitted && isCorrect && (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="w-5 h-5 text-[var(--tone-emerald-fg)] shrink-0" />
                         )}
                         {isKanjiQuizSubmitted && isSelected && !isCorrect && (
-                          <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
+                          <XCircle className="w-5 h-5 text-[var(--tone-rose-fg)] shrink-0" />
                         )}
                       </button>
                     );
@@ -1703,8 +1682,8 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     className="space-y-4 pt-2"
                   >
-                    <div className="bg-muted/50 p-4 rounded-2xl border border-border space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
+                    <PaperCard variant="subtle" padding="sm" className="space-y-2 text-xs">
+                      <div className="flex items-center justify-between flex-wrap gap-2">
                         <div className="flex items-center gap-2">
                           <span className="text-xl font-japanese font-bold text-foreground">
                             {currentKanjiQuizQ.kanji.literal}
@@ -1713,7 +1692,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                             【{formatKanjiReadings(currentKanjiQuizQ.kanji)}】
                           </span>
                         </div>
-                        <span className="font-burmese font-bold text-foreground">
+                        <span className="font-myanmar font-bold text-foreground">
                           {currentKanjiQuizQ.kanji.meaningBurmese}
                         </span>
                       </div>
@@ -1727,21 +1706,21 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                           ))}
                         </div>
                       )}
-                    </div>
+                    </PaperCard>
 
                     <div className="flex justify-end">
-                      <button
-                        type="button"
+                      <Button
+                        variant="primary"
+                        size="sm"
                         onClick={handleNextKanjiQuizQuestion}
-                        className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 dark:hover:bg-card text-xs font-semibold flex items-center gap-2 shadow-xs transition cursor-pointer font-myanmar"
+                        rightIcon={<ArrowRight className="w-4 h-4" />}
                       >
-                        <span>
+                        <span className="font-myanmar">
                           {kanjiQuizCurrentIndex < kanjiQuizQuestions.length - 1
                             ? 'နောက်မေးခွန်းသို့ (Next)'
                             : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
                         </span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                      </Button>
                     </div>
                   </motion.div>
                 )}
@@ -1749,29 +1728,28 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             ) : null}
           </div>
         ) : (
-          /* =========================================================================
-             KANJI MODE 1: ENHANCED GRID VIEW
-             ========================================================================= */
+          /* KANJI MODE 1: ENHANCED GRID VIEW */
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
               {filteredKanji.map((k) => (
-                <div
+                <PaperCard
                   key={k.id}
+                  padding="sm"
+                  interactive
                   onClick={() => setSelectedKanji(k)}
-                  className="group relative overflow-hidden rounded-2xl bg-card border border-border hover:border-indigo-400 dark:hover:border-indigo-500 p-4 hover:bg-muted/50 transition-all duration-300 cursor-pointer hover:scale-[1.01] shadow-sm flex flex-col justify-between"
+                  className="group hover:bg-[var(--surface-subtle)] flex flex-col justify-between"
                 >
-                  {/* Top: Stroke count badge & JLPT Level & Lesson badge & Mastered toggle */}
                   <div className="flex items-center justify-between mb-2 gap-1 flex-wrap">
-                    <span className="text-[10px] font-mono text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded-full">
+                    <StatusBadge tone="neutral" size="xs" className="font-mono">
                       {`画数: ${k.strokeCount}`}
-                    </span>
+                    </StatusBadge>
                     <div className="flex items-center gap-1.5">
                       {k.lessonId && (
-                        <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                        <StatusBadge tone="emerald" size="xs" className="font-mono font-bold">
                           {k.lessonId.replace(/^n\d\./i, 'L').toUpperCase()}
-                        </span>
+                        </StatusBadge>
                       )}
-                      <span className="text-[10px] font-mono text-indigo-700 dark:text-indigo-300 font-bold">
+                      <span className="text-[10px] font-mono text-[var(--tone-indigo-fg)] font-bold">
                         {k.jlptLevel}
                       </span>
                       <button
@@ -1782,8 +1760,8 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                         }}
                         className={`p-1 rounded transition cursor-pointer ${
                           masteredKanji.has(k.literal)
-                            ? 'text-amber-500 hover:text-amber-600'
-                            : 'text-muted-foreground/40 hover:text-amber-400'
+                            ? 'text-[var(--tone-amber-fg)]'
+                            : 'text-muted-foreground/40 hover:text-[var(--tone-amber-fg)]'
                         }`}
                         title={masteredKanji.has(k.literal) ? 'တတ်မြောက်ပြီး (Mastered)' : 'လေ့လာဆဲ (Unmastered)'}
                       >
@@ -1792,44 +1770,41 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                     </div>
                   </div>
 
-                  {/* Center: Prominent Kanji character */}
                   <div className="my-2 text-center">
-                    <span className="text-4xl sm:text-5xl font-japanese font-bold text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:scale-110 transition-transform duration-300 inline-block">
+                    <span className="text-4xl sm:text-5xl font-japanese font-bold text-foreground group-hover:text-primary transition-colors duration-200 inline-block">
                       {k.literal}
                     </span>
                   </div>
 
-                  {/* Bottom: On/Kun readings & Burmese meaning */}
                   <div className="space-y-1 pt-2 border-t border-border text-left">
                     <div className="flex items-baseline gap-1 text-[11px] truncate">
-                      <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 font-mono shrink-0">音:</span>
+                      <span className="text-[10px] font-semibold text-[var(--tone-rose-fg)] font-mono shrink-0">音:</span>
                       <span className="font-japanese text-foreground truncate">
                         {k.onyomi && k.onyomi.length > 0 ? k.onyomi.join('、') : '—'}
                       </span>
                     </div>
                     <div className="flex items-baseline gap-1 text-[11px] truncate">
-                      <span className="text-[10px] font-semibold text-sky-600 dark:text-sky-400 font-mono shrink-0">訓:</span>
+                      <span className="text-[10px] font-semibold text-[var(--tone-sky-fg)] font-mono shrink-0">訓:</span>
                       <span className="font-japanese text-foreground truncate">
                         {k.kunyomi && k.kunyomi.length > 0 ? k.kunyomi.join('、') : '—'}
                       </span>
                     </div>
-                    <div className="font-burmese text-xs text-foreground font-medium line-clamp-1 pt-0.5">
+                    <div className="font-myanmar text-xs text-foreground font-medium line-clamp-1 pt-0.5 leading-relaxed">
                       {k.meaningBurmese}
                     </div>
                   </div>
 
-                  {/* Top Compound Examples (1-2) with TTS */}
                   {k.examples && k.examples.length > 0 && (
-                    <div className="mt-2 pt-2 border-t border-border border-border space-y-1 text-left">
+                    <div className="mt-2 pt-2 border-t border-border space-y-1 text-left">
                       {k.examples.slice(0, 2).map((ex, exIdx) => (
                         <div
                           key={exIdx}
-                          className="flex items-center justify-between text-[11px] gap-1 group/ex bg-muted/50 bg-muted/50 rounded-lg px-2 py-1"
+                          className="flex items-center justify-between text-[11px] gap-1 bg-[var(--surface-subtle)] rounded-lg px-2 py-1"
                         >
                           <div className="truncate">
                             <span className="font-japanese font-bold text-foreground">{ex.word}</span>
                             <span className="text-[10px] text-muted-foreground font-japanese ml-1">【{ex.reading}】</span>
-                            <span className="text-[10px] text-muted-foreground font-burmese ml-1">· {ex.meaningBurmese}</span>
+                            <span className="text-[10px] text-muted-foreground font-myanmar ml-1">· {ex.meaningBurmese}</span>
                           </div>
                           <button
                             type="button"
@@ -1837,7 +1812,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                               e.stopPropagation();
                               play(ex.word, undefined, undefined, ex.reading);
                             }}
-                            className="p-1 text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0 cursor-pointer transition rounded"
+                            className="p-1 text-muted-foreground hover:text-primary shrink-0 cursor-pointer transition rounded"
                             title={`TTS: ${ex.word}`}
                           >
                             <Volume2 className="w-3 h-3" />
@@ -1846,34 +1821,31 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                       ))}
                     </div>
                   )}
-                </div>
+                </PaperCard>
               ))}
             </div>
           </div>
         )
       ) : loading ? (
         <div className="p-16 text-center space-y-3">
-          <div className="w-8 h-8 mx-auto border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 mx-auto border-2 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-xs text-muted-foreground font-mono">
             {`Loading JLPT ${selectedLevel} comprehensive vocabulary deck...`}
           </p>
         </div>
       ) : filteredWords.length === 0 ? (
-        <div className="bg-card border border-border rounded-3xl p-12 text-center space-y-3 shadow-sm">
-          <Sparkles className="w-8 h-8 text-muted-foreground mx-auto" />
-          <h3 className="text-sm font-semibold text-foreground">No matching vocabulary found</h3>
-          <p className="text-xs text-muted-foreground max-w-md mx-auto">
-            Try adjusting your search query or clear the filter to view all {selectedLevel} words.
-          </p>
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="px-4 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium transition cursor-pointer mt-2 shadow-xs"
-            >
-              Clear Search Query
-            </button>
-          )}
-        </div>
+        <EmptyStateCard
+          icon={<Sparkles className="w-6 h-6" />}
+          title="No matching vocabulary found"
+          description={`Try adjusting your search query or clear the filter to view all ${selectedLevel} words.`}
+          action={
+            searchQuery ? (
+              <Button variant="secondary" size="sm" onClick={() => setSearchQuery('')}>
+                Clear Search Query
+              </Button>
+            ) : undefined
+          }
+        />
       ) : studyMode === 'quiz' ? (
         /* =========================================================================
            STUDY MODE 3: QUICK MULTIPLE-CHOICE VOCABULARY QUIZ
@@ -1885,98 +1857,91 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25 }}
-              className="bg-card border border-border rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-sm relative overflow-hidden"
             >
-              <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-amber-600 shadow-xs">
-                <Trophy className="w-8 h-8 text-amber-600" />
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-amber-700 font-semibold bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-                  JLPT {selectedLevel} Quiz Completed
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-myanmar pt-1">
-                  စစ်ဆေးမှု ပြီးဆုံးပါပြီ!
-                </h2>
-                <p className="text-xs text-muted-foreground font-sans">
-                  {quizScore >= 8
-                    ? 'ဂုဏ်ယူပါတယ်! ထူးချွန်စွာ အောင်မြင်ပါသည် 🌟'
-                    : quizScore >= 5
-                    ? 'ကောင်းမွန်သော ကြိုးစားမှုဖြစ်သည်! ဆက်လက်လေ့ကျင့်ပါ 💪'
-                    : 'နောက်တစ်ကြိမ် ပြန်လည်လေ့ကျင့်ကြည့်ပါ 📖'}
-                </p>
-              </div>
-
-              {/* Score Metric Cards */}
-              <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">
-                <div className="bg-muted/50 border border-border rounded-2xl p-4">
-                  <span className="text-xs text-muted-foreground font-sans block">Score / ရမှတ်</span>
-                  <span className="text-2xl font-bold font-mono text-foreground">
-                    {quizScore} / {quizQuestions.length}
-                  </span>
+              <PaperCard accent="amber" padding="lg" radius="3xl" className="text-center space-y-6">
+                <div className="w-16 h-16 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] flex items-center justify-center mx-auto text-[var(--tone-amber-fg)] shadow-2xs">
+                  <Trophy className="w-8 h-8" />
                 </div>
-                <div className="bg-muted/50 border border-border rounded-2xl p-4">
-                  <span className="text-xs text-muted-foreground font-sans block">Accuracy / တိကျမှု</span>
-                  <span className="text-2xl font-bold font-mono text-emerald-600">
-                    {quizQuestions.length > 0 ? Math.round((quizScore / quizQuestions.length) * 100) : 0}%
-                  </span>
-                </div>
-              </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
-                <button
-                  type="button"
-                  onClick={() => startNewQuiz(filteredWords.length > 0 ? filteredWords : words)}
-                  className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition cursor-pointer flex items-center justify-center space-x-2"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                  <span>🔄 ပြန်လည်ဖြေဆိုမည် (Retry)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStudyMode('list')}
-                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-card hover:bg-muted/50 text-foreground font-semibold text-xs border border-border transition cursor-pointer shadow-xs"
-                >
-                  📜 စာရင်းကြည့်မည် (List View)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStudyMode('drill');
-                    setIsRevealed(false);
-                  }}
-                  className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-card hover:bg-muted/50 text-foreground font-semibold text-xs border border-border transition cursor-pointer shadow-xs"
-                >
-                  🎴 Flashcard လေ့ကျင့်မည်
-                </button>
-              </div>
+                <div className="space-y-2">
+                  <StatusBadge tone="amber" size="md" uppercase className="font-mono font-semibold">
+                    JLPT {selectedLevel} Quiz Completed
+                  </StatusBadge>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-myanmar pt-1">
+                    စစ်ဆေးမှု ပြီးဆုံးပါပြီ!
+                  </h2>
+                  <p className="text-xs text-muted-foreground font-myanmar leading-relaxed">
+                    {quizScore >= 8
+                      ? 'ဂုဏ်ယူပါတယ်! ထူးချွန်စွာ အောင်မြင်ပါသည် 🌟'
+                      : quizScore >= 5
+                      ? 'ကောင်းမွန်သော ကြိုးစားမှုဖြစ်သည်! ဆက်လက်လေ့ကျင့်ပါ 💪'
+                      : 'နောက်တစ်ကြိမ် ပြန်လည်လေ့ကျင့်ကြည့်ပါ 📖'}
+                  </p>
+                </div>
+
+                {/* Score Metric Cards */}
+                <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                  <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-4">
+                    <span className="text-xs text-muted-foreground font-sans block">Score / ရမှတ်</span>
+                    <span className="text-2xl font-bold font-mono text-foreground tabular-nums">
+                      {quizScore} / {quizQuestions.length}
+                    </span>
+                  </div>
+                  <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-4">
+                    <span className="text-xs text-muted-foreground font-sans block">Accuracy / တိကျမှု</span>
+                    <span className="text-2xl font-bold font-mono text-[var(--tone-emerald-fg)] tabular-nums">
+                      {quizQuestions.length > 0 ? Math.round((quizScore / quizQuestions.length) * 100) : 0}%
+                    </span>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => startNewQuiz(filteredWords.length > 0 ? filteredWords : words)}
+                    leftIcon={<RotateCcw className="w-4 h-4" />}
+                  >
+                    <span className="font-myanmar">🔄 ပြန်လည်ဖြေဆိုမည် (Retry)</span>
+                  </Button>
+                  <Button variant="secondary" size="sm" onClick={() => setStudyMode('list')}>
+                    <span className="font-myanmar">📜 စာရင်းကြည့်မည် (List View)</span>
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setStudyMode('drill');
+                      setIsRevealed(false);
+                    }}
+                  >
+                    <span className="font-myanmar">🎴 Flashcard လေ့ကျင့်မည်</span>
+                  </Button>
+                </div>
+              </PaperCard>
             </motion.div>
           ) : currentQuizQ ? (
             /* ACTIVE QUIZ QUESTION VIEW */
             <div className="space-y-4">
-              {/* Quiz Progress & Score Header */}
-              <div className="bg-card border border-border rounded-2xl p-4 space-y-2 shadow-sm">
+              <PaperCard padding="sm" className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-foreground font-semibold flex items-center gap-1.5">
-                    <Zap className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>Question {quizCurrentIndex + 1} / {quizQuestions.length}</span>
+                    <Zap className="w-3.5 h-3.5 text-primary" />
+                    <span className="tabular-nums">Question {quizCurrentIndex + 1} / {quizQuestions.length}</span>
                   </span>
-                  <span className="text-muted-foreground">
-                    Score: <strong className="text-emerald-600 font-bold">{quizScore}</strong> / {quizCurrentIndex + (isQuizSubmitted ? 1 : 0)}
+                  <span className="text-muted-foreground tabular-nums">
+                    Score: <strong className="text-[var(--tone-emerald-fg)] font-bold">{quizScore}</strong> / {quizCurrentIndex + (isQuizSubmitted ? 1 : 0)}
                   </span>
                 </div>
 
-                {/* Progress Bar */}
-                <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                  <div
-                    className="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
-                    style={{
-                      width: `${Math.round(((quizCurrentIndex + (isQuizSubmitted ? 1 : 0)) / quizQuestions.length) * 100)}%`,
-                    }}
-                  />
-                </div>
-              </div>
+                <ProgressBar
+                  value={quizCurrentIndex + (isQuizSubmitted ? 1 : 0)}
+                  max={quizQuestions.length}
+                  size="xs"
+                  tone="indigo"
+                />
+              </PaperCard>
 
               {/* Central Prompt Card */}
               <motion.div
@@ -1984,72 +1949,72 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
-                className="bg-card border border-border rounded-3xl p-6 sm:p-8 text-center space-y-4 shadow-sm relative"
               >
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-mono text-[11px] font-bold border border-indigo-200">
-                    JLPT {selectedLevel}
-                  </span>
-                  <span className="text-[11px] font-mono text-muted-foreground uppercase px-2 py-0.5 rounded bg-muted border border-border">
-                    {currentQuizQ.vocab.pos || 'vocabulary'}
-                  </span>
-                </div>
+                <PaperCard padding="lg" radius="3xl" className="text-center space-y-4">
+                  <div className="flex items-center justify-between">
+                    <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
+                      JLPT {selectedLevel}
+                    </StatusBadge>
+                    <StatusBadge tone="neutral" size="xs" uppercase className="font-mono">
+                      {currentQuizQ.vocab.pos || 'vocabulary'}
+                    </StatusBadge>
+                  </div>
 
-                {/* Question Prompt Headword */}
-                <div className="py-2 space-y-2">
-                  <h2 className="font-japanese text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">
-                    {currentQuizQ.vocab.ja}
-                  </h2>
+                  {/* Question Prompt Headword */}
+                  <div className="py-2 space-y-2">
+                    <h2 className="font-japanese text-4xl sm:text-5xl font-extrabold text-foreground tracking-tight">
+                      {currentQuizQ.vocab.ja}
+                    </h2>
 
-                  {/* Furigana Reading & Pitch Accent (Revealed after submission) */}
-                  {isQuizSubmitted && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="space-y-2 pt-1"
-                    >
-                      <div>
-                        <span className="text-indigo-700 font-japanese text-lg font-bold bg-indigo-50 px-4 py-1 rounded-full border border-indigo-200 inline-block shadow-inner">
-                          【{currentQuizQ.vocab.kana}】
-                        </span>
-                      </div>
-
-                      {currentQuizQ.vocab.pitchPattern && currentQuizQ.vocab.dropIndex !== undefined && (
-                        <div className="flex justify-center py-1">
-                          <PitchAccentVisualizer
-                            text={currentQuizQ.vocab.kana || currentQuizQ.vocab.ja}
-                            pattern={currentQuizQ.vocab.pitchPattern}
-                            dropIndex={currentQuizQ.vocab.dropIndex}
-                            compact={true}
-                            showBadge={true}
-                            showContour={true}
-                          />
+                    {isQuizSubmitted && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="space-y-2 pt-1"
+                      >
+                        <div>
+                          <span className="text-[var(--tone-indigo-fg)] font-japanese text-lg font-bold bg-[var(--tone-indigo-bg)] px-4 py-1 rounded-full border border-[var(--tone-indigo-border)] inline-block">
+                            【{currentQuizQ.vocab.kana}】
+                          </span>
                         </div>
-                      )}
-                    </motion.div>
-                  )}
-                </div>
 
-                {/* Prompt Audio Playback Button */}
-                <div className="flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => handleTogglePlay(currentQuizQ.vocab)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 ${
-                      isPlaying &&
-                      (currentPlayingText === currentQuizQ.vocab.ja ||
-                        currentPlayingText === currentQuizQ.vocab.kana)
-                        ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
-                        : 'bg-muted hover:bg-muted text-foreground border border-border'
-                    }`}
-                  >
-                    <Volume2 className="w-4 h-4" />
-                    <span>Pronounce</span>
-                    <kbd className="text-[10px] px-1.5 py-0.2 rounded bg-muted border border-border font-mono text-muted-foreground">
-                      R
-                    </kbd>
-                  </button>
-                </div>
+                        {currentQuizQ.vocab.pitchPattern && currentQuizQ.vocab.dropIndex !== undefined && (
+                          <div className="flex justify-center py-1">
+                            <PitchAccentVisualizer
+                              text={currentQuizQ.vocab.kana || currentQuizQ.vocab.ja}
+                              pattern={currentQuizQ.vocab.pitchPattern}
+                              dropIndex={currentQuizQ.vocab.dropIndex}
+                              compact={true}
+                              showBadge={true}
+                              showContour={true}
+                            />
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
+                  </div>
+
+                  {/* Prompt Audio Playback Button */}
+                  <div className="flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => handleTogglePlay(currentQuizQ.vocab)}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 ${
+                        isPlaying &&
+                        (currentPlayingText === currentQuizQ.vocab.ja ||
+                          currentPlayingText === currentQuizQ.vocab.kana)
+                          ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
+                          : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border border-border'
+                      }`}
+                    >
+                      <Volume2 className="w-4 h-4" />
+                      <span>Pronounce</span>
+                      <kbd className="text-[10px] px-1.5 py-0.2 rounded bg-card border border-border font-mono text-muted-foreground">
+                        R
+                      </kbd>
+                    </button>
+                  </div>
+                </PaperCard>
               </motion.div>
 
               {/* 4 Choices Grid */}
@@ -2059,17 +2024,17 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   const isCorrect = option === currentQuizQ.correctAnswer;
 
                   let optionStyle =
-                    'bg-card hover:bg-muted/50 hover:border-border border-border text-foreground cursor-pointer shadow-xs';
+                    'bg-card hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] border-border text-foreground cursor-pointer shadow-2xs';
 
                   if (isQuizSubmitted) {
                     if (isCorrect) {
                       optionStyle =
-                        'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold shadow-xs';
+                        'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold shadow-2xs';
                     } else if (isSelected) {
                       optionStyle =
-                        'bg-rose-50 border-rose-300 text-rose-900 shadow-xs';
+                        'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] shadow-2xs';
                     } else {
-                      optionStyle = 'bg-muted/50 border-border text-muted-foreground opacity-60';
+                      optionStyle = 'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-60';
                     }
                   }
 
@@ -2082,19 +2047,19 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                       className={`p-4 rounded-2xl border transition text-left flex items-center justify-between gap-2.5 ${optionStyle}`}
                     >
                       <div className="flex items-center space-x-3 min-w-0">
-                        <span className="w-6 h-6 rounded-lg bg-muted border border-border flex items-center justify-center font-mono text-xs text-muted-foreground shrink-0">
+                        <span className="w-6 h-6 rounded-lg bg-[var(--surface-subtle)] border border-border flex items-center justify-center font-mono text-xs text-muted-foreground shrink-0">
                           {String.fromCharCode(65 + optIdx)}
                         </span>
-                        <p className="font-burmese text-sm sm:text-base font-medium truncate">
+                        <p className="font-myanmar text-sm sm:text-base font-medium truncate leading-relaxed py-0.5">
                           {option}
                         </p>
                       </div>
 
                       {isQuizSubmitted && isCorrect && (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-[var(--tone-emerald-fg)] shrink-0" />
                       )}
                       {isQuizSubmitted && isSelected && !isCorrect && (
-                        <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                        <XCircle className="w-5 h-5 text-[var(--tone-rose-fg)] shrink-0" />
                       )}
                     </button>
                   );
@@ -2109,112 +2074,98 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   className="space-y-3 pt-2"
                 >
                   <div
-                    className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${
+                    className={`p-4 rounded-2xl border flex items-center justify-between gap-3 flex-wrap ${
                       quizSelectedOption === currentQuizQ.correctAnswer
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                        : 'bg-rose-50 border-rose-200 text-rose-800'
+                        ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                        : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
                     }`}
                   >
                     <div className="text-xs font-sans">
                       {quizSelectedOption === currentQuizQ.correctAnswer ? (
-                        <span className="font-bold flex items-center gap-1.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <span className="font-bold flex items-center gap-1.5 font-myanmar">
+                          <CheckCircle2 className="w-4 h-4" />
                           <span>🎉 မှန်ကန်ပါသည်! (Correct!)</span>
                         </span>
                       ) : (
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 font-bold">
-                            <XCircle className="w-4 h-4 text-rose-600" />
+                          <div className="flex items-center gap-1.5 font-bold font-myanmar">
+                            <XCircle className="w-4 h-4" />
                             <span>❌ မှားယွင်းပါသည်။</span>
                           </div>
-                          <p className="font-burmese text-xs text-rose-700">
+                          <p className="font-myanmar text-xs">
                             အဖြေမှန်: {currentQuizQ.correctAnswer}
                           </p>
-                          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 border border-rose-300 text-[11px] font-mono text-rose-800 mt-1 shadow-inner">
-                            <span>👻</span>
-                            <span className="font-burmese">Ghost Card ထဲသို့ ထည့်သွင်းပြီး</span>
-                          </div>
+                          <StatusBadge tone="rose" size="xs" className="font-mono mt-1">
+                            👻 Ghost Card ထဲသို့ ထည့်သွင်းပြီး
+                          </StatusBadge>
                         </div>
                       )}
                     </div>
 
-                    <button
-                      type="button"
+                    <Button
+                      variant="primary"
+                      size="sm"
                       onClick={handleNextQuizQuestion}
-                      className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition cursor-pointer flex items-center space-x-1.5 shrink-0"
+                      rightIcon={<ArrowRight className="w-4 h-4" />}
                     >
-                      <span>
-                        {quizCurrentIndex < quizQuestions.length - 1
-                          ? 'Next Question'
-                          : 'View Results'}
-                      </span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                      {quizCurrentIndex < quizQuestions.length - 1 ? 'Next Question' : 'View Results'}
+                    </Button>
                   </div>
                 </motion.div>
               )}
 
               {/* Keyboard Shortcuts Hint */}
               <div className="text-center text-[11px] font-mono text-muted-foreground pt-1">
-                Shortcuts: <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">1</kbd>–<kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">4</kbd> Pick Option • <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">Space</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">Enter</kbd> Next Question • <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">R</kbd> Pronounce
+                Shortcuts: <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">1</kbd>–<kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">4</kbd> Pick Option • <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">Space</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">Enter</kbd> Next Question • <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">R</kbd> Pronounce
               </div>
             </div>
           ) : null}
         </div>
       ) : studyMode === 'drill' ? (
-        /* =========================================================================
-           STUDY MODE 2: INTERACTIVE FLASHCARD DRILL VIEW
-           ========================================================================= */
+        /* STUDY MODE 2: INTERACTIVE FLASHCARD DRILL VIEW */
         <div className="space-y-6 max-w-2xl mx-auto">
-          {/* Progress Header & Shuffle Toolbar */}
-          <div className="bg-card border border-border rounded-2xl p-4 space-y-2.5 shadow-sm">
+          <PaperCard padding="sm" className="space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-mono text-foreground font-semibold flex items-center gap-1.5">
-                <span>Card {drillIndex + 1} / {drillDeck.length}</span>
+                <span className="tabular-nums">Card {drillIndex + 1} / {drillDeck.length}</span>
                 {isShuffled && (
-                  <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-mono border border-amber-200">
+                  <StatusBadge tone="amber" size="xs" className="font-mono">
                     Shuffled 🔀
-                  </span>
+                  </StatusBadge>
                 )}
               </span>
               <div className="flex items-center space-x-2">
-                <button
-                  type="button"
+                <Button
+                  variant={isShuffled ? 'tint-amber' : 'secondary'}
+                  size="xs"
                   onClick={handleToggleShuffle}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-mono transition cursor-pointer flex items-center space-x-1.5 ${
-                    isShuffled
-                      ? 'bg-amber-600 text-white font-bold shadow-xs'
-                      : 'bg-card hover:bg-muted/50 text-foreground border border-border shadow-xs'
-                  }`}
+                  leftIcon={<Shuffle className="w-3.5 h-3.5" />}
                   title="Randomize card sequence"
                 >
-                  <Shuffle className="w-3.5 h-3.5" />
-                  <span>{isShuffled ? 'Shuffled' : 'Shuffle (မွှေမည်)'}</span>
-                </button>
-                <button
-                  type="button"
+                  {isShuffled ? 'Shuffled' : 'Shuffle (မွှေမည်)'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="xs"
                   onClick={() => {
                     setDrillIndex(0);
                     setIsRevealed(false);
                   }}
-                  className="p-1.5 rounded-xl bg-card hover:bg-muted/50 text-muted-foreground hover:text-foreground border border-border cursor-pointer shadow-xs"
                   title="Reset to first card"
+                  aria-label="Reset to first card"
                 >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </Button>
               </div>
             </div>
 
-            {/* Smooth Progress Bar */}
-            <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-              <div
-                className="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
-                style={{
-                  width: `${Math.round(((drillIndex + 1) / Math.max(1, drillDeck.length)) * 100)}%`,
-                }}
-              />
-            </div>
-          </div>
+            <ProgressBar
+              value={drillIndex + 1}
+              max={Math.max(1, drillDeck.length)}
+              size="xs"
+              tone="indigo"
+            />
+          </PaperCard>
 
           {/* Central Tactile Flashcard Container */}
           {currentDrillWord && (
@@ -2226,56 +2177,51 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setIsRevealed((prev) => !prev)}
-                className="bg-card border border-border hover:border-border rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-sm relative overflow-hidden cursor-pointer select-none group min-h-[360px] flex flex-col justify-between"
+                className="bg-card border border-border hover:border-[var(--border-strong)] rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xs relative overflow-hidden cursor-pointer select-none group min-h-[360px] flex flex-col justify-between"
               >
-                {/* Top Card Meta Badges */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-mono text-[11px] font-bold border border-indigo-200">
+                    <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
                       JLPT {selectedLevel}
-                    </span>
+                    </StatusBadge>
                     {currentDrillWord.lessonId && (
-                      <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-mono text-[10px] border border-border uppercase">
+                      <StatusBadge tone="neutral" size="xs" uppercase className="font-mono">
                         {currentDrillWord.lessonId}
-                      </span>
+                      </StatusBadge>
                     )}
                   </div>
-                  <span className="text-[11px] font-mono text-muted-foreground uppercase px-2 py-0.5 rounded bg-muted border border-border">
+                  <StatusBadge tone="neutral" size="xs" uppercase className="font-mono">
                     {currentDrillWord.pos || 'vocabulary'}
-                  </span>
+                  </StatusBadge>
                 </div>
 
-                {/* Main Card Content: Front vs Back */}
                 {!isRevealed ? (
-                  /* FRONT SIDE */
                   <div className="space-y-4 py-8">
                     <h2 className="font-japanese text-5xl sm:text-6xl font-extrabold text-foreground tracking-tight">
                       {currentDrillWord.ja}
                     </h2>
-                    <p className="text-xs text-muted-foreground font-sans">
+                    <p className="text-xs text-muted-foreground font-myanmar leading-relaxed">
                       💡 နှိပ်၍ အဖြေကြည့်ပါ (Click or press Space to reveal answer)
                     </p>
                     <div className="pt-2">
-                      <button
-                        type="button"
+                      <Button
+                        variant="primary"
+                        size="md"
                         onClick={(e) => {
                           e.stopPropagation();
                           setIsRevealed(true);
                         }}
-                        className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition cursor-pointer inline-flex items-center space-x-2 border border-indigo-500/30"
+                        leftIcon={<Eye className="w-4 h-4" />}
                       >
-                        <Eye className="w-4 h-4" />
                         <span>Show Answer (အဖြေကြည့်မည်)</span>
-                        <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700/60 border border-indigo-400 font-mono text-white">
+                        <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700/70 border border-indigo-400/60 font-mono text-white ml-1">
                           Space
                         </kbd>
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ) : (
-                  /* BACK SIDE (REVEALED) */
                   <div className="space-y-5 py-4">
-                    {/* Headword & Furigana Kana Reading */}
                     <div className="space-y-2">
                       <h2
                         onClick={(e) => {
@@ -2301,9 +2247,9 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                               toggleRevealItem(currentDrillWord.id, 'furigana');
                             }
                           }}
-                          className={`text-indigo-700 font-japanese text-xl font-bold bg-indigo-50 px-4 py-1 rounded-full border border-indigo-200 inline-block shadow-inner transition duration-200 ${
+                          className={`text-[var(--tone-indigo-fg)] font-japanese text-xl font-bold bg-[var(--tone-indigo-bg)] px-4 py-1 rounded-full border border-[var(--tone-indigo-border)] inline-block transition duration-200 ${
                             maskState.hideFurigana && !revealedItems[currentDrillWord.id]?.furigana
-                              ? 'filter blur-md select-none cursor-pointer hover:bg-indigo-100'
+                              ? 'filter blur-md select-none cursor-pointer'
                               : ''
                           }`}
                           title={maskState.hideFurigana && !revealedItems[currentDrillWord.id]?.furigana ? 'Tap to reveal Furigana' : undefined}
@@ -2313,7 +2259,6 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                       </div>
                     </div>
 
-                    {/* Pitch Accent Visualizer */}
                     {currentDrillWord.pitchPattern && currentDrillWord.dropIndex !== undefined && (
                       <div className="flex justify-center py-1">
                         <PitchAccentVisualizer
@@ -2327,7 +2272,6 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                       </div>
                     )}
 
-                    {/* Pronunciation Audio Button */}
                     <div className="flex justify-center">
                       <button
                         type="button"
@@ -2338,20 +2282,20 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                         className={`px-4 py-2 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-2 ${
                           isPlaying &&
                           (currentPlayingText === currentDrillWord.ja ||
+                            currentPlayingText === currentQuizQ?.vocab.kana ||
                             currentPlayingText === currentDrillWord.kana)
                             ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
-                            : 'bg-muted hover:bg-muted text-foreground border border-border'
+                            : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border border-border'
                         }`}
                       >
                         <Volume2 className="w-4 h-4" />
                         <span>Replay Audio</span>
-                        <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-muted-foreground">
+                        <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-card border border-border font-mono text-muted-foreground">
                           R
                         </kbd>
                       </button>
                     </div>
 
-                    {/* Burmese & English Meanings */}
                     <div className="pt-4 border-t border-border space-y-1.5">
                       <p
                         onClick={(e) => {
@@ -2360,7 +2304,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                             toggleRevealItem(currentDrillWord.id, 'burmese');
                           }
                         }}
-                        className={`font-burmese text-emerald-700 text-xl font-bold leading-relaxed transition duration-200 ${
+                        className={`font-myanmar text-[var(--tone-emerald-fg)] text-xl font-bold leading-relaxed py-0.5 transition duration-200 ${
                           maskState.hideBurmese && !revealedItems[currentDrillWord.id]?.burmese
                             ? 'filter blur-md select-none cursor-pointer'
                             : ''
@@ -2378,7 +2322,6 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   </div>
                 )}
 
-                {/* Bottom Card Footer Hint */}
                 <div className="text-[11px] font-mono text-muted-foreground pt-2 border-t border-border flex items-center justify-between">
                   <span>{isRevealed ? 'Answer revealed' : 'Card hidden'}</span>
                   <span>Click card to {isRevealed ? 'hide' : 'flip'}</span>
@@ -2389,65 +2332,61 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
 
           {/* Flashcard Drill Action Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="md"
               onClick={handlePrevDrill}
               disabled={drillIndex === 0}
-              className="px-4 py-3 rounded-2xl bg-card hover:bg-muted/50 disabled:opacity-30 text-foreground text-xs font-semibold border border-border transition cursor-pointer flex items-center space-x-2 shadow-xs"
+              leftIcon={<ChevronLeft className="w-4 h-4" />}
             >
-              <ChevronLeft className="w-4 h-4" />
               <span>Previous (ရှေ့သို့)</span>
-              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-muted-foreground hidden sm:inline">
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border font-mono text-muted-foreground hidden sm:inline">
                 ←
               </kbd>
-            </button>
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="md"
               onClick={() => setIsRevealed((prev) => !prev)}
-              className="px-4 py-3 rounded-2xl bg-card hover:bg-muted/50 text-foreground text-xs font-medium border border-border transition cursor-pointer flex items-center space-x-1.5 shadow-xs"
+              leftIcon={isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             >
-              {isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              <span>{isRevealed ? 'Hide (ဝှက်မည်)' : 'Flip (လှန်မည်)'}</span>
-            </button>
+              {isRevealed ? 'Hide (ဝှက်မည်)' : 'Flip (လှန်မည်)'}
+            </Button>
 
-            {/* Hard / Not Remembered (Lapse) Action Button */}
-            <button
-              type="button"
+            <Button
+              variant="tint-amber"
+              size="md"
               onClick={handleHardLapseDrill}
-              className="px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-300 shadow-xs transition cursor-pointer flex items-center space-x-2"
+              leftIcon={<AlertTriangle className="w-4 h-4" />}
               title="Mark as hard, push to Quarantine engine, and review again later in this session"
             >
-              <AlertTriangle className="w-4 h-4 text-amber-600" />
-              <span className="font-burmese">ခက်ခဲသည် / မမှတ်မိပါ (Hard)</span>
-              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 font-mono text-amber-800 hidden sm:inline">
+              <span className="font-myanmar">ခက်ခဲသည် / မမှတ်မိပါ (Hard)</span>
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-card border border-[var(--tone-amber-border)] font-mono hidden sm:inline">
                 H
               </kbd>
-            </button>
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              variant="primary"
+              size="md"
               onClick={handleNextDrill}
               disabled={drillIndex >= drillDeck.length - 1}
-              className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-30 text-white text-xs font-semibold shadow-sm transition cursor-pointer flex items-center space-x-2"
+              rightIcon={<ChevronRight className="w-4 h-4" />}
             >
               <span>Next (နောက်သို့)</span>
-              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700 border border-indigo-400 font-mono text-indigo-100 hidden sm:inline">
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700/70 border border-indigo-400/60 font-mono text-white hidden sm:inline">
                 →
               </kbd>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            </Button>
           </div>
 
-          {/* Keyboard Legend */}
           <div className="text-center text-[11px] font-mono text-muted-foreground pt-2">
-            Shortcuts: <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">Space</kbd> Flip / Reveal • <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">←</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">→</kbd> Prev / Next • <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">H</kbd> Hard / Lap • <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border">R</kbd> Pronounce
+            Shortcuts: <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">Space</kbd> Flip / Reveal • <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">←</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">→</kbd> Prev / Next • <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">H</kbd> Hard / Lap • <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-border">R</kbd> Pronounce
           </div>
         </div>
       ) : (
-        /* =========================================================================
-           STUDY MODE 1: RESPONSIVE CARD GRID (LIST VIEW)
-           ========================================================================= */
+        /* STUDY MODE 1: RESPONSIVE CARD GRID (LIST VIEW) */
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {displayedWords.map((v) => {
@@ -2456,14 +2395,14 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 isPlaying && (currentPlayingText === v.ja || currentPlayingText === v.kana);
 
               return (
-                <div
+                <PaperCard
                   key={v.id}
-                  className="bg-card border border-border hover:border-indigo-300 rounded-2xl p-5 transition shadow-sm flex flex-col justify-between space-y-3.5 group relative overflow-hidden"
+                  padding="sm"
+                  interactive
+                  className="flex flex-col justify-between space-y-3.5"
                 >
-                  {/* Top Row: Headword & Audio Button */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
-                      {/* Large Headword & Kana Reading in Furigana Style */}
                       <div className="flex items-baseline space-x-2 flex-wrap">
                         <span
                           onClick={(e) => {
@@ -2474,7 +2413,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                           }}
                           className={`font-japanese text-xl text-foreground font-bold tracking-tight transition duration-200 ${
                             maskState.hideKanji && !revealedItems[v.id]?.kanji
-                              ? 'filter blur-md select-none cursor-pointer bg-muted px-2 rounded hover:bg-muted'
+                              ? 'filter blur-md select-none cursor-pointer bg-muted px-2 rounded'
                               : ''
                           }`}
                           title={maskState.hideKanji && !revealedItems[v.id]?.kanji ? 'Tap to reveal Kanji' : undefined}
@@ -2488,9 +2427,9 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                               toggleRevealItem(v.id, 'furigana');
                             }
                           }}
-                          className={`text-indigo-700 dark:text-indigo-300 font-japanese text-sm font-semibold transition duration-200 ${
+                          className={`text-[var(--tone-indigo-fg)] font-japanese text-sm font-semibold transition duration-200 ${
                             maskState.hideFurigana && !revealedItems[v.id]?.furigana
-                              ? 'filter blur-md select-none cursor-pointer bg-indigo-50 dark:bg-indigo-950/60 px-2 rounded hover:bg-indigo-100'
+                              ? 'filter blur-md select-none cursor-pointer bg-[var(--tone-indigo-bg)] px-2 rounded'
                               : ''
                           }`}
                           title={maskState.hideFurigana && !revealedItems[v.id]?.furigana ? 'Tap to reveal Furigana' : undefined}
@@ -2499,35 +2438,33 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                         </span>
                       </div>
 
-                      {/* Part of Speech & Lesson badge */}
                       <div className="flex items-center space-x-1.5 text-[10px] font-mono text-muted-foreground pt-0.5">
-                        <span className="px-1.5 py-0.2 rounded bg-muted border border-border text-muted-foreground">
+                        <StatusBadge tone="neutral" size="xs" className="font-mono">
                           {v.pos || 'vocab'}
-                        </span>
+                        </StatusBadge>
                         {v.lessonId && (
-                          <span className="px-1.5 py-0.2 rounded bg-muted border border-border text-muted-foreground uppercase">
+                          <StatusBadge tone="neutral" size="xs" uppercase className="font-mono">
                             {v.lessonId}
-                          </span>
+                          </StatusBadge>
                         )}
                       </div>
                     </div>
 
-                    {/* Audio Playback Button */}
                     <button
                       type="button"
                       onClick={() => handleTogglePlay(v)}
                       className={`p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center shrink-0 ${
                         isItemPlaying
                           ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
-                          : 'bg-muted hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
+                          : 'bg-[var(--surface-subtle)] hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
                       }`}
                       title="Listen to Japanese pronunciation"
+                      aria-label={`Play pronunciation for ${v.ja}`}
                     >
                       <Volume2 className="w-4 h-4" />
                     </button>
                   </div>
 
-                  {/* Pitch Accent Visualizer (when present) */}
                   {v.pitchPattern && v.dropIndex !== undefined && (
                     <div className="pt-0.5">
                       <PitchAccentVisualizer
@@ -2541,7 +2478,6 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                     </div>
                   )}
 
-                  {/* Burmese & English Meanings */}
                   <div className="pt-2.5 border-t border-border space-y-1">
                     {burmeseMeaning && (
                       <p
@@ -2551,9 +2487,9 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                             toggleRevealItem(v.id, 'burmese');
                           }
                         }}
-                        className={`font-burmese text-foreground text-sm font-medium leading-relaxed transition duration-200 ${
+                        className={`font-myanmar text-foreground text-sm font-medium leading-relaxed py-0.5 transition duration-200 ${
                           maskState.hideBurmese && !revealedItems[v.id]?.burmese
-                            ? 'filter blur-md select-none cursor-pointer bg-muted px-2 rounded hover:bg-muted'
+                            ? 'filter blur-md select-none cursor-pointer bg-muted px-2 rounded'
                             : ''
                         }`}
                         title={maskState.hideBurmese && !revealedItems[v.id]?.burmese ? 'Tap to reveal Burmese' : undefined}
@@ -2567,22 +2503,21 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                       </p>
                     )}
                   </div>
-                </div>
+                </PaperCard>
               );
             })}
           </div>
 
-          {/* Load More Button when items exceed displayCount */}
           {filteredWords.length > displayCount && (
             <div className="text-center pt-4">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="md"
                 onClick={handleLoadMore}
-                className="px-6 py-3 rounded-2xl bg-card hover:bg-muted/50 border border-border hover:border-border text-xs font-semibold text-foreground hover:text-foreground transition shadow-sm cursor-pointer inline-flex items-center space-x-2"
+                rightIcon={<ChevronDown className="w-4 h-4" />}
               >
-                <span>Show More ({filteredWords.length - displayCount} remaining)</span>
-                <ChevronDown className="w-4 h-4" />
-              </button>
+                Show More ({filteredWords.length - displayCount} remaining)
+              </Button>
             </div>
           )}
         </div>
@@ -2604,13 +2539,13 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 z-50 max-w-sm px-4 py-3 rounded-2xl bg-card/95 backdrop-blur-xl border border-rose-200 shadow-xl text-rose-800 text-xs font-medium flex items-center space-x-2.5 shadow-stone-400/20"
+            className="fixed bottom-6 right-6 z-50 max-w-sm px-4 py-3 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] shadow-xl text-[var(--tone-rose-fg)] text-xs font-medium flex items-center space-x-2.5"
           >
             <span className="text-base">👻</span>
-            <span className="font-burmese leading-relaxed">{toastMessage.text}</span>
+            <span className="font-myanmar leading-relaxed">{toastMessage.text}</span>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </PageContainer>
   );
 };
