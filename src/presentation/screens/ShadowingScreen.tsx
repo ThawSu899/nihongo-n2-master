@@ -3,6 +3,10 @@ import { ArrowLeft, Mic } from 'lucide-react';
 import { LessonPack } from '../../domain/models/types';
 import { ShadowingPracticeScreen } from '../components/ShadowingPracticeScreen';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
+import { Button } from '../components/ui/Button';
+import { EmptyStateCard } from '../components/ui/EmptyStateCard';
+import { PageContainer } from '../components/ui/PageContainer';
+import { StatusBadge } from '../components/ui/StatusBadge';
 
 interface ShadowingScreenProps {
   pack?: LessonPack | null;
@@ -32,39 +36,41 @@ export const ShadowingScreen: React.FC<ShadowingScreenProps> = ({
 
   if (!pack) {
     return (
-      <div className={`p-8 text-center space-y-4 ${className}`}>
-        <p className="text-sm text-muted-foreground">Loading lesson dialogue audio...</p>
-        <button
-          onClick={onBack}
-          className="px-4 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium cursor-pointer shadow-xs"
-        >
-          Return to Dashboard
-        </button>
-      </div>
+      <PageContainer size="standard" spacing="compact" className={className}>
+        <EmptyStateCard
+          icon={<Mic className="w-6 h-6" />}
+          title="Loading lesson dialogue audio..."
+          description="Select a lesson pack to start interactive shadowing and pitch-contour drills."
+          action={
+            <Button variant="secondary" size="sm" onClick={onBack} leftIcon={<ArrowLeft className="w-4 h-4" />}>
+              Return to Dashboard
+            </Button>
+          }
+        />
+      </PageContainer>
     );
   }
 
   return (
-    <div className={`space-y-4 ${className}`}>
+    <PageContainer size="wide" spacing="compact" className={`space-y-4 ${className}`}>
       {/* Navigation Top Bar */}
-      <div className="flex items-center space-x-3 pb-2">
-        <button
+      <div className="flex items-center space-x-3 pb-1">
+        <Button
+          variant="secondary"
+          size="sm"
           onClick={onBack}
-          className="p-2.5 rounded-xl bg-card hover:bg-muted/50 border border-border text-muted-foreground hover:text-foreground transition cursor-pointer shadow-xs"
           title="Back to Dashboard"
+          aria-label="Back to Dashboard"
         >
-          <ArrowLeft className="w-5 h-5" />
-        </button>
-        <div>
-          <div className="flex items-center space-x-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-50 border border-cyan-200 text-[11px] font-bold text-cyan-800">
-              <Mic className="w-3.5 h-3.5 text-cyan-700" />
-              <span>Shadowing Audio Workbench (発音練習)</span>
-            </span>
-            <span className="text-xs font-mono text-muted-foreground">
-              {pack.id.toUpperCase()} • {pack.title}
-            </span>
-          </div>
+          <ArrowLeft className="w-4 h-4" />
+        </Button>
+        <div className="flex items-center flex-wrap gap-2">
+          <StatusBadge tone="sky" size="sm" icon={<Mic className="w-3.5 h-3.5" />}>
+            Shadowing Audio Workbench (発音練習)
+          </StatusBadge>
+          <span className="text-xs font-mono text-muted-foreground">
+            {pack.id.toUpperCase()} • {pack.title}
+          </span>
         </div>
       </div>
 
@@ -85,6 +91,6 @@ export const ShadowingScreen: React.FC<ShadowingScreenProps> = ({
         setPlaybackRate={setPlaybackRate}
         onProceed={onBack}
       />
-    </div>
+    </PageContainer>
   );
 };
