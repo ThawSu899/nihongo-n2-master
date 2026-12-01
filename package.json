@@ -1,7 +1,7 @@
 {
-  "name": "react-example",
+  "name": "nihongo-n2-master",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -9,7 +9,7 @@
     "start": "tsx server.ts",
     "preview": "vite preview",
     "test": "vitest run --maxWorkers=4",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
