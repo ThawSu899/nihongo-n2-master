@@ -39,6 +39,10 @@ import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dict
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
 import { inferPitchAccent } from '../../domain/audio/pitch-accent';
+import { Button } from './ui/Button';
+import { ModalShell } from './ui/ModalShell';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
 
 export type VisibilityMode = 'blind' | 'script' | 'clue';
 
@@ -251,35 +255,36 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
     <div
       data-component="choukai-workbench"
       className={`flex flex-col h-full bg-card text-foreground ${
-        embeddedMode ? 'rounded-2xl border border-border/90 overflow-hidden' : ''
+        embeddedMode ? 'rounded-2xl border border-border overflow-hidden shadow-xs' : ''
       }`}
     >
       {/* 1. TOP HEADER & SCENARIO SELECTOR */}
-      <header className="px-5 py-3 border-b border-border/90 bg-muted/50/90 bg-card/95 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div className="flex items-center gap-3">
+      <header className="px-5 py-3 border-b border-border bg-card/95 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            <h1 className="text-sm font-semibold tracking-wide text-foreground font-japanese flex items-center gap-1.5 font-myanmar">
-              <Headphones className="w-4 h-4 text-rose-500 dark:text-rose-400" />
+            <h1 className="text-sm font-semibold tracking-wide text-foreground font-japanese flex items-center gap-1.5 font-myanmar leading-relaxed py-0.5">
+              <Headphones className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               <span>နားထောင်စွမ်းရည် လေ့ကျင့်ခန်း (Choukai Lab)</span>
             </h1>
           </div>
           <span className="text-xs text-muted-foreground font-mono">·</span>
-          <span className="text-xs font-mono text-rose-700 dark:text-rose-300 font-medium bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/40">
+          <StatusBadge tone="rose" size="xs" className="font-mono">
             {scenario.typeLabel}
-          </span>
+          </StatusBadge>
           <span className="text-xs text-muted-foreground font-mono hidden sm:inline">
             JLPT {scenario.level}
           </span>
         </div>
 
         {/* Scenario Switcher Tabs */}
-        <div className="flex items-center gap-1 bg-muted bg-surface/80 p-1 rounded-lg border border-border text-xs font-myanmar">
+        <div className="flex items-center gap-1 bg-[var(--surface-subtle)] p-1 rounded-xl border border-border text-xs font-myanmar">
           {CHOUKAI_SCENARIOS.map((s) => (
             <button
               key={s.id}
+              type="button"
               onClick={() => setSelectedScenarioId(s.id)}
-              className={`px-3 py-1 rounded font-medium transition cursor-pointer ${
+              className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
                 selectedScenarioId === s.id
                   ? 'bg-rose-600 text-white shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
@@ -295,16 +300,18 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
         </div>
 
         {onExit && (
-          <button
+          <Button
+            variant="ghost"
+            size="xs"
             onClick={() => {
               stop();
               onExit();
             }}
-            className="p-1.5 text-muted-foreground hover:text-foreground text-muted-foreground hover:text-foreground rounded transition cursor-pointer"
             title="Exit Choukai Lab"
+            aria-label="Exit Choukai Lab"
           >
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         )}
       </header>
 
@@ -315,13 +322,13 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="bg-emerald-950/90 border-b border-emerald-800/80 px-4 py-2 flex items-center justify-between text-xs text-emerald-200 z-20 shrink-0 font-myanmar"
+            className="bg-[var(--tone-emerald-bg)] border-b border-[var(--tone-emerald-border)] px-4 py-2 flex items-center justify-between text-xs text-[var(--tone-emerald-fg)] z-20 shrink-0 font-myanmar"
           >
             <div className="flex items-center gap-2">
-              <BookmarkCheck className="w-4 h-4 text-emerald-400" />
+              <BookmarkCheck className="w-4 h-4 shrink-0" />
               <span>{miningStatus}</span>
             </div>
-            <span className="text-[10px] text-emerald-400 font-mono">SRS သို့ ထည့်ပြီးပါပြီ</span>
+            <span className="text-[10px] font-mono font-semibold">SRS သို့ ထည့်ပြီးပါပြီ</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -331,22 +338,23 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
         {/* ========================================================= */}
         {/* LEFT PANE: AUDIO STUDIO & 3-STAGE TRANSCRIPT VIEWER      */}
         {/* ========================================================= */}
-        <div className="flex-1 flex flex-col border-b lg:border-b-0 lg:border-r border-border/90 bg-card/60 overflow-hidden">
+        <div className="flex-1 flex flex-col border-b lg:border-b-0 lg:border-r border-border bg-card overflow-hidden">
           {/* Audio Player Studio Bar */}
-          <div className="p-4 bg-muted/50/80 border-b border-border/80 space-y-3 shrink-0">
+          <div className="p-4 bg-[var(--surface-subtle)] border-b border-border space-y-3 shrink-0">
             {/* Top row: Play/Pause, Waveform & Shadowing Loop */}
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={() => {
                     if (isPlaying) pause();
                     else if (isPaused) resume();
                     else play(0);
                   }}
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white transition shadow-lg ${
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white transition shadow-sm cursor-pointer ${
                     isPlaying
-                      ? 'bg-rose-500 hover:bg-rose-400 ring-2 ring-rose-500/40 shadow-rose-950/60'
-                      : 'bg-rose-600 hover:bg-rose-500 shadow-rose-950/50'
+                      ? 'bg-rose-500 hover:bg-rose-400 ring-2 ring-rose-500/35'
+                      : 'bg-rose-600 hover:bg-rose-500'
                   }`}
                   title={isPlaying ? 'Pause Audio' : 'Play Audio Scenario'}
                 >
@@ -358,7 +366,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 </button>
 
                 {/* Animated Waveform Display */}
-                <div className="flex items-center gap-1 h-8 px-3 py-1 bg-muted bg-surface rounded-xl border border-border">
+                <div className="flex items-center gap-1 h-8 px-3 py-1 bg-card rounded-xl border border-border">
                   {[0.4, 0.7, 1.0, 0.6, 0.9, 0.3, 0.8, 0.5, 0.95, 0.4].map((baseHeight, i) => {
                     const dynamicHeight = isPlaying
                       ? Math.max(0.15, Math.min(1.0, baseHeight * waveformAmplitude * 1.8))
@@ -367,7 +375,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       <div
                         key={i}
                         className={`w-1 rounded-full transition-all duration-100 ${
-                          isPlaying ? 'bg-rose-500 dark:bg-rose-400' : 'bg-muted bg-muted'
+                          isPlaying ? 'bg-rose-500 dark:bg-rose-400' : 'bg-stone-300 dark:bg-stone-700'
                         }`}
                         style={{ height: `${Math.round(dynamicHeight * 24)}px` }}
                       />
@@ -393,10 +401,11 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
               {/* Right tools: Speed selector & Shadowing Loop toggle */}
               <div className="flex items-center gap-2 flex-wrap">
                 {/* Speed Selection */}
-                <div className="flex items-center bg-muted bg-surface p-1 rounded-lg border border-border text-xs font-mono">
+                <div className="flex items-center bg-card p-1 rounded-lg border border-border text-xs font-mono">
                   {([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => (
                     <button
                       key={spd}
+                      type="button"
                       onClick={() => setSpeed(spd)}
                       className={`px-2 py-0.5 rounded transition cursor-pointer ${
                         playbackRate === spd
@@ -411,22 +420,23 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
                 {/* Shadowing Loop (Continuous Echo) Button */}
                 <button
+                  type="button"
                   onClick={toggleShadowingLoop}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border font-myanmar cursor-pointer ${
                     isShadowingLoop
-                      ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-600/70 ring-2 ring-amber-400/30'
-                      : 'bg-muted bg-surface text-foreground text-muted-foreground border-border hover:text-foreground'
+                      ? 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)] ring-2 ring-amber-400/25'
+                      : 'bg-card text-muted-foreground border-border hover:text-foreground'
                   }`}
                   title="စဉ်ဆက်မပြတ် လိုက်ဆိုလေ့ကျင့်ခြင်း"
                 >
-                  <Repeat className={`w-3.5 h-3.5 ${isShadowingLoop ? 'animate-spin text-amber-500 dark:text-amber-400' : ''}`} />
+                  <Repeat className={`w-3.5 h-3.5 ${isShadowingLoop ? 'animate-spin' : ''}`} />
                   <span>လိုက်ဆိုလေ့ကျင့်ခြင်း (Shadowing Loop)</span>
                 </button>
 
                 {/* Configurable Speaker Turn Delay (1s - 3s) */}
                 {isShadowingLoop && (
-                  <div className="flex items-center space-x-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-1 rounded-lg text-xs font-mono">
-                    <span className="text-[10px] text-amber-800 dark:text-amber-300 font-myanmar px-1">ကြားကာလ:</span>
+                  <div className="flex items-center space-x-1 bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] p-1 rounded-lg text-xs font-mono">
+                    <span className="text-[10px] text-[var(--tone-amber-fg)] font-myanmar px-1">ကြားကာလ:</span>
                     {[1000, 1500, 2000, 2500, 3000].map((delayMs) => (
                       <button
                         key={delayMs}
@@ -434,8 +444,8 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                         onClick={() => setShadowingTurnDelay(delayMs)}
                         className={`px-1.5 py-0.5 rounded text-[11px] transition cursor-pointer ${
                           shadowingTurnDelay === delayMs
-                            ? 'bg-amber-500 text-amber-950 font-bold shadow-xs'
-                            : 'text-amber-800 dark:text-amber-200/70 hover:text-amber-950 dark:hover:text-amber-100 hover:bg-amber-100 dark:hover:bg-amber-900/40'
+                            ? 'bg-card text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)] font-bold shadow-xs'
+                            : 'text-[var(--tone-amber-fg)]/80 hover:text-[var(--tone-amber-fg)] hover:bg-card/60'
                         }`}
                       >
                         {delayMs / 1000}s
@@ -447,8 +457,8 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
             </div>
 
             {/* Situation Context Banner */}
-            <div className="bg-muted/80 bg-surface/80 border border-border/80 rounded-xl px-3.5 py-2 text-xs text-foreground flex items-center gap-2 font-myanmar">
-              <span className="text-[10px] font-mono text-rose-600 dark:text-rose-400 uppercase font-semibold shrink-0">
+            <div className="bg-card border border-border rounded-xl px-3.5 py-2 text-xs text-foreground flex items-center gap-2 font-myanmar">
+              <span className="text-[10px] font-mono text-[var(--tone-rose-fg)] uppercase font-semibold shrink-0">
                 အခြေအနေ အကြောင်းအရာ:
               </span>
               <p className="font-japanese truncate">{scenario.situation}</p>
@@ -456,15 +466,16 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
           </div>
 
           {/* 3-Stage Visibility Segmented Control Bar */}
-          <div className="px-5 py-2 bg-muted/50 border-b border-border/70 flex items-center justify-between gap-3 text-xs font-myanmar">
+          <div className="px-5 py-2 bg-[var(--surface-subtle)] border-b border-border flex items-center justify-between gap-3 flex-wrap text-xs font-myanmar">
             <span className="text-muted-foreground font-medium">စာသား ပြသမည့် ပုံစံ:</span>
-            <div className="flex items-center bg-muted bg-surface p-1 rounded-xl border border-border text-xs">
+            <div className="flex items-center bg-card p-1 rounded-xl border border-border text-xs flex-wrap gap-1">
               {/* 1. Blind Exam Mode */}
               <button
+                type="button"
                 onClick={() => setVisibilityMode('blind')}
                 className={`px-3 py-1 rounded-lg font-medium flex items-center gap-1.5 transition cursor-pointer ${
                   visibilityMode === 'blind'
-                    ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800/60 shadow-xs'
+                    ? 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border border-[var(--tone-rose-border)] shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
                 title="အမှန်တကယ် စာမေးပွဲပုံစံ စာသားမပါဘဲ နားထောင်ရန်"
@@ -475,10 +486,11 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
               {/* 2. Script Mode */}
               <button
+                type="button"
                 onClick={() => setVisibilityMode('script')}
                 className={`px-3 py-1 rounded-lg font-medium flex items-center gap-1.5 transition cursor-pointer ${
                   visibilityMode === 'script'
-                    ? 'bg-card text-foreground shadow-xs border border-border/60'
+                    ? 'bg-[var(--surface-subtle)] text-foreground shadow-xs border border-border'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
                 title="ဂျပန်စာသား အပြည့်အစုံ ကြည့်ရှုရန်"
@@ -489,15 +501,16 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
               {/* 3. Clue Breakdown Mode */}
               <button
+                type="button"
                 onClick={() => setVisibilityMode('clue')}
                 className={`px-3 py-1 rounded-lg font-medium flex items-center gap-1.5 transition cursor-pointer ${
                   visibilityMode === 'clue'
-                    ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/60 shadow-xs'
+                    ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border border-[var(--tone-emerald-border)] shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
                 title="အဖြေမှန်၏ အထောက်အထားစာကြောင်းကို ပြသရန်"
               >
-                <Target className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Target className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
                 <span>၃။ အထောက်အထားနှင့် ရှင်းလင်းချက် (Clue)</span>
               </button>
             </div>
@@ -507,12 +520,12 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 relative">
             {/* 1. BLIND EXAM OVERLAY */}
             {visibilityMode === 'blind' && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-card/90 bg-surface/85 backdrop-blur-md p-6 text-center space-y-4 font-myanmar">
-                <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-500 dark:text-rose-400 flex items-center justify-center shadow-inner">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-card/95 backdrop-blur-md p-6 text-center space-y-4 font-myanmar">
+                <div className="w-16 h-16 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] flex items-center justify-center shadow-xs">
                   <Headphones className="w-8 h-8" />
                 </div>
                 <div className="space-y-1.5 max-w-md">
-                  <h3 className="text-base font-bold text-foreground">
+                  <h3 className="text-base font-bold text-foreground leading-relaxed py-0.5">
                     စစ်မှန်သော နားထောင်စစ်ဆေးမှု ပုံစံ
                   </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -520,22 +533,24 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                   </p>
                 </div>
                 <div className="flex items-center gap-3 pt-2">
-                  <button
+                  <Button
+                    variant="urgent"
+                    size="sm"
                     onClick={() => {
                       if (!isPlaying) play(0);
                     }}
-                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-md flex items-center gap-2 cursor-pointer"
+                    leftIcon={<Play className="w-4 h-4 fill-white" />}
                   >
-                    <Play className="w-4 h-4 fill-white" />
-                    <span>အသံဖွင့်မည်</span>
-                  </button>
-                  <button
+                    အသံဖွင့်မည်
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => setVisibilityMode('script')}
-                    className="px-4 py-2 rounded-xl bg-muted hover:bg-muted bg-card border border-border border-border hover:border-border dark:hover:border-border text-foreground text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    leftIcon={<Eye className="w-4 h-4 text-muted-foreground" />}
                   >
-                    <Eye className="w-4 h-4 text-muted-foreground" />
-                    <span>စာသားကြည့်မည် (Reveal)</span>
-                  </button>
+                    စာသားကြည့်မည် (Reveal)
+                  </Button>
                 </div>
               </div>
             )}
@@ -548,14 +563,14 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 const isClue = line.isAnswerClue && visibilityMode === 'clue';
 
                 let cardStyle =
-                  'bg-muted/50 border-border/80 hover:border-border dark:hover:border-border text-foreground';
+                  'bg-[var(--surface-subtle)] border-border hover:border-foreground/30 text-foreground';
 
                 if (isCurrentActive) {
                   cardStyle =
-                    'bg-rose-50/70 dark:bg-muted border-rose-500/80 ring-2 ring-rose-500/30 text-foreground shadow-md';
+                    'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] ring-2 ring-rose-500/25 text-foreground shadow-sm';
                 } else if (isClue) {
                   cardStyle =
-                    'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-600/80 ring-2 ring-emerald-500/40 shadow-lg text-emerald-900 dark:text-emerald-100';
+                    'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] ring-2 ring-emerald-500/30 shadow-sm text-foreground';
                 }
 
                 return (
@@ -567,11 +582,11 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                     className={`p-4 rounded-2xl border transition relative space-y-2.5 ${cardStyle}`}
                   >
                     {/* Speaker Header & Jump Audio Button */}
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
                         <span
                           className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-xs ${
-                            speaker?.avatarBg || 'bg-muted'
+                            speaker?.avatarBg || 'bg-stone-600'
                           }`}
                         >
                           {speaker?.gender === 'female' ? 'မ' : speaker?.gender === 'male' ? 'ကျား' : 'ကြေညာ'}
@@ -586,19 +601,25 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
                       <div className="flex items-center gap-2 font-myanmar">
                         {isClue && (
-                          <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 text-[10px] font-mono font-bold flex items-center gap-1 shadow-xs animate-pulse">
-                            <Target className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                            <span>အဖြေမှန်၏ အထောက်အထား (Answer Clue)</span>
-                          </span>
+                          <StatusBadge
+                            tone="emerald"
+                            size="xs"
+                            icon={<Target className="w-3 h-3" />}
+                            className="font-mono font-bold"
+                          >
+                            အဖြေမှန်၏ အထောက်အထား (Answer Clue)
+                          </StatusBadge>
                         )}
-                        <button
+                        <Button
+                          variant="secondary"
+                          size="xs"
                           onClick={() => playSingleLine(idx)}
-                          className="px-2 py-1 rounded bg-card/80 hover:bg-muted text-muted-foreground hover:text-foreground text-[11px] font-mono flex items-center gap-1 transition border border-border cursor-pointer shadow-2xs"
+                          leftIcon={<Volume2 className="w-3 h-3 text-rose-600 dark:text-rose-400" />}
                           title="Play this sentence"
+                          className="font-mono"
                         >
-                          <Volume2 className="w-3 h-3 text-rose-500 dark:text-rose-400" />
-                          <span>ဖွင့်မည်</span>
-                        </button>
+                          ဖွင့်မည်
+                        </Button>
                       </div>
                     </div>
 
@@ -629,7 +650,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                     <div className="space-y-1 text-xs pt-1 border-t border-border/60 font-myanmar">
                       {line.burmese ? (
                         <>
-                          <p className="text-amber-800 dark:text-amber-300/90 font-myanmar text-xs leading-relaxed">
+                          <p className="text-[var(--tone-amber-fg)] font-myanmar text-xs leading-relaxed py-0.5">
                             {line.burmese}
                           </p>
                           {line.english && (
@@ -648,19 +669,19 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
-                        className="mt-2 p-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-700/60 rounded-xl space-y-1.5 text-xs text-emerald-900 dark:text-emerald-200 font-myanmar"
+                        className="mt-2 p-3 bg-card border border-[var(--tone-emerald-border)] rounded-xl space-y-1.5 text-xs text-foreground font-myanmar"
                       >
-                        <div className="flex items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-300">
-                          <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <div className="flex items-center gap-1.5 font-bold text-[var(--tone-emerald-fg)]">
+                          <Sparkles className="w-3.5 h-3.5" />
                           <span>အဖြေမှန်ဖြစ်ရသည့် အကြောင်းပြချက် (Clue Rationale):</span>
                         </div>
                         {line.clueRationaleMy ? (
                           <>
-                            <p className="text-emerald-900 dark:text-emerald-200 font-myanmar text-xs leading-relaxed">
+                            <p className="text-foreground font-myanmar text-xs leading-relaxed py-0.5">
                               {line.clueRationaleMy}
                             </p>
                             {line.clueRationaleEn && (
-                              <p className="text-emerald-700 dark:text-emerald-400/80 text-[11px] pt-1 border-t border-emerald-200 dark:border-emerald-800/50 font-sans">
+                              <p className="text-muted-foreground text-[11px] pt-1 border-t border-border font-sans">
                                 {line.clueRationaleEn}
                               </p>
                             )}
@@ -682,9 +703,9 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
         {/* ========================================================= */}
         {/* RIGHT PANE: QUESTION PANEL & DISTRACTOR TRAP ANALYSIS      */}
         {/* ========================================================= */}
-        <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col bg-muted/50 bg-card/50 overflow-hidden shrink-0 font-myanmar">
-          <div className="p-5 border-b border-border/80 space-y-1 shrink-0">
-            <span className="text-[10px] font-mono text-rose-600 dark:text-rose-400 uppercase font-semibold">
+        <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col bg-[var(--surface-subtle)] overflow-hidden shrink-0 font-myanmar">
+          <div className="p-5 border-b border-border bg-card space-y-1 shrink-0">
+            <span className="text-[10px] font-mono text-[var(--tone-rose-fg)] uppercase font-semibold">
               JLPT N2 မေးခွန်း
             </span>
             <h2 className="text-base font-bold text-foreground font-japanese leading-snug">
@@ -695,7 +716,9 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 kanjiClassName="hover:text-rose-600 dark:hover:text-rose-300"
               />
             </h2>
-            <p className="text-xs text-amber-800 dark:text-amber-300/90 font-myanmar">{(scenario as any).questionPromptMy || scenario.questionPromptEn}</p>
+            <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
+              {(scenario as any).questionPromptMy || scenario.questionPromptEn}
+            </p>
           </div>
 
           <div className="flex-1 overflow-y-auto p-5 space-y-5">
@@ -706,25 +729,27 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 const isCorrect = cIdx === scenario.answerIndex;
 
                 let choiceStyle =
-                  'bg-card border-border text-foreground hover:border-border dark:hover:border-border hover:bg-muted/50 dark:hover:bg-background/80';
+                  'bg-card border-border text-foreground hover:border-foreground/30 hover:bg-[var(--surface-subtle)]';
 
                 if (isSelected && !isAnswerSubmitted) {
                   choiceStyle =
-                    'bg-rose-50/80 dark:bg-muted border-rose-500/80 text-foreground ring-1 ring-rose-500/50 shadow-xs';
+                    'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-foreground ring-1 ring-rose-500/40 shadow-xs';
                 } else if (isAnswerSubmitted) {
                   if (isCorrect) {
                     choiceStyle =
-                      'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 dark:border-emerald-600/80 text-emerald-900 dark:text-emerald-200 font-medium ring-1 ring-emerald-500/50';
+                      'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-medium ring-1 ring-emerald-500/40';
                   } else if (isSelected && !isCorrect) {
-                    choiceStyle = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 dark:border-rose-600/80 text-rose-900 dark:text-rose-200';
+                    choiceStyle =
+                      'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]';
                   } else {
-                    choiceStyle = 'bg-card/60 bg-surface/60 border-border/60 border-border/60 text-muted-foreground opacity-60';
+                    choiceStyle = 'bg-card/70 border-border text-muted-foreground opacity-65';
                   }
                 }
 
                 return (
                   <button
                     key={cIdx}
+                    type="button"
                     onClick={() => {
                       if (!isAnswerSubmitted) {
                         setSelectedChoiceIndex(cIdx);
@@ -733,7 +758,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                     disabled={isAnswerSubmitted}
                     className={`w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${choiceStyle}`}
                   >
-                    <span className="w-5 h-5 rounded bg-muted bg-card border border-border text-foreground text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded bg-[var(--surface-subtle)] border border-border text-foreground text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                       {cIdx + 1}
                     </span>
                     <span className="text-xs sm:text-sm font-japanese leading-relaxed flex-1">
@@ -745,10 +770,10 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       />
                     </span>
                     {isAnswerSubmitted && isCorrect && (
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0 mt-0.5" />
                     )}
                     {isAnswerSubmitted && isSelected && !isCorrect && (
-                      <X className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                      <X className="w-4 h-4 text-[var(--tone-rose-fg)] shrink-0 mt-0.5" />
                     )}
                   </button>
                 );
@@ -759,20 +784,17 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
             {!isAnswerSubmitted ? (
               <div className="pt-2 flex items-center justify-between gap-3">
                 <span className="text-[11px] text-muted-foreground font-mono">
-                  ကီးဘုတ်: <kbd className="bg-muted bg-surface px-1 py-0.5 rounded border border-border text-foreground">1-4</kbd> / <kbd className="bg-muted bg-surface px-1 py-0.5 rounded border border-border text-foreground">Enter</kbd>
+                  ကီးဘုတ်: <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">1-4</kbd> / <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">Enter</kbd>
                 </span>
-                <button
+                <Button
+                  variant="urgent"
+                  size="sm"
                   onClick={handleSubmitAnswer}
                   disabled={selectedChoiceIndex === null}
-                  className={`px-5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 ${
-                    selectedChoiceIndex !== null
-                      ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-950/50 cursor-pointer'
-                      : 'bg-muted bg-muted text-muted-foreground cursor-not-allowed'
-                  }`}
+                  rightIcon={<ChevronRight className="w-4 h-4" />}
                 >
-                  <span>အဖြေစစ်ဆေးမည် (Submit)</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  အဖြေစစ်ဆေးမည် (Submit)
+                </Button>
               </div>
             ) : (
               /* POST-SUBMISSION ANALYSIS CARD */
@@ -785,15 +807,15 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 <div
                   className={`p-4 rounded-xl border flex items-center justify-between ${
                     isCurrentChoiceCorrect
-                      ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
-                      : 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+                      ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                      : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     {isCurrentChoiceCorrect ? (
-                      <Check className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <Check className="w-5 h-5 shrink-0" />
                     ) : (
-                      <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
+                      <AlertTriangle className="w-5 h-5 shrink-0" />
                     )}
                     <div>
                       <h4 className="font-bold text-sm">
@@ -808,7 +830,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
                 {/* Full Distractor Trap Breakdown */}
                 <div className="space-y-2.5">
-                  <h4 className="text-xs font-bold text-foreground text-muted-foreground uppercase font-mono tracking-wider">
+                  <h4 className="text-xs font-bold text-muted-foreground uppercase font-mono tracking-wider">
                     အဖြေမှားထောင်ချောက်များနှင့် အသေးစိတ်ရှင်းလင်းချက် (Distractor Trap Analysis):
                   </h4>
                   {scenario.distractorAnalyses.map((analysis, idx) => (
@@ -816,23 +838,23 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       key={idx}
                       className={`p-3 rounded-xl border text-xs space-y-1.5 ${
                         analysis.isCorrect
-                          ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-foreground'
-                          : 'bg-card border border-border/80 text-foreground'
+                          ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-foreground'
+                          : 'bg-card border-border text-foreground'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="font-japanese font-semibold">
                           ရွေးချယ်မှု {idx + 1}: {analysis.choiceText}
                         </span>
                         {analysis.trapType && (
-                          <span className="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 text-[10px] font-mono">
+                          <StatusBadge tone="rose" size="xs" className="font-mono shrink-0">
                             {analysis.trapType}
-                          </span>
+                          </StatusBadge>
                         )}
                       </div>
                       {analysis.explanationMy ? (
                         <>
-                          <p className="text-amber-800 dark:text-amber-200/90 font-myanmar text-xs leading-relaxed">
+                          <p className="text-[var(--tone-amber-fg)] font-myanmar text-xs leading-relaxed py-0.5">
                             {analysis.explanationMy}
                           </p>
                           {analysis.explanationEn && (
@@ -849,12 +871,12 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 </div>
 
                 {/* Strategy Tip Box */}
-                <div className="p-3.5 bg-card border border-border rounded-xl space-y-1.5 text-xs">
-                  <span className="font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                <PaperCard variant="default" padding="sm" className="space-y-1.5 text-xs">
+                  <span className="font-bold text-[var(--tone-amber-fg)] flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>⚡ JLPT နားထောင်စွမ်းရည် ဖြေဆိုနည်း:</span>
                   </span>
-                  <p className="text-amber-800 dark:text-amber-300/90 font-myanmar text-xs leading-relaxed">
+                  <p className="text-[var(--tone-amber-fg)] font-myanmar text-xs leading-relaxed py-0.5">
                     {(scenario as any).strategyTipMy || scenario.strategyTipEn}
                   </p>
                   {scenario.strategyTipJa && (
@@ -862,36 +884,37 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       {scenario.strategyTipJa}
                     </p>
                   )}
-                </div>
+                </PaperCard>
 
                 {/* Scenario Navigation Footer */}
                 <div className="flex items-center justify-between gap-3 pt-2">
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => {
                       setIsAnswerSubmitted(false);
                       setSelectedChoiceIndex(null);
                       setVisibilityMode('blind');
                       play(0);
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-card border border-border text-foreground hover:text-foreground text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
+                    leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>နောက်တစ်ကြိမ် ပြန်ဖြေမည် (Retry)</span>
-                  </button>
+                    နောက်တစ်ကြိမ် ပြန်ဖြေမည် (Retry)
+                  </Button>
 
-                  {/* Switch to next scenario */}
-                  <button
+                  <Button
+                    variant="urgent"
+                    size="sm"
                     onClick={() => {
                       const curIdx = CHOUKAI_SCENARIOS.findIndex((s) => s.id === scenario.id);
                       const nextScenario =
                         CHOUKAI_SCENARIOS[(curIdx + 1) % CHOUKAI_SCENARIOS.length];
                       setSelectedScenarioId(nextScenario.id);
                     }}
-                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition cursor-pointer"
+                    rightIcon={<ChevronRight className="w-4 h-4" />}
                   >
-                    <span>နောက်မေးခွန်းသို့ (Next)</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                    နောက်မေးခွန်းသို့ (Next)
+                  </Button>
                 </div>
               </motion.div>
             )}
@@ -902,86 +925,77 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
       {/* ========================================================= */}
       {/* 3. VOCAB MINER POPOVER                                    */}
       {/* ========================================================= */}
-      <AnimatePresence>
+      <ModalShell
+        isOpen={Boolean(minerPopover)}
+        onClose={() => setMinerPopover(null)}
+        size="sm"
+        title={
+          minerPopover ? (
+            <span className="flex items-baseline gap-2">
+              <span className="text-xl font-bold font-japanese text-foreground">
+                {minerPopover.vocab.term}
+              </span>
+              <span className="text-sm font-japanese text-[var(--tone-rose-fg)] font-medium">
+                【{minerPopover.vocab.reading}】
+              </span>
+            </span>
+          ) : undefined
+        }
+        subtitle={minerPopover?.vocab.pos}
+        closeLabel="Close vocab detail"
+      >
         {minerPopover && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
-            onClick={() => setMinerPopover(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm bg-card border border-border/80 rounded-2xl p-5 shadow-2xl text-foreground space-y-4"
-            >
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-bold font-japanese text-foreground">
-                      {minerPopover.vocab.term}
-                    </span>
-                    <span className="text-sm font-japanese text-rose-600 dark:text-rose-300 font-medium">
-                      【{minerPopover.vocab.reading}】
-                    </span>
-                  </div>
-                  <span className="text-xs text-muted-foreground font-mono">{minerPopover.vocab.pos}</span>
-                </div>
-                <button
-                  onClick={() => setMinerPopover(null)}
-                  className="p-1 text-muted-foreground hover:text-foreground text-muted-foreground hover:text-foreground rounded transition cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Definitions */}
-              <div className="space-y-1.5 bg-muted/50/70 border border-border rounded-xl p-3 text-xs font-myanmar">
-                <div>
-                  <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
-                  <p className="text-amber-800 dark:text-amber-300 font-medium text-sm">{minerPopover.vocab.meaningMy || minerPopover.vocab.meaningEn}</p>
-                </div>
-                {minerPopover.vocab.meaningEn && minerPopover.vocab.meaningMy && (
-                  <div className="pt-1.5 border-t border-border/80">
-                    <span className="text-[10px] text-muted-foreground font-mono block">English Meaning</span>
-                    <p className="text-muted-foreground font-sans">{minerPopover.vocab.meaningEn}</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Spoken Line Context */}
-              <div className="space-y-1 bg-muted/50/50 border border-border/60 rounded-xl p-3 text-xs font-myanmar">
-                <span className="text-[10px] text-muted-foreground font-mono block">
-                  စကားပြော အသုံးအနှုန်း နမူနာ (Context)
-                </span>
-                <p className="text-foreground font-japanese leading-relaxed italic">
-                  「{minerPopover.lineContext}」
+          <div className="space-y-4">
+            {/* Definitions */}
+            <div className="space-y-1.5 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
+              <div>
+                <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
+                <p className="text-[var(--tone-amber-fg)] font-medium text-sm leading-relaxed py-0.5">
+                  {minerPopover.vocab.meaningMy || minerPopover.vocab.meaningEn}
                 </p>
               </div>
+              {minerPopover.vocab.meaningEn && minerPopover.vocab.meaningMy && (
+                <div className="pt-1.5 border-t border-border/80">
+                  <span className="text-[10px] text-muted-foreground font-mono block">English Meaning</span>
+                  <p className="text-muted-foreground font-sans">{minerPopover.vocab.meaningEn}</p>
+                </div>
+              )}
+            </div>
 
-              {/* 1-Click Mine to SRS Button */}
-              <div className="font-myanmar">
-                {minedCardTerms.has(minerPopover.vocab.term) ? (
-                  <div className="w-full py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2">
-                    <BookmarkCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>✓ SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ (In SRS)</span>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => {
-                      handleMineVocab(minerPopover.vocab, minerPopover.lineContext);
-                    }}
-                    className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition flex items-center justify-center gap-2 shadow-lg shadow-rose-950/50 cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>SRS ထဲသို့ ထည့်မည် (Add to SRS)</span>
-                  </button>
-                )}
-              </div>
-            </motion.div>
+            {/* Spoken Line Context */}
+            <div className="space-y-1 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
+              <span className="text-[10px] text-muted-foreground font-mono block">
+                စကားပြော အသုံးအနှုန်း နမူနာ (Context)
+              </span>
+              <p className="text-foreground font-japanese leading-relaxed italic">
+                「{minerPopover.lineContext}」
+              </p>
+            </div>
+
+            {/* 1-Click Mine to SRS Button */}
+            <div className="font-myanmar">
+              {minedCardTerms.has(minerPopover.vocab.term) ? (
+                <div className="w-full py-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center gap-2">
+                  <BookmarkCheck className="w-4 h-4" />
+                  <span>✓ SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ (In SRS)</span>
+                </div>
+              ) : (
+                <Button
+                  variant="urgent"
+                  size="sm"
+                  fullWidth
+                  onClick={() => {
+                    handleMineVocab(minerPopover.vocab, minerPopover.lineContext);
+                  }}
+                  leftIcon={<Plus className="w-4 h-4" />}
+                >
+                  SRS ထဲသို့ ထည့်မည် (Add to SRS)
+                </Button>
+              )}
+            </div>
           </div>
         )}
-      </AnimatePresence>
+      </ModalShell>
 
       {/* Kanji Drawer for Instant Inspection */}
       <KanjiDrawer
@@ -1031,8 +1045,8 @@ function renderLineWithTokens(
           }}
           className={`cursor-pointer inline-block mx-0.5 px-1 py-0.5 rounded transition ${
             isMined
-              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 underline decoration-emerald-500/60'
-              : 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-900/50 underline decoration-rose-500/50'
+              ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] underline decoration-emerald-500/60'
+              : 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] hover:opacity-90 underline decoration-rose-500/50'
           }`}
           title={`Click to view definition: ${matched.reading} · Double-click kanji for Kanji Drawer`}
         >
