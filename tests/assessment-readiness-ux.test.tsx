@@ -169,8 +169,8 @@ describe('Assessment Center Readiness & UX Enhancements', () => {
     });
   });
 
-  describe('5. High-Contrast Light/Dark Mode Classes', () => {
-    it('includes dark mode background and typography utility classes', () => {
+  describe('5. High-Contrast Semantic Light/Dark Mode Classes', () => {
+    it('uses Stone & Paper semantic surface, typography, and border tokens with zero raw zinc drift', () => {
       const html = renderToString(
         React.createElement(TestsScreen, {
           profile: mockProfile,
@@ -178,9 +178,10 @@ describe('Assessment Center Readiness & UX Enhancements', () => {
         })
       );
 
-      expect(html).toContain('dark:bg-zinc-900');
-      expect(html).toContain('dark:text-zinc-100');
-      expect(html).toContain('dark:border-zinc-800');
+      expect(html).toContain('bg-card');
+      expect(html).toContain('text-foreground');
+      expect(html).toContain('border-border');
+      expect(html).not.toMatch(/dark:(?:bg|text|border)-zinc-/);
     });
   });
 });
