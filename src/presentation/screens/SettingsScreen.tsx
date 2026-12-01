@@ -66,6 +66,32 @@ import {
   SHORTCUT_REGISTRY,
   ShortcutAction,
 } from '../context/GlobalShortcutContext';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
+import { Button } from '../components/ui/Button';
+import { ProgressBar } from '../components/ui/ProgressBar';
+import { ModalShell } from '../components/ui/ModalShell';
+
+const SettingSwitch: React.FC<{
+  checked: boolean;
+  label: string;
+  onToggle: () => void;
+}> = ({ checked, label, onToggle }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    aria-label={label}
+    onClick={onToggle}
+    className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+      checked ? 'bg-indigo-600 justify-end' : 'bg-[var(--border-strong)] justify-start'
+    }`}
+  >
+    <span className="bg-white w-4 h-4 rounded-full shadow-xs" />
+  </button>
+);
 
 interface SettingsScreenProps {
   profile: UserProfile;
@@ -555,28 +581,31 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-28">
+    <PageContainer size="standard" className="pb-28">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-foreground tracking-tight">System Settings</h1>
-        <p className="text-xs text-muted-foreground mt-0.5">
-          Configure learning parameters, study schedule goals, kana display policies, and offline storage.
-        </p>
-      </div>
+      <SectionHeader
+        title="System Settings"
+        titleAs="h1"
+        subtitle="Configure learning parameters, study schedule goals, kana display policies, and offline storage."
+        icon={<Settings className="w-5 h-5 text-primary" />}
+        divider
+      />
 
       {/* Curriculum & Display Preferences */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
-        <h2 className="text-base font-semibold text-foreground flex items-center">
-          <Globe className="w-4 h-4 mr-2 text-indigo-600" /> Language &amp; Kana Policy
-        </h2>
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="Language & Kana Policy"
+          titleAs="h2"
+          icon={<Globe className="w-4 h-4 text-primary" />}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-foreground">Furigana Display Policy</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground block">Furigana Display Policy</label>
             <select
               value={profile.furiganaMode}
               onChange={(e) => handleChange('furiganaMode', e.target.value)}
-              className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-indigo-500 shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             >
               <option value="always">Always Show Furigana (Default N5)</option>
               <option value="unlearned">Only Unlearned / New Kanji</option>
@@ -584,12 +613,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </select>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-foreground">Explanation Language</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground block">Explanation Language</label>
             <select
               value={profile.explanationLang}
               onChange={(e) => handleChange('explanationLang', e.target.value)}
-              className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-indigo-500 shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             >
               <option value="en">English (Primary)</option>
               <option value="my">Myanmar / Burmese (Unicode)</option>
@@ -597,43 +626,42 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </select>
           </div>
 
-          <div className="sm:col-span-2 flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border">
+          <div className="sm:col-span-2 flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
             <div>
               <span className="text-xs font-semibold text-foreground block">Romaji Reading Assist</span>
               <span className="text-[11px] text-muted-foreground">
                 Displays romanized spelling under furigana. Recommended for beginners on N5 Day 1.
               </span>
             </div>
-            <button
-              onClick={() => handleChange('showRomaji', !profile.showRomaji)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-300 ${
-                profile.showRomaji ? 'bg-indigo-600 justify-end' : 'bg-muted justify-start'
-              }`}
-            >
-              <div className="bg-card w-4 h-4 rounded-full shadow-md" />
-            </button>
+            <SettingSwitch
+              checked={profile.showRomaji}
+              label="Toggle Romaji Reading Assist"
+              onToggle={() => handleChange('showRomaji', !profile.showRomaji)}
+            />
           </div>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Speech & Japanese Audio Resiliency Section */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
-        <h2 className="text-base font-semibold text-foreground flex items-center justify-between">
-          <span className="flex items-center">
-            <Volume2 className="w-4 h-4 mr-2 text-indigo-600" /> Japanese Speech Synthesis (TTS) &amp; Voice Health
-          </span>
-          <span className="text-xs text-muted-foreground font-myanmar">အသံထွက် အခြေအနေ</span>
-        </h2>
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="Japanese Speech Synthesis (TTS) & Voice Health"
+          titleAs="h2"
+          icon={<Volume2 className="w-4 h-4 text-primary" />}
+          actions={
+            <span className="text-xs text-muted-foreground font-myanmar leading-relaxed">
+              အသံထွက် အခြေအနေ
+            </span>
+          }
+        />
 
-        <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-3">
+        <PaperCard variant="subtle" padding="sm" className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
                 <span
-                  className={`w-2.5 h-2.5 rounded-full ${
-                    ttsDiag?.hasJaVoice
-                      ? 'bg-emerald-500 shadow-xs'
-                      : 'bg-amber-500 shadow-xs'
+                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                    ttsDiag?.hasJaVoice ? 'bg-success' : 'bg-warning'
                   }`}
                 />
                 <span className="text-xs font-bold text-foreground font-mono">
@@ -642,44 +670,50 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     : 'No Native Japanese Voice Found — Fallback Visual Phonetics Active'}
                 </span>
               </div>
-              <p className="text-[11px] text-muted-foreground font-myanmar">
+              <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
                 {ttsDiag?.hasJaVoice
                   ? `စက်အတွင်း ဂျပန်အသံထွက် (${ttsDiag.japaneseVoices.length} ခု) အဆင်သင့်ရှိပါသည်။ Shadowing နှင့် Listening များတွင် အလိုအလျောက် သုံးစွဲမည်။`
                   : 'စက်တွင် ဂျပန်အသံထွက် မရှိသေးပါသဖြင့် Romaji ဖတ်နည်းနှင့် Pitch Accent အသံအတက်အကျ မျဉ်းကွေးများဖြင့် အထောက်အကူပြုထားပါသည်။'}
               </p>
             </div>
 
-            <button
+            <Button
+              variant="primary"
+              size="sm"
               onClick={handleTestVoice}
               disabled={ttsTesting}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center space-x-1.5 transition cursor-pointer shadow-xs active:scale-95 shrink-0"
+              leftIcon={<Volume2 className="w-3.5 h-3.5" />}
+              className="shrink-0"
             >
-              <Volume2 className="w-3.5 h-3.5" />
-              <span>{ttsTesting ? 'စမ်းသပ်နေသည်...' : 'Test Voice (အသံ စမ်းသပ်မည်)'}</span>
-            </button>
+              <span className="font-myanmar">
+                {ttsTesting ? 'စမ်းသပ်နေသည်...' : 'Test Voice (အသံ စမ်းသပ်မည်)'}
+              </span>
+            </Button>
           </div>
 
           {ttsTestResult && (
-            <div className="text-xs font-myanmar p-2.5 rounded-lg bg-card border border-border text-foreground">
+            <div className="text-xs font-myanmar leading-relaxed p-2.5 rounded-lg bg-card border border-border text-foreground">
               {ttsTestResult}
             </div>
           )}
-        </div>
-      </div>
+        </PaperCard>
+      </PaperCard>
 
       {/* Daily Schedule & Rollover Settings */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
-        <h2 className="text-base font-semibold text-foreground flex items-center">
-          <Calendar className="w-4 h-4 mr-2 text-indigo-600" /> Study Schedule &amp; SRS Rollover
-        </h2>
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="Study Schedule & SRS Rollover"
+          titleAs="h2"
+          icon={<Calendar className="w-4 h-4 text-primary" />}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-foreground">Daily Study Target</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground block">Daily Study Target</label>
             <select
               value={profile.dailyTargetMinutes}
               onChange={(e) => handleChange('dailyTargetMinutes', Number(e.target.value))}
-              className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-indigo-500 shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             >
               <option value={360}>6 Hours (360 min) — Standard Full-Day Immersion</option>
               <option value={180}>3 Hours (180 min) — Accelerated Part-Time</option>
@@ -688,12 +722,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </select>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-foreground">Daily Rollover Hour</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground block">Daily Rollover Hour</label>
             <select
               value={profile.dayRolloverHour}
               onChange={(e) => handleChange('dayRolloverHour', Number(e.target.value))}
-              className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-indigo-500 shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             >
               <option value={4}>04:00 AM (Default — Night-owl friendly)</option>
               <option value={0}>00:00 Midnight</option>
@@ -701,57 +735,53 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </select>
           </div>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Notification Preferences & Quiet Hours */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
-        <h2 className="text-base font-semibold text-foreground flex items-center">
-          <Bell className="w-4 h-4 mr-2 text-indigo-600" /> Reminders &amp; Quiet Hours
-        </h2>
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="Reminders & Quiet Hours"
+          titleAs="h2"
+          icon={<Bell className="w-4 h-4 text-primary" />}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border">
+          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
             <div>
               <span className="text-xs font-semibold text-foreground block">In-App Sound &amp; Banners</span>
               <span className="text-[11px] text-muted-foreground">Alerts when blocks finish or break starts</span>
             </div>
-            <button
-              onClick={() =>
+            <SettingSwitch
+              checked={profile.notificationSettings.inApp}
+              label="Toggle In-App Sound and Banners"
+              onToggle={() =>
                 handleChange('notificationSettings', {
                   ...profile.notificationSettings,
                   inApp: !profile.notificationSettings.inApp,
                 })
               }
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-300 ${
-                profile.notificationSettings.inApp ? 'bg-indigo-600 justify-end' : 'bg-muted justify-start'
-              }`}
-            >
-              <div className="bg-card w-4 h-4 rounded-full shadow-md" />
-            </button>
+            />
           </div>
 
-          <div className="flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border">
+          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
             <div>
               <span className="text-xs font-semibold text-foreground block">Browser Notifications</span>
               <span className="text-[11px] text-muted-foreground">Best-effort notification API alerts</span>
             </div>
-            <button
-              onClick={() =>
+            <SettingSwitch
+              checked={profile.notificationSettings.browser}
+              label="Toggle Browser Notifications"
+              onToggle={() =>
                 handleChange('notificationSettings', {
                   ...profile.notificationSettings,
                   browser: !profile.notificationSettings.browser,
                 })
               }
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-300 ${
-                profile.notificationSettings.browser ? 'bg-indigo-600 justify-end' : 'bg-muted justify-start'
-              }`}
-            >
-              <div className="bg-card w-4 h-4 rounded-full shadow-md" />
-            </button>
+            />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-foreground">Quiet Hours Start</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground block">Quiet Hours Start</label>
             <input
               type="time"
               value={profile.notificationSettings.quietHoursStart || '22:00'}
@@ -761,12 +791,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   quietHoursStart: e.target.value,
                 })
               }
-              className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-indigo-500 shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-medium text-foreground">Quiet Hours End</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-foreground block">Quiet Hours End</label>
             <input
               type="time"
               value={profile.notificationSettings.quietHoursEnd || '07:00'}
@@ -776,63 +806,58 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   quietHoursEnd: e.target.value,
                 })
               }
-              className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-indigo-500 shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             />
           </div>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Keyboard Shortcuts Customization Section */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center space-x-2.5">
-            <Keyboard className="w-5 h-5 text-indigo-600 shrink-0" />
-            <div>
-              <h2 className="text-base font-semibold text-foreground">
-                ကီးဘုတ် ဖြတ်လမ်းခလုတ်များ (Keyboard Shortcuts)
-              </h2>
-              <p className="text-[11px] text-muted-foreground">
-                လေ့ကျင့်ခန်း၊ အသံဖွင့်ခြင်းနှင့် SRS ကတ်များအတွက် မိမိစိတ်ကြိုက် ကီးဘုတ်ခလုတ်များကို သတ်မှတ်နိုင်ပါသည်
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              resetAllBindings();
-              setShortcutFeedbackMsg('မူလဖြတ်လမ်းခလုတ်များအတိုင်း အားလုံးပြန်လည်သတ်မှတ်ပြီးပါပြီ');
-              setTimeout(() => setShortcutFeedbackMsg(null), 3500);
-            }}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-card hover:bg-muted border border-border text-foreground text-xs font-medium transition cursor-pointer self-start sm:self-auto shrink-0 shadow-xs"
-          >
-            <RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />
-            <span>မူလအတိုင်း ပြန်ထားမည် (Reset Defaults)</span>
-          </button>
-        </div>
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="ကီးဘုတ် ဖြတ်လမ်းခလုတ်များ (Keyboard Shortcuts)"
+          titleAs="h2"
+          subtitle="လေ့ကျင့်ခန်း၊ အသံဖွင့်ခြင်းနှင့် SRS ကတ်များအတွက် မိမိစိတ်ကြိုက် ကီးဘုတ်ခလုတ်များကို သတ်မှတ်နိုင်ပါသည်"
+          icon={<Keyboard className="w-5 h-5 text-primary" />}
+          actions={
+            <Button
+              variant="secondary"
+              size="xs"
+              onClick={() => {
+                resetAllBindings();
+                setShortcutFeedbackMsg('မူလဖြတ်လမ်းခလုတ်များအတိုင်း အားလုံးပြန်လည်သတ်မှတ်ပြီးပါပြီ');
+                setTimeout(() => setShortcutFeedbackMsg(null), 3500);
+              }}
+              leftIcon={<RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />}
+            >
+              <span className="font-myanmar">မူလအတိုင်း ပြန်ထားမည် (Reset Defaults)</span>
+            </Button>
+          }
+        />
 
         {shortcutFeedbackMsg && (
-          <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2 font-myanmar">
-            <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+          <div className="p-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs flex items-center space-x-2 font-myanmar leading-relaxed">
+            <CheckCircle className="w-4 h-4 shrink-0" />
             <span>{shortcutFeedbackMsg}</span>
           </div>
         )}
 
         {recordingAction && (
-          <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-xs animate-pulse">
+          <div className="p-3.5 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-xs text-[var(--tone-indigo-fg)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
             <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-ping shrink-0" />
-              <span>
+              <span className="w-2.5 h-2.5 rounded-full bg-primary animate-ping shrink-0" />
+              <span className="font-myanmar leading-relaxed">
                 <strong>{SHORTCUT_REGISTRY[recordingAction]?.nameMy}</strong> ({SHORTCUT_REGISTRY[recordingAction]?.nameEn}) အတွက် ကီးဘုတ်ခလုတ်အသစ်ကို နှိပ်ပါ...
               </span>
             </div>
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="xs"
               onClick={() => setRecordingAction(null)}
-              className="px-2.5 py-1 rounded-lg bg-card border border-border text-[11px] text-foreground hover:text-foreground cursor-pointer self-end sm:self-auto shadow-xs"
+              className="self-end sm:self-auto"
             >
-              ပယ်ဖျက်ရန် (Esc)
-            </button>
+              <span className="font-myanmar">ပယ်ဖျက်ရန် (Esc)</span>
+            </Button>
           </div>
         )}
 
@@ -851,10 +876,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               key={cat.id}
               type="button"
               onClick={() => setSelectedShortcutCategory(cat.id as any)}
-              className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer text-xs ${
+              className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer text-xs font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 selectedShortcutCategory === cat.id
                   ? 'bg-indigo-600 text-white font-medium shadow-xs'
-                  : 'bg-muted text-muted-foreground hover:text-foreground border border-border'
+                  : 'bg-[var(--surface-subtle)] text-muted-foreground hover:text-foreground border border-border'
               }`}
             >
               {cat.label}
@@ -876,21 +901,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               return (
                 <div
                   key={s.id}
-                  className={`p-3 rounded-xl bg-muted/50 border ${
+                  className={`p-3 rounded-xl border transition flex items-center justify-between gap-3 ${
                     isRecording
-                      ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/40'
-                      : 'border-border hover:border-border/80'
-                  } transition flex items-center justify-between gap-3`}
+                      ? 'border-primary ring-2 ring-ring/20 bg-[var(--tone-indigo-bg)]'
+                      : 'bg-[var(--surface-subtle)] border-border hover:border-[var(--border-strong)]'
+                  }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center space-x-2">
-                      <span className="text-xs font-semibold text-foreground truncate">
+                      <span className="text-xs font-semibold text-foreground truncate font-myanmar leading-relaxed">
                         {s.nameMy}
                       </span>
                       {isCustomized && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200 font-mono">
+                        <StatusBadge tone="amber" size="xs" className="font-mono">
                           စိတ်ကြိုက်
-                        </span>
+                        </StatusBadge>
                       )}
                     </div>
                     <div className="text-[10px] text-muted-foreground truncate">
@@ -902,10 +927,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setRecordingAction(s.id)}
-                      className={`min-w-[58px] px-2.5 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer flex items-center justify-center ${
+                      className={`min-w-[58px] px-2.5 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         isRecording
-                          ? 'bg-indigo-600 border-indigo-400 text-white shadow-xs'
-                          : 'bg-card hover:bg-muted border-border text-foreground shadow-xs'
+                          ? 'bg-indigo-600 border-transparent text-white shadow-xs'
+                          : 'bg-card hover:bg-muted border-border text-foreground shadow-2xs'
                       }`}
                       title="ကလစ်နှိပ်၍ ခလုတ်ပြောင်းလဲနိုင်ပါသည်"
                     >
@@ -916,8 +941,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => updateKeyBinding(s.id, s.defaultKeys)}
-                        className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
                         title="မူလခလုတ်အတိုင်း ပြန်ထားမည်"
+                        aria-label={`Reset shortcut for ${s.nameEn}`}
                       >
                         <RotateCcw className="w-3 h-3" />
                       </button>
@@ -927,33 +953,29 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               );
             })}
         </div>
-      </div>
+      </PaperCard>
 
       {/* Google Account & Drive Cloud Backup Section */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+      <PaperCard className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
             <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                isGoogleAuthConnected ? 'bg-indigo-50 text-indigo-600' : 'bg-muted text-muted-foreground'
+              className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
+                isGoogleAuthConnected
+                  ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)]'
+                  : 'bg-[var(--surface-subtle)] text-muted-foreground border-border'
               }`}
             >
               <Cloud className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
+              <h2 className="text-base font-semibold text-foreground flex items-center flex-wrap gap-2">
                 Google Account &amp; Drive Backup
-                <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
-                    isGoogleAuthConnected
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                      : 'bg-muted text-muted-foreground border-border'
-                  }`}
-                >
+                <StatusBadge tone={isGoogleAuthConnected ? 'emerald' : 'neutral'} size="xs" className="font-mono">
                   {isGoogleAuthConnected ? 'Connected' : 'Offline / Local Only'}
-                </span>
+                </StatusBadge>
               </h2>
-              <p className="text-xs text-muted-foreground font-myanmar">
+              <p className="text-xs text-muted-foreground font-myanmar leading-relaxed py-0.5">
                 Google Drive သို့ သင်ယူမှုမှတ်တမ်းများ Cloud Backup သိမ်းဆည်းခြင်းနှင့် ပြန်လည်ရယူခြင်း
               </p>
             </div>
@@ -961,33 +983,33 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           <div>
             {isGoogleAuthConnected ? (
-              <button
-                type="button"
+              <Button
+                variant="tint-rose"
+                size="sm"
                 onClick={handleGoogleSignOut}
                 disabled={googleAuthLoading || !!driveActionLoading}
-                className="flex items-center space-x-1.5 px-3.5 py-2 bg-card hover:bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
+                leftIcon={<LogOut className="w-3.5 h-3.5" />}
               >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>{googleAuthLoading ? 'Signing out...' : 'Sign out'}</span>
-              </button>
+                {googleAuthLoading ? 'Signing out...' : 'Sign out'}
+              </Button>
             ) : (
-              <button
-                type="button"
+              <Button
+                variant="primary"
+                size="sm"
                 onClick={handleGoogleSignIn}
                 disabled={googleAuthLoading || !!driveActionLoading}
-                className="flex items-center space-x-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
+                leftIcon={<LogIn className="w-3.5 h-3.5" />}
               >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>{googleAuthLoading ? 'Connecting...' : 'Sign in with Google'}</span>
-              </button>
+                {googleAuthLoading ? 'Connecting...' : 'Sign in with Google'}
+              </Button>
             )}
           </div>
         </div>
 
         {/* User / Connection Details */}
-        <div className="p-3.5 rounded-xl bg-muted/50 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center space-x-2.5">
-            <User className={`w-4 h-4 ${isGoogleAuthConnected ? 'text-indigo-600' : 'text-muted-foreground'}`} />
+            <User className={`w-4 h-4 ${isGoogleAuthConnected ? 'text-primary' : 'text-muted-foreground'}`} />
             <div>
               <span className="font-semibold text-foreground block">
                 {isGoogleAuthConnected
@@ -1013,85 +1035,86 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         {/* Drive Action Status Banner */}
         {driveStatus.message && (
           <div
-            className={`p-3 rounded-xl text-xs flex flex-wrap items-center justify-between gap-2 ${
+            className={`p-3 rounded-xl text-xs flex flex-wrap items-center justify-between gap-2 border ${
               driveStatus.type === 'success'
-                ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
-                : 'bg-rose-50 border border-rose-200 text-rose-800'
+                ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
             }`}
           >
             <div className="flex items-center space-x-2 min-w-0 flex-1">
               {driveStatus.type === 'success' ? (
-                <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+                <CheckCircle className="w-4 h-4 shrink-0" />
               ) : (
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <AlertCircle className="w-4 h-4 shrink-0" />
               )}
               <span className="break-words">{driveStatus.message}</span>
             </div>
             {driveStatus.type === 'error' &&
               /permission|unauthorized|expired|insufficient|401|403|scope/i.test(driveStatus.message) && (
-                <button
-                  type="button"
+                <Button
+                  variant="tint-rose"
+                  size="xs"
                   onClick={handleGoogleSignIn}
                   disabled={googleAuthLoading}
-                  className="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition active:scale-95 disabled:opacity-50"
                 >
                   Re-Authorize • ပြန်လည်ချိတ်ဆက်မည်
-                </button>
+                </Button>
               )}
           </div>
         )}
 
         {/* Automatic Cloud Backup (24-Hour Schedule) Card */}
-        <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
-              <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4 text-indigo-600" />
+        <PaperCard variant="subtle" padding="sm" className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="space-y-0.5 min-w-0">
+              <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                <Clock className="w-4 h-4 text-primary shrink-0" />
                 <span className="text-xs font-semibold text-foreground">
                   Automatic Cloud Backup (24-Hour Schedule)
                 </span>
-                <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                    autoBackupStatus.enabled
-                      ? autoBackupStatus.state === 'backing_up'
-                        ? 'bg-indigo-100 text-indigo-800 border border-indigo-200 animate-pulse'
-                        : autoBackupStatus.state === 'auth_required'
-                        ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                        : autoBackupStatus.state === 'offline'
-                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                        : autoBackupStatus.state === 'error'
-                        ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                        : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                      : 'bg-muted text-muted-foreground'
-                  }`}
-                >
-                  {!autoBackupStatus.enabled
-                    ? 'Disabled'
-                    : autoBackupStatus.state === 'backing_up'
-                    ? 'Backing up...'
-                    : autoBackupStatus.state === 'auth_required'
-                    ? 'Auth Required'
-                    : autoBackupStatus.state === 'offline'
-                    ? 'Paused (Offline)'
-                    : autoBackupStatus.state === 'error'
-                    ? 'Retry Pending'
-                    : 'Active (24h)'}
-                </span>
+                {(() => {
+                  let badgeTone: StatusTone = 'neutral';
+                  let labelText = 'Disabled';
+                  if (autoBackupStatus.enabled) {
+                    if (autoBackupStatus.state === 'backing_up') {
+                      badgeTone = 'indigo';
+                      labelText = 'Backing up...';
+                    } else if (autoBackupStatus.state === 'auth_required') {
+                      badgeTone = 'rose';
+                      labelText = 'Auth Required';
+                    } else if (autoBackupStatus.state === 'offline') {
+                      badgeTone = 'amber';
+                      labelText = 'Paused (Offline)';
+                    } else if (autoBackupStatus.state === 'error') {
+                      badgeTone = 'rose';
+                      labelText = 'Retry Pending';
+                    } else {
+                      badgeTone = 'emerald';
+                      labelText = 'Active (24h)';
+                    }
+                  }
+                  return (
+                    <StatusBadge
+                      tone={badgeTone}
+                      size="xs"
+                      pulse={autoBackupStatus.state === 'backing_up'}
+                      className="font-mono"
+                    >
+                      {labelText}
+                    </StatusBadge>
+                  );
+                })()}
               </div>
-              <p className="text-[11px] text-muted-foreground font-myanmar">
+              <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
                 ၂၄ နာရီတစ်ကြိမ် သင်ယူမှုမှတ်တမ်းများကို Google Drive သို့ အလိုအလျောက် သီးသန့် backup ပြုလုပ်ပေးပါမည်
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleToggleAutoBackup(!autoBackupStatus.enabled)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-300 cursor-pointer ${
-                autoBackupStatus.enabled ? 'bg-indigo-600 justify-end' : 'bg-muted justify-start'
-              }`}
-            >
-              <div className="bg-card w-4 h-4 rounded-full shadow-md" />
-            </button>
+            <SettingSwitch
+              checked={autoBackupStatus.enabled}
+              label="Toggle Automatic Cloud Backup"
+              onToggle={() => handleToggleAutoBackup(!autoBackupStatus.enabled)}
+            />
           </div>
 
           {/* Schedule & Backup Timing Details */}
@@ -1119,29 +1142,29 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
           {/* Auth Required Alert Banner */}
           {autoBackupStatus.enabled && autoBackupStatus.state === 'auth_required' && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center justify-between gap-2">
+            <div className="p-3 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-xs text-[var(--tone-rose-fg)] flex items-center justify-between gap-2">
               <div className="flex items-center space-x-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>
                   {autoBackupStatus.lastError ||
                     'Google authorization required. Please connect or re-authorize to resume automatic backups.'}
                 </span>
               </div>
-              <button
-                type="button"
+              <Button
+                variant="tint-rose"
+                size="xs"
                 onClick={handleGoogleSignIn}
                 disabled={googleAuthLoading}
-                className="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300 rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition active:scale-95 disabled:opacity-50"
               >
                 Re-Authorize
-              </button>
+              </Button>
             </div>
           )}
 
           {/* Error Banner with Retry */}
           {autoBackupStatus.enabled && autoBackupStatus.state === 'error' && autoBackupStatus.lastError && (
-            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
+            <div className="p-2.5 rounded-xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-xs text-[var(--tone-amber-fg)] flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
               <span className="break-words">
                 Backup issue: {autoBackupStatus.lastError}. Retrying automatically with backoff.
               </span>
@@ -1151,87 +1174,86 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           {/* Manual Run Now Action for Auto Backup */}
           {autoBackupStatus.enabled && isGoogleAuthConnected && autoBackupStatus.state !== 'auth_required' && (
             <div className="flex justify-end pt-0.5">
-              <button
-                type="button"
+              <Button
+                variant="tint-indigo"
+                size="xs"
                 onClick={handleRunAutoBackupNow}
                 disabled={autoBackupStatus.inProgress}
-                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-medium transition cursor-pointer active:scale-95 disabled:opacity-50"
+                leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${autoBackupStatus.inProgress ? 'animate-spin' : ''}`} />}
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${autoBackupStatus.inProgress ? 'animate-spin' : ''}`} />
-                <span>{autoBackupStatus.inProgress ? 'Backing up...' : 'Run Auto Backup Now'}</span>
-              </button>
+                {autoBackupStatus.inProgress ? 'Backing up...' : 'Run Auto Backup Now'}
+              </Button>
             </div>
           )}
-        </div>
+        </PaperCard>
 
         {/* Cloud Backup & Restore Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="sm"
             onClick={handleGoogleDriveBackup}
             disabled={!isGoogleAuthConnected || !!driveActionLoading}
-            className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
+            leftIcon={<Upload className={`w-3.5 h-3.5 ${driveActionLoading === 'backup' ? 'animate-bounce' : ''}`} />}
           >
-            <Upload className={`w-3.5 h-3.5 ${driveActionLoading === 'backup' ? 'animate-bounce' : ''}`} />
-            <span>
-              {driveActionLoading === 'backup' ? 'Backing up to Drive...' : 'Backup to Google Drive'}
-            </span>
-          </button>
+            {driveActionLoading === 'backup' ? 'Backing up to Drive...' : 'Backup to Google Drive'}
+          </Button>
 
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={handleGoogleDriveRestore}
             disabled={!isGoogleAuthConnected || !!driveActionLoading}
-            className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-muted text-foreground border border-border rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
+            leftIcon={<Download className={`w-3.5 h-3.5 ${driveActionLoading === 'restore' ? 'animate-bounce' : ''}`} />}
           >
-            <Download className={`w-3.5 h-3.5 ${driveActionLoading === 'restore' ? 'animate-bounce' : ''}`} />
-            <span>
-              {driveActionLoading === 'restore' ? 'Restoring from Drive...' : 'Restore from Google Drive'}
-            </span>
-          </button>
+            {driveActionLoading === 'restore' ? 'Restoring from Drive...' : 'Restore from Google Drive'}
+          </Button>
         </div>
 
         <p className="text-[11px] text-muted-foreground">
           Backups are encrypted in transit and saved to your personal Google Drive in the{' '}
-          <code className="bg-muted px-1 py-0.5 rounded font-mono text-[10px]">Japanese-N2-Master</code> folder.
+          <code className="bg-[var(--surface-subtle)] border border-border px-1.5 py-0.5 rounded font-mono text-[10px]">
+            Japanese-N2-Master
+          </code>{' '}
+          folder.
         </p>
-      </div>
+      </PaperCard>
 
       {/* PWA Offline Storage & Sync Diagnostics Section */}
-      <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center space-x-2">
-            <Database className="w-4 h-4 text-emerald-600" />
-            <h2 className="text-base font-semibold text-foreground">
-              PWA Offline Storage &amp; Sync Diagnostics
-            </h2>
-          </div>
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={handleOpenModal}
-              className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-card hover:bg-muted text-foreground text-xs font-medium border border-border transition cursor-pointer active:scale-95 shadow-xs"
-            >
-              <Activity className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Full Diagnostic Inspector</span>
-            </button>
-            <span className="text-[11px] text-emerald-700 font-medium flex items-center">
-              <ShieldCheck className="w-3.5 h-3.5 mr-1" /> 100% Offline-First
-            </span>
-          </div>
-        </div>
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="PWA Offline Storage & Sync Diagnostics"
+          titleAs="h2"
+          icon={<Database className="w-4 h-4 text-[var(--tone-emerald-fg)]" />}
+          actions={
+            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+              <Button
+                variant="secondary"
+                size="xs"
+                onClick={handleOpenModal}
+                leftIcon={<Activity className="w-3.5 h-3.5 text-primary" />}
+              >
+                Full Diagnostic Inspector
+              </Button>
+              <StatusBadge tone="emerald" size="xs" icon={<ShieldCheck className="w-3.5 h-3.5" />}>
+                100% Offline-First
+              </StatusBadge>
+            </div>
+          }
+        />
 
         {backupStatus && (
           <div
-            className={`p-3 rounded-xl text-xs flex items-center space-x-2 ${
+            className={`p-3 rounded-xl text-xs flex items-center space-x-2 border ${
               backupStatus.type === 'success'
-                ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
-                : 'bg-rose-50 border border-rose-200 text-rose-800'
+                ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
             }`}
           >
             {backupStatus.type === 'success' ? (
-              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+              <CheckCircle className="w-4 h-4 shrink-0" />
             ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <AlertCircle className="w-4 h-4 shrink-0" />
             )}
             <span>{backupStatus.message}</span>
           </div>
@@ -1240,124 +1262,121 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         {/* Clear Health Indicators */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* 1. Local Storage Usage / Quota Status */}
-          <div className="p-3.5 rounded-xl bg-muted/50 border border-border space-y-2">
-            <div className="flex items-center justify-between">
+          <PaperCard variant="subtle" padding="sm" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground flex items-center">
-                <HardDrive className="w-3.5 h-3.5 mr-1.5 text-emerald-600" /> Storage Usage
+                <HardDrive className="w-3.5 h-3.5 mr-1.5 text-[var(--tone-emerald-fg)]" /> Storage Usage
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <StatusBadge tone="emerald" size="xs" className="font-mono">
                 {diag?.storage.isPersisted ? 'Persistent' : 'Best-effort'}
-              </span>
+              </StatusBadge>
             </div>
             <div>
               <div className="flex items-baseline space-x-1.5">
-                <span className="text-lg font-bold text-foreground font-mono">
+                <span className="text-lg font-bold text-foreground font-mono tabular-nums">
                   {diag?.storage.usageFormatted || '0 B'}
                 </span>
                 <span className="text-[11px] text-muted-foreground font-mono">
                   / {diag?.storage.quotaFormatted || 'Quota'}
                 </span>
               </div>
-              <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
-                <div
-                  className="h-full bg-emerald-500"
-                  style={{ width: `${Math.max(2, diag?.storage.usagePercentage || 0)}%` }}
-                />
-              </div>
+              <ProgressBar
+                value={Math.max(2, diag?.storage.usagePercentage || 0)}
+                size="xs"
+                tone="emerald"
+                className="mt-1.5"
+              />
               <span className="text-[10px] text-muted-foreground mt-1 block">
                 {diag?.storage.usagePercentage || 0}% of allocated disk quota
               </span>
             </div>
-          </div>
+          </PaperCard>
 
           {/* 2. Total Cached Lesson Packs Count & Sync Status */}
-          <div className="p-3.5 rounded-xl bg-muted/50 border border-border space-y-2">
-            <div className="flex items-center justify-between">
+          <PaperCard variant="subtle" padding="sm" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground flex items-center">
-                <BookOpen className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> Cached Lesson Packs
+                <BookOpen className="w-3.5 h-3.5 mr-1.5 text-primary" /> Cached Lesson Packs
               </span>
-              <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                  diag?.cacheAndSync.syncStatus === 'synced'
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-amber-50 text-amber-800 border border-amber-200'
-                }`}
+              <StatusBadge
+                tone={diag?.cacheAndSync.syncStatus === 'synced' ? 'emerald' : 'amber'}
+                size="xs"
+                className="font-mono"
               >
                 {diag?.cacheAndSync.syncStatus === 'synced' ? 'Synced (100%)' : 'Partial Cache'}
-              </span>
+              </StatusBadge>
             </div>
             <div>
               <div className="flex items-baseline space-x-1.5">
-                <span className="text-lg font-bold text-foreground font-mono">
+                <span className="text-lg font-bold text-foreground font-mono tabular-nums">
                   {diag?.cacheAndSync.cachedPacksCount ?? 0}
                 </span>
                 <span className="text-[11px] text-muted-foreground font-mono">
                   / {diag?.cacheAndSync.totalPublishedPacks ?? 0} published
                 </span>
               </div>
-              <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
-                <div
-                  className="h-full bg-indigo-600"
-                  style={{ width: `${diag?.cacheAndSync.syncPercentage || 0}%` }}
-                />
-              </div>
+              <ProgressBar
+                value={diag?.cacheAndSync.syncPercentage || 0}
+                size="xs"
+                tone="indigo"
+                className="mt-1.5"
+              />
               <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-1">
                 <span>{diag?.cacheAndSync.syncPercentage || 0}% cached offline</span>
                 {diag?.cacheAndSync.syncStatus !== 'synced' && (
                   <button
+                    type="button"
                     onClick={handlePrecacheAll}
                     disabled={!!actionLoading}
-                    className="text-indigo-600 hover:text-indigo-700 underline cursor-pointer"
+                    className="text-primary hover:underline cursor-pointer"
                   >
                     Pre-cache all
                   </button>
                 )}
               </div>
             </div>
-          </div>
+          </PaperCard>
 
           {/* 3. Pending Offline Actions Queue Count */}
-          <div className="p-3.5 rounded-xl bg-muted/50 border border-border space-y-2">
-            <div className="flex items-center justify-between">
+          <PaperCard variant="subtle" padding="sm" className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground flex items-center">
-                <Zap className="w-3.5 h-3.5 mr-1.5 text-amber-600" /> Offline Action Queue
+                <Zap className="w-3.5 h-3.5 mr-1.5 text-[var(--tone-amber-fg)]" /> Offline Action Queue
               </span>
-              <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                  (diag?.pendingQueue.count || 0) === 0
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-amber-50 text-amber-800 border border-amber-200'
-                }`}
+              <StatusBadge
+                tone={(diag?.pendingQueue.count || 0) === 0 ? 'emerald' : 'amber'}
+                size="xs"
+                className="font-mono"
               >
                 {(diag?.pendingQueue.count || 0) === 0 ? 'In Sync' : 'Queued'}
-              </span>
+              </StatusBadge>
             </div>
             <div>
               <div className="flex items-baseline space-x-1.5">
-                <span className="text-lg font-bold text-foreground font-mono">
+                <span className="text-lg font-bold text-foreground font-mono tabular-nums">
                   {diag?.pendingQueue.count ?? 0}
                 </span>
                 <span className="text-[11px] text-muted-foreground">
                   pending operations
                 </span>
               </div>
-              <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
-                <div
-                  className="h-full bg-amber-500"
-                  style={{ width: `${(diag?.pendingQueue.count || 0) > 0 ? 100 : 0}%` }}
-                />
-              </div>
+              <ProgressBar
+                value={(diag?.pendingQueue.count || 0) > 0 ? 100 : 0}
+                size="xs"
+                tone="amber"
+                className="mt-1.5"
+              />
               <span className="text-[10px] text-muted-foreground mt-1 block">
                 {(diag?.pendingQueue.count || 0) === 0
                   ? 'Local IndexedDB state up-to-date'
                   : 'Pending local synchronization'}
               </span>
             </div>
-          </div>
+          </PaperCard>
         </div>
 
         {/* Live IndexedDB Record Inspection Snapshot */}
-        <div className="p-3.5 rounded-xl bg-muted/50 border border-border">
+        <PaperCard variant="subtle" padding="sm">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-foreground">
               IndexedDB (Dexie) Live Entity Breakdown
@@ -1367,46 +1386,45 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-            <div className="p-2 rounded-lg bg-card border border-border shadow-xs">
-              <span className="text-sm font-bold text-indigo-600 font-mono block">
+            <div className="p-2 rounded-lg bg-card border border-border">
+              <span className="text-sm font-bold text-primary font-mono tabular-nums block">
                 {diag?.tables.srsCards ?? 0}
               </span>
               <span className="text-[10px] text-muted-foreground">SRS Cards</span>
             </div>
-            <div className="p-2 rounded-lg bg-card border border-border shadow-xs">
-              <span className="text-sm font-bold text-emerald-600 font-mono block">
+            <div className="p-2 rounded-lg bg-card border border-border">
+              <span className="text-sm font-bold text-[var(--tone-emerald-fg)] font-mono tabular-nums block">
                 {diag?.tables.masteryRecords ?? 0}
               </span>
               <span className="text-[10px] text-muted-foreground">Mastery Records</span>
             </div>
-            <div className="p-2 rounded-lg bg-card border border-border shadow-xs">
-              <span className="text-sm font-bold text-foreground font-mono block">
+            <div className="p-2 rounded-lg bg-card border border-border">
+              <span className="text-sm font-bold text-foreground font-mono tabular-nums block">
                 {diag?.tables.kanaRecords ?? 0}
               </span>
               <span className="text-[10px] text-muted-foreground">Kana Records</span>
             </div>
-            <div className="p-2 rounded-lg bg-card border border-border shadow-xs">
-              <span className="text-sm font-bold text-foreground font-mono block">
+            <div className="p-2 rounded-lg bg-card border border-border">
+              <span className="text-sm font-bold text-foreground font-mono tabular-nums block">
                 {diag?.tables.assessments ?? 0}
               </span>
               <span className="text-[10px] text-muted-foreground">Readiness Tests</span>
             </div>
           </div>
-        </div>
+        </PaperCard>
 
         {/* Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-          {/* Action 1: Export JSON Backup */}
-          <button
+          <Button
+            variant="tint-emerald"
+            size="sm"
             onClick={handleExportBackup}
             disabled={!!actionLoading}
-            className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
+            leftIcon={<Download className="w-3.5 h-3.5" />}
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Export JSON Backup</span>
-          </button>
+            Export JSON Backup
+          </Button>
 
-          {/* Action 2: Import JSON Backup */}
           <div>
             <input
               ref={fileInputRef}
@@ -1415,56 +1433,59 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               onChange={handleImportBackup}
               className="hidden"
             />
-            <button
+            <Button
+              variant="secondary"
+              size="sm"
+              fullWidth
               onClick={() => fileInputRef.current?.click()}
               disabled={!!actionLoading}
-              className="w-full flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-muted text-foreground border border-border rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
+              leftIcon={<Upload className="w-3.5 h-3.5 text-muted-foreground" />}
             >
-              <Upload className="w-3.5 h-3.5 text-muted-foreground" />
-              <span>Import JSON Backup</span>
-            </button>
+              Import JSON Backup
+            </Button>
           </div>
 
-          {/* Action 3: Clear Cache & Re-sync */}
-          <button
+          <Button
+            variant="tint-rose"
+            size="sm"
             onClick={handleClearCacheAndResync}
             disabled={!!actionLoading}
-            className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-muted text-rose-700 border border-rose-200 rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-xs disabled:opacity-50"
+            leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${actionLoading === 'resync' ? 'animate-spin' : ''}`} />}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${actionLoading === 'resync' ? 'animate-spin' : ''}`} />
-            <span>Clear Cache &amp; Re-sync</span>
-          </button>
+            Clear Cache &amp; Re-sync
+          </Button>
         </div>
 
         {/* Anki Live Connection Status & Bridge */}
         <AnkiSyncManager className="mt-2" />
 
         {/* Anki Flashcard Deck Exporter Card */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-muted/50 border border-border space-y-3 mt-2">
+        <PaperCard variant="subtle" padding="sm" className="space-y-3 mt-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-sm font-bold text-foreground font-myanmar">
+              <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                <span className="text-sm font-bold text-foreground font-myanmar leading-relaxed">
                   📤 Export to Anki (.tsv) — Weak Items / Level Deck
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono font-bold">
+                <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
                   Anki 2.1+ / AnkiDroid
-                </span>
+                </StatusBadge>
               </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                 Generate clean UTF-8 tab-separated values (<strong>Japanese_Kanji</strong>, <strong>Reading_Furigana</strong>, <strong>Burmese_Meaning</strong>, <strong>Example_Sentence</strong>, <strong>JLPT_Level_Tag</strong>) ready for 1-click import into Anki Desktop or AnkiDroid.
               </p>
             </div>
 
-            {/* 1-Click Download Trigger */}
-            <button
+            <Button
+              variant="primary"
+              size="sm"
               onClick={handleExportAnki}
               disabled={!!actionLoading}
-              className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition active:scale-95 shadow-xs disabled:opacity-50 shrink-0 cursor-pointer"
+              leftIcon={<Download className="w-4 h-4" />}
+              className="shrink-0"
             >
-              <Download className="w-4 h-4" />
-              <span>{actionLoading === 'anki' ? 'Exporting...' : 'Download Anki (.tsv)'}</span>
-            </button>
+              {actionLoading === 'anki' ? 'Exporting...' : 'Download Anki (.tsv)'}
+            </Button>
           </div>
 
           {/* Scope Selector Filter Pills */}
@@ -1472,88 +1493,38 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <span className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider font-semibold">
               Deck Scope:
             </span>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('weak_items')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'weak_items'
-                  ? 'bg-rose-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              🔥 Weak Items (အားနည်းချက်များ)
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('n2')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'n2'
-                  ? 'bg-indigo-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              N2 Level
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('n3')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'n3'
-                  ? 'bg-indigo-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              N3 Level
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('n4')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'n4'
-                  ? 'bg-indigo-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              N4 Level
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('n5')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'n5'
-                  ? 'bg-indigo-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              N5 Level
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('all')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'all'
-                  ? 'bg-indigo-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              All Saved ({diag?.tables.srsCards ?? 0})
-            </button>
-            <button
-              type="button"
-              onClick={() => setAnkiScope('mined')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium ${
-                ankiScope === 'mined'
-                  ? 'bg-indigo-600 text-white font-bold shadow-xs'
-                  : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-              }`}
-            >
-              Mined Only
-            </button>
+            {[
+              { id: 'weak_items' as const, label: '🔥 Weak Items (အားနည်းချက်များ)', isRose: true },
+              { id: 'n2' as const, label: 'N2 Level', isRose: false },
+              { id: 'n3' as const, label: 'N3 Level', isRose: false },
+              { id: 'n4' as const, label: 'N4 Level', isRose: false },
+              { id: 'n5' as const, label: 'N5 Level', isRose: false },
+              { id: 'all' as const, label: `All Saved (${diag?.tables.srsCards ?? 0})`, isRose: false },
+              { id: 'mined' as const, label: 'Mined Only', isRose: false },
+            ].map((scopeItem) => {
+              const active = ankiScope === scopeItem.id;
+              return (
+                <button
+                  key={scopeItem.id}
+                  type="button"
+                  onClick={() => setAnkiScope(scopeItem.id)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active
+                      ? scopeItem.isRose
+                        ? 'bg-rose-600 text-white font-bold shadow-xs'
+                        : 'bg-indigo-600 text-white font-bold shadow-xs'
+                      : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
+                  }`}
+                >
+                  {scopeItem.label}
+                </button>
+              );
+            })}
           </div>
-        </div>
-      </div>
+        </PaperCard>
+      </PaperCard>
 
-      {/* 📲 PWA Installation & Share Guide Hub in Burmese */}
+      {/* PWA Installation & Share Guide Hub in Burmese */}
       <PWAInstallGuideCard
         isInstalled={isInstalled}
         deferredPrompt={deferredPrompt}
@@ -1561,20 +1532,15 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       />
 
       {/* Danger Zone: Reset App / New Game */}
-      <div className="bg-card border border-rose-200 rounded-2xl p-5 space-y-4 shadow-sm">
-        <div className="flex items-center space-x-2.5">
-          <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
-          <div>
-            <h2 className="text-base font-semibold text-rose-700">
-              Danger Zone · အန္တရာယ်ဇုန် (Reset Application)
-            </h2>
-            <p className="text-[11px] text-muted-foreground">
-              လေ့ကျင့်ထားသော တိုးတက်မှုများ၊ စာမေးပွဲရလဒ်များနှင့် ဆက်တင်အားလုံးကို အပြီးတိုင် ဖျက်ပစ်ပြီး ပထမနေ့အတိုင်း အသစ်ပြန်စတင်ပါမည်
-            </p>
-          </div>
-        </div>
+      <PaperCard variant="danger" accent="rose" className="space-y-4">
+        <SectionHeader
+          title="Danger Zone · အန္တရာယ်ဇုန် (Reset Application)"
+          titleAs="h2"
+          subtitle="လေ့ကျင့်ထားသော တိုးတက်မှုများ၊ စာမေးပွဲရလဒ်များနှင့် ဆက်တင်အားလုံးကို အပြီးတိုင် ဖျက်ပစ်ပြီး ပထမနေ့အတိုင်း အသစ်ပြန်စတင်ပါမည်"
+          icon={<AlertTriangle className="w-5 h-5 text-[var(--tone-rose-fg)]" />}
+        />
 
-        <div className="p-4 rounded-xl bg-rose-50/60 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-xs font-bold text-foreground block">
               Reset App Progress (New Game)
@@ -1584,91 +1550,83 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
+          <Button
+            variant="danger"
+            size="sm"
             onClick={() => setIsResetModalOpen(true)}
-            className="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-semibold text-xs rounded-xl flex items-center justify-center space-x-2 transition shadow-xs shrink-0 cursor-pointer"
+            leftIcon={<Trash2 className="w-4 h-4" />}
+            className="shrink-0"
           >
-            <Trash2 className="w-4 h-4" />
-            <span>Reset App Progress (New Game)</span>
-          </button>
+            Reset App Progress (New Game)
+          </Button>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Strict Confirmation Modal for Reset Application / New Game */}
-      {isResetModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="bg-card border border-border rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
-            <div className="flex items-start space-x-3.5">
-              <div className="w-10 h-10 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-5 h-5 text-rose-600 animate-pulse" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-bold text-foreground">
-                  Are you sure you want to completely wipe all learning progress and start from zero?
-                </h3>
-                <p className="text-xs text-rose-700 font-medium">
-                  This action cannot be undone. (ဤလုပ်ဆောင်ချက်ကို ပြန်လည်ပြင်ဆင်၍ မရနိုင်ပါ။)
-                </p>
-              </div>
-            </div>
+      <ModalShell
+        isOpen={isResetModalOpen}
+        onClose={() => !isResetting && setIsResetModalOpen(false)}
+        size="md"
+        title="Are you sure you want to completely wipe all learning progress and start from zero?"
+        subtitle="This action cannot be undone. (ဤလုပ်ဆောင်ချက်ကို ပြန်လည်ပြင်ဆင်၍ မရနိုင်ပါ။)"
+        icon={<AlertTriangle className="w-5 h-5 text-[var(--tone-rose-fg)]" />}
+        footer={
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isResetting}
+              onClick={() => setIsResetModalOpen(false)}
+            >
+              <span className="font-myanmar">မဖျက်တော့ပါ (Cancel)</span>
+            </Button>
 
-            <div className="p-3.5 rounded-xl bg-muted/50 border border-border space-y-2 text-xs text-foreground">
-              <span className="text-[11px] font-semibold text-muted-foreground block uppercase tracking-wider">
-                အောက်ပါ အချက်အလက်များ အားလုံး အပြီးတိုင် ပျက်ပြယ်သွားပါမည်:
-              </span>
-              <ul className="space-y-1.5 text-[11px] text-muted-foreground">
-                <li className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  <span>All SRS Flashcards &amp; Repetition Intervals (SRS ကတ်များ)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  <span>Grammar Cram, Star Scramble &amp; Choukai Drills (လေ့ကျင့်ခန်းမှတ်တမ်းများ)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  <span>Official Mock Exam Scores &amp; Readiness Tests (စာမေးပွဲရလဒ်များ)</span>
-                </li>
-                <li className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  <span>Custom Keyboard Shortcuts &amp; Preferences (စိတ်ကြိုက်ဆက်တင်များ)</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                disabled={isResetting}
-                onClick={() => setIsResetModalOpen(false)}
-                className="px-4 py-2 rounded-xl bg-card hover:bg-muted text-foreground border border-border text-xs font-medium transition cursor-pointer shadow-xs disabled:opacity-50"
-              >
-                မဖျက်တော့ပါ (Cancel)
-              </button>
-
-              <button
-                type="button"
-                disabled={isResetting}
-                onClick={handleConfirmReset}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs font-semibold flex items-center justify-center space-x-1.5 transition shadow-sm disabled:opacity-50 cursor-pointer"
-              >
-                {isResetting ? (
-                  <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    <span>အချက်အလက်များ ရှင်းလင်းနေပါသည်...</span>
-                  </>
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={isResetting}
+              onClick={handleConfirmReset}
+              leftIcon={
+                isResetting ? (
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <>
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>ဟုတ်ကဲ့၊ အကုန်ဖျက်ပြီး အသစ်ပြန်စမည် (Wipe &amp; Restart)</span>
-                  </>
-                )}
-              </button>
-            </div>
+                  <Trash2 className="w-3.5 h-3.5" />
+                )
+              }
+            >
+              <span className="font-myanmar">
+                {isResetting
+                  ? 'အချက်အလက်များ ရှင်းလင်းနေပါသည်...'
+                  : 'ဟုတ်ကဲ့၊ အကုန်ဖျက်ပြီး အသစ်ပြန်စမည် (Wipe & Restart)'}
+              </span>
+            </Button>
           </div>
+        }
+      >
+        <div className="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border space-y-2 text-xs text-foreground">
+          <span className="text-[11px] font-semibold text-muted-foreground block uppercase tracking-wider font-myanmar">
+            အောက်ပါ အချက်အလက်များ အားလုံး အပြီးတိုင် ပျက်ပြယ်သွားပါမည်:
+          </span>
+          <ul className="space-y-1.5 text-[11px] text-muted-foreground font-myanmar leading-relaxed">
+            <li className="flex items-center space-x-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-destructive shrink-0" />
+              <span>All SRS Flashcards &amp; Repetition Intervals (SRS ကတ်များ)</span>
+            </li>
+            <li className="flex items-center space-x-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-destructive shrink-0" />
+              <span>Grammar Cram, Star Scramble &amp; Choukai Drills (လေ့ကျင့်ခန်းမှတ်တမ်းများ)</span>
+            </li>
+            <li className="flex items-center space-x-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-destructive shrink-0" />
+              <span>Official Mock Exam Scores &amp; Readiness Tests (စာမေးပွဲရလဒ်များ)</span>
+            </li>
+            <li className="flex items-center space-x-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-destructive shrink-0" />
+              <span>Custom Keyboard Shortcuts &amp; Preferences (စိတ်ကြိုက်ဆက်တင်များ)</span>
+            </li>
+          </ul>
         </div>
-      )}
+      </ModalShell>
 
       {/* Storage Diagnostics Modal */}
       <StorageDiagnosticsModal
@@ -1679,6 +1637,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           fetchDiagnostics();
         }}
       />
-    </div>
+    </PageContainer>
   );
 };
