@@ -15,6 +15,8 @@ import {
   Zap,
   Mic,
   Library,
+  Languages,
+  Sparkles,
 } from 'lucide-react';
 import {
   UserProfile,
@@ -35,6 +37,7 @@ import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import { ProgressRing } from '../components/ui/ProgressBar';
 
 interface HomeScreenProps {
   profile: UserProfile;
@@ -686,131 +689,230 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* =========================================================================
           SPECIALIZED MASTERY WORKBENCHES: Decks, Mock Exam, Shadowing & Quarantine
           ========================================================================= */}
-      <section aria-label="Specialized Mastery Workbenches" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Level Decks (単語帳) */}
-        <PaperCard
-          interactive
-          variant="default"
-          radius="2xl"
-          padding="md"
-          accent="amber"
-          onClick={() => onNavigate('level-bulk-study')}
-          className="flex items-center justify-between gap-4 cursor-pointer group"
-        >
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-amber-700 dark:text-amber-400 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
-              <Library className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-sm font-bold text-foreground group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors">
-                  Level Decks
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[10px] font-mono border border-amber-200 dark:border-amber-800">
-                  単語帳
-                </span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-0.5 font-sans leading-relaxed">
-                Comprehensive N5–N2 bulk vocabulary decks with instant search and audio.
-              </p>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-foreground transition shrink-0" />
-        </PaperCard>
+      {(() => {
+        const activeLevelStats = levelStats[activeLesson.level];
+        const levelCompletionPct = Math.min(
+          100,
+          Math.round(((activeLevelStats?.completedLessons || 0) / Math.max(1, totalInLevel)) * 100)
+        );
+        const masteryPct = masteryRecord ? Math.round((masteryRecord.scores?.overall || 0) * 100) : 0;
+        const ghostRecoveryPct =
+          leechCardsCount === 0 ? 100 : Math.max(0, 100 - Math.min(100, leechCardsCount * 10));
 
-        {/* JLPT Timed Mock Exam Simulator */}
-        <PaperCard
-          interactive
-          variant="default"
-          radius="2xl"
-          padding="md"
-          accent="emerald"
-          onClick={() => onNavigate('mock-exam')}
-          className="flex items-center justify-between gap-4 cursor-pointer group"
-        >
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
-              <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-sm font-bold text-foreground group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
-                  JLPT Mock Exam
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-[10px] font-mono border border-emerald-200 dark:border-emerald-800">
-                  模擬試験
-                </span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-0.5 font-sans leading-relaxed">
-                Official N5–N2 timed simulations with 180-scale scoring and auto-quarantine.
-              </p>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-foreground transition shrink-0" />
-        </PaperCard>
+        const toneIconWell: Record<'amber' | 'emerald' | 'sky' | 'rose' | 'indigo', string> = {
+          amber: 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)]',
+          emerald: 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border border-[var(--tone-emerald-border)]',
+          sky: 'bg-[var(--tone-sky-bg)] text-[var(--tone-sky-fg)] border border-[var(--tone-sky-border)]',
+          rose: 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border border-[var(--tone-rose-border)]',
+          indigo: 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)]',
+        };
 
-        {/* Shadowing Practice Workbench */}
-        <PaperCard
-          interactive
-          variant="default"
-          radius="2xl"
-          padding="md"
-          accent="sky"
-          onClick={() => onNavigate('shadowing')}
-          className="flex items-center justify-between gap-4 cursor-pointer group"
-        >
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-sky-700 dark:text-sky-400 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
-              <Mic className="w-5 h-5 text-sky-600 dark:text-sky-400" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-sm font-bold text-foreground group-hover:text-sky-800 dark:group-hover:text-sky-300 transition-colors">
-                  Shadowing Audio Workbench
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 text-[10px] font-mono border border-sky-200 dark:border-sky-800">
-                  発音練習
-                </span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-0.5 font-sans leading-relaxed">
-                Native Japanese TTS looping, pitch accent visualization, and speaker dialogue pacing.
-              </p>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-foreground transition shrink-0" />
-        </PaperCard>
+        const quickLaunchWorkbenches = [
+          {
+            id: 'level-bulk-study',
+            title: 'Level Decks',
+            tagJa: '単語帳',
+            description:
+              'Comprehensive N5–N2 bulk vocabulary decks with instant search and audio.',
+            tone: 'amber' as const,
+            percent: levelCompletionPct,
+            badgeLabel: dueSrsCount > 0 ? `${dueSrsCount} due` : `${levelCompletionPct}%`,
+            pulseDot: dueSrsCount > 0,
+            icon: <Library className="w-5 h-5" />,
+            onClick: () => onNavigate('level-bulk-study'),
+          },
+          {
+            id: 'mock-exam',
+            title: 'JLPT Mock Exam',
+            tagJa: '模擬試験',
+            description:
+              'Official N5–N2 timed simulations with 180-scale scoring and auto-quarantine.',
+            tone: 'emerald' as const,
+            percent: masteryPct,
+            badgeLabel: masteryPct > 0 ? `${masteryPct}%` : activeLesson.level,
+            pulseDot: false,
+            icon: <Award className="w-5 h-5" />,
+            onClick: () => onNavigate('mock-exam'),
+          },
+          {
+            id: 'shadowing',
+            title: 'Shadowing Audio Workbench',
+            tagJa: '発音練習',
+            description:
+              'Native Japanese TTS looping, pitch accent visualization, and speaker dialogue pacing.',
+            tone: 'sky' as const,
+            percent: progressPercent,
+            badgeLabel: `${activeLesson.level} D${activeLesson.number}`,
+            pulseDot: false,
+            icon: <Mic className="w-5 h-5" />,
+            onClick: () => onNavigate('shadowing'),
+          },
+          {
+            id: 'quarantine',
+            title: 'Ghost Card Quarantine',
+            tagJa: '鬼カード',
+            description:
+              'High-lapse leeches quarantined with 3-in-a-row recovery drills and stability boosts.',
+            tone: 'rose' as const,
+            percent: ghostRecoveryPct,
+            badgeLabel: `${leechCardsCount} due`,
+            pulseDot: leechCardsCount > 0,
+            icon: <Flame className="w-5 h-5" />,
+            onClick: () => onNavigate('quarantine'),
+          },
+        ];
 
-        {/* Ghost Cards Quarantine */}
-        <PaperCard
-          interactive
-          variant="default"
-          radius="2xl"
-          padding="md"
-          accent="rose"
-          onClick={() => onNavigate('quarantine')}
-          className="flex items-center justify-between gap-4 cursor-pointer group"
-        >
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-center justify-center text-rose-700 dark:text-rose-400 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
-              <Flame className="w-5 h-5 text-rose-600 dark:text-rose-400" />
+        const compactSubjects = [
+          {
+            id: 'curriculum',
+            label: 'Curriculum',
+            subLabel: 'カリキュラム',
+            tone: 'indigo' as const,
+            icon: <BookOpen className="w-5 h-5" />,
+            onClick: () => onNavigate('curriculum'),
+          },
+          {
+            id: 'kana',
+            label: 'Kana',
+            subLabel: '仮名',
+            tone: 'sky' as const,
+            icon: <Languages className="w-5 h-5" />,
+            onClick: () => onNavigate('kana'),
+          },
+          {
+            id: 'srs',
+            label: 'FSRS Review',
+            subLabel: dueSrsCount > 0 ? `${dueSrsCount} due` : '復習',
+            tone: 'emerald' as const,
+            icon: <Zap className="w-5 h-5" />,
+            onClick: onOpenSrs,
+          },
+          {
+            id: 'tests',
+            label: 'Tests',
+            subLabel: 'テスト',
+            tone: 'amber' as const,
+            icon: <ShieldCheck className="w-5 h-5" />,
+            onClick: onOpenTests,
+          },
+          {
+            id: 'ai-tutor',
+            label: 'AI Tutor',
+            subLabel: 'AI 先生',
+            tone: 'indigo' as const,
+            icon: <Sparkles className="w-5 h-5" />,
+            onClick: () => onNavigate('ai-tutor'),
+          },
+          {
+            id: 'progress',
+            label: 'Progress',
+            subLabel: '進捗',
+            tone: 'rose' as const,
+            icon: <TrendingUp className="w-5 h-5" />,
+            onClick: () => onNavigate('progress'),
+          },
+        ];
+
+        return (
+          <section aria-label="Specialized Mastery Workbenches" className="space-y-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              {quickLaunchWorkbenches.map((tile) => (
+                <PaperCard
+                  key={tile.id}
+                  interactive
+                  variant="default"
+                  radius="2xl"
+                  padding="md"
+                  accent={tile.tone}
+                  role="button"
+                  tabIndex={0}
+                  onClick={tile.onClick}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      tile.onClick();
+                    }
+                  }}
+                  className="flex flex-col items-center text-center justify-between gap-3 cursor-pointer group"
+                >
+                  {/* Top Row: Japanese tag & Top-Right Due-Count StatusBadge Pill */}
+                  <div className="w-full flex items-center justify-between gap-1.5">
+                    <span className="px-2 py-0.5 rounded-full bg-[var(--surface-subtle)] text-muted-foreground text-[10px] font-mono border border-border">
+                      {tile.tagJa}
+                    </span>
+                    <StatusBadge tone={tile.tone} size="xs" dot={tile.pulseDot} className="font-mono">
+                      {tile.badgeLabel}
+                    </StatusBadge>
+                  </div>
+
+                  {/* Centered ProgressRing with Module Icon */}
+                  <div className="py-1">
+                    <ProgressRing percent={tile.percent} size={64} strokeWidth={5} tone={tile.tone}>
+                      <div
+                        className={`w-11 h-11 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs ${toneIconWell[tile.tone]}`}
+                      >
+                        {tile.icon}
+                      </div>
+                    </ProgressRing>
+                  </div>
+
+                  {/* Module Title & Concise Copy */}
+                  <div className="space-y-1">
+                    <span className="text-sm font-bold text-foreground block leading-snug">
+                      {tile.title}
+                    </span>
+                    <p className="text-[11px] sm:text-xs text-muted-foreground font-sans leading-relaxed line-clamp-2">
+                      {tile.description}
+                    </p>
+                  </div>
+                </PaperCard>
+              ))}
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-sm font-bold text-foreground group-hover:text-rose-800 dark:group-hover:text-rose-300 transition-colors">
-                  Ghost Card Quarantine
+
+            {/* Compact Subject Icon Grid */}
+            <PaperCard variant="default" radius="2xl" padding="md" className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-mono">
+                  Study Subjects &amp; Practice Hubs
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 text-[10px] font-mono border border-rose-200 dark:border-rose-900/50">
-                  鬼カード
-                </span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('my-learning')}
+                  className="text-xs font-semibold text-[var(--tone-indigo-fg)] hover:underline cursor-pointer flex items-center gap-1"
+                >
+                  <span>My Learning</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
               </div>
-              <p className="text-xs text-muted-foreground mt-0.5 font-sans leading-relaxed">
-                High-lapse leeches quarantined with 3-in-a-row recovery drills and stability boosts.
-              </p>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-foreground transition shrink-0" />
-        </PaperCard>
-      </section>
+
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+                {compactSubjects.map((subj) => (
+                  <button
+                    key={subj.id}
+                    type="button"
+                    onClick={subj.onClick}
+                    className="group flex flex-col items-center text-center gap-2 p-2.5 rounded-2xl bg-[var(--surface-subtle)] border border-border hover:border-[var(--border-strong)] hover:bg-card transition cursor-pointer"
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs ${toneIconWell[subj.tone]}`}
+                    >
+                      {subj.icon}
+                    </div>
+                    <div className="space-y-0.5 min-w-0 w-full">
+                      <span className="text-xs font-semibold text-foreground block truncate">
+                        {subj.label}
+                      </span>
+                      <span className="text-[10px] font-mono text-muted-foreground block truncate">
+                        {subj.subLabel}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </PaperCard>
+          </section>
+        );
+      })()}
 
       {/* Adaptive Shift Notice (if active) */}
       {Boolean(dailyPlan.weakSkills?.[0]) && (
