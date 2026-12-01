@@ -41,6 +41,13 @@ import { SkillRadarChart, SkillScoreData } from '../components/SkillRadarChart';
 import { JLPTSectionalScoringCard } from '../components/JLPTSectionalScoringCard';
 import { JLPTLevel } from '../../domain/assessment/jlpt-scoring-engine';
 import { UserProfile, QuestionSkill, RemediationPlan, CramDrillRecord } from '../../domain/models/types';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { MetricCard } from '../components/ui/MetricCard';
+import { StatusBadge } from '../components/ui/StatusBadge';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
+import { Button } from '../components/ui/Button';
 
 export interface TestAnalyticsScreenProps {
   profile: UserProfile;
@@ -281,17 +288,22 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
   const WeakestIcon = SKILL_ICONS[weaknessReport.weakestSkill] || AlertTriangle;
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-28">
+    <PageContainer size="standard" className="pb-28">
       {/* Toast Alert Message */}
       {actionMessage && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 rounded-xl text-xs flex items-center justify-between shadow-xs animate-in fade-in duration-200">
+        <div
+          role="status"
+          className="bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] px-4 py-2.5 rounded-xl text-xs flex items-center justify-between shadow-2xs animate-in fade-in duration-200"
+        >
           <div className="flex items-center space-x-2">
-            <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle className="w-4 h-4 shrink-0" />
             <span>{actionMessage}</span>
           </div>
           <button
+            type="button"
             onClick={() => setActionMessage(null)}
-            className="text-emerald-600 hover:text-emerald-900 text-xs ml-3 cursor-pointer"
+            aria-label="Dismiss notification"
+            className="text-[var(--tone-emerald-fg)] hover:opacity-75 text-xs ml-3 cursor-pointer"
           >
             ✕
           </button>
@@ -299,109 +311,90 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
+      <SectionHeader
+        eyebrow={
           <div className="flex items-center space-x-2">
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold uppercase">
+            <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
               {profile.level} Assessment OS
-            </span>
+            </StatusBadge>
             <span className="text-xs text-muted-foreground">•</span>
             <span className="text-xs text-muted-foreground font-medium">JLPT Skill Competency</span>
           </div>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight mt-1 flex items-center space-x-2">
-            <span>Test Analytics &amp; Skill Radar</span>
-          </h1>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Holistic aggregation across Vocab, Kanji, Grammar, Reading, and Listening connected directly to targeted drills.
-          </p>
-        </div>
-
-        <div className="flex items-center space-x-2">
-          {onLaunchDrill && (
-            <button
-              onClick={() => onLaunchDrill(weaknessReport.weakestSkill)}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition active:scale-95 flex items-center space-x-1.5 cursor-pointer"
+        }
+        title="Test Analytics & Skill Radar"
+        titleAs="h1"
+        subtitle="Holistic aggregation across Vocab, Kanji, Grammar, Reading, and Listening connected directly to targeted drills."
+        actions={
+          <div className="flex items-center flex-wrap gap-2">
+            {onLaunchDrill && (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => onLaunchDrill(weaknessReport.weakestSkill)}
+                leftIcon={<Zap className="w-3.5 h-3.5" />}
+              >
+                Launch Weak-Point Drill
+              </Button>
+            )}
+            {onNavigateToTests && (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onNavigateToTests}
+                leftIcon={<Award className="w-3.5 h-3.5 text-muted-foreground" />}
+              >
+                Tests &amp; Blueprints
+              </Button>
+            )}
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={loadAnalytics}
+              title="Refresh analytics data"
+              aria-label="Refresh analytics data"
+              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
             >
-              <Zap className="w-4 h-4" />
-              <span>Launch Weak-Point Drill</span>
-            </button>
-          )}
-          {onNavigateToTests && (
-            <button
-              onClick={onNavigateToTests}
-              className="px-3 py-2 rounded-xl bg-card border border-border hover:bg-muted/50 text-foreground text-xs font-medium transition flex items-center space-x-1.5 shadow-2xs cursor-pointer"
-            >
-              <Award className="w-4 h-4 text-muted-foreground" />
-              <span>Tests &amp; Blueprints</span>
-            </button>
-          )}
-          <button
-            onClick={loadAnalytics}
-            title="Refresh analytics data"
-            className="p-2 rounded-xl bg-card border border-border hover:bg-muted/50 text-foreground transition shadow-2xs cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
+              Refresh
+            </Button>
+          </div>
+        }
+        divider
+      />
 
-      {/* Top 4 KPI Metrics Cards with Paper Styling */}
+      {/* Top 4 KPI Metrics Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="bg-card border border-border rounded-2xl p-4.5 space-y-1 relative overflow-hidden group shadow-sm">
-          <div className="absolute top-0 left-0 right-0 h-0.5 bg-rose-500" />
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold font-mono">Average Score</span>
-            <TrendingUp className="w-3.5 h-3.5 text-rose-600" />
-          </div>
-          <div className="text-2xl font-bold font-mono text-foreground">
-            {data.averageScorePct}%
-          </div>
-          <p className="text-[10px] text-muted-foreground">
-            {data.totalTests > 0 ? `Across ${data.totalTests} tests taken` : 'No formal tests logged yet'}
-          </p>
-        </div>
-
-        <div className="bg-card border border-border rounded-2xl p-4.5 space-y-1 relative overflow-hidden shadow-sm">
-          <div className="absolute top-0 left-0 right-0 h-0.5 bg-emerald-500" />
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold font-mono">Pass / Fail Rate</span>
-            <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-          </div>
-          <div className="text-2xl font-bold font-mono text-emerald-700">
-            {data.passRatePct}%
-          </div>
-          <p className="text-[10px] text-muted-foreground">
-            {data.passCount} passed • {data.failCount} failed
-          </p>
-        </div>
-
-        <div className="bg-card border border-border rounded-2xl p-4.5 space-y-1 relative overflow-hidden shadow-sm">
-          <div className="absolute top-0 left-0 right-0 h-0.5 bg-indigo-500" />
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold font-mono">Total Tests</span>
-            <Award className="w-3.5 h-3.5 text-indigo-600" />
-          </div>
-          <div className="text-2xl font-bold font-mono text-indigo-700">
-            {data.totalTests}
-          </div>
-          <p className="text-[10px] text-muted-foreground">
-            Weekly &amp; Level simulations
-          </p>
-        </div>
-
-        <div className="bg-card border border-border rounded-2xl p-4.5 space-y-1 relative overflow-hidden shadow-sm">
-          <div className="absolute top-0 left-0 right-0 h-0.5 bg-amber-500" />
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-muted-foreground uppercase font-semibold font-mono">Leech Quarantine</span>
-            <Bug className="w-3.5 h-3.5 text-amber-600" />
-          </div>
-          <div className="text-2xl font-bold font-mono text-amber-800">
-            {weaknessReport.totalLeechCount}
-          </div>
-          <p className="text-[10px] text-muted-foreground">
-            High-lapse stubborn items
-          </p>
-        </div>
+        <MetricCard
+          label="Average Score"
+          value={`${data.averageScorePct}%`}
+          hint={data.totalTests > 0 ? `Across ${data.totalTests} tests taken` : 'No formal tests logged yet'}
+          icon={<TrendingUp className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" />}
+          tone="rose"
+          accentTop
+        />
+        <MetricCard
+          label="Pass / Fail Rate"
+          value={`${data.passRatePct}%`}
+          hint={`${data.passCount} passed • ${data.failCount} failed`}
+          icon={<CheckCircle className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />}
+          tone="emerald"
+          accentTop
+        />
+        <MetricCard
+          label="Total Tests"
+          value={data.totalTests}
+          hint="Weekly & Level simulations"
+          icon={<Award className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />}
+          tone="indigo"
+          accentTop
+        />
+        <MetricCard
+          label="Leech Quarantine"
+          value={weaknessReport.totalLeechCount}
+          hint="High-lapse stubborn items"
+          icon={<Bug className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />}
+          tone="amber"
+          accentTop
+        />
       </div>
 
       {/* Official JLPT 180-Point Scaled Scoring & Sectional Cutoffs */}
@@ -412,25 +405,30 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
       />
 
       {/* HIGHLIGHTED HERO CARD: Launch Weak-Point Drill Engine */}
-      <div className="relative overflow-hidden rounded-2xl bg-card border border-border p-6 shadow-sm">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <PaperCard accent="rose" padding="lg">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center space-x-2">
-              <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold uppercase tracking-wider font-mono">
-                <Flame className="w-3.5 h-3.5 text-rose-600 animate-pulse" />
-                <span>Weak-Point Drill &amp; Remediation Engine</span>
-              </span>
-              <span className="text-xs text-amber-800 font-mono font-medium">
+            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+              <StatusBadge
+                tone="rose"
+                size="sm"
+                icon={<Flame className="w-3.5 h-3.5" />}
+                uppercase
+                className="font-mono font-semibold"
+              >
+                Weak-Point Drill &amp; Remediation Engine
+              </StatusBadge>
+              <span className="text-xs text-[var(--tone-amber-fg)] font-mono font-medium">
                 Lowest Radar Axis: {weaknessReport.weakestSkillLabel}
               </span>
             </div>
 
-            <div className="flex items-baseline space-x-3">
+            <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
               <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center space-x-2.5">
-                <WeakestIcon className="w-6 h-6 text-rose-600" />
+                <WeakestIcon className="w-6 h-6 text-[var(--tone-rose-fg)]" />
                 <span>Bridge Your {weaknessReport.weakestSkillLabel} Gap</span>
               </h2>
-              <span className="text-sm font-mono font-bold text-rose-700">
+              <span className="text-sm font-mono font-bold text-[var(--tone-rose-fg)] tabular-nums">
                 {weaknessReport.weakestSkillScore}% / Req {weaknessReport.targetThresholdPct}%
               </span>
             </div>
@@ -441,21 +439,20 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
             {/* Gap indicator gauge */}
             <div className="space-y-1.5 pt-1">
-              <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
+              <div className="flex justify-between text-[11px] text-muted-foreground font-mono flex-wrap gap-2">
                 <span>Current Mastery: {weaknessReport.weakestSkillScore}%</span>
-                <span className="text-amber-800 font-semibold">
+                <span className="text-[var(--tone-amber-fg)] font-semibold">
                   Deficit: -{weaknessReport.deficitPct}% below threshold
                 </span>
                 <span>Target: {weaknessReport.targetThresholdPct}%</span>
               </div>
-              <div className="relative w-full bg-muted rounded-full h-2.5 overflow-hidden border border-border">
-                {/* Target marker */}
+              <div className="relative w-full bg-[var(--surface-subtle)] rounded-full h-2.5 overflow-hidden border border-border">
                 <div
-                  className="absolute top-0 bottom-0 w-1 bg-amber-500 z-10"
+                  className="absolute top-0 bottom-0 w-1 bg-warning z-10"
                   style={{ left: `${weaknessReport.targetThresholdPct}%` }}
                 />
                 <div
-                  className="h-full rounded-full bg-indigo-600 transition-all duration-700"
+                  className="h-full rounded-full bg-primary transition-all duration-700"
                   style={{ width: `${Math.max(5, weaknessReport.weakestSkillScore)}%` }}
                 />
               </div>
@@ -464,74 +461,61 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
-            <button
+            <Button
+              variant="primary"
+              size="lg"
               onClick={() => onLaunchDrill && onLaunchDrill(weaknessReport.weakestSkill)}
-              className="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs tracking-wide shadow-xs transition active:scale-95 flex items-center justify-center space-x-2 cursor-pointer group"
+              leftIcon={<Zap className="w-4 h-4" />}
             >
-              <Zap className="w-4 h-4 text-amber-200 group-hover:scale-110 transition-transform" />
-              <span>Launch Weak-Point Drill (1-Click)</span>
-            </button>
+              Launch Weak-Point Drill (1-Click)
+            </Button>
 
             {weaknessReport.totalLeechCount > 0 ? (
-              <button
+              <Button
+                variant="tint-amber"
+                size="sm"
                 onClick={() => onLaunchDrill && onLaunchDrill('mixed_leeches')}
-                className="px-5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition active:scale-95 flex items-center justify-center space-x-2 cursor-pointer"
+                leftIcon={<Bug className="w-4 h-4" />}
               >
-                <Bug className="w-4 h-4 text-amber-600" />
-                <span>Drill Stubborn Leeches ({weaknessReport.totalLeechCount})</span>
-              </button>
+                Drill Stubborn Leeches ({weaknessReport.totalLeechCount})
+              </Button>
             ) : (
-              <button
+              <Button
+                variant="subtle"
+                size="sm"
                 onClick={handleSeedLeeches}
-                className="px-4 py-2 rounded-xl bg-muted/50 border border-border hover:bg-muted text-muted-foreground hover:text-foreground text-[11px] font-medium transition flex items-center justify-center space-x-1.5 cursor-pointer"
+                leftIcon={<ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />}
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Simulate Quarantine Items</span>
-              </button>
+                Simulate Quarantine Items
+              </Button>
             )}
           </div>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Main Analysis Section: Radar Chart & Skill Balance */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left Column: Visual Radar Chart Card */}
-        <div className="lg:col-span-7 bg-card border border-border rounded-3xl p-6 sm:p-7 space-y-5 shadow-sm relative">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-4">
-            <div>
-              <h2 className="text-base font-bold text-foreground flex items-center space-x-2">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
-                <span>JLPT Skill Competency Radar</span>
-              </h2>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Multi-axis visualization showing strengths and gaps across all 5 JLPT core areas.
-              </p>
-            </div>
-
-            {/* Toggle between Radar and Bar view */}
-            <div className="flex items-center space-x-1 bg-muted p-1 rounded-lg border border-border">
-              <button
-                onClick={() => setSelectedViewTab('radar')}
-                className={`px-2.5 py-1 text-xs rounded-md font-medium transition cursor-pointer ${
-                  selectedViewTab === 'radar'
-                    ? 'bg-card text-indigo-700 font-semibold shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Radar Pentagram
-              </button>
-              <button
-                onClick={() => setSelectedViewTab('bars')}
-                className={`px-2.5 py-1 text-xs rounded-md font-medium transition cursor-pointer ${
-                  selectedViewTab === 'bars'
-                    ? 'bg-card text-indigo-700 font-semibold shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                Progress Bars
-              </button>
-            </div>
-          </div>
+        <PaperCard radius="3xl" padding="lg" className="lg:col-span-7 space-y-5">
+          <SectionHeader
+            title="JLPT Skill Competency Radar"
+            titleAs="h2"
+            subtitle="Multi-axis visualization showing strengths and gaps across all 5 JLPT core areas."
+            icon={<Sparkles className="w-4 h-4 text-primary" />}
+            actions={
+              <SegmentedControl
+                ariaLabel="Toggle radar vs progress bars"
+                size="sm"
+                options={[
+                  { value: 'radar' as const, label: 'Radar Pentagram' },
+                  { value: 'bars' as const, label: 'Progress Bars' },
+                ]}
+                value={selectedViewTab}
+                onChange={setSelectedViewTab}
+              />
+            }
+            divider
+          />
 
           {selectedViewTab === 'radar' ? (
             <div className="py-2 flex justify-center">
@@ -539,13 +523,13 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
             </div>
           ) : (
             /* Progress Comparison Bars View */
-            <div className="space-y-4 py-2">
+            <div className="space-y-3.5 py-2">
               {data.skills.map((item) => {
                 const Icon = SKILL_ICONS[item.skill];
                 const isPassing = item.scorePct >= item.thresholdPct;
                 return (
-                  <div key={item.skill} className="space-y-1.5 bg-muted/50 p-3 rounded-xl border border-border">
-                    <div className="flex items-center justify-between text-xs">
+                  <PaperCard key={item.skill} variant="subtle" padding="sm" className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs flex-wrap gap-2">
                       <div className="flex items-center space-x-2">
                         <Icon className="w-4 h-4 text-muted-foreground" />
                         <span className="font-semibold text-foreground">{item.label}</span>
@@ -554,36 +538,30 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <span className={`font-mono font-bold ${isPassing ? 'text-emerald-700' : 'text-rose-700'}`}>
+                        <span className={`font-mono font-bold tabular-nums ${isPassing ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-rose-fg)]'}`}>
                           {item.scorePct}%
                         </span>
                         <span className="text-[10px] text-muted-foreground font-mono">/ Req {item.thresholdPct}%</span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
-                          isPassing ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
-                        }`}>
+                        <StatusBadge tone={isPassing ? 'emerald' : 'rose'} size="xs">
                           {isPassing ? 'Cleared' : 'Below Target'}
-                        </span>
+                        </StatusBadge>
                       </div>
                     </div>
 
-                    <div className="relative w-full bg-muted rounded-full h-3 overflow-hidden">
-                      {/* Target line indicator */}
+                    <div className="relative w-full bg-card border border-border rounded-full h-3 overflow-hidden">
                       <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-indigo-600 z-10"
+                        className="absolute top-0 bottom-0 w-0.5 bg-primary z-10"
                         style={{ left: `${item.thresholdPct}%` }}
                         title={`Target threshold: ${item.thresholdPct}%`}
                       />
-                      {/* Actual user progress bar */}
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          isPassing
-                            ? 'bg-emerald-600'
-                            : 'bg-rose-600'
+                          isPassing ? 'bg-success' : 'bg-destructive'
                         }`}
                         style={{ width: `${item.scorePct}%` }}
                       />
                     </div>
-                  </div>
+                  </PaperCard>
                 );
               })}
             </div>
@@ -591,8 +569,8 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
           {/* Quick Strength & Weakness Callouts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <div className="bg-muted/50 p-3 rounded-xl border border-border flex items-start space-x-3">
-              <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5 text-emerald-700">
+            <div className="bg-[var(--surface-subtle)] p-3 rounded-xl border border-border flex items-start space-x-3">
+              <div className="w-7 h-7 rounded-lg bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] flex items-center justify-center shrink-0 mt-0.5 text-[var(--tone-emerald-fg)]">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
               <div>
@@ -606,13 +584,13 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
               </div>
             </div>
 
-            <div className="bg-muted/50 p-3 rounded-xl border border-border flex items-start space-x-3">
-              <div className="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0 mt-0.5 text-rose-700">
+            <div className="bg-[var(--surface-subtle)] p-3 rounded-xl border border-border flex items-start space-x-3">
+              <div className="w-7 h-7 rounded-lg bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] flex items-center justify-center shrink-0 mt-0.5 text-[var(--tone-rose-fg)]">
                 <ArrowDownRight className="w-4 h-4" />
               </div>
               <div>
                 <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Key Growth Opportunity</span>
-                <span className="text-xs font-bold text-rose-700">
+                <span className="text-xs font-bold text-[var(--tone-rose-fg)]">
                   {data.weakestSkill ? `${data.weakestSkill.label} (${data.weakestSkill.scorePct}%)` : 'Not determined yet'}
                 </span>
                 <p className="text-[10px] text-muted-foreground mt-0.5">
@@ -621,15 +599,15 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </PaperCard>
 
         {/* Right Column: Historical Test Trends & Summary List */}
         <div className="lg:col-span-5 space-y-4">
           {/* Trend Bar Chart */}
-          <div className="bg-card border border-border rounded-2xl p-5 space-y-4 shadow-sm">
+          <PaperCard className="space-y-4">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center space-x-2">
-                <TrendingUp className="w-4 h-4 text-indigo-600" />
+                <TrendingUp className="w-4 h-4 text-primary" />
                 <h3 className="text-sm font-bold text-foreground">Score Improvement Trends</h3>
               </div>
               <span className="text-[10px] font-mono text-muted-foreground">Latest 10 Attempts</span>
@@ -637,20 +615,16 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
             {data.recentTrends.length > 0 ? (
               <div className="space-y-3">
-                <div className="h-36 flex items-end justify-between space-x-1.5 pt-4 pb-2 px-1 bg-muted/50 rounded-xl border border-border">
+                <div className="h-36 flex items-end justify-between space-x-1.5 pt-4 pb-2 px-1 bg-[var(--surface-subtle)] rounded-xl border border-border">
                   {data.recentTrends.map((attempt, idx) => (
                     <div key={attempt.id || idx} className="flex-1 flex flex-col items-center group relative h-full justify-end">
-                      {/* Tooltip on hover */}
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-card text-foreground border border-border px-2 py-0.5 rounded text-[10px] font-mono pointer-events-none whitespace-nowrap z-20 shadow-md">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-popover text-popover-foreground border border-border px-2 py-0.5 rounded text-[10px] font-mono pointer-events-none whitespace-nowrap z-20 shadow-md">
                         {attempt.type.toUpperCase()}: {attempt.score}% ({attempt.passed ? 'Pass' : 'Fail'})
                       </div>
 
-                      {/* Bar */}
                       <div
                         className={`w-full max-w-[20px] rounded-t-sm transition-all duration-300 ${
-                          attempt.passed
-                            ? 'bg-emerald-600 group-hover:bg-emerald-500'
-                            : 'bg-rose-600 group-hover:bg-rose-500'
+                          attempt.passed ? 'bg-success' : 'bg-destructive'
                         }`}
                         style={{ height: `${Math.max(8, attempt.score)}%` }}
                       />
@@ -667,26 +641,23 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="text-center py-8 space-y-3 bg-muted/50 rounded-xl border border-dashed border-border">
+              <PaperCard variant="outline" className="text-center py-8 space-y-3">
                 <Award className="w-8 h-8 text-muted-foreground mx-auto" />
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto">
                   No assessment tests recorded yet. Complete your first weekly or level test to populate trend metrics.
                 </p>
-                <button
-                  onClick={handleSeedDemoSample}
-                  className="px-3 py-1.5 rounded-lg bg-card border border-border hover:bg-muted/50 text-foreground text-xs font-medium transition cursor-pointer shadow-2xs"
-                >
+                <Button variant="secondary" size="xs" onClick={handleSeedDemoSample}>
                   Generate Initial Baseline Sample
-                </button>
-              </div>
+                </Button>
+              </PaperCard>
             )}
-          </div>
+          </PaperCard>
 
           {/* Recent Assessment Log List */}
-          <div className="bg-card border border-border rounded-2xl p-5 space-y-3 shadow-sm">
+          <PaperCard className="space-y-3">
             <h3 className="text-sm font-bold text-foreground flex items-center justify-between">
               <span>Assessment History</span>
-              <span className="text-[10px] text-muted-foreground font-normal">
+              <span className="text-[10px] text-muted-foreground font-normal font-mono">
                 {data.recentAssessmentList.length} recorded
               </span>
             </h3>
@@ -696,7 +667,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                 {data.recentAssessmentList.map((test) => (
                   <div
                     key={test.id}
-                    className="p-2.5 rounded-xl bg-muted/50 border border-border flex items-center justify-between text-xs hover:border-border transition"
+                    className="p-2.5 rounded-xl bg-[var(--surface-subtle)] border border-border flex items-center justify-between text-xs"
                   >
                     <div className="space-y-0.5">
                       <div className="flex items-center space-x-1.5">
@@ -713,14 +684,14 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                     </div>
 
                     <div className="flex items-center space-x-2">
-                      <span className="text-sm font-mono font-bold text-foreground">
+                      <span className="text-sm font-mono font-bold text-foreground tabular-nums">
                         {test.score}%
                       </span>
                       <span
-                        className={`p-1 rounded-md ${
+                        className={`p-1 rounded-md border ${
                           test.passed
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-rose-50 text-rose-700 border border-rose-200'
+                            ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border-[var(--tone-emerald-border)]'
+                            : 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border-[var(--tone-rose-border)]'
                         }`}
                       >
                         {test.passed ? (
@@ -738,62 +709,53 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                 Assessments taken from the Tests screen will automatically register in this log.
               </p>
             )}
-          </div>
+          </PaperCard>
         </div>
       </div>
 
       {/* REMEDIATION HISTORY & WEAKNESS DRILLS HUB */}
-      <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+      <PaperCard padding="lg" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-mono font-bold uppercase tracking-wide flex items-center space-x-1">
-                <History className="w-3 h-3 text-rose-600" />
-                <span>Targeted Recovery Log</span>
-              </span>
+              <StatusBadge tone="rose" size="xs" icon={<History className="w-3 h-3" />} uppercase className="font-mono font-bold">
+                Targeted Recovery Log
+              </StatusBadge>
               <span className="text-xs text-muted-foreground">•</span>
               <span className="text-xs text-muted-foreground font-mono">
                 {cramDrills.length + remediations.length} total sessions
               </span>
             </div>
-            <h3 className="text-lg font-bold text-foreground flex items-center space-x-2">
-              <span>Remediation History &amp; Weakness Drills (အားနည်းချက် ပြန်လည်လေ့ကျင့်မှု မှတ်တမ်းများ)</span>
+            <h3 className="text-lg font-bold text-foreground font-myanmar leading-relaxed">
+              Remediation History &amp; Weakness Drills (အားနည်းချက် ပြန်လည်လေ့ကျင့်မှု မှတ်တမ်းများ)
             </h3>
             <p className="text-xs text-muted-foreground">
               Audit past targeted drills and automated remediation plans to monitor retention recovery. Retake past drills anytime to solidify mastery.
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
-            {/* Filter tabs */}
-            <div className="flex items-center space-x-1 bg-muted p-1 rounded-lg border border-border">
-              {(['all', 'cram', 'remediation'] as const).map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setDrillHistoryFilter(tab)}
-                  className={`px-2.5 py-1 text-xs rounded-md font-medium transition cursor-pointer capitalize ${
-                    drillHistoryFilter === tab
-                      ? 'bg-card text-indigo-700 font-semibold shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {tab === 'all'
-                    ? `အားလုံး (${cramDrills.length + remediations.length})`
-                    : tab === 'cram'
-                    ? `Cram Drills (${cramDrills.length})`
-                    : `Remediations (${remediations.length})`}
-                </button>
-              ))}
-            </div>
+          <div className="flex items-center flex-wrap gap-2">
+            <SegmentedControl
+              ariaLabel="Filter drill history"
+              size="sm"
+              options={[
+                { value: 'all' as const, label: `အားလုံး (${cramDrills.length + remediations.length})` },
+                { value: 'cram' as const, label: `Cram Drills (${cramDrills.length})` },
+                { value: 'remediation' as const, label: `Remediations (${remediations.length})` },
+              ]}
+              value={drillHistoryFilter}
+              onChange={setDrillHistoryFilter}
+            />
 
             {onLaunchDrill && (
-              <button
+              <Button
+                variant="primary"
+                size="xs"
                 onClick={() => onLaunchDrill('mixed_leeches')}
-                className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-xs active:scale-95 cursor-pointer"
+                leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Launch New Drill (အသစ် လေ့ကျင့်မည်)</span>
-              </button>
+                <span className="font-myanmar">Launch New Drill (အသစ် လေ့ကျင့်မည်)</span>
+              </Button>
             )}
           </div>
         </div>
@@ -807,25 +769,26 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
           if (!hasRecords) {
             return (
-              <div className="text-center py-8 space-y-3 bg-muted/50 rounded-xl border border-dashed border-border">
+              <PaperCard variant="outline" className="text-center py-8 space-y-3">
                 <RotateCcw className="w-8 h-8 text-muted-foreground mx-auto" />
                 <div className="space-y-1">
                   <p className="text-xs text-foreground font-medium">
                     No past remediation or cram drill records found yet.
                   </p>
-                  <p className="text-[11px] text-muted-foreground font-burmese">
+                  <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
                     ယခင် ပြန်လည်လေ့ကျင့်ထားသော မှတ်တမ်း မရှိသေးပါ။ အထူးလေ့ကျင့်ခန်း ပြီးမြောက်ပါက ဤနေရာတွင် မှတ်တမ်းတင်ပါမည်။
                   </p>
                 </div>
                 {onLaunchDrill && (
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="xs"
                     onClick={() => onLaunchDrill('mixed_leeches')}
-                    className="px-3.5 py-1.5 rounded-lg bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium transition cursor-pointer shadow-2xs"
                   >
-                    Launch Weakness Drill (အားနည်းချက် စတင်လေ့ကျင့်မည်)
-                  </button>
+                    <span className="font-myanmar">Launch Weakness Drill (အားနည်းချက် စတင်လေ့ကျင့်မည်)</span>
+                  </Button>
                 )}
-              </div>
+              </PaperCard>
             );
           }
 
@@ -840,22 +803,22 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                   return (
                     <div
                       key={drill.id || `cram_${idx}`}
-                      className="p-3 rounded-xl bg-muted/50 border border-border hover:border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition"
+                      className="p-3 rounded-xl bg-[var(--surface-subtle)] border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
-                        <div className="flex items-center space-x-2">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 uppercase">
+                        <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                          <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                             Cram Drill
-                          </span>
-                          <span className="text-xs font-bold text-foreground">
+                          </StatusBadge>
+                          <span className="text-xs font-bold text-foreground font-myanmar">
                             {catInfo.name} ({catInfo.burmese})
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-card border border-border text-muted-foreground">
+                          <StatusBadge tone="neutral" size="xs" className="font-mono">
                             {drill.level || 'N2'}
-                          </span>
+                          </StatusBadge>
                         </div>
                         <div className="flex items-center space-x-2 text-[11px] text-muted-foreground">
-                          <span className="font-burmese text-foreground">{formatBurmeseDate(dateStr)}</span>
+                          <span className="font-myanmar text-foreground">{formatBurmeseDate(dateStr)}</span>
                           <span className="text-muted-foreground font-mono">({new Date(dateStr).toLocaleDateString()})</span>
                           {drill.durationSeconds > 0 && (
                             <>
@@ -871,28 +834,23 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
                       <div className="flex items-center space-x-3 self-end sm:self-center">
                         <div className="text-right">
-                          <div className="text-xs font-mono font-bold text-foreground">
+                          <div className="text-xs font-mono font-bold text-foreground tabular-nums">
                             {`${drill.correctAnswers} / ${drill.totalQuestions}`}
                           </div>
-                          <span
-                            className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold ${
-                              isSuccess
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-rose-50 text-rose-700 border border-rose-200'
-                            }`}
-                          >
+                          <StatusBadge tone={isSuccess ? 'emerald' : 'rose'} size="xs" className="font-mono font-semibold">
                             {`${Math.round((drill.accuracy ?? 0) * 100)}% Clear`}
-                          </span>
+                          </StatusBadge>
                         </div>
 
                         {onLaunchDrill && (
-                          <button
+                          <Button
+                            variant="secondary"
+                            size="xs"
                             onClick={() => onLaunchDrill(mapCategoryToSkill(drill.category))}
-                            className="px-3 py-1.5 rounded-lg bg-card hover:bg-muted/50 border border-border hover:border-indigo-300 text-foreground hover:text-indigo-700 text-xs font-medium transition flex items-center space-x-1.5 cursor-pointer shadow-2xs active:scale-95"
+                            leftIcon={<RotateCcw className="w-3.5 h-3.5 text-primary" />}
                           >
-                            <RotateCcw className="w-3.5 h-3.5 text-indigo-600" />
-                            <span>Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
-                          </button>
+                            <span className="font-myanmar">Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
+                          </Button>
                         )}
                       </div>
                     </div>
@@ -912,14 +870,14 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                   return (
                     <div
                       key={rem.id || `rem_${idx}`}
-                      className="p-3 rounded-xl bg-muted/50 border border-border hover:border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition"
+                      className="p-3 rounded-xl bg-[var(--surface-subtle)] border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
-                        <div className="flex items-center space-x-2">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200 uppercase">
+                        <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                          <StatusBadge tone="amber" size="xs" uppercase className="font-mono font-semibold">
                             Remediation Plan
-                          </span>
-                          <span className="text-xs font-bold text-foreground">
+                          </StatusBadge>
+                          <span className="text-xs font-bold text-foreground font-myanmar">
                             {catInfo.name} ({catInfo.burmese})
                           </span>
                           <span className="text-[10px] font-mono text-muted-foreground">
@@ -927,35 +885,30 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center space-x-2 text-[11px] text-muted-foreground">
-                          <span className="font-burmese text-foreground">{formatBurmeseDate(dateStr)}</span>
+                          <span className="font-myanmar text-foreground">{formatBurmeseDate(dateStr)}</span>
                           <span className="text-muted-foreground font-mono">({new Date(dateStr).toLocaleDateString()})</span>
                         </div>
                       </div>
 
                       <div className="flex items-center space-x-3 self-end sm:self-center">
                         <div className="text-right">
-                          <div className="text-xs font-mono font-bold text-foreground">
+                          <div className="text-xs font-mono font-bold text-foreground tabular-nums">
                             {`${correctCount} / ${exercisesCount || 1}`}
                           </div>
-                          <span
-                            className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold ${
-                              isCompleted
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200'
-                            }`}
-                          >
+                          <StatusBadge tone={isCompleted ? 'emerald' : 'amber'} size="xs" className="font-mono font-semibold">
                             {isCompleted ? 'ပြီးစီး (Completed)' : 'လုပ်ဆောင်ဆဲ (Pending)'}
-                          </span>
+                          </StatusBadge>
                         </div>
 
                         {onLaunchDrill && (
-                          <button
+                          <Button
+                            variant="secondary"
+                            size="xs"
                             onClick={() => onLaunchDrill(mapCategoryToSkill(targetCat))}
-                            className="px-3 py-1.5 rounded-lg bg-card hover:bg-muted/50 border border-border hover:border-indigo-300 text-foreground hover:text-indigo-700 text-xs font-medium transition flex items-center space-x-1.5 cursor-pointer shadow-2xs active:scale-95"
+                            leftIcon={<RotateCcw className="w-3.5 h-3.5 text-primary" />}
                           >
-                            <RotateCcw className="w-3.5 h-3.5 text-indigo-600" />
-                            <span>Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
-                          </button>
+                            <span className="font-myanmar">Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
+                          </Button>
                         )}
                       </div>
                     </div>
@@ -964,56 +917,52 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
             </div>
           );
         })()}
-      </div>
+      </PaperCard>
 
       {/* LEECH QUARANTINE SECTION: Stubborn Items & Error Counts */}
-      <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+      <PaperCard padding="lg" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wide flex items-center space-x-1">
-                <Bug className="w-3 h-3 text-amber-600" />
-                <span>Active Isolation Zone</span>
-              </span>
+              <StatusBadge tone="amber" size="xs" icon={<Bug className="w-3 h-3" />} uppercase className="font-mono font-bold">
+                Active Isolation Zone
+              </StatusBadge>
               <span className="text-xs text-muted-foreground">•</span>
               <span className="text-xs text-muted-foreground font-mono">
                 {weaknessReport.totalLeechCount} quarantined items
               </span>
             </div>
-            <h3 className="text-lg font-bold text-foreground flex items-center space-x-2">
-              <span>Leech Quarantine &amp; Stubborn Items</span>
+            <h3 className="text-lg font-bold text-foreground">
+              Leech Quarantine &amp; Stubborn Items
             </h3>
             <p className="text-xs text-muted-foreground">
               Items with high lapse counts or persistent retrieval friction. Practice them in isolated sessions to break interference patterns.
             </p>
           </div>
 
-          <div className="flex items-center space-x-2">
-            {/* Filter buttons */}
-            <div className="flex items-center space-x-1 bg-muted p-1 rounded-lg border border-border">
-              {(['all', 'vocab', 'kanji', 'grammar'] as const).map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setQuarantineFilter(cat)}
-                  className={`px-2.5 py-1 text-xs rounded-md font-medium transition cursor-pointer capitalize ${
-                    quarantineFilter === cat
-                      ? 'bg-card text-amber-800 font-semibold shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+          <div className="flex items-center flex-wrap gap-2">
+            <SegmentedControl
+              ariaLabel="Filter quarantined items by skill type"
+              size="sm"
+              options={[
+                { value: 'all' as const, label: 'All' },
+                { value: 'vocab' as const, label: 'Vocab' },
+                { value: 'kanji' as const, label: 'Kanji' },
+                { value: 'grammar' as const, label: 'Grammar' },
+              ]}
+              value={quarantineFilter}
+              onChange={setQuarantineFilter}
+            />
 
             {weaknessReport.totalLeechCount > 0 && onLaunchDrill && (
-              <button
+              <Button
+                variant="urgent"
+                size="xs"
                 onClick={() => onLaunchDrill('mixed_leeches')}
-                className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-xs cursor-pointer"
+                leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Drill All ({weaknessReport.totalLeechCount})</span>
-              </button>
+                Drill All ({weaknessReport.totalLeechCount})
+              </Button>
             )}
           </div>
         </div>
@@ -1022,33 +971,34 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
         {filteredLeeches.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
             {filteredLeeches.map((item) => (
-              <div
+              <PaperCard
                 key={item.cardId}
-                className="bg-muted/50 border border-border hover:border-amber-300 rounded-xl p-4 space-y-3 transition group"
+                variant="subtle"
+                padding="sm"
+                className="space-y-3 hover:border-[var(--tone-amber-border)] transition"
               >
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <div className="space-y-0.5">
                     <div className="flex items-center space-x-2">
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-card border border-border text-muted-foreground uppercase">
+                      <StatusBadge tone="neutral" size="xs" uppercase className="font-mono">
                         {item.itemType}
-                      </span>
+                      </StatusBadge>
                       <span className="text-[10px] font-mono text-muted-foreground">{item.lessonId}</span>
                     </div>
                     <h4 className="text-lg font-bold font-japanese text-foreground tracking-wide mt-1">
                       {item.prompt}
                     </h4>
                     {item.reading && item.reading !== item.prompt && (
-                      <p className="text-xs text-rose-700 font-japanese font-medium">
+                      <p className="text-xs text-[var(--tone-rose-fg)] font-japanese font-medium">
                         「{item.reading}」
                       </p>
                     )}
                   </div>
 
-                  <div className="text-right space-y-1">
-                    <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-mono font-bold">
-                      <AlertTriangle className="w-3 h-3 text-rose-600" />
-                      <span>{item.lapses} Lapses</span>
-                    </span>
+                  <div className="text-right space-y-1 shrink-0">
+                    <StatusBadge tone="rose" size="xs" icon={<AlertTriangle className="w-3 h-3" />} className="font-mono font-bold">
+                      {item.lapses} Lapses
+                    </StatusBadge>
                     <div className="text-[10px] font-mono text-muted-foreground">
                       {item.errorCount} fails / {item.reviewCount || item.lapses} reviews
                     </div>
@@ -1057,7 +1007,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
                 <div className="p-2.5 rounded-lg bg-card border border-border text-xs text-foreground space-y-1">
                   <div className="text-muted-foreground text-[11px]">
-                    <strong>Meaning:</strong> {item.meaning}
+                    <strong className="text-foreground">Meaning:</strong> {item.meaning}
                   </div>
                   {item.exampleSentence && (
                     <div className="text-[11px] text-muted-foreground font-japanese italic truncate">
@@ -1066,61 +1016,61 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                   )}
                 </div>
 
-                {/* Card Item Action Buttons */}
                 <div className="flex items-center justify-between pt-1 text-xs">
                   <button
+                    type="button"
                     onClick={() => onLaunchDrill && onLaunchDrill('mixed_leeches')}
-                    className="text-amber-700 hover:text-amber-800 font-medium flex items-center space-x-1 transition cursor-pointer"
+                    className="text-[var(--tone-amber-fg)] hover:underline font-medium flex items-center space-x-1 transition cursor-pointer"
                   >
                     <span>Practice in Isolation</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
 
-                  <button
+                  <Button
+                    variant="tint-emerald"
+                    size="xs"
                     onClick={() => handleRehabilitate(item.cardId)}
                     disabled={rehabilitatingId === item.cardId}
-                    className="px-2.5 py-1 rounded bg-card hover:bg-muted/50 border border-border hover:border-emerald-500 text-muted-foreground hover:text-emerald-700 text-[11px] font-medium transition flex items-center space-x-1 disabled:opacity-50 cursor-pointer shadow-2xs"
+                    leftIcon={
+                      rehabilitatingId === item.cardId ? (
+                        <RotateCcw className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Check className="w-3 h-3" />
+                      )
+                    }
                   >
-                    {rehabilitatingId === item.cardId ? (
-                      <RotateCcw className="w-3 h-3 animate-spin" />
-                    ) : (
-                      <Check className="w-3 h-3" />
-                    )}
-                    <span>Rehabilitate</span>
-                  </button>
+                    Rehabilitate
+                  </Button>
                 </div>
-              </div>
+              </PaperCard>
             ))}
           </div>
         ) : (
-          <div className="text-center py-10 space-y-3 bg-muted/50 rounded-xl border border-dashed border-border">
-            <ShieldCheck className="w-10 h-10 text-emerald-600 mx-auto" />
+          <PaperCard variant="outline" className="text-center py-10 space-y-3">
+            <ShieldCheck className="w-10 h-10 text-[var(--tone-emerald-fg)] mx-auto" />
             <div className="space-y-1">
               <h4 className="text-sm font-semibold text-foreground">Quarantine Zone Clear!</h4>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                 No stubborn leech items currently detected with excessive failure lapses. As you review SRS cards, persistent errors will automatically isolate here.
               </p>
             </div>
-            <button
-              onClick={handleSeedLeeches}
-              className="px-3.5 py-1.5 rounded-lg bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium transition cursor-pointer shadow-2xs"
-            >
+            <Button variant="secondary" size="xs" onClick={handleSeedLeeches}>
               Populate Diagnostic Leeches for Testing
-            </button>
-          </div>
+            </Button>
+          </PaperCard>
         )}
-      </div>
+      </PaperCard>
 
       {/* Conjunctive Scoring Explainer Banner */}
-      <div className="bg-muted/50 border border-border rounded-2xl p-4 flex items-start space-x-3 text-xs text-foreground">
-        <Shield className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
+      <PaperCard variant="subtle" padding="sm" className="flex items-start space-x-3 text-xs text-foreground">
+        <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
         <div className="space-y-1">
           <strong className="block text-foreground">Conjunctive Scoring Rule:</strong>
-          <span className="text-muted-foreground">
+          <span className="text-muted-foreground leading-relaxed">
             In JLPT assessments, high performance in one skill (e.g., Vocabulary at 98%) does not compensate for a failing sub-score in another (e.g., Listening below 80%). The radar polygon highlights where balance is achieved across all 5 areas.
           </span>
         </div>
-      </div>
-    </div>
+      </PaperCard>
+    </PageContainer>
   );
 };
