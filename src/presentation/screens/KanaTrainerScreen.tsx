@@ -1,12 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, Award, Check, X, RotateCcw, Clock, Layers, Sparkles, Filter, Zap } from 'lucide-react';
+import { Volume2, Check, X, Layers, Zap } from 'lucide-react';
 import { KANA_DATASET, KanaEngine, RawKanaDef } from '../../domain/kana/kana-engine';
-import { KanaRecord, SRSCard } from '../../domain/models/types';
+import { KanaRecord } from '../../domain/models/types';
 import { db } from '../../data/db/dexie-db';
 import { SystemClock } from '../../domain/common/clock';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
 import { fisherYatesShuffle } from '../../domain/assessment/shuffler';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { StatusBadge } from '../components/ui/StatusBadge';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
+import { Button } from '../components/ui/Button';
+import { ProgressBar } from '../components/ui/ProgressBar';
 
 interface KanaTrainerScreenProps {
   onBack: () => void;
@@ -230,53 +237,56 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-28">
+    <PageContainer size="standard" className="pb-28">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <button onClick={onBack} className="text-xs text-muted-foreground hover:text-foreground transition mb-1 block">
-            ← Back to Dashboard
-          </button>
-          <h1 className="text-2xl font-bold text-foreground tracking-tight">Kana Mastery Trainer</h1>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Gojūon, Dakuten, Handakuten, and Yōon combinations for Hiragana and Katakana.
-          </p>
-        </div>
+      <div className="space-y-2 border-b border-border pb-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="text-xs text-muted-foreground hover:text-foreground transition cursor-pointer inline-flex items-center gap-1"
+        >
+          ← Back to Dashboard
+        </button>
 
-        {/* Script & Mode Switchers */}
-        <div className="flex items-center space-x-2">
-          <div className="bg-muted border border-border rounded-xl p-1 flex">
-            <button
-              onClick={() => handleSwitchScript('hiragana')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                selectedScript === 'hiragana' ? 'bg-indigo-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Hiragana (ひらがな)
-            </button>
-            <button
-              onClick={() => handleSwitchScript('katakana')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                selectedScript === 'katakana' ? 'bg-indigo-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Katakana (カタカナ)
-            </button>
-          </div>
-        </div>
+        <SectionHeader
+          title="Kana Mastery Trainer"
+          titleAs="h1"
+          subtitle="Gojūon, Dakuten, Handakuten, and Yōon combinations for Hiragana and Katakana."
+          actions={
+            <div className="flex items-center flex-wrap gap-2">
+              {stats.total > 0 && (
+                <StatusBadge tone="emerald" size="sm" className="font-mono">
+                  {stats.mastered}/{stats.total} Mastered
+                </StatusBadge>
+              )}
+              <SegmentedControl
+                ariaLabel="Select Kana script"
+                variant="primary"
+                size="sm"
+                options={[
+                  { value: 'hiragana' as const, label: 'Hiragana (ひらがな)' },
+                  { value: 'katakana' as const, label: 'Katakana (カタカナ)' },
+                ]}
+                value={selectedScript}
+                onChange={handleSwitchScript}
+              />
+            </div>
+          }
+        />
       </div>
 
       {/* Progress & Category Filter */}
-      <div className="bg-card border border-border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <PaperCard padding="sm" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {(['basic', 'dakuten', 'combo', 'all'] as const).map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => handleSwitchCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition capitalize ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 selectedCategory === cat
-                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent'
+                  ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)] border-transparent'
               }`}
             >
               {cat === 'basic' ? 'Basic Gojūon (46)' : cat === 'dakuten' ? 'Dakuten / Handakuten' : cat === 'combo' ? 'Combos (Yōon)' : 'All Characters'}
@@ -284,58 +294,64 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
           ))}
         </div>
 
-        <div className="flex items-center space-x-3">
-          {/* Auto advance toggle */}
-          <button
+        <div className="flex items-center flex-wrap gap-2">
+          <Button
+            variant={autoAdvance ? 'tint-amber' : 'subtle'}
+            size="xs"
             onClick={() => setAutoAdvance(!autoAdvance)}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border flex items-center space-x-1.5 transition ${
-              autoAdvance
-                ? 'bg-amber-50 border-amber-200 text-amber-800 shadow-xs'
-                : 'bg-muted border-border text-muted-foreground hover:text-foreground'
-            }`}
+            leftIcon={<Zap className="w-3.5 h-3.5" />}
             title="Auto-advance immediately to the next character after answering"
           >
-            <Zap className={`w-3.5 h-3.5 ${autoAdvance ? 'text-amber-600' : 'text-muted-foreground'}`} />
-            <span>Auto Advance {autoAdvance ? 'ON' : 'OFF'}</span>
-          </button>
+            Auto Advance {autoAdvance ? 'ON' : 'OFF'}
+          </Button>
 
-          <button
+          <Button
+            variant="secondary"
+            size="xs"
             onClick={() => setMode(mode === 'practice' ? 'chart' : 'practice')}
-            className="text-xs text-indigo-600 hover:text-indigo-700 font-semibold"
           >
             {mode === 'practice' ? 'View Kana Chart' : 'Switch to Practice'}
-          </button>
-          <button
+          </Button>
+
+          <Button
+            variant="primary"
+            size="xs"
             onClick={handleAddAllToSRS}
-            className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium flex items-center space-x-1 shadow-xs"
+            leftIcon={<Layers className="w-3.5 h-3.5" />}
           >
-            <Layers className="w-3.5 h-3.5" />
-            <span>Send to SRS</span>
-          </button>
+            Send to SRS
+          </Button>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Mode 1: Interactive Practice Card */}
       {mode === 'practice' && currentKana && (
-        <div className="bg-card border border-border rounded-2xl p-8 max-w-xl mx-auto text-center space-y-6 shadow-sm relative">
-          <div className="flex justify-between items-center text-xs text-muted-foreground font-mono">
-            <span>Character {currentIndex + 1} of {filteredKana.length}</span>
-            <div className="flex items-center space-x-2">
-              <span className="capitalize">{currentKana.category}</span>
-              <button
-                onClick={handleNext}
-                className="text-indigo-600 hover:text-indigo-700 font-sans font-medium hover:underline text-[11px]"
-              >
-                Skip →
-              </button>
+        <PaperCard accent="indigo" padding="lg" className="max-w-xl mx-auto text-center space-y-6">
+          <div className="space-y-2">
+            <div className="flex justify-between items-center text-xs text-muted-foreground font-mono">
+              <span className="tabular-nums">Character {currentIndex + 1} of {filteredKana.length}</span>
+              <div className="flex items-center space-x-2">
+                <StatusBadge tone="neutral" size="xs" uppercase className="font-mono">
+                  {currentKana.category}
+                </StatusBadge>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="text-primary hover:underline font-sans font-semibold text-xs cursor-pointer"
+                >
+                  Skip →
+                </button>
+              </div>
             </div>
+            <ProgressBar value={currentIndex + 1} max={filteredKana.length} size="xs" tone="indigo" />
           </div>
 
-          <div className="py-6 space-y-3">
+          <div className="py-4 space-y-4">
             <div className="text-7xl font-bold font-japanese text-foreground">{currentKana.char}</div>
 
             <div className="flex justify-center">
               <button
+                type="button"
                 onClick={() => {
                   if (isPlaying && currentPlayingText === currentKana.char) {
                     stop();
@@ -343,41 +359,43 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                     play(currentKana.char);
                   }
                 }}
-                className={`p-2.5 rounded-full transition ${
+                className={`p-3 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isPlaying && currentPlayingText === currentKana.char
-                    ? 'bg-indigo-600 text-white ring-4 ring-indigo-500/20 animate-pulse shadow-sm'
-                    : 'bg-muted hover:bg-muted text-foreground'
+                    ? 'bg-indigo-600 text-white ring-4 ring-ring/20 animate-pulse shadow-sm'
+                    : 'bg-[var(--surface-subtle)] border border-border hover:border-[var(--border-strong)] text-foreground'
                 }`}
                 title={isPlaying && currentPlayingText === currentKana.char ? 'Stop audio' : 'Play pronunciation'}
+                aria-label={isPlaying && currentPlayingText === currentKana.char ? 'Stop audio' : 'Play pronunciation'}
               >
                 <Volume2 className="w-5 h-5" />
               </button>
             </div>
           </div>
 
-          {/* Multiple choice selections */}
+          {/* 2x2 Tile Answer Grid */}
           <div className="grid grid-cols-2 gap-3">
             {options.map((opt, i) => {
               const isSelected = selectedOption === opt;
               const isCorrectAnswer = currentKana.romaji.includes(opt);
 
-              let buttonStyle = 'bg-card border-border text-foreground hover:bg-muted/50 hover:border-border shadow-xs';
+              let buttonStyle =
+                'bg-card border-border text-foreground hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] shadow-2xs';
               if (feedback) {
                 if (isSelected && feedback.isCorrect) {
-                  buttonStyle = 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold shadow-xs';
+                  buttonStyle = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold shadow-2xs';
                 } else if (isSelected && !feedback.isCorrect) {
-                  buttonStyle = 'bg-rose-50 border-rose-300 text-rose-900 shadow-xs';
+                  buttonStyle = 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] shadow-2xs';
                 } else if (!isSelected && isCorrectAnswer && !feedback.isCorrect) {
-                  // Show which choice was correct when learner got it wrong
-                  buttonStyle = 'bg-emerald-50 border-emerald-200 text-emerald-800';
+                  buttonStyle = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]';
                 } else {
-                  buttonStyle = 'bg-muted/50 border-border text-muted-foreground opacity-60';
+                  buttonStyle = 'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-60';
                 }
               }
 
               return (
                 <button
                   key={`${currentKana.char}_${opt}_${i}`}
+                  type="button"
                   onClick={() => {
                     if (!feedback) {
                       setSelectedOption(opt);
@@ -385,10 +403,10 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                     }
                   }}
                   disabled={Boolean(feedback)}
-                  className={`py-3.5 px-4 rounded-xl border text-sm font-semibold transition flex items-center justify-between cursor-pointer active:scale-98 ${buttonStyle}`}
+                  className={`py-3.5 px-4 rounded-xl border text-sm font-semibold transition flex items-center justify-between cursor-pointer active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${buttonStyle}`}
                 >
                   <span className="flex items-center">
-                    <span className="w-5 h-5 rounded-full bg-muted text-muted-foreground text-[10px] flex items-center justify-center mr-2 font-mono border border-border">
+                    <span className="w-5 h-5 rounded-full bg-[var(--surface-subtle)] text-muted-foreground text-[10px] flex items-center justify-center mr-2 font-mono border border-border">
                       {i + 1}
                     </span>
                     <span>{opt}</span>
@@ -396,9 +414,9 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                   {feedback && isSelected && (
                     <span>
                       {feedback.isCorrect ? (
-                        <Check className="w-4 h-4 text-emerald-600" />
+                        <Check className="w-4 h-4 text-[var(--tone-emerald-fg)]" />
                       ) : (
-                        <X className="w-4 h-4 text-rose-600" />
+                        <X className="w-4 h-4 text-[var(--tone-rose-fg)]" />
                       )}
                     </span>
                   )}
@@ -408,7 +426,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
           </div>
 
           {/* Direct typing alternative */}
-          <div className="pt-2">
+          <div className="pt-1">
             <input
               type="text"
               value={userTyped}
@@ -425,22 +443,22 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
               }}
               placeholder="Or type romaji / character and press Enter..."
               disabled={Boolean(feedback)}
-              className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-xs text-foreground text-center focus:outline-none focus:border-indigo-500 placeholder:text-muted-foreground shadow-xs"
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-4 py-2.5 text-xs text-foreground text-center focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 placeholder:text-muted-foreground shadow-2xs"
             />
           </div>
 
           {/* Feedback & manual Next button */}
           {feedback && (
             <div
-              className={`p-3.5 rounded-xl border text-xs flex items-center justify-between transition-all duration-300 ${
+              className={`p-3.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition-all duration-300 ${
                 feedback.isCorrect
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                  : 'bg-rose-50 border-rose-200 text-rose-800'
+                  ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                  : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
               }`}
             >
               <div className="flex items-center space-x-2">
-                {feedback.isCorrect ? <Check className="w-4 h-4 text-emerald-600" /> : <X className="w-4 h-4 text-rose-600" />}
-                <span className="font-medium">
+                {feedback.isCorrect ? <Check className="w-4 h-4 shrink-0" /> : <X className="w-4 h-4 shrink-0" />}
+                <span className="font-medium font-myanmar">
                   {feedback.isCorrect ? 'အဖြေမှန် (Correct!)' : `အဖြေမှန်: ${feedback.answer}`}
                 </span>
                 {autoAdvance && (
@@ -449,53 +467,56 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                   </span>
                 )}
               </div>
-              <button
-                onClick={handleNext}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-xs transition active:scale-95"
-              >
-                နောက်မေးခွန်းသို့ (Next) →
-              </button>
+              <Button variant="primary" size="xs" onClick={handleNext}>
+                <span className="font-myanmar">နောက်မေးခွန်းသို့ (Next) →</span>
+              </Button>
             </div>
           )}
-        </div>
+        </PaperCard>
       )}
 
       {/* Mode 2: Full Kana Grid Chart */}
       {mode === 'chart' && (
-        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-foreground mb-4 capitalize">
-            {selectedScript} Grid Table ({filteredKana.length} characters)
-          </h2>
+        <PaperCard padding="lg" className="space-y-4">
+          <SectionHeader
+            title={`${selectedScript} Grid Table (${filteredKana.length} characters)`}
+            titleAs="h2"
+            className="capitalize"
+          />
           <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5">
             {filteredKana.map((k) => {
               const rec = records[k.char];
               const isMastered = rec?.masteryState === 'mastered';
+              const isActiveAudio = isPlaying && currentPlayingText === k.char;
               return (
-                <div
+                <button
                   key={k.char}
+                  type="button"
                   onClick={() => {
-                    if (isPlaying && currentPlayingText === k.char) {
+                    if (isActiveAudio) {
                       stop();
                     } else {
                       play(k.char);
                     }
                   }}
-                  className={`p-2.5 rounded-xl border text-center cursor-pointer transition hover:scale-105 shadow-xs ${
-                    isPlaying && currentPlayingText === k.char
-                      ? 'bg-indigo-600 border-indigo-500 text-white ring-2 ring-indigo-400/50 scale-105'
+                  className={`p-2.5 rounded-xl border text-center cursor-pointer transition shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    isActiveAudio
+                      ? 'bg-indigo-600 border-transparent text-white ring-2 ring-ring/40'
                       : isMastered
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                      : 'bg-muted/50 border-border text-foreground hover:bg-muted hover:border-border'
+                      ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                      : 'bg-[var(--surface-subtle)] border-border text-foreground hover:bg-muted hover:border-[var(--border-strong)]'
                   }`}
                 >
                   <div className="text-xl font-bold font-japanese">{k.char}</div>
-                  <div className="text-[10px] text-muted-foreground font-mono">{k.romaji[0]}</div>
-                </div>
+                  <div className={`text-[10px] font-mono ${isActiveAudio ? 'text-white/90' : 'text-muted-foreground'}`}>
+                    {k.romaji[0]}
+                  </div>
+                </button>
               );
             })}
           </div>
-        </div>
+        </PaperCard>
       )}
-    </div>
+    </PageContainer>
   );
 };
