@@ -39,6 +39,10 @@ import { ChoukaiScenario } from '../../domain/assessment/choukai-catalog';
 import { ChoukaiAudioEngine, ChoukaiSpeed } from '../../domain/audio/choukai-audio-engine';
 import { QuestionSkill } from '../../domain/models/types';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { Button } from '../components/ui/Button';
+import { ModalShell } from '../components/ui/ModalShell';
+import { PaperCard } from '../components/ui/PaperCard';
+import { StatusBadge } from '../components/ui/StatusBadge';
 
 // Safe rendering helper for question prompts that might contain <u> or newlines
 function renderFormattedPrompt(prompt: string): React.ReactNode {
@@ -346,29 +350,31 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   }, [currentSectionQuestions, answers]);
 
   return (
-    <div className="min-h-screen bg-muted text-foreground flex flex-col font-sans select-none">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans select-none">
       {/* =========================================================================
           TOP FORMAL EXAM HEADER
          ========================================================================= */}
       <header className="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border px-4 py-2.5 shadow-sm flex items-center justify-between gap-2">
         {/* Left: Exam branding & Active Section Badge */}
         <div className="flex items-center space-x-3">
-          <button
+          <Button
+            variant="ghost"
+            size="xs"
             onClick={() => setShowExitConfirmModal(true)}
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
             title="Quit Mock Exam"
+            aria-label="Quit Mock Exam"
           >
             <ArrowLeft className="w-4 h-4" />
-          </button>
+          </Button>
 
           <div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider font-mono">
+            <div className="flex items-center space-x-2 flex-wrap">
+              <span className="text-xs font-bold text-[var(--tone-indigo-fg)] uppercase tracking-wider font-mono">
                 JLPT N2 HONBAN MOCK
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted border border-border text-foreground font-japanese font-semibold">
+              <StatusBadge tone="neutral" size="xs" className="font-japanese font-semibold">
                 {OFFICIAL_N2_SECTIONS[activeSection].titleJa}
-              </span>
+              </StatusBadge>
             </div>
             <p className="text-[11px] text-muted-foreground hidden sm:block">
               {activeSection === 'section_1'
@@ -384,10 +390,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
           <div
             className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl border font-mono ${
               sectionTimeRemaining <= 300
-                ? 'bg-rose-50 border-rose-300 text-rose-800 animate-pulse'
+                ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] animate-pulse'
                 : sectionTimeRemaining <= 900
-                ? 'bg-amber-50 border-amber-300 text-amber-800'
-                : 'bg-muted/50 border-border text-foreground'
+                ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
+                : 'bg-[var(--surface-subtle)] border-border text-foreground'
             }`}
           >
             <Clock className="w-3.5 h-3.5 text-muted-foreground" />
@@ -411,24 +417,23 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
         {/* Right: Actions (Navigator Drawer, Flag, Submit) */}
         <div className="flex items-center space-x-2">
           {/* Question Navigator Drawer Button */}
-          <button
+          <Button
+            variant={isNavigatorOpen ? 'tint-indigo' : 'secondary'}
+            size="xs"
             onClick={() => setIsNavigatorOpen(!isNavigatorOpen)}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-medium flex items-center space-x-1.5 transition cursor-pointer shadow-xs ${
-              isNavigatorOpen
-                ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                : 'bg-card border-border hover:bg-muted/50 text-foreground'
-            }`}
+            leftIcon={<FileText className="w-3.5 h-3.5" />}
           >
-            <FileText className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Nav Grid</span>
-            <span className="px-1.5 py-0.2 rounded bg-muted text-[10px] font-mono text-muted-foreground">
+            <span className="px-1.5 py-0.2 rounded bg-[var(--surface-subtle)] text-[10px] font-mono text-muted-foreground">
               {currentQuestionIndex + 1}/{currentSectionQuestions.length}
             </span>
-          </button>
+          </Button>
 
           {/* Section 1 -> Section 2 or Finish Button */}
           {activeSection === 'section_1' ? (
-            <button
+            <Button
+              variant="primary"
+              size="xs"
               onClick={() => {
                 if (sectionAnsweredCount < currentSectionQuestions.length) {
                   setShowSubmitConfirmModal(true);
@@ -436,19 +441,19 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                   handleSectionTransition();
                 }
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs flex items-center space-x-1 shadow-xs transition cursor-pointer"
+              rightIcon={<ChevronRight className="w-3.5 h-3.5" />}
             >
-              <span>Next: 聴解</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+              Next: 聴解
+            </Button>
           ) : (
-            <button
+            <Button
+              variant="primary"
+              size="xs"
               onClick={() => setShowSubmitConfirmModal(true)}
-              className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center space-x-1.5 shadow-sm transition cursor-pointer"
+              leftIcon={<Check className="w-3.5 h-3.5" />}
             >
-              <Check className="w-3.5 h-3.5" />
-              <span>Submit Exam</span>
-            </button>
+              Submit Exam
+            </Button>
           )}
         </div>
       </header>
@@ -459,25 +464,26 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
       {isNavigatorOpen && (
         <div className="bg-card border-b border-border p-4 shadow-md animate-in slide-in-from-top-2 duration-150">
           <div className="max-w-7xl mx-auto space-y-3">
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <div className="flex items-center space-x-4">
+            <div className="flex items-center justify-between text-xs text-muted-foreground flex-wrap gap-2">
+              <div className="flex items-center space-x-4 flex-wrap">
                 <span className="font-semibold text-foreground">
                   {OFFICIAL_N2_SECTIONS[activeSection].titleJa} • Questions
                 </span>
-                <span className="flex items-center space-x-1.5 text-emerald-700">
+                <span className="flex items-center space-x-1.5 text-[var(--tone-emerald-fg)]">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span>Answered: {sectionAnsweredCount}</span>
                 </span>
-                <span className="flex items-center space-x-1.5 text-amber-700">
-                  <Flag className="w-3 h-3 text-amber-600" />
+                <span className="flex items-center space-x-1.5 text-[var(--tone-amber-fg)]">
+                  <Flag className="w-3 h-3" />
                   <span>Flagged: {sectionFlaggedCount}</span>
                 </span>
                 <span className="flex items-center space-x-1.5 text-muted-foreground">
-                  <span className="w-2 h-2 rounded-full bg-muted" />
+                  <span className="w-2 h-2 rounded-full bg-stone-300 dark:bg-stone-700" />
                   <span>Remaining: {currentSectionQuestions.length - sectionAnsweredCount}</span>
                 </span>
               </div>
               <button
+                type="button"
                 onClick={() => setIsNavigatorOpen(false)}
                 className="text-muted-foreground hover:text-foreground text-xs cursor-pointer"
               >
@@ -496,21 +502,22 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                 return (
                   <button
                     key={qMeta.question.id}
+                    type="button"
                     onClick={() => {
                       goToQuestion(idx);
                       setIsNavigatorOpen(false);
                     }}
                     className={`relative h-8 rounded-lg text-xs font-mono font-medium flex items-center justify-center transition cursor-pointer ${
                       isCurrent
-                        ? 'ring-2 ring-indigo-500 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold shadow-xs'
+                        ? 'ring-2 ring-indigo-500 bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-bold shadow-xs'
                         : isAnswered
-                        ? 'bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-                        : 'bg-muted/50 border border-border text-muted-foreground hover:bg-muted'
+                        ? 'bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] hover:opacity-90'
+                        : 'bg-[var(--surface-subtle)] border border-border text-muted-foreground hover:bg-muted'
                     }`}
                   >
                     <span>{idx + 1}</span>
                     {isFlagged && (
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full border border-white" />
+                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full border border-card" />
                     )}
                   </button>
                 );
@@ -527,12 +534,12 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
         {activeQuestionMeta ? (
           <div className="space-y-4">
             {/* Mondai Instruction Banner */}
-            <div className="bg-card border border-border rounded-xl p-3.5 flex items-start justify-between gap-3 shadow-sm">
+            <PaperCard variant="default" padding="sm" radius="xl" className="flex items-start justify-between gap-3">
               <div className="space-y-0.5">
-                <div className="flex items-center space-x-2">
-                  <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold font-japanese">
+                <div className="flex items-center space-x-2 flex-wrap">
+                  <StatusBadge tone="indigo" size="xs" className="font-japanese font-bold">
                     {activeQuestionMeta.mondaiTitleJa}
-                  </span>
+                  </StatusBadge>
                   <span className="text-[11px] text-muted-foreground font-mono">
                     Question {currentQuestionIndex + 1} of {currentSectionQuestions.length} (Overall #
                     {activeQuestionMeta.index})
@@ -544,21 +551,19 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
               </div>
 
               {/* Flag for Review toggle */}
-              <button
+              <Button
+                variant={answers[activeQuestionMeta.question.id]?.isFlagged ? 'tint-amber' : 'secondary'}
+                size="xs"
                 onClick={handleToggleFlag}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-medium flex items-center space-x-1.5 transition cursor-pointer shrink-0 shadow-xs ${
-                  answers[activeQuestionMeta.question.id]?.isFlagged
-                    ? 'bg-amber-50 border-amber-300 text-amber-800 font-semibold'
-                    : 'bg-card border-border text-muted-foreground hover:bg-muted/50'
-                }`}
+                leftIcon={<Flag className="w-3.5 h-3.5" />}
                 title="Flag question for review later (Hotkey: F)"
+                className="shrink-0"
               >
-                <Flag className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">
                   {answers[activeQuestionMeta.question.id]?.isFlagged ? 'Flagged (見直す)' : 'Flag (後で見直す)'}
                 </span>
-              </button>
-            </div>
+              </Button>
+            </PaperCard>
 
             {/* -------------------------------------------------------------------
                 BRANCH 1: DOKKAI READING SPLIT-PANE (When question has dokkaiPassageId)
@@ -569,11 +574,11 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                 return (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     {/* Left Pane: Authentic Reading Editorial Passage */}
-                    <div className="lg:col-span-7 bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                    <PaperCard variant="default" padding="md" radius="2xl" className="lg:col-span-7 space-y-4">
                       {/* Passage Controls Header */}
                       <div className="flex items-center justify-between pb-3 border-b border-border">
                         <div className="flex items-center space-x-2">
-                          <BookOpen className="w-4 h-4 text-indigo-600" />
+                          <BookOpen className="w-4 h-4 text-[var(--tone-indigo-fg)]" />
                           <h3 className="text-sm font-bold text-foreground font-japanese">
                             {passage.titleJa || passage.title}
                           </h3>
@@ -582,21 +587,23 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         {/* Furigana & Claims highlighter toggles */}
                         <div className="flex items-center space-x-2 text-[11px]">
                           <button
+                            type="button"
                             onClick={() =>
                               setDokkaiFuriganaMode((m) =>
                                 m === 'off' ? 'adaptive' : m === 'adaptive' ? 'full' : 'off'
                               )
                             }
-                            className="px-2 py-1 rounded bg-muted text-foreground hover:text-foreground border border-border font-mono transition cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-[var(--surface-subtle)] text-foreground border border-border font-mono transition cursor-pointer"
                           >
                             Furigana: {dokkaiFuriganaMode.toUpperCase()}
                           </button>
                           <button
+                            type="button"
                             onClick={() => setDokkaiHighlightClaims((h) => !h)}
-                            className={`px-2 py-1 rounded border font-mono transition cursor-pointer ${
+                            className={`px-2 py-1 rounded-lg border font-mono transition cursor-pointer ${
                               dokkaiHighlightClaims
-                                ? 'bg-amber-100 border-amber-300 text-amber-800'
-                                : 'bg-muted border-border text-muted-foreground'
+                                ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
+                                : 'bg-[var(--surface-subtle)] border-border text-muted-foreground'
                             }`}
                           >
                             筆者の主張
@@ -613,7 +620,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               key={pIdx}
                               className={`p-2.5 rounded-lg transition ${
                                 hasClaim
-                                  ? 'bg-amber-50/80 border-l-2 border-amber-500 pl-3 text-foreground font-medium'
+                                  ? 'bg-[var(--tone-amber-bg)] border-l-2 border-amber-500 pl-3 text-foreground font-medium'
                                   : 'bg-transparent'
                               }`}
                             >
@@ -630,11 +637,11 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         <span>Characters: ~{passage.fullText.length} chars</span>
                         <span>Format: {passage.formatLabel}</span>
                       </div>
-                    </div>
+                    </PaperCard>
 
                     {/* Right Pane: Question & Choices */}
                     <div className="lg:col-span-5 space-y-4">
-                      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                      <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
                         <div className="text-sm font-bold text-foreground font-japanese leading-relaxed whitespace-pre-wrap">
                           {activeQuestionMeta.question.prompt}
                         </div>
@@ -647,18 +654,19 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                             return (
                               <button
                                 key={cIdx}
+                                type="button"
                                 onClick={() => handleSelectChoice(choice)}
                                 className={`w-full text-left p-3.5 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
                                   isSelected
-                                    ? 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-1 ring-indigo-500'
-                                    : 'bg-card border-border hover:bg-muted/50 text-foreground'
+                                    ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                    : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
                                 }`}
                               >
                                 <span
                                   className={`w-6 h-6 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                                     isSelected
                                       ? 'bg-indigo-600 text-white'
-                                      : 'bg-muted text-muted-foreground border border-border'
+                                      : 'bg-[var(--surface-subtle)] text-muted-foreground border border-border'
                                   }`}
                                 >
                                   {cIdx + 1}
@@ -670,7 +678,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                             );
                           })}
                         </div>
-                      </div>
+                      </PaperCard>
                     </div>
                   </div>
                 );
@@ -684,14 +692,14 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                 return (
                   <div className="max-w-3xl mx-auto space-y-5">
                     {/* Audio Player Studio Bar */}
-                    <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-4">
-                      <div className="flex items-center justify-between">
+                    <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
+                      <div className="flex items-center justify-between flex-wrap gap-2">
                         <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+                          <div className="w-10 h-10 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] flex items-center justify-center text-[var(--tone-indigo-fg)]">
                             <Headphones className="w-5 h-5" />
                           </div>
                           <div>
-                            <span className="text-xs font-bold text-indigo-600 font-mono uppercase">
+                            <span className="text-xs font-bold text-[var(--tone-indigo-fg)] font-mono uppercase">
                               Official Choukai Track • {scenario.typeLabel}
                             </span>
                             <h4 className="text-sm font-semibold text-foreground font-japanese">
@@ -701,10 +709,11 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         </div>
 
                         {/* Speed Pills */}
-                        <div className="flex items-center space-x-1 bg-muted p-1 rounded-xl border border-border">
+                        <div className="flex items-center space-x-1 bg-[var(--surface-subtle)] p-1 rounded-xl border border-border">
                           {([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => (
                             <button
                               key={spd}
+                              type="button"
                               onClick={() => handleChangeAudioSpeed(spd)}
                               className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold transition cursor-pointer ${
                                 audioSpeed === spd
@@ -719,8 +728,9 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                       </div>
 
                       {/* Waveform & Play Controller */}
-                      <div className="flex items-center space-x-4 bg-muted/50 p-3.5 rounded-xl border border-border">
+                      <div className="flex items-center space-x-4 bg-[var(--surface-subtle)] p-3.5 rounded-xl border border-border">
                         <button
+                          type="button"
                           onClick={handleToggleAudio}
                           className="w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer transition active:scale-95"
                           title={isAudioPlaying ? 'Pause Audio' : 'Play Scenario Dialogue'}
@@ -738,7 +748,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               <div
                                 key={wIdx}
                                 className={`w-1 rounded-full transition-all duration-75 ${
-                                  isAudioPlaying ? 'bg-indigo-600' : 'bg-muted'
+                                  isAudioPlaying ? 'bg-indigo-600' : 'bg-stone-300 dark:bg-stone-700'
                                 }`}
                                 style={{ height: `${barHeight}%` }}
                               />
@@ -750,10 +760,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           {isAudioPlaying ? 'Playing ja-JP...' : 'Tape Ready'}
                         </span>
                       </div>
-                    </div>
+                    </PaperCard>
 
                     {/* Question Prompt and Choices */}
-                    <div className="bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+                    <PaperCard variant="default" padding="lg" radius="2xl" className="space-y-4">
                       <div className="text-sm sm:text-base font-bold text-foreground font-japanese leading-relaxed">
                         {activeQuestionMeta.question.prompt}
                       </div>
@@ -766,18 +776,19 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           return (
                             <button
                               key={cIdx}
+                              type="button"
                               onClick={() => handleSelectChoice(choice)}
                               className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
                                 isSelected
-                                  ? 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-1 ring-indigo-500'
-                                  : 'bg-card border-border hover:bg-muted/50 text-foreground'
+                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                  : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
                               }`}
                             >
                               <span
                                 className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                                   isSelected
                                     ? 'bg-indigo-600 text-white'
-                                    : 'bg-muted text-muted-foreground border border-border'
+                                    : 'bg-[var(--surface-subtle)] text-muted-foreground border border-border'
                                 }`}
                               >
                                 {cIdx + 1}
@@ -787,7 +798,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           );
                         })}
                       </div>
-                    </div>
+                    </PaperCard>
                   </div>
                 );
               })()
@@ -796,7 +807,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                   BRANCH 3: STANDARD LANGUAGE KNOWLEDGE (Kanji, Vocab, Grammar, Star)
                  ------------------------------------------------------------------- */
               <div className="max-w-3xl mx-auto space-y-5">
-                <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
+                <PaperCard variant="default" padding="lg" radius="2xl" className="space-y-5">
                   {/* Prompt Text with HTML <u> formatting */}
                   <div className="text-base sm:text-lg font-bold text-foreground font-japanese leading-relaxed">
                     {renderFormattedPrompt(activeQuestionMeta.question.prompt)}
@@ -804,7 +815,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
 
                   {/* Scrambled parts for Mondai 8 (文の組み立て) */}
                   {activeQuestionMeta.starParts && (
-                    <div className="bg-muted/50 p-4 rounded-xl border border-border space-y-2">
+                    <div className="bg-[var(--surface-subtle)] p-4 rounded-xl border border-border space-y-2">
                       <span className="text-[11px] text-muted-foreground font-mono">
                         選択肢の部分（1〜4）を並べ替えて、★に入るものを選びなさい：
                       </span>
@@ -814,7 +825,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                             key={pIdx}
                             className="bg-card border border-border p-2.5 rounded-lg text-xs font-japanese text-foreground flex items-center space-x-2 shadow-xs"
                           >
-                            <span className="w-5 h-5 rounded bg-muted text-muted-foreground font-mono font-bold flex items-center justify-center text-[10px]">
+                            <span className="w-5 h-5 rounded bg-[var(--surface-subtle)] text-muted-foreground font-mono font-bold flex items-center justify-center text-[10px]">
                               {pIdx + 1}
                             </span>
                             <span>{part}</span>
@@ -832,18 +843,19 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                       return (
                         <button
                           key={cIdx}
+                          type="button"
                           onClick={() => handleSelectChoice(choice)}
                           className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
                             isSelected
-                              ? 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-1 ring-indigo-500'
-                              : 'bg-card border-border hover:bg-muted/50 text-foreground'
+                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                              : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
                           }`}
                         >
                           <span
                             className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                               isSelected
                                 ? 'bg-indigo-600 text-white'
-                                : 'bg-muted text-muted-foreground border border-border'
+                                : 'bg-[var(--surface-subtle)] text-muted-foreground border border-border'
                             }`}
                           >
                             {cIdx + 1}
@@ -853,183 +865,191 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                       );
                     })}
                   </div>
-                </div>
+                </PaperCard>
               </div>
             )}
           </div>
         ) : null}
 
         {/* Bottom Pagination Bar */}
-        <div className="pt-6 pb-2 flex items-center justify-between max-w-3xl mx-auto w-full">
-          <button
+        <div className="pt-6 pb-2 flex items-center justify-between max-w-3xl mx-auto w-full gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={() => currentQuestionIndex > 0 && goToQuestion(currentQuestionIndex - 1)}
             disabled={currentQuestionIndex === 0}
-            className="px-4 py-2.5 rounded-xl bg-card hover:bg-muted/50 border border-border disabled:opacity-40 disabled:cursor-not-allowed text-foreground font-medium text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs"
+            leftIcon={<ChevronLeft className="w-4 h-4" />}
           >
-            <ChevronLeft className="w-4 h-4" />
-            <span>前の問題 (Prev)</span>
-          </button>
+            前の問題 (Prev)
+          </Button>
 
-          <span className="text-xs text-muted-foreground font-mono">
+          <span className="text-xs text-muted-foreground font-mono hidden sm:inline">
             Keys 1-4 to select • F to flag • Arrows to navigate
           </span>
 
-          <button
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={() =>
               currentQuestionIndex < currentSectionQuestions.length - 1 &&
               goToQuestion(currentQuestionIndex + 1)
             }
             disabled={currentQuestionIndex === currentSectionQuestions.length - 1}
-            className="px-4 py-2.5 rounded-xl bg-card hover:bg-muted/50 border border-border disabled:opacity-40 disabled:cursor-not-allowed text-foreground font-medium text-xs flex items-center space-x-1.5 transition cursor-pointer shadow-xs"
+            rightIcon={<ChevronRight className="w-4 h-4" />}
           >
-            <span>次の問題 (Next)</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+            次の問題 (Next)
+          </Button>
         </div>
       </main>
 
       {/* =========================================================================
           SUBMIT CONFIRMATION MODAL
          ========================================================================= */}
-      {showSubmitConfirmModal && (
-        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card border border-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-xl animate-in zoom-in-95 duration-150">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 shrink-0">
-                <AlertCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-foreground">
-                  {activeSection === 'section_1' ? 'Proceed to Section 2 (聴解)?' : 'Submit Mock Exam?'}
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  {activeSection === 'section_1'
-                    ? 'You will not be able to return to Section 1 once Listening starts.'
-                    : 'Your final score will be calculated and persisted.'}
-                </p>
-              </div>
-            </div>
-
-            {/* Answer tally stats */}
-            <div className="bg-muted/50 p-3.5 rounded-xl border border-border space-y-2 text-xs">
-              <div className="flex justify-between text-foreground">
-                <span>Section Answered:</span>
-                <span className="font-mono font-bold text-emerald-600">
-                  {sectionAnsweredCount} / {currentSectionQuestions.length}
-                </span>
-              </div>
-              <div className="flex justify-between text-foreground">
-                <span>Unanswered in this section:</span>
-                <span className="font-mono font-bold text-rose-600">
-                  {currentSectionQuestions.length - sectionAnsweredCount}
-                </span>
-              </div>
-              <div className="flex justify-between text-foreground">
-                <span>Flagged for Review:</span>
-                <span className="font-mono font-bold text-amber-600">{sectionFlaggedCount}</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end space-x-2 pt-2">
-              <button
-                onClick={() => setShowSubmitConfirmModal(false)}
-                className="px-4 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium cursor-pointer shadow-xs"
+      <ModalShell
+        isOpen={showSubmitConfirmModal}
+        onClose={() => setShowSubmitConfirmModal(false)}
+        size="sm"
+        icon={<AlertCircle className="w-5 h-5" />}
+        title={activeSection === 'section_1' ? 'Proceed to Section 2 (聴解)?' : 'Submit Mock Exam?'}
+        subtitle={
+          activeSection === 'section_1'
+            ? 'You will not be able to return to Section 1 once Listening starts.'
+            : 'Your final score will be calculated and persisted.'
+        }
+        footer={
+          <div className="flex items-center justify-end space-x-2">
+            <Button variant="secondary" size="sm" onClick={() => setShowSubmitConfirmModal(false)}>
+              Review Answers
+            </Button>
+            {activeSection === 'section_1' ? (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  setShowSubmitConfirmModal(false);
+                  handleSectionTransition();
+                }}
               >
-                Review Answers
-              </button>
-
-              {activeSection === 'section_1' ? (
-                <button
-                  onClick={() => {
-                    setShowSubmitConfirmModal(false);
-                    handleSectionTransition();
-                  }}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
-                >
-                  Confirm &amp; Start Listening
-                </button>
-              ) : (
-                <button
-                  onClick={handleFinalSubmit}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
-                >
-                  Confirm Final Submission
-                </button>
-              )}
-            </div>
+                Confirm &amp; Start Listening
+              </Button>
+            ) : (
+              <Button variant="primary" size="sm" onClick={handleFinalSubmit}>
+                Confirm Final Submission
+              </Button>
+            )}
+          </div>
+        }
+      >
+        <div className="bg-[var(--surface-subtle)] p-3.5 rounded-xl border border-border space-y-2 text-xs">
+          <div className="flex justify-between text-foreground">
+            <span>Section Answered:</span>
+            <span className="font-mono font-bold text-[var(--tone-emerald-fg)]">
+              {sectionAnsweredCount} / {currentSectionQuestions.length}
+            </span>
+          </div>
+          <div className="flex justify-between text-foreground">
+            <span>Unanswered in this section:</span>
+            <span className="font-mono font-bold text-[var(--tone-rose-fg)]">
+              {currentSectionQuestions.length - sectionAnsweredCount}
+            </span>
+          </div>
+          <div className="flex justify-between text-foreground">
+            <span>Flagged for Review:</span>
+            <span className="font-mono font-bold text-[var(--tone-amber-fg)]">{sectionFlaggedCount}</span>
           </div>
         </div>
-      )}
+      </ModalShell>
 
       {/* =========================================================================
           EXIT CONFIRMATION MODAL
          ========================================================================= */}
-      {showExitConfirmModal && (
-        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-card border border-border rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-xl">
-            <div className="flex items-center space-x-3 text-amber-600">
-              <AlertTriangle className="w-6 h-6 shrink-0" />
-              <h3 className="text-base font-bold text-foreground">Quit Honban Simulation?</h3>
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Exiting now will abandon the current official mock exam session. Your progress will not be logged.
-            </p>
-            <div className="flex items-center justify-end space-x-2 pt-2">
-              <button
-                onClick={() => setShowExitConfirmModal(false)}
-                className="px-4 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium cursor-pointer shadow-xs"
-              >
-                Continue Exam
-              </button>
-              <button
-                onClick={onExit}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs cursor-pointer"
-              >
-                Abandon Exam
-              </button>
-            </div>
+      <ModalShell
+        isOpen={showExitConfirmModal}
+        onClose={() => setShowExitConfirmModal(false)}
+        size="sm"
+        icon={<AlertTriangle className="w-5 h-5 text-[var(--tone-amber-fg)]" />}
+        title="Quit Honban Simulation?"
+        footer={
+          <div className="flex items-center justify-end space-x-2">
+            <Button variant="secondary" size="sm" onClick={() => setShowExitConfirmModal(false)}>
+              Continue Exam
+            </Button>
+            <Button variant="danger" size="sm" onClick={onExit}>
+              Abandon Exam
+            </Button>
           </div>
-        </div>
-      )}
+        }
+      >
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          Exiting now will abandon the current official mock exam session. Your progress will not be logged.
+        </p>
+      </ModalShell>
 
       {/* =========================================================================
           COMPREHENSIVE SCORECARD & PASS CERTIFICATE MODAL
          ========================================================================= */}
       {scoreReport && (
-        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-card border border-border rounded-3xl max-w-3xl w-full p-6 sm:p-8 space-y-6 shadow-2xl my-8">
-            {/* Certificate Header Banner */}
-            <div className="text-center space-y-2 pb-4 border-b border-border">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-muted text-foreground border border-border text-xs font-mono font-medium">
-                <Award className="w-3.5 h-3.5 text-amber-600" />
-                <span>OFFICIAL JLPT N2 EXAMINATION SCORECARD</span>
-              </div>
+        <ModalShell
+          isOpen={true}
+          onClose={onExit}
+          closeOnBackdropClick={false}
+          size="xl"
+          icon={<Award className="w-5 h-5 text-[var(--tone-amber-fg)]" />}
+          title="OFFICIAL JLPT N2 EXAMINATION SCORECARD"
+          footer={
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              {scoreReport.missedQuestionIds.length > 0 && onLaunchRemediationDrill ? (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => onLaunchRemediationDrill(scoreReport.missedQuestionIds)}
+                  leftIcon={<Zap className="w-4 h-4" />}
+                  className="w-full sm:w-auto"
+                >
+                  Generate Remediation Drill ({scoreReport.missedQuestionIds.length} Missed Items)
+                </Button>
+              ) : (
+                <div />
+              )}
 
-              {/* Pass / Fail / Sectional Disqualification Outcome */}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onExit}
+                className="w-full sm:w-auto"
+              >
+                Return to Assessment Battery
+              </Button>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            {/* Certificate Header Outcome */}
+            <div className="text-center space-y-2 pb-4 border-b border-border">
               {scoreReport.passed ? (
                 <div className="space-y-1">
-                  <h2 className="text-3xl font-extrabold text-emerald-600 tracking-tight font-japanese">
+                  <h2 className="text-3xl font-extrabold text-[var(--tone-emerald-fg)] tracking-tight font-japanese">
                     合 格 (PASS)
                   </h2>
-                  <p className="text-xs text-emerald-700">
+                  <p className="text-xs text-[var(--tone-emerald-fg)]">
                     Congratulations! You have satisfied both the aggregate score and all sectional minimum benchmarks.
                   </p>
                 </div>
               ) : scoreReport.isSectionalDisqualified ? (
-                <div className="space-y-1 bg-amber-50 border border-amber-200 p-3 rounded-2xl">
-                  <h2 className="text-2xl font-extrabold text-amber-800 tracking-tight font-japanese">
+                <div className="space-y-1 bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] p-3 rounded-2xl">
+                  <h2 className="text-2xl font-extrabold text-[var(--tone-amber-fg)] tracking-tight font-japanese">
                     不合格（基準点割れ・足切り）
                   </h2>
-                  <p className="text-xs text-amber-700 leading-relaxed">
+                  <p className="text-xs text-[var(--tone-amber-fg)] leading-relaxed">
                     {scoreReport.disqualificationReason}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <h2 className="text-3xl font-extrabold text-rose-600 tracking-tight font-japanese">
+                  <h2 className="text-3xl font-extrabold text-[var(--tone-rose-fg)] tracking-tight font-japanese">
                     不 合 格 (FAIL)
                   </h2>
-                  <p className="text-xs text-rose-700">
+                  <p className="text-xs text-[var(--tone-rose-fg)]">
                     Total score did not reach the 90/180 benchmark. Focus on remediation drills to bridge the deficit.
                   </p>
                 </div>
@@ -1037,7 +1057,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
             </div>
 
             {/* Official 180-Point Scaled Score Overview */}
-            <div className="bg-muted/50 p-5 rounded-2xl border border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+            <PaperCard variant="subtle" padding="md" radius="2xl" className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-mono">
                   Total Scaled Score
@@ -1074,7 +1094,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                   </div>
                 </div>
               </div>
-            </div>
+            </PaperCard>
 
             {/* Sectional Breakdown Gauges (3 sections, 60 pts each, threshold 19 pts) */}
             <div className="space-y-3">
@@ -1083,135 +1103,86 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
               </h4>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {/* 1. Language Knowledge (Vocab & Grammar) */}
-                <div className="bg-muted/50 p-4 rounded-xl border border-border space-y-2">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="font-semibold text-foreground font-japanese">言語知識 (語彙・文法)</span>
-                    <span
-                      className={`font-mono font-bold ${
-                        scoreReport.languageScaledScore >= 19 ? 'text-emerald-600' : 'text-rose-600'
-                      }`}
-                    >
-                      {scoreReport.languageScaledScore} / 60 点
-                    </span>
-                  </div>
+                {[
+                  {
+                    label: '言語知識 (語彙・文法)',
+                    scaled: scoreReport.languageScaledScore,
+                    raw: scoreReport.languageRawScore,
+                  },
+                  {
+                    label: '読解 (Reading)',
+                    scaled: scoreReport.readingScaledScore,
+                    raw: scoreReport.readingRawScore,
+                  },
+                  {
+                    label: '聴解 (Listening)',
+                    scaled: scoreReport.listeningScaledScore,
+                    raw: scoreReport.listeningRawScore,
+                  },
+                ].map((sec) => {
+                  const passedSec = sec.scaled >= 19;
+                  return (
+                    <PaperCard key={sec.label} variant="subtle" padding="sm" radius="xl" className="space-y-2">
+                      <div className="flex justify-between items-center text-xs">
+                        <span className="font-semibold text-foreground font-japanese">{sec.label}</span>
+                        <span
+                          className={`font-mono font-bold ${
+                            passedSec ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-rose-fg)]'
+                          }`}
+                        >
+                          {sec.scaled} / 60 点
+                        </span>
+                      </div>
 
-                  <div className="w-full bg-muted h-2 rounded-full overflow-hidden relative">
-                    {/* 19/60 point benchmark line */}
-                    <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-amber-500 z-10"
-                      style={{ left: `${(19 / 60) * 100}%` }}
-                      title="19-point minimum benchmark"
-                    />
-                    <div
-                      className={`h-full rounded-full ${
-                        scoreReport.languageScaledScore >= 19 ? 'bg-emerald-600' : 'bg-rose-600'
-                      }`}
-                      style={{ width: `${(scoreReport.languageScaledScore / 60) * 100}%` }}
-                    />
-                  </div>
+                      <div className="w-full bg-stone-200 dark:bg-stone-800 h-2 rounded-full overflow-hidden relative">
+                        <div
+                          className="absolute top-0 bottom-0 w-0.5 bg-amber-500 z-10"
+                          style={{ left: `${(19 / 60) * 100}%` }}
+                          title="19-point minimum benchmark"
+                        />
+                        <div
+                          className={`h-full rounded-full ${
+                            passedSec ? 'bg-emerald-600' : 'bg-rose-600'
+                          }`}
+                          style={{ width: `${(sec.scaled / 60) * 100}%` }}
+                        />
+                      </div>
 
-                  <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
-                    <span>Benchmark: 19点</span>
-                    <span>Raw: {scoreReport.languageRawScore.correct}/{scoreReport.languageRawScore.total}</span>
-                  </div>
-                </div>
-
-                {/* 2. Reading Comprehension */}
-                <div className="bg-muted/50 p-4 rounded-xl border border-border space-y-2">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="font-semibold text-foreground font-japanese">読解 (Reading)</span>
-                    <span
-                      className={`font-mono font-bold ${
-                        scoreReport.readingScaledScore >= 19 ? 'text-emerald-600' : 'text-rose-600'
-                      }`}
-                    >
-                      {scoreReport.readingScaledScore} / 60 点
-                    </span>
-                  </div>
-
-                  <div className="w-full bg-muted h-2 rounded-full overflow-hidden relative">
-                    <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-amber-500 z-10"
-                      style={{ left: `${(19 / 60) * 100}%` }}
-                    />
-                    <div
-                      className={`h-full rounded-full ${
-                        scoreReport.readingScaledScore >= 19 ? 'bg-emerald-600' : 'bg-rose-600'
-                      }`}
-                      style={{ width: `${(scoreReport.readingScaledScore / 60) * 100}%` }}
-                    />
-                  </div>
-
-                  <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
-                    <span>Benchmark: 19点</span>
-                    <span>Raw: {scoreReport.readingRawScore.correct}/{scoreReport.readingRawScore.total}</span>
-                  </div>
-                </div>
-
-                {/* 3. Listening Comprehension */}
-                <div className="bg-muted/50 p-4 rounded-xl border border-border space-y-2">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="font-semibold text-foreground font-japanese">聴解 (Listening)</span>
-                    <span
-                      className={`font-mono font-bold ${
-                        scoreReport.listeningScaledScore >= 19 ? 'text-emerald-600' : 'text-rose-600'
-                      }`}
-                    >
-                      {scoreReport.listeningScaledScore} / 60 点
-                    </span>
-                  </div>
-
-                  <div className="w-full bg-muted h-2 rounded-full overflow-hidden relative">
-                    <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-amber-500 z-10"
-                      style={{ left: `${(19 / 60) * 100}%` }}
-                    />
-                    <div
-                      className={`h-full rounded-full ${
-                        scoreReport.listeningScaledScore >= 19 ? 'bg-emerald-600' : 'bg-rose-600'
-                      }`}
-                      style={{ width: `${(scoreReport.listeningScaledScore / 60) * 100}%` }}
-                    />
-                  </div>
-
-                  <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
-                    <span>Benchmark: 19点</span>
-                    <span>Raw: {scoreReport.listeningRawScore.correct}/{scoreReport.listeningRawScore.total}</span>
-                  </div>
-                </div>
+                      <div className="flex justify-between text-[10px] text-muted-foreground font-mono">
+                        <span>Benchmark: 19点</span>
+                        <span>Raw: {sec.raw.correct}/{sec.raw.total}</span>
+                      </div>
+                    </PaperCard>
+                  );
+                })}
               </div>
             </div>
 
             {/* Question Review Section */}
             <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
                   Detailed Answer Review ({scoreReport.missedQuestionIds.length} missed)
                 </h4>
 
                 {/* Filter chips */}
                 <div className="flex items-center space-x-1.5 text-xs">
-                  <button
+                  <Button
+                    variant={reviewFilter === 'all' ? 'tint-indigo' : 'ghost'}
+                    size="xs"
                     onClick={() => setReviewFilter('all')}
-                    className={`px-2.5 py-1 rounded-lg font-mono transition cursor-pointer ${
-                      reviewFilter === 'all'
-                        ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                    className="font-mono"
                   >
                     All ({scoreReport.answers.length})
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant={reviewFilter === 'missed' ? 'tint-rose' : 'ghost'}
+                    size="xs"
                     onClick={() => setReviewFilter('missed')}
-                    className={`px-2.5 py-1 rounded-lg font-mono transition cursor-pointer ${
-                      reviewFilter === 'missed'
-                        ? 'bg-rose-50 text-rose-700 border border-rose-200 font-bold'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                    className="font-mono"
                   >
                     Missed Only ({scoreReport.missedQuestionIds.length})
-                  </button>
+                  </Button>
                 </div>
               </div>
 
@@ -1223,7 +1194,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                     if (reviewFilter === 'flagged') return a.isFlaggedForReview;
                     return true;
                   })
-                  .map((ans, idx) => {
+                  .map((ans) => {
                     const allQ = [...examData.section1Questions, ...examData.section2Questions];
                     const qMeta = allQ.find((q) => q.question.id === ans.questionId);
                     if (!qMeta) return null;
@@ -1233,8 +1204,8 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         key={ans.questionId}
                         className={`p-3 rounded-xl border text-xs space-y-1.5 ${
                           ans.isCorrect
-                            ? 'bg-muted/50 border-border'
-                            : 'bg-rose-50/50 border-rose-200'
+                            ? 'bg-[var(--surface-subtle)] border-border'
+                            : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -1243,7 +1214,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           </span>
                           <span
                             className={`font-mono font-bold flex items-center space-x-1 ${
-                              ans.isCorrect ? 'text-emerald-600' : 'text-rose-600'
+                              ans.isCorrect ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-rose-fg)]'
                             }`}
                           >
                             {ans.isCorrect ? (
@@ -1278,30 +1249,8 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                   })}
               </div>
             </div>
-
-            {/* Bottom Actions: Remediation Drill CTA & Exit */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-border">
-              {scoreReport.missedQuestionIds.length > 0 && onLaunchRemediationDrill ? (
-                <button
-                  onClick={() => onLaunchRemediationDrill(scoreReport.missedQuestionIds)}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-sm transition cursor-pointer"
-                >
-                  <Zap className="w-4 h-4 text-white" />
-                  <span>Generate Remediation Drill ({scoreReport.missedQuestionIds.length} Missed Items)</span>
-                </button>
-              ) : (
-                <div />
-              )}
-
-              <button
-                onClick={onExit}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-semibold shadow-xs transition cursor-pointer"
-              >
-                Return to Assessment Battery
-              </button>
-            </div>
           </div>
-        </div>
+        </ModalShell>
       )}
     </div>
   );
