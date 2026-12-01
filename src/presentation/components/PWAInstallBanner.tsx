@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Smartphone, Share, PlusSquare, Sparkles } from 'lucide-react';
+import { StatusBadge } from './ui/StatusBadge';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -100,19 +101,19 @@ export const PWAInstallBanner: React.FC = () => {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.96 }}
         transition={{ duration: 0.28, ease: 'easeOut' }}
-        className="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-6 z-40 max-w-md mx-auto sm:mx-0 pointer-events-none"
+        className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3 right-3 sm:right-auto sm:left-4 sm:max-w-xs md:bottom-[6.25rem] md:left-[calc(16rem+1.5rem)] md:max-w-sm lg:bottom-6 lg:max-w-md z-40 mx-auto sm:mx-0 pointer-events-none"
       >
         <div className="pointer-events-auto relative overflow-hidden rounded-2xl bg-card border border-border shadow-md p-3.5 sm:p-4 text-foreground group">
-          {/* Subtle ambient accent hairline */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-rose-500 via-indigo-500 to-emerald-500 opacity-80" />
+          {/* Subtle top accent hairline */}
+          <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary/80" />
 
           {installSuccess ? (
             <div className="flex items-center space-x-3 py-1">
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-emerald-800">Nihongo N2 Master Installed!</p>
+                <p className="text-xs font-semibold text-[var(--tone-emerald-fg)]">Nihongo N2 Master Installed!</p>
                 <p className="text-[11px] text-muted-foreground">Launch from your home screen anytime offline.</p>
               </div>
             </div>
@@ -120,26 +121,29 @@ export const PWAInstallBanner: React.FC = () => {
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                  <Smartphone className="w-3.5 h-3.5 text-indigo-600" /> Install on iOS Safari
+                  <Smartphone className="w-3.5 h-3.5 text-primary" /> Install on iOS Safari
                 </span>
                 <button
+                  type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  className="text-muted-foreground hover:text-foreground p-1"
+                  aria-label="Close iOS install instructions"
+                  className="text-muted-foreground hover:text-foreground p-1 rounded-lg hover:bg-muted transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="text-[11px] text-foreground space-y-1.5 bg-muted/50 p-2.5 rounded-xl border border-border">
+              <div className="text-[11px] text-foreground space-y-1.5 bg-muted/60 p-2.5 rounded-xl border border-border">
                 <p className="flex items-center gap-1.5">
-                  1. Tap the <Share className="w-3.5 h-3.5 text-indigo-600 inline" /> <strong>Share</strong> button in Safari toolbar.
+                  1. Tap the <Share className="w-3.5 h-3.5 text-primary inline" /> <strong>Share</strong> button in Safari toolbar.
                 </p>
                 <p className="flex items-center gap-1.5">
-                  2. Scroll down and choose <PlusSquare className="w-3.5 h-3.5 text-emerald-600 inline" /> <strong>Add to Home Screen</strong>.
+                  2. Scroll down and choose <PlusSquare className="w-3.5 h-3.5 text-success inline" /> <strong>Add to Home Screen</strong>.
                 </p>
               </div>
               <button
+                type="button"
                 onClick={handleDismiss}
-                className="w-full py-1.5 rounded-lg bg-muted hover:bg-muted text-foreground text-xs font-medium transition cursor-pointer"
+                className="w-full py-1.5 rounded-lg bg-muted hover:bg-muted/80 border border-border text-foreground text-xs font-medium transition-colors cursor-pointer"
               >
                 Got It
               </button>
@@ -148,18 +152,18 @@ export const PWAInstallBanner: React.FC = () => {
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center space-x-3 min-w-0">
                 {/* App Icon Mon */}
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-rose-700 to-indigo-900 border border-rose-500/40 flex items-center justify-center font-bold text-white shadow-sm shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-primary border border-primary/25 flex items-center justify-center font-bold text-primary-foreground shadow-xs shrink-0">
                   <span className="font-japanese text-sm">日</span>
                 </div>
 
                 <div className="min-w-0 space-y-0.5">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="font-bold text-xs text-foreground truncate font-sans">
                       Install Nihongo N2 Master
                     </span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-emerald-50 border border-emerald-200 text-[9px] font-mono text-emerald-700 font-semibold">
+                    <StatusBadge tone="emerald" size="xs" className="font-mono font-semibold">
                       Offline PWA
-                    </span>
+                    </StatusBadge>
                   </div>
                   <p className="text-[11px] text-muted-foreground truncate">
                     Fast cold boots &amp; zero-latency IndexedDB study.
@@ -169,17 +173,20 @@ export const PWAInstallBanner: React.FC = () => {
 
               <div className="flex items-center space-x-1.5 shrink-0">
                 <button
+                  type="button"
                   onClick={handleInstallClick}
-                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition active:scale-95 shadow-sm flex items-center space-x-1 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-primary hover:brightness-110 text-primary-foreground font-semibold text-xs transition active:scale-95 shadow-xs flex items-center space-x-1 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Install</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={handleDismiss}
-                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
                   title="Dismiss"
+                  aria-label="Dismiss install prompt"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

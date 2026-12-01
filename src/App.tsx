@@ -418,12 +418,14 @@ export default function App() {
 
   if (loading || !profile || !pack) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center text-foreground space-y-3">
-        <div className="w-10 h-10 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center text-foreground space-y-3 px-4">
+        <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         <span className="text-xs font-mono tracking-wider text-muted-foreground">BOOTING NIHONGO N2 MASTER...</span>
       </div>
     );
   }
+
+  const hideBottomDock = isTestActive || currentView === 'player';
 
   return (
     <div className="min-h-screen bg-background text-foreground bg-pattern-asanoha flex flex-col md:flex-row font-sans selection:bg-primary/20 selection:text-primary">
@@ -433,7 +435,7 @@ export default function App() {
         onNavigate={setCurrentView}
         dueSrsCount={dueSrsCount}
         hasActiveSession={timerState.state === 'running' || timerState.state === 'paused'}
-        isTestActive={isTestActive || currentView === 'player'}
+        isTestActive={hideBottomDock}
         todayMinutes={todayStudiedMinutes}
         goalMinutes={profile.dailyTargetMinutes || 360}
         profile={profile}
@@ -452,8 +454,28 @@ export default function App() {
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Main View Area with Bottom Dock Clearance on Mobile & Desktop */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-20 max-w-7xl w-full mx-auto">
+        {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
+        <TimerWidget
+          timerState={timerState}
+          elapsedSec={elapsedSec}
+          remainingSec={remainingSec}
+          isIdlePaused={isIdlePaused}
+          onPause={pauseTimer}
+          onResume={resumeTimer}
+          onFinish={finishBlock}
+          onSkip={skipBlock}
+          todayStudiedMinutes={todayStudiedMinutes}
+          onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
+        />
+
+        {/* Single source of responsive safe-area bottom clearance across views */}
+        <main
+          className={`flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 max-w-7xl w-full mx-auto ${
+            hideBottomDock
+              ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-12'
+              : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12'
+          }`}
+        >
           <ErrorBoundary componentName="MainView" onReset={() => setCurrentView('home')}>
             <AnimatePresence mode="wait">
               <motion.div
@@ -603,20 +625,6 @@ export default function App() {
         </ErrorBoundary>
       </main>
       </div>
-
-      {/* Persistent Docked Timer Widget */}
-      <TimerWidget
-        timerState={timerState}
-        elapsedSec={elapsedSec}
-        remainingSec={remainingSec}
-        isIdlePaused={isIdlePaused}
-        onPause={pauseTimer}
-        onResume={resumeTimer}
-        onFinish={finishBlock}
-        onSkip={skipBlock}
-        todayStudiedMinutes={todayStudiedMinutes}
-        onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
-      />
 
       {/* Global PWA Offline Storage & Sync Diagnostics Modal */}
       <StorageDiagnosticsModal

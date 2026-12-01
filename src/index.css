@@ -7,6 +7,7 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
+  --color-surface-subtle: var(--surface-subtle);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -22,6 +23,7 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
@@ -46,6 +48,7 @@
   --foreground: #1c1917; /* Stone 900 Deep Charcoal */
   --surface: #ffffff;    /* Card Surface */
   --surface-foreground: #1c1917;
+  --surface-subtle: #fafaf9; /* Stone 50 subtle inset surface */
   --card: #ffffff;
   --card-foreground: #1c1917;
   --popover: #ffffff;
@@ -61,6 +64,7 @@
   --muted: #f5f5f4;      /* Stone 100 */
   --muted-foreground: #57534e; /* Stone 600 (> 7:1 contrast on white, > 5:1 on stone-100) */
   --border: #e7e5e4;     /* Stone 200 */
+  --border-strong: #d6d3d1; /* Stone 300 */
   --input: #e7e5e4;
   --ring: #4f46e5;
 
@@ -72,6 +76,26 @@
   --destructive-foreground: #ffffff;
   --info: #0284c7;       /* Sky 600 */
   --info-foreground: #ffffff;
+
+  /* Paired Semantic Status & Badge Surfaces (Stone & Paper Light) */
+  --tone-neutral-bg: #f5f5f4;
+  --tone-neutral-fg: #44403c;
+  --tone-neutral-border: #e7e5e4;
+  --tone-indigo-bg: #eef2ff;
+  --tone-indigo-fg: #3730a3;
+  --tone-indigo-border: #c7d2fe;
+  --tone-emerald-bg: #ecfdf5;
+  --tone-emerald-fg: #047857;
+  --tone-emerald-border: #a7f3d0;
+  --tone-amber-bg: #fffbeb;
+  --tone-amber-fg: #92400e;
+  --tone-amber-border: #fde68a;
+  --tone-rose-bg: #fff1f2;
+  --tone-rose-fg: #be123c;
+  --tone-rose-border: #fecdd3;
+  --tone-sky-bg: #f0f9ff;
+  --tone-sky-fg: #0369a1;
+  --tone-sky-border: #bae6fd;
 
   --sidebar-background: #fafaf9; /* Stone 50 */
   --sidebar-foreground: #1c1917;
@@ -91,7 +115,8 @@ body {
   .font-myanmar,
   .font-burmese {
     font-family: "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif;
-    line-height: 1.6;
+    line-height: 1.68;
+    letter-spacing: normal;
   }
 
   /* Academic Accents & Subtle Highlight Utilities */
@@ -164,6 +189,10 @@ rt {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
 
+.safe-area-bottom {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
 /* ==========================================================================
    Dark Theme (Deep Obsidian Glass) Mode Overrides
    Activated when `html` element has the `.dark` class.
@@ -177,6 +206,7 @@ html.dark {
   --foreground: #fafafa; /* Crisp White 50 */
   --surface: #121215;    /* Obsidian Surface 900 */
   --surface-foreground: #f4f4f5;
+  --surface-subtle: #18181b;
   --card: #121215;
   --card-foreground: #f4f4f5;
   --popover: #18181b;
@@ -192,6 +222,7 @@ html.dark {
   --muted: #1c1c22;
   --muted-foreground: #a1a1aa; /* Zinc 400 (> 7:1 contrast on #09090b, > 6:1 on #121215) */
   --border: #27272a;     /* Zinc 800 */
+  --border-strong: #3f3f46; /* Zinc 700 */
   --input: #27272a;
   --ring: #818cf8;
 
@@ -203,6 +234,26 @@ html.dark {
   --destructive-foreground: #ffffff;
   --info: #38bdf8;       /* Sky 400 */
   --info-foreground: #09090b;
+
+  /* Paired Semantic Status & Badge Surfaces (Deep Obsidian Dark) */
+  --tone-neutral-bg: rgba(39, 39, 42, 0.7);
+  --tone-neutral-fg: #e4e4e7;
+  --tone-neutral-border: #3f3f46;
+  --tone-indigo-bg: rgba(49, 46, 129, 0.42);
+  --tone-indigo-fg: #c7d2fe;
+  --tone-indigo-border: rgba(99, 102, 241, 0.38);
+  --tone-emerald-bg: rgba(6, 78, 59, 0.42);
+  --tone-emerald-fg: #6ee7b7;
+  --tone-emerald-border: rgba(16, 185, 129, 0.38);
+  --tone-amber-bg: rgba(120, 53, 15, 0.42);
+  --tone-amber-fg: #fde68a;
+  --tone-amber-border: rgba(245, 158, 11, 0.38);
+  --tone-rose-bg: rgba(136, 19, 55, 0.42);
+  --tone-rose-fg: #fda4af;
+  --tone-rose-border: rgba(244, 63, 94, 0.38);
+  --tone-sky-bg: rgba(12, 74, 110, 0.42);
+  --tone-sky-fg: #7dd3fc;
+  --tone-sky-border: rgba(14, 165, 233, 0.38);
 
   --sidebar-background: #0d0d10;
   --sidebar-foreground: #f4f4f5;
@@ -216,32 +267,16 @@ html.dark ::selection {
   color: #fecdd3;
 }
 
-/* Japanese Traditional Patterns in dark mode */
-html.dark .bg-pattern-asanoha {
-  background-color: #09090b;
-  background-image: 
-    linear-gradient(30deg, #141419 12%, transparent 12.5%, transparent 87%, #141419 87.5%, #141419),
-    linear-gradient(150deg, #141419 12%, transparent 12.5%, transparent 87%, #141419 87.5%, #141419),
-    linear-gradient(30deg, #141419 12%, transparent 12.5%, transparent 87%, #141419 87.5%, #141419),
-    linear-gradient(150deg, #141419 12%, transparent 12.5%, transparent 87%, #141419 87.5%, #141419),
-    linear-gradient(60deg, #1a1a22 25%, transparent 25.5%, transparent 75%, #1a1a22 75%, #1a1a22),
-    linear-gradient(60deg, #1a1a22 25%, transparent 25.5%, transparent 75%, #1a1a22 75%, #1a1a22);
-  background-size: 32px 56px;
-  background-position: 0 0, 0 0, 16px 28px, 16px 28px, 0 0, 16px 28px;
-}
-
-html.dark .bg-pattern-seigaiha {
-  background-color: #09090b;
-  background-image: radial-gradient(circle at 100% 150%, #09090b 24%, #18181f 25%, #18181f 28%, #09090b 29%, #09090b 36%, #18181f 37%, #18181f 40%, #09090b 41%, #09090b 48%, #18181f 49%, #18181f 52%, #09090b 53%);
-  background-size: 28px 14px;
-}
-
+/* Japanese Traditional Patterns in dark mode - Restrained Deep Obsidian (Zero Pattern Interference) */
+html.dark .bg-pattern-asanoha,
+html.dark .bg-pattern-seigaiha,
 html.dark .bg-pattern-clover-mon {
   background-color: #09090b;
-  background-image: radial-gradient(rgba(244, 63, 94, 0.08) 1px, transparent 1px),
-    radial-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
+  background-image: none !important;
+}
+
+html.dark rt {
+  color: #a1a1aa;
 }
 
 /* Semantic badges & high-contrast indicators in dark mode */

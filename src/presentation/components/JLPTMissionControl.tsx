@@ -18,6 +18,7 @@ import {
   calculateMissionControlReadiness,
   MissionControlReadinessResult,
 } from '../../domain/analytics/mission-control-calculator';
+import { PaperCard } from './ui/PaperCard';
 
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
 
@@ -259,19 +260,24 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
   }, [examTarget]);
 
   return (
-    <section
+    <PaperCard
+      as="section"
+      variant="default"
+      radius="3xl"
+      padding="lg"
+      accent="indigo"
       aria-label="JLPT Mission Control"
-      className={`bg-card border border-border hover:border-indigo-200/80 rounded-3xl p-6 sm:p-7 shadow-sm transition-all duration-300 relative overflow-hidden ${className}`}
+      className={`space-y-5 relative overflow-hidden transition-all duration-300 ${className}`}
     >
       {/* Background Accent Pill */}
-      <div className="absolute -top-12 -right-12 w-48 h-48 bg-indigo-50/50 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -top-12 -right-12 w-48 h-48 bg-indigo-500/5 rounded-full blur-2xl pointer-events-none" />
 
       {/* Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-5 relative z-10">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <span className="p-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700">
-              <Compass className="w-5 h-5 text-indigo-600" />
+            <span className="p-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400 shadow-xs">
+              <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             </span>
             <h2 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               <span>JLPT Mission Control</span>
@@ -280,7 +286,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
               </span>
             </h2>
           </div>
-          <p className="text-xs text-muted-foreground font-sans">
+          <p className="text-xs text-muted-foreground font-sans leading-relaxed">
             JLPT စာမေးပွဲ အထူးကွပ်ကဲရေးစင်တာ • Real-time curriculum burn-down and study pacing
           </p>
         </div>
@@ -291,7 +297,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           <div
             role="group"
             aria-label="Target JLPT Level"
-            className="flex items-center p-1 bg-muted rounded-xl border border-border text-xs font-mono font-semibold"
+            className="flex items-center p-1 bg-muted/60 rounded-xl border border-border text-xs font-mono font-semibold"
           >
             {TARGET_LEVELS.map((lvl) => {
               const isSelected = examTarget.targetLevel === lvl;
@@ -301,7 +307,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
                   onClick={() => handleLevelChange(lvl)}
                   className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-card text-indigo-700 shadow-xs font-bold border border-border'
+                      ? 'bg-card text-indigo-700 dark:text-indigo-400 shadow-xs font-bold border border-border'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                   aria-pressed={isSelected}
@@ -326,7 +332,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             {examTarget.targetDate !== DEFAULT_EXAM_DATE && (
               <button
                 onClick={handleResetDefaultDate}
-                className="p-1 text-muted-foreground hover:text-indigo-600 rounded transition cursor-pointer"
+                className="p-1 text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 rounded transition cursor-pointer"
                 title="Reset to December 6, 2026"
                 aria-label="Reset target date to default"
               >
@@ -337,13 +343,19 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
         </div>
       </div>
 
-      {/* Main Burn-Down & Velocity Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5 relative z-10">
+      {/* Main Burn-Down & Velocity Metrics Grid - Responsive 2-column on compact/laptop, 4-column on wide desktop */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4 mt-5 relative z-10">
         {/* Metric 1: Countdown to Exam */}
-        <div className="bg-muted/50/70 border border-border rounded-2xl p-4.5 space-y-1.5 hover:bg-muted/50 hover:border-border transition">
+        <PaperCard
+          variant="subtle"
+          radius="2xl"
+          padding="md"
+          accent="indigo"
+          className="space-y-1.5 transition min-w-0"
+        >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="flex items-center font-medium font-sans text-foreground">
-              <Calendar className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> Days Remaining
+              <Calendar className="w-3.5 h-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Days Remaining
             </span>
             <span className="text-[10px] font-mono text-muted-foreground">ကျန်ရှိရက်</span>
           </div>
@@ -357,13 +369,19 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             Target: <span className="font-mono font-medium">{examTarget.targetDate}</span> (
             {examTarget.targetLevel})
           </p>
-        </div>
+        </PaperCard>
 
         {/* Metric 2: Required Daily Velocity */}
-        <div className="bg-muted/50/70 border border-border rounded-2xl p-4.5 space-y-1.5 hover:bg-muted/50 hover:border-border transition">
+        <PaperCard
+          variant="subtle"
+          radius="2xl"
+          padding="md"
+          accent="indigo"
+          className="space-y-1.5 transition min-w-0"
+        >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="flex items-center font-medium font-sans text-foreground">
-              <TrendingUp className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> Daily Velocity
+              <TrendingUp className="w-3.5 h-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Daily Velocity
             </span>
             <span className="text-[10px] font-mono text-muted-foreground">သတ်မှတ်နှုန်း</span>
           </div>
@@ -376,15 +394,21 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           <p className="text-[11px] text-muted-foreground truncate">
             {remainingLessons} uncompleted lessons remaining
           </p>
-        </div>
+        </PaperCard>
 
         {/* Metric 3: Estimated Daily Study Minutes */}
-        <div className="bg-muted/50/70 border border-border rounded-2xl p-4.5 space-y-1.5 hover:bg-muted/50 hover:border-border transition">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="flex items-center font-medium font-sans text-foreground">
-              <Clock className="w-3.5 h-3.5 mr-1.5 text-indigo-600" /> Est. Daily Study
+        <PaperCard
+          variant="subtle"
+          radius="2xl"
+          padding="md"
+          accent="indigo"
+          className="space-y-1.5 transition min-w-0"
+        >
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="flex items-center font-medium font-sans text-foreground whitespace-nowrap shrink-0">
+              <Clock className="w-3.5 h-3.5 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Est. Daily Study
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">နေ့စဉ်လေ့လာချိန်</span>
+            <span className="text-[10px] font-mono text-muted-foreground text-right whitespace-nowrap truncate">နေ့စဉ်လေ့လာချိန်</span>
           </div>
           <div className="flex items-baseline space-x-1.5">
             <span className="text-2xl font-bold font-mono text-foreground tracking-tight">
@@ -397,15 +421,15 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
               ? `~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h required pace (Target: ${readinessResult.configuredDailyTargetMinutes}m)`
               : `Required pace: ~${estimatedDailyStudyMinutes}m/d (Target: ${readinessResult.configuredDailyTargetMinutes}m)`}
           </p>
-        </div>
+        </PaperCard>
 
         {/* Metric 4: Readiness Status Indicator */}
-        <div
-          className={`border rounded-2xl p-4.5 space-y-1.5 transition ${
-            isOnTrack
-              ? 'bg-emerald-50/60 border-emerald-200 hover:border-emerald-300 dark:bg-emerald-950/20 dark:border-emerald-800'
-              : 'bg-amber-50/60 border-amber-200 hover:border-amber-300 dark:bg-amber-950/20 dark:border-amber-800'
-          }`}
+        <PaperCard
+          variant="subtle"
+          radius="2xl"
+          padding="md"
+          accent={isOnTrack ? 'emerald' : 'amber'}
+          className="space-y-1.5 transition min-w-0"
         >
           <div className="flex items-center justify-between text-xs">
             <span
@@ -438,14 +462,14 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             {readinessTextCombined}
           </div>
           <p
-            className={`text-[11px] leading-tight ${
+            className={`text-[11px] leading-relaxed py-0.5 ${
               isOnTrack ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'
             }`}
             title={readinessResult.explanationMy}
           >
             {readinessResult.explanationEn}
           </p>
-        </div>
+        </PaperCard>
       </div>
 
       {/* Visual Burn-Down Progress Bar */}
@@ -466,7 +490,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
             <span
               className={`font-mono font-bold text-xs ${
-                isOnTrack ? 'text-emerald-700' : 'text-amber-700'
+                isOnTrack ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
               }`}
             >
               {progressPercent}%
@@ -493,6 +517,6 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           />
         </div>
       </div>
-    </section>
+    </PaperCard>
   );
 };

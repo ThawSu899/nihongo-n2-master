@@ -17,6 +17,8 @@ import { isLeechCard, getCardEaseFactor } from '../../domain/srs/srs-scheduler';
 import { NuanceInterceptor, NuanceCheckResult } from '../../domain/srs/nuance-interceptor';
 import { NuanceWarningBanner } from './NuanceWarningBanner';
 import { InteractiveKanjiText } from './InteractiveKanjiText';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface ClozeSentenceCardProps {
   card: SRSCard;
@@ -108,60 +110,69 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
     setIsCorrect(false);
   };
 
+  const cardAccent =
+    isEvaluated && isCorrect
+      ? 'emerald'
+      : isEvaluated && !isCorrect
+      ? 'rose'
+      : nuanceWarning
+      ? 'amber'
+      : 'indigo';
+
   return (
     <div className="w-full space-y-4">
-      {/* Cloze Container with Modern Academic Paper Styling */}
-      <motion.div
+      {/* Cloze Container with Stone & Paper Styling */}
+      <PaperCard
         key={card.id}
-        initial={{ opacity: 0, y: 12, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.25, ease: 'easeOut' }}
-        className={`relative overflow-hidden rounded-3xl bg-card border ${
+        variant="default"
+        radius="3xl"
+        padding="lg"
+        accent={cardAccent}
+        className={`min-h-[340px] flex flex-col justify-between text-center transition-colors ${
           isEvaluated && isCorrect
-            ? 'border-emerald-500/50 shadow-sm'
+            ? 'border-[var(--tone-emerald-border)]'
             : isEvaluated && !isCorrect
-            ? 'border-rose-500/50 shadow-sm'
+            ? 'border-[var(--tone-rose-border)]'
             : nuanceWarning
-            ? 'border-amber-500/50 shadow-sm'
-            : 'border-border shadow-sm'
-        } p-6 sm:p-8 min-h-[350px] flex flex-col justify-between text-center transition-all duration-300 relative`}
+            ? 'border-[var(--tone-amber-border)]'
+            : ''
+        }`}
       >
-        {/* Subtle Ambient Micro-Hairline */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-rose-500/40 via-indigo-500/40 to-emerald-500/40" />
-
         {/* Header Metadata */}
         <div className="flex items-center justify-between text-[10px] font-mono flex-wrap gap-2">
-          <div className="flex items-center space-x-2">
-            <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 flex-wrap">
+            <StatusBadge tone="indigo" size="xs" uppercase className="font-bold tracking-wider">
               Cloze Active Recall
-            </span>
-            <span className="px-2 py-0.5 rounded-full bg-muted border border-border text-muted-foreground">
+            </StatusBadge>
+            <StatusBadge tone="neutral" size="xs">
               {card.facet || 'grammar'}
-            </span>
+            </StatusBadge>
             {isLeechCard(card) && (
-              <span
-                className="flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-300 text-rose-800 text-[10px] font-mono font-bold shadow-2xs"
+              <StatusBadge
+                tone="rose"
+                size="xs"
+                icon={<Flame className="w-2.5 h-2.5" />}
                 title="Leech & Weak Item: lapses >= 2 or easeFactor <= 1.6"
+                className="font-mono font-bold"
               >
-                <Flame className="w-2.5 h-2.5 text-rose-600 fill-rose-500 animate-pulse" />
-                <span>Leech Badge (Lapses: {card.lapses} · EF: {getCardEaseFactor(card).toFixed(2)})</span>
-              </span>
+                Leech Badge (Lapses: {card.lapses} · EF: {getCardEaseFactor(card).toFixed(2)})
+              </StatusBadge>
             )}
           </div>
 
           <button
             type="button"
             onClick={() => setShowHint(!showHint)}
-            className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-muted/50 hover:bg-muted border border-border text-muted-foreground hover:text-foreground transition cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] hover:bg-muted border border-border text-muted-foreground hover:text-foreground transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-indigo-600" />
+            <HelpCircle className="w-3.5 h-3.5 text-primary" />
             <span>{showHint ? 'Hide Hint' : 'Nuance Hint'}</span>
           </button>
         </div>
 
         {/* Center Prompt: Japanese Sentence with Cloze Blank */}
         <div className="my-auto py-6 space-y-5">
-          <div className="text-xl sm:text-2xl md:text-3xl font-bold font-japanese text-foreground tracking-tight leading-relaxed">
+          <div className="text-xl sm:text-2xl md:text-3xl font-bold font-japanese text-foreground tracking-tight leading-relaxed break-words">
             {onInspectKanji ? (
               <InteractiveKanjiText
                 text={prefix}
@@ -172,10 +183,10 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
               <span>{prefix}</span>
             )}
 
-            {/* Glowing Cloze Slot */}
-            <span className="inline-block mx-2 px-3.5 py-1 rounded-xl bg-muted/50 border-2 border-indigo-500 text-indigo-900 font-mono shadow-xs min-w-[130px] ring-2 ring-indigo-500/10 align-middle">
+            {/* Cloze Slot */}
+            <span className="inline-block mx-2 px-3.5 py-1 rounded-xl bg-[var(--tone-indigo-bg)] border-2 border-primary text-[var(--tone-indigo-fg)] font-mono shadow-2xs min-w-[120px] align-middle">
               {isEvaluated ? (
-                <span className={isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
+                <span className={isCorrect ? 'text-[var(--tone-emerald-fg)] font-bold' : 'text-[var(--tone-rose-fg)] font-bold'}>
                   {targetPattern}
                 </span>
               ) : (
@@ -196,41 +207,42 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
 
           {/* Form input for typing cloze text */}
           {!isEvaluated ? (
-            <form onSubmit={handleSubmit} className="max-w-md mx-auto relative pt-2">
-              <input
-                ref={inputRef}
-                type="text"
-                value={inputVal}
-                onChange={handleInputChange}
-                placeholder="文法パターンをひらがなで入力..."
-                className="w-full bg-card border border-border focus:border-indigo-600 rounded-2xl px-4 py-3 text-center text-lg font-japanese text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all font-semibold shadow-xs"
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck="false"
-              />
-              <button
-                type="submit"
-                className="absolute right-3 top-5 p-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition active:scale-95 cursor-pointer shadow-xs"
-                title="Submit Answer"
-              >
-                <CornerDownLeft className="w-3.5 h-3.5" />
-              </button>
+            <form onSubmit={handleSubmit} className="max-w-md mx-auto pt-2">
+              <div className="relative">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputVal}
+                  onChange={handleInputChange}
+                  placeholder="文法パターンをひらがなで入力..."
+                  className="w-full bg-[var(--surface-subtle)] border border-border focus:border-primary rounded-2xl pl-3.5 pr-12 py-3 text-left sm:text-center text-sm sm:text-lg font-japanese text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all font-semibold shadow-2xs"
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  spellCheck="false"
+                />
+                <button
+                  type="submit"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground transition active:scale-95 cursor-pointer shadow-2xs"
+                  title="Submit Answer"
+                  aria-label="Submit Answer"
+                >
+                  <CornerDownLeft className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </form>
           ) : (
             <div className="space-y-3 pt-3">
               {isCorrect ? (
-                <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>အဖြေမှန် (Correct) &bull; 正解</span>
-                </div>
+                <StatusBadge tone="emerald" size="md" icon={<CheckCircle2 className="w-4 h-4" />} className="font-mono font-semibold">
+                  အဖြေမှန် (Correct) • 正解
+                </StatusBadge>
               ) : (
-                <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-mono font-semibold">
-                  <XCircle className="w-4 h-4 text-rose-600" />
-                  <span>အဖြေမှန် (Expected): {targetPattern}</span>
-                </div>
+                <StatusBadge tone="rose" size="md" icon={<XCircle className="w-4 h-4" />} className="font-mono font-semibold">
+                  အဖြေမှန် (Expected): {targetPattern}
+                </StatusBadge>
               )}
 
-              <div className="text-sm sm:text-base font-semibold text-foreground font-myanmar">
+              <div className="text-sm sm:text-base font-semibold text-foreground font-myanmar leading-relaxed py-0.5">
                 {meaningMyanmar || englishTranslation || card.meaning}
               </div>
             </div>
@@ -263,12 +275,14 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="bg-muted/50 border border-border rounded-2xl p-3.5 text-xs text-foreground space-y-1.5 max-w-md mx-auto shadow-xs"
+                className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-3.5 text-xs text-foreground space-y-1.5 max-w-md mx-auto shadow-2xs"
               >
-                <span className="font-mono text-[10px] uppercase text-indigo-600 font-bold block">
+                <span className="font-mono text-[10px] uppercase text-[var(--tone-indigo-fg)] font-bold block">
                   Grammar Nuance Clue:
                 </span>
-                <p className="text-muted-foreground italic font-myanmar">&ldquo;{meaningMyanmar || englishTranslation}&rdquo;</p>
+                <p className="text-muted-foreground italic font-myanmar leading-relaxed py-0.5">
+                  &ldquo;{meaningMyanmar || englishTranslation}&rdquo;
+                </p>
                 {card.facet && (
                   <p className="text-[11px] text-muted-foreground font-mono">Facet: {card.facet}</p>
                 )}
@@ -281,15 +295,19 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
         <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pt-3 border-t border-border flex-wrap gap-2">
           {!isEvaluated ? (
             <>
-              <div className="flex items-center space-x-2 flex-wrap">
-                <span className="font-myanmar text-muted-foreground">ဟီရဂနဖြင့် ရိုက်ထည့်ပါ • Enter ခေါက်၍ အတည်ပြုပါ</span>
-                <span className="text-muted-foreground hidden sm:inline">&bull;</span>
-                <span className="font-myanmar text-muted-foreground hidden sm:inline">Space Bar နှိပ်၍ Flashcard သို့ ပြောင်းနိုင်သည်</span>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-myanmar text-muted-foreground leading-relaxed">
+                  ဟီရဂနဖြင့် ရိုက်ထည့်ပါ • Enter ခေါက်၍ အတည်ပြုပါ
+                </span>
+                <span className="text-muted-foreground hidden sm:inline" aria-hidden="true">•</span>
+                <span className="font-myanmar text-muted-foreground hidden sm:inline leading-relaxed">
+                  Space Bar နှိပ်၍ Flashcard သို့ ပြောင်းနိုင်သည်
+                </span>
               </div>
               <button
                 type="button"
                 onClick={handleReveal}
-                className="flex items-center space-x-1 text-muted-foreground hover:text-rose-600 transition cursor-pointer shrink-0"
+                className="flex items-center gap-1 text-muted-foreground hover:text-[var(--tone-rose-fg)] transition cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Give Up / Reveal</span>
@@ -301,9 +319,9 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
             </span>
           )}
         </div>
-      </motion.div>
+      </PaperCard>
 
-      {/* Post-evaluation Rating Controls with Paper Card Styling */}
+      {/* Post-evaluation Rating Controls with Stone & Paper Contrast Parity */}
       {isEvaluated && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -312,65 +330,61 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
           className="space-y-2"
         >
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <motion.button
-              whileHover={{ scale: 1.02, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+            <button
+              type="button"
               onClick={() => onRate('again')}
-              className="py-3 px-3 rounded-2xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition shadow-xs flex flex-col items-center justify-center cursor-pointer"
+              className="py-3 px-3 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] hover:brightness-95 text-[var(--tone-rose-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex items-center space-x-1">
+              <span className="flex items-center gap-1.5">
                 <span>Again</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-card border border-rose-200 text-rose-700 font-mono font-normal">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-card border border-[var(--tone-rose-border)] font-mono font-normal">
                   1
                 </span>
               </span>
-              <span className="text-[10px] text-rose-600 font-normal mt-1">&lt; 10m</span>
-            </motion.button>
+              <span className="text-[10px] opacity-85 font-normal mt-1">&lt; 10m</span>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+            <button
+              type="button"
               onClick={() => onRate('hard')}
-              className="py-3 px-3 rounded-2xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-700 font-semibold text-xs transition shadow-xs flex flex-col items-center justify-center cursor-pointer"
+              className="py-3 px-3 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] hover:brightness-95 text-[var(--tone-amber-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex items-center space-x-1">
+              <span className="flex items-center gap-1.5">
                 <span>Hard</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-card border border-amber-200 text-amber-700 font-mono font-normal">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-card border border-[var(--tone-amber-border)] font-mono font-normal">
                   2
                 </span>
               </span>
-              <span className="text-[10px] text-amber-600 font-normal mt-1">~1.2x</span>
-            </motion.button>
+              <span className="text-[10px] opacity-85 font-normal mt-1">~1.2x</span>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+            <button
+              type="button"
               onClick={() => onRate('good')}
-              className="py-3 px-3 rounded-2xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs transition shadow-xs flex flex-col items-center justify-center cursor-pointer"
+              className="py-3 px-3 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] hover:brightness-95 text-[var(--tone-emerald-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex items-center space-x-1">
+              <span className="flex items-center gap-1.5">
                 <span>Good</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-card border border-emerald-200 text-emerald-700 font-mono font-normal">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-card border border-[var(--tone-emerald-border)] font-mono font-normal">
                   3
                 </span>
               </span>
-              <span className="text-[10px] text-emerald-600 font-normal mt-1">~2.5x</span>
-            </motion.button>
+              <span className="text-[10px] opacity-85 font-normal mt-1">~2.5x</span>
+            </button>
 
-            <motion.button
-              whileHover={{ scale: 1.02, y: -2 }}
-              whileTap={{ scale: 0.97 }}
+            <button
+              type="button"
               onClick={() => onRate('easy')}
-              className="py-3 px-3 rounded-2xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition shadow-xs flex flex-col items-center justify-center cursor-pointer"
+              className="py-3 px-3 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] hover:brightness-95 text-[var(--tone-indigo-fg)] font-semibold text-xs transition shadow-2xs flex flex-col items-center justify-center cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex items-center space-x-1">
+              <span className="flex items-center gap-1.5">
                 <span>Easy</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-card border border-indigo-200 text-indigo-700 font-mono font-normal">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-card border border-[var(--tone-indigo-border)] font-mono font-normal">
                   4
                 </span>
               </span>
-              <span className="text-[10px] text-indigo-600 font-normal mt-1">&gt; 3.0x</span>
-            </motion.button>
+              <span className="text-[10px] opacity-85 font-normal mt-1">&gt; 3.0x</span>
+            </button>
           </div>
           <p className="text-[10px] text-center text-muted-foreground font-mono">
             Press numeric keys [1], [2], [3], [4] on your keyboard
