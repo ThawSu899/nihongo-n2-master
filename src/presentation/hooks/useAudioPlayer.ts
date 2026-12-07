@@ -322,13 +322,16 @@ export function useAudioPlayer() {
 
         utterance.onerror = (e) => {
           // 'canceled' or 'interrupted' is expected when stopping or starting a new sound
-          if (e.error !== 'canceled' && e.error !== 'interrupted') {
+          const wasCanceled = e.error === 'canceled' || e.error === 'interrupted';
+          if (!wasCanceled) {
             console.warn('SpeechSynthesis error:', e.error);
           }
           setIsPlaying(false);
           setCurrentPlayingText(null);
           setActiveSpeaker(null);
-          onComplete?.();
+          if (!wasCanceled) {
+            onComplete?.();
+          }
         };
 
         window.speechSynthesis.speak(utterance);

@@ -21,6 +21,8 @@ import {
   Flame,
   Star,
   FileText,
+  Play,
+  Square,
 } from 'lucide-react';
 import {
   LessonPack,
@@ -290,6 +292,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   const [isSpeakingTts, setIsSpeakingTts] = useState<boolean>(false);
   const [isLooping3x, setIsLooping3x] = useState<boolean>(false);
   const loopControllerRef = useRef<Shadowing3xController | null>(null);
+
+  // Stage 5 Example Sentences sequential 1x auto-play state
+  const [activeSentenceIndex, setActiveSentenceIndex] = useState<number | null>(null);
+  const [isAutoPlayingSentences, setIsAutoPlayingSentences] = useState<boolean>(false);
+  const sentenceRowRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const sentenceAutoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sentenceSeqRunIdRef = useRef<number>(0);
 
   const [blindListeningMode, setBlindListeningMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
@@ -597,7 +606,97 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     return extractSpeakableJapaneseFromQuestion(fallbackQ) || pack.vocabularies?.[0]?.ja || '';
   }, [currentStage, pack, vocabIndex, exerciseIndex, dokkaiPassage, testIncorrectQuestions]);
 
+  const clearSentenceAutoTimer = useCallback(() => {
+    if (sentenceAutoTimerRef.current) {
+      clearTimeout(sentenceAutoTimerRef.current);
+      sentenceAutoTimerRef.current = null;
+    }
+  }, []);
+
+  const stopSentenceAutoPlay = useCallback(
+    (stopAudio = true) => {
+      sentenceSeqRunIdRef.current += 1;
+      clearSentenceAutoTimer();
+      setIsAutoPlayingSentences(false);
+      if (stopAudio) {
+        stop();
+      }
+    },
+    [clearSentenceAutoTimer, stop]
+  );
+
+  const playSentenceStep = useCallback(
+    (idx: number, runId: number) => {
+      if (sentenceSeqRunIdRef.current !== runId) return;
+      const sentences = pack.sentences;
+      if (idx < 0 || idx >= sentences.length) {
+        setIsAutoPlayingSentences(false);
+        return;
+      }
+
+      const sentence = sentences[idx];
+      setActiveSentenceIndex(idx);
+
+      const advanceToNext = () => {
+        if (sentenceSeqRunIdRef.current !== runId) return;
+        if (idx + 1 >= sentences.length) {
+          setIsAutoPlayingSentences(false);
+          return;
+        }
+        clearSentenceAutoTimer();
+        sentenceAutoTimerRef.current = setTimeout(() => {
+          sentenceAutoTimerRef.current = null;
+          playSentenceStep(idx + 1, runId);
+        }, 850);
+      };
+
+      if (!cleanJapanesePrompt(sentence.ja)) {
+        advanceToNext();
+        return;
+      }
+
+      play(sentence.ja, sentence.audio, undefined, undefined, advanceToNext);
+    },
+    [pack.sentences, clearSentenceAutoTimer, play]
+  );
+
+  const handleToggleSentenceAutoPlay = useCallback(() => {
+    if (isAutoPlayingSentences) {
+      stopSentenceAutoPlay(true);
+      return;
+    }
+    if (pack.sentences.length === 0) return;
+
+    if (loopControllerRef.current) {
+      loopControllerRef.current.cancel();
+      loopControllerRef.current = null;
+      setIsLooping3x(false);
+      setIsSpeakingTts(false);
+    }
+
+    const startIdx =
+      activeSentenceIndex !== null &&
+      activeSentenceIndex >= 0 &&
+      activeSentenceIndex < pack.sentences.length - 1
+        ? activeSentenceIndex
+        : 0;
+
+    sentenceSeqRunIdRef.current += 1;
+    const runId = sentenceSeqRunIdRef.current;
+    clearSentenceAutoTimer();
+    setIsAutoPlayingSentences(true);
+    playSentenceStep(startIdx, runId);
+  }, [
+    isAutoPlayingSentences,
+    stopSentenceAutoPlay,
+    pack.sentences.length,
+    activeSentenceIndex,
+    clearSentenceAutoTimer,
+    playSentenceStep,
+  ]);
+
   const speakCurrentSpeech = useCallback((textToSpeak?: string, targetRate?: number) => {
+    stopSentenceAutoPlay(false);
     if (loopControllerRef.current) {
       loopControllerRef.current.cancel();
       loopControllerRef.current = null;
@@ -621,9 +720,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       },
       onError: () => setIsSpeakingTts(false),
     });
-  }, [getCurrentSpeakableJapanese, playbackRate, blindListeningMode]);
+  }, [stopSentenceAutoPlay, getCurrentSpeakableJapanese, playbackRate, blindListeningMode]);
 
   const handleToggle3xLoop = useCallback(() => {
+    stopSentenceAutoPlay(false);
     if (isLooping3x) {
       if (loopControllerRef.current) {
         loopControllerRef.current.cancel();
@@ -658,7 +758,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         },
       }
     );
-  }, [isLooping3x, getCurrentSpeakableJapanese, playbackRate, blindListeningMode]);
+  }, [stopSentenceAutoPlay, isLooping3x, getCurrentSpeakableJapanese, playbackRate, blindListeningMode]);
 
   const handleSelectSpeed = useCallback((newRate: number) => {
     setPlaybackRate(newRate);
@@ -734,9 +834,40 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     return () => window.removeEventListener('keydown', handleKeyR);
   }, [speakCurrentSpeech]);
 
+  // Auto-scroll active Stage 5 sentence row into view when sequential index advances
+  useEffect(() => {
+    if (currentStage !== 5 || activeSentenceIndex === null) return;
+    const rowEl = sentenceRowRefs.current[activeSentenceIndex];
+    if (rowEl && typeof rowEl.scrollIntoView === 'function') {
+      rowEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [currentStage, activeSentenceIndex]);
+
+  // Stop sequential Stage 5 sentence playback when leaving Stage 5 or switching packs
+  const wasStage5Ref = useRef<boolean>(currentStage === 5);
+  useEffect(() => {
+    if (wasStage5Ref.current && currentStage !== 5) {
+      stopSentenceAutoPlay(true);
+      setActiveSentenceIndex(null);
+    }
+    wasStage5Ref.current = currentStage === 5;
+  }, [currentStage, stopSentenceAutoPlay]);
+
+  useEffect(() => {
+    sentenceRowRefs.current = [];
+    stopSentenceAutoPlay(false);
+    setActiveSentenceIndex(null);
+  }, [pack.id, stopSentenceAutoPlay]);
+
   // Unmount cleanup to cancel active speech synthesis and loops
   useEffect(() => {
     return () => {
+      sentenceSeqRunIdRef.current += 1;
+      if (sentenceAutoTimerRef.current) {
+        clearTimeout(sentenceAutoTimerRef.current);
+        sentenceAutoTimerRef.current = null;
+      }
+      stop();
       if (loopControllerRef.current) {
         loopControllerRef.current.cancel();
       }
@@ -744,7 +875,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         window.speechSynthesis.cancel();
       }
     };
-  }, []);
+  }, [stop]);
 
   const handleCheckAnswer = async () => {
     const q = getCurrentQuestion();
@@ -1922,13 +2053,44 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
           {/* STAGE 5: EXAMPLE SENTENCES */}
           {currentStage === 5 && (
             <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
-              <div className="space-y-1.5">
-                <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
-                  အဆင့် ၅ • နမူနာဝါကျများ (Sentences)
-                </StatusBadge>
-                <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar">
-                  ဝါကျတွင်း လက်တွေ့အသုံးများ
-                </h2>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
+                    အဆင့် ၅ • နမူနာဝါကျများ (Sentences)
+                  </StatusBadge>
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar">
+                    ဝါကျတွင်း လက်တွေ့အသုံးများ
+                  </h2>
+                </div>
+
+                {pack.sentences.length > 0 && (
+                  <div className="flex items-center gap-2 shrink-0">
+                    {activeSentenceIndex !== null && (
+                      <StatusBadge
+                        tone={isAutoPlayingSentences ? 'indigo' : 'neutral'}
+                        size="xs"
+                        className="font-mono"
+                      >
+                        {activeSentenceIndex + 1} / {pack.sentences.length}
+                      </StatusBadge>
+                    )}
+                    <Button
+                      variant={isAutoPlayingSentences ? 'danger' : 'primary'}
+                      size="sm"
+                      onClick={handleToggleSentenceAutoPlay}
+                      leftIcon={
+                        isAutoPlayingSentences ? (
+                          <Square className="w-3.5 h-3.5 fill-current" />
+                        ) : (
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                        )
+                      }
+                      aria-pressed={isAutoPlayingSentences}
+                    >
+                      {isAutoPlayingSentences ? 'Stop Auto-Play' : 'Play All (1x)'}
+                    </Button>
+                  </div>
+                )}
               </div>
 
               {/* Blind Mode Notice in Stage 5 */}
@@ -1949,105 +2111,142 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               )}
 
               <div className="space-y-3">
-                {pack.sentences.map((s) => (
-                  <PaperCard
-                    key={s.id}
-                    variant="subtle"
-                    radius="2xl"
-                    padding="sm"
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-colors hover:border-[var(--border-strong)]"
-                  >
+                {pack.sentences.map((s, idx) => {
+                  const isActiveSentence = activeSentenceIndex === idx;
+                  const isRowPlayingSingle =
+                    isPlaying &&
+                    !isShadowing3x &&
+                    currentPlayingText === s.ja &&
+                    (activeSentenceIndex === null || isActiveSentence);
+                  const isRowLooping3x =
+                    isShadowing3x &&
+                    currentPlayingText === s.ja &&
+                    (activeSentenceIndex === null || isActiveSentence);
+
+                  return (
                     <div
-                      onClick={() => {
-                        if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
+                      key={s.id}
+                      ref={(el) => {
+                        sentenceRowRefs.current[idx] = el;
                       }}
-                      className="space-y-1.5 min-w-0 flex-1"
+                      data-active-sentence={isActiveSentence ? 'true' : 'false'}
                     >
-                      <div
-                        onClick={(e) => {
-                          if (maskState.hideKanji) {
-                            e.stopPropagation();
-                            toggleRevealItem(s.id, 'kanji');
-                          }
-                        }}
-                        className={`text-base sm:text-lg font-japanese font-medium text-foreground leading-relaxed break-words transition duration-300 ${
-                          (blindListeningMode && !blindRevealed) || (maskState.hideKanji && !revealedItems[s.id]?.kanji)
-                            ? 'filter blur-md select-none cursor-pointer'
-                            : ''
+                      <PaperCard
+                        variant={isActiveSentence ? 'default' : 'subtle'}
+                        radius="2xl"
+                        padding="sm"
+                        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition-all ${
+                          isActiveSentence
+                            ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] ring-2 ring-indigo-500/20 shadow-sm'
+                            : 'hover:border-[var(--border-strong)]'
                         }`}
-                        title={maskState.hideKanji && !revealedItems[s.id]?.kanji ? 'Tap to reveal sentence' : undefined}
                       >
-                        {s.ja}
-                      </div>
-                      <div
-                        onClick={(e) => {
-                          if (maskState.hideBurmese) {
-                            e.stopPropagation();
-                            toggleRevealItem(s.id, 'burmese');
-                          }
-                        }}
-                        className={`text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5 transition duration-300 ${
-                          (blindListeningMode && !blindRevealed) || (maskState.hideBurmese && !revealedItems[s.id]?.burmese)
-                            ? 'filter blur-md select-none cursor-pointer'
-                            : ''
-                        }`}
-                        title={maskState.hideBurmese && !revealedItems[s.id]?.burmese ? 'Tap to reveal Burmese' : undefined}
-                      >
-                        {s.translation.my || s.translationMy || s.translation.en}
-                      </div>
-                      {s.translation.en && (s.translation.my || s.translationMy) && (
-                        <div className="text-[11px] text-muted-foreground leading-relaxed">{s.translation.en}</div>
-                      )}
-                    </div>
+                        <div
+                          onClick={() => {
+                            if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
+                          }}
+                          className="space-y-1.5 min-w-0 flex-1"
+                        >
+                          <div className="flex items-center gap-2">
+                            <StatusBadge
+                              tone={isActiveSentence ? 'indigo' : 'neutral'}
+                              size="xs"
+                              className="font-mono"
+                            >
+                              {`#${idx + 1}`}
+                            </StatusBadge>
+                          </div>
+                          <div
+                            onClick={(e) => {
+                              if (maskState.hideKanji) {
+                                e.stopPropagation();
+                                toggleRevealItem(s.id, 'kanji');
+                              }
+                            }}
+                            className={`text-base sm:text-lg font-japanese font-medium text-foreground leading-relaxed break-words transition duration-300 ${
+                              (blindListeningMode && !blindRevealed) || (maskState.hideKanji && !revealedItems[s.id]?.kanji)
+                                ? 'filter blur-md select-none cursor-pointer'
+                                : ''
+                            }`}
+                            title={maskState.hideKanji && !revealedItems[s.id]?.kanji ? 'Tap to reveal sentence' : undefined}
+                          >
+                            {s.ja}
+                          </div>
+                          <div
+                            onClick={(e) => {
+                              if (maskState.hideBurmese) {
+                                e.stopPropagation();
+                                toggleRevealItem(s.id, 'burmese');
+                              }
+                            }}
+                            className={`text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5 transition duration-300 ${
+                              (blindListeningMode && !blindRevealed) || (maskState.hideBurmese && !revealedItems[s.id]?.burmese)
+                                ? 'filter blur-md select-none cursor-pointer'
+                                : ''
+                            }`}
+                            title={maskState.hideBurmese && !revealedItems[s.id]?.burmese ? 'Tap to reveal Burmese' : undefined}
+                          >
+                            {s.translation.my || s.translationMy || s.translation.en}
+                          </div>
+                          {s.translation.en && (s.translation.my || s.translationMy) && (
+                            <div className="text-[11px] text-muted-foreground leading-relaxed">{s.translation.en}</div>
+                          )}
+                        </div>
 
-                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (isPlaying && currentPlayingText === s.ja) {
-                            stop();
-                          } else {
-                            play(s.ja, s.audio);
-                          }
-                        }}
-                        className={`p-2.5 rounded-xl transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                          isPlaying && currentPlayingText === s.ja
-                            ? 'bg-primary text-primary-foreground ring-2 ring-primary/40 shadow-xs animate-pulse'
-                            : 'bg-card hover:bg-muted text-foreground border border-border'
-                        }`}
-                        aria-label="Play sentence audio"
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
+                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              stopSentenceAutoPlay(false);
+                              if (isRowPlayingSingle) {
+                                stop();
+                              } else {
+                                setActiveSentenceIndex(idx);
+                                play(s.ja, s.audio);
+                              }
+                            }}
+                            className={`p-2.5 rounded-xl transition shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                              isRowPlayingSingle
+                                ? 'bg-primary text-primary-foreground ring-2 ring-primary/40 shadow-xs animate-pulse'
+                                : 'bg-card hover:bg-muted text-foreground border border-border'
+                            }`}
+                            aria-label="Play sentence audio"
+                          >
+                            <Volume2 className="w-4 h-4" />
+                          </button>
 
-                      {/* 3x Shadowing Loop Button */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (isShadowing3x && currentPlayingText === s.ja) {
-                            stop();
-                          } else {
-                            play3xShadowingLoop(s.ja, s.audio);
-                          }
-                        }}
-                        className={`px-2.5 py-2 rounded-xl text-xs font-medium border flex items-center gap-1 transition cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                          isShadowing3x && currentPlayingText === s.ja
-                            ? 'bg-warning text-warning-foreground border-warning shadow-2xs animate-pulse'
-                            : 'bg-[var(--tone-amber-bg)] hover:brightness-95 text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
-                        }`}
-                        aria-label="3x Shadowing Loop"
-                        title="Replay 3 times with 1.5s pause for vocal shadowing practice"
-                      >
-                        <span aria-hidden="true">🔁</span>
-                        <span className="text-[11px]">
-                          {isShadowing3x && currentPlayingText === s.ja
-                            ? `3x (${shadowing3xIteration}/3)`
-                            : '3x Loop'}
-                        </span>
-                      </button>
+                          {/* 3x Shadowing Loop Button */}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              stopSentenceAutoPlay(false);
+                              if (isRowLooping3x) {
+                                stop();
+                              } else {
+                                setActiveSentenceIndex(idx);
+                                play3xShadowingLoop(s.ja, s.audio);
+                              }
+                            }}
+                            className={`px-2.5 py-2 rounded-xl text-xs font-medium border flex items-center gap-1 transition cursor-pointer font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                              isRowLooping3x
+                                ? 'bg-warning text-warning-foreground border-warning shadow-2xs animate-pulse'
+                                : 'bg-[var(--tone-amber-bg)] hover:brightness-95 text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
+                            }`}
+                            aria-label="3x Shadowing Loop"
+                            title="Replay 3 times with 1.5s pause for vocal shadowing practice"
+                          >
+                            <span aria-hidden="true">🔁</span>
+                            <span className="text-[11px]">
+                              {isRowLooping3x
+                                ? `3x (${shadowing3xIteration}/3)`
+                                : '3x Loop'}
+                            </span>
+                          </button>
+                        </div>
+                      </PaperCard>
                     </div>
-                  </PaperCard>
-                ))}
+                  );
+                })}
               </div>
 
               <button
