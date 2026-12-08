@@ -36,8 +36,9 @@ import { JLPTMissionControl } from '../components/JLPTMissionControl';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { StatusBadge } from '../components/ui/StatusBadge';
-import { ProgressRing } from '../components/ui/ProgressBar';
+import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
+import { ProgressBar, ProgressRing } from '../components/ui/ProgressBar';
+import { Button } from '../components/ui/Button';
 
 interface HomeScreenProps {
   profile: UserProfile;
@@ -174,18 +175,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const isSessionActive = timerState.state === 'running' || timerState.state === 'paused';
   const masteryState = masteryRecord?.state || 'new';
 
-  const getMasteryBadgeClass = (state: string) => {
+  const getMasteryTone = (state: string): StatusTone => {
     switch (state) {
       case 'mastered':
-        return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 shadow-xs';
+        return 'emerald';
       case 'retained':
-        return 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 shadow-xs';
+        return 'indigo';
       case 'familiar':
-        return 'bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800 shadow-xs';
+        return 'sky';
       case 'learning':
-        return 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800 shadow-xs';
+        return 'amber';
       default:
-        return 'bg-muted text-card-foreground border-border';
+        return 'neutral';
     }
   };
 
@@ -305,13 +306,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <span className="text-muted-foreground font-mono text-[11px]">
                 {activeLesson.level} Day {activeLesson.number} • Lesson {activeLesson.number} of {totalInLevel}
               </span>
-              <span
-                className={`text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border ${getMasteryBadgeClass(
-                  masteryState
-                )}`}
-              >
+              <StatusBadge tone={getMasteryTone(masteryState)} size="xs" uppercase>
                 {masteryState}
-              </span>
+              </StatusBadge>
               {effectiveStreak > 0 ? (
                 <StatusBadge
                   tone="amber"
@@ -333,53 +330,57 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   </span>
                 )}
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 font-burmese">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 font-myanmar py-0.5">
                 {descriptionNode}
               </p>
             </div>
 
             {/* Competency Badges */}
             <div className="flex items-center gap-2 flex-wrap text-xs pt-1">
-              <span className="px-2.5 py-1 rounded-lg bg-muted/60 border border-border text-foreground font-mono text-[11px]">
+              <StatusBadge tone="neutral" size="sm" className="font-mono">
                 🎯 {activeLesson.targetVocabCount} Vocabulary
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-muted/60 border border-border text-foreground font-mono text-[11px]">
+              </StatusBadge>
+              <StatusBadge tone="neutral" size="sm" className="font-mono">
                 ✍️ {activeLesson.targetKanjiCount} Kanji
-              </span>
+              </StatusBadge>
               {activeLesson.grammarTopics?.length > 0 && (
-                <span className="px-2.5 py-1 rounded-lg bg-muted/60 border border-border text-foreground font-mono text-[11px]">
+                <StatusBadge tone="neutral" size="sm" className="font-mono">
                   📖 {activeLesson.grammarTopics.length} Patterns
-                </span>
+                </StatusBadge>
               )}
             </div>
           </div>
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-3 shrink-0">
-            <button
+            <Button
+              variant="primary"
+              size="lg"
               onClick={() => onStartStudy(activeLesson.id)}
-              className="px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center space-x-2.5 transition shadow-sm active:scale-[0.98] cursor-pointer"
+              leftIcon={<Play className="w-4 h-4 fill-current" />}
             >
-              <Play className="w-4 h-4 fill-white" />
-              <span>{startButtonText}</span>
-            </button>
+              {startButtonText}
+            </Button>
 
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={() => onNavigate('curriculum')}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-card hover:bg-muted text-card-foreground text-xs font-medium transition border border-border text-center cursor-pointer active:scale-95 shadow-xs"
+                className="flex-1"
               >
                 Curriculum Map
-              </button>
+              </Button>
               {onOpenReference && (
-                <button
+                <Button
+                  variant="secondary"
+                  size="sm"
                   onClick={() => onOpenReference('counters')}
-                  className="px-3 py-2.5 rounded-xl bg-card hover:bg-muted text-card-foreground text-xs font-medium transition border border-border flex items-center justify-center space-x-1.5 shadow-xs cursor-pointer active:scale-95"
+                  leftIcon={<BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />}
                   title="Open N5 Counters & Expressions Reference Workbench"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                   <span className="hidden sm:inline">Reference</span>
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -418,16 +419,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
           </div>
 
-          <button
+          <Button
+            variant="primary"
+            size="sm"
             onClick={(e) => {
               e.stopPropagation();
               onOpenSrs();
             }}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs shrink-0 active:scale-95"
+            rightIcon={<ChevronRight className="w-4 h-4" />}
+            className="shrink-0"
           >
-            <span>Review Now</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+            Review Now
+          </Button>
         </PaperCard>
       )}
 
@@ -445,12 +448,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer group"
         >
           <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-center justify-center text-rose-600 shrink-0 group-hover:scale-105 transition-transform shadow-xs">
-              <Flame className="w-5 h-5 text-rose-600 fill-rose-500 animate-pulse" />
+            <div className="w-10 h-10 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] flex items-center justify-center text-[var(--tone-rose-fg)] shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+              <Flame className="w-5 h-5 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-sm font-bold text-foreground group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                <span className="text-sm font-bold text-foreground group-hover:text-[var(--tone-rose-fg)] transition-colors">
                   🔥 Leech Drill Mode (အားနည်းချက် အထူးလေ့ကျင့်ခန်း)
                 </span>
                 <StatusBadge tone="rose" size="xs">
@@ -463,16 +466,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
           </div>
 
-          <button
+          <Button
+            variant="danger"
+            size="sm"
             onClick={(e) => {
               e.stopPropagation();
               handleLaunchLeechDrill();
             }}
-            className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs shrink-0 active:scale-95"
+            rightIcon={<ChevronRight className="w-4 h-4" />}
+            className="shrink-0"
           >
-            <span>Drill Now (အထူးလေ့ကျင့်မည်)</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+            Drill Now (အထူးလေ့ကျင့်မည်)
+          </Button>
         </PaperCard>
       )}
 
@@ -513,13 +518,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
           </div>
           <div className="space-y-1.5">
-            <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-              <div
-                className="bg-indigo-600 dark:bg-indigo-500 h-1.5 rounded-full transition-all duration-300"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <p className="text-[10px] text-muted-foreground font-sans truncate leading-relaxed py-0.5">
+            <ProgressBar value={progressPercent} tone="indigo" size="xs" />
+            <p className="text-[10px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
               {todayMinutes >= goalMinutes
                 ? '🎉 နေ့စဉ် ရည်မှန်းချက် ပြည့်မီပါပြီ!'
                 : 'နေ့စဉ် ၆ နာရီ လေ့လာရေး ပန်းတိုင်'}
@@ -584,7 +584,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </span>
             </div>
           </div>
-          <p className="text-[11px] text-muted-foreground font-sans leading-relaxed py-0.5">
+          <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
             {effectiveStreak > 0
               ? `${effectiveStreak} ရက် ဆက်တိုက်လေ့လာထားသည်`
               : 'ယနေ့ စတင်လေ့လာပါ (04:00 AM Rollover)'}
@@ -616,13 +616,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </div>
           </div>
           <div className="space-y-1.5">
-            <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-              <div
-                className="bg-sky-600 dark:bg-sky-500 h-1.5 rounded-full transition-all duration-300"
-                style={{ width: `${effectiveRetention !== null ? Math.min(100, Math.round(effectiveRetention * 100)) : 0}%` }}
-              />
-            </div>
-            <p className="text-[10px] text-muted-foreground font-sans truncate leading-relaxed py-0.5">
+            <ProgressBar
+              value={effectiveRetention !== null ? Math.round(effectiveRetention * 100) : 0}
+              tone="sky"
+              size="xs"
+            />
+            <p className="text-[10px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
               {effectiveRetention !== null
                 ? 'FSRS ရေရှည်မှတ်မိနှုန်း • ၃၀ ရက် ပျမ်းမျှ'
                 : 'No valid review history (N/A) • မှတ်တမ်းမရှိသေးပါ'}
@@ -974,12 +973,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <StatusBadge tone="indigo" size="xs">
               🎯 {dailyPlan.focusedMinutes ?? 360}m Focused Study
             </StatusBadge>
-            <span className="px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground border border-border text-xs font-mono">
+            <StatusBadge tone="neutral" size="xs" className="font-mono">
               ⚙️ {dailyPlan.adminMinutes ?? 30}m Setup &amp; Wrap-up
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-muted/60 text-muted-foreground border border-border text-xs font-mono">
+            </StatusBadge>
+            <StatusBadge tone="neutral" size="xs" className="font-mono">
               {dailyPlan.scheduleMode === 'around_work' ? '🏢 Configured Around Work' : '⏱️ Standard Immersion'}
-            </span>
+            </StatusBadge>
           </div>
         </div>
 
@@ -995,40 +994,40 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 key={block.id}
                 className={`p-3.5 sm:p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
                   isWork
-                    ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200/80 dark:border-amber-900/40 text-amber-900 dark:text-amber-200'
+                    ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
                     : block.status === 'completed'
-                    ? 'bg-muted/40 border-border text-muted-foreground'
+                    ? 'bg-[var(--surface-subtle)] border-border text-muted-foreground'
                     : isFocused
-                    ? 'bg-card border-border text-card-foreground hover:bg-muted/40'
-                    : 'bg-muted/20 border-border/50 text-muted-foreground'
+                    ? 'bg-card border-border text-card-foreground hover:bg-[var(--surface-subtle)]'
+                    : 'bg-[var(--surface-subtle)] border-border/60 text-muted-foreground'
                 }`}
               >
                 <div className="flex items-center space-x-3.5">
-                  <span className="text-xs font-mono text-muted-foreground shrink-0 min-w-[90px]">
+                  <span className="text-xs font-mono text-muted-foreground shrink-0 min-w-[90px] tabular-nums">
                     {block.startTime} – {block.endTime}
                   </span>
                   <div>
                     <div className="text-xs font-semibold text-foreground flex items-center space-x-1.5 flex-wrap gap-1">
                       <span>{block.title}</span>
                       {isFocused && (
-                        <span className="text-[10px] text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded font-mono border border-indigo-200 dark:border-indigo-800">
+                        <StatusBadge tone="indigo" size="xs" className="font-mono">
                           focused study
-                        </span>
+                        </StatusBadge>
                       )}
                       {isAdmin && (
-                        <span className="text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded font-mono border border-border">
+                        <StatusBadge tone="neutral" size="xs" className="font-mono">
                           admin
-                        </span>
+                        </StatusBadge>
                       )}
                       {isWork && (
-                        <span className="text-[10px] text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/60 px-1.5 py-0.5 rounded font-mono border border-amber-300 dark:border-amber-700">
+                        <StatusBadge tone="amber" size="xs" className="font-mono">
                           protected work hours
-                        </span>
+                        </StatusBadge>
                       )}
                       {isBreak && (
-                        <span className="text-[10px] text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded font-mono border border-emerald-200 dark:border-emerald-800">
+                        <StatusBadge tone="emerald" size="xs" className="font-mono">
                           break
-                        </span>
+                        </StatusBadge>
                       )}
                     </div>
                     {block.reason && (
@@ -1038,22 +1037,28 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
 
                 <div className="flex items-center space-x-3 self-end sm:self-auto shrink-0">
-                  <span className="text-xs font-mono text-muted-foreground">{block.plannedMinutes} min</span>
+                  <span className="text-xs font-mono text-muted-foreground tabular-nums">{block.plannedMinutes} min</span>
                   {isWork ? (
-                    <span className="text-xs font-mono text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded bg-amber-100/80 dark:bg-amber-900/40">
+                    <StatusBadge tone="amber" size="xs" className="font-mono">
                       Work Protected
-                    </span>
+                    </StatusBadge>
                   ) : block.status === 'completed' ? (
-                    <span className="text-xs text-emerald-800 dark:text-emerald-300 flex items-center font-medium font-mono px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-                      <CheckCircle className="w-3.5 h-3.5 mr-1" /> Done
-                    </span>
+                    <StatusBadge
+                      tone="emerald"
+                      size="xs"
+                      icon={<CheckCircle className="w-3.5 h-3.5" />}
+                      className="font-mono"
+                    >
+                      Done
+                    </StatusBadge>
                   ) : (
-                    <button
+                    <Button
+                      variant="subtle"
+                      size="xs"
                       onClick={() => onStartStudy(activeLesson.id)}
-                      className="text-xs px-3.5 py-1.5 rounded-xl bg-muted hover:bg-muted/80 text-foreground font-semibold transition cursor-pointer active:scale-95 border border-border"
                     >
                       Start
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>

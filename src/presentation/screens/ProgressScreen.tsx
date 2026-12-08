@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { BarChart2, Download, Upload, Database, CheckCircle } from 'lucide-react';
 import { db } from '../../data/db/dexie-db';
 import { BackupManager } from '../../data/backup/backup-manager';
@@ -27,6 +27,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
   const [totalCards, setTotalCards] = useState(0);
   const [trueRetention, setTrueRetention] = useState<number | null>(null);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
+  const restoreInputRef = useRef<HTMLInputElement>(null);
 
   const clock = new SystemClock();
 
@@ -219,16 +220,21 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
             Export Local JSON Snapshot
           </Button>
 
-          <label className="inline-flex items-center gap-2 px-4 py-2 min-h-[34px] rounded-xl bg-card hover:bg-[var(--surface-subtle)] text-foreground text-xs font-semibold transition border border-border hover:border-[var(--border-strong)] cursor-pointer shadow-2xs">
-            <Upload className="w-4 h-4 text-primary" />
-            <span>Restore from JSON File</span>
-            <input
-              type="file"
-              accept=".json"
-              onChange={handleImportJson}
-              className="hidden"
-            />
-          </label>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => restoreInputRef.current?.click()}
+            leftIcon={<Upload className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
+          >
+            Restore from JSON File
+          </Button>
+          <input
+            ref={restoreInputRef}
+            type="file"
+            accept=".json"
+            onChange={handleImportJson}
+            className="hidden"
+          />
         </div>
       </PaperCard>
     </PageContainer>

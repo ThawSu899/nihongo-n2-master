@@ -15,6 +15,10 @@ import {
 } from '../../domain/analytics/streak-calculator';
 import { db } from '../../data/db/dexie-db';
 import { PaperCard } from './ui/PaperCard';
+import { Button } from './ui/Button';
+import { ProgressBar, ProgressRing } from './ui/ProgressBar';
+import { SegmentedControl } from './ui/SegmentedControl';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface DailyTargetStreakWidgetProps {
   currentStreak?: number;
@@ -175,11 +179,6 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
     }));
   }, [dbWeeklyHistory, effectiveStreak]);
 
-  // SVG Circular progress math (r=38, circumference=238.76)
-  const radius = 38;
-  const circumference = 2 * Math.PI * radius;
-  const strokeOffset = circumference - (percent / 100) * circumference;
-
   return (
     <PaperCard
       as="section"
@@ -192,20 +191,24 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-400 shrink-0 shadow-xs">
-            <Flame className="w-5 h-5 text-amber-500 animate-pulse" />
+          <div className="p-2.5 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] shrink-0 shadow-2xs">
+            <Flame className="w-5 h-5 animate-pulse" />
           </div>
           <div>
             <h3 className="text-foreground font-bold text-base sm:text-lg flex items-center gap-2">
               <span>Daily Target &amp; Study Streak</span>
               {isProtected && (
-                <span className="text-[10px] font-mono font-medium text-cyan-700 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-200 dark:border-cyan-800 px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
-                  <Snowflake className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
-                  <span>Protected</span>
-                </span>
+                <StatusBadge
+                  tone="sky"
+                  size="xs"
+                  icon={<Snowflake className="w-3 h-3" />}
+                  className="font-mono"
+                >
+                  Protected
+                </StatusBadge>
               )}
             </h3>
-            <p className="text-muted-foreground text-xs font-burmese mt-0.5 leading-relaxed">
+            <p className="text-muted-foreground text-xs font-myanmar mt-0.5 leading-relaxed py-0.5">
               နေ့စဉ် လေ့လာရေး ပန်းတိုင်နှင့် ရက်ဆက် လေ့လာမှု အလေ့အကျင့်
             </p>
           </div>
@@ -214,23 +217,19 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
         {/* Quick Goal Selector */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider">Goal:</span>
-          <div className="flex items-center gap-1 p-1 bg-muted/60 border border-border rounded-xl">
-            {TARGET_PRESETS.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => handleSetTarget(t)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
-                  target === t
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
-                }`}
-                title={`Set daily target to ${t} words`}
-              >
-                {`${t}w`}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            options={TARGET_PRESETS.map((t) => ({
+              value: String(t),
+              label: `${t}w`,
+              title: `Set daily target to ${t} words`,
+            }))}
+            value={String(target)}
+            onChange={(val) => handleSetTarget(Number(val))}
+            ariaLabel="Daily word goal preset"
+            variant="primary"
+            size="sm"
+            className="font-mono"
+          />
         </div>
       </div>
 
@@ -245,19 +244,19 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
           className="space-y-3 transition flex flex-col justify-between"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
-              <Flame className="w-4 h-4 text-amber-600 dark:text-amber-400" /> Study Streak
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--tone-amber-fg)] flex items-center gap-1.5">
+              <Flame className="w-4 h-4" /> Study Streak
             </span>
-            <span className="text-[10px] font-mono text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded-full font-semibold">
+            <StatusBadge tone="amber" size="xs" className="font-mono font-semibold">
               {effectiveStreak > 0 ? 'Active 🔥' : 'Start Today'}
-            </span>
+            </StatusBadge>
           </div>
 
           <div className="flex items-baseline gap-2">
-            <span className="text-4xl font-black font-mono text-amber-700 dark:text-amber-400 tracking-tight">
+            <span className="text-4xl font-black font-mono text-[var(--tone-amber-fg)] tracking-tight tabular-nums">
               {effectiveStreak}
             </span>
-            <span className="text-xs text-amber-800/80 dark:text-amber-400/80 font-medium font-sans">
+            <span className="text-xs text-[var(--tone-amber-fg)] font-medium font-myanmar py-0.5">
               {`${effectiveStreak === 1 ? 'Day' : 'Days'} / ရက်ဆက်`}
             </span>
           </div>
@@ -279,61 +278,33 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
           <div className="space-y-2 flex-1">
             <div className="flex items-center justify-between text-xs">
               <span className="font-mono text-muted-foreground flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> Today&apos;s Target
+                <Trophy className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> Today&apos;s Target
               </span>
-              <span className="font-mono font-bold text-indigo-700 dark:text-indigo-400">{percent}%</span>
+              <span className="font-mono font-bold text-[var(--tone-indigo-fg)] tabular-nums">{percent}%</span>
             </div>
 
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-bold font-mono text-foreground">
+              <span className="text-2xl font-bold font-mono text-foreground tabular-nums">
                 {effectiveCompleted}
               </span>
               <span className="text-xs font-mono text-muted-foreground">{`/ ${target} words`}</span>
             </div>
 
-            {/* Linear Progress Bar */}
-            <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-700 ease-out"
-                style={{ width: `${percent}%` }}
-              />
-            </div>
+            <ProgressBar value={percent} tone="indigo" size="xs" />
 
-            <p className="text-[10px] font-burmese text-muted-foreground truncate leading-relaxed py-0.5">
+            <p className="text-[10px] font-myanmar text-muted-foreground truncate leading-relaxed py-0.5">
               {isGoalAchieved
                 ? '🎉 ယနေ့ ပန်းတိုင် ပြည့်မီပါပြီ!'
                 : `ပန်းတိုင်ရောက်ရန် ${Math.max(0, target - effectiveCompleted)} လိုပါသည်`}
             </p>
           </div>
 
-          {/* Circular SVG Ring */}
-          <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 90 90">
-              {/* Background Ring */}
-              <circle
-                cx="45"
-                cy="45"
-                r={radius}
-                className="stroke-border fill-none"
-                strokeWidth="6"
-              />
-              {/* Progress Ring */}
-              <circle
-                cx="45"
-                cy="45"
-                r={radius}
-                className="stroke-indigo-600 dark:stroke-indigo-500 fill-none transition-all duration-700 ease-out"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeOffset}
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-xs font-mono font-bold text-foreground">{percent}%</span>
-              {isGoalAchieved && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mt-0.5" />}
+          <ProgressRing percent={percent} size={80} strokeWidth={6} tone="indigo">
+            <div className="flex flex-col items-center justify-center text-center">
+              <span className="text-xs font-mono font-bold text-foreground tabular-nums">{percent}%</span>
+              {isGoalAchieved && <CheckCircle2 className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)] mt-0.5" />}
             </div>
-          </div>
+          </ProgressRing>
         </PaperCard>
 
         {/* Card 3: 7-Day Weekly Habit Matrix */}
@@ -346,9 +317,9 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> 7-Day Habit Tracker
+              <Calendar className="w-4 h-4 text-[var(--tone-emerald-fg)]" /> 7-Day Habit Tracker
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">
+            <span className="text-[10px] font-mono text-muted-foreground tabular-nums">
               {`${displayWeekly.filter((w) => w.completed).length}/7 days`}
             </span>
           </div>
@@ -359,11 +330,11 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
               return (
                 <div key={`${item.date}-${idx}`} className="flex flex-col items-center gap-1">
                   <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-mono font-bold transition shadow-xs ${
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-mono font-bold transition shadow-2xs ${
                       item.completed
-                        ? 'bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 shadow-xs'
+                        ? 'bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
                         : item.isToday
-                        ? 'bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 animate-pulse'
+                        ? 'bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] animate-pulse'
                         : 'bg-muted/60 border border-border text-muted-foreground'
                     }`}
                     title={`${item.day} (${item.date}): ${
@@ -371,14 +342,14 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
                     }`}
                   >
                     {item.completed ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5" />
                     ) : (
                       <span className="text-[10px]">{item.day.slice(0, 1)}</span>
                     )}
                   </div>
                   <span
                     className={`text-[9px] font-mono ${
-                      item.isToday ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-muted-foreground'
+                      item.isToday ? 'text-[var(--tone-amber-fg)] font-bold' : 'text-muted-foreground'
                     }`}
                   >
                     {item.day.slice(0, 3)}
@@ -390,16 +361,17 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
 
           {/* Footer Action */}
           <div className="pt-2 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-            <span className="font-burmese text-[10px] truncate leading-relaxed py-0.5">၇ ရက်တာ လေ့လာမှုမှတ်တမ်း</span>
+            <span className="font-myanmar text-[10px] truncate leading-relaxed py-0.5">၇ ရက်တာ လေ့လာမှုမှတ်တမ်း</span>
             {onStartStudy && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="xs"
                 onClick={onStartStudy}
-                className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-mono text-xs flex items-center gap-1 cursor-pointer font-semibold"
+                rightIcon={<ArrowRight className="w-3 h-3" />}
+                className="text-[var(--tone-indigo-fg)] font-mono"
               >
-                <span>Study</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
+                Study
+              </Button>
             )}
           </div>
         </PaperCard>
