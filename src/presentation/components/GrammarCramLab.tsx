@@ -28,6 +28,9 @@ import { db } from '../../data/db/dexie-db';
 import { NuanceInterceptor, NuanceCheckResult } from '../../domain/srs/nuance-interceptor';
 import { NuanceWarningBanner } from './NuanceWarningBanner';
 import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { Button } from './ui/Button';
+import { ProgressBar } from './ui/ProgressBar';
+import { StatusBadge } from './ui/StatusBadge';
 
 export type CramCategoryKey =
   | 'conditions'
@@ -1158,17 +1161,19 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
 
         {/* Launch Sprint CTA Banner */}
         <div className="pt-2">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="lg"
+            fullWidth
             onClick={handleStartDrill}
-            className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition active:scale-[0.99] flex items-center justify-center space-x-2.5 cursor-pointer"
+            leftIcon={<Play className="w-4 h-4 fill-current" />}
+            rightIcon={<ChevronRight className="w-4 h-4" />}
+            className="rounded-2xl py-4"
           >
-            <Play className="w-4 h-4 fill-current" />
             <span className="font-myanmar font-semibold text-base">
               သဒ္ဒါ လေ့ကျင့်ခန်း စတင်မည် (Launch Cram Sprint)
             </span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -1196,9 +1201,9 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
             </button>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-500/40 uppercase font-bold">
+                <StatusBadge tone="amber" size="xs" uppercase className="font-mono font-bold">
                   {currentQ.category}
-                </span>
+                </StatusBadge>
                 <span className="text-xs font-mono text-foreground">
                   Question {currentIndex + 1} of {sessionQuestions.length}
                 </span>
@@ -1209,34 +1214,29 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
           <div className="flex items-center space-x-4">
             <div className="text-right">
               <span className="text-[10px] font-mono text-muted-foreground uppercase block">Current Score</span>
-              <span className="text-xs font-mono font-bold text-emerald-400">
+              <span className="text-xs font-mono font-bold text-[var(--tone-emerald-fg)] tabular-nums">
                 {currentCorrectCount} / {sessionAnswers.length} correct
               </span>
             </div>
             {speechAvailable && (
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={() =>
                   playSentenceAudio(currentQ.prefix + currentQ.target + currentQ.suffix)
                 }
-                className="p-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-indigo-600 hover:text-indigo-700 transition cursor-pointer"
                 title="Play native Japanese pronunciation"
+                aria-label="Play native Japanese pronunciation"
+                className="text-[var(--tone-indigo-fg)]"
               >
                 <Volume2 className="w-4 h-4" />
-              </button>
+              </Button>
             )}
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-muted h-2 rounded-full overflow-hidden border border-border">
-          <motion.div
-            className="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-500"
-            initial={{ width: 0 }}
-            animate={{ width: `${progressPct}%` }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-          />
-        </div>
+        <ProgressBar value={progressPct} tone="indigo" size="sm" />
 
         {/* Question Card Container */}
         <motion.div
@@ -1246,16 +1246,16 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
           transition={{ duration: 0.2 }}
           className={`relative overflow-hidden rounded-3xl bg-card border ${
             isEvaluated && isCurrentCorrect
-              ? 'border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.25)]'
+              ? 'border-[var(--tone-emerald-border)] shadow-sm'
               : isEvaluated && !isCurrentCorrect
-              ? 'border-rose-500/50 shadow-[0_0_30px_rgba(244,63,94,0.25)]'
+              ? 'border-[var(--tone-rose-border)] shadow-sm'
               : nuanceWarning
-              ? 'border-amber-500/50 shadow-[0_0_24px_rgba(245,158,11,0.25)]'
+              ? 'border-[var(--tone-amber-border)] shadow-sm'
               : 'border-border shadow-sm'
           } p-6 sm:p-8 min-h-[360px] flex flex-col justify-between transition-all duration-300`}
         >
-          {/* Micro Gradient Accent */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-500" />
+          {/* Top Accent Line */}
+          <div className="absolute top-0 left-0 right-0 h-0.5 bg-primary" />
 
           {/* Top Card Bar */}
           <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
@@ -1462,18 +1462,19 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
                 </div>
 
                 {/* Next Button */}
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
+                  size="md"
                   onClick={handleNextQuestion}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-semibold text-xs transition flex items-center space-x-2 cursor-pointer shadow-lg shrink-0"
+                  rightIcon={<ChevronRight className="w-4 h-4" />}
+                  className="shrink-0"
                 >
                   <span className="font-myanmar">
                     {currentIndex < sessionQuestions.length - 1
                       ? 'နောက်တစ်ခု (Next)'
                       : 'ရလဒ် ကြည့်မည် (Finish)'}
                   </span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                </Button>
               </>
             )}
           </div>
