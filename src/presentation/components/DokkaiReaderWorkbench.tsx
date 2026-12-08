@@ -35,6 +35,7 @@ import { KanjiDrawer } from './KanjiDrawer';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { Button } from './ui/Button';
+import { ModalShell } from './ui/ModalShell';
 
 export type HighlightTool = 'claim' | 'evidence' | 'contrast' | 'eraser' | null;
 
@@ -1045,89 +1046,85 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
       </div>
 
       {/* 3. INTERACTIVE VOCAB MINER POPOVER */}
-      <AnimatePresence>
+      <ModalShell
+        isOpen={Boolean(minerPopover)}
+        onClose={() => setMinerPopover(null)}
+        size="sm"
+        ariaLabel="Vocabulary definition"
+        bodyClassName="space-y-4"
+        title={
+          minerPopover ? (
+            <span className="flex items-baseline gap-2 flex-wrap">
+              <span className="text-2xl font-bold font-japanese text-foreground">
+                {minerPopover.item.term}
+              </span>
+              <span className="text-sm font-japanese text-[var(--tone-rose-fg)] font-medium">
+                【{minerPopover.item.reading}】
+              </span>
+            </span>
+          ) : undefined
+        }
+        subtitle={
+          minerPopover ? (
+            <span className="flex items-center gap-2 font-mono">
+              <span>{minerPopover.item.pos || '語彙'}</span>
+              <span>·</span>
+              <span className="text-[var(--tone-amber-fg)] font-bold">
+                {minerPopover.item.level || activePassage.level}
+              </span>
+            </span>
+          ) : undefined
+        }
+      >
         {minerPopover && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
-            onClick={() => setMinerPopover(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm bg-card border border-border rounded-2xl p-5 shadow-2xl text-foreground space-y-4"
-            >
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-bold font-japanese text-foreground">
-                      {minerPopover.item.term}
-                    </span>
-                    <span className="text-sm font-japanese text-[var(--tone-rose-fg)] font-medium">
-                      【{minerPopover.item.reading}】
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground font-mono">
-                    <span>{minerPopover.item.pos || '語彙'}</span>
-                    <span>·</span>
-                    <span className="text-[var(--tone-amber-fg)] font-bold">{minerPopover.item.level || activePassage.level}</span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMinerPopover(null)}
-                  className="p-1 text-muted-foreground hover:text-foreground rounded transition cursor-pointer"
-                  aria-label="Close definition"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="space-y-1.5 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
-                <div>
-                  <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
-                  <p className="text-[var(--tone-amber-fg)] font-medium text-sm leading-relaxed py-0.5">{minerPopover.item.meaningMy || minerPopover.item.meaningEn}</p>
-                </div>
-                {minerPopover.item.meaningEn && minerPopover.item.meaningMy && (
-                  <div className="pt-1.5 border-t border-border">
-                    <span className="text-[10px] text-muted-foreground font-mono block">English Definition</span>
-                    <p className="text-muted-foreground font-sans">{minerPopover.item.meaningEn}</p>
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-1 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
-                <span className="text-[10px] text-muted-foreground font-mono block">စာပိုဒ်ပါ အသုံးအနှုန်း နမူနာ (Context)</span>
-                <p className="text-foreground font-japanese leading-relaxed italic">
-                  「{minerPopover.sentenceContext}」
+          <>
+            <div className="space-y-1.5 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
+              <div>
+                <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
+                <p className="text-[var(--tone-amber-fg)] font-medium text-sm leading-relaxed py-0.5">
+                  {minerPopover.item.meaningMy || minerPopover.item.meaningEn}
                 </p>
               </div>
+              {minerPopover.item.meaningEn && minerPopover.item.meaningMy && (
+                <div className="pt-1.5 border-t border-border">
+                  <span className="text-[10px] text-muted-foreground font-mono block">English Definition</span>
+                  <p className="text-muted-foreground font-sans">{minerPopover.item.meaningEn}</p>
+                </div>
+              )}
+            </div>
 
-              <div className="font-myanmar">
-                {minedCardIds.has(minerPopover.item.term) ? (
-                  <div className="w-full py-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center gap-2">
-                    <BookmarkCheck className="w-4 h-4 shrink-0" />
-                    <span>✓ SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ (In SRS)</span>
-                  </div>
-                ) : (
-                  <Button
-                    variant="urgent"
-                    size="sm"
-                    fullWidth
-                    onClick={() => {
-                      handleMineToSRS(minerPopover.item, minerPopover.sentenceContext);
-                    }}
-                    leftIcon={<Plus className="w-4 h-4" />}
-                  >
-                    SRS ထဲသို့ ထည့်မည် (Add to SRS)
-                  </Button>
-                )}
-              </div>
-            </motion.div>
-          </div>
+            <div className="space-y-1 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
+              <span className="text-[10px] text-muted-foreground font-mono block">
+                စာပိုဒ်ပါ အသုံးအနှုန်း နမူနာ (Context)
+              </span>
+              <p className="text-foreground font-japanese leading-relaxed italic">
+                「{minerPopover.sentenceContext}」
+              </p>
+            </div>
+
+            <div className="font-myanmar">
+              {minedCardIds.has(minerPopover.item.term) ? (
+                <div className="w-full py-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center gap-2">
+                  <BookmarkCheck className="w-4 h-4 shrink-0" />
+                  <span>✓ SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ (In SRS)</span>
+                </div>
+              ) : (
+                <Button
+                  variant="urgent"
+                  size="sm"
+                  fullWidth
+                  onClick={() => {
+                    handleMineToSRS(minerPopover.item, minerPopover.sentenceContext);
+                  }}
+                  leftIcon={<Plus className="w-4 h-4" />}
+                >
+                  SRS ထဲသို့ ထည့်မည် (Add to SRS)
+                </Button>
+              )}
+            </div>
+          </>
         )}
-      </AnimatePresence>
+      </ModalShell>
 
       {/* Kanji Slide-Over Inspector Drawer */}
       <KanjiDrawer
