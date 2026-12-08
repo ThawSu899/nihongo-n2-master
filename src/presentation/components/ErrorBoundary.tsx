@@ -1,5 +1,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
+import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
 
 export interface ErrorBoundaryProps {
   children?: ReactNode;
@@ -55,51 +57,59 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       }
 
       return (
-        <div className="min-h-[320px] flex items-center justify-center p-6 bg-muted/50 rounded-3xl border border-border my-4 text-center select-none shadow-sm">
+        <PaperCard
+          variant="subtle"
+          padding="lg"
+          radius="3xl"
+          accent="rose"
+          className="min-h-[320px] flex items-center justify-center my-4 text-center select-none"
+        >
           <div className="max-w-md space-y-4">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shadow-xs">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] flex items-center justify-center shadow-xs">
               <AlertTriangle className="w-7 h-7" />
             </div>
 
             <div>
-              <h3 className="text-lg font-bold text-foreground">
+              <h3 className="text-lg font-bold text-foreground font-myanmar py-0.5">
                 အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည် (Error Encountered)
               </h3>
-              <p className="text-xs text-muted-foreground mt-1 font-myanmar leading-relaxed">
+              <p className="text-xs text-muted-foreground mt-1 font-myanmar py-0.5 leading-relaxed">
                 စနစ်တွင် မမျှော်လင့်ထားသော ပြဿနာတစ်ခု ကြုံတွေ့ခဲ့ရပါသည်။ အောက်ပါ ခလုတ်ကို နှိပ်၍ ပြန်လည်ကြိုးစားနိုင်ပါသည်။
               </p>
             </div>
 
             {this.state.error && (
-              <div className="p-3 bg-muted rounded-xl border border-border/60 text-left text-xs font-mono text-foreground max-h-28 overflow-y-auto">
-                <span className="font-semibold text-rose-600 dark:text-rose-400">
+              <div className="p-3 bg-card rounded-xl border border-border text-left text-xs font-mono text-foreground max-h-28 overflow-y-auto">
+                <span className="font-semibold text-[var(--tone-rose-fg)]">
                   {this.state.error.name}:{' '}
                 </span>
                 {this.state.error.message}
               </div>
             )}
 
-            <div className="flex items-center justify-center gap-3 pt-2">
-              <button
+            <div className="flex items-center justify-center gap-3 pt-2 flex-wrap">
+              <Button
                 type="button"
+                variant="primary"
+                size="sm"
                 onClick={this.handleReset}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs flex items-center gap-2 transition shadow-xs cursor-pointer"
+                leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>ပြန်လည်ကြိုးစားမည် (Retry)</span>
-              </button>
+                <span className="font-myanmar py-0.5">ပြန်လည်ကြိုးစားမည် (Retry)</span>
+              </Button>
 
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={this.handleReload}
-                className="px-4 py-2 rounded-xl bg-muted hover:bg-muted bg-muted hover:bg-muted text-foreground font-medium text-xs flex items-center gap-2 transition cursor-pointer"
+                leftIcon={<Home className="w-3.5 h-3.5" />}
               >
-                <Home className="w-3.5 h-3.5" />
-                <span>Reload Page</span>
-              </button>
+                Reload Page
+              </Button>
             </div>
           </div>
-        </div>
+        </PaperCard>
       );
     }
 

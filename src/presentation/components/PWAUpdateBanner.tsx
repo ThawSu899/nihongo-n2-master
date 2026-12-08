@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RefreshCw, X } from 'lucide-react';
 import { pwaUpdateManager, PWAUpdateManager } from '../../services/pwa-update-manager';
+import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
 
 export interface PWAUpdateBannerProps {
   customManager?: PWAUpdateManager;
@@ -50,56 +52,63 @@ export const PWAUpdateBanner: React.FC<PWAUpdateBannerProps> = ({
         transition={{ duration: 0.25, ease: 'easeOut' }}
         className="fixed top-4 left-3 right-3 sm:left-auto sm:right-6 sm:top-5 z-50 max-w-md mx-auto sm:mx-0 pointer-events-none"
       >
-        <div className="pointer-events-auto relative overflow-hidden rounded-2xl bg-card border border-border shadow-xl p-4 text-foreground group">
-          {/* Subtle ambient accent hairline */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 opacity-90" />
-
+        <PaperCard
+          variant="elevated"
+          accent="indigo"
+          padding="sm"
+          radius="2xl"
+          className="pointer-events-auto shadow-xl text-foreground"
+        >
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] flex items-center justify-center shrink-0 mt-0.5">
               <RefreshCw className={`w-4 h-4 ${isReloading ? 'animate-spin' : ''}`} />
             </div>
 
             <div className="flex-1 min-w-0 pr-6">
-              <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight">
+              <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight font-myanmar py-0.5">
                 Update Available • ဗားရှင်းအသစ် ရရှိနေပါပြီ
               </h3>
               <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 leading-normal">
                 A new version of Nihongo Master is ready. Reload to apply the latest fixes.
               </p>
 
-              <div className="mt-3 flex items-center gap-2">
-                <button
+              <div className="mt-3 flex items-center gap-2 flex-wrap">
+                <Button
                   type="button"
+                  variant="primary"
+                  size="xs"
                   data-testid="pwa-update-reload-btn"
                   onClick={handleReload}
                   disabled={isReloading}
-                  className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium text-xs shadow-sm flex items-center gap-1.5 transition-colors disabled:opacity-60 cursor-pointer"
+                  leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isReloading ? 'animate-spin' : ''}`} />}
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isReloading ? 'animate-spin' : ''}`} />
-                  <span>Reload Now • အသစ်ပြောင်းမည်</span>
-                </button>
+                  <span className="font-myanmar py-0.5">Reload Now • အသစ်ပြောင်းမည်</span>
+                </Button>
 
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="xs"
                   data-testid="pwa-update-dismiss-btn"
                   onClick={handleDismiss}
-                  className="px-3 py-1.5 rounded-xl bg-muted hover:bg-muted/80 text-foreground font-medium text-xs transition-colors cursor-pointer border border-border shadow-xs"
                 >
-                  Later • နောက်မှ
-                </button>
+                  <span className="font-myanmar py-0.5">Later • နောက်မှ</span>
+                </Button>
               </div>
             </div>
 
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={handleDismiss}
               aria-label="Dismiss update notification"
-              className="absolute top-3.5 right-3.5 p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="absolute top-3 right-3 px-1.5"
             >
               <X className="w-4 h-4" />
-            </button>
+            </Button>
           </div>
-        </div>
+        </PaperCard>
       </motion.div>
     </AnimatePresence>
   );

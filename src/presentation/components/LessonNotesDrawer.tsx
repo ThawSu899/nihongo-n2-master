@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, Save, Trash2, Check, FileText } from 'lucide-react';
+import { Button } from './ui/Button';
 import {
   getLessonNote,
   setLessonNoteText,
@@ -102,11 +103,11 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
             aria-label="Personal Lesson Notes"
           >
             {/* Header */}
-            <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between gap-3 bg-muted/50">
+            <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between gap-3 bg-[var(--surface-subtle)]">
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center space-x-2">
-                  <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                  <h3 className="text-sm font-bold text-foreground font-myanmar truncate">
+                  <FileText className="w-4 h-4 text-[var(--tone-indigo-fg)] shrink-0" />
+                  <h3 className="text-sm font-bold text-foreground font-myanmar py-0.5 truncate">
                     📝 ကိုယ်ပိုင်မှတ်စု (Personal Notes)
                   </h3>
                 </div>
@@ -117,36 +118,38 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
 
               <div className="flex items-center space-x-1.5 shrink-0">
                 {/* Bookmark Toggle */}
-                <button
+                <Button
                   type="button"
+                  variant={bookmarked ? 'tint-amber' : 'secondary'}
+                  size="xs"
                   onClick={handleToggleStar}
-                  className={`p-2 rounded-xl transition cursor-pointer border ${
-                    bookmarked
-                      ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-500 shadow-2xs'
-                      : 'bg-card border-border text-muted-foreground hover:text-foreground hover:text-foreground'
-                  }`}
                   title={bookmarked ? 'Remove Bookmark (★)' : 'Add Bookmark (★)'}
+                  aria-label={bookmarked ? 'Remove Bookmark' : 'Add Bookmark'}
+                  className="px-2"
                 >
                   <Star
-                    className={`w-4 h-4 ${bookmarked ? 'fill-amber-400 text-amber-500' : ''}`}
+                    className={`w-4 h-4 ${bookmarked ? 'fill-current' : ''}`}
                   />
-                </button>
+                </Button>
 
                 {/* Close Button */}
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="xs"
                   onClick={onClose}
-                  className="p-2 rounded-xl bg-card hover:bg-muted hover:bg-muted border border-border text-muted-foreground text-muted-foreground transition cursor-pointer"
                   title="Close notes drawer"
+                  aria-label="Close notes drawer"
+                  className="px-2"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
             </div>
 
             {/* Note Editor Body */}
             <div className="flex-1 p-4 sm:p-5 flex flex-col space-y-3 overflow-y-auto">
-              <div className="flex items-center justify-between text-xs text-muted-foreground font-myanmar">
+              <div className="flex items-center justify-between text-xs text-muted-foreground font-myanmar py-0.5">
                 <span>သဒ္ဒါစည်းမျဉ်းများနှင့် ဝေါဟာရ မှတ်စုများ ရေးရန်:</span>
                 <span className="font-mono text-[11px]">{notes.length} စာလုံး</span>
               </div>
@@ -160,15 +163,15 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
                   e.stopPropagation();
                 }}
                 placeholder="ဤသင်ခန်းစာအတွက် ကိုယ်ပိုင်မှတ်စု၊ သဒ္ဒါအသုံးအနှုန်းများနှင့် အလွတ်ကျက် အကူအညီများကို စိတ်ကြိုက်ရေးသားပါ...&#10;&#10;ဥပမာ -&#10;• 〜てから နှင့် 〜たあとで ကွာခြားချက်&#10;• ခက်ခဲသော စာလုံး: 準備 (じゅんび)&#10;• ဆရာ့ရှင်းပြချက် မှတ်စု"
-                className="flex-1 w-full p-4 rounded-2xl bg-muted/50 border border-border focus:border-indigo-500 dark:focus:border-indigo-500 focus:bg-card dark:focus:bg-card text-xs sm:text-sm text-foreground placeholder:text-muted-foreground  focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition resize-none font-myanmar leading-relaxed shadow-inner"
+                className="flex-1 w-full p-4 rounded-2xl bg-[var(--surface-subtle)] border border-border focus:border-primary focus:bg-card text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition resize-none font-myanmar leading-relaxed"
               />
             </div>
 
             {/* Footer Toolbar */}
-            <div className="p-3.5 sm:p-4 border-t border-border bg-muted/50 flex items-center justify-between gap-3">
-              <div className="flex items-center space-x-1.5 text-xs text-muted-foreground font-myanmar">
+            <div className="p-3.5 sm:p-4 border-t border-border bg-[var(--surface-subtle)] flex items-center justify-between gap-3">
+              <div className="flex items-center space-x-1.5 text-xs text-muted-foreground font-myanmar py-0.5">
                 {saved ? (
-                  <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+                  <span className="text-[var(--tone-emerald-fg)] flex items-center gap-1 font-semibold">
                     <Check className="w-3.5 h-3.5" />
                     သိမ်းဆည်းပြီးပါပြီ
                   </span>
@@ -181,25 +184,27 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
 
               <div className="flex items-center space-x-2">
                 {notes && (
-                  <button
+                  <Button
                     type="button"
+                    variant="tint-rose"
+                    size="sm"
                     onClick={handleClear}
-                    className="px-3 py-1.5 rounded-xl bg-card hover:bg-rose-50 dark:hover:bg-rose-950/40 text-muted-foreground hover:text-rose-600 border border-border hover:border-rose-300 text-xs font-medium transition cursor-pointer flex items-center space-x-1"
+                    leftIcon={<Trash2 className="w-3.5 h-3.5" />}
                     title="Clear note text"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>ဖျက်မည်</span>
-                  </button>
+                    <span className="font-myanmar py-0.5">ဖျက်မည်</span>
+                  </Button>
                 )}
 
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="sm"
                   onClick={handleSaveExplicit}
-                  className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer flex items-center space-x-1.5 shadow-xs"
+                  leftIcon={<Save className="w-3.5 h-3.5" />}
                 >
-                  <Save className="w-3.5 h-3.5" />
-                  <span>သိမ်းမည်</span>
-                </button>
+                  <span className="font-myanmar py-0.5">သိမ်းမည်</span>
+                </Button>
               </div>
             </div>
           </motion.div>
