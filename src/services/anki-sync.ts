@@ -79,6 +79,46 @@ export const STORAGE_AUTOSYNC_KEY = 'nihongo_n2_anki_autosync_enabled';
 export const STORAGE_TARGET_DECK_KEY = 'nihongo_n2_anki_target_deck';
 export const DEFAULT_ANKI_TARGET_DECK = 'Nihongo N2 Master';
 
+const LOCAL_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/**
+ * Returns true when running in a browser over HTTPS on a non-local origin
+ * (e.g., Vercel production), where browsers block direct loopback HTTP calls.
+ */
+export function isRemoteHttpsContext(): boolean {
+  if (typeof window === 'undefined' || !window.location) return false;
+  return (
+    window.location.protocol === 'https:' &&
+    !LOCAL_LOOPBACK_HOSTS.has(window.location.hostname)
+  );
+}
+
+/**
+ * Enriches opaque browser network errors ("Failed to fetch") with actionable
+ * local/HTTPS/CORS diagnosis while preserving the original error message prefix.
+ */
+export function formatAnkiConnectionError(err: any, endpoint: string): string {
+  if (err?.name === 'AbortError') {
+    return 'Connection timed out (3.5s)';
+  }
+  const rawMsg = err?.message || 'Failed to connect to Anki Desktop';
+  const isNetworkFetchError = /failed to fetch|networkerror|load failed/i.test(rawMsg);
+  if (!isNetworkFetchError) {
+    return rawMsg;
+  }
+
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'http://localhost:3000';
+
+  if (isRemoteHttpsContext()) {
+    return `${rawMsg} — Remote HTTPS sites (${origin}) cannot reach your PC's ${endpoint}. Open the app locally at http://localhost:3000 with Anki Desktop running.`;
+  }
+
+  return `${rawMsg} — Unreachable at ${endpoint}. Open Anki Desktop, install AnkiConnect (2055492159), and ensure webCorsOriginList includes "${origin}" (or "*").`;
+}
+
 export class AnkiSyncService {
   private static instance: AnkiSyncService | null = null;
 
@@ -314,10 +354,7 @@ export class AnkiSyncService {
       return true;
     } catch (err: any) {
       const latencyMs = Date.now() - startTime;
-      const isAbort = err?.name === 'AbortError';
-      const msg = isAbort
-        ? 'Connection timed out (3.5s)'
-        : (err?.message || 'Failed to connect to Anki Desktop');
+      const msg = formatAnkiConnectionError(err, this.config.endpoint);
 
       this.status.isChecking = false;
       this.status.isConnected = false;
@@ -486,7 +523,9 @@ export class AnkiSyncService {
         // Step 1: Ensure Anki Desktop is running & connected
         const isConnected = await this.checkConnection();
         if (!isConnected) {
-          throw new Error('Anki Desktop is not running or unreachable at ' + this.config.endpoint);
+          throw new Error(
+            this.status.error || 'Anki Desktop is not running or unreachable at ' + this.config.endpoint
+          );
         }
 
         // Step 2: Ensure target deck exists

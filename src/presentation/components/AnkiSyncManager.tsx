@@ -16,6 +16,7 @@ import {
   ankiSyncService,
   AnkiSyncStatus,
   DEFAULT_ANKI_TARGET_DECK,
+  isRemoteHttpsContext,
 } from '../../services/anki-sync';
 
 export type AnkiConnectionStatus = 'checking' | 'connected' | 'disconnected';
@@ -473,10 +474,10 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono flex items-center space-x-2 shadow-xs"
+              className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono flex items-start space-x-2 shadow-xs"
             >
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-              <span className="truncate">{syncStatus.error}</span>
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <span className="break-words leading-relaxed">{syncStatus.error}</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -547,12 +548,17 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
               <span className="font-myanmar">ချိတ်ဆက်နိုင်ရန် အောက်ပါအချက်များကို စစ်ဆေးပါ:</span>
             </div>
             <ul className="list-disc list-inside space-y-1 text-foreground font-myanmar pl-1 text-[11px] leading-relaxed">
+              {isRemoteHttpsContext() && (
+                <li className="text-rose-800 font-medium">
+                  Vercel HTTPS site မှ သင့် PC ပေါ်ရှိ <code className="font-mono bg-card border border-rose-200 px-1 py-0.5 rounded">http://localhost:8765</code> သို့ တိုက်ရိုက် ချိတ်ဆက်၍ မရနိုင်ပါ — local app (<code className="font-mono bg-card border border-rose-200 px-1 py-0.5 rounded">http://localhost:3000</code>) မှသာ ချိတ်ဆက်အသုံးပြုနိုင်ပါမည်။
+                </li>
+              )}
               <li>သင့် Laptop/PC တွင် <strong>Anki Desktop</strong> ကို ဖွင့်ထားပါ။</li>
               <li>
                 Anki Desktop တွင် <strong>AnkiConnect Add-on</strong> (Code: <code className="font-mono text-rose-700 bg-card border border-rose-200 px-1 py-0.5 rounded">2055492159</code>) ထည့်သွင်းထားရပါမည်။
               </li>
               <li>
-                Local Port <code className="font-mono text-foreground bg-card border border-border px-1 py-0.5 rounded">8765</code> (http://localhost:8765) ပွင့်နေပြီး Web CORS ခွင့်ပြုထားကြောင်း စစ်ဆေးပါ။
+                Local Port <code className="font-mono text-foreground bg-card border border-border px-1 py-0.5 rounded">8765</code> (<code className="font-mono">http://localhost:8765</code>) ပွင့်နေပြီး AnkiConnect Config (<code className="font-mono">webCorsOriginList</code>) တွင် <code className="font-mono">"http://localhost:3000"</code> (သို့မဟုတ် <code className="font-mono">"*"</code>) ထည့်ထားကြောင်း စစ်ဆေးပါ။
               </li>
             </ul>
           </motion.div>

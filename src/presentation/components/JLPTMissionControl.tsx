@@ -16,6 +16,9 @@ import {
   MissionControlReadinessResult,
 } from '../../domain/analytics/mission-control-calculator';
 import { PaperCard } from './ui/PaperCard';
+import { ProgressBar } from './ui/ProgressBar';
+import { SegmentedControl } from './ui/SegmentedControl';
+import { StatusBadge } from './ui/StatusBadge';
 
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
 
@@ -273,8 +276,8 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-5 relative z-10">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <span className="p-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400 shadow-xs">
-              <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <span className="p-1.5 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shadow-2xs">
+              <Compass className="w-5 h-5" />
             </span>
             <h2 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
               <span>JLPT Mission Control</span>
@@ -283,7 +286,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
               </span>
             </h2>
           </div>
-          <p className="text-xs text-muted-foreground font-sans leading-relaxed">
+          <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
             JLPT စာမေးပွဲ အထူးကွပ်ကဲရေးစင်တာ • Real-time curriculum burn-down and study pacing
           </p>
         </div>
@@ -291,33 +294,21 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
         {/* Level & Date Selector Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Target Level Pills */}
-          <div
-            role="group"
-            aria-label="Target JLPT Level"
-            className="flex items-center p-1 bg-muted/60 rounded-xl border border-border text-xs font-mono font-semibold"
-          >
-            {TARGET_LEVELS.map((lvl) => {
-              const isSelected = examTarget.targetLevel === lvl;
-              return (
-                <button
-                  key={lvl}
-                  onClick={() => handleLevelChange(lvl)}
-                  className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-card text-indigo-700 dark:text-indigo-400 shadow-xs font-bold border border-border'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                  aria-pressed={isSelected}
-                  title={`Target JLPT ${lvl}`}
-                >
-                  {lvl}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl
+            options={TARGET_LEVELS.map((lvl) => ({
+              value: lvl,
+              label: lvl,
+              title: `Target JLPT ${lvl}`,
+            }))}
+            value={examTarget.targetLevel}
+            onChange={handleLevelChange}
+            ariaLabel="Target JLPT Level"
+            size="sm"
+            className="font-mono"
+          />
 
           {/* Target Exam Date Input */}
-          <div className="flex items-center space-x-1.5 bg-muted/50 border border-border rounded-xl px-2.5 py-1">
+          <div className="flex items-center space-x-1.5 bg-[var(--surface-subtle)] border border-border rounded-xl px-2.5 py-1.5">
             <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
             <input
               type="date"
@@ -328,8 +319,9 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             />
             {examTarget.targetDate !== DEFAULT_EXAM_DATE && (
               <button
+                type="button"
                 onClick={handleResetDefaultDate}
-                className="p-1 text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 rounded transition cursor-pointer"
+                className="p-1 text-muted-foreground hover:text-[var(--tone-indigo-fg)] rounded transition cursor-pointer"
                 title="Reset to December 6, 2026"
                 aria-label="Reset target date to default"
               >
@@ -439,30 +431,29 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           <div className="flex items-center justify-between gap-2 text-xs">
             <span
               className={`flex items-center font-semibold font-sans whitespace-nowrap shrink-0 ${
-                isOnTrack ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'
+                isOnTrack ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-amber-fg)]'
               }`}
             >
               {isOnTrack ? (
-                <CheckCircle2 className="w-3.5 h-3.5 mr-1.5 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
               ) : (
-                <AlertTriangle className="w-3.5 h-3.5 mr-1.5 text-amber-600 dark:text-amber-400" />
+                <AlertTriangle className="w-3.5 h-3.5 mr-1.5" />
               )}
               Readiness Status
             </span>
-            <span
-              className={`text-[10px] uppercase font-bold font-mono px-2 py-0.5 rounded-full border shrink-0 whitespace-nowrap ${
-                isOnTrack
-                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-200 dark:border-emerald-700'
-                  : 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/60 dark:text-amber-200 dark:border-amber-700'
-              }`}
+            <StatusBadge
+              tone={isOnTrack ? 'emerald' : 'amber'}
+              size="xs"
+              uppercase
+              className="font-mono font-bold whitespace-nowrap"
             >
               {readinessResult.status}
-            </span>
+            </StatusBadge>
           </div>
           <div
             aria-label={readinessTextCombined}
             className={`space-y-0.5 tracking-tight ${
-              isOnTrack ? 'text-emerald-900 dark:text-emerald-200' : 'text-amber-900 dark:text-amber-200'
+              isOnTrack ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-amber-fg)]'
             }`}
           >
             <span
@@ -479,9 +470,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
           </div>
           <p
-            className={`text-xs leading-relaxed py-0.5 ${
-              isOnTrack ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'
-            }`}
+            className="text-xs leading-relaxed py-0.5 text-muted-foreground"
             title={readinessResult.explanationMy}
           >
             {readinessResult.explanationEn}
@@ -506,8 +495,8 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
               {remainingLessons} to burn down
             </span>
             <span
-              className={`font-mono font-bold text-xs ${
-                isOnTrack ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
+              className={`font-mono font-bold text-xs tabular-nums ${
+                isOnTrack ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-amber-fg)]'
               }`}
             >
               {progressPercent}%
@@ -515,24 +504,11 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           </div>
         </div>
 
-        {/* Progress bar container */}
-        <div
-          role="progressbar"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`JLPT ${examTarget.targetLevel} progress: ${progressPercent}%`}
-          className="w-full bg-muted rounded-full h-3 overflow-hidden p-0.5 border border-border"
-        >
-          <div
-            className={`h-full rounded-full transition-all duration-500 ease-out ${
-              isOnTrack
-                ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
-                : 'bg-gradient-to-r from-amber-500 to-orange-500'
-            }`}
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
+        <ProgressBar
+          value={progressPercent}
+          tone={isOnTrack ? 'emerald' : 'amber'}
+          size="md"
+        />
       </div>
     </PaperCard>
   );

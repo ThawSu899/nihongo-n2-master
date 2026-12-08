@@ -27,6 +27,8 @@ import {
   cycleActiveRecallMask,
 } from '../components/ActiveRecallMaskingBar';
 import { PageContainer } from '../components/ui/PageContainer';
+import { PaperCard } from '../components/ui/PaperCard';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
@@ -903,15 +905,15 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
       {/* Top Header & Breadcrumb */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div className="flex items-center space-x-3">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={onBack}
-            className="p-2.5 rounded-xl bg-card hover:bg-[var(--surface-subtle)] border border-border text-muted-foreground hover:text-foreground transition cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             title="Back to Dashboard"
             aria-label="Back to Dashboard"
           >
             <ArrowLeft className="w-5 h-5" />
-          </button>
+          </Button>
           <div>
             <div className="flex items-center space-x-2 flex-wrap gap-y-1">
               <StatusBadge tone="indigo" size="xs" icon={<BookOpen className="w-3.5 h-3.5" />} className="font-bold">
@@ -930,30 +932,18 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
         </div>
 
         {/* Primary Segmented Mode Selector: Vocabulary vs Kanji */}
-        <div className="flex items-center p-1 bg-[var(--surface-subtle)] border border-border rounded-2xl shadow-2xs self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setBulkTab('vocab')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-myanmar font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
-              bulkTab === 'vocab'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-            }`}
-          >
-            <span>📖 ဝေါဟာရ (Vocabulary)</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setBulkTab('kanji')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-myanmar font-semibold transition cursor-pointer flex items-center space-x-1.5 ${
-              bulkTab === 'kanji'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-            }`}
-          >
-            <span>🈁 ခန်းဂျီး (Kanji Deck)</span>
-          </button>
-        </div>
+        <SegmentedControl
+          variant="primary"
+          size="md"
+          ariaLabel="Deck category"
+          value={bulkTab}
+          onChange={setBulkTab}
+          className="font-myanmar self-start sm:self-auto"
+          options={[
+            { value: 'vocab', label: '📖 ဝေါဟာရ (Vocabulary)' },
+            { value: 'kanji', label: '🈁 ခန်းဂျီး (Kanji Deck)' },
+          ]}
+        />
 
         {/* Header Right: Total Count Badge & Segmented 3-Mode Switcher */}
         {bulkTab === 'vocab' ? (
@@ -973,47 +963,27 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             </Button>
 
             {/* 3-Mode Segmented Switcher */}
-            <div className="flex items-center space-x-1 p-1 bg-[var(--surface-subtle)] border border-border rounded-2xl shadow-2xs overflow-x-auto">
-              <button
-                type="button"
-                onClick={() => setStudyMode('list')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 font-myanmar ${
-                  studyMode === 'list'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                <span>📜 စာရင်းကြည့် (List View)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setStudyMode('drill');
+            <SegmentedControl
+              variant="primary"
+              size="md"
+              layout="scroll"
+              ariaLabel="Vocabulary study mode"
+              value={studyMode}
+              onChange={(nextMode) => {
+                setStudyMode(nextMode);
+                if (nextMode === 'drill') {
                   setIsRevealed(false);
-                }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 font-myanmar ${
-                  studyMode === 'drill'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                <span>🎴 Flashcard လေ့ကျင့်ရန် (Drill Mode)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setStudyMode('quiz');
+                } else if (nextMode === 'quiz') {
                   startNewQuiz(filteredWords.length > 0 ? filteredWords : words);
-                }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 font-myanmar ${
-                  studyMode === 'quiz'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                <span>⚡ အမြန်စစ်ဆေးမေးခွန်း (Quiz Mode)</span>
-              </button>
-            </div>
+                }
+              }}
+              className="font-myanmar"
+              options={[
+                { value: 'list', label: '📜 စာရင်းကြည့် (List View)' },
+                { value: 'drill', label: '🎴 Flashcard လေ့ကျင့်ရန် (Drill Mode)' },
+                { value: 'quiz', label: '⚡ အမြန်စစ်ဆေးမေးခွန်း (Quiz Mode)' },
+              ]}
+            />
           </div>
         ) : (
           <div className="flex items-center flex-wrap gap-2.5">
@@ -1032,79 +1002,51 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             </Button>
 
             {/* Kanji 3-Mode Segmented Switcher */}
-            <div className="flex items-center space-x-1 p-1 bg-[var(--surface-subtle)] border border-border rounded-2xl shadow-2xs overflow-x-auto">
-              <button
-                type="button"
-                onClick={() => setKanjiViewMode('grid')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
-                  kanjiViewMode === 'grid'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                <span>一覧 (Grid View)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setKanjiViewMode('flashcard');
+            <SegmentedControl
+              variant="primary"
+              size="md"
+              layout="scroll"
+              ariaLabel="Kanji view mode"
+              value={kanjiViewMode}
+              onChange={(nextView) => {
+                setKanjiViewMode(nextView);
+                if (nextView === 'flashcard') {
                   setIsKanjiRevealed(false);
-                }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
-                  kanjiViewMode === 'flashcard'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                <span>🎴 フラッシュカード (Flashcards)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setKanjiViewMode('quiz');
+                } else if (nextView === 'quiz') {
                   startNewKanjiQuiz(filteredKanji.length > 0 ? filteredKanji : kanjiList);
-                }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer flex items-center space-x-1.5 shrink-0 ${
-                  kanjiViewMode === 'quiz'
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-              >
-                <span>⚡ クイズ (Kanji Quiz)</span>
-              </button>
-            </div>
+                }
+              }}
+              options={[
+                { value: 'grid', label: '一覧 (Grid View)' },
+                { value: 'flashcard', label: '🎴 フラッシュカード (Flashcards)' },
+                { value: 'quiz', label: '⚡ クイズ (Kanji Quiz)' },
+              ]}
+            />
           </div>
         )}
       </div>
 
       {/* Header Controls: Level Selector & Sticky Search Bar */}
-      <div className="sticky top-0 z-30 bg-card/95 backdrop-blur-xl border border-border rounded-2xl p-3.5 space-y-3 shadow-xs">
+      <PaperCard variant="default" radius="2xl" padding="sm" className="sticky top-0 z-30 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Level Selector Pills */}
-          <div className="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0">
-            {JLPT_LEVELS.map((lvl) => {
-              const active = selectedLevel === lvl;
-              return (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => {
-                    setSelectedLevel(lvl);
-                    setSearchQuery('');
-                    setKanjiSearchQuery('');
-                  }}
-                  className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center space-x-1.5 shrink-0 ${
-                    active
-                      ? 'bg-indigo-600 text-white shadow-xs border border-transparent'
-                      : 'bg-[var(--surface-subtle)] hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
-                  }`}
-                >
-                  <span>{`JLPT ${lvl}`}</span>
-                  {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl
+            variant="primary"
+            size="sm"
+            layout="scroll"
+            ariaLabel="JLPT level selector"
+            value={selectedLevel}
+            onChange={(lvl) => {
+              setSelectedLevel(lvl);
+              setSearchQuery('');
+              setKanjiSearchQuery('');
+            }}
+            className="font-mono"
+            options={JLPT_LEVELS.map((lvl) => ({
+              value: lvl,
+              label: `JLPT ${lvl}`,
+            }))}
+          />
 
           {/* Results Summary Counter */}
           <div className="text-xs font-mono text-muted-foreground shrink-0">
@@ -1192,26 +1134,19 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs">
-              <div className="flex items-center gap-1.5 bg-[var(--surface-subtle)] p-1 rounded-xl border border-border font-myanmar">
-                {(['all', 'unmastered', 'mastered'] as const).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    onClick={() => setKanjiFilter(f)}
-                    className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
-                      kanjiFilter === f
-                        ? 'bg-card text-foreground font-semibold shadow-2xs border border-border/60'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    {f === 'all'
-                      ? 'All (အားလုံး)'
-                      : f === 'unmastered'
-                      ? 'Unmastered (လေ့လာဆဲ)'
-                      : 'Mastered (တတ်မြောက်ပြီး)'}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl
+                variant="surface"
+                size="sm"
+                ariaLabel="Kanji mastery filter"
+                value={kanjiFilter}
+                onChange={setKanjiFilter}
+                className="font-myanmar"
+                options={[
+                  { value: 'all', label: 'All (အားလုံး)' },
+                  { value: 'unmastered', label: 'Unmastered (လေ့လာဆဲ)' },
+                  { value: 'mastered', label: 'Mastered (တတ်မြောက်ပြီး)' },
+                ]}
+              />
 
               <div className="flex items-center gap-2 flex-wrap font-sans">
                 {availableLessons.length > 0 && (
@@ -1242,7 +1177,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             </div>
           </div>
         )}
-      </div>
+      </PaperCard>
 
       {/* Sticky Multi-Layer Active Recall Masking Bar */}
       {bulkTab === 'vocab' && studyMode !== 'quiz' && (

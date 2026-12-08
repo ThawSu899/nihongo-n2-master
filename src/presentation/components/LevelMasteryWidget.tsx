@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { Award, BookOpen, CheckCircle2, ChevronRight, Sparkles } from 'lucide-react';
-import { PaperCard, PaperCardAccent } from './ui/PaperCard';
+import { PaperCard } from './ui/PaperCard';
+import { ProgressBar } from './ui/ProgressBar';
+import { StatusBadge, StatusTone } from './ui/StatusBadge';
 
 export interface LevelMasteryStat {
   level: 'N5' | 'N4' | 'N3' | 'N2';
@@ -22,47 +24,33 @@ const LEVEL_CONFIGS: Record<
   {
     totalLessons: number;
     totalVocab: number;
-    accent: string;
-    progressBar: string;
-    cardAccent: PaperCardAccent;
-    badgeBg: string;
+    tone: Exclude<StatusTone, 'neutral'>;
+    titleInk: string;
   }
 > = {
   N5: {
     totalLessons: 30,
     totalVocab: 900,
-    accent: 'from-emerald-600 to-teal-700 dark:from-emerald-400 dark:to-teal-500',
-    progressBar: 'bg-emerald-600 dark:bg-emerald-500',
-    cardAccent: 'emerald',
-    badgeBg:
-      'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+    tone: 'emerald',
+    titleInk: 'text-[var(--tone-emerald-fg)]',
   },
   N4: {
     totalLessons: 36,
     totalVocab: 1080,
-    accent: 'from-sky-600 to-indigo-700 dark:from-sky-400 dark:to-indigo-400',
-    progressBar: 'bg-sky-600 dark:bg-sky-500',
-    cardAccent: 'sky',
-    badgeBg:
-      'bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800',
+    tone: 'sky',
+    titleInk: 'text-[var(--tone-sky-fg)]',
   },
   N3: {
     totalLessons: 48,
     totalVocab: 1440,
-    accent: 'from-amber-600 to-orange-700 dark:from-amber-400 dark:to-orange-400',
-    progressBar: 'bg-amber-600 dark:bg-amber-500',
-    cardAccent: 'amber',
-    badgeBg:
-      'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+    tone: 'amber',
+    titleInk: 'text-[var(--tone-amber-fg)]',
   },
   N2: {
     totalLessons: 60,
     totalVocab: 1800,
-    accent: 'from-rose-600 to-purple-700 dark:from-rose-400 dark:to-purple-400',
-    progressBar: 'bg-rose-600 dark:bg-rose-500',
-    cardAccent: 'rose',
-    badgeBg:
-      'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+    tone: 'rose',
+    titleInk: 'text-[var(--tone-rose-fg)]',
   },
 };
 
@@ -93,17 +81,17 @@ export const LevelMasteryWidget: React.FC<LevelMasteryWidgetProps> = ({ stats, o
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-400 shrink-0 shadow-xs">
-            <Award className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          <div className="p-2.5 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shrink-0 shadow-2xs">
+            <Award className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-foreground font-bold text-base sm:text-lg flex items-center gap-2">
               JLPT Level Progress &amp; Mastery
-              <span className="text-xs font-mono font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full border border-border">
+              <StatusBadge tone="neutral" size="xs" className="font-mono">
                 N5–N2
-              </span>
+              </StatusBadge>
             </h3>
-            <p className="text-muted-foreground text-xs font-burmese mt-0.5 leading-relaxed">
+            <p className="text-muted-foreground text-xs font-myanmar mt-0.5 leading-relaxed py-0.5">
               အဆင့်အလိုက် သင်ခန်းစာများနှင့် ဝေါဟာရ ကျွမ်းကျင်မှု တိုးတက်မှု အခြေအနေ
             </p>
           </div>
@@ -147,57 +135,43 @@ export const LevelMasteryWidget: React.FC<LevelMasteryWidgetProps> = ({ stats, o
               variant="subtle"
               radius="2xl"
               padding="sm"
-              accent={cfg.cardAccent}
+              accent={cfg.tone}
               interactive
               onClick={() => onSelectLevel(lvl)}
-              className="flex flex-col justify-between"
+              className="flex flex-col justify-between group"
             >
               <div>
                 {/* Level Title & Badge */}
-                <div className="flex items-center justify-between mb-3.5">
-                  <span
-                    className={`text-xl font-black bg-gradient-to-r ${cfg.accent} bg-clip-text text-transparent`}
-                  >
+                <div className="flex items-center justify-between mb-3.5 gap-2">
+                  <span className={`text-xl font-black font-mono tracking-tight ${cfg.titleInk}`}>
                     {`JLPT ${lvl}`}
                   </span>
-                  <span
-                    className={`text-[11px] font-mono border px-2 py-0.5 rounded-full ${cfg.badgeBg}`}
-                  >
+                  <StatusBadge tone={cfg.tone} size="xs" className="font-mono">
                     {`${cur.completedLessons}/${cfg.totalLessons} Lessons`}
-                  </span>
+                  </StatusBadge>
                 </div>
 
                 {/* Progress Bar: Lessons */}
                 <div className="space-y-1.5 mb-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground flex items-center gap-1.5">
+                    <span className="text-muted-foreground flex items-center gap-1.5 font-myanmar py-0.5">
                       <BookOpen className="w-3.5 h-3.5 text-muted-foreground" /> သင်ခန်းစာ
                     </span>
-                    <span className="font-mono text-foreground font-semibold">{`${lessonPercent}%`}</span>
+                    <span className="font-mono text-foreground font-semibold tabular-nums">{`${lessonPercent}%`}</span>
                   </div>
-                  <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${cfg.progressBar} transition-all duration-500`}
-                      style={{ width: `${lessonPercent}%` }}
-                    />
-                  </div>
+                  <ProgressBar value={lessonPercent} tone={cfg.tone} size="xs" />
                 </div>
 
                 {/* Progress Bar: Vocabularies */}
                 <div className="space-y-1.5 mb-3.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground flex items-center gap-1.5">
+                    <span className="text-muted-foreground flex items-center gap-1.5 font-myanmar py-0.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-muted-foreground" /> ဝေါဟာရ ကျွမ်းကျင်မှု
                     </span>
-                    <span className="font-mono text-foreground font-semibold">{`${vocabPercent}%`}</span>
+                    <span className="font-mono text-foreground font-semibold tabular-nums">{`${vocabPercent}%`}</span>
                   </div>
-                  <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${cfg.progressBar} transition-all duration-500`}
-                      style={{ width: `${vocabPercent}%` }}
-                    />
-                  </div>
-                  <div className="text-[11px] text-muted-foreground font-mono text-right">
+                  <ProgressBar value={vocabPercent} tone={cfg.tone} size="xs" />
+                  <div className="text-[11px] text-muted-foreground font-mono text-right tabular-nums">
                     {`${cur.masteredVocab}/${cfg.totalVocab} Vocab`}
                   </div>
                 </div>
@@ -205,8 +179,8 @@ export const LevelMasteryWidget: React.FC<LevelMasteryWidgetProps> = ({ stats, o
 
               {/* Footer Action */}
               <div className="flex items-center justify-between pt-2.5 border-t border-border text-xs text-muted-foreground group-hover:text-foreground transition-colors">
-                <span className="font-burmese text-[11px] flex items-center gap-1 leading-relaxed">
-                  <Sparkles className="w-3 h-3 text-amber-500" /> အသေးစိတ်လေ့လာရန်
+                <span className="font-myanmar text-[11px] flex items-center gap-1 leading-relaxed py-0.5">
+                  <Sparkles className="w-3 h-3 text-[var(--tone-amber-fg)]" /> အသေးစိတ်လေ့လာရန်
                 </span>
                 <ChevronRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               </div>
