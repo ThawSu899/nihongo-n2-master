@@ -18,6 +18,8 @@ import {
 } from '../../domain/dictionary/kanji-catalog';
 import { db } from '../../data/db/dexie-db';
 import { SRSCard } from '../../domain/models/types';
+import { Button } from './ui/Button';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface KanjiDrawerProps {
   kanji: KanjiDetail | null;
@@ -200,21 +202,25 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
           {/* Drawer Top Bar */}
           <div className="p-4 sm:p-5 border-b border-border flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-700">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--tone-indigo-fg)]">
                 KANJI DRAWER · 漢字詳細
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <StatusBadge tone="indigo" size="xs" className="font-mono">
                 JLPT {kanji.level}
-              </span>
+              </StatusBadge>
             </div>
 
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
               title="Close (Esc)"
+              aria-label="Close drawer"
+              className="px-1.5"
             >
               <X className="w-5 h-5" />
-            </button>
+            </Button>
           </div>
 
           {/* Drawer Scrollable Content */}
@@ -227,31 +233,35 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.95 }}
                   transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3.5 rounded-2xl shadow-xs flex items-start space-x-3"
+                  className="bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] p-3.5 rounded-2xl shadow-xs flex items-start space-x-3"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                  <div className="w-7 h-7 rounded-lg bg-card border border-[var(--tone-emerald-border)] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--tone-emerald-fg)]" />
                   </div>
                   <div className="flex-1 space-y-0.5">
-                    <div className="text-xs font-bold text-emerald-900">{toastMessage.title}</div>
-                    <div className="text-[11px] font-mono text-emerald-700 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                    <div className="text-xs font-bold">{toastMessage.title}</div>
+                    <div className="text-[11px] font-mono flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
                       <span>{toastMessage.deck}</span>
                     </div>
                   </div>
-                  <button
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="xs"
                     onClick={() => setToastMessage(null)}
-                    className="text-emerald-600 hover:text-emerald-800 p-1 rounded-md transition"
                     title="Dismiss"
+                    aria-label="Dismiss"
+                    className="px-1"
                   >
                     <X className="w-3.5 h-3.5" />
-                  </button>
+                  </Button>
                 </motion.div>
               )}
             </AnimatePresence>
 
             {/* Character Showcase Card */}
-            <div className="bg-muted/50 border border-border rounded-2xl p-5 shadow-xs relative overflow-hidden flex items-center justify-between">
+            <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-5 shadow-xs relative overflow-hidden flex items-center justify-between">
               <div className="flex items-center space-x-5">
                 {/* Big Kanji Display Glyph */}
                 <div className="w-20 h-20 rounded-2xl bg-card border border-border flex items-center justify-center shadow-inner relative group">
@@ -267,7 +277,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                     </span>
                     <span>·</span>
                     <span>
-                      部首: <strong className="text-indigo-700">{kanji.radical}</strong>
+                      部首: <strong className="text-[var(--tone-indigo-fg)]">{kanji.radical}</strong>
                     </span>
                   </div>
                   <div className="text-sm font-semibold text-foreground font-japanese">
@@ -278,22 +288,22 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
               </div>
 
               {/* Japanese Speech Audio Button */}
-              <button
+              <Button
+                type="button"
+                variant={activeAudioTarget === 'kanji_main' ? 'primary' : 'secondary'}
+                size="md"
                 onClick={() =>
                   handleSpeak(
                     kanji.kunyomi[0]?.replace('・', '') || kanji.onyomi[0] || kanji.char,
                     'kanji_main'
                   )
                 }
-                className={`w-11 h-11 rounded-xl border flex items-center justify-center transition active:scale-95 cursor-pointer shadow-xs ${
-                  activeAudioTarget === 'kanji_main'
-                    ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
-                    : 'bg-card border-border text-foreground hover:text-foreground hover:bg-muted'
-                }`}
                 title="Pronounce Japanese Reading"
+                aria-label="Pronounce Japanese Reading"
+                className="w-11 h-11 px-0"
               >
                 <Volume2 className="w-5 h-5" />
-              </button>
+              </Button>
             </div>
 
             {/* ------------------------------------------------------------- */}
@@ -302,7 +312,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs font-semibold text-foreground font-mono">
                 <span className="flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-indigo-600" />
+                  <Layers className="w-4 h-4 text-primary" />
                   <span>RADICAL BREAKDOWN (部首・構成要素)</span>
                 </span>
                 <span className="text-[10px] text-muted-foreground font-normal">
@@ -317,17 +327,18 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   return (
                     <button
                       key={idx}
+                      type="button"
                       onClick={() =>
                         setSelectedComponent(isSelected ? null : comp)
                       }
                       className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                         isSelected
-                          ? 'bg-indigo-50 border-indigo-400 ring-1 ring-indigo-400 text-foreground shadow-2xs'
-                          : 'bg-muted/50 border-border hover:border-border hover:bg-muted/60'
+                          ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] ring-1 ring-ring text-foreground shadow-2xs'
+                          : 'bg-[var(--surface-subtle)] border-border hover:bg-muted/60'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xl font-bold font-japanese text-indigo-700">
+                        <span className="text-xl font-bold font-japanese text-[var(--tone-indigo-fg)]">
                           {comp.char}
                         </span>
                         <span className="text-[10px] font-mono text-muted-foreground">
@@ -352,16 +363,17 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs space-y-1.5 overflow-hidden"
+                    className="p-3.5 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-xs space-y-1.5 overflow-hidden"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-indigo-800 font-semibold flex items-center gap-1.5">
-                        <Info className="w-3.5 h-3.5 text-indigo-600" />
+                      <span className="font-mono text-[var(--tone-indigo-fg)] font-semibold flex items-center gap-1.5">
+                        <Info className="w-3.5 h-3.5" />
                         <span>構成要素: {selectedComponent.char} ({selectedComponent.name})</span>
                       </span>
                       <button
+                        type="button"
                         onClick={() => setSelectedComponent(null)}
-                        className="text-muted-foreground hover:text-muted-foreground p-0.5"
+                        className="text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -380,7 +392,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
             {/* Readings & Meanings */}
             <div className="space-y-3">
               {/* On'yomi */}
-              <div className="p-3.5 rounded-xl bg-muted/50 border border-border flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border flex items-center justify-between">
                 <div>
                   <span className="text-[10px] text-muted-foreground font-mono uppercase block">
                     音読み (On&apos;yomi)
@@ -390,22 +402,22 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   </div>
                 </div>
                 {kanji.onyomi.length > 0 && (
-                  <button
+                  <Button
+                    type="button"
+                    variant={activeAudioTarget === 'onyomi' ? 'primary' : 'secondary'}
+                    size="xs"
                     onClick={() => handleSpeak(kanji.onyomi.join('、 '), 'onyomi')}
-                    className={`p-2 rounded-lg transition cursor-pointer ${
-                      activeAudioTarget === 'onyomi'
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-card border border-border hover:bg-muted text-muted-foreground hover:text-foreground'
-                    }`}
                     title="Pronounce On'yomi"
+                    aria-label="Pronounce On'yomi"
+                    className="px-2"
                   >
                     <Volume2 className="w-4 h-4" />
-                  </button>
+                  </Button>
                 )}
               </div>
 
               {/* Kun'yomi */}
-              <div className="p-3.5 rounded-xl bg-muted/50 border border-border flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border flex items-center justify-between">
                 <div>
                   <span className="text-[10px] text-muted-foreground font-mono uppercase block">
                     訓読み (Kun&apos;yomi)
@@ -417,27 +429,27 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   </div>
                 </div>
                 {kanji.kunyomi.length > 0 && (
-                  <button
+                  <Button
+                    type="button"
+                    variant={activeAudioTarget === 'kunyomi' ? 'primary' : 'secondary'}
+                    size="xs"
                     onClick={() =>
                       handleSpeak(
                         kanji.kunyomi.map((k) => k.replace('・', '')).join('、 '),
                         'kunyomi'
                       )
                     }
-                    className={`p-2 rounded-lg transition cursor-pointer ${
-                      activeAudioTarget === 'kunyomi'
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-card border border-border hover:bg-muted text-muted-foreground hover:text-foreground'
-                    }`}
                     title="Pronounce Kun'yomi"
+                    aria-label="Pronounce Kun'yomi"
+                    className="px-2"
                   >
                     <Volume2 className="w-4 h-4" />
-                  </button>
+                  </Button>
                 )}
               </div>
 
               {/* Meanings */}
-              <div className="p-3.5 rounded-xl bg-muted/50 border border-border space-y-1.5 text-xs">
+              <div className="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border space-y-1.5 text-xs">
                 <div>
                   <span className="text-[10px] text-muted-foreground font-mono uppercase block">
                     English Meaning
@@ -449,7 +461,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                     <span className="text-[10px] text-muted-foreground font-mono uppercase block">
                       Burmese Meaning
                     </span>
-                    <p className="text-amber-800 font-myanmar">{kanji.meaningMy}</p>
+                    <p className="text-[var(--tone-amber-fg)] font-myanmar py-0.5">{kanji.meaningMy}</p>
                   </div>
                 )}
               </div>
@@ -462,21 +474,25 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs font-semibold text-foreground font-mono">
                   <div className="flex items-center space-x-1.5">
-                    <BookOpen className="w-4 h-4 text-indigo-600" />
+                    <BookOpen className="w-4 h-4 text-primary" />
                     <span>COMPOUNDS &amp; CONTEXT (用例・例文)</span>
                   </div>
                   {kanji.examples.length > 2 && (
-                    <button
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
                       onClick={() => setShowAllExamples((prev) => !prev)}
-                      className="text-xs text-indigo-600 hover:text-indigo-700 flex items-center gap-1 cursor-pointer font-sans"
+                      rightIcon={
+                        showAllExamples ? (
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        )
+                      }
                     >
-                      <span>{showAllExamples ? 'Show Less' : `View All (${kanji.examples.length})`}</span>
-                      {showAllExamples ? (
-                        <ChevronUp className="w-3.5 h-3.5" />
-                      ) : (
-                        <ChevronDown className="w-3.5 h-3.5" />
-                      )}
-                    </button>
+                      {showAllExamples ? 'Show Less' : `View All (${kanji.examples.length})`}
+                    </Button>
                   )}
                 </div>
 
@@ -484,34 +500,34 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   {displayedExamples.map((ex, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-muted/50 border border-border space-y-1.5 hover:border-border transition"
+                      className="p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border space-y-1.5 transition"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-baseline space-x-2">
                           <span className="text-base font-bold font-japanese text-foreground">
                             {ex.word}
                           </span>
-                          <span className="text-xs font-japanese text-indigo-700 font-medium">
+                          <span className="text-xs font-japanese text-[var(--tone-indigo-fg)] font-medium">
                             【{ex.reading}】
                           </span>
                         </div>
 
-                        <button
+                        <Button
+                          type="button"
+                          variant={activeAudioTarget === `ex_${idx}` ? 'tint-indigo' : 'ghost'}
+                          size="xs"
                           onClick={() => handleSpeak(ex.sentenceJa || ex.word, `ex_${idx}`)}
-                          className={`p-1 rounded transition cursor-pointer ${
-                            activeAudioTarget === `ex_${idx}`
-                              ? 'text-indigo-600'
-                              : 'text-muted-foreground hover:text-foreground'
-                          }`}
                           title="Speak sentence"
+                          aria-label="Speak sentence"
+                          className="px-1.5"
                         >
                           <Volume2 className="w-3.5 h-3.5" />
-                        </button>
+                        </Button>
                       </div>
 
                       <p className="text-xs text-foreground font-medium">{ex.meaningEn}</p>
                       {ex.meaningMy && (
-                        <p className="text-xs text-amber-800 font-myanmar">{ex.meaningMy}</p>
+                        <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar py-0.5">{ex.meaningMy}</p>
                       )}
 
                       <div className="pt-1.5 border-t border-border text-xs text-muted-foreground font-japanese leading-relaxed">
@@ -525,20 +541,23 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
           </div>
 
           {/* Drawer Bottom Action: 1-Click Mine to SRS */}
-          <div className="p-4 sm:p-5 border-t border-border bg-muted/50">
+          <div className="p-4 sm:p-5 border-t border-border bg-[var(--surface-subtle)]">
             {isMined ? (
-              <div className="w-full py-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold flex items-center justify-center space-x-2 shadow-2xs">
-                <BookmarkCheck className="w-4 h-4 text-emerald-600" />
+              <div className="w-full py-3 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center space-x-2 shadow-2xs">
+                <BookmarkCheck className="w-4 h-4" />
                 <span>✓ SRS漢字帳に追加済み (Linked to Active Deck)</span>
               </div>
             ) : (
-              <button
+              <Button
+                type="button"
+                variant="primary"
+                size="lg"
+                fullWidth
                 onClick={handleAddKanjiToSRS}
-                className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-sm transition active:scale-95 cursor-pointer"
+                leftIcon={<Plus className="w-4 h-4" />}
               >
-                <Plus className="w-4 h-4" />
-                <span>1-Click Add to SRS (アクティブ単語帳に登録)</span>
-              </button>
+                1-Click Add to SRS (アクティブ単語帳に登録)
+              </Button>
             )}
           </div>
         </motion.div>
