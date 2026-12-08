@@ -11,13 +11,11 @@ import {
   WifiOff,
   ShieldCheck,
   ShieldAlert,
-  Layers,
   Sparkles,
   BookOpen,
   X,
   Activity,
   Archive,
-  Clock,
   UserCheck,
   Zap,
 } from 'lucide-react';

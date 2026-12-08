@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  BarChart2,
   Award,
   CheckCircle,
   XCircle,
@@ -22,7 +21,6 @@ import {
   Bug,
   ShieldCheck,
   Play,
-  Filter,
   Check,
   ChevronRight,
   History,
@@ -35,7 +33,6 @@ import {
 import {
   WeaknessRemediator,
   WeaknessReport,
-  LeechItem,
 } from '../../domain/assessment/weakness-remediator';
 import { SkillRadarChart, SkillScoreData } from '../components/SkillRadarChart';
 import { JLPTSectionalScoringCard } from '../components/JLPTSectionalScoringCard';

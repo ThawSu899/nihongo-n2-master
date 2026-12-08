@@ -1,7 +1,6 @@
 import {
   AssessmentResult,
   AssessmentType,
-  LessonPack,
   N2ReadinessMetric,
   Question,
   QuestionSkill,

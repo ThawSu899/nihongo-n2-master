@@ -7,17 +7,10 @@ import {
   Flag,
   ArrowRight,
   ArrowLeft,
-  RotateCcw,
   Sparkles,
-  BookOpen,
-  ChevronRight,
   Check,
-  X,
   Layers,
-  HelpCircle,
   ListOrdered,
-  Flame,
-  ShieldCheck,
 } from 'lucide-react';
 import {
   JLPTLevel,

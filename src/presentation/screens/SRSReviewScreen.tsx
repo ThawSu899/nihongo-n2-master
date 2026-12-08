@@ -7,12 +7,9 @@ import {
   ShieldAlert,
   ArrowLeft,
   Sparkles,
-  Layers,
   Flame,
-  HelpCircle,
   Clock,
   Pause,
-  Play,
   Edit3,
 } from 'lucide-react';
 import { SRSCard, SRSRating, GhostCardRecord } from '../../domain/models/types';
@@ -41,7 +38,6 @@ import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
-import { EmptyStateCard } from '../components/ui/EmptyStateCard';
 import { MetricCard } from '../components/ui/MetricCard';
 
 interface SRSReviewScreenProps {

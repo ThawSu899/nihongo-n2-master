@@ -1,4 +1,4 @@
-import { LearnerDiagnosticProfile, WeaknessFinding } from './weakness-diagnosis';
+import { LearnerDiagnosticProfile } from './weakness-diagnosis';
 
 export const PERSONALIZATION_CONSENT_KEY = 'nihongo_ai_personalization_consent';
 

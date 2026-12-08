@@ -2,14 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as wanakana from 'wanakana';
 import {
-  Volume2,
-  Sparkles,
   HelpCircle,
   CornerDownLeft,
   CheckCircle2,
   XCircle,
   Eye,
-  RotateCcw,
   Flame,
 } from 'lucide-react';
 import { SRSCard, SRSRating } from '../../domain/models/types';

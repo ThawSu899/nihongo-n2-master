@@ -1,5 +1,5 @@
 import { ContentLoader } from '../../data/content/content-loader';
-import { CurriculumMapItem, MasteryRecord } from '../models/types';
+import { MasteryRecord } from '../models/types';
 import { WeaknessFinding } from './weakness-diagnosis';
 
 export interface SmartLessonRecommendation {

@@ -19,7 +19,6 @@ import {
   Question,
   ReadingPassage,
   ListeningDialogue,
-  Provenance,
   LessonPackProvenance,
   AuthoringOrigin,
   VerificationStatus,
@@ -219,7 +218,7 @@ export class GoogleSheetsPipeline {
     if (rawOrigin !== '') {
       try {
         authoringOrigin = AuthoringOriginSchema.parse(rawOrigin);
-      } catch (err: any) {
+      } catch  {
         throw new Error(`Invalid authoringOrigin '${rawOrigin}': expected one of 'human-authored', 'ai-assisted', 'ai-authored', 'unknown'`);
       }
     }
@@ -229,7 +228,7 @@ export class GoogleSheetsPipeline {
     if (rawStatus !== '') {
       try {
         status = z.enum(['draft', 'reviewed', 'native_verified']).parse(rawStatus);
-      } catch (err: any) {
+      } catch  {
         throw new Error(`Invalid status '${rawStatus}': expected one of 'draft', 'reviewed', 'native_verified'`);
       }
     }
@@ -246,7 +245,7 @@ export class GoogleSheetsPipeline {
       let parsedRequested: VerificationStatus;
       try {
         parsedRequested = VerificationStatusSchema.parse(rawVerification);
-      } catch (err: any) {
+      } catch  {
         throw new Error(
           `Invalid verificationStatus '${rawVerification}': expected one of 'unverified', 'automated-structure-checked', 'editorial-reviewed', 'native-speaker-verified'`
         );
@@ -504,7 +503,7 @@ export class GoogleSheetsPipeline {
   static parseAndStage(
     tabsData: Record<string, Array<Record<string, string>>>,
     existingPack?: LessonPack,
-    options?: BuildProvenanceOptions
+    _options?: BuildProvenanceOptions
   ): { stagedPack: StagedPackData; report: SheetsValidationReport } {
     const rowReports: StagingRowReport[] = [];
     const provenanceAuditTrail: ProvenanceAuditRecord[] = [];
@@ -562,14 +561,6 @@ export class GoogleSheetsPipeline {
 
       return audit.prov;
     };
-
-    const buildProvenance = (
-      row: Record<string, string>,
-      tab = 'Row',
-      rowNum = 0,
-      id?: string,
-      warningsList: string[] = []
-    ): LessonPackProvenance => auditRowProvenance(tab, rowNum, id, row, warningsList);
 
     // 1. Parse Meta Tab
     const metaRows = tabsData['Meta'] || [];

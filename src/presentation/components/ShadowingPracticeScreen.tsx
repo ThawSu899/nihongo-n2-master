@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Volume2,
   ArrowRight,
   Mic,
-  MicOff,
   Repeat,
   Play,
   Square,
@@ -13,18 +12,16 @@ import {
   Activity,
   AlertTriangle,
   Radio,
-  Sliders,
   Eye,
   EyeOff,
 } from 'lucide-react';
 import { LessonPack } from '../../domain/models/types';
 import { parseDialogueTranscript, DialogueTurn } from '../hooks/useAudioPlayer';
-import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
 import { inferPitchAccent } from '../../domain/audio/pitch-accent';
 import {
   checkJapaneseVoiceSupport,
-  getMoraTimingEstimate,
   JapaneseVoiceDiagnostics,
   JAPANESE_TTS_MISSING_WARNING_MY,
 } from '../../services/audio-resiliency';
@@ -74,7 +71,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   // Visual Toggles & Audio Resiliency diagnostics
   const [showPitchContour, setShowPitchContour] = useState<boolean>(true);
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
-  const [showWaveformComparator, setShowWaveformComparator] = useState<boolean>(true);
+  const [showWaveformComparator] = useState<boolean>(true);
   const [ttsDiagnostics, setTtsDiagnostics] = useState<JapaneseVoiceDiagnostics | null>(null);
 
   // Interactive Web Audio API Recording & PCM Volume Metering

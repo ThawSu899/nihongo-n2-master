@@ -36,7 +36,7 @@ export class LocalFileStore implements FileStore {
     return localStorage.getItem(`backup_${filename}`);
   }
 
-  async resolveAudio(filename: string): Promise<AudioRef> {
+  async resolveAudio(_filename: string): Promise<AudioRef> {
     // If local recorded file is missing, fall back to Web Speech API ja-JP (TTS)
     return {
       kind: 'tts',
@@ -170,7 +170,7 @@ export class GoogleDriveAdapter implements FileStore {
     }
   }
 
-  async resolveAudio(filename: string): Promise<AudioRef> {
+  async resolveAudio(_filename: string): Promise<AudioRef> {
     if (!this.isConfigured()) {
       return { kind: 'tts', lang: 'ja-JP' };
     }

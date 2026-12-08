@@ -1,17 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import {
   Award,
-  AlertTriangle,
   CheckCircle2,
   XCircle,
-  HelpCircle,
-  TrendingUp,
   Flame,
   Zap,
   Target,
   ChevronRight,
-  BookOpen,
-  Headphones,
   Sparkles,
 } from 'lucide-react';
 import {

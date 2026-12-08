@@ -5,13 +5,10 @@ import {
   Question,
   QuestionSkill,
   AssessmentResult,
-  StudyEvent,
 } from '../models/types';
 import {
   TestAnalyticsAggregator,
-  TestAnalyticsSummary,
 } from './test-analytics-aggregator';
-import { ContentLoader } from '../../data/content/content-loader';
 import { fisherYatesShuffle } from './shuffler';
 
 export interface LeechItem {
@@ -268,7 +265,6 @@ export class WeaknessRemediator {
     // 1. Gather all SRS cards for distractor building
     const allSrsCards = await db.srs_cards.toArray();
     const otherMeanings = allSrsCards.map((c) => c.meaning).filter(Boolean);
-    const otherReadings = allSrsCards.map((c) => c.reading).filter(Boolean) as string[];
 
     // 2. If in leech mode or if leeches exist matching target skill, prioritize them!
     const targetLeeches = isLeechMode

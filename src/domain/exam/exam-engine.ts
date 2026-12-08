@@ -1,7 +1,7 @@
 import { ContentLoader } from '../../data/content/content-loader';
 import { db, ExamResultRecord } from '../../data/db/dexie-db';
 import { quarantineCard } from '../fsrs/quarantine-engine';
-import { LessonPack, Vocabulary, Grammar, Question } from '../models/types';
+import { Vocabulary, Grammar, Question } from '../models/types';
 
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
 export type ExamSection = 'vocabulary' | 'grammar' | 'reading';

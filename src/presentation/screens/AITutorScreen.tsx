@@ -127,7 +127,7 @@ const MODE_DEFINITIONS: Array<{
 export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   profile,
   initialLessonId,
-  onNavigate,
+  onNavigate: _onNavigate,
   onOpenLesson,
 }) => {
   // Sidebar state

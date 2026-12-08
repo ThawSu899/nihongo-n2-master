@@ -4,13 +4,10 @@ import {
   Flame,
   Clock,
   Sparkles,
-  ShieldAlert,
   ShieldCheck,
-  RotateCcw,
   Play,
   CheckCircle2,
   AlertOctagon,
-  ChevronRight,
   Trash2,
 } from 'lucide-react';
 import { GhostCardRecord } from '../../domain/models/types';

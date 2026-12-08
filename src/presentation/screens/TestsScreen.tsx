@@ -1,14 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   CheckSquare,
   AlertCircle,
   Award,
   Clock,
-  ArrowRight,
   Check,
   X,
-  ShieldAlert,
   BarChart3,
   Zap,
   Bug,

@@ -26,6 +26,9 @@ const LOWER_LEVELS: Record<'N5' | 'N4' | 'N3' | 'N2', ('N5' | 'N4' | 'N3' | 'N2'
 const rawLevelCache = new Map<'N5' | 'N4' | 'N3' | 'N2', KanjiCardItem[]>();
 const levelExtractCache = new Map<'N5' | 'N4' | 'N3' | 'N2', KanjiCardItem[]>();
 
+const isAsciiOnly = (text: string): boolean =>
+  text.length > 0 && Array.from(text).every((ch) => ch.charCodeAt(0) <= 0x7f);
+
 export function clearKanjiExtractorCache(): void {
   rawLevelCache.clear();
   levelExtractCache.clear();
@@ -58,8 +61,8 @@ async function extractRawKanji(level: 'N5' | 'N4' | 'N3' | 'N2'): Promise<KanjiC
           '';
 
         // Ensure Burmese meaning is never blank or English-only
-        if (!meaningBurmese || /^[\x00-\x7F]+$/.test(meaningBurmese.trim())) {
-          if (catalogEntry?.meaningMy && !/^[\x00-\x7F]+$/.test(catalogEntry.meaningMy)) {
+        if (!meaningBurmese || isAsciiOnly(meaningBurmese.trim())) {
+          if (catalogEntry?.meaningMy && !isAsciiOnly(catalogEntry.meaningMy)) {
             meaningBurmese = catalogEntry.meaningMy;
           } else {
             meaningBurmese = `ခန်းဂျီးစာလုံး (${k.char})`;

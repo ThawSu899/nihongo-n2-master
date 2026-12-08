@@ -4,14 +4,10 @@ import {
   ArrowLeft,
   Flame,
   ShieldAlert,
-  Sparkles,
   CheckCircle2,
   XCircle,
   Eye,
-  RotateCcw,
-  Layers,
   AlertTriangle,
-  BrainCircuit,
   Award,
   Volume2,
 } from 'lucide-react';
@@ -212,7 +208,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
     }
   };
 
-  const handleResetCard = async () => {
+  const _handleResetCard = async () => {
     if (!currentCard) return;
     const resetCard: QuarantinedCard = {
       ...currentCard,

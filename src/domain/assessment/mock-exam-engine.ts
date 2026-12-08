@@ -434,7 +434,7 @@ export function buildOfficialN2MockExam(): {
   const dokkaiPassage2 = CURATED_DOKKAI_CATALOG[1] || CURATED_DOKKAI_CATALOG[0]; // Chuki / 中文
 
   // Map 3 questions from dokkaiPassage1
-  dokkaiPassage1.questions.slice(0, 3).forEach((dq, idx) => {
+  dokkaiPassage1.questions.slice(0, 3).forEach((dq, _idx) => {
     section1.push({
       index: qNum++,
       section: 'section_1',
@@ -460,7 +460,7 @@ export function buildOfficialN2MockExam(): {
   });
 
   // Map 3 questions from dokkaiPassage2
-  dokkaiPassage2.questions.slice(0, 3).forEach((dq, idx) => {
+  dokkaiPassage2.questions.slice(0, 3).forEach((dq, _idx) => {
     section1.push({
       index: qNum++,
       section: 'section_1',
@@ -490,7 +490,7 @@ export function buildOfficialN2MockExam(): {
   // =========================================================================
 
   // MONDAI 1-4: 聴解シナリオ（課題理解・ポイント理解・即時応答） (6 items)
-  CHOUKAI_SCENARIOS.slice(0, 6).forEach((sc: ChoukaiScenario, idx: number) => {
+  CHOUKAI_SCENARIOS.slice(0, 6).forEach((sc: ChoukaiScenario, _idx: number) => {
     const mondaiNum = sc.type === 'kadai_rikai' ? 1 : sc.type === 'point_rikai' ? 2 : 4;
     section2.push({
       index: qNum++,

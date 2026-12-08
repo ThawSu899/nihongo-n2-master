@@ -1,13 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BookOpen,
   Clock,
-  Zap,
   Check,
   X,
   ChevronRight,
-  ChevronLeft,
   Highlighter,
   Eraser,
   Eye,
@@ -17,10 +14,8 @@ import {
   Plus,
   BookmarkCheck,
   RotateCcw,
-  Sparkles,
   HelpCircle,
   Award,
-  Layers,
   ArrowUpRight,
   CheckCircle2,
   XCircle,
@@ -341,7 +336,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     }
   };
 
-  const { getDisplayBadge } = useGlobalShortcuts();
+  useGlobalShortcuts();
 
   const handleSelectChoiceByIndex = useCallback(
     (idx: number) => {

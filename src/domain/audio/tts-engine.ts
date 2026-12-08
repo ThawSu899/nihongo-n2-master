@@ -70,7 +70,7 @@ export function extractPureJapaneseText(raw: string): string {
   // (a) Square brackets: 漢字[かんじ] -> 漢字
   text = text.replace(/\[[^\]]*\]/g, '');
   // (b) Parenthetical furigana following kanji: 漢字(かんじ) -> 漢字
-  text = text.replace(/([\u4E00-\u9FAF])\s*[\(（][\u3040-\u309F\u30A0-\u30FFー々]+[\)）]/g, '$1');
+  text = text.replace(/([\u4E00-\u9FAF])\s*[(（][\u3040-\u309F\u30A0-\u30FFー々]+[)）]/g, '$1');
   // (c) Any remaining parenthetical annotations: (な), (する), etc.
   text = text.replace(/\([^)）]*\)/g, '');
   text = text.replace(/（[^)）]*）/g, '');
@@ -138,7 +138,7 @@ export function sanitizePhoneticText(text: string): string {
     .replace(/[~〜～]/g, '')
     .replace(/\([^)）]*\)/g, '')
     .replace(/（[^)）]*）/g, '')
-    .replace(/[【】\[\]]/g, '')
+    .replace(/[【】[\]]/g, '')
     .replace(/[\s\u3000]+/g, ' ')
     .trim();
 }

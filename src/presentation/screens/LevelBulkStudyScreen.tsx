@@ -19,7 +19,6 @@ import {
   XCircle,
   Trophy,
   ArrowRight,
-  HelpCircle,
   Zap,
   AlertTriangle,
   Star,

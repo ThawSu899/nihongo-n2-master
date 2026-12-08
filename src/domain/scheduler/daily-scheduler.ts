@@ -120,7 +120,6 @@ export function buildDailyPlan(
     const weakSkill = weakSkills[0]; // focus on primary weak skill
     const strongSkill = strongSkills[0];
     const weakData = state.rollingAccuracy14d[weakSkill];
-    const strongData = state.rollingAccuracy14d[strongSkill];
 
     const weakAcc = Math.round((weakData.correct / weakData.total) * 100);
     const weakTarget = Math.round((state.skillThresholds[weakSkill] || 0.85) * 100);

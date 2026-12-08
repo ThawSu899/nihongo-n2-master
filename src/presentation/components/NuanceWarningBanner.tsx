@@ -16,7 +16,7 @@ export interface NuanceWarningBannerProps {
 
 export const NuanceWarningBanner: React.FC<NuanceWarningBannerProps> = ({
   enteredSynonym,
-  expectedTarget,
+  expectedTarget: _expectedTarget,
   nuanceMessage,
   nuanceMessageMy,
   warningMessageEn,

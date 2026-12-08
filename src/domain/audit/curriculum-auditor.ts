@@ -1,5 +1,5 @@
-import { LessonPack, QuestionSkill } from '../models/types';
-import { lintLessonPack, LintReport } from '../linter/content-linter';
+import { LessonPack } from '../models/types';
+import { lintLessonPack } from '../linter/content-linter';
 
 export interface CurriculumAuditIssue {
   severity: 'error' | 'warning' | 'info';

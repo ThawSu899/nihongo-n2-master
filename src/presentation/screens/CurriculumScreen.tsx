@@ -8,8 +8,6 @@ import {
   Sparkles,
   RotateCcw,
   Layers,
-  Star,
-  FileText,
   X,
 } from 'lucide-react';
 import { ContentLoader } from '../../data/content/content-loader';

@@ -544,7 +544,7 @@ export class AnkiSyncService {
               this.queuedCardIds.delete(c.id);
             }
             syncedCount += batch.length;
-          } catch (batchErr: any) {
+          } catch  {
             // Fallback: add note-by-note if duplicate or schema collision occurs in batch
             for (let j = 0; j < batch.length; j++) {
               const note = batch[j];

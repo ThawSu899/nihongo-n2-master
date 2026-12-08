@@ -3,7 +3,6 @@ import {
   SRSCard,
   ReviewLogEntry,
   AssessmentResult,
-  QuestionSkill,
 } from '../models/types';
 import { ExamResultRecord, db } from '../../data/db/dexie-db';
 
@@ -627,7 +626,7 @@ function buildSummaryTextEn(
   confirmed: WeaknessFinding[],
   possible: WeaknessFinding[],
   insufficient: WeaknessFinding[],
-  strong: SkillType[]
+  _strong: SkillType[]
 ): string {
   if (confirmed.length === 0 && possible.length === 0) {
     return 'Learning records show balanced progress with no critical weaknesses detected.';
@@ -640,8 +639,8 @@ function buildSummaryTextEn(
 function buildSummaryTextMy(
   confirmed: WeaknessFinding[],
   possible: WeaknessFinding[],
-  insufficient: WeaknessFinding[],
-  strong: SkillType[]
+  _insufficient: WeaknessFinding[],
+  _strong: SkillType[]
 ): string {
   if (confirmed.length === 0 && possible.length === 0) {
     return 'လေ့လာမှုမှတ်တမ်းများအရ မျှတသော တိုးတက်မှုရှိပြီး အဓိကအားနည်းချက် ကြီးကြီးမားမား မရှိသေးပါ။';

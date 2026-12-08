@@ -1,4 +1,3 @@
-import { AudioRef, Question } from '../models/types';
 
 export type ChoukaiType = 'kadai_rikai' | 'point_rikai' | 'sokuji_outou';
 

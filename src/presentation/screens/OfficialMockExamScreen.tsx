@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Award,
   Clock,
-  ArrowRight,
   ArrowLeft,
   Check,
   X,
@@ -12,18 +11,10 @@ import {
   Headphones,
   Play,
   Pause,
-  RotateCcw,
-  Sparkles,
   ChevronRight,
   ChevronLeft,
-  CheckCircle2,
-  XCircle,
   AlertTriangle,
   FileText,
-  Volume2,
-  VolumeX,
-  ExternalLink,
-  ShieldCheck,
   Zap,
 } from 'lucide-react';
 import {
@@ -37,7 +28,6 @@ import {
 import { DokkaiPassageModel } from '../../domain/assessment/dokkai-catalog';
 import { ChoukaiScenario } from '../../domain/assessment/choukai-catalog';
 import { ChoukaiAudioEngine, ChoukaiSpeed } from '../../domain/audio/choukai-audio-engine';
-import { QuestionSkill } from '../../domain/models/types';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { Button } from '../components/ui/Button';
 import { ModalShell } from '../components/ui/ModalShell';
@@ -100,7 +90,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   const [totalElapsedSeconds, setTotalElapsedSeconds] = useState<number>(0);
   const [section1TimeSpent, setSection1TimeSpent] = useState<number>(0);
   const [section2TimeSpent, setSection2TimeSpent] = useState<number>(0);
-  const [isTimerPaused, setIsTimerPaused] = useState<boolean>(false);
+  const [isTimerPaused] = useState<boolean>(false);
 
   // Modals & Drawers
   const [isNavigatorOpen, setIsNavigatorOpen] = useState<boolean>(false);

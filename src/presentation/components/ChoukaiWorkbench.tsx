@@ -8,16 +8,12 @@ import {
   RotateCcw,
   Eye,
   EyeOff,
-  HelpCircle,
   Check,
   X,
   ChevronRight,
   BookmarkCheck,
   Plus,
-  Award,
-  ShieldCheck,
   Repeat,
-  Radio,
   FileText,
   Target,
   Sparkles,
@@ -25,8 +21,6 @@ import {
 } from 'lucide-react';
 import {
   ChoukaiScenario,
-  ChoukaiLine,
-  ChoukaiSpeaker,
   CHOUKAI_SCENARIOS,
 } from '../../domain/assessment/choukai-catalog';
 import { ChoukaiSpeed } from '../../domain/audio/choukai-audio-engine';

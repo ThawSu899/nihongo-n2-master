@@ -3,15 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
   X,
-  BookOpen,
-  Layers,
-  Sparkles,
   ArrowRight,
   Plus,
   BookmarkCheck,
   Volume2,
   CheckCircle2,
-  CornerDownLeft,
 } from 'lucide-react';
 import {
   QuickSearchEngine,

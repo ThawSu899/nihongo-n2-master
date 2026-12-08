@@ -8,17 +8,12 @@ import {
   X,
   AlertCircle,
   HelpCircle,
-  RotateCcw,
-  Sparkles,
   BookOpen,
   Headphones,
   Award,
   Layers,
   ArrowRight,
   ArrowLeft,
-  CheckCircle2,
-  Clock,
-  Flame,
   Star,
   FileText,
 } from 'lucide-react';
@@ -32,7 +27,7 @@ import {
 } from '../../domain/models/types';
 import { FuriganaRuby } from '../components/FuriganaRuby';
 import { PitchAccentVisualizer } from '../components/PitchAccentVisualizer';
-import { useAudioPlayer, cleanJapanesePrompt, parseDialogueTranscript } from '../hooks/useAudioPlayer';
+import { useAudioPlayer, cleanJapanesePrompt } from '../hooks/useAudioPlayer';
 import {
   TTS_SPEED_PRESETS,
   BLIND_LISTENING_STORAGE_KEY,
@@ -181,7 +176,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   onMasteryUpdated,
   onExit,
   onLessonCompleted,
-  onBlockProgress,
+  onBlockProgress: _onBlockProgress,
   onTestActiveChange,
   initialStage,
 }) => {
@@ -285,7 +280,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   const [vocabIndex, setVocabIndex] = useState(0);
   const [activePartIndex, setActivePartIndex] = useState(0);
   const vocabContainerRef = useRef<HTMLDivElement>(null);
-  const [isKanjiDrawerOpen, setIsKanjiDrawerOpen] = useState(false);
+  const [isKanjiDrawerOpen] = useState(false);
 
   // Blind Listening Mode preference & Active TTS Loop Controller
   const [isSpeakingTts, setIsSpeakingTts] = useState<boolean>(false);

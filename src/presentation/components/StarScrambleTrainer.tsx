@@ -1,20 +1,15 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
   Star,
   RotateCcw,
   CheckCircle2,
   XCircle,
   ArrowRight,
   ArrowLeft,
-  HelpCircle,
-  Award,
   ChevronRight,
-  BookOpen,
   Volume2,
   Layers,
-  Check,
 } from 'lucide-react';
 import {
   STAR_SCRAMBLE_CATALOG,
@@ -50,7 +45,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
   const [slots, setSlots] = useState<(number | null)[]>([null, null, null, null]);
   const [evaluation, setEvaluation] = useState<ScrambleEvaluation | null>(null);
   const [historyScores, setHistoryScores] = useState<number[]>([]);
-  const [showExplanation, setShowExplanation] = useState(false);
+  const [, setShowExplanation] = useState(false);
 
   // Load example sentences from curriculum packs and generate interactive Star puzzles
   useEffect(() => {

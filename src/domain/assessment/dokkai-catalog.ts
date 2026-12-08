@@ -1,4 +1,4 @@
-import { LessonPack, Question } from '../models/types';
+import { LessonPack } from '../models/types';
 
 export type DokkaiPassageFormat = 'tanki' | 'chuki' | 'choubun';
 

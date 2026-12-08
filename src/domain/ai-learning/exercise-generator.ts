@@ -1,5 +1,5 @@
 import { WeaknessFinding } from './weakness-diagnosis';
-import { LessonPack, Grammar, Vocabulary, Kanji } from '../models/types';
+import { LessonPack } from '../models/types';
 
 export type ExerciseCategory = 'grammar' | 'vocabulary' | 'kanji' | 'reading' | 'listening';
 export type ExerciseFormat = 'multiple_choice' | 'cloze' | 'fill_in' | 'reading_qa';
@@ -305,7 +305,7 @@ function generateListeningDrills(finding: WeaknessFinding, pack?: LessonPack): P
   ];
 }
 
-function generateGeneralReinforcementExercises(packs: LessonPack[], maxExercises: number): PersonalizedExercise[] {
+function generateGeneralReinforcementExercises(packs: LessonPack[], _maxExercises: number): PersonalizedExercise[] {
   const pack = packs[0];
   return [
     {

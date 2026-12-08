@@ -88,7 +88,7 @@ export default function App() {
   const [dueSrsCount, setDueSrsCount] = useState<number>(0);
   const [srsCards, setSrsCards] = useState<SRSCard[]>([]);
   const [selectedBulkLevel, setSelectedBulkLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>('N5');
-  const [selectedMockExamLevel, setSelectedMockExamLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>('N5');
+  const [selectedMockExamLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>('N5');
   const [todayStudiedMinutes, setTodayStudiedMinutes] = useState<number>(0);
   const [studyStreak, setStudyStreak] = useState<number>(0);
   const [trueRetentionRate, setTrueRetentionRate] = useState<number | null>(null);
@@ -144,7 +144,7 @@ export default function App() {
   }, [isDiagnosticsOpen, registerModal, unregisterModal]);
 
   useEffect(() => {
-    if (Boolean(paletteSelectedKanji)) {
+    if (paletteSelectedKanji) {
       registerModal('kanji_drawer');
     } else {
       unregisterModal('kanji_drawer');

@@ -9,7 +9,6 @@ import {
   ChevronDown,
   ChevronUp,
   BookOpen,
-  Sparkles,
   AlertTriangle,
 } from 'lucide-react';
 import { ExamScoreReport } from '../../domain/exam/exam-engine';

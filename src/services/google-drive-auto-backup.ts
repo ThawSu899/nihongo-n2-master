@@ -324,7 +324,7 @@ export class GoogleDriveAutoBackupService {
   /**
    * Handler invoked when the browser tab becomes visible or network reconnects.
    */
-  private handleVisibilityOrOnlineTrigger(triggerSource: 'tab_visible' | 'network_online'): void {
+  private handleVisibilityOrOnlineTrigger(_triggerSource: 'tab_visible' | 'network_online'): void {
     if (!this.enabled || this.inProgress) return;
 
     if (this.state === 'offline' && typeof navigator !== 'undefined' && navigator.onLine) {

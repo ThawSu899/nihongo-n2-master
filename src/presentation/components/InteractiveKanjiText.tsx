@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
+import { isKanjiChar } from '../../domain/dictionary/kanji-catalog';
 
 export interface InteractiveKanjiSpanProps {
   char: string;

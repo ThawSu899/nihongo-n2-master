@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bell, Calendar, Download, X, Info } from 'lucide-react';
+import { Bell, Download, X, Info } from 'lucide-react';
 import { StudyBlock } from '../../domain/models/types';
 import { generateIcsCalendar } from '../../domain/reminders/reminder-service';
 

@@ -42,7 +42,7 @@ export function isZawgyi(text: string): boolean {
   return false;
 }
 
-export function lintLessonPack(pack: LessonPack, allKnownVocabJa: string[] = []): LintReport {
+export function lintLessonPack(pack: LessonPack, _allKnownVocabJa: string[] = []): LintReport {
   const errors: LintIssue[] = [];
   const warnings: LintIssue[] = [];
 
@@ -71,9 +71,7 @@ export function lintLessonPack(pack: LessonPack, allKnownVocabJa: string[] = [])
   pack.questions.forEach((q) => recordId(q.id));
 
   // Check referenced IDs
-  const vocabIds = new Set(pack.vocabularies.map((v) => v.id));
   const kanjiIds = new Set(pack.kanjis.map((k) => k.id));
-  const grammarIds = new Set(pack.grammars.map((g) => g.id));
   const sentenceIds = new Set(pack.sentences.map((s) => s.id));
   const questionIds = new Set(pack.questions.map((q) => q.id));
 

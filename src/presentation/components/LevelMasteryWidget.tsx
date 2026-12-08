@@ -1,8 +1,6 @@
 import React, { useMemo } from 'react';
 import { Award, BookOpen, CheckCircle2, ChevronRight, Sparkles } from 'lucide-react';
 import { PaperCard, PaperCardAccent } from './ui/PaperCard';
-import { SectionHeader } from './ui/SectionHeader';
-import { StatusBadge } from './ui/StatusBadge';
 
 export interface LevelMasteryStat {
   level: 'N5' | 'N4' | 'N3' | 'N2';

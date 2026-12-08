@@ -5,14 +5,11 @@ import {
   Search,
   AlertTriangle,
   X,
-  Calendar,
   Layers,
   MessageSquare,
   Sparkles,
   CheckCircle,
   XCircle,
-  HelpCircle,
-  ArrowRight,
   BookOpen,
 } from 'lucide-react';
 import {
@@ -20,12 +17,10 @@ import {
   N5_CONVERSATIONAL_EXPRESSIONS,
   N5_CALENDAR_DATES,
   N5_PHONETIC_SHIFTS,
-  N5Expression,
   N5CounterEntry,
 } from '../../domain/curriculum/n5-expressions-catalog';
 import {
   N5_COMMON_MISTAKES_CATALOG,
-  N5CommonMistake,
 } from '../../domain/curriculum/n5-common-mistakes-catalog';
 
 export interface N5ReferenceWorkbenchProps {
@@ -39,7 +34,7 @@ export const N5ReferenceWorkbench: React.FC<N5ReferenceWorkbenchProps> = ({
   isOpen = true,
   onClose,
   initialTab = 'counters',
-  highlightId,
+  highlightId: _highlightId,
 }) => {
   const [activeTab, setActiveTab] = useState<'counters' | 'expressions' | 'mistakes'>(initialTab);
   const [counterSubTab, setCounterSubTab] = useState<'tables' | 'dates' | 'shifts'>('tables');

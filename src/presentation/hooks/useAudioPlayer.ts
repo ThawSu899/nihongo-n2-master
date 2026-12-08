@@ -3,8 +3,6 @@ import { AudioRef } from '../../domain/models/types';
 import {
   sanitizePhoneticText,
   selectOptimalJapaneseVoice,
-  getPhoneticUtteranceText,
-  VocabularyAudioItem,
   AUDIO_SPEED_STORAGE_KEY,
 } from '../../domain/audio/tts-engine';
 

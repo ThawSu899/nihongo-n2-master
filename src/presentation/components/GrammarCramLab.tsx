@@ -8,7 +8,6 @@ import {
   Play,
   RotateCcw,
   CheckCircle2,
-  XCircle,
   Volume2,
   ChevronRight,
   HelpCircle,
@@ -19,13 +18,10 @@ import {
   Compass,
   Repeat,
   Bug,
-  ShieldCheck,
   Check,
   X,
   Award,
   Clock,
-  Shuffle,
-  AlertTriangle,
 } from 'lucide-react';
 import { UserProfile, CramDrillRecord } from '../../domain/models/types';
 import { db } from '../../data/db/dexie-db';
@@ -889,7 +885,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
     }
   };
 
-  const { getDisplayBadge } = useGlobalShortcuts();
+  useGlobalShortcuts();
 
   const handleSelectChoiceByIndex = useCallback(
     (idx: number) => {

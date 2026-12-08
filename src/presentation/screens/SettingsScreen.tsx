@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Settings,
-  Shield,
   Globe,
   Bell,
   Calendar,
@@ -13,19 +12,15 @@ import {
   ShieldCheck,
   CheckCircle,
   AlertCircle,
-  Smartphone,
   BookOpen,
   Zap,
   Activity,
-  Layers,
-  Sparkles,
   Keyboard,
   RotateCcw,
   Trash2,
   AlertTriangle,
   Volume2,
   Cloud,
-  CloudOff,
   LogIn,
   LogOut,
   User,
@@ -110,7 +105,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
   const [diag, setDiag] = useState<OfflineStorageDiagnostics | null>(null);
-  const [loadingDiag, setLoadingDiag] = useState<boolean>(true);
+  const [, setLoadingDiag] = useState<boolean>(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [ankiScope, setAnkiScope] = useState<AnkiExportScope>('all');
@@ -350,7 +345,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       } else {
         setBackupStatus({ type: 'error', message: result.message });
       }
-    } catch (err: any) {
+    } catch  {
       setBackupStatus({ type: 'error', message: 'Failed to parse backup file.' });
     } finally {
       setActionLoading(null);

@@ -3,11 +3,9 @@ import {
   Flame,
   CheckCircle2,
   Calendar,
-  Sparkles,
   Trophy,
   Snowflake,
   ArrowRight,
-  TrendingUp,
 } from 'lucide-react';
 import {
   WeeklyHabitDay,

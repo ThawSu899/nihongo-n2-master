@@ -7,9 +7,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   RotateCcw,
-  Target,
-  Sparkles,
-  Zap,
 } from 'lucide-react';
 import { MasteryRecord, UserProfile } from '../../domain/models/types';
 import { ContentLoader } from '../../data/content/content-loader';
@@ -85,7 +82,7 @@ export interface JLPTMissionControlProps {
 export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
   masteryRecords: propMasteryRecords,
   profile,
-  onNavigate,
+  onNavigate: _onNavigate,
   onSelectLevel,
   className = '',
 }) => {

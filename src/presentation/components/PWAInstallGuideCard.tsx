@@ -8,8 +8,6 @@ import {
   CheckCircle,
   Apple,
   Laptop,
-  ExternalLink,
-  Sparkles,
 } from 'lucide-react';
 
 export const LIVE_APP_URL = 'https://nihongo-n2-master-rewv.vercel.app';

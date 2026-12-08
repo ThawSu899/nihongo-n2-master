@@ -10,11 +10,8 @@ import {
   ChevronUp,
   UploadCloud,
   CheckCircle2,
-  Clock,
-  Sparkles,
   Zap,
 } from 'lucide-react';
-import { AnkiConnectClient } from '../../data/backup/anki-connect';
 import {
   ankiSyncService,
   AnkiSyncStatus,

@@ -2,26 +2,20 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   TrendingUp,
   AlertTriangle,
-  CheckCircle,
-  HelpCircle,
   Calendar,
   BookOpen,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   ShieldOff,
-  RefreshCw,
   FileText,
   Play,
   RotateCcw,
   Trash2,
-  Lock,
 } from 'lucide-react';
 import { UserProfile, LessonPack } from '../../domain/models/types';
 import {
   diagnoseLearnerFromDB,
   LearnerDiagnosticProfile,
-  WeaknessFinding,
 } from '../../domain/ai-learning/weakness-diagnosis';
 import {
   getPersonalizationConsent,
@@ -70,7 +64,7 @@ interface MyLearningDashboardProps {
 export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
   profile,
   dueSrsCount = 0,
-  onNavigate,
+  onNavigate: _onNavigate,
   onOpenLesson,
 }) => {
   const [level, setLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>(

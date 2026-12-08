@@ -7,7 +7,6 @@ import {
   ChevronUp,
   ChevronDown,
   Flame,
-  Timer,
   Minimize2,
   Maximize2,
 } from 'lucide-react';
