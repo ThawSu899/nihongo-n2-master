@@ -146,6 +146,8 @@ export interface AITutorRequest {
   learnerContext?: CompactLearnerContext;
 }
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
+
 export interface AITutorResponse {
   success: boolean;
   message?: string;
@@ -523,7 +525,7 @@ export function isTimeoutError(err: any): boolean {
 export async function streamGeminiTutor({
   request,
   apiKey = process.env.GEMINI_API_KEY,
-  modelName = process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+  modelName = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
   onChunk,
   signal,
   timeoutMs = 50000,
@@ -765,7 +767,7 @@ export async function streamGeminiTutor({
 export async function callGeminiTutor({
   request,
   apiKey = process.env.GEMINI_API_KEY,
-  modelName = process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+  modelName = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
   timeoutMs = 50000,
   maxRetries = 2,
 }: CallGeminiParams): Promise<AITutorResponse> {
@@ -1069,7 +1071,7 @@ export async function handleAITutorRequest(
     res.setHeader?.('X-Accel-Buffering', 'no');
     res.flushHeaders?.();
 
-    const modelName = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+    const modelName = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
     res.write?.(
       `event: start\ndata: ${JSON.stringify({ model: modelName, mode: parseResult.data.mode })}\n\n`
     );

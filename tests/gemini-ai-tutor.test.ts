@@ -4,6 +4,7 @@ import { renderToString } from 'react-dom/server';
 import 'fake-indexeddb/auto';
 import {
   AITutorRequestSchema,
+  DEFAULT_GEMINI_MODEL,
   assembleSystemInstruction,
   callGeminiTutor,
   handleAITutorRequest,
@@ -666,6 +667,41 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
     it('preserves SRS card database tables and structure', async () => {
       const cardCount = await db.srs_cards.count();
       expect(typeof cardCount).toBe('number');
+    });
+  });
+
+  // ============================================================================
+  // 8. Default Model & Override Behavior
+  // ============================================================================
+  describe('8. Default Model & Environment Override Behavior', () => {
+    it('defaults to gemini-3.6-flash when GEMINI_MODEL is unset while allowing gemini-3.8-flash selection', async () => {
+      expect(DEFAULT_GEMINI_MODEL).toBe('gemini-3.6-flash');
+
+      delete process.env.GEMINI_MODEL;
+      const defaultResult = await callGeminiTutor({
+        request: {
+          mode: 'ask',
+          level: 'N2',
+          language: 'my',
+          userMessage: 'Check default model',
+        },
+        apiKey: 'mock_key',
+      });
+      expect(defaultResult.success).toBe(true);
+      expect(defaultResult.model).toBe('gemini-3.6-flash');
+
+      process.env.GEMINI_MODEL = 'gemini-3.8-flash';
+      const overrideResult = await callGeminiTutor({
+        request: {
+          mode: 'ask',
+          level: 'N2',
+          language: 'my',
+          userMessage: 'Check override model',
+        },
+        apiKey: 'mock_key',
+      });
+      expect(overrideResult.success).toBe(true);
+      expect(overrideResult.model).toBe('gemini-3.8-flash');
     });
   });
 });

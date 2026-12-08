@@ -1,6 +1,10 @@
 import 'fake-indexeddb/auto';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { AnkiSyncService } from '../src/services/anki-sync';
+import {
+  AnkiSyncService,
+  formatAnkiConnectionError,
+  isRemoteHttpsContext,
+} from '../src/services/anki-sync';
 import { db } from '../src/data/db/dexie-db';
 import { SRSCard } from '../src/domain/models/types';
 
@@ -374,5 +378,45 @@ describe('AnkiSyncService Background Worker', () => {
     const addNotesCall = capturedBodies.find((b) => b.action === 'addNotes');
     expect(addNotesCall).toBeDefined();
     expect(addNotesCall.params.notes[0].deckName).toBe('JLPT::N2 Special Drills');
+  });
+
+  it('formats browser Failed to fetch errors differently for local vs remote HTTPS contexts', () => {
+    const originalWindow = (globalThis as any).window;
+    try {
+      (globalThis as any).window = {
+        location: {
+          protocol: 'http:',
+          hostname: 'localhost',
+          origin: 'http://localhost:3000',
+        },
+      };
+      expect(isRemoteHttpsContext()).toBe(false);
+      const localMsg = formatAnkiConnectionError(
+        new TypeError('Failed to fetch'),
+        'http://localhost:8765'
+      );
+      expect(localMsg).toContain('Failed to fetch');
+      expect(localMsg).toContain('2055492159');
+      expect(localMsg).toContain('webCorsOriginList');
+      expect(localMsg).toContain('http://localhost:3000');
+
+      (globalThis as any).window = {
+        location: {
+          protocol: 'https:',
+          hostname: 'nihongo-n2-master-rewv.vercel.app',
+          origin: 'https://nihongo-n2-master-rewv.vercel.app',
+        },
+      };
+      expect(isRemoteHttpsContext()).toBe(true);
+      const remoteMsg = formatAnkiConnectionError(
+        new TypeError('Failed to fetch'),
+        'http://localhost:8765'
+      );
+      expect(remoteMsg).toContain('Failed to fetch');
+      expect(remoteMsg).toContain('Remote HTTPS sites');
+      expect(remoteMsg).toContain('http://localhost:3000');
+    } finally {
+      (globalThis as any).window = originalWindow;
+    }
   });
 });
