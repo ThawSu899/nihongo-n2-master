@@ -9,6 +9,7 @@ coverage/
 !.env.example
 
 .antigravity/
+.agents/
 
 # Repomix bundles & exports
 repomix*.xml
