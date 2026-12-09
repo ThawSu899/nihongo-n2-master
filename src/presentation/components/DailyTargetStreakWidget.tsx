@@ -324,27 +324,31 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
             </span>
           </div>
 
-          {/* 7-Day Visual Matrix Pills */}
+          {/* 7-Day Visual Matrix Stationery Stamp Pills */}
           <div className="grid grid-cols-7 gap-1.5 pt-1">
             {displayWeekly.map((item, idx) => {
+              const jaDays = ['月', '火', '水', '木', '金', '土', '日'];
+              const jaLabel = jaDays[idx % 7];
               return (
                 <div key={`${item.date}-${idx}`} className="flex flex-col items-center gap-1">
                   <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-mono font-bold transition shadow-2xs ${
+                    className={`w-8 h-8 rounded-xl border border-b-2 flex items-center justify-center text-xs font-bold transition shadow-2xs ${
                       item.completed
-                        ? 'bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                        ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] border-b-emerald-600/60 text-[var(--tone-emerald-fg)]'
                         : item.isToday
-                        ? 'bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] animate-pulse'
-                        : 'bg-muted/60 border border-border text-muted-foreground'
+                        ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] border-b-amber-500/70 text-[var(--tone-amber-fg)] ring-2 ring-[var(--tone-amber-border)]'
+                        : 'bg-card border-border text-muted-foreground'
                     }`}
                     title={`${item.day} (${item.date}): ${
                       item.completed ? 'Study session completed' : 'No study'
                     }`}
                   >
                     {item.completed ? (
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span className="font-japanese-serif text-xs" aria-label="Completed">
+                        {jaLabel}
+                      </span>
                     ) : (
-                      <span className="text-[10px]">{item.day.slice(0, 1)}</span>
+                      <span className="text-[10px] font-mono">{item.day.slice(0, 1)}</span>
                     )}
                   </div>
                   <span

@@ -647,10 +647,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                                 key={cIdx}
                                 type="button"
                                 onClick={() => handleSelectChoice(choice)}
-                                className={`w-full text-left p-3.5 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
+                                className={`w-full text-left p-3.5 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                   isSelected
-                                    ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
-                                    : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
+                                    ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                    : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                                 }`}
                               >
                                 <span
@@ -767,10 +767,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               key={cIdx}
                               type="button"
                               onClick={() => handleSelectChoice(choice)}
-                              className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
+                              className={`w-full text-left p-4 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                 isSelected
-                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
-                                  : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
+                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                  : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                               }`}
                             >
                               <span
@@ -834,10 +834,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           key={cIdx}
                           type="button"
                           onClick={() => handleSelectChoice(choice)}
-                          className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
+                          className={`w-full text-left p-4 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             isSelected
-                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
-                              : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
+                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                              : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                           }`}
                         >
                           <span

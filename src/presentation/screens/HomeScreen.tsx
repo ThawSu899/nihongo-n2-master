@@ -288,11 +288,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         padding="lg"
         accent="indigo"
         aria-label="Continue Learning Hero Section"
-        className="relative overflow-hidden transition-all duration-300"
+        className="relative overflow-hidden transition-all duration-300 border-l-4 border-l-primary"
       >
-        {/* Subtle decorative Kanji watermark in stroke style */}
-        <div className="absolute right-6 top-1/2 -translate-y-1/2 text-9xl font-japanese font-bold text-muted-foreground/10 select-none pointer-events-none">
-          道
+        {/* Dynamic Per-Level Japanese Stationery Watermark & Hanko Seal */}
+        <div className="absolute right-5 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 select-none pointer-events-none">
+          <div className="text-[7rem] sm:text-9xl font-japanese-serif font-bold leading-none text-foreground/[0.045] dark:text-foreground/[0.06]">
+            {activeLesson.level === 'N5'
+              ? '始'
+              : activeLesson.level === 'N4'
+              ? '進'
+              : activeLesson.level === 'N3'
+              ? '磨'
+              : '極'}
+          </div>
+          <span className="hanko-stamp px-2 py-1 text-[10px] tracking-widest border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] bg-[var(--tone-rose-bg)] opacity-75 -rotate-3">
+            {activeLesson.level} · 必勝
+          </span>
         </div>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

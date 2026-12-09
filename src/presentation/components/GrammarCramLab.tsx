@@ -1374,18 +1374,21 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
                   const isCorrect = choice.trim() === currentQ.target.trim();
 
                   let style =
-                    'bg-card border-border text-foreground hover:border-border hover:bg-muted/50';
+                    'bg-card border-border border-b-[var(--border-strong)] text-foreground hover:bg-[var(--surface-subtle)]';
 
                   if (isEvaluated) {
                     if (isCorrect) {
-                      style = 'bg-emerald-950/90 border-emerald-500 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.3)]';
+                      style =
+                        'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] border-b-emerald-600 text-[var(--tone-emerald-fg)] shadow-xs';
                     } else if (isSelected && !isCorrect) {
-                      style = 'bg-rose-950/90 border-rose-500 text-rose-200 shadow-[0_0_16px_rgba(244,63,94,0.3)]';
+                      style =
+                        'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] border-b-rose-600 text-[var(--tone-rose-fg)] shadow-xs';
                     } else {
-                      style = 'bg-muted border-border text-muted-foreground opacity-50';
+                      style = 'bg-muted border-border text-muted-foreground opacity-55';
                     }
                   } else if (isSelected) {
-                    style = 'bg-indigo-950/80 border-indigo-500 text-indigo-100 shadow-[0_0_16px_rgba(99,102,241,0.3)]';
+                    style =
+                      'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500/25 shadow-xs';
                   }
 
                   return (
@@ -1394,10 +1397,10 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
                       type="button"
                       disabled={isEvaluated}
                       onClick={() => handleSelectMultipleChoice(choice)}
-                      className={`p-3.5 rounded-xl border text-left text-sm font-japanese font-semibold transition flex items-center justify-between cursor-pointer ${style}`}
+                      className={`p-3.5 rounded-xl border border-b-[3px] text-left text-sm font-japanese font-semibold transition-all flex items-center justify-between cursor-pointer active:translate-y-[1px] active:border-b-2 disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${style}`}
                     >
                       <span className="flex items-center space-x-2.5">
-                        <span className="w-5 h-5 rounded-full bg-muted text-muted-foreground border border-border text-[10px] flex items-center justify-center font-mono shrink-0">
+                        <span className="w-5 h-5 rounded-md bg-[var(--surface-subtle)] text-muted-foreground border border-border text-[10px] flex items-center justify-center font-mono shrink-0">
                           {i + 1}
                         </span>
                         <span>{choice}</span>
@@ -1406,9 +1409,9 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
                       {isEvaluated && (
                         <span>
                           {isCorrect ? (
-                            <Check className="w-4 h-4 text-emerald-400" />
+                            <Check className="w-4 h-4 text-[var(--tone-emerald-fg)]" />
                           ) : isSelected ? (
-                            <X className="w-4 h-4 text-rose-400" />
+                            <X className="w-4 h-4 text-[var(--tone-rose-fg)]" />
                           ) : null}
                         </span>
                       )}
