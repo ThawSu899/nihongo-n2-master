@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Volume2,
-  Play,
-  Pause,
   RotateCcw,
   Edit3,
   Eye,
@@ -14,7 +12,9 @@ import { KanjiCardItem } from '../../domain/curriculum/kanji-extractor';
 import { speakVocabulary } from '../../domain/audio/tts-engine';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
+import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { KanjiStrokePlayer } from './KanjiStrokePlayer';
 
 export interface KanjiDetailModalProps {
   kanji: KanjiCardItem | null;
@@ -56,22 +56,6 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
     }
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
-
-  // Stroke Auto-play timer
-  useEffect(() => {
-    if (!isPlayingStrokes || !kanji || kanji.strokeCount <= 1) return;
-
-    const timer = setInterval(() => {
-      setActiveStrokeStep((prev) => {
-        if (prev >= kanji.strokeCount) {
-          return 1;
-        }
-        return prev + 1;
-      });
-    }, 650);
-
-    return () => clearInterval(timer);
-  }, [isPlayingStrokes, kanji]);
 
   // TTS speak handler
   const handleSpeak = useCallback((text: string, reading?: string) => {
@@ -180,61 +164,23 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
     >
 
           {/* Central Showcase Section */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
-            {/* Left: Traditional Calligraphy Box & Drawing Canvas */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+            {/* Left: Offline KanjiVG Stroke Player + Optional Writing Practice Canvas */}
             <div className="flex flex-col items-center">
-              <div className="relative w-44 h-44 rounded-2xl bg-muted/50 border-2 border-border shadow-inner flex items-center justify-center overflow-hidden">
-                {/* 4-Quadrant Calligraphy Crosslines */}
-                <svg
-                  className="absolute inset-0 w-full h-full pointer-events-none select-none text-muted-foreground/20"
-                  viewBox="0 0 100 100"
-                >
-                  <line
-                    x1="50"
-                    y1="0"
-                    x2="50"
-                    y2="100"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeDasharray="4 4"
-                  />
-                  <line
-                    x1="0"
-                    y1="50"
-                    x2="100"
-                    y2="50"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeDasharray="4 4"
-                  />
-                  <rect
-                    x="2"
-                    y="2"
-                    width="96"
-                    height="96"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeDasharray="2 2"
-                  />
-                </svg>
-
-                {/* Character Glyph */}
-                {!isDrawingMode && (
-                  <span
-                    key={`${kanji.literal}-${activeStrokeStep}`}
-                    className="text-7xl font-japanese-serif font-bold text-foreground drop-shadow-sm select-none transition-transform duration-200"
-                  >
-                    {kanji.literal}
-                  </span>
-                )}
-
-                {/* Interactive Drawing Canvas */}
-                {isDrawingMode && (
-                  <>
-                    <span className="text-7xl font-japanese-serif font-bold text-muted-foreground/20 select-none pointer-events-none absolute">
-                      {kanji.literal}
-                    </span>
+              <KanjiStrokePlayer
+                char={kanji.literal}
+                strokeCount={kanji.strokeCount}
+                activeStep={activeStrokeStep}
+                onStepChange={setActiveStrokeStep}
+                isPlaying={isPlayingStrokes}
+                onPlayingChange={setIsPlayingStrokes}
+                playLabel="Auto Play"
+                size="lg"
+                showControls
+                showStepPills={false}
+                hideStrokesForOverlay={isDrawingMode}
+                overlay={
+                  isDrawingMode ? (
                     <canvas
                       ref={canvasRef}
                       width={176}
@@ -246,18 +192,21 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                       onTouchStart={startDrawing}
                       onTouchMove={draw}
                       onTouchEnd={stopDrawing}
-                      className="absolute inset-0 w-full h-full cursor-crosshair touch-none"
+                      className="absolute inset-0 z-20 w-full h-full cursor-crosshair touch-none"
                     />
-                  </>
-                )}
-              </div>
+                  ) : undefined
+                }
+              />
 
               {/* Mode Switch & Canvas Clear */}
-              <div className="flex items-center gap-2 mt-3">
+              <div className="flex items-center gap-2 mt-2.5">
                 <Button
                   variant={isDrawingMode ? 'tint-indigo' : 'subtle'}
                   size="xs"
-                  onClick={() => setIsDrawingMode((prev) => !prev)}
+                  onClick={() => {
+                    setIsPlayingStrokes(false);
+                    setIsDrawingMode((prev) => !prev);
+                  }}
                   leftIcon={
                     isDrawingMode ? (
                       <Eye className="w-3.5 h-3.5" />
@@ -265,7 +214,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                       <Edit3 className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />
                     )
                   }
-                  className="font-myanmar"
+                  className="font-myanmar leading-[1.68]"
                 >
                   <span>{isDrawingMode ? 'ပုံမှန်ကြည့်ရန်' : 'လက်ရေးလေ့ကျင့်ရန်'}</span>
                 </Button>
@@ -284,8 +233,8 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
               </div>
             </div>
 
-            {/* Right: Character Meaning & TTS Audio */}
-            <div className="space-y-3">
+            {/* Right: Character Meaning, Burmese Definition & Stroke Stepper */}
+            <div className="space-y-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="text-2xl font-black text-foreground flex items-center gap-2 font-japanese">
@@ -294,7 +243,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                       {`(${kanji.strokeCount}画)`}
                     </span>
                   </h3>
-                  <div className="font-myanmar text-[var(--tone-emerald-fg)] text-lg font-bold leading-snug py-0.5 mt-1">
+                  <div className="font-myanmar text-[var(--tone-emerald-fg)] text-lg font-bold leading-[1.68] py-0.5 mt-1">
                     {kanji.meaningBurmese}
                   </div>
                   <div className="text-muted-foreground text-xs sm:text-sm mt-0.5">
@@ -309,37 +258,24 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                   onClick={() => handleSpeak(kanji.literal, primaryReading)}
                   title="Pronounce Japanese Character"
                   aria-label={`Pronounce ${kanji.literal}`}
-                  className="p-3 rounded-2xl"
+                  className="p-3 rounded-2xl shrink-0"
                 >
                   <Volume2 className="w-5 h-5" />
                 </Button>
               </div>
 
-              {/* Stroke Order Stepper & Auto-Play */}
-              <div className="p-3 rounded-2xl bg-[var(--surface-subtle)] border border-border space-y-2">
+              {/* Stroke Step Indicator Pills */}
+              <PaperCard variant="subtle" padding="none" className="p-3.5 space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-foreground flex items-center gap-1.5 font-mono text-[11px]">
                     <Sparkles className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />
                     <span>{`Stroke Step: ${activeStrokeStep} / ${kanji.strokeCount}`}</span>
                   </span>
-                  <Button
-                    variant="secondary"
-                    size="xs"
-                    onClick={() => setIsPlayingStrokes((prev) => !prev)}
-                    leftIcon={
-                      isPlayingStrokes ? (
-                        <Pause className="w-3 h-3 text-[var(--tone-amber-fg)]" />
-                      ) : (
-                        <Play className="w-3 h-3 text-[var(--tone-emerald-fg)]" />
-                      )
-                    }
-                    className="font-mono"
-                  >
-                    <span>{isPlayingStrokes ? 'Pause' : 'Auto Play'}</span>
-                  </Button>
+                  <span className="text-[10px] font-mono text-muted-foreground">
+                    Click step to inspect
+                  </span>
                 </div>
 
-                {/* Stroke Step Indicator Pills */}
                 <div className="flex items-center gap-1 flex-wrap pt-1">
                   {Array.from({ length: kanji.strokeCount }, (_, i) => i + 1).map((step) => (
                     <button
@@ -359,7 +295,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                     </button>
                   ))}
                 </div>
-              </div>
+              </PaperCard>
             </div>
           </div>
 
@@ -372,8 +308,8 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Onyomi (音読み - Katakana) */}
-              <div className="p-3.5 rounded-2xl bg-muted/50 border border-border space-y-1.5">
-                <span className="text-[11px] font-mono text-indigo-700 uppercase font-semibold block">
+              <PaperCard variant="subtle" padding="none" className="p-3.5 space-y-1.5">
+                <span className="text-[11px] font-mono text-[var(--tone-indigo-fg)] uppercase font-semibold block">
                   音読み (Onyomi)
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -383,7 +319,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                         key={on}
                         type="button"
                         onClick={() => handleSpeak(on)}
-                        className="px-2.5 py-1 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-japanese text-xs flex items-center gap-1.5 hover:bg-indigo-100 transition cursor-pointer"
+                        className="px-2.5 py-1 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-japanese text-xs flex items-center gap-1.5 hover:brightness-95 transition cursor-pointer"
                       >
                         <span>{on}</span>
                         <Volume2 className="w-3 h-3 opacity-70" />
@@ -393,11 +329,11 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                     <span className="text-xs text-muted-foreground font-mono">—</span>
                   )}
                 </div>
-              </div>
+              </PaperCard>
 
               {/* Kunyomi (訓読み - Hiragana) */}
-              <div className="p-3.5 rounded-2xl bg-muted/50 border border-border space-y-1.5">
-                <span className="text-[11px] font-mono text-teal-800 uppercase font-semibold block">
+              <PaperCard variant="subtle" padding="none" className="p-3.5 space-y-1.5">
+                <span className="text-[11px] font-mono text-[var(--tone-emerald-fg)] uppercase font-semibold block">
                   訓読み (Kunyomi)
                 </span>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -407,7 +343,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                         key={kun}
                         type="button"
                         onClick={() => handleSpeak(kun.replace(/・/g, ''))}
-                        className="px-2.5 py-1 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 font-japanese text-xs flex items-center gap-1.5 hover:bg-teal-100 transition cursor-pointer"
+                        className="px-2.5 py-1 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-japanese text-xs flex items-center gap-1.5 hover:brightness-95 transition cursor-pointer"
                       >
                         <span>{kun}</span>
                         <Volume2 className="w-3 h-3 opacity-70" />
@@ -417,7 +353,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                     <span className="text-xs text-muted-foreground font-mono">—</span>
                   )}
                 </div>
-              </div>
+              </PaperCard>
             </div>
           </div>
 
@@ -425,18 +361,20 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
           {kanji.examples && kanji.examples.length > 0 && (
             <div className="space-y-3 pt-1 border-t border-border">
               <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
                 <span>Compound Vocabulary Examples (熟語)</span>
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {kanji.examples.map((ex, idx) => (
-                  <div
+                  <PaperCard
                     key={`${ex.word}-${idx}`}
-                    className="p-3 rounded-2xl bg-muted/50 border border-border hover:border-border transition flex items-center justify-between gap-3"
+                    variant="subtle"
+                    padding="none"
+                    className="p-3 flex items-center justify-between gap-3"
                   >
-                    <div className="space-y-0.5">
-                      <div className="flex items-baseline gap-2">
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="flex items-baseline gap-2 flex-wrap">
                         <span className="font-japanese font-bold text-foreground text-sm">
                           {ex.word}
                         </span>
@@ -444,7 +382,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                           {`[${ex.reading}]`}
                         </span>
                       </div>
-                      <div className="text-[11px] font-myanmar text-[var(--tone-emerald-fg)] py-0.5 line-clamp-1">
+                      <div className="text-xs font-myanmar leading-[1.68] text-[var(--tone-emerald-fg)] py-0.5">
                         {ex.meaningBurmese}
                       </div>
                     </div>
@@ -458,7 +396,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                     >
                       <Volume2 className="w-3.5 h-3.5" />
                     </button>
-                  </div>
+                  </PaperCard>
                 ))}
               </div>
             </div>

@@ -19,7 +19,9 @@ import {
 import { db } from '../../data/db/dexie-db';
 import { SRSCard } from '../../domain/models/types';
 import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { KanjiStrokePlayer } from './KanjiStrokePlayer';
 
 export interface KanjiDrawerProps {
   kanji: KanjiDetail | null;
@@ -306,6 +308,25 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
               </Button>
             </div>
 
+            {/* Interactive Offline Stroke-Order Study Card */}
+            <PaperCard variant="subtle" padding="sm" className="space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <span className="font-semibold text-foreground">
+                  STROKE ORDER (筆順アニメーション)
+                </span>
+                <span className="text-[11px] text-muted-foreground">
+                  {kanji.strokes}画
+                </span>
+              </div>
+              <KanjiStrokePlayer
+                char={kanji.char}
+                strokeCount={kanji.strokes}
+                size="md"
+                showControls
+                showStepPills={false}
+              />
+            </PaperCard>
+
             {/* ------------------------------------------------------------- */}
             {/* RADICAL DECOMPOSITION SECTION (With Interactive State)        */}
             {/* ------------------------------------------------------------- */}
@@ -461,7 +482,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                     <span className="text-[10px] text-muted-foreground font-mono uppercase block">
                       Burmese Meaning
                     </span>
-                    <p className="text-[var(--tone-amber-fg)] font-myanmar py-0.5">{kanji.meaningMy}</p>
+                    <p className="text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5">{kanji.meaningMy}</p>
                   </div>
                 )}
               </div>
@@ -527,7 +548,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
 
                       <p className="text-xs text-foreground font-medium">{ex.meaningEn}</p>
                       {ex.meaningMy && (
-                        <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar py-0.5">{ex.meaningMy}</p>
+                        <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5">{ex.meaningMy}</p>
                       )}
 
                       <div className="pt-1.5 border-t border-border text-xs text-muted-foreground font-japanese leading-relaxed">
