@@ -265,7 +265,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
               <div className="flex items-center space-x-5">
                 {/* Big Kanji Display Glyph */}
                 <div className="w-20 h-20 rounded-2xl bg-card border border-border flex items-center justify-center shadow-inner relative group">
-                  <span className="text-5xl font-bold font-japanese text-foreground">
+                  <span className="text-5xl font-bold font-japanese-serif text-foreground">
                     {kanji.char}
                   </span>
                 </div>

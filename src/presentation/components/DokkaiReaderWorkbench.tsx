@@ -605,7 +605,11 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
               <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider block mb-1">
                 {activePassage.formatLabel} · JLPT {activePassage.level}
               </span>
-              <h2 className="text-lg sm:text-xl font-bold text-foreground font-japanese leading-snug">
+              <h2
+                className={`text-lg sm:text-xl font-bold text-foreground leading-snug ${
+                  fontFamily === 'mincho' ? 'font-japanese-serif' : 'font-japanese'
+                }`}
+              >
                 {activePassage.titleJa}
               </h2>
               <p className="text-xs text-muted-foreground mt-1">{activePassage.title}</p>
@@ -614,8 +618,8 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
             <div
               className={`space-y-6 leading-relaxed ${
                 fontFamily === 'mincho'
-                  ? 'font-serif font-japanese tracking-wide'
-                  : 'font-sans font-japanese tracking-normal'
+                  ? 'font-japanese-serif tracking-wide'
+                  : 'font-japanese tracking-normal'
               } ${fontSize === 'sm' ? 'text-sm' : fontSize === 'lg' ? 'text-lg' : 'text-base'}`}
             >
               {activePassage.paragraphs.map((paragraph) => (

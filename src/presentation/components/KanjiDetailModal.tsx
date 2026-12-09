@@ -223,7 +223,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                 {!isDrawingMode && (
                   <span
                     key={`${kanji.literal}-${activeStrokeStep}`}
-                    className="text-7xl font-japanese font-bold text-foreground drop-shadow-sm select-none transition-transform duration-200"
+                    className="text-7xl font-japanese-serif font-bold text-foreground drop-shadow-sm select-none transition-transform duration-200"
                   >
                     {kanji.literal}
                   </span>
@@ -232,7 +232,7 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                 {/* Interactive Drawing Canvas */}
                 {isDrawingMode && (
                   <>
-                    <span className="text-7xl font-japanese font-bold text-muted-foreground/20 select-none pointer-events-none absolute">
+                    <span className="text-7xl font-japanese-serif font-bold text-muted-foreground/20 select-none pointer-events-none absolute">
                       {kanji.literal}
                     </span>
                     <canvas

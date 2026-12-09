@@ -16,9 +16,11 @@ export interface PaperCardProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const VARIANT_CLASSES: Record<PaperCardVariant, string> = {
-  default: 'bg-card text-card-foreground border border-border shadow-xs',
+  default:
+    'bg-card text-card-foreground border border-border shadow-xs dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
   subtle: 'bg-[var(--surface-subtle)] text-card-foreground border border-border',
-  elevated: 'bg-card text-card-foreground border border-border shadow-md',
+  elevated:
+    'bg-card text-card-foreground border border-border shadow-md dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_-6px_rgba(0,0,0,0.45)]',
   outline: 'bg-transparent text-foreground border border-dashed border-[var(--border-strong)]',
   danger: 'bg-card text-card-foreground border border-[var(--tone-rose-border)] shadow-xs',
 };
