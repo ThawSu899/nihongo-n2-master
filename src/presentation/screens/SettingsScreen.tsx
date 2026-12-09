@@ -69,6 +69,11 @@ import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { ModalShell } from '../components/ui/ModalShell';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
+import {
+  isValidDailyTargetPreset,
+  resolveEffectiveDailyTargetMinutes,
+  saveStoredDailyTargetPreset,
+} from '../utils/mission-control-planner';
 
 const SettingSwitch: React.FC<{
   checked: boolean;
@@ -707,14 +712,25 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground block">Daily Study Target</label>
             <select
-              value={profile.dailyTargetMinutes}
-              onChange={(e) => handleChange('dailyTargetMinutes', Number(e.target.value))}
+              data-testid="settings-daily-target-select"
+              value={resolveEffectiveDailyTargetMinutes({
+                profileDailyTargetMinutes: profile.dailyTargetMinutes,
+                isNewUser: (profile.studyStreakDays ?? 0) === 0,
+              })}
+              onChange={(e) => {
+                const nextMinutes = Number(e.target.value);
+                if (isValidDailyTargetPreset(nextMinutes)) {
+                  saveStoredDailyTargetPreset(nextMinutes);
+                }
+                handleChange('dailyTargetMinutes', nextMinutes);
+              }}
               className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             >
-              <option value={360}>6 Hours (360 min) — Standard Full-Day Immersion</option>
-              <option value={180}>3 Hours (180 min) — Accelerated Part-Time</option>
-              <option value={120}>2 Hours (120 min) — Consistent Pace</option>
-              <option value={60}>1 Hour (60 min) — Maintenance</option>
+              <option value={30}>30 min — Light Daily Habit</option>
+              <option value={60}>60 min (1 Hour) — Steady Progress</option>
+              <option value={90}>90 min (1.5 Hours) — Recommended Default</option>
+              <option value={180}>180 min (3 Hours) — Accelerated Part-Time</option>
+              <option value={360}>360 min (6 Hours) — Full-Day Immersion</option>
             </select>
           </div>
 

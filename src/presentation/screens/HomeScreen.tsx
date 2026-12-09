@@ -33,6 +33,14 @@ import { ReminderBanner } from '../components/ReminderBanner';
 import { LevelMasteryWidget } from '../components/LevelMasteryWidget';
 import { DailyTargetStreakWidget } from '../components/DailyTargetStreakWidget';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
+import {
+  DAILY_TARGET_PRESET_STORAGE_KEY,
+  DailyTargetPreset,
+  getNextIncompleteLessonInfo,
+  getStoredDailyTargetPreset,
+  isValidDailyTargetPreset,
+  saveStoredDailyTargetPreset,
+} from '../utils/mission-control-planner';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -61,6 +69,7 @@ interface HomeScreenProps {
   longestStreak?: number;
   todayCompletedWords?: number;
   trueRetention?: number | null;
+  onUpdateDailyTarget?: (minutes: DailyTargetPreset) => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -84,10 +93,40 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   longestStreak,
   todayCompletedWords,
   trueRetention,
+  onUpdateDailyTarget,
 }) => {
-  const goalMinutes = profile.dailyTargetMinutes || 360;
-  const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
   const effectiveStreak = streakDays ?? profile.studyStreakDays ?? 0;
+  const [plannerDailyTarget, setPlannerDailyTarget] = useState<number>(
+    () =>
+      getStoredDailyTargetPreset() ??
+      (dailyPlan.targetMinutes || profile.dailyTargetMinutes || 90)
+  );
+
+  useEffect(() => {
+    const handlePresetEvent = (e: Event) => {
+      const custom = e as CustomEvent<number>;
+      if (isValidDailyTargetPreset(custom.detail)) {
+        setPlannerDailyTarget(custom.detail);
+      }
+    };
+    const handleStorageEvent = (e: StorageEvent) => {
+      if (e.key === DAILY_TARGET_PRESET_STORAGE_KEY && e.newValue) {
+        const parsed = Number(e.newValue);
+        if (isValidDailyTargetPreset(parsed)) {
+          setPlannerDailyTarget(parsed);
+        }
+      }
+    };
+    window.addEventListener('nihongo_planner_target_updated', handlePresetEvent);
+    window.addEventListener('storage', handleStorageEvent);
+    return () => {
+      window.removeEventListener('nihongo_planner_target_updated', handlePresetEvent);
+      window.removeEventListener('storage', handleStorageEvent);
+    };
+  }, []);
+
+  const goalMinutes = plannerDailyTarget;
+  const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
   const effectiveRetention = trueRetention !== undefined ? trueRetention : null;
 
   // Real-time Leech & Weak items detection (lapses >= 2 or easeFactor <= 1.6)
@@ -164,6 +203,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const allCurriculum = ContentLoader.getCurriculumMap();
   const currentLessonId = profile.currentLessonId || 'n5.l01';
+  const nextIncompleteInfo = useMemo(
+    () => getNextIncompleteLessonInfo(allCurriculum, masteryRecords, currentLessonId),
+    [allCurriculum, masteryRecords, currentLessonId]
+  );
   const activeLesson: CurriculumMapItem =
     focusedLesson ||
     allCurriculum.find((m) => m.id === currentLessonId) ||
@@ -256,7 +299,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <span className="text-sm font-normal text-muted-foreground hidden sm:inline">👋</span>
           </span>
         }
-        subtitle={`JLPT ${activeLesson.level} Track • ${Math.round(progressPercent)}% of today's 6-hour goal achieved`}
+        subtitle={`JLPT ${activeLesson.level} Track • ${Math.round(progressPercent)}% of today's ${goalMinutes}m goal achieved`}
         actions={
           <>
             {effectiveStreak > 0 && (
@@ -274,6 +317,57 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </>
         }
       />
+
+      {/* Top Priority Single Action: Start Today's Lesson CTA */}
+      <PaperCard
+        as="section"
+        variant="elevated"
+        radius="2xl"
+        padding="md"
+        accent="indigo"
+        data-testid="start-today-cta-card"
+        aria-label="Start Today's Lesson"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-primary"
+      >
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <StatusBadge tone="indigo" size="xs" uppercase>
+              Next Incomplete Lesson
+            </StatusBadge>
+            <span className="text-xs font-mono text-muted-foreground">
+              {nextIncompleteInfo.lesson.level} · Lesson {nextIncompleteInfo.lesson.number}
+            </span>
+            <StatusBadge
+              tone="neutral"
+              size="xs"
+              icon={<Clock className="w-3 h-3" />}
+              className="font-mono"
+            >
+              <span data-testid="start-today-estimated-minutes">
+                ~{nextIncompleteInfo.estimatedMinutes} min
+              </span>
+            </StatusBadge>
+          </div>
+          <p
+            data-testid="start-today-lesson-name"
+            className="text-base sm:text-lg font-bold text-foreground truncate"
+          >
+            {nextIncompleteInfo.lesson.title}
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          variant="primary"
+          size="lg"
+          data-testid="start-today-lesson-btn"
+          onClick={() => onStartStudy(nextIncompleteInfo.lesson.id)}
+          leftIcon={<Play className="w-4 h-4 fill-current" />}
+          className="shrink-0"
+        >
+          Start Today&apos;s Lesson
+        </Button>
+      </PaperCard>
 
       {/* Reminder Banner */}
       <ReminderBanner blocks={dailyPlan.blocks} dateIso={dailyPlan.date} />
@@ -500,13 +594,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         profile={profile}
         onNavigate={onNavigate}
         onSelectLevel={onSelectLevel}
+        onDailyTargetChange={(minutes) => {
+          setPlannerDailyTarget(minutes);
+          saveStoredDailyTargetPreset(minutes);
+          onUpdateDailyTarget?.(minutes);
+        }}
       />
 
       {/* =========================================================================
           STREAMLINED BENTO METRICS GRID (Modern Academic Paper)
           ========================================================================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-        {/* Metric 1: Daily Target (6h) */}
+        {/* Metric 1: Daily Target */}
         <PaperCard
           variant="subtle"
           radius="2xl"
@@ -517,7 +616,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span className="flex items-center font-medium text-foreground">
-                <Clock className="w-4 h-4 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Daily Target (6h)
+                <Clock className="w-4 h-4 mr-1.5 text-indigo-600 dark:text-indigo-400" />{' '}
+                {`Daily Target (${goalMinutes === 360 ? '6h' : `${goalMinutes}m`})`}
               </span>
               <span className="font-mono text-indigo-700 dark:text-indigo-400 font-bold">{progressPercent}%</span>
             </div>
@@ -972,13 +1072,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         variant="default"
         radius="3xl"
         padding="lg"
-        aria-label="Today's 6-Hour Study Plan"
+        aria-label={`Today's ${goalMinutes}-Minute Study Plan`}
         className="space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
           <div className="flex items-center space-x-2.5">
             <Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <h2 className="text-base font-bold text-foreground">Today&apos;s 6-Hour Study Plan</h2>
+            <h2 className="text-base font-bold text-foreground">Today&apos;s Study Plan ({goalMinutes}m)</h2>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <StatusBadge tone="indigo" size="xs">

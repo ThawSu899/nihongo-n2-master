@@ -17,6 +17,11 @@ import { get14DayRollingAccuracy, Rolling14DayMetrics } from './domain/analytics
 import { SystemClock } from './domain/common/clock';
 import { BackupManager } from './data/backup/backup-manager';
 import { useTimer } from './presentation/hooks/useTimer';
+import {
+  DAILY_TARGET_PRESET_STORAGE_KEY,
+  isValidDailyTargetPreset,
+  resolveEffectiveDailyTargetMinutes,
+} from './presentation/utils/mission-control-planner';
 import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
 import { initTheme } from './services/theme';
@@ -270,13 +275,54 @@ export default function App() {
     };
   }, [refreshAppData]);
 
+  // Track planner daily-target preset in presentation layer (default 90m for new users)
+  const [plannerDailyTarget, setPlannerDailyTarget] = useState<number>(() =>
+    resolveEffectiveDailyTargetMinutes({
+      profileDailyTargetMinutes: profile?.dailyTargetMinutes,
+      isNewUser: Object.keys(masteryRecords).length === 0 && studyStreak === 0,
+    })
+  );
+
+  useEffect(() => {
+    const syncPreset = (e: Event) => {
+      const custom = e as CustomEvent<number>;
+      if (isValidDailyTargetPreset(custom.detail)) {
+        setPlannerDailyTarget(custom.detail);
+      }
+    };
+    const syncStorage = (e: StorageEvent) => {
+      if (e.key === DAILY_TARGET_PRESET_STORAGE_KEY && e.newValue) {
+        const parsed = Number(e.newValue);
+        if (isValidDailyTargetPreset(parsed)) {
+          setPlannerDailyTarget(parsed);
+        }
+      }
+    };
+    window.addEventListener('nihongo_planner_target_updated', syncPreset);
+    window.addEventListener('storage', syncStorage);
+    return () => {
+      window.removeEventListener('nihongo_planner_target_updated', syncPreset);
+      window.removeEventListener('storage', syncStorage);
+    };
+  }, []);
+
+  useEffect(() => {
+    const isNewUser = Object.keys(masteryRecords).length === 0 && studyStreak === 0;
+    setPlannerDailyTarget(
+      resolveEffectiveDailyTargetMinutes({
+        profileDailyTargetMinutes: profile?.dailyTargetMinutes,
+        isNewUser,
+      })
+    );
+  }, [profile?.dailyTargetMinutes, masteryRecords, studyStreak]);
+
   // Compute adaptive daily plan
   const dailyPlan: DailyPlan = useMemo(() => {
     return buildDailyPlan(
       {
         level: profile?.level || 'N5',
         currentLessonId: profile?.currentLessonId || 'n5.l01',
-        targetDailyMinutes: profile?.dailyTargetMinutes || 360,
+        targetDailyMinutes: plannerDailyTarget,
         srsDueCount: dueSrsCount,
         srsAvgSecondsPerReview: 15,
         srsDailyCap: profile?.dailyReviewCap || 200,
@@ -287,7 +333,7 @@ export default function App() {
       },
       clock
     );
-  }, [profile, dueSrsCount, rollingMetrics, clock]);
+  }, [profile, plannerDailyTarget, dueSrsCount, rollingMetrics, clock]);
 
   const curriculumMap = useMemo(() => ContentLoader.getCurriculumMap(), []);
   const activeLessonId = profile?.currentLessonId || 'n5.l01';
@@ -437,8 +483,8 @@ export default function App() {
         hasActiveSession={timerState.state === 'running' || timerState.state === 'paused'}
         isTestActive={hideBottomDock}
         todayMinutes={todayStudiedMinutes}
-        goalMinutes={profile.dailyTargetMinutes || 360}
-        profile={profile}
+        goalMinutes={plannerDailyTarget}
+        profile={{ ...profile, dailyTargetMinutes: plannerDailyTarget }}
         onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
         onOpenSearch={() => setIsCommandPaletteOpen(true)}
       />
@@ -446,7 +492,7 @@ export default function App() {
       {/* Main Content Viewport */}
       <div className="flex-1 flex flex-col min-w-0">
         <Header
-          profile={profile}
+          profile={{ ...profile, dailyTargetMinutes: plannerDailyTarget }}
           todayMinutes={todayStudiedMinutes}
           onNavigate={setCurrentView}
           isTestActive={isTestActive}
@@ -511,6 +557,12 @@ export default function App() {
                 focusedLesson={focusedLesson}
                 streakDays={studyStreak}
                 trueRetention={trueRetentionRate}
+                onUpdateDailyTarget={(minutes) => {
+                  setPlannerDailyTarget(minutes);
+                  setProfile((prev) =>
+                    prev ? { ...prev, dailyTargetMinutes: minutes } : prev
+                  );
+                }}
               />
             )}
 

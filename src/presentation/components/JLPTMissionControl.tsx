@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   RotateCcw,
+  Sparkles,
 } from 'lucide-react';
 import { MasteryRecord, UserProfile } from '../../domain/models/types';
 import { ContentLoader } from '../../data/content/content-loader';
@@ -15,6 +16,23 @@ import {
   calculateMissionControlReadiness,
   MissionControlReadinessResult,
 } from '../../domain/analytics/mission-control-calculator';
+import {
+  DAILY_TARGET_PRESETS,
+  DAILY_TARGET_PRESET_STORAGE_KEY,
+  DailyTargetPreset,
+  RECOVERY_SPRINT_DAYS,
+  RECOVERY_SPRINT_LESSONS_PER_DAY,
+  RecoveryChoiceMode,
+  computeRecommendedTargetDate,
+  computeRecoveryAndPacing,
+  getStoredDailyTargetPreset,
+  getStoredRecoveryChoice,
+  isValidDailyTargetPreset,
+  resolveEffectiveDailyTargetMinutes,
+  saveStoredDailyTargetPreset,
+  saveStoredRecoveryChoice,
+} from '../utils/mission-control-planner';
+import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { ProgressBar } from './ui/ProgressBar';
 import { SegmentedControl } from './ui/SegmentedControl';
@@ -79,6 +97,7 @@ export interface JLPTMissionControlProps {
   profile?: UserProfile;
   onNavigate?: (view: string) => void;
   onSelectLevel?: (level: JLPTLevel) => void;
+  onDailyTargetChange?: (minutes: DailyTargetPreset) => void;
   className?: string;
 }
 
@@ -87,6 +106,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
   profile,
   onNavigate: _onNavigate,
   onSelectLevel,
+  onDailyTargetChange,
   className = '',
 }) => {
   // Configurable Target State (Persisted in localStorage under nihongo_exam_target)
@@ -127,6 +147,59 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
 
   // Hydrate mastery records from IndexedDB
   const [dbRecords, setDbRecords] = useState<MasteryRecord[]>([]);
+
+  const isFreshUser = useMemo(() => {
+    const hasPropMastery = Boolean(propMasteryRecords && Object.keys(propMasteryRecords).length > 0);
+    return !hasPropMastery && dbRecords.length === 0 && (profile?.studyStreakDays ?? 0) === 0;
+  }, [propMasteryRecords, dbRecords.length, profile?.studyStreakDays]);
+
+  const [dailyTargetPreset, setDailyTargetPreset] = useState<number>(() =>
+    resolveEffectiveDailyTargetMinutes({
+      profileDailyTargetMinutes: profile?.dailyTargetMinutes,
+      isNewUser:
+        !(propMasteryRecords && Object.keys(propMasteryRecords).length > 0) &&
+        (profile?.studyStreakDays ?? 0) === 0,
+    })
+  );
+
+  const [recoveryChoice, setRecoveryChoice] = useState<RecoveryChoiceMode>(() =>
+    getStoredRecoveryChoice()
+  );
+
+  // Synchronize planner daily-target preset updates across components/tabs
+  useEffect(() => {
+    const handlePresetUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent<number>;
+      if (isValidDailyTargetPreset(customEvent.detail)) {
+        setDailyTargetPreset(customEvent.detail);
+      }
+    };
+
+    const handleStoragePreset = (e: StorageEvent) => {
+      if (e.key === DAILY_TARGET_PRESET_STORAGE_KEY && e.newValue) {
+        const parsed = Number(e.newValue);
+        if (isValidDailyTargetPreset(parsed)) {
+          setDailyTargetPreset(parsed);
+        }
+      }
+    };
+
+    window.addEventListener('nihongo_planner_target_updated', handlePresetUpdate);
+    window.addEventListener('storage', handleStoragePreset);
+    return () => {
+      window.removeEventListener('nihongo_planner_target_updated', handlePresetUpdate);
+      window.removeEventListener('storage', handleStoragePreset);
+    };
+  }, []);
+
+  useEffect(() => {
+    const stored = getStoredDailyTargetPreset();
+    if (stored !== null) {
+      setDailyTargetPreset(stored);
+    } else if (!isFreshUser && profile?.dailyTargetMinutes) {
+      setDailyTargetPreset(profile.dailyTargetMinutes);
+    }
+  }, [isFreshUser, profile?.dailyTargetMinutes]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -210,14 +283,37 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
       remainingLessons,
       daysRemaining,
       targetMinutesPerLesson: 60,
-      configuredDailyTargetMinutes: profile?.dailyTargetMinutes || 360,
+      configuredDailyTargetMinutes: dailyTargetPreset,
     });
-  }, [remainingLessons, daysRemaining, profile?.dailyTargetMinutes]);
+  }, [remainingLessons, daysRemaining, dailyTargetPreset]);
 
   const requiredDailyVelocity = readinessResult.requiredDailyVelocity;
-  const estimatedDailyStudyMinutes = readinessResult.estimatedDailyStudyMinutes;
   const isOnTrack = readinessResult.isOnTrack;
   const readinessTextCombined = readinessResult.readinessTextCombined;
+
+  // Presentation-layer calm Recovery Mode detection, 360m/day cap, and realistic finish date
+  const recoveryPacing = useMemo(
+    () =>
+      computeRecoveryAndPacing({
+        remainingLessons,
+        daysRemaining,
+        targetDate: examTarget.targetDate,
+        requiredDailyVelocity,
+        rawEstimatedDailyMinutes: readinessResult.estimatedDailyStudyMinutes,
+        configuredDailyTargetMinutes: dailyTargetPreset,
+      }),
+    [
+      remainingLessons,
+      daysRemaining,
+      examTarget.targetDate,
+      requiredDailyVelocity,
+      readinessResult.estimatedDailyStudyMinutes,
+      dailyTargetPreset,
+    ]
+  );
+
+  const estimatedDailyStudyMinutes = recoveryPacing.displayedDailyStudyMinutes;
+  const presetLessonsPerDay = Math.max(0.25, dailyTargetPreset / 60);
 
   // Progress percentage
   const progressPercent = Math.min(
@@ -245,19 +341,65 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
         const updated: JLPTExamTarget = { ...examTarget, targetDate: val };
         setExamTarget(updated);
         saveStoredExamTarget(updated);
+        setRecoveryChoice('none');
+        saveStoredRecoveryChoice('none');
       }
     },
     [examTarget]
   );
 
   const handleResetDefaultDate = useCallback(() => {
+    const recommendedDate = computeRecommendedTargetDate({
+      remainingLessons,
+      configuredDailyTargetMinutes: dailyTargetPreset,
+    });
     const updated: JLPTExamTarget = {
       ...examTarget,
-      targetDate: DEFAULT_EXAM_DATE,
+      targetDate: recommendedDate,
     };
     setExamTarget(updated);
     saveStoredExamTarget(updated);
-  }, [examTarget]);
+    setRecoveryChoice('none');
+    saveStoredRecoveryChoice('none');
+  }, [examTarget, remainingLessons, dailyTargetPreset]);
+
+  const handlePresetChange = useCallback(
+    (val: string) => {
+      const minutes = Number(val);
+      if (!isValidDailyTargetPreset(minutes)) return;
+      setDailyTargetPreset(minutes);
+      saveStoredDailyTargetPreset(minutes);
+      onDailyTargetChange?.(minutes);
+    },
+    [onDailyTargetChange]
+  );
+
+  const handleStartRecoverySprint = useCallback(() => {
+    setRecoveryChoice('sprint');
+    saveStoredRecoveryChoice('sprint');
+  }, []);
+
+  const handleKeepEmergencyPace = useCallback(() => {
+    setRecoveryChoice('emergency');
+    saveStoredRecoveryChoice('emergency');
+  }, []);
+
+  const calmStatusExplanation = useMemo(() => {
+    if (!recoveryPacing.needsRecovery) {
+      return readinessResult.explanationEn;
+    }
+    if (recoveryChoice === 'sprint') {
+      return `Recovery sprint active (${RECOVERY_SPRINT_LESSONS_PER_DAY} lessons/day for ${RECOVERY_SPRINT_DAYS} days). Realistic finish: ${recoveryPacing.realisticCompletionDate}.`;
+    }
+    return `Recovery Mode: ${remainingLessons} lessons left. Realistic completion at ${dailyTargetPreset}m/day: ${recoveryPacing.realisticCompletionDate}.`;
+  }, [
+    recoveryPacing.needsRecovery,
+    recoveryPacing.realisticCompletionDate,
+    readinessResult.explanationEn,
+    recoveryChoice,
+    remainingLessons,
+    dailyTargetPreset,
+  ]);
 
   return (
     <PaperCard
@@ -291,8 +433,25 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           </p>
         </div>
 
-        {/* Level & Date Selector Controls */}
+        {/* Level, Schedule Preset & Date Selector Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
+          {/* Daily Study Schedule Presets (30 / 60 / 90 / 180 / 360 min) */}
+          <div className="flex items-center gap-1.5" data-testid="planner-daily-target-presets-wrapper">
+            <span className="text-[11px] font-mono text-muted-foreground hidden sm:inline">Daily:</span>
+            <SegmentedControl
+              options={DAILY_TARGET_PRESETS.map((mins) => ({
+                value: String(mins),
+                label: `${mins}m`,
+                title: `Set daily study goal to ${mins} minutes`,
+              }))}
+              value={String(dailyTargetPreset)}
+              onChange={handlePresetChange}
+              ariaLabel="Daily study target preset in minutes"
+              size="sm"
+              className="font-mono"
+            />
+          </div>
+
           {/* Target Level Pills */}
           <SegmentedControl
             options={TARGET_LEVELS.map((lvl) => ({
@@ -315,6 +474,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
               value={examTarget.targetDate}
               onChange={handleDateChange}
               aria-label="Target JLPT Exam Date"
+              data-testid="planner-exam-date-input"
               className="text-xs font-mono text-foreground bg-transparent border-0 focus:outline-hidden focus:ring-0 cursor-pointer"
             />
             {examTarget.targetDate !== DEFAULT_EXAM_DATE && (
@@ -322,8 +482,8 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
                 type="button"
                 onClick={handleResetDefaultDate}
                 className="p-1 text-muted-foreground hover:text-[var(--tone-indigo-fg)] rounded transition cursor-pointer"
-                title="Reset to December 6, 2026"
-                aria-label="Reset target date to default"
+                title="Reset to realistic target date"
+                aria-label="Reset target date to recommended"
               >
                 <RotateCcw className="w-3 h-3" />
               </button>
@@ -331,6 +491,113 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Calm Recovery Mode Card (Replaces "BOOST Critical" when date passed or velocity > 4 lessons/day) */}
+      {recoveryPacing.needsRecovery && recoveryChoice === 'none' && (
+        <PaperCard
+          variant="subtle"
+          radius="2xl"
+          padding="md"
+          accent="amber"
+          data-testid="recovery-mode-card"
+          aria-label="Recovery Mode"
+          className="relative z-10 space-y-3 border-[var(--tone-amber-border)] bg-[var(--tone-amber-bg)]"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <StatusBadge tone="amber" size="xs" icon={<Sparkles className="w-3 h-3" />} uppercase>
+                  Recovery Mode
+                </StatusBadge>
+                <span
+                  data-testid="recovery-lessons-remaining"
+                  className="text-xs font-mono font-bold text-foreground"
+                >
+                  {remainingLessons} lessons remaining
+                </span>
+              </div>
+              <p className="text-xs text-foreground leading-relaxed font-sans">
+                {recoveryPacing.isTargetDatePassed
+                  ? 'Your target exam date has passed — no rush. Pick a sustainable pace or extend your target date.'
+                  : `Your current pace (${requiredDailyVelocity.toFixed(1)} lessons/day) exceeds 4 lessons/day. Choose a calm recovery plan to finish steadily.`}
+              </p>
+              <p
+                data-testid="recovery-realistic-date"
+                className="text-[11px] font-mono text-[var(--tone-amber-fg)]"
+              >
+                Realistic completion at {dailyTargetPreset}m/day ({presetLessonsPerDay.toFixed(1)} lessons/day):{' '}
+                <strong>{recoveryPacing.realisticCompletionDate}</strong>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              data-testid="recovery-reset-date-btn"
+              onClick={handleResetDefaultDate}
+              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+            >
+              Reset target date
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              data-testid="recovery-start-sprint-btn"
+              onClick={handleStartRecoverySprint}
+            >
+              Start 7-day recovery sprint (2 lessons/day)
+            </Button>
+            <Button
+              type="button"
+              variant="subtle"
+              size="sm"
+              data-testid="recovery-keep-emergency-btn"
+              onClick={handleKeepEmergencyPace}
+            >
+              Keep emergency pace
+            </Button>
+          </div>
+        </PaperCard>
+      )}
+
+      {recoveryPacing.needsRecovery && recoveryChoice === 'sprint' && (
+        <PaperCard
+          variant="subtle"
+          radius="2xl"
+          padding="sm"
+          accent="indigo"
+          data-testid="recovery-sprint-banner"
+          className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)]"
+        >
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <StatusBadge tone="indigo" size="xs" uppercase>
+                7-Day Recovery Sprint
+              </StatusBadge>
+              <span className="text-xs font-mono font-bold text-foreground">
+                {RECOVERY_SPRINT_LESSONS_PER_DAY} lessons/day · {RECOVERY_SPRINT_DAYS * RECOVERY_SPRINT_LESSONS_PER_DAY} lessons this week
+              </span>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              {remainingLessons} lessons remaining · Estimated completion at steady pace:{' '}
+              <span className="font-mono font-semibold text-foreground">{recoveryPacing.realisticCompletionDate}</span>
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="xs"
+            data-testid="recovery-reset-date-btn"
+            onClick={handleResetDefaultDate}
+          >
+            Reset target date
+          </Button>
+        </PaperCard>
+      )}
 
       {/* Main Burn-Down & Velocity Metrics Grid - Responsive 2-column on compact/laptop, 4-column on wide desktop */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4 mt-5 relative z-10">
@@ -408,15 +675,26 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
           </div>
           <div className="flex items-baseline space-x-1.5">
-            <span className="text-2xl font-bold font-mono text-foreground tracking-tight">
+            <span
+              data-testid="mission-control-est-daily-minutes"
+              className="text-2xl font-bold font-mono text-foreground tracking-tight"
+            >
               {estimatedDailyStudyMinutes}
             </span>
-            <span className="text-xs text-muted-foreground whitespace-nowrap">min / day</span>
+            <span className="text-xs text-muted-foreground whitespace-nowrap">
+              {recoveryPacing.isPaceCapped ? 'min / day (cap)' : 'min / day'}
+            </span>
           </div>
-          <p className="text-xs text-muted-foreground truncate" title={`Target goal: ${readinessResult.configuredDailyTargetMinutes}m immersion`}>
-            {estimatedDailyStudyMinutes >= 60
-              ? `~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h required pace (Target: ${readinessResult.configuredDailyTargetMinutes}m)`
-              : `Required pace: ~${estimatedDailyStudyMinutes}m/d (Target: ${readinessResult.configuredDailyTargetMinutes}m)`}
+          <p
+            data-testid="realistic-completion-date"
+            className="text-xs text-muted-foreground truncate"
+            title={`Target goal: ${dailyTargetPreset}m/day (${presetLessonsPerDay.toFixed(1)} lessons/day)`}
+          >
+            {recoveryPacing.isPaceCapped
+              ? `Est. finish: ${recoveryPacing.realisticCompletionDate} (Target: ${dailyTargetPreset}m)`
+              : estimatedDailyStudyMinutes >= 60
+              ? `~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h pace (Target: ${dailyTargetPreset}m · ${presetLessonsPerDay.toFixed(1)}/d)`
+              : `Required pace: ~${estimatedDailyStudyMinutes}m/d (Target: ${dailyTargetPreset}m)`}
           </p>
         </PaperCard>
 
@@ -473,7 +751,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             className="text-xs leading-relaxed py-0.5 text-muted-foreground"
             title={readinessResult.explanationMy}
           >
-            {readinessResult.explanationEn}
+            {calmStatusExplanation}
           </p>
         </PaperCard>
       </div>
