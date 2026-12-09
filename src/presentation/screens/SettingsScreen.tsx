@@ -68,6 +68,7 @@ import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { ModalShell } from '../components/ui/ModalShell';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
 
 const SettingSwitch: React.FC<{
   checked: boolean;
@@ -857,30 +858,24 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         )}
 
         {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
-          {[
-            { id: 'all', label: 'အားလုံး (All)' },
-            { id: 'study', label: 'လေ့ကျင့်ခန်း (Study)' },
-            { id: 'choices', label: 'ရွေးချယ်မှု (Choices)' },
-            { id: 'srs', label: 'SRS ကတ်များ' },
-            { id: 'shadowing', label: 'လိုက်ဆိုမှု (Shadowing)' },
-            { id: 'dokkai', label: 'စာဖတ် (Dokkai)' },
-            { id: 'global', label: 'အထွေထွေ (Global)' },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedShortcutCategory(cat.id as any)}
-              className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition cursor-pointer text-xs font-myanmar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                selectedShortcutCategory === cat.id
-                  ? 'bg-indigo-600 text-white font-medium shadow-xs'
-                  : 'bg-[var(--surface-subtle)] text-muted-foreground hover:text-foreground border border-border'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          ariaLabel="Keyboard shortcut categories"
+          variant="primary"
+          size="sm"
+          layout="scroll"
+          value={selectedShortcutCategory}
+          onChange={(val) => setSelectedShortcutCategory(val)}
+          options={[
+            { value: 'all', label: 'အားလုံး (All)' },
+            { value: 'study', label: 'လေ့ကျင့်ခန်း (Study)' },
+            { value: 'choices', label: 'ရွေးချယ်မှု (Choices)' },
+            { value: 'srs', label: 'SRS ကတ်များ' },
+            { value: 'shadowing', label: 'လိုက်ဆိုမှု (Shadowing)' },
+            { value: 'dokkai', label: 'စာဖတ် (Dokkai)' },
+            { value: 'global', label: 'အထွေထွေ (Global)' },
+          ]}
+          className="font-myanmar py-0.5"
+        />
 
         {/* Shortcut Action Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
@@ -919,29 +914,29 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </div>
 
                   <div className="flex items-center space-x-1.5 shrink-0">
-                    <button
+                    <Button
                       type="button"
+                      variant={isRecording ? 'primary' : 'secondary'}
+                      size="xs"
                       onClick={() => setRecordingAction(s.id)}
-                      className={`min-w-[58px] px-2.5 py-1.5 rounded-lg font-mono text-xs font-semibold border transition cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                        isRecording
-                          ? 'bg-indigo-600 border-transparent text-white shadow-xs'
-                          : 'bg-card hover:bg-muted border-border text-foreground shadow-2xs'
-                      }`}
+                      className="min-w-[58px] font-mono"
                       title="ကလစ်နှိပ်၍ ခလုတ်ပြောင်းလဲနိုင်ပါသည်"
                     >
                       {isRecording ? 'နှိပ်ပါ...' : currentBadge}
-                    </button>
+                    </Button>
 
                     {isCustomized && (
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="xs"
                         onClick={() => updateKeyBinding(s.id, s.defaultKeys)}
-                        className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition cursor-pointer"
                         title="မူလခလုတ်အတိုင်း ပြန်ထားမည်"
                         aria-label={`Reset shortcut for ${s.nameEn}`}
+                        className="px-1.5"
                       >
                         <RotateCcw className="w-3 h-3" />
-                      </button>
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -1499,20 +1494,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             ].map((scopeItem) => {
               const active = ankiScope === scopeItem.id;
               return (
-                <button
+                <Button
                   key={scopeItem.id}
                   type="button"
+                  size="xs"
+                  variant={active ? (scopeItem.isRose ? 'danger' : 'primary') : 'secondary'}
                   onClick={() => setAnkiScope(scopeItem.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-mono transition cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    active
-                      ? scopeItem.isRose
-                        ? 'bg-rose-600 text-white font-bold shadow-xs'
-                        : 'bg-indigo-600 text-white font-bold shadow-xs'
-                      : 'bg-card hover:bg-muted text-foreground border border-border shadow-2xs'
-                  }`}
+                  className="font-mono"
                 >
                   {scopeItem.label}
-                </button>
+                </Button>
               );
             })}
           </div>

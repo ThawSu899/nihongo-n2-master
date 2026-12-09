@@ -18,6 +18,8 @@ import {
   DEFAULT_ANKI_TARGET_DECK,
   isRemoteHttpsContext,
 } from '../../services/anki-sync';
+import { Button } from './ui/Button';
+import { StatusBadge } from './ui/StatusBadge';
 
 export type AnkiConnectionStatus = 'checking' | 'connected' | 'disconnected';
 
@@ -123,25 +125,22 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
   // Card style based on status
   const cardTheme = {
     connected: {
-      border: 'border-emerald-200',
+      border: 'border-[var(--tone-emerald-border)]',
       glow: 'shadow-xs',
-      bg: 'bg-emerald-50/40',
-      badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      indicator: 'bg-emerald-500',
+      bg: 'bg-[var(--tone-emerald-bg)]',
+      indicator: 'bg-success',
     },
     disconnected: {
       border: 'border-border',
       glow: 'shadow-xs',
       bg: 'bg-card',
-      badge: 'bg-muted text-muted-foreground border-border',
-      indicator: 'bg-rose-500',
+      indicator: 'bg-destructive',
     },
     checking: {
-      border: 'border-amber-200',
+      border: 'border-[var(--tone-amber-border)]',
       glow: 'shadow-xs',
-      bg: 'bg-amber-50/40',
-      badge: 'bg-amber-50 text-amber-700 border-amber-200',
-      indicator: 'bg-amber-500',
+      bg: 'bg-[var(--tone-amber-bg)]',
+      indicator: 'bg-warning',
     },
   }[connectionStatus];
 
@@ -149,21 +148,21 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`rounded-2xl border ${cardTheme.border} ${cardTheme.bg} ${cardTheme.glow} backdrop-blur-md p-4 sm:p-5 transition-all duration-300 ${className}`}
+      className={`rounded-2xl border ${cardTheme.border} ${cardTheme.bg} ${cardTheme.glow} p-4 sm:p-5 transition-all duration-300 ${className}`}
     >
       {/* Header Row: Title, Port Badge & Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-border">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2">
-            <Radio className="w-4 h-4 text-indigo-600" />
+          <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+            <Radio className="w-4 h-4 text-primary" />
             <h3 className="text-xs sm:text-sm font-bold text-foreground tracking-wide">
               Anki Desktop Live Bridge & Auto-Sync
             </h3>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted border border-border text-muted-foreground font-mono">
+            <StatusBadge tone="neutral" size="xs" className="font-mono">
               http://localhost:8765
-            </span>
+            </StatusBadge>
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[11px] text-muted-foreground font-myanmar py-0.5">
             AnkiConnect REST API အခြေအနေ၊ ကတ်များ Auto-Sync နှင့် Deck စီမံမှု
           </p>
         </div>
@@ -171,22 +170,21 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
         {/* Action Buttons: Sync Now & Test Connection */}
         <div className="flex items-center space-x-2 self-start sm:self-auto shrink-0 flex-wrap gap-y-2">
           {/* Sync Now Button */}
-          <button
+          <Button
             type="button"
+            variant={syncStatus.isConnected ? 'primary' : 'secondary'}
+            size="sm"
             onClick={handleSyncNow}
             disabled={!syncStatus.isConnected || syncStatus.isSyncing}
-            className={`inline-flex items-center justify-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition active:scale-95 disabled:opacity-50 cursor-pointer shadow-xs ${
-              syncStatus.isConnected
-                ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
-                : 'bg-muted text-muted-foreground border border-border'
-            }`}
+            leftIcon={
+              syncStatus.isSyncing ? (
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <UploadCloud className="w-3.5 h-3.5" />
+              )
+            }
           >
-            {syncStatus.isSyncing ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <UploadCloud className="w-3.5 h-3.5" />
-            )}
-            <span className="font-myanmar">
+            <span className="font-myanmar py-0.5">
               {syncStatus.isSyncing
                 ? syncStatus.retryAttempt > 0
                   ? `ပြန်ကြိုးစားနေဆဲ (${syncStatus.retryAttempt}/${syncStatus.maxRetries})...`
@@ -194,26 +192,29 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                 : 'Sync Now (အခုပဲ တင်မည်)'}
             </span>
             {syncStatus.queueCount > 0 && !syncStatus.isSyncing && (
-              <span className="px-1.5 py-0.2 rounded-full bg-indigo-100 text-[10px] font-mono text-indigo-700 border border-indigo-200">
+              <StatusBadge tone="indigo" size="xs" className="font-mono ml-1">
                 {syncStatus.queueCount}
-              </span>
+              </StatusBadge>
             )}
-          </button>
+          </Button>
 
           {/* Test Connection Button */}
-          <button
+          <Button
             type="button"
+            variant="secondary"
+            size="sm"
             onClick={handleTestConnection}
             disabled={syncStatus.isChecking || syncStatus.isSyncing}
-            className="inline-flex items-center justify-center space-x-2 px-3 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-semibold transition active:scale-95 disabled:opacity-50 cursor-pointer shadow-xs"
+            leftIcon={
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${
+                  syncStatus.isChecking ? 'animate-spin text-warning' : ''
+                }`}
+              />
+            }
           >
-            <RefreshCw
-              className={`w-3.5 h-3.5 text-muted-foreground ${
-                syncStatus.isChecking ? 'animate-spin text-amber-500' : ''
-              }`}
-            />
-            <span className="font-myanmar">စစ်ဆေးမည်</span>
-          </button>
+            <span className="font-myanmar py-0.5">စစ်ဆေးမည်</span>
+          </Button>
         </div>
       </div>
 
@@ -224,29 +225,29 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
           <div className="flex items-center space-x-2.5">
             <span className="relative flex h-3 w-3 shrink-0">
               {connectionStatus === 'connected' && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
               )}
               {connectionStatus === 'checking' && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-warning opacity-75"></span>
               )}
               <span
                 className={`relative inline-flex rounded-full h-3 w-3 ${cardTheme.indicator}`}
               ></span>
             </span>
 
-            <div className="text-xs sm:text-sm font-bold font-myanmar leading-relaxed">
+            <div className="text-xs sm:text-sm font-bold font-myanmar py-0.5 leading-relaxed">
               {connectionStatus === 'connected' && (
-                <span className="text-emerald-700">
+                <span className="text-[var(--tone-emerald-fg)]">
                   🟢 Anki ချိတ်ဆက်ထားပါသည် (Connected)
                 </span>
               )}
               {connectionStatus === 'disconnected' && (
-                <span className="text-rose-700">
+                <span className="text-[var(--tone-rose-fg)]">
                   🔴 Anki Desktop ကို ဖွင့်ရန် လိုအပ်ပါသည် (Disconnected)
                 </span>
               )}
               {connectionStatus === 'checking' && (
-                <span className="text-amber-700">
+                <span className="text-[var(--tone-amber-fg)]">
                   🟡 Anki ချိတ်ဆက်မှုကို စစ်ဆေးနေပါသည်...
                 </span>
               )}
@@ -257,9 +258,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
           {syncStatus.lastCheckedTime && (
             <div className="flex items-center space-x-2 text-[10px] text-muted-foreground font-mono">
               {syncStatus.latencyMs !== undefined && (
-                <span className="px-1.5 py-0.5 rounded bg-muted border border-border">
+                <StatusBadge tone="neutral" size="xs" className="font-mono">
                   {syncStatus.latencyMs}ms
-                </span>
+                </StatusBadge>
               )}
               <span>{new Date(syncStatus.lastCheckedTime).toLocaleTimeString()}</span>
             </div>
@@ -270,9 +271,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
           {/* Pending in Queue */}
           <div className="p-2.5 rounded-xl bg-card border border-border flex flex-col justify-between shadow-xs">
-            <span className="text-[10px] text-muted-foreground font-myanmar">တန်းစီဇယား (Queue)</span>
+            <span className="text-[10px] text-muted-foreground font-myanmar py-0.5">တန်းစီဇယား (Queue)</span>
             <div className="flex items-baseline space-x-1.5 mt-1">
-              <span className={`text-base font-bold font-mono ${syncStatus.queueCount > 0 ? 'text-amber-700' : 'text-foreground'}`}>
+              <span className={`text-base font-bold font-mono ${syncStatus.queueCount > 0 ? 'text-[var(--tone-amber-fg)]' : 'text-foreground'}`}>
                 {syncStatus.queueCount}
               </span>
               <span className="text-[10px] text-muted-foreground font-myanmar">ကတ်</span>
@@ -281,9 +282,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
 
           {/* Total Synced */}
           <div className="p-2.5 rounded-xl bg-card border border-border flex flex-col justify-between shadow-xs">
-            <span className="text-[10px] text-muted-foreground font-myanmar">Anki သို့ တင်ပြီး (Synced)</span>
+            <span className="text-[10px] text-muted-foreground font-myanmar py-0.5">Anki သို့ တင်ပြီး (Synced)</span>
             <div className="flex items-baseline space-x-1.5 mt-1">
-              <span className="text-base font-bold font-mono text-emerald-700">
+              <span className="text-base font-bold font-mono text-[var(--tone-emerald-fg)]">
                 {syncStatus.syncedCount}
               </span>
               <span className="text-[10px] text-muted-foreground font-myanmar">ကတ်</span>
@@ -292,7 +293,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
 
           {/* Last Sync Time */}
           <div className="p-2.5 rounded-xl bg-card border border-border flex flex-col justify-between shadow-xs">
-            <span className="text-[10px] text-muted-foreground font-myanmar">နောက်ဆုံး Sync ချိန်</span>
+            <span className="text-[10px] text-muted-foreground font-myanmar py-0.5">နောက်ဆုံး Sync ချိန်</span>
             <span className="text-xs font-mono text-foreground mt-1 truncate">
               {syncStatus.lastSyncTime
                 ? new Date(syncStatus.lastSyncTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -306,15 +307,15 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
             onClick={handleToggleAutoSync}
             className={`p-2.5 rounded-xl border flex flex-col justify-between text-left transition cursor-pointer shadow-xs ${
               syncStatus.autoSyncActive
-                ? 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100/60'
-                : 'bg-card border-border hover:bg-muted/50'
+                ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)]'
+                : 'bg-card border-border hover:bg-[var(--surface-subtle)]'
             }`}
           >
             <div className="flex items-center justify-between w-full">
               <span className="text-[10px] text-muted-foreground font-myanmar">Auto-Sync</span>
-              <Zap className={`w-3 h-3 ${syncStatus.autoSyncActive ? 'text-emerald-600 animate-pulse' : 'text-muted-foreground'}`} />
+              <Zap className={`w-3 h-3 ${syncStatus.autoSyncActive ? 'text-[var(--tone-emerald-fg)] animate-pulse' : 'text-muted-foreground'}`} />
             </div>
-            <span className={`text-xs font-semibold mt-1 ${syncStatus.autoSyncActive ? 'text-emerald-700' : 'text-muted-foreground'}`}>
+            <span className={`text-xs font-semibold mt-1 font-myanmar py-0.5 ${syncStatus.autoSyncActive ? 'text-[var(--tone-emerald-fg)]' : 'text-muted-foreground'}`}>
               {syncStatus.autoSyncActive ? 'ဖွင့်ထားသည် (Active)' : 'ပိတ်ထားသည်'}
             </span>
           </button>
@@ -324,26 +325,28 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
         <div className="p-3.5 rounded-xl bg-card border border-border space-y-2.5 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-              <Layers className="w-4 h-4 text-indigo-600 shrink-0" />
-              <span className="text-xs font-semibold text-foreground">
+              <Layers className="w-4 h-4 text-primary shrink-0" />
+              <span className="text-xs font-semibold text-foreground font-myanmar py-0.5">
                 Target Deck (ရည်ရွယ်ရာ Deck):
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono text-[11px] font-bold shadow-2xs">
+              <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
                 {syncStatus.targetDeck || DEFAULT_ANKI_TARGET_DECK}
-              </span>
+              </StatusBadge>
             </div>
 
             {!isCustomMode ? (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="xs"
                 onClick={() => {
                   setCustomDeckInput(syncStatus.targetDeck || DEFAULT_ANKI_TARGET_DECK);
                   setIsCustomMode(true);
                 }}
-                className="text-[11px] text-muted-foreground hover:text-indigo-600 transition flex items-center space-x-1 cursor-pointer self-start sm:self-auto font-myanmar"
+                className="self-start sm:self-auto"
               >
-                <span>+ အမည်သစ် ရိုက်ထည့်မည်</span>
-              </button>
+                <span className="font-myanmar py-0.5">+ အမည်သစ် ရိုက်ထည့်မည်</span>
+              </Button>
             ) : null}
           </div>
 
@@ -357,7 +360,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                     value={deckSearchQuery}
                     onChange={(e) => setDeckSearchQuery(e.target.value)}
                     placeholder="Deck အမည် ရှာဖွေရန် (Search decks)..."
-                    className="w-full bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground placeholder-stone-400 focus:outline-none focus:border-indigo-500 font-mono"
+                    className="w-full bg-card border border-border rounded-lg px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-mono"
                   />
                   {deckSearchQuery && (
                     <button
@@ -376,7 +379,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                 value={syncStatus.targetDeck || DEFAULT_ANKI_TARGET_DECK}
                 onChange={handleSelectDeck}
                 aria-label="Target Anki Deck"
-                className="w-full bg-card border border-border hover:border-border text-foreground text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer font-mono"
+                className="w-full bg-card border border-border text-foreground text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer font-mono"
               >
                 {/* Ensure current target deck is visible in options if not in filtered list */}
                 {syncStatus.targetDeck && !filteredDecks.includes(syncStatus.targetDeck) && (
@@ -421,31 +424,33 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                 }}
                 placeholder="e.g. Japanese::N5 Bootcamp"
                 autoFocus
-                className="flex-1 bg-card border border-indigo-300 rounded-xl px-3 py-2 text-xs text-foreground placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono shadow-2xs"
+                className="flex-1 bg-card border border-[var(--tone-indigo-border)] rounded-xl px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring font-mono shadow-2xs"
               />
               <div className="flex items-center space-x-1.5 shrink-0">
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="sm"
                   onClick={handleSaveCustomDeck}
                   disabled={!customDeckInput.trim()}
-                  className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95 disabled:opacity-50 cursor-pointer shadow-xs font-myanmar"
                 >
-                  အတည်ပြုမည် (Save)
-                </button>
-                <button
+                  <span className="font-myanmar py-0.5">အတည်ပြုမည် (Save)</span>
+                </Button>
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={handleCancelCustomMode}
-                  className="px-3 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs transition cursor-pointer font-myanmar shadow-xs"
                 >
-                  မလုပ်တော့ပါ
-                </button>
+                  <span className="font-myanmar py-0.5">မလုပ်တော့ပါ</span>
+                </Button>
               </div>
             </div>
           )}
 
           {/* Active target deck confirmation text */}
-          <div className="text-[11px] text-muted-foreground font-myanmar flex items-center space-x-1.5">
-            <span className="text-emerald-600 font-bold">✓</span>
+          <div className="text-[11px] text-muted-foreground font-myanmar py-0.5 flex items-center space-x-1.5">
+            <span className="text-[var(--tone-emerald-fg)] font-bold">✓</span>
             <span>
               Auto-Sync နှင့် Manual Sync ပြုလုပ်ချိန်တွင် ကတ်များကို <strong className="text-foreground font-mono">{syncStatus.targetDeck || DEFAULT_ANKI_TARGET_DECK}</strong> ထဲသို့ တိုက်ရိုက်ထည့်သွင်းပေးပါမည်။
             </span>
@@ -459,9 +464,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-myanmar flex items-center space-x-2 shadow-xs"
+              className="p-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-myanmar py-0.5 flex items-center space-x-2 shadow-xs"
             >
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{recentSyncMessage}</span>
             </motion.div>
           )}
@@ -474,9 +479,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono flex items-start space-x-2 shadow-xs"
+              className="p-2.5 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] text-xs font-mono flex items-start space-x-2 shadow-xs"
             >
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span className="break-words leading-relaxed">{syncStatus.error}</span>
             </motion.div>
           )}
@@ -487,29 +492,30 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className="p-3 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-2 text-xs"
+            className="p-3 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] space-y-2 text-xs"
           >
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2 text-emerald-800">
-                <Layers className="w-4 h-4 text-emerald-600" />
-                <span className="font-myanmar font-medium">
+              <div className="flex items-center space-x-2 text-[var(--tone-emerald-fg)]">
+                <Layers className="w-4 h-4" />
+                <span className="font-myanmar py-0.5 font-medium">
                   ရရှိနိုင်သော Deck အရေအတွက် (Available Decks):
                 </span>
-                <span className="font-mono font-bold text-sm text-emerald-700">
+                <span className="font-mono font-bold text-sm">
                   {syncStatus.availableDecks.length}
                 </span>
                 <span className="text-muted-foreground font-myanmar">ခု</span>
               </div>
 
               {syncStatus.availableDecks.length > 0 && (
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="xs"
                   onClick={() => setShowDeckList((prev) => !prev)}
-                  className="text-[11px] text-emerald-700 hover:text-emerald-900 flex items-center space-x-1 cursor-pointer transition font-medium"
+                  rightIcon={showDeckList ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                 >
-                  <span>{showDeckList ? 'ဝှက်မည်' : 'အသေးစိတ် ကြည့်မည်'}</span>
-                  {showDeckList ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                </button>
+                  <span className="font-myanmar py-0.5">{showDeckList ? 'ဝှက်မည်' : 'အသေးစိတ် ကြည့်မည်'}</span>
+                </Button>
               )}
             </div>
 
@@ -523,12 +529,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                   className="pt-2 border-t border-border flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"
                 >
                   {syncStatus.availableDecks.map((deck) => (
-                    <span
-                      key={deck}
-                      className="px-2 py-0.5 rounded-lg bg-card border border-border text-foreground text-[11px] font-mono shadow-2xs"
-                    >
+                    <StatusBadge key={deck} tone="neutral" size="xs" className="font-mono">
                       {deck}
-                    </span>
+                    </StatusBadge>
                   ))}
                 </motion.div>
               )}
@@ -541,21 +544,21 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            className="p-3.5 rounded-xl bg-rose-50/40 border border-rose-200 space-y-2 text-xs"
+            className="p-3.5 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] space-y-2 text-xs"
           >
-            <div className="flex items-center space-x-2 text-rose-800 font-medium">
-              <Laptop className="w-4 h-4 text-rose-600 shrink-0" />
-              <span className="font-myanmar">ချိတ်ဆက်နိုင်ရန် အောက်ပါအချက်များကို စစ်ဆေးပါ:</span>
+            <div className="flex items-center space-x-2 text-[var(--tone-rose-fg)] font-medium">
+              <Laptop className="w-4 h-4 shrink-0" />
+              <span className="font-myanmar py-0.5">ချိတ်ဆက်နိုင်ရန် အောက်ပါအချက်များကို စစ်ဆေးပါ:</span>
             </div>
             <ul className="list-disc list-inside space-y-1 text-foreground font-myanmar pl-1 text-[11px] leading-relaxed">
               {isRemoteHttpsContext() && (
-                <li className="text-rose-800 font-medium">
-                  Vercel HTTPS site မှ သင့် PC ပေါ်ရှိ <code className="font-mono bg-card border border-rose-200 px-1 py-0.5 rounded">http://localhost:8765</code> သို့ တိုက်ရိုက် ချိတ်ဆက်၍ မရနိုင်ပါ — local app (<code className="font-mono bg-card border border-rose-200 px-1 py-0.5 rounded">http://localhost:3000</code>) မှသာ ချိတ်ဆက်အသုံးပြုနိုင်ပါမည်။
+                <li className="text-[var(--tone-rose-fg)] font-medium">
+                  Vercel HTTPS site မှ သင့် PC ပေါ်ရှိ <code className="font-mono bg-card border border-[var(--tone-rose-border)] px-1 py-0.5 rounded">http://localhost:8765</code> သို့ တိုက်ရိုက် ချိတ်ဆက်၍ မရနိုင်ပါ — local app (<code className="font-mono bg-card border border-[var(--tone-rose-border)] px-1 py-0.5 rounded">http://localhost:3000</code>) မှသာ ချိတ်ဆက်အသုံးပြုနိုင်ပါမည်။
                 </li>
               )}
               <li>သင့် Laptop/PC တွင် <strong>Anki Desktop</strong> ကို ဖွင့်ထားပါ။</li>
               <li>
-                Anki Desktop တွင် <strong>AnkiConnect Add-on</strong> (Code: <code className="font-mono text-rose-700 bg-card border border-rose-200 px-1 py-0.5 rounded">2055492159</code>) ထည့်သွင်းထားရပါမည်။
+                Anki Desktop တွင် <strong>AnkiConnect Add-on</strong> (Code: <code className="font-mono text-[var(--tone-rose-fg)] bg-card border border-[var(--tone-rose-border)] px-1 py-0.5 rounded">2055492159</code>) ထည့်သွင်းထားရပါမည်။
               </li>
               <li>
                 Local Port <code className="font-mono text-foreground bg-card border border-border px-1 py-0.5 rounded">8765</code> (<code className="font-mono">http://localhost:8765</code>) ပွင့်နေပြီး AnkiConnect Config (<code className="font-mono">webCorsOriginList</code>) တွင် <code className="font-mono">"http://localhost:3000"</code> (သို့မဟုတ် <code className="font-mono">"*"</code>) ထည့်ထားကြောင်း စစ်ဆေးပါ။

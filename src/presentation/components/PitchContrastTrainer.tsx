@@ -3,6 +3,10 @@ import { Volume2, Play, Sparkles, CheckCircle2, XCircle, Info, RefreshCw } from 
 import { PitchPattern } from '../../domain/audio/pitch-accent';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
 import { filterJapaneseVoices } from '../../services/audio-resiliency';
+import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
+import { SegmentedControl } from './ui/SegmentedControl';
+import { StatusBadge } from './ui/StatusBadge';
 
 export interface PitchPairWord {
   kanji: string;
@@ -293,12 +297,12 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
   };
 
   return (
-    <div className={`bg-card rounded-2xl border border-border p-6 shadow-sm ${className}`}>
+    <PaperCard variant="default" padding="md" radius="2xl" className={className}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-border">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+            <span className="p-1.5 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)]">
               <Sparkles className="w-5 h-5" />
             </span>
             <h2 className="text-xl font-bold text-foreground">
@@ -311,8 +315,10 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <Button
             type="button"
+            variant={quizMode ? 'tint-amber' : 'secondary'}
+            size="sm"
             onClick={() => {
               if (quizMode) {
                 setQuizMode(false);
@@ -321,107 +327,106 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
                 startQuiz();
               }
             }}
-            className={`px-3.5 py-1.5 text-sm font-medium rounded-lg transition-colors flex items-center gap-1.5 ${
-              quizMode
-                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
-                : 'bg-muted hover:bg-muted bg-muted hover:bg-muted text-foreground'
-            }`}
+            leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
           >
-            <RefreshCw className="w-3.5 h-3.5" />
             {quizMode ? 'Exit Ear Quiz' : 'Ear Quiz Mode'}
-          </button>
+          </Button>
 
           {onClose && (
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
               onClick={onClose}
-              className="px-3 py-1.5 text-sm rounded-lg border border-border text-muted-foreground hover:bg-muted"
             >
               Close
-            </button>
+            </Button>
           )}
         </div>
       </div>
 
       {/* TTS Disclaimer Notice */}
-      <div className="mt-4 p-3 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 rounded-xl flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
-        <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+      <div className="mt-4 p-3 bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-xl flex items-start gap-2.5 text-xs text-[var(--tone-amber-fg)]">
+        <Info className="w-4 h-4 shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold">Phonological Note:</span> Browser TTS audio synthesis provides an approximate auditory guide. Always rely on the visual NHK Tokyo pitch accent contour diagrams below for definitive morae pitch contours (頭高, 中高, 尾高, 平板).
         </div>
       </div>
 
       {/* Pair Selector Tabs */}
-      <div className="mt-5 flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
-        {MINIMAL_PAIRS_CATALOG.map((pair, idx) => (
-          <button
-            key={pair.id}
-            type="button"
-            onClick={() => {
-              setSelectedPairIndex(idx);
-              setQuizMode(false);
-              setQuizSelectedWord(null);
-            }}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
-              selectedPairIndex === idx
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-muted hover:bg-muted bg-muted hover:bg-muted text-foreground'
-            }`}
-          >
-            {pair.title.split(' ')[0]}
-          </button>
-        ))}
+      <div className="mt-5">
+        <SegmentedControl
+          ariaLabel="Minimal pair contrast presets"
+          variant="primary"
+          size="sm"
+          layout="scroll"
+          value={String(selectedPairIndex)}
+          onChange={(val) => {
+            setSelectedPairIndex(Number(val));
+            setQuizMode(false);
+            setQuizSelectedWord(null);
+          }}
+          options={MINIMAL_PAIRS_CATALOG.map((pair, idx) => ({
+            value: String(idx),
+            label: pair.title.split(' ')[0],
+          }))}
+        />
       </div>
 
       {/* Pair Explanation */}
-      <div className="mt-4 p-3.5 bg-muted/50 bg-muted/50 rounded-xl border border-border">
+      <PaperCard variant="subtle" padding="sm" radius="xl" className="mt-4">
         <h3 className="text-sm font-semibold text-foreground">
           {currentPair.title}
         </h3>
         <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
           {currentPair.note}
         </p>
-      </div>
+      </PaperCard>
 
       {/* Quiz Mode Banner if active */}
       {quizMode && quizTargetWord && (
-        <div className="mt-5 p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60">
-          <div className="flex items-center justify-between">
+        <div className="mt-5 p-4 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)]">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-indigo-900 dark:text-indigo-200">
+              <span className="font-bold text-sm text-[var(--tone-indigo-fg)]">
                 Listening Discrimination Drill: Which word did you hear?
               </span>
-              <button
+              <Button
                 type="button"
+                variant="primary"
+                size="xs"
                 onClick={() => playWordAudio(quizTargetWord)}
-                className="p-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition"
                 title="Replay Audio"
+                aria-label="Replay Audio"
+                className="px-2"
               >
                 <Volume2 className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
-            <div className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+            <StatusBadge tone="indigo" size="sm" className="font-semibold">
               Score: {quizScore.correct} / {quizScore.total}
-            </div>
+            </StatusBadge>
           </div>
           {quizSelectedWord && (
-            <div className="mt-3 flex items-center gap-2">
+            <div className="mt-3 flex items-center gap-2 flex-wrap">
               {quizSelectedWord.kanji === quizTargetWord.kanji && quizSelectedWord.pattern === quizTargetWord.pattern ? (
-                <div className="flex items-center gap-1.5 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="flex items-center gap-1.5 text-sm font-bold text-[var(--tone-emerald-fg)]">
                   <CheckCircle2 className="w-4 h-4" /> Correct! You recognized {quizTargetWord.kanji} ({quizTargetWord.pattern}).
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5 text-sm font-bold text-rose-600 dark:text-rose-400">
+                <div className="flex items-center gap-1.5 text-sm font-bold text-[var(--tone-rose-fg)]">
                   <XCircle className="w-4 h-4" /> Not quite! The spoken word was {quizTargetWord.kanji} ({quizTargetWord.pattern}).
                 </div>
               )}
-              <button
+              <Button
                 type="button"
+                variant="primary"
+                size="xs"
                 onClick={startQuiz}
-                className="ml-auto px-3 py-1 text-xs font-semibold rounded bg-indigo-600 text-white hover:bg-indigo-700"
+                className="ml-auto"
               >
                 Next Drill
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -434,37 +439,43 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
           const isSelectedInQuiz = quizSelectedWord?.kanji === word.kanji && quizSelectedWord?.pattern === word.pattern;
 
           return (
-            <div
+            <PaperCard
               key={`${word.kanji}-${word.pattern}`}
-              className={`p-5 rounded-2xl border transition-all ${
+              variant="default"
+              padding="sm"
+              radius="2xl"
+              className={
                 isSelectedInQuiz
-                  ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/20'
-                  : 'border-border bg-card/40'
-              }`}
+                  ? 'border-primary bg-[var(--tone-indigo-bg)]'
+                  : ''
+              }
             >
               {/* Word Top Header */}
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="text-2xl font-black text-foreground text-foreground">
+                  <div className="text-2xl font-black text-foreground font-japanese">
                     {word.kanji}
                   </div>
-                  <div className="text-sm font-medium text-muted-foreground mt-0.5">
+                  <div className="text-sm font-medium text-muted-foreground mt-0.5 font-japanese">
                     {word.reading}
                   </div>
                 </div>
 
-                <button
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="xs"
                   onClick={() => playWordAudio(word)}
-                  className="p-2 rounded-xl bg-muted hover:bg-muted hover:bg-muted/80 text-foreground text-foreground transition"
                   title={`Play ${word.kanji}`}
+                  aria-label={`Play ${word.kanji}`}
+                  className="px-2"
                 >
                   <Volume2 className="w-4 h-4" />
-                </button>
+                </Button>
               </div>
 
               {/* Pitch Visualizer */}
-              <div className="mt-4 pt-3 border-t border-border border-border/60">
+              <div className="mt-4 pt-3 border-t border-border">
                 <PitchAccentVisualizer
                   text={word.reading}
                   pattern={word.pattern}
@@ -479,30 +490,33 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
                 <div className="text-foreground font-medium">
                   {word.meaningEn}
                 </div>
-                <div className="text-muted-foreground text-xs">
+                <div className="text-muted-foreground text-xs font-myanmar py-0.5">
                   {word.meaningMy}
                 </div>
               </div>
 
               {/* Example sentence */}
               {word.exampleSentence && (
-                <div className="mt-3 p-2 bg-muted/50 bg-muted rounded-lg text-xs text-muted-foreground italic">
+                <div className="mt-3 p-2.5 bg-[var(--surface-subtle)] rounded-lg border border-border text-xs text-muted-foreground font-japanese">
                   {word.exampleSentence}
                 </div>
               )}
 
               {/* Quiz Selection Button */}
               {isTargetQuizOption && (
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="sm"
+                  fullWidth
                   onClick={() => handleQuizAnswer(word)}
                   disabled={quizSelectedWord !== null}
-                  className="mt-4 w-full py-2 px-3 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white transition"
+                  className="mt-4"
                 >
                   Select {word.kanji}
-                </button>
+                </Button>
               )}
-            </div>
+            </PaperCard>
           );
         })}
       </div>
@@ -510,17 +524,18 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
       {/* Play Contrast Button */}
       {!quizMode && (
         <div className="mt-5 flex justify-end">
-          <button
+          <Button
             type="button"
+            variant="primary"
+            size="md"
             disabled={isPlayingSeq}
             onClick={() => playContrastSequence(currentPair.words)}
-            className="px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground dark:hover:bg-muted font-medium text-sm flex items-center gap-2 transition disabled:opacity-50"
+            leftIcon={<Play className="w-4 h-4 fill-current" />}
           >
-            <Play className="w-4 h-4 fill-current" />
             {isPlayingSeq ? 'Playing Contrast...' : 'Play Auditory Contrast (Back-to-Back)'}
-          </button>
+          </Button>
         </div>
       )}
-    </div>
+    </PaperCard>
   );
 };

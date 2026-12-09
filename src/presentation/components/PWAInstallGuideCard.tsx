@@ -9,6 +9,10 @@ import {
   Apple,
   Laptop,
 } from 'lucide-react';
+import { Button } from './ui/Button';
+import { PaperCard } from './ui/PaperCard';
+import { SegmentedControl } from './ui/SegmentedControl';
+import { StatusBadge } from './ui/StatusBadge';
 
 export const LIVE_APP_URL = 'https://nihongo-n2-master-rewv.vercel.app';
 
@@ -62,128 +66,104 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 space-y-5 shadow-sm">
+    <PaperCard variant="default" padding="md" radius="2xl" className="space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
         <div>
-          <div className="flex items-center space-x-2">
-            <span className="p-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700">
-              <Smartphone className="w-4 h-4" />
-            </span>
-            <span className="text-xs font-mono font-bold text-indigo-700 uppercase">
+          <div className="flex items-center flex-wrap gap-2">
+            <StatusBadge tone="indigo" size="xs" icon={<Smartphone className="w-3.5 h-3.5" />} uppercase>
               PWA Install &amp; Share Hub
-            </span>
-            <span className="text-muted-foreground/40">•</span>
-            <span className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+            </StatusBadge>
+            <StatusBadge tone="emerald" size="xs">
               100% Offline Ready
-            </span>
+            </StatusBadge>
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight mt-1 font-myanmar">
+          <h2 className="text-lg sm:text-xl font-bold text-foreground tracking-tight mt-1.5 font-myanmar py-0.5">
             📲 ဖုန်းနှင့် ကွန်ပျူတာတွင် App သွင်းနည်း (PWA Setup Guide)
           </h2>
-          <p className="text-xs text-muted-foreground mt-0.5 font-myanmar">
+          <p className="text-xs text-muted-foreground mt-0.5 font-myanmar py-0.5">
             App Store သို့မဟုတ် Play Store သွားစရာမလိုဘဲ ဖုန်းနှင့် ကွန်ပျူတာပေါ်တွင် တိုက်ရိုက် Native App အဖြစ် သွင်းယူအသုံးပြုနိုင်ပါသည်။
           </p>
         </div>
 
         {/* Status Badge */}
         {isInstalled && (
-          <div className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shrink-0">
-            <CheckCircle className="w-4 h-4 text-emerald-600" />
-            <span>Installed as Standalone App</span>
-          </div>
+          <StatusBadge
+            tone="emerald"
+            size="md"
+            icon={<CheckCircle className="w-4 h-4" />}
+            className="shrink-0"
+          >
+            Installed as Standalone App
+          </StatusBadge>
         )}
       </div>
 
       {/* 1-Click Live App Link Copy Bar */}
-      <div className="bg-muted/50 border border-border rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <PaperCard variant="subtle" padding="sm" radius="xl" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1 min-w-0">
-          <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider font-semibold">
+          <div className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider font-semibold font-myanmar py-0.5">
             Official Live Production URL (တရားဝင် လင့်ခ်):
           </div>
-          <div className="font-mono text-xs sm:text-sm font-bold text-indigo-700 truncate select-all">
+          <div className="font-mono text-xs sm:text-sm font-bold text-[var(--tone-indigo-fg)] truncate select-all">
             {LIVE_APP_URL}
           </div>
         </div>
 
         <div className="flex items-center space-x-2 shrink-0">
-          {/* Copy Link Button */}
-          <button
+          <Button
+            type="button"
+            variant={copied ? 'tint-emerald' : 'secondary'}
+            size="sm"
             onClick={handleCopyLink}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition active:scale-95 flex items-center space-x-1.5 cursor-pointer shadow-xs ${
-              copied
-                ? 'bg-emerald-600 text-white'
-                : 'bg-card hover:bg-muted text-foreground border border-border'
-            }`}
+            leftIcon={copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             title="Copy Live App Link"
           >
-            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
-            <span className="font-myanmar text-[11px]">
+            <span className="font-myanmar py-0.5 text-[11px]">
               {copied ? '✓ Link Copied! (ကူးယူပြီးပါပြီ)' : 'Copy Live App Link'}
             </span>
-          </button>
+          </Button>
 
-          {/* Share Button */}
-          <button
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
             onClick={handleNativeShare}
-            className="p-2 rounded-xl bg-card hover:bg-muted text-foreground border border-border transition cursor-pointer shadow-xs"
             title="Share app with friends"
+            aria-label="Share app with friends"
+            className="px-2.5"
           >
             <Share2 className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
-      </div>
+      </PaperCard>
 
       {/* Platform Switcher Tabs */}
       <div className="space-y-3">
-        <div className="flex items-center space-x-1 bg-muted p-1 rounded-xl">
-          <button
-            onClick={() => setActivePlatform('android')}
-            className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-              activePlatform === 'android'
-                ? 'bg-card text-indigo-700 shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>Android (Chrome)</span>
-          </button>
-
-          <button
-            onClick={() => setActivePlatform('ios')}
-            className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-              activePlatform === 'ios'
-                ? 'bg-card text-indigo-700 shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Apple className="w-3.5 h-3.5" />
-            <span>iPhone / iPad (Safari)</span>
-          </button>
-
-          <button
-            onClick={() => setActivePlatform('desktop')}
-            className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
-              activePlatform === 'desktop'
-                ? 'bg-card text-indigo-700 shadow-xs'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Laptop className="w-3.5 h-3.5" />
-            <span>Windows / Mac (PC)</span>
-          </button>
-        </div>
+        <SegmentedControl
+          ariaLabel="Select platform for PWA installation guide"
+          variant="surface"
+          size="sm"
+          value={activePlatform}
+          onChange={setActivePlatform}
+          className="w-full"
+          options={[
+            { value: 'android', label: 'Android (Chrome)', icon: <Smartphone className="w-3.5 h-3.5" /> },
+            { value: 'ios', label: 'iPhone / iPad (Safari)', icon: <Apple className="w-3.5 h-3.5" /> },
+            { value: 'desktop', label: 'Windows / Mac (PC)', icon: <Laptop className="w-3.5 h-3.5" /> },
+          ]}
+        />
 
         {/* Step-by-Step Instructions in Burmese */}
-        <div className="bg-muted/50/70 border border-border rounded-xl p-4 sm:p-5">
+        <PaperCard variant="subtle" padding="md" radius="xl">
           {activePlatform === 'android' && (
-            <div className="space-y-3 animate-in fade-in duration-150">
-              <h3 className="text-xs font-bold text-foreground flex items-center space-x-1.5 font-myanmar">
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-foreground flex items-center space-x-1.5 font-myanmar py-0.5">
                 <span>🤖 Android ဖုန်းများတွင် သွင်းနည်း (Samsung, Xiaomi, Vivo, Oppo စသည်)</span>
               </h3>
               <ol className="space-y-2.5 text-xs text-foreground font-myanmar leading-relaxed">
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၁
                   </span>
                   <span>
@@ -191,7 +171,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၂
                   </span>
                   <span>
@@ -199,7 +179,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၃
                   </span>
                   <span>
@@ -207,7 +187,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၄
                   </span>
                   <span>
@@ -219,13 +199,13 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
           )}
 
           {activePlatform === 'ios' && (
-            <div className="space-y-3 animate-in fade-in duration-150">
-              <h3 className="text-xs font-bold text-foreground flex items-center space-x-1.5 font-myanmar">
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-foreground flex items-center space-x-1.5 font-myanmar py-0.5">
                 <span>🍏 iPhone &amp; iPad များတွင် သွင်းနည်း (iOS Safari)</span>
               </h3>
               <ol className="space-y-2.5 text-xs text-foreground font-myanmar leading-relaxed">
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၁
                   </span>
                   <span>
@@ -233,7 +213,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၂
                   </span>
                   <span>
@@ -241,7 +221,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၃
                   </span>
                   <span>
@@ -249,7 +229,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၄
                   </span>
                   <span>
@@ -261,13 +241,13 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
           )}
 
           {activePlatform === 'desktop' && (
-            <div className="space-y-3 animate-in fade-in duration-150">
-              <h3 className="text-xs font-bold text-foreground flex items-center space-x-1.5 font-myanmar">
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-foreground flex items-center space-x-1.5 font-myanmar py-0.5">
                 <span>💻 Windows PC &amp; Mac ကွန်ပျူတာများတွင် သွင်းနည်း (Edge / Chrome)</span>
               </h3>
               <ol className="space-y-2.5 text-xs text-foreground font-myanmar leading-relaxed">
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၁
                   </span>
                   <span>
@@ -275,7 +255,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၂
                   </span>
                   <span>
@@ -283,7 +263,7 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
                   </span>
                 </li>
                 <li className="flex items-start space-x-2">
-                  <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
                     ၃
                   </span>
                   <span>
@@ -293,21 +273,23 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
               </ol>
             </div>
           )}
-        </div>
+        </PaperCard>
 
         {/* Direct Install prompt button if available */}
         {deferredPrompt && !isInstalled && onInstall && (
           <div className="pt-1 flex justify-end">
-            <button
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
               onClick={onInstall}
-              className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-xs active:scale-95 flex items-center space-x-2 cursor-pointer"
+              leftIcon={<Download className="w-4 h-4" />}
             >
-              <Download className="w-4 h-4" />
-              <span className="font-myanmar">📲 ဤစက်ထဲသို့ App ချက်ချင်း ထည့်သွင်းမည် (Install App)</span>
-            </button>
+              <span className="font-myanmar py-0.5">📲 ဤစက်ထဲသို့ App ချက်ချင်း ထည့်သွင်းမည် (Install App)</span>
+            </Button>
           </div>
         )}
       </div>
-    </div>
+    </PaperCard>
   );
 };

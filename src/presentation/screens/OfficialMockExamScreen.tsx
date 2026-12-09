@@ -32,6 +32,7 @@ import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { Button } from '../components/ui/Button';
 import { ModalShell } from '../components/ui/ModalShell';
 import { PaperCard } from '../components/ui/PaperCard';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
 
 // Safe rendering helper for question prompts that might contain <u> or newlines
@@ -646,16 +647,16 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                                 key={cIdx}
                                 type="button"
                                 onClick={() => handleSelectChoice(choice)}
-                                className={`w-full text-left p-3.5 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
+                                className={`w-full text-left p-3.5 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                   isSelected
-                                    ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
-                                    : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
+                                    ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                    : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                                 }`}
                               >
                                 <span
                                   className={`w-6 h-6 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                                     isSelected
-                                      ? 'bg-indigo-600 text-white'
+                                      ? 'bg-primary text-primary-foreground'
                                       : 'bg-[var(--surface-subtle)] text-muted-foreground border border-border'
                                   }`}
                                 >
@@ -699,34 +700,32 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         </div>
 
                         {/* Speed Pills */}
-                        <div className="flex items-center space-x-1 bg-[var(--surface-subtle)] p-1 rounded-xl border border-border">
-                          {([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => (
-                            <button
-                              key={spd}
-                              type="button"
-                              onClick={() => handleChangeAudioSpeed(spd)}
-                              className={`px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold transition cursor-pointer ${
-                                audioSpeed === spd
-                                  ? 'bg-indigo-600 text-white'
-                                  : 'text-muted-foreground hover:text-foreground'
-                              }`}
-                            >
-                              {spd}x
-                            </button>
-                          ))}
-                        </div>
+                        <SegmentedControl
+                          variant="primary"
+                          size="sm"
+                          ariaLabel="Choukai playback speed"
+                          value={String(audioSpeed)}
+                          onChange={(val) => handleChangeAudioSpeed(Number(val) as ChoukaiSpeed)}
+                          className="font-mono"
+                          options={([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => ({
+                            value: String(spd),
+                            label: `${spd}x`,
+                          }))}
+                        />
                       </div>
 
                       {/* Waveform & Play Controller */}
                       <div className="flex items-center space-x-4 bg-[var(--surface-subtle)] p-3.5 rounded-xl border border-border">
-                        <button
-                          type="button"
+                        <Button
+                          variant="primary"
+                          size="md"
                           onClick={handleToggleAudio}
-                          className="w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 shadow-sm cursor-pointer transition active:scale-95"
                           title={isAudioPlaying ? 'Pause Audio' : 'Play Scenario Dialogue'}
+                          aria-label={isAudioPlaying ? 'Pause Audio' : 'Play Scenario Dialogue'}
+                          className="w-11 h-11 px-0 shrink-0"
                         >
                           {isAudioPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
-                        </button>
+                        </Button>
 
                         {/* Animated Waveform Bars */}
                         <div className="flex-1 flex items-center justify-center space-x-1 h-8">
@@ -738,7 +737,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               <div
                                 key={wIdx}
                                 className={`w-1 rounded-full transition-all duration-75 ${
-                                  isAudioPlaying ? 'bg-indigo-600' : 'bg-stone-300 dark:bg-stone-700'
+                                  isAudioPlaying ? 'bg-primary' : 'bg-border'
                                 }`}
                                 style={{ height: `${barHeight}%` }}
                               />
@@ -768,10 +767,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               key={cIdx}
                               type="button"
                               onClick={() => handleSelectChoice(choice)}
-                              className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
+                              className={`w-full text-left p-4 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                 isSelected
-                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
-                                  : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
+                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                  : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                               }`}
                             >
                               <span
@@ -835,10 +834,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           key={cIdx}
                           type="button"
                           onClick={() => handleSelectChoice(choice)}
-                          className={`w-full text-left p-4 rounded-xl border transition flex items-start space-x-3 cursor-pointer ${
+                          className={`w-full text-left p-4 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             isSelected
-                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
-                              : 'bg-card border-border hover:bg-[var(--surface-subtle)] text-foreground'
+                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                              : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                           }`}
                         >
                           <span
@@ -1132,7 +1131,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         />
                         <div
                           className={`h-full rounded-full ${
-                            passedSec ? 'bg-emerald-600' : 'bg-rose-600'
+                            passedSec ? 'bg-success' : 'bg-destructive'
                           }`}
                           style={{ width: `${(sec.scaled / 60) * 100}%` }}
                         />

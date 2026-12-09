@@ -565,10 +565,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => handleSelectChoice(currentQ.id, choice)}
-                    className={`group relative flex items-center justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`group relative flex items-center justify-between p-4 rounded-2xl border border-b-[3px] text-left transition-all cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isSelected
-                        ? 'bg-[var(--tone-indigo-bg)] border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm text-foreground'
-                        : 'bg-[var(--surface-subtle)] hover:bg-card border-border hover:border-foreground/30 text-foreground shadow-xs'
+                        ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 ring-2 ring-indigo-500/20 shadow-sm text-foreground'
+                        : 'bg-[var(--surface-subtle)] hover:bg-card border-border border-b-[var(--border-strong)] text-foreground shadow-xs'
                     }`}
                   >
                     <div className="flex items-center space-x-3.5">

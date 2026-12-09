@@ -26,6 +26,7 @@ const LEVEL_CONFIGS: Record<
     totalVocab: number;
     tone: Exclude<StatusTone, 'neutral'>;
     titleInk: string;
+    sealGlyph: string;
   }
 > = {
   N5: {
@@ -33,24 +34,28 @@ const LEVEL_CONFIGS: Record<
     totalVocab: 900,
     tone: 'emerald',
     titleInk: 'text-[var(--tone-emerald-fg)]',
+    sealGlyph: '始',
   },
   N4: {
     totalLessons: 36,
     totalVocab: 1080,
     tone: 'sky',
     titleInk: 'text-[var(--tone-sky-fg)]',
+    sealGlyph: '進',
   },
   N3: {
     totalLessons: 48,
     totalVocab: 1440,
     tone: 'amber',
     titleInk: 'text-[var(--tone-amber-fg)]',
+    sealGlyph: '磨',
   },
   N2: {
     totalLessons: 60,
     totalVocab: 1800,
     tone: 'rose',
     titleInk: 'text-[var(--tone-rose-fg)]',
+    sealGlyph: '極',
   },
 };
 
@@ -141,11 +146,23 @@ export const LevelMasteryWidget: React.FC<LevelMasteryWidgetProps> = ({ stats, o
               className="flex flex-col justify-between group"
             >
               <div>
-                {/* Level Title & Badge */}
+                {/* Level Title & Hanko Stamp */}
                 <div className="flex items-center justify-between mb-3.5 gap-2">
-                  <span className={`text-xl font-black font-mono tracking-tight ${cfg.titleInk}`}>
-                    {`JLPT ${lvl}`}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className={`hanko-stamp w-7 h-7 text-xs ${
+                        lessonPercent === 100
+                          ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] -rotate-3'
+                          : `bg-[var(--tone-${cfg.tone}-bg)] border-[var(--tone-${cfg.tone}-border)] text-[var(--tone-${cfg.tone}-fg)]`
+                      }`}
+                    >
+                      {lessonPercent === 100 ? '済' : cfg.sealGlyph}
+                    </span>
+                    <span className={`text-xl font-black font-mono tracking-tight ${cfg.titleInk}`}>
+                      {`JLPT ${lvl}`}
+                    </span>
+                  </div>
                   <StatusBadge tone={cfg.tone} size="xs" className="font-mono">
                     {`${cur.completedLessons}/${cfg.totalLessons} Lessons`}
                   </StatusBadge>

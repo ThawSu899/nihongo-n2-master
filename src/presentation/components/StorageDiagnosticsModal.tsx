@@ -13,12 +13,16 @@ import {
   ShieldAlert,
   Sparkles,
   BookOpen,
-  X,
   Activity,
   Archive,
   UserCheck,
   Zap,
 } from 'lucide-react';
+import { Button } from './ui/Button';
+import { ModalShell } from './ui/ModalShell';
+import { ProgressBar } from './ui/ProgressBar';
+import { SegmentedControl } from './ui/SegmentedControl';
+import { StatusBadge } from './ui/StatusBadge';
 import {
   OfflineSyncManager,
   OfflineStorageDiagnostics,
@@ -274,52 +278,45 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-background/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
-        {/* Subtle decorative top bar */}
-        <div className="h-1 bg-gradient-to-r from-emerald-500 via-indigo-500 to-amber-500" />
-
-        {/* Modal Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-border bg-muted/50">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-emerald-600 shadow-2xs">
-              <Database className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h2 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
-                  PWA Offline Storage &amp; Sync Diagnostics
-                </h2>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono font-medium">
-                  IndexedDB Dexie v{diag?.dbStatus.version || 2}
-                </span>
-              </div>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Real-time inspection of local storage quota, cached lesson packs, SRS database, and sync queues.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={loadDiagnostics}
-              disabled={loading || !!actionLoading}
-              title="Refresh Diagnostics"
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition active:scale-95 cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-indigo-600' : ''}`} />
-            </button>
-            <button
-              onClick={onClose}
-              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition active:scale-95 cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      size="lg"
+      icon={<Database className="w-5 h-5 text-[var(--tone-emerald-fg)]" />}
+      title={
+        <span className="flex items-center gap-2 flex-wrap">
+          <span>PWA Offline Storage &amp; Sync Diagnostics</span>
+          <StatusBadge tone="emerald" size="xs" className="font-mono">
+            IndexedDB Dexie v{diag?.dbStatus.version || 2}
+          </StatusBadge>
+        </span>
+      }
+      subtitle="Real-time inspection of local storage quota, cached lesson packs, SRS database, and sync queues."
+      headerExtra={
+        <Button
+          type="button"
+          variant="ghost"
+          size="xs"
+          onClick={loadDiagnostics}
+          disabled={loading || !!actionLoading}
+          title="Refresh Diagnostics"
+          aria-label="Refresh Diagnostics"
+        >
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-primary' : ''}`} />
+        </Button>
+      }
+      bodyClassName="space-y-4 max-h-[75vh] overflow-y-auto"
+      footer={
+        <div className="flex items-center justify-between w-full text-xs text-muted-foreground">
+          <span className="text-[11px] text-muted-foreground">
+            Last Checked: {diag ? new Date(diag.timestamp).toLocaleTimeString() : 'Just now'}
+          </span>
+          <Button type="button" variant="secondary" size="sm" onClick={onClose}>
+            Done
+          </Button>
         </div>
-
-        {/* Body Content */}
-        <div className="p-4 sm:p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+      }
+    >
           {/* Notification banner */}
           {notification && (
             <div
@@ -365,14 +362,11 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                 )}
               </div>
               {syncProgress.total > 0 && (
-                <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-indigo-600 transition-all duration-200"
-                    style={{
-                      width: `${Math.round((syncProgress.current / syncProgress.total) * 100)}%`,
-                    }}
-                  />
-                </div>
+                <ProgressBar
+                  value={Math.round((syncProgress.current / syncProgress.total) * 100)}
+                  tone="indigo"
+                  size="xs"
+                />
               )}
             </div>
           )}
@@ -404,12 +398,12 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                     / {diag?.storage.quotaFormatted || 'Unknown'}
                   </span>
                 </div>
-                <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
-                  <div
-                    className="h-full bg-indigo-600"
-                    style={{ width: `${Math.max(2, Math.min(100, diag?.storage.usagePercentage || 0))}%` }}
-                  />
-                </div>
+                <ProgressBar
+                  value={Math.max(2, Math.min(100, diag?.storage.usagePercentage || 0))}
+                  tone="indigo"
+                  size="xs"
+                  className="mt-1.5"
+                />
                 <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-1">
                   <span>{diag?.storage.usagePercentage || 0}% used</span>
                   {!diag?.storage.isPersisted && diag?.storage.persistenceSupported && (
@@ -452,12 +446,12 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                     / {diag?.cacheAndSync.totalPublishedPacks ?? 0} published
                   </span>
                 </div>
-                <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden mt-1.5">
-                  <div
-                    className="h-full bg-indigo-600"
-                    style={{ width: `${diag?.cacheAndSync.syncPercentage || 0}%` }}
-                  />
-                </div>
+                <ProgressBar
+                  value={diag?.cacheAndSync.syncPercentage || 0}
+                  tone="indigo"
+                  size="xs"
+                  className="mt-1.5"
+                />
                 <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-1">
                   <span>
                     {diag?.cacheAndSync.syncStatus === 'synced'
@@ -742,70 +736,38 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   </p>
                 </div>
 
-                <button
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
                   onClick={handleExportAnki}
                   disabled={!!actionLoading}
-                  className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition active:scale-95 shadow-sm disabled:opacity-50 shrink-0 cursor-pointer"
+                  leftIcon={<Download className="w-3.5 h-3.5" />}
+                  className="shrink-0"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{actionLoading === 'anki' ? 'Exporting...' : 'Download Anki TSV'}</span>
-                </button>
+                  {actionLoading === 'anki' ? 'Exporting...' : 'Download Anki TSV'}
+                </Button>
               </div>
 
               {/* Scope filter pills */}
-              <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+              <div className="flex items-center gap-2 flex-wrap pt-0.5">
                 <span className="text-[10px] text-muted-foreground font-mono uppercase">Scope:</span>
-                <button
-                  type="button"
-                  onClick={() => setAnkiScope('all')}
-                  className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
-                    ankiScope === 'all'
-                      ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                      : 'bg-card hover:bg-muted text-muted-foreground border border-border'
-                  }`}
-                >
-                  All Cards ({diag?.tables.srsCards ?? 0})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAnkiScope('mined')}
-                  className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
-                    ankiScope === 'mined'
-                      ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                      : 'bg-card hover:bg-muted text-muted-foreground border border-border'
-                  }`}
-                >
-                  Mined Cards Only
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAnkiScope('leeches')}
-                  className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
-                    ankiScope === 'leeches'
-                      ? 'bg-amber-600 text-white font-semibold shadow-xs'
-                      : 'bg-card hover:bg-muted text-muted-foreground border border-border'
-                  }`}
-                >
-                  Quarantined Leeches Only
-                </button>
+                <SegmentedControl
+                  ariaLabel="Anki export scope"
+                  variant="primary"
+                  size="sm"
+                  value={ankiScope}
+                  onChange={(val) => setAnkiScope(val)}
+                  options={[
+                    { value: 'all', label: `All Cards (${diag?.tables.srsCards ?? 0})` },
+                    { value: 'mined', label: 'Mined Cards Only' },
+                    { value: 'leeches', label: 'Quarantined Leeches Only' },
+                  ]}
+                  className="font-mono"
+                />
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Modal Footer */}
-        <div className="p-4 border-t border-border bg-muted/50 flex items-center justify-between text-xs text-muted-foreground">
-          <span className="text-[11px] text-muted-foreground">
-            Last Checked: {diag ? new Date(diag.timestamp).toLocaleTimeString() : 'Just now'}
-          </span>
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 bg-muted hover:bg-muted text-foreground border border-border rounded-lg text-xs font-medium transition cursor-pointer active:scale-95"
-          >
-            Done
-          </button>
-        </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };
