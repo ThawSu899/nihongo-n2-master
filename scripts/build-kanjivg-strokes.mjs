@@ -15,9 +15,20 @@ import zlib from 'node:zlib';
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const PACKS_DIR = path.join(ROOT_DIR, 'content', 'packs');
 const CATALOG_PATH = path.join(ROOT_DIR, 'src', 'domain', 'dictionary', 'kanji-catalog.ts');
+const GAP_CATALOG_PATH = path.join(ROOT_DIR, 'src', 'domain', 'dictionary', 'kanji-gap-catalog.ts');
 const OUT_PATH = path.join(ROOT_DIR, 'src', 'presentation', 'data', 'kanjivg-strokes.json');
 const DEFAULT_KANJIVG_URL =
   'https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714.xml.gz';
+
+function collectCatalogKeys(filePath, exportMarker, deckKanji) {
+  if (!fs.existsSync(filePath)) return;
+  const src = fs.readFileSync(filePath, 'utf8');
+  const start = src.indexOf(exportMarker);
+  const slice = start !== -1 ? src.slice(start) : src;
+  for (const match of slice.matchAll(/^\s{2}(?:['"]?([^\s'":{}])['"]?):\s*\{/gm)) {
+    deckKanji.add(match[1]);
+  }
+}
 
 function collectDeckKanji() {
   const deckKanji = new Set();
@@ -34,14 +45,8 @@ function collectDeckKanji() {
     }
   }
 
-  if (fs.existsSync(CATALOG_PATH)) {
-    const catalogSrc = fs.readFileSync(CATALOG_PATH, 'utf8');
-    const catalogStart = catalogSrc.indexOf('export const CURATED_KANJI_CATALOG');
-    const catalogSlice = catalogStart !== -1 ? catalogSrc.slice(catalogStart) : catalogSrc;
-    for (const match of catalogSlice.matchAll(/^\s{2}(?:['"]?([^\s'":{}])['"]?):\s*\{/gm)) {
-      deckKanji.add(match[1]);
-    }
-  }
+  collectCatalogKeys(CATALOG_PATH, 'export const CURATED_KANJI_CATALOG', deckKanji);
+  collectCatalogKeys(GAP_CATALOG_PATH, 'export const KANJI_GAP_CATALOG', deckKanji);
 
   return deckKanji;
 }

@@ -4,6 +4,8 @@
  * and contextual example compounds for JLPT N2-N5 learners.
  */
 
+import { KANJI_GAP_CATALOG } from './kanji-gap-catalog';
+
 export interface KanjiRadicalComponent {
   char: string;
   name: string;
@@ -39,6 +41,7 @@ export interface KanjiDetail {
 // -------------------------------------------------------------------------------------
 
 export const CURATED_KANJI_CATALOG: Record<string, KanjiDetail> = {
+  ...KANJI_GAP_CATALOG,
 契: {
     char: '契',
     level: 'N2',

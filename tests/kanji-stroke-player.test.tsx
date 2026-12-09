@@ -12,7 +12,8 @@ import {
   loadKanjiStrokes,
 } from '../src/presentation/utils/kanji-stroke-loader';
 import { extractKanjiForLevel, KanjiCardItem } from '../src/domain/curriculum/kanji-extractor';
-import { getOrDecomposeKanji } from '../src/domain/dictionary/kanji-catalog';
+import { CURATED_KANJI_CATALOG, getOrDecomposeKanji } from '../src/domain/dictionary/kanji-catalog';
+import { KANJI_GAP_CATALOG } from '../src/domain/dictionary/kanji-gap-catalog';
 
 const SAMPLE_STROKES = [
   'M27.5,19.2c3.2,3.1,6.5,8.4,7.4,10.9',
@@ -187,6 +188,44 @@ describe('Kanji Study View & Offline KanjiVG Stroke Player', () => {
       expect(html).toContain('data-testid="kanji-stroke-player"');
       expect(html).toContain('leading-[1.68]');
       expect(html).toContain('font-myanmar');
+    });
+  });
+
+  describe('4. Gap Kanji Catalog & Burmese QA Gates', () => {
+    it('spreads 600 gap Kanji into CURATED_KANJI_CATALOG while preserving existing entries', () => {
+      const gapEntries = Object.values(KANJI_GAP_CATALOG);
+      expect(gapEntries.length).toBe(600);
+      expect(Object.keys(CURATED_KANJI_CATALOG).length).toBeGreaterThanOrEqual(1148);
+      // Existing entry remains untouched
+      expect(CURATED_KANJI_CATALOG['契']?.meaningEn).toContain('Pledge');
+      // New gap entry is present
+      expect(CURATED_KANJI_CATALOG['自']?.char).toBe('自');
+    });
+
+    it('passes Burmese Unicode, Zawgyi, leakage, length, and uniqueness checks across all 600 gap Kanji', () => {
+      const entries = Object.values(KANJI_GAP_CATALOG);
+      const seenMeanings = new Set<string>();
+
+      for (const entry of entries) {
+        const my = (entry.meaningMy || '').trim();
+        expect(my).toMatch(/[\u1000-\u109F]/);
+        expect(my).not.toMatch(/[\u1060-\u1097]/);
+        expect(my).not.toMatch(/[A-Za-z]{2,}/);
+        expect(my).not.toMatch(/[\u3040-\u30FF\u4E00-\u9FAF]/);
+        expect(my.length).toBeLessThanOrEqual(60);
+        expect(seenMeanings.has(my)).toBe(false);
+        seenMeanings.add(my);
+
+        expect(entry.examples.length).toBeGreaterThanOrEqual(2);
+        for (const ex of entry.examples) {
+          const exMy = (ex.meaningMy || '').trim();
+          expect(exMy).toMatch(/[\u1000-\u109F]/);
+          expect(exMy).not.toMatch(/[\u1060-\u1097]/);
+          expect(exMy).not.toMatch(/[A-Za-z]{2,}/);
+          expect(exMy).not.toMatch(/[\u3040-\u30FF\u4E00-\u9FAF]/);
+          expect(exMy.length).toBeLessThanOrEqual(60);
+        }
+      }
     });
   });
 });
