@@ -27,7 +27,47 @@ import {
 } from '../../services/audio-resiliency';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
+import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusBadge } from './ui/StatusBadge';
+import kaiwaSupplementJson from '../../../content/supplements/kaiwa-scenarios.json';
+
+export interface KaiwaSpokenExpression {
+  phraseJa: string;
+  nuanceMy: string;
+}
+
+export interface KaiwaScenarioItem {
+  id: string;
+  level: 'N4' | 'N3' | 'N2';
+  category: string;
+  titleJa: string;
+  titleEn: string;
+  titleMy: string;
+  turnsCount: number;
+  situationEn: string;
+  situationMy: string;
+  turns: Array<{
+    turnIndex: number;
+    speaker: string;
+    speakerRoleEn: string;
+    speakerRoleMy: string;
+    ja: string;
+    kana: string;
+    romaji: string;
+    en: string;
+    my: string;
+    pitchAccent?: 'heiban' | 'atamadaka' | 'nakadaka' | 'odaka';
+  }>;
+  spokenExpressions?: KaiwaSpokenExpression[];
+  shadowingTipEn: string;
+  shadowingTipMy: string;
+}
+
+export type ShadowingLevelTab = 'lesson' | 'N4' | 'N3' | 'N2';
+
+export const KAIWA_SUPPLEMENT_SCENARIOS: KaiwaScenarioItem[] = (
+  (kaiwaSupplementJson as { scenarios?: KaiwaScenarioItem[] }).scenarios ?? []
+);
 
 export interface ShadowingPracticeScreenProps {
   pack: LessonPack;
@@ -69,6 +109,8 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   const currentDelay = shadowingTurnDelay ?? localTurnDelay;
 
   // Visual Toggles & Audio Resiliency diagnostics
+  const [kaiwaLevelTab, setKaiwaLevelTab] = useState<ShadowingLevelTab>('lesson');
+  const [selectedKaiwaId, setSelectedKaiwaId] = useState<string>('');
   const [showPitchContour, setShowPitchContour] = useState<boolean>(true);
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
   const [showWaveformComparator] = useState<boolean>(true);
@@ -106,8 +148,19 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
     };
   }, []);
 
-  // Extract turns or parse fallback from transcript
-  const turns: (DialogueTurn & {
+  const filteredKaiwaScenarios =
+    kaiwaLevelTab === 'lesson'
+      ? []
+      : KAIWA_SUPPLEMENT_SCENARIOS.filter((s) => s.level === kaiwaLevelTab);
+
+  const activeKaiwaScenario =
+    kaiwaLevelTab === 'lesson'
+      ? null
+      : filteredKaiwaScenarios.find((s) => s.id === selectedKaiwaId) ||
+        filteredKaiwaScenarios[0] ||
+        null;
+
+  const lessonTurns: (DialogueTurn & {
     ja?: string;
     kana?: string;
     en?: string;
@@ -137,6 +190,52 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
           myanmar: 'နားထောင်လေ့ကျင့်ခန်း စကားပြော',
           audio: pack.listening.audio,
         }));
+
+  // Use lesson pack turns by default so Stage 10 lesson progression stays intact,
+  // or switch cleanly to the selected N4-N2 Kaiwa supplement dialogue.
+  const turns: (DialogueTurn & {
+    ja?: string;
+    kana?: string;
+    en?: string;
+    my?: string;
+    myanmar?: string;
+    translationMy?: string;
+    english?: string;
+    audio?: any;
+    pitchAccent?: any;
+    dropMora?: number;
+    dropIndex?: number;
+  })[] = activeKaiwaScenario
+    ? activeKaiwaScenario.turns.map((t) => ({
+        speaker: t.speaker,
+        text: t.ja,
+        ja: t.ja,
+        kana: t.kana,
+        en: t.en,
+        my: t.my,
+        myanmar: t.my,
+        pitchAccent: t.pitchAccent,
+        audio: { kind: 'tts', lang: 'ja-JP' },
+      }))
+    : lessonTurns;
+
+  const handleSelectKaiwaLevel = (nextLevel: ShadowingLevelTab) => {
+    stopShadowingLoop?.();
+    stop();
+    setKaiwaLevelTab(nextLevel);
+    if (nextLevel !== 'lesson') {
+      const firstScenario = KAIWA_SUPPLEMENT_SCENARIOS.find((s) => s.level === nextLevel);
+      setSelectedKaiwaId(firstScenario?.id || '');
+    } else {
+      setSelectedKaiwaId('');
+    }
+  };
+
+  const handleSelectKaiwaScenario = (scenarioId: string) => {
+    stopShadowingLoop?.();
+    stop();
+    setSelectedKaiwaId(scenarioId);
+  };
 
   const handleToggleLoop = () => {
     if (isShadowingLoop) {
@@ -309,13 +408,107 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
         <StatusBadge tone="rose" size="xs" icon={<Mic className="w-3 h-3" />}>
           အဆင့် ၁၀ • လိုက်ဆိုလေ့ကျင့်ခြင်း (Shadowing)
         </StatusBadge>
-        <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar leading-relaxed py-0.5">
+        <h2 className="text-xl sm:text-2xl font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
           နားထောင်ပါ၊ လိုက်ဆိုပါ၊ ကိုယ်တိုင်အကဲဖြတ်ပါ
         </h2>
-        <p className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed py-0.5">
+        <p className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-[1.68] py-0.5">
           ဂျပန်အသံထွက်ကို နားထောင်ပြီး ချက်ချင်းလိုက်ဆိုပါ။ မိမိအသံကို အသံဖမ်းယူပြီး လှိုင်းပုံစံနှင့် အသံအတက်အကျ (Pitch Accent) ကို စစ်ဆေးနိုင်ပါသည်။
         </p>
       </div>
+
+      {/* Kaiwa Level Tabs & Situational Dialogue Library */}
+      {KAIWA_SUPPLEMENT_SCENARIOS.length > 0 && (
+        <PaperCard variant="subtle" padding="sm" radius="2xl" className="space-y-3" data-testid="kaiwa-supplement-panel">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="text-xs font-mono font-semibold text-foreground">
+              会話練習 · Situational Kaiwa Library
+            </span>
+            <SegmentedControl<ShadowingLevelTab>
+              ariaLabel="Shadowing dialogue level filter"
+              size="sm"
+              variant="primary"
+              value={kaiwaLevelTab}
+              onChange={handleSelectKaiwaLevel}
+              options={[
+                { value: 'lesson', label: `Lesson (${pack.level})` },
+                {
+                  value: 'N4',
+                  label: 'N4 Daily/Work',
+                  badge: KAIWA_SUPPLEMENT_SCENARIOS.filter((s) => s.level === 'N4').length,
+                },
+                {
+                  value: 'N3',
+                  label: 'N3 Spoken',
+                  badge: KAIWA_SUPPLEMENT_SCENARIOS.filter((s) => s.level === 'N3').length,
+                },
+                {
+                  value: 'N2',
+                  label: 'N2 Business',
+                  badge: KAIWA_SUPPLEMENT_SCENARIOS.filter((s) => s.level === 'N2').length,
+                },
+              ]}
+            />
+          </div>
+
+          {activeKaiwaScenario && (
+            <div className="space-y-2.5 pt-2 border-t border-border">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {filteredKaiwaScenarios.map((scenario) => {
+                  const isActive = scenario.id === activeKaiwaScenario.id;
+                  return (
+                    <button
+                      key={scenario.id}
+                      type="button"
+                      onClick={() => handleSelectKaiwaScenario(scenario.id)}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs border transition cursor-pointer font-japanese ${
+                        isActive
+                          ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-semibold'
+                          : 'bg-card border-border text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {scenario.titleJa}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="p-3 rounded-xl bg-card border border-border space-y-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
+                    {activeKaiwaScenario.titleMy}
+                  </span>
+                  <StatusBadge tone="indigo" size="xs" className="font-mono">
+                    {`${activeKaiwaScenario.level} · ${activeKaiwaScenario.category}`}
+                  </StatusBadge>
+                </div>
+                <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                  {activeKaiwaScenario.situationMy}
+                </p>
+                {activeKaiwaScenario.spokenExpressions && activeKaiwaScenario.spokenExpressions.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {activeKaiwaScenario.spokenExpressions.map((expr, idx) => (
+                      <div
+                        key={idx}
+                        className="px-2.5 py-1.5 rounded-xl bg-[var(--surface-subtle)] border border-border text-xs space-y-0.5"
+                      >
+                        <span className="font-japanese font-semibold text-[var(--tone-indigo-fg)] block">
+                          {expr.phraseJa}
+                        </span>
+                        <span className="font-myanmar leading-[1.68] text-muted-foreground block py-0.5">
+                          {expr.nuanceMy}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="text-[11px] text-[var(--tone-emerald-fg)] font-myanmar leading-[1.68] py-0.5">
+                  💡 {activeKaiwaScenario.shadowingTipMy}
+                </p>
+              </div>
+            </div>
+          )}
+        </PaperCard>
+      )}
 
       {/* Continuous Shadowing Loop & Audio Studio Control Bar */}
       <PaperCard variant="subtle" padding="md" radius="2xl" className="space-y-3">
@@ -685,7 +878,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
               )}
 
               {/* Translation: Burmese prioritized, fallback to English */}
-              <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-relaxed py-0.5">
+              <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                 {displayTranslation}
               </div>
             </PaperCard>
