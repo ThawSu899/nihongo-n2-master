@@ -22,6 +22,22 @@ export type JLPTLevel = z.infer<typeof JLPTLevelSchema>;
 export const ExplanationLanguageSchema = z.enum(['my', 'en']);
 export type ExplanationLanguage = z.infer<typeof ExplanationLanguageSchema>;
 
+export const FREEMODEL_ENDPOINT = 'https://freemodel.in/v1';
+export const ALLOWED_FREEMODEL_ENDPOINTS = [FREEMODEL_ENDPOINT] as const;
+
+export const AITutorProviderSchema = z.enum(['gemini', 'freemodel']);
+export type AITutorProvider = z.infer<typeof AITutorProviderSchema>;
+
+export function normalizeFreeModelEndpoint(rawEndpoint?: string): string | null {
+  if (!rawEndpoint || !rawEndpoint.trim()) {
+    return FREEMODEL_ENDPOINT;
+  }
+  const normalized = rawEndpoint.trim().replace(/\/+$/, '');
+  return (ALLOWED_FREEMODEL_ENDPOINTS as readonly string[]).includes(normalized)
+    ? normalized
+    : null;
+}
+
 export const ConversationMessageSchema = z.object({
   role: z.enum(['user', 'model']),
   content: z.string().min(1).max(2000),
@@ -134,6 +150,10 @@ export const AITutorRequestSchema = z.object({
   ),
   lessonContext: CompactLessonContextSchema.optional(),
   learnerContext: CompactLearnerContextSchema.optional(),
+  provider: AITutorProviderSchema.optional().default('gemini'),
+  customEndpoint: z.string().max(200).optional(),
+  customApiKey: z.string().max(512).optional(),
+  customModel: z.string().max(120).optional(),
 });
 export interface AITutorRequest {
   mode: TutorMode;
@@ -144,6 +164,10 @@ export interface AITutorRequest {
   conversationHistory?: ConversationMessage[];
   lessonContext?: CompactLessonContext;
   learnerContext?: CompactLearnerContext;
+  provider?: AITutorProvider;
+  customEndpoint?: string;
+  customApiKey?: string;
+  customModel?: string;
 }
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
@@ -1031,6 +1055,27 @@ export async function handleAITutorRequest(
     }
   }
 
+  // Optional FreeModel model listing action (user-supplied key only; never stored)
+  if (req.body?.action === 'list_models' && req.body?.provider === 'freemodel') {
+    const headerKey =
+      typeof req.headers?.['x-freemodel-api-key'] === 'string'
+        ? req.headers['x-freemodel-api-key']
+        : undefined;
+    const listRes = await listFreeModelModels({
+      endpoint: req.body?.customEndpoint,
+      apiKey: headerKey || req.body?.customApiKey,
+    });
+    if (!listRes.success) {
+      res.status(listRes.statusCode || 400).json({
+        success: false,
+        error: listRes.error || 'Failed to load FreeModel models.',
+      });
+      return;
+    }
+    res.status(200).json({ success: true, models: listRes.models || [] });
+    return;
+  }
+
   // 4. Payload validation via Zod
   const parseResult = AITutorRequestSchema.safeParse(req.body);
   if (!parseResult.success) {
@@ -1045,6 +1090,43 @@ export async function handleAITutorRequest(
     return;
   }
 
+  const isFreeModel = parseResult.data.provider === 'freemodel';
+  let freeModelEndpoint = FREEMODEL_ENDPOINT;
+  let freeModelApiKey = '';
+  let freeModelName = '';
+
+  if (isFreeModel) {
+    const validatedEndpoint = normalizeFreeModelEndpoint(parseResult.data.customEndpoint);
+    if (!validatedEndpoint) {
+      res.status(400).json({
+        success: false,
+        error: `Unsupported endpoint. Only ${FREEMODEL_ENDPOINT} is permitted.`,
+      });
+      return;
+    }
+    const headerKey =
+      typeof req.headers?.['x-freemodel-api-key'] === 'string'
+        ? req.headers['x-freemodel-api-key']
+        : '';
+    freeModelApiKey = (headerKey || parseResult.data.customApiKey || '').trim();
+    if (!freeModelApiKey) {
+      res.status(400).json({
+        success: false,
+        error: 'FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (FreeModel API key is required).',
+      });
+      return;
+    }
+    freeModelName = (parseResult.data.customModel || '').trim();
+    if (!freeModelName) {
+      res.status(400).json({
+        success: false,
+        error: 'FreeModel Model ID ကို ရွေးချယ် သို့မဟုတ် ရိုက်ထည့်ပေးပါ (FreeModel model ID is required).',
+      });
+      return;
+    }
+    freeModelEndpoint = validatedEndpoint;
+  }
+
   // Check if client requested SSE streaming
   const isStreamRequested = Boolean(
     (typeof req.headers?.accept === 'string' && req.headers.accept.includes('text/event-stream')) ||
@@ -1055,8 +1137,8 @@ export async function handleAITutorRequest(
 
   // 4. Handle streaming response via SSE
   if (isStreamRequested) {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey || typeof apiKey !== 'string' || apiKey.trim() === '') {
+    const geminiApiKey = process.env.GEMINI_API_KEY;
+    if (!isFreeModel && (!geminiApiKey || typeof geminiApiKey !== 'string' || geminiApiKey.trim() === '')) {
       res.status(503).json({
         success: false,
         error:
@@ -1071,9 +1153,15 @@ export async function handleAITutorRequest(
     res.setHeader?.('X-Accel-Buffering', 'no');
     res.flushHeaders?.();
 
-    const modelName = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+    const modelName = isFreeModel
+      ? freeModelName
+      : process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
     res.write?.(
-      `event: start\ndata: ${JSON.stringify({ model: modelName, mode: parseResult.data.mode })}\n\n`
+      `event: start\ndata: ${JSON.stringify({
+        model: modelName,
+        provider: isFreeModel ? 'freemodel' : 'gemini',
+        mode: parseResult.data.mode,
+      })}\n\n`
     );
     res.flush?.();
 
@@ -1089,18 +1177,29 @@ export async function handleAITutorRequest(
     req.on?.('close', onClose);
 
     try {
-      const streamResult = await streamGeminiTutor({
-        request: parseResult.data,
-        apiKey,
-        modelName,
-        onChunk: (chunkText) => {
-          if (!abortController.signal.aborted) {
-            res.write?.(`event: chunk\ndata: ${JSON.stringify({ text: chunkText })}\n\n`);
-            res.flush?.();
-          }
-        },
-        signal: abortController.signal,
-      });
+      const onChunk = (chunkText: string) => {
+        if (!abortController.signal.aborted) {
+          res.write?.(`event: chunk\ndata: ${JSON.stringify({ text: chunkText })}\n\n`);
+          res.flush?.();
+        }
+      };
+
+      const streamResult = isFreeModel
+        ? await streamFreeModelTutor({
+            request: parseResult.data,
+            apiKey: freeModelApiKey,
+            modelName: freeModelName,
+            endpoint: freeModelEndpoint,
+            onChunk,
+            signal: abortController.signal,
+          })
+        : await streamGeminiTutor({
+            request: parseResult.data,
+            apiKey: geminiApiKey,
+            modelName,
+            onChunk,
+            signal: abortController.signal,
+          });
 
       if (streamResult.success) {
         isCompletedNormally = true;
@@ -1144,7 +1243,14 @@ export async function handleAITutorRequest(
   }
 
   // 5. Handle standard buffered JSON response
-  const result = await callGeminiTutor({ request: parseResult.data });
+  const result = isFreeModel
+    ? await callFreeModelTutor({
+        request: parseResult.data,
+        apiKey: freeModelApiKey,
+        modelName: freeModelName,
+        endpoint: freeModelEndpoint,
+      })
+    : await callGeminiTutor({ request: parseResult.data });
 
   if (!result.success) {
     const statusCode = result.error?.includes('rate limit')
@@ -1160,4 +1266,317 @@ export async function handleAITutorRequest(
   }
 
   res.status(200).json(result);
+}
+
+// ==============================================================================
+// 6. OpenAI-Compatible FreeModel Endpoint Support (User-Supplied Key Only)
+// ==============================================================================
+
+function buildOpenAIMessages(request: AITutorRequest): Array<{ role: 'system' | 'user' | 'assistant'; content: string }> {
+  const systemInstruction = assembleSystemInstruction(
+    request.mode,
+    request.level,
+    request.language || 'my',
+    request.lessonContext,
+    request.learnerContext
+  );
+  const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
+    { role: 'system', content: systemInstruction },
+  ];
+  if (request.conversationHistory && request.conversationHistory.length > 0) {
+    for (const msg of request.conversationHistory.slice(-10)) {
+      if (msg.content && msg.content.trim().length > 0) {
+        messages.push({
+          role: msg.role === 'user' ? 'user' : 'assistant',
+          content: msg.content.trim(),
+        });
+      }
+    }
+  }
+  messages.push({ role: 'user', content: request.userMessage });
+  return messages;
+}
+
+function mapOpenAIErrorStatus(status: number, rawMessage: string, modelName: string): string {
+  if (status === 401 || status === 403) {
+    return 'Invalid or unauthorized FreeModel API key. Please check your key.';
+  }
+  if (status === 404 || rawMessage.toLowerCase().includes('model')) {
+    return `Selected FreeModel model "${modelName}" is unavailable or not found.`;
+  }
+  if (status === 429) {
+    return 'FreeModel API rate limit or quota reached. Please wait and try again.';
+  }
+  return rawMessage || `FreeModel request failed (${status}).`;
+}
+
+export async function listFreeModelModels({
+  endpoint,
+  apiKey,
+  timeoutMs = 15000,
+}: {
+  endpoint?: string;
+  apiKey?: string;
+  timeoutMs?: number;
+}): Promise<{ success: boolean; models?: string[]; error?: string; statusCode?: number }> {
+  const validatedEndpoint = normalizeFreeModelEndpoint(endpoint);
+  if (!validatedEndpoint) {
+    return {
+      success: false,
+      statusCode: 400,
+      error: `Invalid endpoint. Only ${FREEMODEL_ENDPOINT} is permitted.`,
+    };
+  }
+  if (!apiKey || !apiKey.trim()) {
+    return {
+      success: false,
+      statusCode: 400,
+      error: 'FreeModel API key is required to load models.',
+    };
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(`${validatedEndpoint}/models`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${apiKey.trim()}`,
+        Accept: 'application/json',
+      },
+      signal: controller.signal,
+    });
+    const data: any = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      return {
+        success: false,
+        statusCode: resp.status,
+        error: mapOpenAIErrorStatus(resp.status, data?.error?.message || resp.statusText, ''),
+      };
+    }
+    const rawList = Array.isArray(data?.data) ? data.data : Array.isArray(data?.models) ? data.models : [];
+    const models = rawList
+      .map((item: any) => (typeof item === 'string' ? item : item?.id))
+      .filter((id: any): id is string => typeof id === 'string' && id.trim().length > 0);
+    return { success: true, models };
+  } catch (err: any) {
+    const isAbort = err?.name === 'AbortError';
+    return {
+      success: false,
+      statusCode: isAbort ? 504 : 502,
+      error: isAbort
+        ? 'Timed out while loading FreeModel models.'
+        : 'Failed to connect to FreeModel models endpoint.',
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function callFreeModelTutor({
+  request,
+  apiKey,
+  modelName,
+  endpoint,
+  timeoutMs = 50000,
+}: {
+  request: AITutorRequest;
+  apiKey: string;
+  modelName: string;
+  endpoint: string;
+  timeoutMs?: number;
+}): Promise<AITutorResponse> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(`${endpoint}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey.trim()}`,
+      },
+      body: JSON.stringify({
+        model: modelName,
+        messages: buildOpenAIMessages(request),
+        stream: false,
+        temperature: 0.4,
+        max_tokens: 1024,
+      }),
+      signal: controller.signal,
+    });
+    const data: any = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      return {
+        success: false,
+        error: mapOpenAIErrorStatus(resp.status, data?.error?.message || resp.statusText, modelName),
+      };
+    }
+    const text = data?.choices?.[0]?.message?.content?.trim();
+    if (!text) {
+      return {
+        success: false,
+        error: 'Received an empty response from FreeModel. Please try again.',
+      };
+    }
+    return {
+      success: true,
+      message: text,
+      model: data?.model || modelName,
+      mode: request.mode,
+      usage: {
+        promptTokens: data?.usage?.prompt_tokens,
+        candidatesTokens: data?.usage?.completion_tokens,
+        totalTokens: data?.usage?.total_tokens,
+      },
+    };
+  } catch (err: any) {
+    if (err?.name === 'AbortError') {
+      return { success: false, error: 'FreeModel request timed out. Please try again.' };
+    }
+    return { success: false, error: 'Failed to communicate with FreeModel endpoint.' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function streamFreeModelTutor({
+  request,
+  apiKey,
+  modelName,
+  endpoint,
+  onChunk,
+  signal,
+  timeoutMs = 50000,
+}: {
+  request: AITutorRequest;
+  apiKey: string;
+  modelName: string;
+  endpoint: string;
+  onChunk: (chunkText: string) => void;
+  signal?: AbortSignal;
+  timeoutMs?: number;
+}): Promise<StreamGeminiResult> {
+  const startTime = Date.now();
+  let timeToFirstTokenMs: number | undefined;
+  let emittedAnyChunk = false;
+
+  const internalController = new AbortController();
+  const timeoutTimer = setTimeout(() => internalController.abort(), timeoutMs);
+  const onParentAbort = () => internalController.abort();
+  signal?.addEventListener('abort', onParentAbort, { once: true });
+
+  try {
+    const resp = await fetch(`${endpoint}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey.trim()}`,
+        Accept: 'text/event-stream',
+      },
+      body: JSON.stringify({
+        model: modelName,
+        messages: buildOpenAIMessages(request),
+        stream: true,
+        temperature: 0.4,
+        max_tokens: 1024,
+      }),
+      signal: internalController.signal,
+    });
+
+    if (!resp.ok) {
+      const errData: any = await resp.json().catch(() => ({}));
+      return {
+        success: false,
+        error: mapOpenAIErrorStatus(resp.status, errData?.error?.message || resp.statusText, modelName),
+      };
+    }
+
+    const contentType = resp.headers.get('content-type') || '';
+    if (!resp.body || contentType.includes('application/json')) {
+      const data: any = await resp.json().catch(() => ({}));
+      const text = data?.choices?.[0]?.message?.content;
+      if (typeof text === 'string' && text.length > 0) {
+        timeToFirstTokenMs = Date.now() - startTime;
+        emittedAnyChunk = true;
+        onChunk(text);
+        return {
+          success: true,
+          model: data?.model || modelName,
+          mode: request.mode,
+          totalTokens: data?.usage?.total_tokens,
+          timeToFirstTokenMs,
+        };
+      }
+      return { success: false, error: 'Received an empty response from FreeModel.' };
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let buffer = '';
+    let totalTokens: number | undefined;
+
+    const processLine = (rawLine: string) => {
+      const line = rawLine.trim();
+      if (!line.startsWith('data:')) return;
+      const payloadStr = line.slice(5).trim();
+      if (!payloadStr || payloadStr === '[DONE]') return;
+      try {
+        const parsed: any = JSON.parse(payloadStr);
+        const deltaText = parsed?.choices?.[0]?.delta?.content;
+        if (typeof deltaText === 'string' && deltaText.length > 0) {
+          if (!emittedAnyChunk) {
+            emittedAnyChunk = true;
+            timeToFirstTokenMs = Date.now() - startTime;
+          }
+          onChunk(deltaText);
+        }
+        if (typeof parsed?.usage?.total_tokens === 'number') {
+          totalTokens = parsed.usage.total_tokens;
+        }
+      } catch {
+        // Ignore partial non-JSON keepalive comments
+      }
+    };
+
+    while (true) {
+      if (internalController.signal.aborted || signal?.aborted) break;
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() ?? '';
+      for (const line of lines) {
+        processLine(line);
+      }
+    }
+    if (buffer.trim()) {
+      processLine(buffer);
+    }
+
+    if (signal?.aborted) {
+      return { success: false, error: 'Stream aborted by client.', timeToFirstTokenMs };
+    }
+    if (!emittedAnyChunk) {
+      return { success: false, error: 'Received an empty stream from FreeModel. Please verify the model ID.' };
+    }
+
+    return {
+      success: true,
+      model: modelName,
+      mode: request.mode,
+      totalTokens,
+      timeToFirstTokenMs,
+    };
+  } catch (err: any) {
+    if (signal?.aborted) {
+      return { success: false, error: 'Stream aborted by client.', timeToFirstTokenMs };
+    }
+    if (err?.name === 'AbortError') {
+      return { success: false, error: 'FreeModel request timed out. Please try again.', timeToFirstTokenMs };
+    }
+    return { success: false, error: 'Failed to communicate with FreeModel endpoint.', timeToFirstTokenMs };
+  } finally {
+    clearTimeout(timeoutTimer);
+    signal?.removeEventListener('abort', onParentAbort);
+  }
 }

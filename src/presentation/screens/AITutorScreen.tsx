@@ -25,6 +25,11 @@ import {
   X,
   RotateCcw,
   TrendingUp,
+  KeyRound,
+  Eye,
+  EyeOff,
+  RefreshCw,
+  Globe,
 } from 'lucide-react';
 import { UserProfile, LessonPack } from '../../domain/models/types';
 import { db, AINoteRecord, AIChatSession, AIChatMessage } from '../../data/db/dexie-db';
@@ -34,11 +39,14 @@ import {
   JLPTLevel,
   ExplanationLanguage,
   AITutorRequest,
+  AITutorProvider,
   CompactLessonContext,
 } from '../../../server/gemini-tutor-service';
 import {
   streamAITutor,
   buildCompactLessonContext,
+  fetchFreeModelModels,
+  FREEMODEL_ENDPOINT,
 } from '../../services/ai-tutor-client';
 import { diagnoseLearnerFromDB } from '../../domain/ai-learning/weakness-diagnosis';
 import {
@@ -49,6 +57,32 @@ import { Button } from '../components/ui/Button';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
+
+export const AI_TUTOR_FREEMODEL_STORAGE_KEY = 'nihongo_ai_tutor_freemodel_v1';
+
+interface StoredFreeModelConfig {
+  provider: AITutorProvider;
+  apiKey: string;
+  modelId: string;
+}
+
+function loadStoredFreeModelConfig(): StoredFreeModelConfig {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return { provider: 'gemini', apiKey: '', modelId: '' };
+  }
+  try {
+    const raw = window.localStorage.getItem(AI_TUTOR_FREEMODEL_STORAGE_KEY);
+    if (!raw) return { provider: 'gemini', apiKey: '', modelId: '' };
+    const parsed = JSON.parse(raw);
+    return {
+      provider: parsed?.provider === 'freemodel' ? 'freemodel' : 'gemini',
+      apiKey: typeof parsed?.apiKey === 'string' ? parsed.apiKey : '',
+      modelId: typeof parsed?.modelId === 'string' ? parsed.modelId : '',
+    };
+  } catch {
+    return { provider: 'gemini', apiKey: '', modelId: '' };
+  }
+}
 
 export interface ChatMessage {
   id: string;
@@ -147,6 +181,55 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   );
   const [language, setLanguage] = useState<ExplanationLanguage>('my');
   const [attachContext, setAttachContext] = useState<boolean>(true);
+
+  // Provider & FreeModel user-supplied key/model state (never hardcoded)
+  const initialFreeModel = useMemo(() => loadStoredFreeModelConfig(), []);
+  const [provider, setProvider] = useState<AITutorProvider>(initialFreeModel.provider);
+  const [freeModelApiKey, setFreeModelApiKey] = useState<string>(initialFreeModel.apiKey);
+  const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
+  const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
+  const [availableFreeModels, setAvailableFreeModels] = useState<string[]>([]);
+  const [isLoadingFreeModels, setIsLoadingFreeModels] = useState<boolean>(false);
+  const [freeModelListError, setFreeModelListError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return;
+    try {
+      window.localStorage.setItem(
+        AI_TUTOR_FREEMODEL_STORAGE_KEY,
+        JSON.stringify({
+          provider,
+          apiKey: freeModelApiKey,
+          modelId: freeModelId,
+        })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [provider, freeModelApiKey, freeModelId]);
+
+  const handleLoadFreeModelModels = async () => {
+    setFreeModelListError(null);
+    if (!freeModelApiKey.trim()) {
+      setFreeModelListError('FreeModel API Key ကို အရင်ထည့်သွင်းပေးပါ (Enter your API key first).');
+      return;
+    }
+    setIsLoadingFreeModels(true);
+    try {
+      const models = await fetchFreeModelModels(freeModelApiKey, FREEMODEL_ENDPOINT);
+      setAvailableFreeModels(models);
+      if (models.length > 0 && !freeModelId.trim()) {
+        setFreeModelId(models[0]);
+      }
+      if (models.length === 0) {
+        setFreeModelListError('No models returned. You can enter a model ID manually.');
+      }
+    } catch (err: any) {
+      setFreeModelListError(err?.message || 'Failed to fetch FreeModel models.');
+    } finally {
+      setIsLoadingFreeModels(false);
+    }
+  };
 
   // Lesson pack caching
   const [lessonPack, setLessonPack] = useState<LessonPack | null>(null);
@@ -547,6 +630,17 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     const text = rawText.trim();
     if (!text || isLoading || isStreaming || isOffline) return;
 
+    if (provider === 'freemodel') {
+      if (!freeModelApiKey.trim()) {
+        setErrorMessage('FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (Please enter your FreeModel API key first).');
+        return;
+      }
+      if (!freeModelId.trim()) {
+        setErrorMessage('FreeModel Model ID ကို ရွေးချယ် သို့မဟုတ် ရိုက်ထည့်ပေးပါ (Please select or enter a FreeModel model ID).');
+        return;
+      }
+    }
+
     setErrorMessage(null);
 
     // Current active session check
@@ -646,6 +740,14 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       conversationHistory: filteredHistory,
       lessonContext: compactContext,
       learnerContext: learnerContextPayload,
+      ...(provider === 'freemodel'
+        ? {
+            provider: 'freemodel' as const,
+            customEndpoint: FREEMODEL_ENDPOINT,
+            customApiKey: freeModelApiKey.trim(),
+            customModel: freeModelId.trim(),
+          }
+        : {}),
     };
 
     const modelMsgId = `model_${Date.now()}`;
@@ -900,7 +1002,9 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 </span>
               </h1>
               <StatusBadge tone="indigo" size="xs" className="font-mono">
-                Gemini 3.8 Flash Streaming
+                {provider === 'freemodel'
+                  ? `FreeModel · ${freeModelId.trim() || 'freemodel.in/v1'}`
+                  : 'Gemini 3.8 Flash Streaming'}
               </StatusBadge>
             </div>
             <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
@@ -909,8 +1013,27 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           </div>
         </div>
 
-        {/* Global Controls: Level, Lesson, Language, Clear */}
+        {/* Global Controls: Provider, Level, Lesson, Language, Clear */}
         <div className="flex flex-wrap items-center gap-2">
+          {/* Provider Option Toggle */}
+          <div data-testid="aitutor-provider-selector">
+            <SegmentedControl<AITutorProvider>
+              variant="primary"
+              size="sm"
+              ariaLabel="AI Tutor Provider"
+              value={provider}
+              onChange={(nextProvider) => {
+                setProvider(nextProvider);
+                setErrorMessage(null);
+              }}
+              className="font-mono"
+              options={[
+                { value: 'gemini', label: 'Gemini' },
+                { value: 'freemodel', label: 'FreeModel' },
+              ]}
+            />
+          </div>
+
           {/* Level Switcher */}
           <SegmentedControl
             variant="primary"
@@ -964,6 +1087,132 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           </Button>
         </div>
       </div>
+
+      {/* Optional FreeModel Endpoint & User API Key Config Strip */}
+      {provider === 'freemodel' && (
+        <div
+          data-testid="aitutor-freemodel-panel"
+          className="px-4 py-3 bg-card border-b border-border flex flex-col gap-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <StatusBadge tone="emerald" size="xs" className="font-mono">
+                <Globe className="w-3 h-3 inline mr-1" />
+                Endpoint: {FREEMODEL_ENDPOINT}
+              </StatusBadge>
+              <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                သင်၏ FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းအသုံးပြုပါ (code ထဲတွင် Key မရေးထားပါ)။
+              </span>
+            </div>
+            {freeModelApiKey && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFreeModelApiKey('');
+                  setAvailableFreeModels([]);
+                }}
+                className="text-[11px] font-mono text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+              >
+                Clear Key
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+            {/* User-Supplied API Key Input */}
+            <div className="md:col-span-5 relative flex items-center">
+              <KeyRound className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 pointer-events-none" />
+              <input
+                data-testid="freemodel-apikey-input"
+                type={showFreeModelKey ? 'text' : 'password'}
+                value={freeModelApiKey}
+                onChange={(e) => setFreeModelApiKey(e.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="Enter your FreeModel API key..."
+                aria-label="FreeModel API Key"
+                className="w-full pl-8 pr-8 py-1.5 text-xs bg-[var(--surface-subtle)] border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500 font-mono"
+              />
+              <button
+                type="button"
+                onClick={() => setShowFreeModelKey((prev) => !prev)}
+                className="absolute right-2 text-muted-foreground hover:text-foreground cursor-pointer p-0.5"
+                title={showFreeModelKey ? 'Hide API Key' : 'Show API Key'}
+                aria-label={showFreeModelKey ? 'Hide API Key' : 'Show API Key'}
+              >
+                {showFreeModelKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+
+            {/* Model ID Input / Dropdown */}
+            <div className="md:col-span-5 flex items-center gap-2">
+              <input
+                data-testid="freemodel-model-input"
+                type="text"
+                value={freeModelId}
+                onChange={(e) => setFreeModelId(e.target.value)}
+                list="freemodel-models-datalist"
+                placeholder="Model ID (e.g. from Load Models)..."
+                aria-label="FreeModel Model ID"
+                className="w-full px-3 py-1.5 text-xs bg-[var(--surface-subtle)] border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500 font-mono"
+              />
+              {availableFreeModels.length > 0 && (
+                <datalist id="freemodel-models-datalist">
+                  {availableFreeModels.map((m) => (
+                    <option key={m} value={m} />
+                  ))}
+                </datalist>
+              )}
+            </div>
+
+            {/* Fetch Available Models */}
+            <div className="md:col-span-2 flex items-center justify-end">
+              <Button
+                data-testid="freemodel-load-models-btn"
+                type="button"
+                variant="secondary"
+                size="xs"
+                fullWidth
+                onClick={handleLoadFreeModelModels}
+                disabled={isLoadingFreeModels || isOffline}
+                leftIcon={
+                  <RefreshCw className={`w-3.5 h-3.5 ${isLoadingFreeModels ? 'animate-spin' : ''}`} />
+                }
+              >
+                {isLoadingFreeModels ? 'Loading...' : 'Load Models'}
+              </Button>
+            </div>
+          </div>
+
+          {availableFreeModels.length > 0 && (
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                Available ({availableFreeModels.length}):
+              </span>
+              {availableFreeModels.slice(0, 8).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setFreeModelId(m)}
+                  className={`px-2 py-0.5 rounded-lg text-[11px] font-mono border cursor-pointer transition ${
+                    freeModelId === m
+                      ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-semibold'
+                      : 'bg-[var(--surface-subtle)] border-border text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {freeModelListError && (
+            <p className="text-[11px] text-rose-600 dark:text-rose-400 font-myanmar leading-[1.68] py-0.5">
+              {freeModelListError}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Main Content Body: Sidebar + Chat Area */}
       <div className="flex-1 flex overflow-hidden relative">
