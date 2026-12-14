@@ -2,11 +2,15 @@ import {
   AITutorRequest,
   AITutorResponse,
   CompactLessonContext,
+  FREEMODEL_ENDPOINT,
+  assembleSystemInstruction,
 } from '../../server/gemini-tutor-service';
 import { LessonPack } from '../domain/models/types';
 
+export { FREEMODEL_ENDPOINT };
+
 export interface StreamCallbacks {
-  onStart?: (info: { model?: string; mode?: string }) => void;
+  onStart?: (info: { model?: string; provider?: string; mode?: string }) => void;
   onChunk: (chunk: string) => void;
   onDone?: (info?: { totalTokens?: number; mode?: string }) => void;
   onError?: (error: Error) => void;
@@ -76,15 +80,28 @@ export async function streamAITutor(
   signal?.addEventListener('abort', onCallerAbort, { once: true });
 
   try {
+    const isFreeModel = sanitizedRequest.provider === 'freemodel';
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      Accept: 'text/event-stream',
+    };
+    const { customApiKey, ...bodyPayload } = sanitizedRequest;
+    if (isFreeModel && customApiKey?.trim()) {
+      headers['X-FreeModel-Api-Key'] = customApiKey.trim();
+    }
+
     const response = await fetch('/api/ai-tutor?stream=true', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'text/event-stream',
-      },
-      body: JSON.stringify(sanitizedRequest),
+      headers,
+      body: JSON.stringify(bodyPayload),
       signal: internalController.signal,
     });
+
+    // Fallback to direct OpenAI-compatible browser call only for FreeModel when /api/ai-tutor route is absent (static preview)
+    if (isFreeModel && (response.status === 404 || response.status === 405)) {
+      await streamFreeModelDirectFallback(sanitizedRequest, callbacks, internalController.signal);
+      return;
+    }
 
     if (!response.ok) {
       let errorDetail = `Server error (${response.status})`;
@@ -249,6 +266,160 @@ export async function askAITutor(
     clearTimeout(timeoutTimer);
     signal?.removeEventListener('abort', onCallerAbort);
   }
+}
+
+async function streamFreeModelDirectFallback(
+  request: AITutorRequest,
+  callbacks: StreamCallbacks,
+  signal: AbortSignal
+): Promise<void> {
+  const apiKey = request.customApiKey?.trim();
+  const model = request.customModel?.trim();
+  const endpoint = (request.customEndpoint?.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+  if (!apiKey) {
+    throw new Error('FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (FreeModel API key is required).');
+  }
+  if (!model) {
+    throw new Error('FreeModel Model ID ကို ရွေးချယ် သို့မဟုတ် ရိုက်ထည့်ပေးပါ (FreeModel model ID is required).');
+  }
+
+  const systemInstruction = assembleSystemInstruction(
+    request.mode,
+    request.level,
+    request.language || 'my',
+    request.lessonContext,
+    request.learnerContext
+  );
+  const messages = [
+    { role: 'system', content: systemInstruction },
+    ...(request.conversationHistory || [])
+      .filter((m) => m.content?.trim())
+      .slice(-10)
+      .map((m) => ({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: m.content.trim(),
+      })),
+    { role: 'user', content: request.userMessage },
+  ];
+
+  const resp = await fetch(`${endpoint}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+      Accept: 'text/event-stream',
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      stream: true,
+      temperature: 0.4,
+      max_tokens: 1024,
+    }),
+    signal,
+  });
+
+  if (!resp.ok) {
+    const errJson = await resp.json().catch(() => ({}));
+    throw new Error(errJson?.error?.message || `FreeModel error (${resp.status})`);
+  }
+
+  callbacks.onStart?.({ model, provider: 'freemodel', mode: request.mode });
+
+  const contentType = resp.headers.get('content-type') || '';
+  if (!resp.body || contentType.includes('application/json')) {
+    const data = await resp.json().catch(() => ({}));
+    const text = data?.choices?.[0]?.message?.content || '';
+    if (text) callbacks.onChunk(text);
+    callbacks.onDone?.({ mode: request.mode, totalTokens: data?.usage?.total_tokens });
+    return;
+  }
+
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  let buffer = '';
+
+  const processLine = (rawLine: string) => {
+    const line = rawLine.trim();
+    if (!line.startsWith('data:')) return;
+    const payloadStr = line.slice(5).trim();
+    if (!payloadStr || payloadStr === '[DONE]') return;
+    try {
+      const parsed = JSON.parse(payloadStr);
+      const deltaText = parsed?.choices?.[0]?.delta?.content;
+      if (typeof deltaText === 'string' && deltaText.length > 0) {
+        callbacks.onChunk(deltaText);
+      }
+    } catch {
+      // Ignore partial chunk
+    }
+  };
+
+  while (!signal.aborted) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split(/\r?\n/);
+    buffer = lines.pop() ?? '';
+    for (const line of lines) processLine(line);
+  }
+  if (buffer.trim()) processLine(buffer);
+  callbacks.onDone?.({ mode: request.mode });
+}
+
+/**
+ * Fetches available model IDs from the user's FreeModel endpoint using their own API key.
+ * Key is transmitted via request header to the proxy (never hardcoded or logged).
+ */
+export async function fetchFreeModelModels(
+  apiKey: string,
+  endpoint: string = FREEMODEL_ENDPOINT,
+  signal?: AbortSignal
+): Promise<string[]> {
+  const trimmedKey = apiKey.trim();
+  if (!trimmedKey) {
+    throw new Error('FreeModel API Key ကို အရင်ထည့်သွင်းပေးပါ (Please enter your FreeModel API key first).');
+  }
+  const cleanEndpoint = (endpoint.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+
+  const resp = await fetch('/api/ai-tutor', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-FreeModel-Api-Key': trimmedKey,
+    },
+    body: JSON.stringify({
+      action: 'list_models',
+      provider: 'freemodel',
+      customEndpoint: cleanEndpoint,
+    }),
+    signal,
+  });
+
+  if (resp.status === 404 || resp.status === 405) {
+    const direct = await fetch(`${cleanEndpoint}/models`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${trimmedKey}`,
+        Accept: 'application/json',
+      },
+      signal,
+    });
+    const directData = await direct.json().catch(() => ({}));
+    if (!direct.ok) {
+      throw new Error(directData?.error?.message || `Failed to load models (${direct.status})`);
+    }
+    const list = Array.isArray(directData?.data) ? directData.data : [];
+    return list
+      .map((item: any) => (typeof item === 'string' ? item : item?.id))
+      .filter((id: any): id is string => typeof id === 'string' && id.trim().length > 0);
+  }
+
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok || !data?.success) {
+    throw new Error(data?.error || `Failed to load FreeModel models (${resp.status})`);
+  }
+  return Array.isArray(data.models) ? data.models : [];
 }
 
 /**
