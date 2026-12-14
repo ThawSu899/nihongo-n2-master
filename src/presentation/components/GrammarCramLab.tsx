@@ -30,7 +30,9 @@ import { NuanceWarningBanner } from './NuanceWarningBanner';
 import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { Button } from './ui/Button';
 import { ProgressBar } from './ui/ProgressBar';
+import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusBadge } from './ui/StatusBadge';
+import grammarDrillsSupplementJson from '../../../content/supplements/grammar-contrast-drills.json';
 
 export type CramCategoryKey =
   | 'conditions'
@@ -42,9 +44,12 @@ export type CramCategoryKey =
   | 'all';
 
 export type CramDrillMode = 'cloze' | 'multiple_choice';
+export type CramLevelFilter = 'ALL' | 'N4' | 'N3' | 'N2';
 
 export interface CramQuestion {
   id: string;
+  level?: 'N4' | 'N3' | 'N2';
+  trapType?: string;
   grammarPattern: string;
   category: CramCategoryKey;
   sentenceWithBlank: string;
@@ -152,7 +157,7 @@ export const CRAM_CATEGORIES: GrammarCategoryMeta[] = [
   },
 ];
 
-export const CRAM_QUESTION_BANK: CramQuestion[] = [
+const CORE_N2_QUESTION_BANK: CramQuestion[] = [
   // --- CONDITIONS & HYPOTHESES ---
   {
     id: 'cram_cond_01',
@@ -644,6 +649,15 @@ export const CRAM_QUESTION_BANK: CramQuestion[] = [
   },
 ];
 
+export const SUPPLEMENT_GRAMMAR_DRILLS: CramQuestion[] = (
+  ((grammarDrillsSupplementJson as unknown) as { drills?: CramQuestion[] }).drills ?? []
+);
+
+export const CRAM_QUESTION_BANK: CramQuestion[] = [
+  ...CORE_N2_QUESTION_BANK.map((q) => ({ ...q, level: 'N2' as const })),
+  ...SUPPLEMENT_GRAMMAR_DRILLS,
+];
+
 interface GrammarCramLabProps {
   profile: UserProfile;
   onExit?: () => void;
@@ -652,6 +666,7 @@ interface GrammarCramLabProps {
 export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit }) => {
   // Navigation & Drill State
   const [viewState, setViewState] = useState<'setup' | 'drilling' | 'summary'>('setup');
+  const [selectedLevelFilter, setSelectedLevelFilter] = useState<CramLevelFilter>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<CramCategoryKey>('conditions');
   const [drillSize, setDrillSize] = useState<number>(10);
   const [drillMode, setDrillMode] = useState<CramDrillMode>('cloze');
@@ -728,10 +743,15 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
 
   // Launch Drill Session
   const handleStartDrill = async () => {
+    const levelScopedBank =
+      selectedLevelFilter === 'ALL'
+        ? CRAM_QUESTION_BANK
+        : CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === selectedLevelFilter);
+
     let pool: CramQuestion[] = [];
 
     if (selectedCategory === 'all') {
-      pool = [...CRAM_QUESTION_BANK];
+      pool = [...levelScopedBank];
     } else if (selectedCategory === 'ghosts') {
       // Query active ghost cards from Dexie
       try {
@@ -769,12 +789,16 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
 
       // If no ghosts exist, fallback to curated high-frequency items
       if (pool.length === 0) {
-        pool = CRAM_QUESTION_BANK.filter(
+        pool = levelScopedBank.filter(
           (q) => q.category === 'conditions' || q.category === 'emotions'
         );
       }
     } else {
-      pool = CRAM_QUESTION_BANK.filter((q) => q.category === selectedCategory);
+      pool = levelScopedBank.filter((q) => q.category === selectedCategory);
+    }
+
+    if (pool.length === 0) {
+      pool = [...levelScopedBank];
     }
 
     // Shuffle and cap by drill size
@@ -1003,6 +1027,46 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
           </div>
         </div>
 
+        {/* Level Filter Tabs (N4 Conjugation/Particle Traps, N3 Focus, N2 Core) */}
+        <div
+          className="p-4 rounded-2xl bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+          data-testid="grammar-cram-level-filter"
+        >
+          <div>
+            <h2 className="text-xs font-bold font-mono uppercase tracking-wider text-foreground">
+              {`JLPT Level Scope (${CRAM_QUESTION_BANK.length} Drills)`}
+            </h2>
+            <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+              N4 သဒ္ဒါထောင်ချောက်များ၊ N3 အဓိကသဒ္ဒါနှင့် N2 အထူးသဒ္ဒါများကို အဆင့်အလိုက် ရွေးချယ်လေ့ကျင့်နိုင်ပါသည်။
+            </p>
+          </div>
+          <SegmentedControl<CramLevelFilter>
+            ariaLabel="Grammar Cram level filter"
+            size="sm"
+            variant="primary"
+            value={selectedLevelFilter}
+            onChange={setSelectedLevelFilter}
+            options={[
+              { value: 'ALL', label: 'All Levels', badge: CRAM_QUESTION_BANK.length },
+              {
+                value: 'N4',
+                label: 'N4 Traps',
+                badge: CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === 'N4').length,
+              },
+              {
+                value: 'N3',
+                label: 'N3 Focus',
+                badge: CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === 'N3').length,
+              },
+              {
+                value: 'N2',
+                label: 'N2 Core',
+                badge: CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === 'N2').length,
+              },
+            ]}
+          />
+        </div>
+
         {/* Section 1: Thematic Category Selection */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -1011,7 +1075,9 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
               <span>၁။ သဒ္ဒါ အုပ်စု ရွေးချယ်ပါ (Select Thematic Category)</span>
             </h2>
             <span className="text-[11px] font-mono text-muted-foreground">
-              {CRAM_CATEGORIES.length} Categories Available
+              {selectedLevelFilter === 'ALL'
+                ? `${CRAM_QUESTION_BANK.length} Active Drills`
+                : `${CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === selectedLevelFilter).length} ${selectedLevelFilter} Drills`}
             </span>
           </div>
 
@@ -1201,6 +1267,9 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
             </button>
             <div>
               <div className="flex items-center space-x-2">
+                <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-bold">
+                  {currentQ.level ?? 'N2'}
+                </StatusBadge>
                 <StatusBadge tone="amber" size="xs" uppercase className="font-mono font-bold">
                   {currentQ.category}
                 </StatusBadge>
