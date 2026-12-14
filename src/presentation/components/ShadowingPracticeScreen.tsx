@@ -38,7 +38,7 @@ export interface KaiwaSpokenExpression {
 
 export interface KaiwaScenarioItem {
   id: string;
-  level: 'N4' | 'N3' | 'N2';
+  level: 'N5' | 'N4' | 'N3' | 'N2';
   category: string;
   titleJa: string;
   titleEn: string;
@@ -63,7 +63,7 @@ export interface KaiwaScenarioItem {
   shadowingTipMy: string;
 }
 
-export type ShadowingLevelTab = 'lesson' | 'N4' | 'N3' | 'N2';
+export type ShadowingLevelTab = 'lesson' | 'N5' | 'N4' | 'N3' | 'N2';
 
 export const KAIWA_SUPPLEMENT_SCENARIOS: KaiwaScenarioItem[] = (
   (kaiwaSupplementJson as { scenarios?: KaiwaScenarioItem[] }).scenarios ?? []
@@ -431,6 +431,11 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
               onChange={handleSelectKaiwaLevel}
               options={[
                 { value: 'lesson', label: `Lesson (${pack.level})` },
+                {
+                  value: 'N5',
+                  label: 'N5 Survival',
+                  badge: KAIWA_SUPPLEMENT_SCENARIOS.filter((s) => s.level === 'N5').length,
+                },
                 {
                   value: 'N4',
                   label: 'N4 Daily/Work',

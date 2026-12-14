@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "sourceAttribution": "Original copyright-safe scenarios synthesized from Irodori, JLPT N4-N2 spoken patterns, and workplace study themes.",
+  "version": "1.1.0",
+  "sourceAttribution": "Original copyright-safe N5-N2 scenarios synthesized from Irodori, daily survival themes, JLPT N4-N2 spoken patterns, and workplace keigo.",
   "scenarios": [
     {
       "id": "kaiwa_n4_01_workplace_copy",
@@ -1461,6 +1461,590 @@
       ],
       "shadowingTipEn": "Acknowledge the other speaker first (確かに〜ですが) before introducing budget or risk limits.",
       "shadowingTipMy": "အစည်းအဝေးတွင် တစ်ဖက်သားအမြင်ကို 「〜ことは確かですが」 ဖြင့် အရင်အသိအမှတ်ပြုပြီးမှ မိမိစိုးရိမ်ချက်ကို တင်ပြပါ။"
+    },
+    {
+      "id": "kaiwa_n5_05_office_intro",
+      "level": "N5",
+      "category": "workplace",
+      "titleJa": "初日の自己紹介（職場）",
+      "titleEn": "First-Day Office Self-Introduction",
+      "titleMy": "အလုပ်စဝင်သည့် ပထမနေ့ မိတ်ဆက်စကားပြောခြင်း",
+      "turnsCount": 4,
+      "situationEn": "You introduce yourself to your new workplace team on your first day in Japan using basic polite expressions.",
+      "situationMy": "ဂျပန်လုပ်ငန်းခွင် ပထမဆုံးနေ့တွင် လုပ်ဖော်ကိုင်ဖက်များအား ရိုးရှင်းယဉ်ကျေးစွာ မိတ်ဆက်နေခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "あなた",
+          "speakerRoleEn": "New Member",
+          "speakerRoleMy": "ဝန်ထမ်းသစ်",
+          "ja": "はじめまして。ミャンマーから来ましたミンと申します。",
+          "kana": "はじめまして。ミャンマーからきましたミンともうします。",
+          "romaji": "Hajimemashite. Myanmaa kara kimashita Min to moushimasu.",
+          "en": "Nice to meet you. My name is Min, and I came from Myanmar.",
+          "my": "တွေ့ရတာ ဝမ်းသာပါတယ်။ မြန်မာနိုင်ငံကနေ လာတဲ့ မင်း လို့ ခေါ်ပါတယ်။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "田中",
+          "speakerRoleEn": "Team Leader",
+          "speakerRoleMy": "အဖွဲ့ခေါင်းဆောင်",
+          "ja": "ようこそ、ミンさん。わからないことがあったら、いつでも聞いてくださいね。",
+          "kana": "ようこそ、ミンさん。わからないことがあったら、いつでもきいてくださいね。",
+          "romaji": "Youkoso, Min-san. Wakaranai koto ga attara, itsudemo kiite kudasai ne.",
+          "en": "Welcome, Min. Whenever there's something you don't understand, please ask anytime.",
+          "my": "ကြိုဆိုပါတယ် မင်းစံ။ နားမလည်တာရှိရင် အချိန်မရွေး မေးမြန်းနိုင်ပါတယ်နော်။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "あなた",
+          "speakerRoleEn": "New Member",
+          "speakerRoleMy": "ဝန်ထမ်းသစ်",
+          "ja": "ありがとうございます。これからよろしくお願いします。",
+          "kana": "ありがとうございます。これからよろしくおねがいします。",
+          "romaji": "Arigatou gozaimasu. Korekara yoroshiku onegaishimasu.",
+          "en": "Thank you very much. Please treat me kindly from now on.",
+          "my": "ကျေးဇူးတင်ပါတယ်။ ရှေ့လျှောက် ကူညီစောင့်ရှောက်ပေးပါဦးခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "田中",
+          "speakerRoleEn": "Team Leader",
+          "speakerRoleMy": "အဖွဲ့ခေါင်းဆောင်",
+          "ja": "こちらこそ、よろしくお願いします。まず席を案内しますね。",
+          "kana": "こちらこそ、よろしくおねがいします。まずせきをあんないしますね。",
+          "romaji": "Kochira koso, yoroshiku onegaishimasu. Mazu seki o annai shimasu ne.",
+          "en": "Same here, nice to work with you. First, let me show you to your desk.",
+          "my": "ကျွန်တော်တို့ဘက်ကလည်း ကြိုဆိုပါတယ်။ အရင်ဆုံး ထိုင်ခုံနေရာကို လိုက်ပြပေးပါမယ်နော်။",
+          "pitchAccent": "heiban"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "〜と申します",
+          "nuanceMy": "မိမိအမည်ကို ယဉ်ကျေးစွာ မိတ်ဆက်သည့် N5/N4 အခြေခံအသုံးအနှုန်း"
+        },
+        {
+          "phraseJa": "いつでも聞いてくださいね",
+          "nuanceMy": "အချိန်မရွေး မေးမြန်းပါ ဟု နွေးထွေးစွာ ဖိတ်ခေါ်သည့်စကား"
+        }
+      ],
+      "shadowingTipEn": "Pause briefly after はじめまして and bow slightly as you say よろしくお願いします。",
+      "shadowingTipMy": "「はじめまして」 ပြီးနောက် ခဏရပ်ပြီး 「よろしくお願いします」 ပြောချိန်တွင် ဦးညွှတ်နှုတ်ဆက်ဟန်ဖြင့် လေ့ကျင့်ပါ။"
+    },
+    {
+      "id": "kaiwa_n5_06_convenience_store",
+      "level": "N5",
+      "category": "shopping",
+      "titleJa": "コンビニでの会計・温め",
+      "titleEn": "Convenience Store Checkout & Heating",
+      "titleMy": "ကွန်ဗီနီစတိုး ငွေရှင်းခြင်းနှင့် အစားအစာ အပူပေးခိုင်းခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Buying a bento lunchbox at a Japanese convenience store and answering questions about heating and a plastic bag.",
+      "situationMy": "ကွန်ဗီနီစတိုးတွင် ထမင်းဘူးဝယ်ယူစဉ် အပူပေးမလားနှင့် ကြွပ်ကြွပ်အိတ် လိုအပ်သလား မေးမြန်းသည်ကို ဖြေကြားခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "店員",
+          "speakerRoleEn": "Store Clerk",
+          "speakerRoleMy": "ဆိုင်ဝန်ထမ်း",
+          "ja": "いらっしゃいませ。お弁当は温めますか。",
+          "kana": "いらっしゃいませ。おべんとうはあたためますか。",
+          "romaji": "Irasshaimase. Obentou wa atatamemasu ka.",
+          "en": "Welcome. Would you like your bento heated up?",
+          "my": "ကြိုဆိုပါတယ်။ ထမင်းဘူးကို အပူပေးလိုက်ရမလားခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "あなた",
+          "speakerRoleEn": "Customer",
+          "speakerRoleMy": "ဝယ်ယူသူ",
+          "ja": "はい、お願いします。",
+          "kana": "はい、おねがいします。",
+          "romaji": "Hai, onegaishimasu.",
+          "en": "Yes, please.",
+          "my": "ဟုတ်ကဲ့၊ အပူပေးပါ။",
+          "pitchAccent": "atamadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "店員",
+          "speakerRoleEn": "Store Clerk",
+          "speakerRoleMy": "ဆိုင်ဝန်ထမ်း",
+          "ja": "レジ袋はご利用ですか。",
+          "kana": "れじぶくろはごりようですか。",
+          "romaji": "Rejibukuro wa goriyou desu ka.",
+          "en": "Would you like a shopping bag?",
+          "my": "ပလတ်စတစ်အိတ် အသုံးပြုပါသလားခင်ဗျာ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "あなた",
+          "speakerRoleEn": "Customer",
+          "speakerRoleMy": "ဝယ်ယူသူ",
+          "ja": "いいえ、大丈夫です。カードで払います。",
+          "kana": "いいえ、だいじょうぶです。カードではらいます。",
+          "romaji": "Ii e, daijoubu desu. Kaado de haraimasu.",
+          "en": "No, I'm fine. I'll pay by card.",
+          "my": "ရပါတယ်၊ မယူတော့ပါဘူး။ ကတ်နဲ့ ရှင်းပါမယ်။",
+          "pitchAccent": "nakadaka"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "温めますか (あたためますか)",
+          "nuanceMy": "ကွန်ဗီနီဆိုင်တိုင်းတွင် နေ့စဉ်မေးလေ့ရှိသည့် အပူပေးမလား မေးခွန်း"
+        },
+        {
+          "phraseJa": "大丈夫です",
+          "nuanceMy": "အိတ်မလိုအပ်ကြောင်း ယဉ်ကျေးစွာ ငြင်းဆိုသည့် နေ့စဉ်သုံးစကား"
+        }
+      ],
+      "shadowingTipEn": "Train your ear to recognize fast spoken 温めますか and レジ袋はご利用ですか immediately.",
+      "shadowingTipMy": "ဆိုင်ဝန်ထမ်းများ မြန်မြန်ပြောလေ့ရှိသည့် 「あたためますか」 နှင့် 「レジ袋はご利用ですか」 ကို ချက်ချင်းနားလည်အောင် Shadowing လုပ်ပါ။"
+    },
+    {
+      "id": "kaiwa_n5_07_station_directions",
+      "level": "N5",
+      "category": "transit",
+      "titleJa": "駅と出口の道案内",
+      "titleEn": "Asking Directions to the Station Exit",
+      "titleMy": "ဘူတာရုံနှင့် ထွက်ပေါက်လမ်းညွှန် မေးမြန်းခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Asking station staff which exit leads to the bus terminal and how long the walk takes.",
+      "situationMy": "ဘူတာဝန်ထမ်းအား ဘတ်စ်ကားဂိတ်သို့ မည်သည့်ထွက်ပေါက်မှ သွားရမည်နှင့် လမ်းလျှောက်ချိန်ကို မေးမြန်းခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "あなた",
+          "speakerRoleEn": "Traveler",
+          "speakerRoleMy": "ခရီးသွား",
+          "ja": "すみません、バスターミナルはどちらの出口ですか。",
+          "kana": "すみません、バスターミナルはどちらのでぐちですか。",
+          "romaji": "Sumimasen, basu taaminaru wa dochira no deguchi desu ka.",
+          "en": "Excuse me, which exit is the bus terminal?",
+          "my": "တစ်ဆိတ်လောက်ခင်ဗျာ၊ ဘတ်စ်ကားဂိတ်က ဘယ်ဘက်ထွက်ပေါက်ကနေ သွားရတာလဲ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "駅員",
+          "speakerRoleEn": "Station Staff",
+          "speakerRoleMy": "ဘူတာဝန်ထမ်း",
+          "ja": "東口ですよ。階段を下りて、まっすぐ行ってください。",
+          "kana": "ひがしぐちですよ。かいだんをおりて、まっすぐいってください。",
+          "romaji": "Higashiguchi desu yo. Kaidan o orite, massugu itte kudasai.",
+          "en": "It's the East Exit. Go down the stairs and walk straight.",
+          "my": "အရှေ့ဘက်ထွက်ပေါက်ပါ။ လှေကားကနေ ဆင်းပြီး တည့်တည့်သွားပါ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "あなた",
+          "speakerRoleEn": "Traveler",
+          "speakerRoleMy": "ခရီးသွား",
+          "ja": "東口ですね。歩いて何分ぐらいかかりますか。",
+          "kana": "ひがしぐちですね。あるいてなんぷんぐらいかかりますか。",
+          "romaji": "Higashiguchi desu ne. Aruite nanpun gurai kakarimasu ka.",
+          "en": "East Exit, right? About how many minutes does it take on foot?",
+          "my": "အရှေ့ဘက်ထွက်ပေါက်နော်။ လမ်းလျှောက်ရင် ဘယ်နှမိနစ်လောက် ကြာမလဲ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "駅員",
+          "speakerRoleEn": "Station Staff",
+          "speakerRoleMy": "ဘူတာဝန်ထမ်း",
+          "ja": "三分ぐらいで着きますよ。すぐ見えます。",
+          "kana": "さんぷんぐらいでつきますよ。すぐみえます。",
+          "romaji": "Sanpun gurai de tsukimasu yo. Sugu miemasu.",
+          "en": "You'll arrive in about three minutes. You'll see it right away.",
+          "my": "သုံးမိနစ်လောက်ဆို ရောက်ပါပြီ။ ချက်ချင်း မြင်ရမှာပါ။",
+          "pitchAccent": "atamadaka"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "どちらの出口ですか",
+          "nuanceMy": "「どの」 ထက် ပိုယဉ်ကျေးသော လမ်းမေးစကား"
+        },
+        {
+          "phraseJa": "歩いて〜分かかります",
+          "nuanceMy": "လမ်းလျှောက်ချိန် မည်မျှကြာမည်ကို မေး/ဖြေသည့် အသုံးအနှုန်း"
+        }
+      ],
+      "shadowingTipEn": "Watch the pronunciation shifts in minutes like さんぷん (3 minutes) and なんぷん (how many minutes).",
+      "shadowingTipMy": "「なんぷん」 နှင့် 「さんぷん」 တို့တွင် 「ふん」 မှ 「ぷん」 သို့ အသံပြောင်းသွားသည်ကို သတိထားရွတ်ဆိုပါ။"
+    },
+    {
+      "id": "kaiwa_n5_08_pharmacy_advice",
+      "level": "N5",
+      "category": "health",
+      "titleJa": "薬局で症状を伝える",
+      "titleEn": "Explaining Symptoms at a Pharmacy",
+      "titleMy": "ဆေးဆိုင်တွင် နေမကောင်းသည့် လက္ခဏာပြောပြခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Telling a pharmacist you have a headache and sore throat since yesterday, and confirming how to take medicine.",
+      "situationMy": "မနေ့ကတည်းက ခေါင်းကိုက်ပြီး လည်ချောင်းနာနေကြောင်း ဆေးဆိုင်တွင် ပြောပြ၍ ဆေးသောက်နည်းမေးခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "あなた",
+          "speakerRoleEn": "Customer",
+          "speakerRoleMy": "ဝယ်ယူသူ",
+          "ja": "すみません、きのうから頭が痛くて、のども痛いです。",
+          "kana": "すみません、きのうからあたまがいたくて、のどもいたいです。",
+          "romaji": "Sumimasen, kinou kara atama ga itakute, nodo mo itai desu.",
+          "en": "Excuse me, since yesterday my head hurts and my throat hurts too.",
+          "my": "တစ်ဆိတ်လောက်ခင်ဗျာ၊ မနေ့ကတည်းက ခေါင်းကိုက်ပြီး လည်ချောင်းလည်း နာနေပါတယ်။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "薬剤師",
+          "speakerRoleEn": "Pharmacist",
+          "speakerRoleMy": "ဆေးဝါးပညာရှင်",
+          "ja": "そうですか。熱はありますか。",
+          "kana": "そうですか。ねつはありますか。",
+          "romaji": "Sou desu ka. Netsu wa arimasu ka.",
+          "en": "I see. Do you have a fever?",
+          "my": "ဟုတ်ကဲ့လား။ အဖျားရော ရှိပါသလား။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "あなた",
+          "speakerRoleEn": "Customer",
+          "speakerRoleMy": "ဝယ်ယူသူ",
+          "ja": "熱はありません。この薬は一日何回飲みますか。",
+          "kana": "ねつはありません。このくすりはいちにちなんかいのみますか。",
+          "romaji": "Netsu wa arimasen. Kono kusuri wa ichinichi nankai nomimasu ka.",
+          "en": "No fever. How many times a day should I take this medicine?",
+          "my": "အဖျားတော့ မရှိပါဘူး။ ဒီဆေးက တစ်နေ့ ဘယ်နှကြိမ် သောက်ရတာလဲ။",
+          "pitchAccent": "atamadaka"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "薬剤師",
+          "speakerRoleEn": "Pharmacist",
+          "speakerRoleMy": "ဆေးဝါးပညာရှင်",
+          "ja": "朝と夜、ご飯のあとに一回二錠飲んでください。",
+          "kana": "あさとよる、ごはんのあとにいっかいにじょうのんでください。",
+          "romaji": "Asa to yoru, gohan no ato ni ikkai nijou nonde kudasai.",
+          "en": "Morning and night, please take two tablets after meals.",
+          "my": "မနက်နဲ့ ည၊ ထမင်းစားပြီးတိုင်း တစ်ကြိမ် နှစ်လုံး သောက်ပေးပါ။",
+          "pitchAccent": "nakadaka"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "頭が痛くて、のども痛いです",
+          "nuanceMy": "လက္ခဏာနှစ်ခုကို て-form ဖြင့် ဆက်ပြောခြင်း"
+        },
+        {
+          "phraseJa": "ご飯のあとに一回二錠",
+          "nuanceMy": "ထမင်းစားပြီးနောက် တစ်ကြိမ်လျှင် ဆေးနှစ်လုံး ဟု ဆေးညွှန်းပြောပုံ"
+        }
+      ],
+      "shadowingTipEn": "Connect adjectives smoothly using the te-form (痛くて) before adding additional symptoms.",
+      "shadowingTipMy": "「痛い」 ကို 「痛くて」 ဟု て-form ပြောင်းပြီး နောက်ထပ်လက္ခဏာများနှင့် တွဲပြောတတ်အောင် လေ့ကျင့်ပါ။"
+    },
+    {
+      "id": "kaiwa_n2_08_client_phone_keigo",
+      "level": "N2",
+      "category": "keigo",
+      "titleJa": "取引先への電話取り次ぎ（敬語）",
+      "titleEn": "Transferring a Client Phone Call in Business Keigo",
+      "titleMy": "လုပ်ငန်းမိတ်ဖက်ဖုန်းခေါ်ဆိုမှုကို Keigo ဖြင့် လက်ခံလွှဲပြောင်းခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Answering an external client call politely, checking the recipient's availability, and promising a return call.",
+      "situationMy": "အပြင်ဖောက်သည်ကုမ္ပဏီမှ ဖုန်းခေါ်ဆိုလာရာတွင် တာဝန်ခံအစည်းအဝေးဝင်နေကြောင်း ယဉ်ကျေးစွာ ပြောကြားပြီး ပြန်ခေါ်ရန် စီစဉ်ခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "あなた",
+          "speakerRoleEn": "Staff",
+          "speakerRoleMy": "ဝန်ထမ်း",
+          "ja": "お電話ありがとうございます。桜商事のミンと申します。",
+          "kana": "おでんわありがとうございます。さくらしょうじのミンともうします。",
+          "romaji": "Odenwa arigatou gozaimasu. Sakura Shouji no Min to moushimasu.",
+          "en": "Thank you for calling. This is Min from Sakura Trading.",
+          "my": "ဖုန်းဆက်ပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ ဆာကူရာကုန်သွယ်ရေးမှ မင်း ဖြစ်ပါတယ်ခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "取引先",
+          "speakerRoleEn": "Client",
+          "speakerRoleMy": "ဖောက်သည်",
+          "ja": "お世話になっております。企画部の佐藤様はいらっしゃいますでしょうか。",
+          "kana": "おせわになっております。きかくぶのさとうさまはいらっしゃいますでしょうか。",
+          "romaji": "Osewa ni natte orimasu. Kikakubu no Satou-sama wa irasshaimasu deshou ka.",
+          "en": "Thank you for your continued support. Would Ms. Sato in Planning be available?",
+          "my": "အမြဲကူညီပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ စီမံကိန်းဌာနက ဆာတိုစံ ရှိပါသလားခင်ဗျာ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "あなた",
+          "speakerRoleEn": "Staff",
+          "speakerRoleMy": "ဝန်ထမ်း",
+          "ja": "申し訳ございません。佐藤はあいにくただいま席を外しておりまして、三十分ほどで戻る予定でございます。",
+          "kana": "もうしわけございません。さとうはあいにくただいませきをはずしておりまして、さんじゅっぷんほどでもどるよていでございます。",
+          "romaji": "Moushiwake gozaimasen. Satou wa ainiku tadaima seki o hazushite orimashite, sanjuppun hodo de modoru yotei de gozaimasu.",
+          "en": "I sincerely apologize. Unfortunately, Sato has stepped away from her desk right now and is scheduled to return in about thirty minutes.",
+          "my": "အားနာပါတယ်ခင်ဗျာ။ ဆာတိုမှာ လောလောဆယ် စားပွဲတွင် မရှိပါသဖြင့် မိနစ် ၃၀ ခန့်အတွင်း ပြန်လည်ရောက်ရှိရန် ရှိပါသည်။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "あなた",
+          "speakerRoleEn": "Staff",
+          "speakerRoleMy": "ဝန်ထမ်း",
+          "ja": "よろしければ、戻り次第こちらから折り返しお電話させましょうか。",
+          "kana": "よろしければ、もどりしだいこちらからおりかえしおでんわさせましょうか。",
+          "romaji": "Yoroshikereba, modori shidai kochira kara orikaeshi odenwa sasemashou ka.",
+          "en": "If you don't mind, shall I have her call you back as soon as she returns?",
+          "my": "အဆင်ပြေမည်ဆိုပါက သူပြန်ရောက်သည်နှင့် ကျွန်တော်တို့ဘက်မှ ဖုန်းပြန်လည်ဆက်သွယ်ခိုင်းလိုက်ရမလားခင်ဗျာ။",
+          "pitchAccent": "nakadaka"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "あいにく席を外しております",
+          "nuanceMy": "မိမိကုမ္ပဏီဘက်မှ လုပ်ဖော်ကိုင်ဖက်ကို 様 မတပ်ဘဲ Humble (謙譲語) ဖြင့် ဖြေကြားပုံ"
+        },
+        {
+          "phraseJa": "戻り次第、折り返しお電話〜",
+          "nuanceMy": "ပြန်ရောက်သည်နှင့်တစ်ပြိုင်နက် (〜次第) ဖုန်းပြန်ခေါ်မည်ဟု N2 Keigo ဖြင့် ပြောခြင်း"
+        }
+      ],
+      "shadowingTipEn": "Never attach さん/様 to your own colleague (say 佐藤は, not 佐藤さんは) when speaking to an outside client.",
+      "shadowingTipMy": "ပြင်ပဖောက်သည်နှင့် စကားပြောစဉ် မိမိကုမ္ပဏီဝန်ထမ်းကို 「佐藤様」 ဟု မသုံးဘဲ 「佐藤は〜おります」 ဟု နှိမ့်ချသုံးရန် သတိပြုပါ။"
+    },
+    {
+      "id": "kaiwa_n2_09_schedule_negotiation",
+      "level": "N2",
+      "category": "workplace",
+      "titleJa": "納期の調整を相談する",
+      "titleEn": "Negotiating a Deadline Adjustment",
+      "titleMy": "ပရောဂျက် ပြီးစီးရက် (Deadline) ပြန်လည်ညှိနှိုင်းတောင်းဆိုခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Explaining an unexpected specification change politely and proposing a revised two-day extension with minimal impact.",
+      "situationMy": "မမျှော်လင့်ဘဲ စည်းမျဉ်းပြောင်းလဲမှုကြောင့် အပ်နှံရက်ကို ၂ ရက်ရွှေ့ဆိုင်းပေးနိုင်မလား ယဉ်ကျေးစွာ ညှိနှိုင်းခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "あなた",
+          "speakerRoleEn": "Project Lead",
+          "speakerRoleMy": "ပရောဂျက်တာဝန်ခံ",
+          "ja": "お忙しいところ恐れ入ります。今週金曜日の納期についてご相談がございます。",
+          "kana": "おいそがしいところおそれいります。こんしゅうきんようびののうきについてごそうだんがございます。",
+          "romaji": "Oisogashii tokoro osoreirimasu. Konshuu kinyoubi no nouki ni tsuite gosoudan ga gozaimasu.",
+          "en": "I apologize for troubling you while you are busy. I have a consultation regarding this Friday's deadline.",
+          "my": "အလုပ်များနေချိန် အားနာပါတယ်ခင်ဗျာ။ ဒီအပတ် သောကြာနေ့ နောက်ဆုံးအပ်ရက်နဲ့ ပတ်သက်ပြီး တိုင်ပင်ဆွေးနွေးစရာ ရှိပါတယ်။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "上司",
+          "speakerRoleEn": "Manager",
+          "speakerRoleMy": "မန်နေဂျာ",
+          "ja": "どうしましたか。何か遅れている点がありますか。",
+          "kana": "どうしましたか。なにかおくれているてんがありますか。",
+          "romaji": "Dou shimashita ka. Nanika okurete iru ten ga arimasu ka.",
+          "en": "What happened? Is something running behind schedule?",
+          "my": "ဘာဖြစ်လို့လဲ။ နောက်ကျနေတဲ့ အပိုင်း ရှိနေလို့လား။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "あなた",
+          "speakerRoleEn": "Project Lead",
+          "speakerRoleMy": "ပရောဂျက်တာဝန်ခံ",
+          "ja": "はい。仕様の追加に伴いテストに時間がかかっており、来週火曜日までお時間をいただけないでしょうか。",
+          "kana": "はい。しようのついかともないテストにじかんがかかっており、らいしゅうかようびまでおじかんをいただけないでしょうか。",
+          "romaji": "Hai. Shiyou no tsuika ni tomonai tesuto ni jikan ga kakatte ori, raishuu kayoubi made ojikan o itadakenai deshou ka.",
+          "en": "Yes. Following the added specs, testing is taking longer; could we have until next Tuesday?",
+          "my": "ဟုတ်ကဲ့။ အချက်အလက်အသစ်များ ထပ်တိုးလာမှုနှင့်အတူ စမ်းသပ်စစ်ဆေးချိန် ကြာမြင့်နေသဖြင့် နောက်အပတ် အင်္ဂါနေ့အထိ အချိန်ထပ်တိုးပေးနိုင်မလားခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "上司",
+          "speakerRoleEn": "Manager",
+          "speakerRoleMy": "မန်နေဂျာ",
+          "ja": "品質を優先すべきだね。分かりました、火曜日の午後一で進めてください。",
+          "kana": "ひんしつをゆうせんすべきだね。わかりました、かようびのごごいちですすめてください。",
+          "romaji": "Hinshitsu o yuusen subeki da ne. Wakarimashita, kayoubi no gogoichi de susumete kudasai.",
+          "en": "We ought to prioritize quality. Understood, please proceed aiming for Tuesday early afternoon.",
+          "my": "အရည်အသွေးကို ဦးစားပေးသင့်တာပေါ့။ နားလည်ပြီ၊ အင်္ဂါနေ့ မွန်းလွဲပိုင်းအစပိုင်းအမီ ဆက်လုပ်ပေးပါ။",
+          "pitchAccent": "heiban"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "お忙しいところ恐れ入ります",
+          "nuanceMy": "အလုပ်များနေသူကို စကားစတင်မေးမြန်း/ညှိနှိုင်းမီ သုံးသည့် N2 cushion phrase"
+        },
+        {
+          "phraseJa": "お時間をいただけないでしょうか",
+          "nuanceMy": "အချိန်ထပ်ပေးနိုင်မလား ဟု ယဉ်ကျေးစွာ ခွင့်တောင်းသည့် ပုံစံ"
+        }
+      ],
+      "shadowingTipEn": "State the reason briefly using ～に伴い before politely proposing a concrete new date.",
+      "shadowingTipMy": "「〜に伴い」 ဖြင့် အကြောင်းရင်းကို တိုတိုရှင်းရှင်း ရှင်းပြပြီးမှ နေ့ရက်အသစ်ကို အဆိုပြုပါ။"
+    },
+    {
+      "id": "kaiwa_n2_10_soft_refusal",
+      "level": "N2",
+      "category": "keigo",
+      "titleJa": "提案を丁寧に断る（ビジネス）",
+      "titleEn": "Politely Declining a Business Proposal",
+      "titleMy": "လုပ်ငန်းအဆိုပြုချက်ကို ယဉ်ကျေးစွာ ငြင်းပယ်ခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Declining a vendor's software proposal respectfully due to budget constraints while keeping goodwill open.",
+      "situationMy": "ဘတ်ဂျက်ကန့်သတ်ချက်ကြောင့် ဝန်ဆောင်မှုအဆိုပြုချက်ကို ဆက်ဆံရေးမပျက် ယဉ်ကျေးစွာ ငြင်းပယ်ခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "相手",
+          "speakerRoleEn": "Vendor",
+          "speakerRoleMy": "ကုမ္ပဏီကိုယ်စားလှယ်",
+          "ja": "先日お送りしたお見積もりについて、ご検討の結果はいかがでしょうか。",
+          "kana": "せんじつおおくりしたおみつもりについて、ごけんとうのけっかはいかがでしょうか。",
+          "romaji": "Senjitsu ookuri shita omitsumori ni tsuite, gokentou no kekka wa ikaga deshou ka.",
+          "en": "Regarding the quote we sent the other day, how did your review turn out?",
+          "my": "မကြာသေးခင်က ပို့ထားတဲ့ ဈေးနှုန်းတွက်ချက်မှုနဲ့ ပတ်သက်ပြီး စဉ်းစားဆုံးဖြတ်ချက် ဘယ်လိုရှိပါသလဲခင်ဗျာ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "あなた",
+          "speakerRoleEn": "Buyer",
+          "speakerRoleMy": "ဝယ်ယူရေးတာဝန်ခံ",
+          "ja": "せっかくご提案いただいたのですが、今回は予算の都合上、見送らせていただくことになりました。",
+          "kana": "せっかくごていあんいただいたのですが、こんかいはよさんのつごうじょう、みおくらせていただくことになりました。",
+          "romaji": "Sekkaku goteian itadaita no desu ga, konkai wa yosan no tsugoujou, miokurasete itadaku koto ni narimashita.",
+          "en": "Even though you kindly gave us that proposal, due to budget constraints this time, we have decided to pass on it.",
+          "my": "တကူးတက အဆိုပြုတင်ပြပေးတဲ့အတွက် ကျေးဇူးတင်ပေမဲ့ ဒီတစ်ကြိမ်တော့ ဘတ်ဂျက်အခြေအနေအရ လက်လျှော့ထားဖို့ ဖြစ်သွားပါတယ်ခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "相手",
+          "speakerRoleEn": "Vendor",
+          "speakerRoleMy": "ကုမ္ပဏီကိုယ်စားလှယ်",
+          "ja": "左様でございますか。承知いたしました。また機会がございましたらよろしくお願いいたします。",
+          "kana": "さようでございますか。しょうちいたしました。またきかいがございましたらよろしくおねがいいたします。",
+          "romaji": "Sayou de gozaimasu ka. Shouchi itashimashita. Mata kikai ga gozaimashitara yoroshiku onegai itashimasu.",
+          "en": "I see. Understood. Should another opportunity arise, we look forward to working with you.",
+          "my": "ဟုတ်ကဲ့လားခင်ဗျာ။ နားလည်သဘောပေါက်ပါပြီ။ နောက်အခွင့်အရေးကြုံရင်လည်း ကူညီခွင့်ပေးပါဦးခင်ဗျာ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "あなた",
+          "speakerRoleEn": "Buyer",
+          "speakerRoleMy": "ဝယ်ယူရေးတာဝန်ခံ",
+          "ja": "ご理解いただきありがとうございます。今後ともどうぞよろしくお願いいたします。",
+          "kana": "ごりかいいただきありがとうございます。こんごともどうぞよろしくおねがいいたします。",
+          "romaji": "Gorikai itadaki arigatou gozaimasu. Kongotomo douzo yoroshiku onegai itashimasu.",
+          "en": "Thank you for your understanding. Please continue to keep in touch going forward.",
+          "my": "နားလည်ပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ နောင်တွင်လည်း ဆက်လက်လက်တွဲသွားကြပါစို့ခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "せっかく〜いただいたのですが",
+          "nuanceMy": "ကြိုးစားပေးမှုကို ကျေးဇူးတင်ပြီးမှ ငြင်းပယ်သည့် နူးညံ့သော စကားခံ"
+        },
+        {
+          "phraseJa": "見送らせていただく",
+          "nuanceMy": "「断る」 ဟု တိုက်ရိုက်မသုံးဘဲ စောင့်ဆိုင်း/လက်လျှော့ပါရစေ ဟု ယဉ်ကျေးစွာ ငြင်းပယ်သည့် စကား"
+        }
+      ],
+      "shadowingTipEn": "Use 見送る ('pass on for now') rather than direct 断る in Japanese B2B communication.",
+      "shadowingTipMy": "ဂျပန်စီးပွားရေးလုပ်ငန်းတွင် 「断る」 (ငြင်းသည်) ဟု တိုက်ရိုက်မပြောဘဲ 「見送らせていただく」 ဟု သွယ်ဝိုက်ယဉ်ကျေးစွာ ပြောဆိုလေ့ရှိသည်။"
+    },
+    {
+      "id": "kaiwa_n2_11_apology_follow_up",
+      "level": "N2",
+      "category": "workplace",
+      "titleJa": "ミスの謝罪と再発防止の報告",
+      "titleEn": "Apologizing for a Mistake & Reporting Prevention Steps",
+      "titleMy": "အမှားအတွက် တောင်းပန်ခြင်းနှင့် ထပ်မဖြစ်စေရန် ပြင်ဆင်ချက် တင်ပြခြင်း",
+      "turnsCount": 4,
+      "situationEn": "Taking ownership of an attachment mistake in a client email, confirming corrective action, and stating prevention steps.",
+      "situationMy": "ဖောက်သည်ထံ ပို့သည့် အီးမေးလ်တွင် ဖိုင်မှားတွဲမိသည့်အတွက် တာဝန်ယူတောင်းပန်ပြီး ထပ်မဖြစ်စေရန် စစ်ဆေးပုံအသစ်ကို တင်ပြခြင်း။",
+      "turns": [
+        {
+          "turnIndex": 1,
+          "speaker": "あなた",
+          "speakerRoleEn": "Staff",
+          "speakerRoleMy": "ဝန်ထမ်း",
+          "ja": "部長、先ほど送ったメールで別の資料を添付してしまいました。大変申し訳ございません。",
+          "kana": "ぶちょう、さきほどおくったメールでべつのしりょうをてんぷしてしまいました。たいへんもうしわけございません。",
+          "romaji": "Buchou, sakihodo okutta meeru de betsu no shiryou o tenpu shite shimaimashita. Taihen moushiwake gozaimasen.",
+          "en": "Director, in the email I sent just now I attached the wrong document. I am deeply sorry.",
+          "my": "ဌာနမှူးခင်ဗျာ၊ ခုနက ပို့လိုက်တဲ့ အီးမေးလ်မှာ တခြားဖိုင်တစ်ခု မှားတွဲမိသွားပါတယ်။ အထူးတောင်းပန်အပ်ပါတယ်ခင်ဗျာ။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 2,
+          "speaker": "部長",
+          "speakerRoleEn": "Director",
+          "speakerRoleMy": "ဌာနမှူး",
+          "ja": "すぐ相手先にはお詫びと正しい資料の再送をしましたか。",
+          "kana": "すぐあいてさきにはおわびとただしいしりょうのさいそうをしましたか。",
+          "romaji": "Sugu aitesaki ni wa owabi to tadashii shiryou no saisou o shimashita ka.",
+          "en": "Did you immediately send an apology and the correct document to the recipient?",
+          "my": "တစ်ဖက်ကုမ္ပဏီကို တောင်းပန်စာနဲ့ ဖိုင်အမှန် ချက်ချင်း ပြန်ပို့ပြီးပြီလား။",
+          "pitchAccent": "nakadaka"
+        },
+        {
+          "turnIndex": 3,
+          "speaker": "あなた",
+          "speakerRoleEn": "Staff",
+          "speakerRoleMy": "ဝန်ထမ်း",
+          "ja": "はい、お電話でお詫び申し上げた上で、先ほど正しい資料をお送りいたしました。",
+          "kana": "はい、おでんわでおわびもうしあげたうえで、さきほどただしいしりょうをおおくりいたしました。",
+          "romaji": "Hai, odenwa de owabi moushiageta ue de, sakihodo tadashii shiryou o ookuri itashimashita.",
+          "en": "Yes, after apologizing by phone, I sent over the correct document just now.",
+          "my": "ဟုတ်ကဲ့၊ ဖုန်းဖြင့် တောင်းပန်စကား ပြောကြားပြီးနောက် ခုနလေးတင် ဖိုင်အမှန်ကို ပေးပို့လိုက်ပါပြီခင်ဗျာ။",
+          "pitchAccent": "heiban"
+        },
+        {
+          "turnIndex": 4,
+          "speaker": "あなた",
+          "speakerRoleEn": "Staff",
+          "speakerRoleMy": "ဝန်ထမ်း",
+          "ja": "今後このようなミスを繰り返さないよう、送信前の二重チェックを徹底いたします。",
+          "kana": "こんごこのようなミスをくりかえさないよう、そうしんまえのにじゅうチェックをてっていいたします。",
+          "romaji": "Kongo kono you na misu o kurikaesanai you, soushinmae no nijuu chekku o tettei itashimasu.",
+          "en": "So as not to repeat this kind of mistake going forward, I will strictly enforce double-checking before sending.",
+          "my": "နောင်တွင် ဤကဲ့သို့ အမှားမျိုး ထပ်မဖြစ်စေရန် မပို့မီ နှစ်ခါပြန် စစ်ဆေးမှုကို တင်းတင်းကျပ်ကျပ် လုပ်ဆောင်ပါမည်။",
+          "pitchAccent": "nakadaka"
+        }
+      ],
+      "spokenExpressions": [
+        {
+          "phraseJa": "お詫び申し上げた上で",
+          "nuanceMy": "「〜た上で」 (တောင်းပန်ပြီးသည့်နောက်မှ) ကို Humble Keigo ဖြင့် တွဲသုံးခြင်း"
+        },
+        {
+          "phraseJa": "二重チェックを徹底いたします",
+          "nuanceMy": "နှစ်ထပ်ပြန်စစ်ဆေးခြင်းကို အလေးအနက် လုပ်ဆောင်ပါမည် ဟု ကတိပြုသည့် စကား"
+        }
+      ],
+      "shadowingTipEn": "Follow Japanese workplace Horenso rhythm: apologize clearly, confirm immediate fix, and state concrete prevention.",
+      "shadowingTipMy": "ဂျပန်လုပ်ငန်းခွင် စည်းကမ်းအတိုင်း (၁) အမှားဝန်ခံတောင်းပန်ခြင်း၊ (၂) ဖြေရှင်းပြီးစီးမှု၊ (၃) ထပ်မဖြစ်အောင် ကာကွယ်ပုံ အစဉ်လိုက် ပြောပါ။"
     }
   ]
 }

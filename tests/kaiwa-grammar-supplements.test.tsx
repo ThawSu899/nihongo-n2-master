@@ -102,17 +102,17 @@ const mockPack = {
 } as unknown as LessonPack;
 
 describe('Vault-Synthesized Kaiwa & Grammar Supplement Suites', () => {
-  it('loads 20 original Kaiwa scenarios spanning N4, N3, and N2 without duplicating N5 IDs', () => {
+  it('loads 28 original Kaiwa scenarios spanning N5-N2 without duplicating N5 IDs', () => {
     const scenarios = kaiwaSupplementJson.scenarios;
-    expect(scenarios.length).toBe(20);
-    expect(KAIWA_SUPPLEMENT_SCENARIOS.length).toBe(20);
+    expect(scenarios.length).toBe(28);
+    expect(KAIWA_SUPPLEMENT_SCENARIOS.length).toBe(28);
 
     const n5Ids = new Set(BEGINNER_SHADOWING_SCENARIOS.map((s) => s.id));
-    const counts = { N4: 0, N3: 0, N2: 0 };
+    const counts = { N5: 0, N4: 0, N3: 0, N2: 0 };
 
     for (const s of scenarios) {
       expect(n5Ids.has(s.id)).toBe(false);
-      counts[s.level as 'N4' | 'N3' | 'N2']++;
+      counts[s.level as 'N5' | 'N4' | 'N3' | 'N2']++;
       expect(HAS_MYANMAR.test(s.titleMy)).toBe(true);
       expect(HAS_ZAWGYI.test(s.titleMy)).toBe(false);
       expect(HAS_MYANMAR.test(s.situationMy)).toBe(true);
@@ -128,13 +128,13 @@ describe('Vault-Synthesized Kaiwa & Grammar Supplement Suites', () => {
       }
     }
 
-    expect(counts).toEqual({ N4: 6, N3: 7, N2: 7 });
+    expect(counts).toEqual({ N5: 4, N4: 6, N3: 7, N2: 11 });
   });
 
-  it('loads 56 N4-N2 grammar contrast drills into CRAM_QUESTION_BANK with clean Burmese & structure', () => {
-    expect(grammarDrillsJson.drills.length).toBe(56);
-    expect(SUPPLEMENT_GRAMMAR_DRILLS.length).toBe(56);
-    expect(CRAM_QUESTION_BANK.length).toBeGreaterThanOrEqual(86);
+  it('loads 100 N4-N2 grammar contrast drills into CRAM_QUESTION_BANK with clean Burmese & structure', () => {
+    expect(grammarDrillsJson.drills.length).toBe(100);
+    expect(SUPPLEMENT_GRAMMAR_DRILLS.length).toBe(100);
+    expect(CRAM_QUESTION_BANK.length).toBeGreaterThanOrEqual(130);
 
     const ids = new Set<string>();
     for (const q of CRAM_QUESTION_BANK) {
@@ -169,13 +169,14 @@ describe('Vault-Synthesized Kaiwa & Grammar Supplement Suites', () => {
 
     expect(html).toContain('data-testid="kaiwa-supplement-panel"');
     expect(html).toContain('Lesson (N4)');
+    expect(html).toContain('N5 Survival');
     expect(html).toContain('N4 Daily/Work');
     expect(html).toContain('N3 Spoken');
     expect(html).toContain('N2 Business');
     expect(html).toContain('leading-[1.68]');
   });
 
-  it('renders GrammarCramLab setup screen with JLPT level scope tabs and 86 drills', () => {
+  it('renders GrammarCramLab setup screen with JLPT level scope tabs and 130 drills', () => {
     const html = renderToString(
       React.createElement(
         GlobalShortcutProvider,
@@ -191,7 +192,7 @@ describe('Vault-Synthesized Kaiwa & Grammar Supplement Suites', () => {
     expect(html).toContain('N4 Traps');
     expect(html).toContain('N3 Focus');
     expect(html).toContain('N2 Core');
-    expect(html).toContain('86 Drills');
+    expect(html).toContain('130 Drills');
     expect(html).toContain('leading-[1.68]');
   });
 });
