@@ -1,0 +1,1874 @@
+{
+  "version": "1.0.0",
+  "sourceAttribution": "Original copyright-safe JLPT N5-N2 Dokkai reading passages inspired by Batch 3 exam format gaps (Speed Reading, Route/Timetable Lookup, Pronoun Reference, Economic/Contrastive Essays, Formal Notices).",
+  "passages": [
+    {
+      "id": "dokkai_supp_n5_01",
+      "title": "Apartment Garbage Separation Rules",
+      "titleJa": "アパートのごみ出しルール（お知らせ）",
+      "format": "tanki",
+      "formatLabel": "N5 実用文 (Notice)",
+      "level": "N5",
+      "targetMinutes": 2,
+      "targetCpm": 180,
+      "fullText": "アパートの皆さんへ。ごみを出す日と時間を守ってください。\nもえるごみは毎週月曜日と木曜日の朝八時までに出します。ペットボトルとびん・かんは水曜日の朝に出してください。\n夜に出したり、ごみ袋を分けなかったりすると、ごみを持って行ってもらえません。ご協力をお願いします。",
+      "translation": "To all apartment residents: Please follow the days and times for taking out trash. Burnable garbage is put out by 8:00 AM every Monday and Thursday. Please put out PET bottles, glass bottles, and cans on Wednesday mornings. If you put trash out at night or do not separate bags, it will not be collected. Thank you for your cooperation.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "アパートの皆さんへ。ごみを出す日と時間を守ってください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_01_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "アパートの皆さんへ。"
+            },
+            {
+              "id": "dokkai_supp_n5_01_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "ごみを出す日と時間を守ってください。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "もえるごみは毎週月曜日と木曜日の朝八時までに出します。ペットボトルとびん・かんは水曜日の朝に出してください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_01_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "もえるごみは毎週月曜日と木曜日の朝八時までに出します。"
+            },
+            {
+              "id": "dokkai_supp_n5_01_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "ペットボトルとびん・かんは水曜日の朝に出してください。",
+              "isEvidenceForQuestionId": "dokkai_supp_n5_01_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "夜に出したり、ごみ袋を分けなかったりすると、ごみを持って行ってもらえません。ご協力をお願いします。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_01_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "夜に出したり、ごみ袋を分けなかったりすると、ごみを持って行ってもらえません。",
+              "isAuthorClaim": true
+            },
+            {
+              "id": "dokkai_supp_n5_01_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "ご協力をお願いします。"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "もえるごみ",
+          "reading": "もえるごみ",
+          "pos": "名詞",
+          "meaningEn": "Burnable garbage",
+          "meaningMy": "မီးရှို့ဖျက်ဆီးနိုင်သော အမှိုက်",
+          "level": "N5"
+        },
+        {
+          "term": "ごみ袋",
+          "reading": "ごみぶくろ",
+          "pos": "名詞",
+          "meaningEn": "Garbage bag",
+          "meaningMy": "အမှိုက်အိတ်",
+          "level": "N5"
+        },
+        {
+          "term": "守る",
+          "reading": "まもる",
+          "pos": "動詞",
+          "meaningEn": "To follow / obey rules",
+          "meaningMy": "စည်းကမ်းလိုက်နာသည်",
+          "level": "N5"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n5_01_q1",
+          "prompt": "ペットボトルはいつ出しますか。",
+          "promptJa": "ペットボトルはいつ出しますか。",
+          "choices": [
+            "月曜日の夜",
+            "水曜日の朝",
+            "木曜日の朝八時",
+            "毎日いつでも"
+          ],
+          "answer": "水曜日の朝",
+          "explanation": "第2段落に「ペットボトルとびん・かんは水曜日の朝に出してください」と書いてあります။ (ပလတ်စတစ်ဘူးများကို ဗုဒ္ဓဟူးနေ့ နံနက်တွင် ထုတ်ရပါမည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n5_01_p2_s2"
+          ],
+          "strategyTip": "အချိန်ဇယားနှင့် စည်းကမ်းမေးခွန်းများတွင် ပစ္စည်းအမည် (ペットボトル) ပါသည့် ဝါကျကို တိုက်ရိုက်ရှာပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n5_02",
+      "title": "City Library Guide & Borrowing Limits",
+      "titleJa": "市立図書館の利用案内（案内文）",
+      "format": "tanki",
+      "formatLabel": "N5 情報検索 (Guide)",
+      "level": "N5",
+      "targetMinutes": 2,
+      "targetCpm": 180,
+      "fullText": "さくら図書館へようこそ。本を借りたい人は、まず受付で利用カードを作ってください。\nカードを作るには、名前と住所がわかるもの（在留カードや学生証など）が必要です。\n一人のカードで本は十冊まで、二週間借りることができます。月曜日は休みですのでご注意ください。",
+      "translation": "Welcome to Sakura Library. Anyone who wants to borrow books should first make a user card at reception. To make a card, an ID showing your name and address (such as residence card or student ID) is required. On one card, you can borrow up to 10 books for two weeks. Please note the library is closed on Mondays.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "さくら図書館へようこそ。本を借りたい人は、まず受付で利用カードを作ってください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_02_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "さくら図書館へようこそ。"
+            },
+            {
+              "id": "dokkai_supp_n5_02_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "本を借りたい人は、まず受付で利用カードを作ってください。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "カードを作るには、名前と住所がわかるもの（在留カードや学生証など）が必要です。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_02_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "カードを作るには、名前と住所がわかるもの（在留カードや学生証など）が必要です。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "一人のカードで本は十冊まで、二週間借りることができます。月曜日は休みですのでご注意ください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_02_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "一人のカードで本は十冊まで、二週間借りることができます。",
+              "isEvidenceForQuestionId": "dokkai_supp_n5_02_q1"
+            },
+            {
+              "id": "dokkai_supp_n5_02_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "月曜日は休みですのでご注意ください。",
+              "isAuthorClaim": true
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "受付",
+          "reading": "うけつけ",
+          "pos": "名詞",
+          "meaningEn": "Reception desk",
+          "meaningMy": "ဧည့်ကြိုကောင်တာ",
+          "level": "N5"
+        },
+        {
+          "term": "住所",
+          "reading": "じゅうしょ",
+          "pos": "名詞",
+          "meaningEn": "Address",
+          "meaningMy": "နေရပ်လိပ်စာ",
+          "level": "N5"
+        },
+        {
+          "term": "借りる",
+          "reading": "かりる",
+          "pos": "動詞",
+          "meaningEn": "To borrow",
+          "meaningMy": "ငှားရမ်းသည်",
+          "level": "N5"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n5_02_q1",
+          "prompt": "図書館のルールについて、正しいものはどれですか。",
+          "promptJa": "図書館のルールについて、正しいものはどれですか。",
+          "choices": [
+            "学生証があれば本を借りられますが、カードはいりません。",
+            "一日に十冊までしか図書館の中で読めません。",
+            "利用カードがあれば、本を十冊まで二週間借りられます。",
+            "月曜日の午後なら本を返すことができます。"
+          ],
+          "answer": "利用カードがあれば、本を十冊まで二週間借りられます。",
+          "explanation": "本文に「一人のカードで本は十冊まで、二週間借りることができます」とあり、月曜日は休館日です။ (ကတ်တစ်ကတ်လျှင် စာအုပ် ၁၀ အုပ်အထိ နှစ်ပတ် ငှားနိုင်ပြီး တနင်္လာနေ့တိုင်း ပိတ်ပါသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n5_02_p3_s1"
+          ],
+          "strategyTip": "အရေအတွက် (十冊) နှင့် ကြာချိန် (二週間)၊ ပိတ်ရက် (月曜日) တို့ကို မျဉ်းသားမှတ်သားပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n5_03",
+      "title": "Weekend Plans & Supermarket Shopping",
+      "titleJa": "週末の買い物と料理の予定（日記）",
+      "format": "tanki",
+      "formatLabel": "N5 短文 (Diary)",
+      "level": "N5",
+      "targetMinutes": 2,
+      "targetCpm": 190,
+      "fullText": "今週の土曜日は友達のヤンさんが私の部屋へ遊びに来ます。二人でカレーを作る予定です。\n金曜日の仕事が終わってから、駅前のスーパーで肉と野菜を買います。でも、お米は部屋にたくさんあるから買いません。\n当日は朝十時に部屋を掃除して、十一時に駅の改札でヤンさんと会います。",
+      "translation": "This Saturday my friend Yan is coming over to my room to hang out. We plan to make curry together. After work finishes on Friday, I will buy meat and vegetables at the supermarket in front of the station. However, I have plenty of rice in my room, so I won't buy any. On the day, I will clean my room at 10 AM and meet Yan at the station ticket gate at 11.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "今週の土曜日は友達のヤンさんが私の部屋へ遊びに来ます。二人でカレーを作る予定です。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_03_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "今週の土曜日は友達のヤンさんが私の部屋へ遊びに来ます。"
+            },
+            {
+              "id": "dokkai_supp_n5_03_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "二人でカレーを作る予定です。",
+              "isAuthorClaim": true
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "金曜日の仕事が終わってから、駅前のスーパーで肉と野菜を買います。でも、お米は部屋にたくさんあるから買いません。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_03_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "金曜日の仕事が終わってから、駅前のスーパーで肉と野菜を買います。",
+              "isEvidenceForQuestionId": "dokkai_supp_n5_03_q1"
+            },
+            {
+              "id": "dokkai_supp_n5_03_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "でも、お米は部屋にたくさんあるから買いません。",
+              "isEvidenceForQuestionId": "dokkai_supp_n5_03_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "当日は朝十時に部屋を掃除して、十一時に駅の改札でヤンさんと会います。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_03_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "当日は朝十時に部屋を掃除して、十一時に駅の改札でヤンさんと会います。"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "予定",
+          "reading": "よてい",
+          "pos": "名詞",
+          "meaningEn": "Plan / schedule",
+          "meaningMy": "အစီအစဉ်",
+          "level": "N5"
+        },
+        {
+          "term": "改札",
+          "reading": "かいさつ",
+          "pos": "名詞",
+          "meaningEn": "Station ticket gate",
+          "meaningMy": "ဘူတာလက်မှတ်စစ်ဂိတ်",
+          "level": "N5"
+        },
+        {
+          "term": "掃除",
+          "reading": "そうじ",
+          "pos": "名詞・する",
+          "meaningEn": "Cleaning",
+          "meaningMy": "သန့်ရှင်းရေးလုပ်ခြင်း",
+          "level": "N5"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n5_03_q1",
+          "prompt": "金曜日にスーパーで何を買いますか。",
+          "promptJa": "金曜日にスーパーで何を買いますか。",
+          "choices": [
+            "お米と肉",
+            "肉と野菜",
+            "カレーのお弁当",
+            "お米と野菜"
+          ],
+          "answer": "肉と野菜",
+          "explanation": "「お米は部屋にたくさんあるから買いません」と書いてあるため、買うのは肉と野菜だけです။ (ထမင်းဆန် အခန်းထဲမှာ အများကြီးရှိလို့ မဝယ်ဘဲ အသားနဲ့ ဟင်းသီးဟင်းရွက်ပဲ ဝယ်မှာပါ။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n5_03_p2_s1",
+            "dokkai_supp_n5_03_p2_s2"
+          ],
+          "strategyTip": "「でも〜ません」 နောက်က ငြင်းပယ်ချက် (အမယ်မဝယ်တော့ခြင်း) ကို အထူးသတိထားပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n5_04",
+      "title": "Cafe Lunch Menu & Discount Memo",
+      "titleJa": "喫茶店「みどり」のランチメニュー（チラシ）",
+      "format": "tanki",
+      "formatLabel": "N5 チラシ (Flyer)",
+      "level": "N5",
+      "targetMinutes": 2,
+      "targetCpm": 190,
+      "fullText": "喫茶店「みどり」では、毎日十一時半から二時まで安いランチセットがあります。\nパンセットは七百円、パスタセットは九百円です。どちらにもサラダと飲み物がついています。\n学生証を見せると、百円安くなります。土日はランチセットがお休みですので気をつけてください。",
+      "translation": "At Cafe Midori, there is an affordable lunch set every day from 11:30 to 2:00. The bread set is 700 yen and the pasta set is 900 yen. Both come with salad and a drink. If you show your student ID, it becomes 100 yen cheaper. Please be careful as the lunch set is unavailable on weekends.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "喫茶店「みどり」では、毎日十一時半から二時まで安いランチセットがあります。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_04_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "喫茶店「みどり」では、毎日十一時半から二時まで安いランチセットがあります。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "パンセットは七百円、パスタセットは九百円です。どちらにもサラダと飲み物がついています。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_04_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "パンセットは七百円、パスタセットは九百円です。",
+              "isEvidenceForQuestionId": "dokkai_supp_n5_04_q1"
+            },
+            {
+              "id": "dokkai_supp_n5_04_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "どちらにもサラダと飲み物がついています。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "学生証を見せると、百円安くなります。土日はランチセットがお休みですので気をつけてください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n5_04_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "学生証を見せると、百円安くなります。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n5_04_q1"
+            },
+            {
+              "id": "dokkai_supp_n5_04_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "土日はランチセットがお休みですので気をつけてください。"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "喫茶店",
+          "reading": "きっさてん",
+          "pos": "名詞",
+          "meaningEn": "Coffee shop / cafe",
+          "meaningMy": "ကော်ဖီဆိုင်",
+          "level": "N5"
+        },
+        {
+          "term": "割引・安い",
+          "reading": "やすい",
+          "pos": "い形容詞",
+          "meaningEn": "Cheap / discounted",
+          "meaningMy": "ဈေးသက်သာသော",
+          "level": "N5"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n5_04_q1",
+          "prompt": "大学生が火曜日の十二時にパスタセットを頼みました。いくらはらいますか。",
+          "promptJa": "大学生が火曜日の十二時にパスタセットを頼みました。いくらはらいますか。",
+          "choices": [
+            "七百円",
+            "八百円",
+            "九百円",
+            "千円"
+          ],
+          "answer": "八百円",
+          "explanation": "パスタセットは900円で、学生証を見せると100円安くなるため、900 - 100 = 800円です။ (ပါစတာ Set ၉၀၀ ယန်းမှ ကျောင်းသားကတ်ပြလျှင် ၁၀၀ ယန်းလျှော့သဖြင့် ၈၀၀ ယန်း ကျသင့်ပါသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n5_04_p2_s1",
+            "dokkai_supp_n5_04_p3_s1"
+          ],
+          "strategyTip": "ဈေးနှုန်းတွက်မေးခွန်းများတွင် အချိန် (火曜日12時 = ランチOK) နှင့် လျှော့ဈေးအခြေအနေ (学生証 = -100円) နှစ်ခုလုံး စစ်ပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n4_01",
+      "title": "Online Shopping vs Physical Stores",
+      "titleJa": "インターネットでの買い物が増えた理由（N4 読解）",
+      "format": "tanki",
+      "formatLabel": "N4 短文 (Speed Reading)",
+      "level": "N4",
+      "targetMinutes": 3,
+      "targetCpm": 220,
+      "fullText": "最近、お店に行かずにインターネットで服や日用品を買う人がとても増えています。\n二十四時間いつでも注文でき、重い荷物も家まで届けてくれるからです。それに、同じ商品でもいろいろな店の値段を簡単に比べることができます。\nしかし、実際に実物を触ってサイズや色を確かめられないという不便な点もあります。そのため、まず店で見てからネットで買う人も少なくありません。",
+      "translation": "Recently, the number of people buying clothes and daily necessities online without going to stores has grown greatly. That is because you can order anytime 24 hours a day and heavy packages are delivered right to your home. Furthermore, you can easily compare prices of the same product across different shops. However, there is an inconvenient point that you cannot actually touch the real item to confirm size or color. For that reason, quite a few people first check in-store and then buy online.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "最近、お店に行かずにインターネットで服や日用品を買う人がとても増えています。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_01_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "最近、お店に行かずにインターネットで服や日用品を買う人がとても増えています。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "二十四時間いつでも注文でき、重い荷物も家まで届けてくれるからです。それに、同じ商品でもいろいろな店の値段を簡単に比べることができます。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_01_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "二十四時間いつでも注文でき、重い荷物も家まで届けてくれるからです。"
+            },
+            {
+              "id": "dokkai_supp_n4_01_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "それに、同じ商品でもいろいろな店の値段を簡単に比べることができます。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "しかし、実際に実物を触ってサイズや色を確かめられないという不便な点もあります。そのため、まず店で見てからネットで買う人も少なくありません。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_01_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "しかし、実際に実物を触ってサイズや色を確かめられないという不便な点もあります。",
+              "isEvidenceForQuestionId": "dokkai_supp_n4_01_q1"
+            },
+            {
+              "id": "dokkai_supp_n4_01_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "そのため、まず店で見てからネットで買う人も少なくありません。",
+              "isAuthorClaim": true
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "日用品",
+          "reading": "にちようひん",
+          "pos": "名詞",
+          "meaningEn": "Daily necessities",
+          "meaningMy": "နေ့စဉ်သုံးပစ္စည်းများ",
+          "level": "N4"
+        },
+        {
+          "term": "実物",
+          "reading": "じつぶつ",
+          "pos": "名詞",
+          "meaningEn": "The real/actual object",
+          "meaningMy": "ပစ္စည်းအစစ်အမှန်",
+          "level": "N4"
+        },
+        {
+          "term": "比べる",
+          "reading": "くらべる",
+          "pos": "動詞",
+          "meaningEn": "To compare",
+          "meaningMy": "နှိုင်းယှဉ်သည်",
+          "level": "N4"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n4_01_q1",
+          "prompt": "インターネットで買うことの良くない点は何ですか。",
+          "promptJa": "インターネットで買うことの良くない点は何ですか。",
+          "choices": [
+            "値段を比べることが難しいこと",
+            "二十四時間注文できないこと",
+            "実物を触って色やサイズを確認できないこと",
+            "重い荷物を自分で持たなければならないこと"
+          ],
+          "answer": "実物を触って色やサイズを確認できないこと",
+          "explanation": "「しかし」の後の文に「実際に実物を触ってサイズや色を確かめられないという不便な点もあります」と書かれています။ (「しかし」 နောက်က အဆင်မပြေသည့်အချက်ကို ရှာဖွေပါ — အရွယ်အစားနှင့် အရောင်ကို ကိုယ်တိုင်ထိတွေ့ စစ်ဆေးမရခြင်း ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n4_01_p3_s1"
+          ],
+          "strategyTip": "အားနည်းချက်/ပြဿနာ မေးလျှင် 「しかし・ところが」 နောက်က ဝါကျကို ဦးစားပေးဖတ်ပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n4_02",
+      "title": "Part-Time Shift Swap Request Message",
+      "titleJa": "アルバイトのシフト変更のお願い（メール）",
+      "format": "tanki",
+      "formatLabel": "N4 メール (Workplace Email)",
+      "level": "N4",
+      "targetMinutes": 3,
+      "targetCpm": 220,
+      "fullText": "店長へ。来週の火曜日ですが、母が日本へ来ることになったので、空港まで迎えに行かなければなりません。\nそれで、火曜日の夕方五時からのシフトを休ませていただけないでしょうか。同じバイトの林さんに相談したら、代わりに五時から九時まで入ってくれると言っています。\nその代わり、水曜日のシフトには私がいつも通り入ります。お返事をお待ちしています。",
+      "translation": "To Manager: Regarding next Tuesday, since my mother ended up coming to Japan, I have to pick her up at the airport. Therefore, could I please take off the shift starting at 5 PM on Tuesday? When I consulted fellow part-timer Hayashi, she said she would cover 5 to 9 instead of me. In return, I will work Wednesday's shift as usual. Looking forward to your reply.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "店長へ。来週の火曜日ですが、母が日本へ来ることになったので、空港まで迎えに行かなければなりません。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_02_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "店長へ。",
+              "isEvidenceForQuestionId": "dokkai_supp_n4_02_q1"
+            },
+            {
+              "id": "dokkai_supp_n4_02_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "来週の火曜日ですが、母が日本へ来ることになったので、空港まで迎えに行かなければなりません。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "それで、火曜日の夕方五時からのシフトを休ませていただけないでしょうか。同じバイトの林さんに相談したら、代わりに五時から九時まで入ってくれると言っています。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_02_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "それで、火曜日の夕方五時からのシフトを休ませていただけないでしょうか。",
+              "isAuthorClaim": true
+            },
+            {
+              "id": "dokkai_supp_n4_02_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "同じバイトの林さんに相談したら、代わりに五時から九時まで入ってくれると言っています。",
+              "isEvidenceForQuestionId": "dokkai_supp_n4_02_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "その代わり、水曜日のシフトには私がいつも通り入ります。お返事をお待ちしています。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_02_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "その代わり、水曜日のシフトには私がいつも通り入ります。"
+            },
+            {
+              "id": "dokkai_supp_n4_02_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "お返事をお待ちしています。"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "迎えに行く",
+          "reading": "むかえにいく",
+          "pos": "表現",
+          "meaningEn": "Go to pick someone up",
+          "meaningMy": "သွားကြိုသည်",
+          "level": "N4"
+        },
+        {
+          "term": "代わりに",
+          "reading": "かわりに",
+          "pos": "表現",
+          "meaningEn": "Instead of / in place of",
+          "meaningMy": "အစား / ကိုယ်စား",
+          "level": "N4"
+        },
+        {
+          "term": "相談する",
+          "reading": "そうだんする",
+          "pos": "動詞",
+          "meaningEn": "To consult / discuss",
+          "meaningMy": "တိုင်ပင်ဆွေးနွေးသည်",
+          "level": "N4"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n4_02_q1",
+          "prompt": "このメールを書いた人は、次に火曜日の夕方どうなりますか。",
+          "promptJa": "このメールを書いた人は、次に火曜日の夕方どうなりますか。",
+          "choices": [
+            "五時から九時までアルバイトをします。",
+            "林さんの代わりに水曜日も休みます。",
+            "空港へ母を迎えに行くため、仕事を休みます。",
+            "店長と一緒に空港へ行きます。"
+          ],
+          "answer": "空港へ母を迎えに行くため、仕事を休みます。",
+          "explanation": "筆者は母を空港へ迎えに行くため火曜日のシフトを休み、林さんが代わりに働きます။ (စာရေးသူက အမေ့ကို လေဆိပ်သွားကြိုရန် အင်္ဂါနေ့အလုပ်နားမည်ဖြစ်ပြီး ဟယာရှိစံက အစားဝင်ပေးမည်ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n4_02_p1_s1",
+            "dokkai_supp_n4_02_p2_s2"
+          ],
+          "strategyTip": "「誰が何をするか」 (ဘယ်သူက ဘာလုပ်မလဲ — စာရေးသူ vs 林さん) ကို မရောထွေးအောင် ခွဲမှတ်ပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n4_03",
+      "title": "Community Sports Day Flyer",
+      "titleJa": "市民スポーツ大会のご案内（お知らせ）",
+      "format": "chuki",
+      "formatLabel": "N4 案内文 (Event Notice)",
+      "level": "N4",
+      "targetMinutes": 4,
+      "targetCpm": 230,
+      "fullText": "十月十日（日）に、中央公園で市民スポーツ大会を行います。参加したい人は、九月三十日までに市役所の窓口か電話で申し込んでください。\n動きやすい服と運動靴を持ってきてください。飲み物は会場で一人一本配りますが、足りない人は自分で用意してください。\nなお、雨が降った場合は、公園ではなく近くの市民体育館で行いますので、当日は朝七時に市のホームページを確認してください。",
+      "translation": "On Sunday October 10, a Citizens' Sports Festival will be held at Central Park. Those wanting to participate should apply by September 30 at the city hall counter or by phone. Please bring comfortable clothes and athletic shoes. One bottle of drink per person will be distributed at the venue, so anyone needing more should prepare their own. In addition, if it rains, it will be held at the nearby Municipal Gymnasium rather than the park, so please check the city homepage at 7 AM on the day.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "十月十日（日）に、中央公園で市民スポーツ大会を行います。参加したい人は、九月三十日までに市役所の窓口か電話で申し込んでください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_03_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "十月十日（日）に、中央公園で市民スポーツ大会を行います。"
+            },
+            {
+              "id": "dokkai_supp_n4_03_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "参加したい人は、九月三十日までに市役所の窓口か電話で申し込んでください。",
+              "isEvidenceForQuestionId": "dokkai_supp_n4_03_q2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "動きやすい服と運動靴を持ってきてください。飲み物は会場で一人一本配りますが、足りない人は自分で用意してください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_03_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "動きやすい服と運動靴を持ってきてください。"
+            },
+            {
+              "id": "dokkai_supp_n4_03_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "飲み物は会場で一人一本配りますが、足りない人は自分で用意してください。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "なお、雨が降った場合は、公園ではなく近くの市民体育館で行いますので、当日は朝七時に市のホームページを確認してください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_03_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "なお、雨が降った場合は、公園ではなく近くの市民体育館で行いますので、当日は朝七時に市のホームページを確認してください。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n4_03_q1"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "申し込む",
+          "reading": "もうしこむ",
+          "pos": "動詞",
+          "meaningEn": "To apply / register",
+          "meaningMy": "လျှောက်ထားသည်",
+          "level": "N4"
+        },
+        {
+          "term": "運動靴",
+          "reading": "うんどうぐつ",
+          "pos": "名詞",
+          "meaningEn": "Athletic sneakers",
+          "meaningMy": "အားကစားဖိနပ်",
+          "level": "N4"
+        },
+        {
+          "term": "体育館",
+          "reading": "たいいくかん",
+          "pos": "名詞",
+          "meaningEn": "Gymnasium",
+          "meaningMy": "အားကစားခန်းမ",
+          "level": "N4"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n4_03_q1",
+          "prompt": "参加する人が注意しなければならないことはどれですか。",
+          "promptJa": "参加する人が注意しなければならないことはどれですか。",
+          "choices": [
+            "十月十日までに申し込まなければなりません。",
+            "飲み物は会場で売っていないので必ず全部自分で持っていきます。",
+            "雨の日は公園ではなく体育館でやるかどうか、朝七時に確認します。",
+            "電話では申し込むことができません。"
+          ],
+          "answer": "雨の日は公園ではなく体育館でやるかどうか、朝七時に確認します。",
+          "explanation": "締め切りは「九月三十日まで」で、飲み物は一本配られます。雨天時は体育館に変更され、朝七時にホームページを確認します။ (လျှောက်လွှာပိတ်ရက်မှာ စက်တင်ဘာ ၃၀ ဖြစ်ပြီး မိုးရွာပါက မနက် ၇ နာရီတွင် website ၌ အတည်ပြုရပါမည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n4_03_p3_s1"
+          ],
+          "strategyTip": "イベント案内では「締切日」「持ち物」「雨天時」の3点をチェックします။"
+        },
+        {
+          "id": "dokkai_supp_n4_03_q2",
+          "prompt": "どうやって申し込みますか。",
+          "promptJa": "どうやって申し込みますか。",
+          "choices": [
+            "ホームページからだけ",
+            "市役所の窓口か電話で",
+            "当日公園の受付で",
+            "手紙だけで"
+          ],
+          "answer": "市役所の窓口か電話で",
+          "explanation": "第1段落に「市役所の窓口か電話で申し込んでください」とあります။ (မြို့တော်ခန်းမကောင်တာ သို့မဟုတ် ဖုန်းဖြင့် လျှောက်ထားရမည်ဟု ဖော်ပြထားသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n4_03_p1_s2"
+          ],
+          "strategyTip": "「ホームページで確認」は当日の雨天確認用であり、申し込み方法ではありません。"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n4_04",
+      "title": "Tips for Packing Lightly When Traveling",
+      "titleJa": "旅行の荷物を少なくする工夫（エッセイ）",
+      "format": "tanki",
+      "formatLabel": "N4 短文 (Daily Essay)",
+      "level": "N4",
+      "targetMinutes": 3,
+      "targetCpm": 230,
+      "fullText": "旅行に行くとき、「念のため」と思っていろいろな物をかばんに入れてしまいがちです。しかし、荷物が重くなると、歩くのが大変になってせっかくの旅行が楽しめません。\n私は三日以内の旅行なら、大きなスーツケースではなくリュック一つだけで行きます。ホテルにあるタオルやシャンプーを持って行かなくてもいいからです。\nお土産を買うスペースを残しておくことも大切です。帰りは行きより荷物が重くなることを忘れないでください。",
+      "translation": "When going on a trip, we tend to put various things in our bag thinking 'just in case.' However, when luggage gets heavy, walking becomes exhausting and we can't enjoy the trip we looked forward to. For trips under three days, I go with just one backpack instead of a big suitcase, because I don't need to bring towels or shampoo already at the hotel. Leaving space for souvenirs is also important. Don't forget your bag will be heavier on the return than on the way there.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "旅行に行くとき、「念のため」と思っていろいろな物をかばんに入れてしまいがちです。しかし、荷物が重くなると、歩くのが大変になってせっかくの旅行が楽しめません。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_04_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "旅行に行くとき、「念のため」と思っていろいろな物をかばんに入れてしまいがちです。"
+            },
+            {
+              "id": "dokkai_supp_n4_04_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "しかし、荷物が重くなると、歩くのが大変になってせっかくの旅行が楽しめません。",
+              "isEvidenceForQuestionId": "dokkai_supp_n4_04_q1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "私は三日以内の旅行なら、大きなスーツケースではなくリュック一つだけで行きます。ホテルにあるタオルやシャンプーを持って行かなくてもいいからです。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_04_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "私は三日以内の旅行なら、大きなスーツケースではなくリュック一つだけで行きます。"
+            },
+            {
+              "id": "dokkai_supp_n4_04_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "ホテルにあるタオルやシャンプーを持って行かなくてもいいからです。",
+              "isEvidenceForQuestionId": "dokkai_supp_n4_04_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "お土産を買うスペースを残しておくことも大切です。帰りは行きより荷物が重くなることを忘れないでください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n4_04_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "お土産を買うスペースを残しておくことも大切です。",
+              "isAuthorClaim": true
+            },
+            {
+              "id": "dokkai_supp_n4_04_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "帰りは行きより荷物が重くなることを忘れないでください。",
+              "isAuthorClaim": true
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "念のため",
+          "reading": "ねんのため",
+          "pos": "表現",
+          "meaningEn": "Just in case",
+          "meaningMy": "စိတ်ချရအောင် / လိုရမယ်ရ",
+          "level": "N4"
+        },
+        {
+          "term": "せっかく",
+          "reading": "せっかく",
+          "pos": "副詞",
+          "meaningEn": "With much effort / precious",
+          "meaningMy": "တကူးတက / အခွင့်ကောင်း",
+          "level": "N4"
+        },
+        {
+          "term": "お土産",
+          "reading": "おみやげ",
+          "pos": "名詞",
+          "meaningEn": "Souvenir",
+          "meaningMy": "အမှတ်တရလက်ဆောင်",
+          "level": "N4"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n4_04_q1",
+          "prompt": "筆者が三日以内の旅行にリュック一つで行く理由は何ですか。",
+          "promptJa": "筆者が三日以内の旅行にリュック一つで行く理由は何ですか。",
+          "choices": [
+            "お土産をまったく買わないことにしているから",
+            "ホテルにあるタオルなどを自分で持参する必要がなく、軽い方が楽しめるから",
+            "スーツケースを持っていないから",
+            "帰りの荷物を少なくするためホテルに送るから"
+          ],
+          "answer": "ホテルにあるタオルなどを自分で持参する必要がなく、軽い方が楽しめるから",
+          "explanation": "荷物が重いと楽しめないことと、ホテルにあるタオルやシャンプーを持参しなくてよいことが理由として挙げられています။ (ဟိုတယ်တွင် ရှိပြီးသားပစ္စည်းများ သယ်စရာမလိုသည့်အပြင် အထုပ်ပေါ့ပါးမှ ခရီးစဉ်ကို ပျော်ရွှင်နိုင်သောကြောင့် ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n4_04_p1_s2",
+            "dokkai_supp_n4_04_p2_s2"
+          ],
+          "strategyTip": "「〜からです」 (အကြောင်းပြချက် ဝါကျ) ကို ရှာဖွေပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n3_01",
+      "title": "Shuttle Bus Route & Timetable Rules",
+      "titleJa": "美術館行きシャトルバスの時刻表・利用案内（情報検索）",
+      "format": "chuki",
+      "formatLabel": "N3 情報検索 (Timetable)",
+      "level": "N3",
+      "targetMinutes": 5,
+      "targetCpm": 260,
+      "fullText": "みどり駅東口と山の上美術館を結ぶ無料シャトルバスについてお知らせします。バスの乗車時間は約十五分です。\n平日の出発時刻は、駅発が九時十分、十時十分、十一時十分、午後一時十分、三時十分の一日五本です。土日はこれに加えて十二時十分と二時十分の便も運行されます。\nなお、美術館の休館日である毎週火曜日は、シャトルバスも終日運休となります。また、座席に限りがあるため、満席の際は次の便をご利用いただく場合があります。",
+      "translation": "Notice regarding the free shuttle bus connecting Midori Station East Exit and Mountain Art Museum: travel time is about 15 minutes. On weekdays, station departures are 5 buses per day: 9:10, 10:10, 11:10, 13:10, and 15:10. On weekends, 12:10 and 14:10 services also run in addition to these. Please note that every Tuesday, when the museum is closed, the shuttle bus does not operate all day. Also, due to limited seats, when full you may be asked to take the next bus.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "みどり駅東口と山の上美術館を結ぶ無料シャトルバスについてお知らせします。バスの乗車時間は約十五分です。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_01_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "みどり駅東口と山の上美術館を結ぶ無料シャトルバスについてお知らせします。"
+            },
+            {
+              "id": "dokkai_supp_n3_01_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "バスの乗車時間は約十五分です。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "平日の出発時刻は、駅発が九時十分、十時十分、十一時十分、午後一時十分、三時十分の一日五本です。土日はこれに加えて十二時十分と二時十分の便も運行されます。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_01_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "平日の出発時刻は、駅発が九時十分、十時十分、十一時十分、午後一時十分、三時十分の一日五本です。",
+              "isEvidenceForQuestionId": "dokkai_supp_n3_01_q1"
+            },
+            {
+              "id": "dokkai_supp_n3_01_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "土日はこれに加えて十二時十分と二時十分の便も運行されます。",
+              "isEvidenceForQuestionId": "dokkai_supp_n3_01_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "なお、美術館の休館日である毎週火曜日は、シャトルバスも終日運休となります。また、座席に限りがあるため、満席の際は次の便をご利用いただく場合があります。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_01_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "なお、美術館の休館日である毎週火曜日は、シャトルバスも終日運休となります。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n3_01_q2"
+            },
+            {
+              "id": "dokkai_supp_n3_01_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "また、座席に限りがあるため、満席の際は次の便をご利用いただく場合があります。"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "運行",
+          "reading": "うんこう",
+          "pos": "名詞・する",
+          "meaningEn": "Operation of transit vehicles",
+          "meaningMy": "ယာဉ်ပြေးဆွဲခြင်း",
+          "level": "N3"
+        },
+        {
+          "term": "終日運休",
+          "reading": "しゅうじつうんきゅう",
+          "pos": "名詞",
+          "meaningEn": "Suspended all day",
+          "meaningMy": "တစ်နေကုန် ပြေးဆွဲမှုရပ်နားခြင်း",
+          "level": "N3"
+        },
+        {
+          "term": "満席",
+          "reading": "まんせき",
+          "pos": "名詞",
+          "meaningEn": "Full seats / no vacancies",
+          "meaningMy": "ထိုင်ခုံပြည့်နေခြင်း",
+          "level": "N3"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n3_01_q1",
+          "prompt": "日曜日の午前十一時半に駅に着きました。一番早く美術館に着くバスは何時発ですか。",
+          "promptJa": "日曜日の午前十一時半に駅に着きました。一番早く美術館に着くバスは何時発ですか。",
+          "choices": [
+            "十一時十分発",
+            "十二時十分発",
+            "一時十分発",
+            "二時十分発"
+          ],
+          "answer": "十二時十分発",
+          "explanation": "日曜日は平日便に加えて12:10発と14:10発が運行されます。11:30に着いた場合、次の最も早いバスは12:10発です။ (တနင်္ဂနွေနေ့တွင် ၁၂:၁၀ ကားပါ ပြေးဆွဲသဖြင့် ၁၁:၃၀ ရောက်လျှင် အမြန်ဆုံးစီးနိုင်မည့်ကားမှာ ၁၂:၁၀ ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n3_01_p2_s1",
+            "dokkai_supp_n3_01_p2_s2"
+          ],
+          "strategyTip": "「土日はこれに加えて〜」 (စနေ/တနင်္ဂနွေ ထပ်တိုးချိန်) ကို မမေ့ပါနှင့်။"
+        },
+        {
+          "id": "dokkai_supp_n3_01_q2",
+          "prompt": "シャトルバスを利用するとき、注意が必要なのはどの日ですか。",
+          "promptJa": "シャトルバスを利用するとき、注意が必要なのはどの日ですか。",
+          "choices": [
+            "毎週火曜日は美術館が休みのためバスも動かない。",
+            "平日の午後も十二時十分の便が出る。",
+            "乗車には毎回五百円のチケットが必要だ。",
+            "満席でも全員立って乗ることができる。"
+          ],
+          "answer": "毎週火曜日は美術館が休みのためバスも動かない。",
+          "explanation": "無料バスであり、満席時は次の便を待つ必要があります。火曜日は「終日運休」です။ (အင်္ဂါနေ့တိုင်း ပြတိုက်ပိတ်၍ ဘတ်စ်ကားလည်း တစ်နေကုန် မပြေးဆွဲပါ။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n3_01_p3_s1"
+          ],
+          "strategyTip": "時刻表問題では例外条件 (休館日・運休・満席時) が必ず問われます။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n3_02",
+      "title": "Shared Office Space & Fridge Etiquette",
+      "titleJa": "社内共用スペースと冷蔵庫の利用ルール（社内通達）",
+      "format": "tanki",
+      "formatLabel": "N3 実用文 (Workplace Memo)",
+      "level": "N3",
+      "targetMinutes": 4,
+      "targetCpm": 260,
+      "fullText": "最近、給湯室の冷蔵庫に期限切れの飲み物や持ち主の分からない食品が増えています。\nそのため、来月から冷蔵庫に入れる物には必ず名前と日付を書いたシールを貼るようにお願いします。\n毎週金曜日の午後六時に総務部が中身を確認し、名前がない物や消費期限が過ぎている物は処分いたします。大切な食べ物を取り違えないためにも、ルールを守ってください。",
+      "translation": "Recently, expired drinks and food without known owners have increased inside the pantry refrigerator. Therefore, starting next month, please be sure to attach a sticker with your name and date onto anything placed in the fridge. Every Friday at 6 PM General Affairs will check the contents and dispose of unlabeled or expired items. Please follow this rule so important food is not mixed up.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "最近、給湯室の冷蔵庫に期限切れの飲み物や持ち主の分からない食品が増えています。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_02_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "最近、給湯室の冷蔵庫に期限切れの飲み物や持ち主の分からない食品が増えています。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "そのため、来月から冷蔵庫に入れる物には必ず名前と日付を書いたシールを貼るようにお願いします。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_02_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "そのため、来月から冷蔵庫に入れる物には必ず名前と日付を書いたシールを貼るようにお願いします。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n3_02_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "毎週金曜日の午後六時に総務部が中身を確認し、名前がない物や消費期限が過ぎている物は処分いたします。大切な食べ物を取り違えないためにも、ルールを守ってください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_02_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "毎週金曜日の午後六時に総務部が中身を確認し、名前がない物や消費期限が過ぎている物は処分いたします。",
+              "isAuthorClaim": true
+            },
+            {
+              "id": "dokkai_supp_n3_02_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "大切な食べ物を取り違えないためにも、ルールを守ってください。"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "給湯室",
+          "reading": "きゅうとうしつ",
+          "pos": "名詞",
+          "meaningEn": "Office kitchenette / pantry",
+          "meaningMy": "ရုံးမီးဖိုခန်းငယ်",
+          "level": "N3"
+        },
+        {
+          "term": "期限切れ",
+          "reading": "きげんぎれ",
+          "pos": "名詞",
+          "meaningEn": "Past expiration date",
+          "meaningMy": "သက်တမ်းကုန်လွန်ခြင်း",
+          "level": "N3"
+        },
+        {
+          "term": "処分する",
+          "reading": "しょぶんする",
+          "pos": "動詞",
+          "meaningEn": "To dispose of / discard",
+          "meaningMy": "စွန့်ပစ်ရှင်းလင်းသည်",
+          "level": "N3"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n3_02_q1",
+          "prompt": "来月から職員がしなければならないことは何ですか。",
+          "promptJa": "来月から職員がしなければならないことは何ですか。",
+          "choices": [
+            "毎週金曜日に総務部へ冷蔵庫のカギを返すこと",
+            "冷蔵庫に入れる食品に名前と日付を書いたシールを貼ること",
+            "給湯室に個人用の飲み物を一切置かないこと",
+            "金曜日までに自分で他人の食品も捨てること"
+          ],
+          "answer": "冷蔵庫に入れる食品に名前と日付を書いたシールを貼ること",
+          "explanation": "第2文に「必ず名前と日付を書いたシールを貼るようにお願いします」と明記されています။ (ရေခဲသေတ္တာထဲထည့်မည့် အစားအသောက်များတွင် အမည်နှင့် ရက်စွဲပါ စတစ်ကာ ကပ်ရန် တောင်းဆိုထားသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n3_02_p2_s1"
+          ],
+          "strategyTip": "「〜ようにお願いします」 (မေတ္တာရပ်ခံချက်) သည် ဝန်ထမ်းများ လုပ်ဆောင်ရမည့် အဓိကတာဝန်ကို ပြသည်။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n3_03",
+      "title": "Pronoun Reference: Why Small Habits Stick",
+      "titleJa": "小さな習慣が長く続く理由（指示語・中文）",
+      "format": "chuki",
+      "formatLabel": "N3 指示語 (Reference Tracking)",
+      "level": "N3",
+      "targetMinutes": 5,
+      "targetCpm": 270,
+      "fullText": "新しい勉強を始めるとき、最初から「毎日二時間勉強しよう」と高い目標を立てる人が多い。しかし、忙しい日や疲れた日が続くと、途中で嫌になってやめてしまいやすい。\nそれに対して、ある研究者は「まず一日五分だけ机に座る」など、失敗できないほど小さな行動から始めることを勧めている。一度始めてしまえば、自然と十分、二十分と続けられることが多いからだ。\n大切なのは、完璧を目指すことではなく、毎日途切れさせずに続ける仕組みを作ることである。それこそが、半年後に大きな差を生み出す一番の近道なのだ。",
+      "translation": "When starting a new study routine, many people set a high goal from the start like 'let's study 2 hours every day.' However, when busy or tiring days continue, it is easy to grow tired of it and quit partway. In contrast, a researcher recommends starting from an action so small it's impossible to fail, such as 'first sit at the desk for just 5 minutes a day.' Once you get started, you can often naturally continue for 10 or 20 minutes. What matters is not aiming for perfection, but creating a mechanism to keep going daily without breaking the chain. That itself is the shortest shortcut producing a big difference six months later.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "新しい勉強を始めるとき、最初から「毎日二時間勉強しよう」と高い目標を立てる人が多い。しかし、忙しい日や疲れた日が続くと、途中で嫌になってやめてしまいやすい。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_03_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "新しい勉強を始めるとき、最初から「毎日二時間勉強しよう」と高い目標を立てる人が多い。"
+            },
+            {
+              "id": "dokkai_supp_n3_03_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "しかし、忙しい日や疲れた日が続くと、途中で嫌になってやめてしまいやすい。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "それに対して、ある研究者は「まず一日五分だけ机に座る」など、失敗できないほど小さな行動から始めることを勧めている。一度始めてしまえば、自然と十分、二十分と続けられることが多いからだ。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_03_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "それに対して、ある研究者は「まず一日五分だけ机に座る」など、失敗できないほど小さな行動から始めることを勧めている。"
+            },
+            {
+              "id": "dokkai_supp_n3_03_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "一度始めてしまえば、自然と十分、二十分と続けられることが多いからだ。",
+              "isEvidenceForQuestionId": "dokkai_supp_n3_03_q2"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "大切なのは、完璧を目指すことではなく、毎日途切れさせずに続ける仕組みを作ることである。それこそが、半年後に大きな差を生み出す一番の近道なのだ。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_03_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "大切なのは、完璧を目指すことではなく、毎日途切れさせずに続ける仕組みを作ることである。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n3_03_q1"
+            },
+            {
+              "id": "dokkai_supp_n3_03_p3_s2",
+              "paragraphIndex": 3,
+              "sentenceIndex": 2,
+              "text": "それこそが、半年後に大きな差を生み出す一番の近道なのだ。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n3_03_q1"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "途切れさせる",
+          "reading": "とぎれさせる",
+          "pos": "動詞",
+          "meaningEn": "Let something break / interrupt",
+          "meaningMy": "ပြတ်တောက်သွားစေသည်",
+          "level": "N3"
+        },
+        {
+          "term": "仕組み",
+          "reading": "しくみ",
+          "pos": "名詞",
+          "meaningEn": "Mechanism / system",
+          "meaningMy": "စနစ် / လုပ်ထုံး",
+          "level": "N3"
+        },
+        {
+          "term": "近道",
+          "reading": "ちかみち",
+          "pos": "名詞",
+          "meaningEn": "Shortcut",
+          "meaningMy": "ဖြတ်လမ်း",
+          "level": "N3"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n3_03_q1",
+          "prompt": "第3段落の「それこそが」とあるが、「それ」は何を指しているか。",
+          "promptJa": "第3段落の「それこそが」とあるが、「それ」は何を指しているか。",
+          "choices": [
+            "最初から毎日二時間勉強するという高い目標を立てること",
+            "忙しい日や疲れた日には一切勉強しないこと",
+            "完璧を目指さず、毎日途切れずに続ける仕組みを作ること",
+            "研究者の話を聞いてすぐにやめてしまうこと"
+          ],
+          "answer": "完璧を目指さず、毎日途切れずに続ける仕組みを作ること",
+          "explanation": "指示語「それ」は直前の文の述語「毎日途切れさせずに続ける仕組みを作ること」をそのまま受けています။ (指示語「それ」 သည် ချက်ချင်းရှေ့ဝါကျရှိ 「毎日途切れさせずに続ける仕組みを作ること」 ကို ရည်ညွှန်းသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n3_03_p3_s1",
+            "dokkai_supp_n3_03_p3_s2"
+          ],
+          "strategyTip": "「それ・これ」 မေးခွန်းတွင် အမြဲတမ်း ချက်ချင်းရှေ့ဝါကျ (直前の文) ကို ပြန်ဖတ်၍ အစားထိုးစစ်ဆေးပါ။"
+        },
+        {
+          "id": "dokkai_supp_n3_03_q2",
+          "prompt": "研究者が小さな行動から始めることを勧める理由は何か。",
+          "promptJa": "研究者が小さな行動から始めることを勧める理由は何か。",
+          "choices": [
+            "一日五分以上は勉強しても意味がないから",
+            "一度始めると、そのまま自然に長く続けられることが多いから",
+            "机に座るだけで試験に合格できるから",
+            "高い目標を立てた人だけが続くと分かったから"
+          ],
+          "answer": "一度始めると、そのまま自然に長く続けられることが多いから",
+          "explanation": "第2段落に「一度始めてしまえば、自然と十分、二十分と続けられることが多いからだ」と明確に述べられています။ (စတင်မိသွားလျှင် သဘာဝအလျောက် ၁၀ မိနစ်၊ မိနစ် ၂၀ အထိ ဆက်လုပ်ဖြစ်သွားတတ်သောကြောင့် ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n3_03_p2_s2"
+          ],
+          "strategyTip": "အကြောင်းပြချက် 「〜からだ」 ကို တိုက်ရိုက်ရှာဖွေပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n3_04",
+      "title": "Store Return & Exchange Policy Notice",
+      "titleJa": "商品の返品および交換についてのご案内（規定）",
+      "format": "tanki",
+      "formatLabel": "N3 実用文 (Policy)",
+      "level": "N3",
+      "targetMinutes": 4,
+      "targetCpm": 260,
+      "fullText": "当店でお買い上げいただいた商品について、万一不良品であった場合や注文と異なる商品が届いた場合は、到着後七日以内にご連絡ください。送料は当店負担にて新しい商品と交換いたします。\nなお、お客様のご都合（「サイズが合わなかった」「イメージと違った」など）による交換・返品の場合、未使用・未開封の商品に限り承りますが、その際の返送料はお客様のご負担となります。\nただし、セール品や食品・飲料については、不良品を除き返品をお受けできませんのであらかじめご了承ください。",
+      "translation": "Regarding items purchased at our store, in the unlikely event an item is defective or different from what was ordered, please contact us within 7 days of arrival. We will exchange it for a new item with shipping paid by our store. Furthermore, for returns/exchanges due to customer reasons (such as wrong size or different from image), we accept only unused and unopened items, and return shipping must be borne by the customer. However, please note in advance that sale items, food, and beverages cannot be returned except in the case of defects.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "当店でお買い上げいただいた商品について、万一不良品であった場合や注文と異なる商品が届いた場合は、到着後七日以内にご連絡ください。送料は当店負担にて新しい商品と交換いたします。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_04_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "当店でお買い上げいただいた商品について、万一不良品であった場合や注文と異なる商品が届いた場合は、到着後七日以内にご連絡ください。"
+            },
+            {
+              "id": "dokkai_supp_n3_04_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "送料は当店負担にて新しい商品と交換いたします。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "なお、お客様のご都合（「サイズが合わなかった」「イメージと違った」など）による交換・返品の場合、未使用・未開封の商品に限り承りますが、その際の返送料はお客様のご負担となります。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_04_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "なお、お客様のご都合（「サイズが合わなかった」「イメージと違った」など）による交換・返品の場合、未使用・未開封の商品に限り承りますが、その際の返送料はお客様のご負担となります。",
+              "isAuthorClaim": true
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "ただし、セール品や食品・飲料については、不良品を除き返品をお受けできませんのであらかじめご了承ください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n3_04_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "ただし、セール品や食品・飲料については、不良品を除き返品をお受けできませんのであらかじめご了承ください。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n3_04_q1"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "不良品",
+          "reading": "ふりょうひん",
+          "pos": "名詞",
+          "meaningEn": "Defective product",
+          "meaningMy": "ချို့ယွင်းချက်ရှိသော ပစ္စည်း",
+          "level": "N3"
+        },
+        {
+          "term": "送料負担",
+          "reading": "そうりょうふたん",
+          "pos": "表現",
+          "meaningEn": "Shipping cost responsibility",
+          "meaningMy": "ပို့ခကျခံခြင်း",
+          "level": "N3"
+        },
+        {
+          "term": "未開封",
+          "reading": "みかいふう",
+          "pos": "名詞",
+          "meaningEn": "Unopened / sealed",
+          "meaningMy": "အဖုံးမဖွင့်ရသေးသော",
+          "level": "N3"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n3_04_q1",
+          "prompt": "セールで買った未開封のシャツのサイズが合わなかった場合、どうなるか。",
+          "promptJa": "セールで買った未開封のシャツのサイズが合わなかった場合、どうなるか。",
+          "choices": [
+            "七日以内なら店舗が送料を負担して交換してくれる。",
+            "お客様が送料を払えば必ず返品できる。",
+            "不良品ではないセール品のため、返品を受け付けてもらえない。",
+            "開封していなくても新品に無料で交換できる。"
+          ],
+          "answer": "不良品ではないセール品のため、返品を受け付けてもらえない。",
+          "explanation": "最終文「セール品や食品・飲料については、不良品を除き返品をお受けできません」に該当します။ (Sale ပစ္စည်းဖြစ်ပြီး ချို့ယွင်းချက်မရှိသောကြောင့် ပြန်အမ်းခွင့် မရပါ။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n3_04_p3_s1"
+          ],
+          "strategyTip": "「ただし〜」 (ခြွင်းချက်) စည်းကမ်းချက်များသည် JLPT တွင် ထောင်ချောက်မေးခွန်းအဖြစ် အမြဲမေးလေ့ရှိသည်။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n2_01",
+      "title": "Price Formation & Perceived Value",
+      "titleJa": "値段はどのように決まるのか（N2 文脈・筆者の主張）",
+      "format": "chuki",
+      "formatLabel": "N2 中文 (Economic Essay)",
+      "level": "N2",
+      "targetMinutes": 6,
+      "targetCpm": 310,
+      "fullText": "私たちが店で買う商品の値段は、単に材料費や人件費を合計しただけで決まるわけではない。買い手が「これならこの値段を出してもよい」と感じる価値の大きさ、つまり需要と供給のバランスによって大きく左右される。\n例えば、ある商品が流行して買いたい人が急に増えると、品不足になり値段は上がる。しかし、値段が高くなりすぎれば買う人が減り、売れ残りを防ぐために店側は値下げをせざるを得なくなる。このように市場は長い目で見れば、自然と適切な水準に落ち着くものだ。\nしたがって、単に「安いから良い」「高いから損だ」と判断するのではなく、自分の暮らしにとってどれだけの価値があるかを基準に選ぶ姿勢が求められる。",
+      "translation": "The prices of goods we buy in stores are not decided simply by summing material and labor costs. They are heavily influenced by how much value buyers feel—'for this, I'm willing to pay this price'—that is, the balance of supply and demand. For instance, if an item becomes trendy and people wanting to buy suddenly increase, supply falls short and prices rise. Yet if prices get too high, buyers drop, forcing stores to lower prices to prevent unsold stock. Thus in the long run, the market naturally settles at an appropriate level. Therefore, rather than judging merely as 'good because cheap' or 'loss because expensive,' an attitude of choosing based on how much value it brings to one's own life is called for.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "私たちが店で買う商品の値段は、単に材料費や人件費を合計しただけで決まるわけではない。買い手が「これならこの値段を出してもよい」と感じる価値の大きさ、つまり需要と供給のバランスによって大きく左右される。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_01_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "私たちが店で買う商品の値段は、単に材料費や人件費を合計しただけで決まるわけではない。"
+            },
+            {
+              "id": "dokkai_supp_n2_01_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "買い手が「これならこの値段を出してもよい」と感じる価値の大きさ、つまり需要と供給のバランスによって大きく左右される。",
+              "isAuthorClaim": true
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "例えば、ある商品が流行して買いたい人が急に増えると、品不足になり値段は上がる。しかし、値段が高くなりすぎれば買う人が減り、売れ残りを防ぐために店側は値下げをせざるを得なくなる。このように市場は長い目で見れば、自然と適切な水準に落ち着くものだ。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_01_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "例えば、ある商品が流行して買いたい人が急に増えると、品不足になり値段は上がる。"
+            },
+            {
+              "id": "dokkai_supp_n2_01_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "しかし、値段が高くなりすぎれば買う人が減り、売れ残りを防ぐために店側は値下げをせざるを得なくなる。",
+              "isEvidenceForQuestionId": "dokkai_supp_n2_01_q1"
+            },
+            {
+              "id": "dokkai_supp_n2_01_p2_s3",
+              "paragraphIndex": 2,
+              "sentenceIndex": 3,
+              "text": "このように市場は長い目で見れば、自然と適切な水準に落ち着くものだ。",
+              "isEvidenceForQuestionId": "dokkai_supp_n2_01_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "したがって、単に「安いから良い」「高いから損だ」と判断するのではなく、自分の暮らしにとってどれだけの価値があるかを基準に選ぶ姿勢が求められる。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_01_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "したがって、単に「安いから良い」「高いから損だ」と判断するのではなく、自分の暮らしにとってどれだけの価値があるかを基準に選ぶ姿勢が求められる。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n2_01_q2"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "需要と供給",
+          "reading": "じゅようときょうきゅう",
+          "pos": "名詞",
+          "meaningEn": "Supply and demand",
+          "meaningMy": "ဝယ်လိုအားနှင့် ရောင်းလိုအား",
+          "level": "N2"
+        },
+        {
+          "term": "左右される",
+          "reading": "さゆうされる",
+          "pos": "動詞",
+          "meaningEn": "Be influenced / governed by",
+          "meaningMy": "လွှမ်းမိုးခံရသည်",
+          "level": "N2"
+        },
+        {
+          "term": "長い目で見る",
+          "reading": "ながいめでみる",
+          "pos": "慣用句",
+          "meaningEn": "Look at from a long-term view",
+          "meaningMy": "ရေရှည်အမြင်ဖြင့် ကြည့်သည်",
+          "level": "N2"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n2_01_q1",
+          "prompt": "この文章によると、商品の値段が高くなりすぎたとき、市場では何が起きるか。",
+          "promptJa": "この文章によると、商品の値段が高くなりすぎたとき、市場では何が起きるか。",
+          "choices": [
+            "買いたい人がさらに増えて、いつまでも値上がりが続く。",
+            "材料費が上がるため、店側は必ず価格を上げ続ける。",
+            "買う人が減って売れ残るため、値下げせざるを得なくなり適切な水準に落ち着く。",
+            "材料費だけで価格が固定されるようになる。"
+          ],
+          "answer": "買う人が減って売れ残るため、値下げせざるを得なくなり適切な水準に落ち着く。",
+          "explanation": "「値段が高くなりすぎれば買う人が減り、売れ残りを防ぐために値下げをせざるを得なくなる」という需要と供給の調整が説明されています။ (ဈေးမြင့်လွန်းလျှင် ဝယ်သူနည်းလာပြီး မရောင်းရဘဲ ကျန်မည်စိုး၍ ဈေးလျှော့ချရကာ သင့်တင့်သည့်အဆင့်သို့ ပြန်ရောက်လာသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n2_01_p2_s2",
+            "dokkai_supp_n2_01_p2_s3"
+          ],
+          "strategyTip": "「〜せざるを得ない」 ပါသည့် အကျိုးဆက်ဝါကျကို ဖတ်ရှုပြီး 「したがって」 နောက်မှ နိဂုံးချုပ်ကို ဆက်စပ်ပါ။"
+        },
+        {
+          "id": "dokkai_supp_n2_01_q2",
+          "prompt": "筆者が最も伝えたい買い物の姿勢はどれか。",
+          "promptJa": "筆者が最も伝えたい買い物の姿勢はどれか。",
+          "choices": [
+            "価格の安さだけを見て大量に購入すること",
+            "流行している商品ほど高くてもすぐ買うこと",
+            "値段の高低だけで判断せず、自分の生活への価値を基準に選ぶこと",
+            "長い目で見ても値段は変わらないと理解すること"
+          ],
+          "answer": "値段の高低だけで判断せず、自分の生活への価値を基準に選ぶこと",
+          "explanation": "最終文の「したがって〜自分の暮らしにとってどれだけの価値があるかを基準に選ぶ姿勢が求められる」が筆者の結論です။ (「したがって〜求められる」 သည် စာရေးသူ၏ အဓိက နိဂုံးချုပ်အမြင်ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n2_01_p3_s1"
+          ],
+          "strategyTip": "「したがって」 နှင့် 「〜が求められる」 တွဲတွေ့လျှင် 筆者の主張 ဖြစ်လေ့ရှိသည်။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n2_02",
+      "title": "Purpose-Driven Travel vs Standard Tours",
+      "titleJa": "「目的のある旅」の広がり（N2 短文・比較）",
+      "format": "tanki",
+      "formatLabel": "N2 短文 (Culture Critique)",
+      "level": "N2",
+      "targetMinutes": 4,
+      "targetCpm": 300,
+      "fullText": "かつての団体旅行といえば、有名観光地を次々と巡り、土産物を買うことに集中したものが主流であった。\nところが近頃は、有名な建築だけを見て回る旅や、地元の料理教室に参加する旅など、特定の趣味やテーマに沿った旅行が増えている。\n限られた時間とお金を使って出かけるからには、単なる「見物」に終わらせず、自分なりの学びや発見を持ち帰りたいと考える人が増えているのだろう。",
+      "translation": "When people spoke of group tours in the past, itineraries focused on hitting famous sightseeing spots one after another and buying souvenirs were the mainstream. However lately, trips tailored to specific hobbies or themes—like visiting only famous architecture or joining local cooking classes—have been increasing. Precisely because one goes out using limited time and money (〜からには), more people probably want to bring back personal learning or discovery rather than ending with mere 'sightseeing.'",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "かつての団体旅行といえば、有名観光地を次々と巡り、土産物を買うことに集中したものが主流であった。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_02_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "かつての団体旅行といえば、有名観光地を次々と巡り、土産物を買うことに集中したものが主流であった。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "ところが近頃は、有名な建築だけを見て回る旅や、地元の料理教室に参加する旅など、特定の趣味やテーマに沿った旅行が増えている。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_02_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "ところが近頃は、有名な建築だけを見て回る旅や、地元の料理教室に参加する旅など、特定の趣味やテーマに沿った旅行が増えている。"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "限られた時間とお金を使って出かけるからには、単なる「見物」に終わらせず、自分なりの学びや発見を持ち帰りたいと考える人が増えているのだろう。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_02_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "限られた時間とお金を使って出かけるからには、単なる「見物」に終わらせず、自分なりの学びや発見を持ち帰りたいと考える人が増えているのだろう。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n2_02_q1"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "主流",
+          "reading": "しゅりゅう",
+          "pos": "名詞",
+          "meaningEn": "Mainstream",
+          "meaningMy": "အဓိကရေစီးကြောင်း",
+          "level": "N2"
+        },
+        {
+          "term": "〜に沿って",
+          "reading": "〜にそって",
+          "pos": "文法",
+          "meaningEn": "Along / in line with",
+          "meaningMy": "...နှင့်အညီ / ...အတိုင်း",
+          "level": "N2"
+        },
+        {
+          "term": "〜からには",
+          "reading": "〜からには",
+          "pos": "文法",
+          "meaningEn": "Since / now that",
+          "meaningMy": "...ဖြစ်နေမှတော့ / ...သည့်အတွက်",
+          "level": "N2"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n2_02_q1",
+          "prompt": "近頃「目的のある旅」が増えている背景として、筆者はどのように考えているか。",
+          "promptJa": "近頃「目的のある旅」が増えている背景として、筆者はどのように考えているか。",
+          "choices": [
+            "有名な観光地が減少して行く場所がなくなったから",
+            "時間とお金をかける以上、単なる見物ではなく自分なりの学びを得たいと考えるから",
+            "団体旅行の方が一人で計画するより費用が高いから",
+            "地元の料理より土産物を買う方が重視されるようになったから"
+          ],
+          "answer": "時間とお金をかける以上、単なる見物ではなく自分なりの学びを得たいと考えるから",
+          "explanation": "第3文「限られた時間とお金を使って出かけるからには〜学びや発見を持ち帰りたい」が筆者の推論根拠です။ (အချိန်နှင့်ငွေ ကုန်ကျခံ၍ သွားရမှတော့ အပေါ်ယံလည်ပတ်ရုံသာမက ကိုယ်ပိုင်သင်ယူမှုတစ်ခု ရယူလိုကြသောကြောင့် ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n2_02_p3_s1"
+          ],
+          "strategyTip": "「かつて〜。ところが近頃は〜。〜のだろう。」 ဟူသော အချိန်ကာလ နှိုင်းယှဉ်ချက်ပုံစံကို သတိပြုပါ။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n2_03",
+      "title": "Remote Work: Freedom vs Team Innovation",
+      "titleJa": "在宅勤務の定着と新たな課題（N2 長文・対比）",
+      "format": "choubun",
+      "formatLabel": "N2 長文 (Contrastive Essay)",
+      "level": "N2",
+      "targetMinutes": 8,
+      "targetCpm": 320,
+      "fullText": "感染症の拡大をきっかけに普及した在宅勤務は、今や多くの企業で標準的な働き方の一つとなりつつある。満員電車での通勤から解放され、育児や介護と仕事を両立しやすくなった点は、働き手にとって計り知れない利点である。\nしかし一方で、職場に出社してこそ生まれる価値も見直され始めている。オンライン会議ではあらかじめ決められた議題だけを効率よく話し合える反面、廊下ですれ違った際の何気ない雑談や、ちょっとした相談から新しいアイデアが生まれる機会はどうしても減ってしまう。\nさらに新入社員にとっては、周囲の先輩の働き方を間近で見ながら学ぶ機会が乏しくなり、孤独感や不安を抱えやすいという指摘もある。\nしたがって、在宅と出社をどちらか一方に固定するのではなく、集中して作業する日は自宅、議論や人材育成が必要な日はオフィスというように、業務の性質に応じて柔軟に使い分ける仕組みづくりが今後の鍵となるだろう。",
+      "translation": "Remote work, which spread due to the pandemic, is now becoming one of the standard working styles at many companies. Being freed from commuting on packed trains and balancing work with childcare or eldercare are immeasurable benefits for workers. On the other hand, however, value born specifically by coming into the office is also beginning to be re-evaluated. While online meetings allow pre-set agendas to be discussed efficiently, casual hallway chats or quick consultations that spark new ideas inevitably decrease. Moreover, for new hires, opportunities to learn closely by observing senior colleagues diminish, leaving them prone to loneliness or anxiety. Therefore, rather than fixing solely on remote or in-office, creating a system that flexibly switches by task nature—home for focused work, office for discussion or mentoring—will be key going forward.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "感染症の拡大をきっかけに普及した在宅勤務は、今や多くの企業で標準的な働き方の一つとなりつつある。満員電車での通勤から解放され、育児や介護と仕事を両立しやすくなった点は、働き手にとって計り知れない利点である。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_03_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "感染症の拡大をきっかけに普及した在宅勤務は、今や多くの企業で標準的な働き方の一つとなりつつある。"
+            },
+            {
+              "id": "dokkai_supp_n2_03_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "満員電車での通勤から解放され、育児や介護と仕事を両立しやすくなった点は、働き手にとって計り知れない利点である。"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "しかし一方で、職場に出社してこそ生まれる価値も見直され始めている。オンライン会議ではあらかじめ決められた議題だけを効率よく話し合える反面、廊下ですれ違った際の何気ない雑談や、ちょっとした相談から新しいアイデアが生まれる機会はどうしても減ってしまう。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_03_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "しかし一方で、職場に出社してこそ生まれる価値も見直され始めている。"
+            },
+            {
+              "id": "dokkai_supp_n2_03_p2_s2",
+              "paragraphIndex": 2,
+              "sentenceIndex": 2,
+              "text": "オンライン会議ではあらかじめ決められた議題だけを効率よく話し合える反面、廊下ですれ違った際の何気ない雑談や、ちょっとした相談から新しいアイデアが生まれる機会はどうしても減ってしまう。",
+              "isEvidenceForQuestionId": "dokkai_supp_n2_03_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "さらに新入社員にとっては、周囲の先輩の働き方を間近で見ながら学ぶ機会が乏しくなり、孤独感や不安を抱えやすいという指摘もある。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_03_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "さらに新入社員にとっては、周囲の先輩の働き方を間近で見ながら学ぶ機会が乏しくなり、孤独感や不安を抱えやすいという指摘もある。"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "rawText": "したがって、在宅と出社をどちらか一方に固定するのではなく、集中して作業する日は自宅、議論や人材育成が必要な日はオフィスというように、業務の性質に応じて柔軟に使い分ける仕組みづくりが今後の鍵となるだろう。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_03_p4_s1",
+              "paragraphIndex": 4,
+              "sentenceIndex": 1,
+              "text": "したがって、在宅と出社をどちらか一方に固定するのではなく、集中して作業する日は自宅、議論や人材育成が必要な日はオフィスというように、業務の性質に応じて柔軟に使い分ける仕組みづくりが今後の鍵となるだろう。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n2_03_q2"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "計り知れない",
+          "reading": "はかりしれない",
+          "pos": "形容詞",
+          "meaningEn": "Immeasurable",
+          "meaningMy": "တိုင်းတာ၍မရနိုင်သော",
+          "level": "N2"
+        },
+        {
+          "term": "見直される",
+          "reading": "みなおされる",
+          "pos": "動詞",
+          "meaningEn": "Be reconsidered / re-evaluated",
+          "meaningMy": "ပြန်လည်သုံးသပ်ခံရသည်",
+          "level": "N2"
+        },
+        {
+          "term": "使い分ける",
+          "reading": "つかいわける",
+          "pos": "動詞",
+          "meaningEn": "Use selectively according to purpose",
+          "meaningMy": "အခြေအနေအလိုက် ခွဲခြားအသုံးပြုသည်",
+          "level": "N2"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n2_03_q1",
+          "prompt": "オンライン会議中心の働き方の問題点として述べられているのはどれか。",
+          "promptJa": "オンライン会議中心の働き方の問題点として述べられているのはどれか。",
+          "choices": [
+            "あらかじめ決めた議題を話し合う時間が長くなりすぎること",
+            "雑談や気軽な相談から新しい発想が生まれる機会が減ること",
+            "通勤時間が長くなり育児との両立ができなくなること",
+            "すべての社員が必ず孤独感を抱えて退職してしまうこと"
+          ],
+          "answer": "雑談や気軽な相談から新しい発想が生まれる機会が減ること",
+          "explanation": "第2段落「効率よく話し合える反面、何気ない雑談やちょっとした相談から新しいアイデアが生まれる機会は減ってしまう」が直接の根拠です။ (အစည်းအဝေးများ မြန်ဆန်သော်လည်း အလွတ်သဘော စကားစမြည်ပြောခြင်းမှ အကြံဉာဏ်သစ်များ ထွက်ပေါ်ခွင့် လျော့နည်းသွားခြင်းဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n2_03_p2_s2"
+          ],
+          "strategyTip": "「〜反面、〜減ってしまう」 ဟူသော N2 သဒ္ဒါပုံစံသည် အားနည်းချက်ကို တိုက်ရိုက်ညွှန်ပြသည်။"
+        },
+        {
+          "id": "dokkai_supp_n2_03_q2",
+          "prompt": "今後の働き方について、筆者の主張と合っているものはどれか。",
+          "promptJa": "今後の働き方について、筆者の主張と合っているものはどれか。",
+          "choices": [
+            "効率が悪いため在宅勤務は全面的に廃止し、全員出社に戻すべきだ。",
+            "新入社員以外は全員完全在宅に固定するのが望ましい。",
+            "業務の内容に応じて、在宅勤務と出社を柔軟に組み合わせて活用すべきだ。",
+            "雑談を禁止し、オンライン会議だけでアイデアを生み出すべきだ。"
+          ],
+          "answer": "業務の内容に応じて、在宅勤務と出社を柔軟に組み合わせて活用すべきだ。",
+          "explanation": "第4段落で「業務の性質に応じて柔軟に使い分ける仕組みづくり」が提案されています။ (အလုပ်သဘောသဘာဝပေါ် မူတည်၍ အိမ်နှင့် ရုံး နှစ်မျိုးလုံးကို ပြောင်းလွယ်ပြင်လွယ် တွဲသုံးသင့်ကြောင်း အကြံပြုထားသည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n2_03_p4_s1"
+          ],
+          "strategyTip": "「〜のではなく、〜柔軟に〜」 ဟူသော မျှတသော အဆိုပြုချက်သည် JLPT N2 စာပိုဒ်ရှည်များ၏ အဖြေမှန်ပုံစံ ဖြစ်လေ့ရှိသည်။"
+        }
+      ]
+    },
+    {
+      "id": "dokkai_supp_n2_04",
+      "title": "Eco-Packaging Policy & Customer Notice",
+      "titleJa": "簡易包装へのご理解とご協力のお願い（N2 告知文）",
+      "format": "tanki",
+      "formatLabel": "N2 告知 (Formal Notice)",
+      "level": "N2",
+      "targetMinutes": 4,
+      "targetCpm": 300,
+      "fullText": "平素は当店をご利用いただき、誠にありがとうございます。当店では環境負荷の低減および廃棄物削減の観点から、来月一日より贈答品を除く通常商品の簡易包装を実施いたします。\nこれに伴い、二重包装や過度な緩衝材の使用を控えさせていただく一方で、破損しやすい陶器やガラス製品につきましては従来通り丁寧に梱包いたします。\nなお、プレゼント用の包装をご希望のお客様は、お会計時にスタッフまでお申し付けください。",
+      "translation": "Thank you very much for always using our store. From the perspective of reducing environmental burden and cutting waste, starting the 1st of next month our store will implement simple packaging for regular items excluding gift items. Along with this, while refraining from double wrapping or excessive cushioning materials, fragile ceramics and glassware will continue to be packed carefully as before. Additionally, customers desiring gift wrapping should notify staff at checkout.",
+      "paragraphs": [
+        {
+          "index": 1,
+          "rawText": "平素は当店をご利用いただき、誠にありがとうございます。当店では環境負荷の低減および廃棄物削減の観点から、来月一日より贈答品を除く通常商品の簡易包装を実施いたします。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_04_p1_s1",
+              "paragraphIndex": 1,
+              "sentenceIndex": 1,
+              "text": "平素は当店をご利用いただき、誠にありがとうございます。"
+            },
+            {
+              "id": "dokkai_supp_n2_04_p1_s2",
+              "paragraphIndex": 1,
+              "sentenceIndex": 2,
+              "text": "当店では環境負荷の低減および廃棄物削減の観点から、来月一日より贈答品を除く通常商品の簡易包装を実施いたします。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n2_04_q1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rawText": "これに伴い、二重包装や過度な緩衝材の使用を控えさせていただく一方で、破損しやすい陶器やガラス製品につきましては従来通り丁寧に梱包いたします。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_04_p2_s1",
+              "paragraphIndex": 2,
+              "sentenceIndex": 1,
+              "text": "これに伴い、二重包装や過度な緩衝材の使用を控えさせていただく一方で、破損しやすい陶器やガラス製品につきましては従来通り丁寧に梱包いたします。",
+              "isAuthorClaim": true,
+              "isEvidenceForQuestionId": "dokkai_supp_n2_04_q1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rawText": "なお、プレゼント用の包装をご希望のお客様は、お会計時にスタッフまでお申し付けください。",
+          "sentences": [
+            {
+              "id": "dokkai_supp_n2_04_p3_s1",
+              "paragraphIndex": 3,
+              "sentenceIndex": 1,
+              "text": "なお、プレゼント用の包装をご希望のお客様は、お会計時にスタッフまでお申し付けください。",
+              "isEvidenceForQuestionId": "dokkai_supp_n2_04_q1"
+            }
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "環境負荷",
+          "reading": "かんきょうふか",
+          "pos": "名詞",
+          "meaningEn": "Environmental burden / impact",
+          "meaningMy": "ပတ်ဝန်းကျင်အပေါ် ဝန်ထုပ်ဝန်ပိုး",
+          "level": "N2"
+        },
+        {
+          "term": "これに伴い",
+          "reading": "これにともない",
+          "pos": "文法",
+          "meaningEn": "Along with this",
+          "meaningMy": "ဤသည်နှင့်အတူ / ယင်းကြောင့်",
+          "level": "N2"
+        },
+        {
+          "term": "お申し付けください",
+          "reading": "おもうしつけください",
+          "pos": "敬語",
+          "meaningEn": "Please inform / request (polite)",
+          "meaningMy": "ပြောကြားပေးပါခင်ဗျာ",
+          "level": "N2"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dokkai_supp_n2_04_q1",
+          "prompt": "来月一日から変わることとして正しいものはどれか。",
+          "promptJa": "来月一日から変わることとして正しいものはどれか。",
+          "choices": [
+            "贈答品も含めてすべての商品で緩衝材が一切使われなくなる。",
+            "陶器やガラス製品も簡易包装になり、壊れやすくなる。",
+            "贈答品以外の通常商品では過度な二重包装を控えるが、割れ物は従来通り梱包する。",
+            "プレゼント用の包装は来月から完全に中止される。"
+          ],
+          "answer": "贈答品以外の通常商品では過度な二重包装を控えるが、割れ物は従来通り梱包する。",
+          "explanation": "贈答品は簡易包装の対象外であり、割れ物（陶器・ガラス）も「従来通り丁寧に梱包いたします」と明記されています။ (လက်ဆောင်ပစ္စည်းနှင့် ကြွေ/ဖန်ထည်များမှလွဲ၍ သာမန်ပစ္စည်းများတွင်သာ နှစ်ထပ်ထုပ်ပိုးမှု လျှော့ချမည်ဖြစ်သည်။)",
+          "evidenceSentenceIds": [
+            "dokkai_supp_n2_04_p1_s2",
+            "dokkai_supp_n2_04_p2_s1",
+            "dokkai_supp_n2_04_p3_s1"
+          ],
+          "strategyTip": "告知文では「〜を除く」(မပါဝင်) နှင့်「〜につきましては従来通り」(ယခင်အတိုင်း) တို့ကို ဂရုစိုက်ဖတ်ပါ။"
+        }
+      ]
+    }
+  ]
+}

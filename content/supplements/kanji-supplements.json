@@ -1,0 +1,1332 @@
+{
+  "version": "1.0.0",
+  "sourceAttribution": "Original curated Kanji cards filling high-frequency Joyo Kanji absent from the 174 packs and prior gap catalog.",
+  "kanjis": [
+    {
+      "id": "kanji_supp_n5_001",
+      "literal": "私",
+      "jlptLevel": "N5",
+      "lessonId": "supplement.n5",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "わたし",
+        "わたくし"
+      ],
+      "meaningBurmese": "ကျွန်တော် / ကျွန်မ / ကိုယ်ပိုင်",
+      "meaningEn": "I / private",
+      "strokeCount": 7,
+      "radicals": [
+        "禾"
+      ],
+      "examples": [
+        {
+          "word": "私",
+          "reading": "わたし",
+          "meaningBurmese": "ကျွန်တော် / ကျွန်မ"
+        },
+        {
+          "word": "私立",
+          "reading": "しりつ",
+          "meaningBurmese": "ပုဂ္ဂလိက"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n5_002",
+      "literal": "京",
+      "jlptLevel": "N5",
+      "lessonId": "supplement.n5",
+      "onyomi": [
+        "キョウ",
+        "ケイ"
+      ],
+      "kunyomi": [
+        "みやこ"
+      ],
+      "meaningBurmese": "မြို့တော်",
+      "meaningEn": "Capital",
+      "strokeCount": 8,
+      "radicals": [
+        "亠"
+      ],
+      "examples": [
+        {
+          "word": "東京",
+          "reading": "とうきょう",
+          "meaningBurmese": "တိုကျို"
+        },
+        {
+          "word": "京都",
+          "reading": "きょうと",
+          "meaningBurmese": "ကျိုတို"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n5_003",
+      "literal": "英",
+      "jlptLevel": "N5",
+      "lessonId": "supplement.n5",
+      "onyomi": [
+        "エイ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "အင်္ဂလိပ် / ထူးချွန်သော",
+      "meaningEn": "England / English / excel",
+      "strokeCount": 8,
+      "radicals": [
+        "艹"
+      ],
+      "examples": [
+        {
+          "word": "英語",
+          "reading": "えいご",
+          "meaningBurmese": "အင်္ဂလိပ်ဘာသာ"
+        },
+        {
+          "word": "英会話",
+          "reading": "えいかいわ",
+          "meaningBurmese": "အင်္ဂလိပ်စကားပြော"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n5_004",
+      "literal": "村",
+      "jlptLevel": "N5",
+      "lessonId": "supplement.n5",
+      "onyomi": [
+        "ソン"
+      ],
+      "kunyomi": [
+        "むら"
+      ],
+      "meaningBurmese": "ကျေးရွာ",
+      "meaningEn": "Village",
+      "strokeCount": 7,
+      "radicals": [
+        "木"
+      ],
+      "examples": [
+        {
+          "word": "村",
+          "reading": "むら",
+          "meaningBurmese": "ကျေးရွာ"
+        },
+        {
+          "word": "村人",
+          "reading": "むらびと",
+          "meaningBurmese": "ရွာသူရွာသား"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n5_005",
+      "literal": "誰",
+      "jlptLevel": "N5",
+      "lessonId": "supplement.n5",
+      "onyomi": [
+        "スイ"
+      ],
+      "kunyomi": [
+        "だれ"
+      ],
+      "meaningBurmese": "မည်သူ",
+      "meaningEn": "Who",
+      "strokeCount": 15,
+      "radicals": [
+        "言"
+      ],
+      "examples": [
+        {
+          "word": "誰",
+          "reading": "だれ",
+          "meaningBurmese": "မည်သူ"
+        },
+        {
+          "word": "誰か",
+          "reading": "だれか",
+          "meaningBurmese": "တစ်စုံတစ်ယောက်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n5_006",
+      "literal": "森",
+      "jlptLevel": "N5",
+      "lessonId": "supplement.n5",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "もり"
+      ],
+      "meaningBurmese": "သစ်တော",
+      "meaningEn": "Forest",
+      "strokeCount": 12,
+      "radicals": [
+        "木"
+      ],
+      "examples": [
+        {
+          "word": "森",
+          "reading": "もり",
+          "meaningBurmese": "တောအုပ်"
+        },
+        {
+          "word": "森林",
+          "reading": "しんりん",
+          "meaningBurmese": "သစ်တောကြီး"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n4_007",
+      "literal": "写",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "シャ"
+      ],
+      "kunyomi": [
+        "うつす",
+        "うつる"
+      ],
+      "meaningBurmese": "ကူးယူသည် / ဓာတ်ပုံ",
+      "meaningEn": "Copy / photograph",
+      "strokeCount": 5,
+      "radicals": [
+        "冖"
+      ],
+      "examples": [
+        {
+          "word": "写真",
+          "reading": "しゃしん",
+          "meaningBurmese": "ဓာတ်ပုံ"
+        },
+        {
+          "word": "写す",
+          "reading": "うつす",
+          "meaningBurmese": "ကူးရေးသည် / ဓာတ်ပုံရိုက်သည်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n4_008",
+      "literal": "県",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "かける"
+      ],
+      "meaningBurmese": "စီရင်စု / ခရိုင်",
+      "meaningEn": "Prefecture",
+      "strokeCount": 9,
+      "radicals": [
+        "目"
+      ],
+      "examples": [
+        {
+          "word": "県",
+          "reading": "けん",
+          "meaningBurmese": "ခရိုင် (Prefecture)"
+        },
+        {
+          "word": "県庁",
+          "reading": "けんちょう",
+          "meaningBurmese": "ခရိုင်ရုံး"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n4_009",
+      "literal": "机",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "キ"
+      ],
+      "kunyomi": [
+        "つくえ"
+      ],
+      "meaningBurmese": "စာရေးစားပွဲ",
+      "meaningEn": "Desk",
+      "strokeCount": 6,
+      "radicals": [
+        "木"
+      ],
+      "examples": [
+        {
+          "word": "机",
+          "reading": "つくえ",
+          "meaningBurmese": "စားပွဲ"
+        },
+        {
+          "word": "机の上",
+          "reading": "つくえのうえ",
+          "meaningBurmese": "စားပွဲပေါ်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n4_010",
+      "literal": "課",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "သင်ခန်းစာ / ဌာနစိတ်",
+      "meaningEn": "Lesson / section / department",
+      "strokeCount": 15,
+      "radicals": [
+        "言"
+      ],
+      "examples": [
+        {
+          "word": "第一課",
+          "reading": "だいいっか",
+          "meaningBurmese": "သင်ခန်းစာ (၁)"
+        },
+        {
+          "word": "課長",
+          "reading": "かちょう",
+          "meaningBurmese": "ဌာနစိတ်မှူး"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n4_011",
+      "literal": "犬",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "いぬ"
+      ],
+      "meaningBurmese": "ခွေး",
+      "meaningEn": "Dog",
+      "strokeCount": 4,
+      "radicals": [
+        "犬"
+      ],
+      "examples": [
+        {
+          "word": "犬",
+          "reading": "いぬ",
+          "meaningBurmese": "ခွေး"
+        },
+        {
+          "word": "子犬",
+          "reading": "こいぬ",
+          "meaningBurmese": "ခွေးပေါက်စ"
+        }
+      ],
+      "inExpansionGapBranch": true
+    },
+    {
+      "id": "kanji_supp_n4_012",
+      "literal": "鳥",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "チョウ"
+      ],
+      "kunyomi": [
+        "とり"
+      ],
+      "meaningBurmese": "ငှက်",
+      "meaningEn": "Bird",
+      "strokeCount": 11,
+      "radicals": [
+        "鳥"
+      ],
+      "examples": [
+        {
+          "word": "鳥",
+          "reading": "とり",
+          "meaningBurmese": "ငှက်"
+        },
+        {
+          "word": "小鳥",
+          "reading": "ことり",
+          "meaningBurmese": "ငှက်ကလေး"
+        }
+      ],
+      "inExpansionGapBranch": true
+    },
+    {
+      "id": "kanji_supp_n4_013",
+      "literal": "魚",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "ギョ"
+      ],
+      "kunyomi": [
+        "うお",
+        "さかな"
+      ],
+      "meaningBurmese": "ငါး",
+      "meaningEn": "Fish",
+      "strokeCount": 11,
+      "radicals": [
+        "魚"
+      ],
+      "examples": [
+        {
+          "word": "魚",
+          "reading": "さかな",
+          "meaningBurmese": "ငါး"
+        },
+        {
+          "word": "金魚",
+          "reading": "きんぎょ",
+          "meaningBurmese": "ရွှေငါး"
+        }
+      ],
+      "inExpansionGapBranch": true
+    },
+    {
+      "id": "kanji_supp_n4_014",
+      "literal": "飯",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [
+        "めし"
+      ],
+      "meaningBurmese": "ထမင်း / အစားအစာ",
+      "meaningEn": "Meal / cooked rice",
+      "strokeCount": 12,
+      "radicals": [
+        "食"
+      ],
+      "examples": [
+        {
+          "word": "ご飯",
+          "reading": "ごはん",
+          "meaningBurmese": "ထမင်း"
+        },
+        {
+          "word": "夕飯",
+          "reading": "ゆうはん",
+          "meaningBurmese": "ညစာ"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n4_015",
+      "literal": "兄",
+      "jlptLevel": "N4",
+      "lessonId": "supplement.n4",
+      "onyomi": [
+        "ケイ",
+        "キョウ"
+      ],
+      "kunyomi": [
+        "あに"
+      ],
+      "meaningBurmese": "အစ်ကို",
+      "meaningEn": "Older brother",
+      "strokeCount": 5,
+      "radicals": [
+        "儿"
+      ],
+      "examples": [
+        {
+          "word": "兄",
+          "reading": "あに",
+          "meaningBurmese": "အစ်ကို"
+        },
+        {
+          "word": "お兄さん",
+          "reading": "おにいさん",
+          "meaningBurmese": "အစ်ကို (ယဉ်ကျေး)"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_016",
+      "literal": "紹",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "မိတ်ဆက်ပေးခြင်း",
+      "meaningEn": "Introduce / inherit",
+      "strokeCount": 11,
+      "radicals": [
+        "糸"
+      ],
+      "examples": [
+        {
+          "word": "紹介",
+          "reading": "しょうかい",
+          "meaningBurmese": "မိတ်ဆက်ပေးခြင်း"
+        },
+        {
+          "word": "自己紹介",
+          "reading": "じこしょうかい",
+          "meaningBurmese": "မိမိကိုယ်ကို မိတ်ဆက်ခြင်း"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_017",
+      "literal": "球",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "キュウ"
+      ],
+      "kunyomi": [
+        "たま"
+      ],
+      "meaningBurmese": "ဘောလုံး / ကမ္ဘာလုံး",
+      "meaningEn": "Sphere / ball / globe",
+      "strokeCount": 11,
+      "radicals": [
+        "王"
+      ],
+      "examples": [
+        {
+          "word": "地球",
+          "reading": "ちきゅう",
+          "meaningBurmese": "ကမ္ဘာမြေကြီး"
+        },
+        {
+          "word": "野球",
+          "reading": "やきゅう",
+          "meaningBurmese": "ဘေ့စ်ဘော"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_018",
+      "literal": "若",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "ジャク",
+        "ニャク"
+      ],
+      "kunyomi": [
+        "わかい",
+        "もしくは"
+      ],
+      "meaningBurmese": "ငယ်ရွယ်သော",
+      "meaningEn": "Young",
+      "strokeCount": 8,
+      "radicals": [
+        "艹"
+      ],
+      "examples": [
+        {
+          "word": "若い",
+          "reading": "わかい",
+          "meaningBurmese": "ငယ်ရွယ်သော"
+        },
+        {
+          "word": "若者",
+          "reading": "わかもの",
+          "meaningBurmese": "လူငယ်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_019",
+      "literal": "撮",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "サツ"
+      ],
+      "kunyomi": [
+        "とる"
+      ],
+      "meaningBurmese": "ဓာတ်ပုံ/ဗီဒီယို ရိုက်သည်",
+      "meaningEn": "Take photo / film",
+      "strokeCount": 15,
+      "radicals": [
+        "扌"
+      ],
+      "examples": [
+        {
+          "word": "撮影",
+          "reading": "さつえい",
+          "meaningBurmese": "ဓာတ်ပုံ/ရုပ်ရှင်ရိုက်ကူးခြင်း"
+        },
+        {
+          "word": "撮る",
+          "reading": "とる",
+          "meaningBurmese": "ဓာတ်ပုံရိုက်သည်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_020",
+      "literal": "離",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "リ"
+      ],
+      "kunyomi": [
+        "はなれる",
+        "はなす"
+      ],
+      "meaningBurmese": "ခွဲခွာသည် / ဝေးကွာသည်",
+      "meaningEn": "Separate / leave",
+      "strokeCount": 19,
+      "radicals": [
+        "隹"
+      ],
+      "examples": [
+        {
+          "word": "離れる",
+          "reading": "はなれる",
+          "meaningBurmese": "ခွဲခွာသည်"
+        },
+        {
+          "word": "距離",
+          "reading": "きょり",
+          "meaningBurmese": "အကွာအဝေး"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_021",
+      "literal": "距",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "キョ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "အကွာအဝေး",
+      "meaningEn": "Distance / long-distance",
+      "strokeCount": 12,
+      "radicals": [
+        "足"
+      ],
+      "examples": [
+        {
+          "word": "距離",
+          "reading": "きょり",
+          "meaningBurmese": "အကွာအဝေး"
+        },
+        {
+          "word": "長距離",
+          "reading": "ちょうきょり",
+          "meaningBurmese": "ခရီးရှည်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_022",
+      "literal": "隣",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "リン"
+      ],
+      "kunyomi": [
+        "となり",
+        "となる"
+      ],
+      "meaningBurmese": "ဘေးချင်းကပ်လျက် / အိမ်နီးချင်း",
+      "meaningEn": "Neighbor / next door",
+      "strokeCount": 16,
+      "radicals": [
+        "阝"
+      ],
+      "examples": [
+        {
+          "word": "隣",
+          "reading": "となり",
+          "meaningBurmese": "ဘေးကပ်လျက်"
+        },
+        {
+          "word": "近隣",
+          "reading": "きんりん",
+          "meaningBurmese": "အနီးပတ်ဝန်းကျင်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_023",
+      "literal": "桜",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "オウ"
+      ],
+      "kunyomi": [
+        "さくら"
+      ],
+      "meaningBurmese": "ဆာကူရာပန်း",
+      "meaningEn": "Cherry blossom",
+      "strokeCount": 10,
+      "radicals": [
+        "木"
+      ],
+      "examples": [
+        {
+          "word": "桜",
+          "reading": "さくら",
+          "meaningBurmese": "ဆာကူရာပန်း"
+        },
+        {
+          "word": "桜色",
+          "reading": "さくらいろ",
+          "meaningBurmese": "ပန်းနုရောင်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_024",
+      "literal": "袋",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "タイ"
+      ],
+      "kunyomi": [
+        "ふくろ"
+      ],
+      "meaningBurmese": "အိတ်",
+      "meaningEn": "Bag / sack",
+      "strokeCount": 11,
+      "radicals": [
+        "衣"
+      ],
+      "examples": [
+        {
+          "word": "袋",
+          "reading": "ふくろ",
+          "meaningBurmese": "အိတ်"
+        },
+        {
+          "word": "レジ袋",
+          "reading": "れじぶくろ",
+          "meaningBurmese": "ဈေးဝယ်အိတ်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_025",
+      "literal": "久",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "キュウ",
+        "ク"
+      ],
+      "kunyomi": [
+        "ひさしい"
+      ],
+      "meaningBurmese": "အချိန်ကြာမြင့်သော",
+      "meaningEn": "Long time",
+      "strokeCount": 3,
+      "radicals": [
+        "丿"
+      ],
+      "examples": [
+        {
+          "word": "久しぶり",
+          "reading": "ひさしぶり",
+          "meaningBurmese": "မတွေ့တာကြာပြီ"
+        },
+        {
+          "word": "永久",
+          "reading": "えいきゅう",
+          "meaningBurmese": "ထာဝရ"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_026",
+      "literal": "君",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "クン"
+      ],
+      "kunyomi": [
+        "きみ"
+      ],
+      "meaningBurmese": "မင်း / ခင်ဗျား / ဘွဲ့အမည်နောက်ဆက်",
+      "meaningEn": "You / ruler / suffix",
+      "strokeCount": 7,
+      "radicals": [
+        "口"
+      ],
+      "examples": [
+        {
+          "word": "君",
+          "reading": "きみ",
+          "meaningBurmese": "မင်း (ရင်းနှီး)"
+        },
+        {
+          "word": "諸君",
+          "reading": "しょくん",
+          "meaningBurmese": "လူကြီးမင်းများခင်ဗျား"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_027",
+      "literal": "貧",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "ヒン",
+        "ビン"
+      ],
+      "kunyomi": [
+        "まずしい"
+      ],
+      "meaningBurmese": "ဆင်းရဲသော",
+      "meaningEn": "Poor / poverty",
+      "strokeCount": 11,
+      "radicals": [
+        "貝"
+      ],
+      "examples": [
+        {
+          "word": "貧しい",
+          "reading": "まずしい",
+          "meaningBurmese": "ဆင်းရဲနွမ်းပါးသော"
+        },
+        {
+          "word": "貧乏",
+          "reading": "びんぼう",
+          "meaningBurmese": "ဆင်းရဲခြင်း"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_028",
+      "literal": "辺",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "ヘン"
+      ],
+      "kunyomi": [
+        "あたり",
+        "べ"
+      ],
+      "meaningBurmese": "အနီးတစ်ဝိုက် / အနား",
+      "meaningEn": "Area / vicinity / border",
+      "strokeCount": 5,
+      "radicals": [
+        "辶"
+      ],
+      "examples": [
+        {
+          "word": "この辺",
+          "reading": "このへん",
+          "meaningBurmese": "ဒီနားတစ်ဝိုက်"
+        },
+        {
+          "word": "周辺",
+          "reading": "しゅうへん",
+          "meaningBurmese": "ပတ်ဝန်းကျင်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n3_029",
+      "literal": "酔",
+      "jlptLevel": "N3",
+      "lessonId": "supplement.n3",
+      "onyomi": [
+        "スイ"
+      ],
+      "kunyomi": [
+        "よう"
+      ],
+      "meaningBurmese": "မူးယစ်သည် / ကားမူးသည်",
+      "meaningEn": "Drunk / motion sick",
+      "strokeCount": 11,
+      "radicals": [
+        "酉"
+      ],
+      "examples": [
+        {
+          "word": "酔う",
+          "reading": "よう",
+          "meaningBurmese": "မူးသည်"
+        },
+        {
+          "word": "車酔い",
+          "reading": "くるまよい",
+          "meaningBurmese": "ကားမူးခြင်း"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_030",
+      "literal": "詞",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "ことば"
+      ],
+      "meaningBurmese": "နာမ်/ကြိယာ စကားလုံးအမျိုးအစား",
+      "meaningEn": "Part of speech / words",
+      "strokeCount": 12,
+      "radicals": [
+        "言"
+      ],
+      "examples": [
+        {
+          "word": "名詞",
+          "reading": "めいし",
+          "meaningBurmese": "နာမ် (Noun)"
+        },
+        {
+          "word": "動詞",
+          "reading": "どうし",
+          "meaningBurmese": "ကြိယာ (Verb)"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_031",
+      "literal": "彙",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "イ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "ဝေါဟာရစုစည်းမှု",
+      "meaningEn": "Glossary / same category",
+      "strokeCount": 13,
+      "radicals": [
+        "彐"
+      ],
+      "examples": [
+        {
+          "word": "語彙",
+          "reading": "ごい",
+          "meaningBurmese": "ဝေါဟာရ"
+        },
+        {
+          "word": "語彙力",
+          "reading": "ごいりょく",
+          "meaningBurmese": "ဝေါဟာရကြွယ်ဝမှု"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_032",
+      "literal": "訳",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ヤク"
+      ],
+      "kunyomi": [
+        "わけ"
+      ],
+      "meaningBurmese": "ဘာသာပြန် / အကြောင်းရင်း",
+      "meaningEn": "Translation / reason / sense",
+      "strokeCount": 11,
+      "radicals": [
+        "言"
+      ],
+      "examples": [
+        {
+          "word": "翻訳",
+          "reading": "ほんやく",
+          "meaningBurmese": "စာသားဘာသာပြန်ခြင်း"
+        },
+        {
+          "word": "通訳",
+          "reading": "つうやく",
+          "meaningBurmese": "စကားပြန်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_033",
+      "literal": "章",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "အခန်း / စာပိုဒ်",
+      "meaningEn": "Chapter / badge / composition",
+      "strokeCount": 11,
+      "radicals": [
+        "立"
+      ],
+      "examples": [
+        {
+          "word": "文章",
+          "reading": "ぶんしょう",
+          "meaningBurmese": "စာပိုဒ် / စာစီစာကုံး"
+        },
+        {
+          "word": "第一章",
+          "reading": "だいいっしょう",
+          "meaningBurmese": "အခန်း (၁)"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_034",
+      "literal": "版",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "ပုံနှိပ်ထုတ်ဝေခြင်း / Edition",
+      "meaningEn": "Printing block / edition",
+      "strokeCount": 8,
+      "radicals": [
+        "片"
+      ],
+      "examples": [
+        {
+          "word": "出版",
+          "reading": "しゅっぱん",
+          "meaningBurmese": "စာအုပ်ထုတ်ဝေခြင်း"
+        },
+        {
+          "word": "初版",
+          "reading": "しょはん",
+          "meaningBurmese": "ပထမအကြိမ်ထုတ်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_035",
+      "literal": "般",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "ယေဘုယျ / အားလုံး",
+      "meaningEn": "General / sort / overall",
+      "strokeCount": 10,
+      "radicals": [
+        "舟"
+      ],
+      "examples": [
+        {
+          "word": "一般",
+          "reading": "いっぱん",
+          "meaningBurmese": "ယေဘုယျ / အများပြည်သူ"
+        },
+        {
+          "word": "一般的",
+          "reading": "いっぱんてき",
+          "meaningBurmese": "ယေဘုယျဆန်သော"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_036",
+      "literal": "型",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ケイ"
+      ],
+      "kunyomi": [
+        "かた"
+      ],
+      "meaningBurmese": "ပုံစံ / အမျိုးအစား",
+      "meaningEn": "Model / type / pattern",
+      "strokeCount": 9,
+      "radicals": [
+        "土"
+      ],
+      "examples": [
+        {
+          "word": "大型",
+          "reading": "おおがた",
+          "meaningBurmese": "အရွယ်အစားကြီးသော"
+        },
+        {
+          "word": "血液型",
+          "reading": "けつえきがた",
+          "meaningBurmese": "သွေးအမျိုးအစား"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_037",
+      "literal": "述",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ジュツ"
+      ],
+      "kunyomi": [
+        "のべる"
+      ],
+      "meaningBurmese": "ဖော်ပြပြောဆိုသည်",
+      "meaningEn": "State / narrate / describe",
+      "strokeCount": 8,
+      "radicals": [
+        "辶"
+      ],
+      "examples": [
+        {
+          "word": "述べる",
+          "reading": "のべる",
+          "meaningBurmese": "တင်ပြပြောဆိုသည်"
+        },
+        {
+          "word": "記述",
+          "reading": "きじゅつ",
+          "meaningBurmese": "ရေးသားဖော်ပြချက်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_038",
+      "literal": "伸",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "のびる",
+        "のばす"
+      ],
+      "meaningBurmese": "ဆန့်ထုတ်သည် / ကြီးထွားတိုးတက်သည်",
+      "meaningEn": "Stretch / grow / extend",
+      "strokeCount": 7,
+      "radicals": [
+        "亻"
+      ],
+      "examples": [
+        {
+          "word": "伸びる",
+          "reading": "のびる",
+          "meaningBurmese": "ရှည်ထွက်/တိုးတက်သည်"
+        },
+        {
+          "word": "伸ばす",
+          "reading": "のばす",
+          "meaningBurmese": "ဆန့်တန်း/ရွှေ့ဆိုင်းသည်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_039",
+      "literal": "講",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "ဟောပြောပို့ချချက်",
+      "meaningEn": "Lecture / course / attend",
+      "strokeCount": 17,
+      "radicals": [
+        "言"
+      ],
+      "examples": [
+        {
+          "word": "講義",
+          "reading": "こうぎ",
+          "meaningBurmese": "တက္ကသိုလ်ဟောပြောပို့ချမှု"
+        },
+        {
+          "word": "受講",
+          "reading": "じゅこう",
+          "meaningBurmese": "သင်တန်းတက်ရောက်ခြင်း"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_040",
+      "literal": "互",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ゴ"
+      ],
+      "kunyomi": [
+        "たがい"
+      ],
+      "meaningBurmese": "အပြန်အလှန်",
+      "meaningEn": "Mutual / reciprocal",
+      "strokeCount": 4,
+      "radicals": [
+        "二"
+      ],
+      "examples": [
+        {
+          "word": "お互い",
+          "reading": "おたがい",
+          "meaningBurmese": "အချင်းချင်း / အပြန်အလှန်"
+        },
+        {
+          "word": "相互",
+          "reading": "そうご",
+          "meaningBurmese": "အပြန်အလှန်ဖြစ်သော"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_041",
+      "literal": "刷",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "サツ"
+      ],
+      "kunyomi": [
+        "する"
+      ],
+      "meaningBurmese": "ပုံနှိပ်သည်",
+      "meaningEn": "Print",
+      "strokeCount": 8,
+      "radicals": [
+        "刂"
+      ],
+      "examples": [
+        {
+          "word": "印刷",
+          "reading": "いんさつ",
+          "meaningBurmese": "ပုံနှိပ်ခြင်း"
+        },
+        {
+          "word": "印刷物",
+          "reading": "いんさつぶつ",
+          "meaningBurmese": "ပုံနှိပ်စာရွက်စာတမ်း"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_042",
+      "literal": "脳",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ノウ"
+      ],
+      "kunyomi": [],
+      "meaningBurmese": "ဦးနှောက်",
+      "meaningEn": "Brain / mind",
+      "strokeCount": 11,
+      "radicals": [
+        "月"
+      ],
+      "examples": [
+        {
+          "word": "脳",
+          "reading": "のう",
+          "meaningBurmese": "ဦးနှောက်"
+        },
+        {
+          "word": "頭脳",
+          "reading": "ずのう",
+          "meaningBurmese": "ဉာဏ်ရည် / ဦးနှောက်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    },
+    {
+      "id": "kanji_supp_n2_043",
+      "literal": "涙",
+      "jlptLevel": "N2",
+      "lessonId": "supplement.n2",
+      "onyomi": [
+        "ルイ"
+      ],
+      "kunyomi": [
+        "なみだ"
+      ],
+      "meaningBurmese": "မျက်ရည်",
+      "meaningEn": "Tears",
+      "strokeCount": 10,
+      "radicals": [
+        "氵"
+      ],
+      "examples": [
+        {
+          "word": "涙",
+          "reading": "なみだ",
+          "meaningBurmese": "မျက်ရည်"
+        },
+        {
+          "word": "感涙",
+          "reading": "かんるい",
+          "meaningBurmese": "ဝမ်းသာမျက်ရည်"
+        }
+      ],
+      "inExpansionGapBranch": false
+    }
+  ]
+}

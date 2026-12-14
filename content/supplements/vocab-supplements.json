@@ -1,0 +1,1869 @@
+{
+  "version": "1.0.0",
+  "sourceAttribution": "Original curated N4-N2 high-frequency vocabulary missing from the 174 lesson packs.",
+  "vocabularies": [
+    {
+      "id": "vocab_supp_n4_001",
+      "lessonId": "supplement.n4",
+      "ja": "一生懸命",
+      "kana": "いっしょうけんめい",
+      "en": "With utmost effort / as hard as one can",
+      "my": "အားသွန်ခွန်စိုက် / ကြိုးစားပမ်းစား",
+      "meaningMy": "အားသွန်ခွန်စိုက် / ကြိုးစားပမ်းစား",
+      "pos": "ナ形容詞・副詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_002",
+      "lessonId": "supplement.n4",
+      "ja": "丈夫",
+      "kana": "じょうぶ",
+      "en": "Sturdy / durable / healthy",
+      "my": "ခိုင်ခံ့သော / ကျန်းမာသန်စွမ်းသော",
+      "meaningMy": "ခိုင်ခံ့သော / ကျန်းမာသန်စွမ်းသော",
+      "pos": "ナ形容詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_003",
+      "lessonId": "supplement.n4",
+      "ja": "不思議",
+      "kana": "ふしぎ",
+      "en": "Mysterious / wonderful / strange",
+      "my": "ထူးဆန်းအံ့သြဖွယ်ရာ",
+      "meaningMy": "ထူးဆန်းအံ့သြဖွယ်ရာ",
+      "pos": "ナ形容詞・名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_004",
+      "lessonId": "supplement.n4",
+      "ja": "予定",
+      "kana": "よてい",
+      "en": "Plan / schedule / arrangement",
+      "my": "အစီအစဉ် / ကြိုတင်စီစဉ်ချက်",
+      "meaningMy": "အစီအစဉ် / ကြိုတင်စီစဉ်ချက်",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_005",
+      "lessonId": "supplement.n4",
+      "ja": "人口",
+      "kana": "じんこう",
+      "en": "Population",
+      "my": "လူဦးရေ",
+      "meaningMy": "လူဦးရေ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_006",
+      "lessonId": "supplement.n4",
+      "ja": "人気",
+      "kana": "にんき",
+      "en": "Popularity",
+      "my": "လူကြိုက်များခြင်း / ရေပန်းစားမှု",
+      "meaningMy": "လူကြိုက်များခြင်း / ရေပန်းစားမှု",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_007",
+      "lessonId": "supplement.n4",
+      "ja": "以上",
+      "kana": "いじょう",
+      "en": "More than / above / that is all",
+      "my": "...နှင့်အထက် / ဤမျှသာ",
+      "meaningMy": "...နှင့်အထက် / ဤမျှသာ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_008",
+      "lessonId": "supplement.n4",
+      "ja": "以下",
+      "kana": "いか",
+      "en": "Less than / below / the following",
+      "my": "...နှင့်အောက် / အောက်ပါအတိုင်း",
+      "meaningMy": "...နှင့်အောက် / အောက်ပါအတိုင်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_009",
+      "lessonId": "supplement.n4",
+      "ja": "以内",
+      "kana": "いない",
+      "en": "Within (time/distance/limit)",
+      "my": "...အတွင်း",
+      "meaningMy": "...အတွင်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_010",
+      "lessonId": "supplement.n4",
+      "ja": "優勝",
+      "kana": "ゆうしょう",
+      "en": "Championship / overall victory",
+      "my": "ပထမဆုရရှိခြင်း / ချန်ပီယံဖြစ်ခြင်း",
+      "meaningMy": "ပထမဆုရရှိခြင်း / ချန်ပီယံဖြစ်ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_011",
+      "lessonId": "supplement.n4",
+      "ja": "入院",
+      "kana": "にゅういん",
+      "en": "Hospitalization",
+      "my": "ဆေးရုံတက်ရောက်ခြင်း",
+      "meaningMy": "ဆေးရုံတက်ရောက်ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_012",
+      "lessonId": "supplement.n4",
+      "ja": "退院",
+      "kana": "たいいん",
+      "en": "Leaving hospital / discharge",
+      "my": "ဆေးရုံဆင်းခြင်း",
+      "meaningMy": "ဆေးရုံဆင်းခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_013",
+      "lessonId": "supplement.n4",
+      "ja": "具合",
+      "kana": "ぐあい",
+      "en": "Condition / state of health",
+      "my": "အခြေအနေ / နေထိုင်မကောင်းမကောင်း",
+      "meaningMy": "အခြေအနေ / နေထိုင်မကောင်းမကောင်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_014",
+      "lessonId": "supplement.n4",
+      "ja": "世話",
+      "kana": "せわ",
+      "en": "Care / looking after / help",
+      "my": "ဂရုစိုက်စောင့်ရှောက်ခြင်း",
+      "meaningMy": "ဂရုစိုက်စောင့်ရှောက်ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_015",
+      "lessonId": "supplement.n4",
+      "ja": "下宿",
+      "kana": "げしゅく",
+      "en": "Boarding house / lodging",
+      "my": "အဆောင် / အိမ်ငှားနေခြင်း",
+      "meaningMy": "အဆောင် / အိမ်ငှားနေခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_016",
+      "lessonId": "supplement.n4",
+      "ja": "二階建て",
+      "kana": "にかいだて",
+      "en": "Two-story building",
+      "my": "နှစ်ထပ်အိမ်/အဆောက်အအုံ",
+      "meaningMy": "နှစ်ထပ်အိမ်/အဆောက်အအုံ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_017",
+      "lessonId": "supplement.n4",
+      "ja": "久しぶり",
+      "kana": "ひさしぶり",
+      "en": "After a long time",
+      "my": "မတွေ့တာကြာပြီ / အချိန်ကြာမှ",
+      "meaningMy": "မတွေ့တာကြာပြီ / အချိန်ကြာမှ",
+      "pos": "ナ形容詞・名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_018",
+      "lessonId": "supplement.n4",
+      "ja": "中学校",
+      "kana": "ちゅうがっこう",
+      "en": "Junior high school",
+      "my": "အလယ်တန်းကျောင်း",
+      "meaningMy": "အလယ်တန်းကျောင်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_019",
+      "lessonId": "supplement.n4",
+      "ja": "保証書",
+      "kana": "ほしょうしょ",
+      "en": "Warranty card / guarantee certificate",
+      "my": "အာမခံစာရွက်",
+      "meaningMy": "အာမခံစာရွက်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_020",
+      "lessonId": "supplement.n4",
+      "ja": "会場",
+      "kana": "かいじょう",
+      "en": "Venue / meeting place",
+      "my": "ပွဲကျင်းပရာနေရာ",
+      "meaningMy": "ပွဲကျင်းပရာနေရာ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_021",
+      "lessonId": "supplement.n4",
+      "ja": "会員",
+      "kana": "かいいん",
+      "en": "Member",
+      "my": "အသင်းဝင်",
+      "meaningMy": "အသင်းဝင်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_022",
+      "lessonId": "supplement.n4",
+      "ja": "使用禁止",
+      "kana": "しようきんし",
+      "en": "Do not use / out of order",
+      "my": "အသုံးပြုခွင့်တားမြစ်ထားသည်",
+      "meaningMy": "အသုံးပြုခွင့်တားမြစ်ထားသည်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_023",
+      "lessonId": "supplement.n4",
+      "ja": "先日",
+      "kana": "せんじつ",
+      "en": "The other day / a few days ago",
+      "my": "မကြာသေးမီရက်ပိုင်းက",
+      "meaningMy": "မကြာသေးမီရက်ပိုင်းက",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_024",
+      "lessonId": "supplement.n4",
+      "ja": "入学試験",
+      "kana": "にゅうがくしけん",
+      "en": "Entrance examination",
+      "my": "ကျောင်းဝင်ခွင့်စာမေးပွဲ",
+      "meaningMy": "ကျောင်းဝင်ခွင့်စာမေးပွဲ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_025",
+      "lessonId": "supplement.n4",
+      "ja": "夕飯",
+      "kana": "ゆうはん",
+      "en": "Dinner / evening meal",
+      "my": "ညစာ",
+      "meaningMy": "ညစာ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n4_026",
+      "lessonId": "supplement.n4",
+      "ja": "困る",
+      "kana": "こまる",
+      "en": "Be troubled / in a fix",
+      "my": "အခက်ကြုံသည် / ဒုက္ခရောက်သည်",
+      "meaningMy": "အခက်ကြုံသည် / ဒုက္ခရောက်သည်",
+      "pos": "自動詞",
+      "kanjiIds": [],
+      "level": "N4",
+      "difficulty": 2,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_027",
+      "lessonId": "supplement.n3",
+      "ja": "一人前",
+      "kana": "いちにんまえ",
+      "en": "One portion / fully qualified adult",
+      "my": "တစ်ပွဲစာ / အရွယ်ရောက်ကျွမ်းကျင်သူ",
+      "meaningMy": "တစ်ပွဲစာ / အရွယ်ရောက်ကျွမ်းကျင်သူ",
+      "pos": "名詞・ナ形容詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_028",
+      "lessonId": "supplement.n3",
+      "ja": "一員",
+      "kana": "いちいん",
+      "en": "A member of a group",
+      "my": "အဖွဲ့ဝင်တစ်ဦး",
+      "meaningMy": "အဖွဲ့ဝင်တစ်ဦး",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_029",
+      "lessonId": "supplement.n3",
+      "ja": "一見",
+      "kana": "いっけん",
+      "en": "At a glance / first look",
+      "my": "တစ်ချက်ကြည့်လိုက်လျှင်",
+      "meaningMy": "တစ်ချက်ကြည့်လိုက်လျှင်",
+      "pos": "名詞・副詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_030",
+      "lessonId": "supplement.n3",
+      "ja": "不満",
+      "kana": "ふまん",
+      "en": "Dissatisfaction / discontent",
+      "my": "မကျေနပ်ချက်",
+      "meaningMy": "မကျေနပ်ချက်",
+      "pos": "名詞・ナ形容詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_031",
+      "lessonId": "supplement.n3",
+      "ja": "不快",
+      "kana": "ふかい",
+      "en": "Unpleasant / uncomfortable",
+      "my": "စိတ်မသက်မသာဖြစ်သော",
+      "meaningMy": "စိတ်မသက်မသာဖြစ်သော",
+      "pos": "ナ形容詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_032",
+      "lessonId": "supplement.n3",
+      "ja": "主人公",
+      "kana": "しゅじんこう",
+      "en": "Main character / protagonist",
+      "my": "ဇာတ်လိုက် / အဓိကဇာတ်ကောင်",
+      "meaningMy": "ဇာတ်လိုက် / အဓိကဇာတ်ကောင်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_033",
+      "lessonId": "supplement.n3",
+      "ja": "乾燥",
+      "kana": "かんそう",
+      "en": "Dryness / dehydration",
+      "my": "ခြောက်သွေ့ခြင်း",
+      "meaningMy": "ခြောက်သွေ့ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_034",
+      "lessonId": "supplement.n3",
+      "ja": "予備校",
+      "kana": "よびこう",
+      "en": "Cram school / prep school",
+      "my": "တက္ကသိုလ်ဝင်ခွင့် ကြိုတင်ပြင်ဆင်ကျောင်း",
+      "meaningMy": "တက္ကသိုလ်ဝင်ခွင့် ကြိုတင်ပြင်ဆင်ကျောင်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_035",
+      "lessonId": "supplement.n3",
+      "ja": "完走",
+      "kana": "かんそう",
+      "en": "Completing a race / marathon finish",
+      "my": "ပြိုင်ပွဲကို အဆုံးထိ ပြေးနိုင်ခြင်း",
+      "meaningMy": "ပြိုင်ပွဲကို အဆုံးထိ ပြေးနိုင်ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_036",
+      "lessonId": "supplement.n3",
+      "ja": "定期",
+      "kana": "ていき",
+      "en": "Commuter pass / fixed-term",
+      "my": "လပေးရထားလက်မှတ် / ပုံမှန်",
+      "meaningMy": "လပေးရထားလက်မှတ် / ပုံမှန်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_037",
+      "lessonId": "supplement.n3",
+      "ja": "距離",
+      "kana": "きょり",
+      "en": "Distance / range",
+      "my": "အကွာအဝေး",
+      "meaningMy": "အကွာအဝေး",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_038",
+      "lessonId": "supplement.n3",
+      "ja": "路線図",
+      "kana": "ろせんず",
+      "en": "Transit route map",
+      "my": "ရထား/ဘတ်စ် လမ်းကြောင်းပြမြေပုံ",
+      "meaningMy": "ရထား/ဘတ်စ် လမ်းကြောင်းပြမြေပုံ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_039",
+      "lessonId": "supplement.n3",
+      "ja": "貧しい",
+      "kana": "まずしい",
+      "en": "Poor / needy / meager",
+      "my": "ဆင်းရဲနွမ်းပါးသော",
+      "meaningMy": "ဆင်းရဲနွမ်းပါးသော",
+      "pos": "イ形容詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_040",
+      "lessonId": "supplement.n3",
+      "ja": "一戸建て",
+      "kana": "いっこだて",
+      "en": "Detached single-family house",
+      "my": "လုံးချင်းအိမ်",
+      "meaningMy": "လုံးချင်းအိမ်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_041",
+      "lessonId": "supplement.n3",
+      "ja": "一列",
+      "kana": "いちれつ",
+      "en": "One row / single line",
+      "my": "တစ်တန်းတည်း",
+      "meaningMy": "တစ်တန်းတည်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_042",
+      "lessonId": "supplement.n3",
+      "ja": "一帯",
+      "kana": "いったい",
+      "en": "Whole area / stretch of region",
+      "my": "တစ်ဝိုက် / ဧရိယာတစ်ခုလုံး",
+      "meaningMy": "တစ်ဝိုက် / ဧရိယာတစ်ခုလုံး",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_043",
+      "lessonId": "supplement.n3",
+      "ja": "一晩",
+      "kana": "ひとばん",
+      "en": "All night / one evening",
+      "my": "တစ်ညလုံး",
+      "meaningMy": "တစ်ညလုံး",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_044",
+      "lessonId": "supplement.n3",
+      "ja": "未開封",
+      "kana": "みかいふう",
+      "en": "Unopened / factory sealed",
+      "my": "အဖုံးမဖွင့်ရသေးသော",
+      "meaningMy": "အဖုံးမဖွင့်ရသေးသော",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_045",
+      "lessonId": "supplement.n3",
+      "ja": "不良品",
+      "kana": "ふりょうひん",
+      "en": "Defective merchandise",
+      "my": "ချို့ယွင်းချက်ရှိသော ပစ္စည်း",
+      "meaningMy": "ချို့ယွင်းချက်ရှိသော ပစ္စည်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n3_046",
+      "lessonId": "supplement.n3",
+      "ja": "返送料",
+      "kana": "へんそうりょう",
+      "en": "Return shipping fee",
+      "my": "ပစ္စည်းပြန်ပို့ခ",
+      "meaningMy": "ပစ္စည်းပြန်ပို့ခ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N3",
+      "difficulty": 3,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_047",
+      "lessonId": "supplement.n2",
+      "ja": "万が一",
+      "kana": "まんがいち",
+      "en": "If by any chance / one in ten thousand",
+      "my": "မတော်တဆများ / တစ်သောင်းမှာတစ်ခါ",
+      "meaningMy": "မတော်တဆများ / တစ်သောင်းမှာတစ်ခါ",
+      "pos": "副詞・名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_048",
+      "lessonId": "supplement.n2",
+      "ja": "世間",
+      "kana": "せけん",
+      "en": "World / public / society",
+      "my": "လူ့အသိုင်းအဝိုင်း / ပတ်ဝန်းကျင်",
+      "meaningMy": "လူ့အသိုင်းအဝိုင်း / ပတ်ဝန်းကျင်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_049",
+      "lessonId": "supplement.n2",
+      "ja": "お世辞",
+      "kana": "おせじ",
+      "en": "Flattery / compliment",
+      "my": "မြှောက်ပင့်ပြောဆိုခြင်း",
+      "meaningMy": "မြှောက်ပင့်ပြောဆိုခြင်း",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_050",
+      "lessonId": "supplement.n2",
+      "ja": "不気味",
+      "kana": "ぶきみ",
+      "en": "Eerie / ominous / uncanny",
+      "my": "ကျောချမ်းဖွယ်ကောင်းသော / မသင်္ကာဖွယ်",
+      "meaningMy": "ကျောချမ်းဖွယ်ကောင်းသော / မသင်္ကာဖွယ်",
+      "pos": "ナ形容詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_051",
+      "lessonId": "supplement.n2",
+      "ja": "中古",
+      "kana": "ちゅうこ",
+      "en": "Secondhand / used",
+      "my": "တစ်ပတ်ရစ် (Secondhand)",
+      "meaningMy": "တစ်ပတ်ရစ် (Secondhand)",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_052",
+      "lessonId": "supplement.n2",
+      "ja": "上昇",
+      "kana": "じょうしょう",
+      "en": "Rise / ascent / increase",
+      "my": "မြင့်တက်လာခြင်း",
+      "meaningMy": "မြင့်တက်လာခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_053",
+      "lessonId": "supplement.n2",
+      "ja": "不安定",
+      "kana": "ふあんてい",
+      "en": "Unstable / insecure",
+      "my": "မတည်ငြိမ်သော",
+      "meaningMy": "မတည်ငြိမ်သော",
+      "pos": "ナ形容詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_054",
+      "lessonId": "supplement.n2",
+      "ja": "上品",
+      "kana": "じょうひん",
+      "en": "Refined / elegant / classy",
+      "my": "သိမ်မွေ့ကျက်သရေရှိသော",
+      "meaningMy": "သိမ်မွေ့ကျက်သရေရှိသော",
+      "pos": "ナ形容詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_055",
+      "lessonId": "supplement.n2",
+      "ja": "下町",
+      "kana": "したまち",
+      "en": "Old working-class downtown district",
+      "my": "မြို့ဟောင်းရပ်ကွက်",
+      "meaningMy": "မြို့ဟောင်းရပ်ကွက်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_056",
+      "lessonId": "supplement.n2",
+      "ja": "下山",
+      "kana": "げざん",
+      "en": "Descending a mountain",
+      "my": "တောင်ပေါ်မှ ပြန်ဆင်းခြင်း",
+      "meaningMy": "တောင်ပေါ်မှ ပြန်ဆင်းခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_057",
+      "lessonId": "supplement.n2",
+      "ja": "下旬",
+      "kana": "げじゅん",
+      "en": "Final third of a month (days 21-31)",
+      "my": "လကုန်ပိုင်း (၂၁ ရက်မှ လကုန်အထိ)",
+      "meaningMy": "လကုန်ပိုင်း (၂၁ ရက်မှ လကုန်အထိ)",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_058",
+      "lessonId": "supplement.n2",
+      "ja": "一刻も早く",
+      "kana": "いっこくもはやく",
+      "en": "At the very earliest possible moment",
+      "my": "တစ်စက္ကန့်မျှပင် မနှောင့်နှေးဘဲ အမြန်ဆုံး",
+      "meaningMy": "တစ်စက္ကန့်မျှပင် မနှောင့်နှေးဘဲ အမြန်ဆုံး",
+      "pos": "副詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_059",
+      "lessonId": "supplement.n2",
+      "ja": "一方",
+      "kana": "いっぽう",
+      "en": "One side / meanwhile / on the other hand",
+      "my": "တစ်ဖက် / တစ်ဖက်တွင်မူ",
+      "meaningMy": "တစ်ဖက် / တစ်ဖက်တွင်မူ",
+      "pos": "名詞・接続詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_060",
+      "lessonId": "supplement.n2",
+      "ja": "一般的",
+      "kana": "いっぱんてき",
+      "en": "General / universal / common",
+      "my": "ယေဘုယျဖြစ်သော / သာမန်အားဖြင့်",
+      "meaningMy": "ယေဘုယျဖြစ်သော / သာမန်အားဖြင့်",
+      "pos": "ナ形容詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_061",
+      "lessonId": "supplement.n2",
+      "ja": "やがて",
+      "kana": "やがて",
+      "en": "Before long / eventually / soon",
+      "my": "မကြာမီတွင် / နောက်ဆုံး၌",
+      "meaningMy": "မကြာမီတွင် / နောက်ဆုံး၌",
+      "pos": "副詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_062",
+      "lessonId": "supplement.n2",
+      "ja": "語彙",
+      "kana": "ごい",
+      "en": "Vocabulary / lexicon",
+      "my": "ဝေါဟာရ",
+      "meaningMy": "ဝေါဟာရ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_063",
+      "lessonId": "supplement.n2",
+      "ja": "熟慮",
+      "kana": "じゅくりょ",
+      "en": "Careful consideration / deliberation",
+      "my": "နက်နက်ရှိုင်းရှိုင်း စဉ်းစားဆင်ခြင်ခြင်း",
+      "meaningMy": "နက်နက်ရှိုင်းရှိုင်း စဉ်းစားဆင်ခြင်ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_064",
+      "lessonId": "supplement.n2",
+      "ja": "環境負荷",
+      "kana": "かんきょうふか",
+      "en": "Environmental impact / burden",
+      "my": "သဘာဝပတ်ဝန်းကျင် ထိခိုက်ဝန်ထုပ်",
+      "meaningMy": "သဘာဝပတ်ဝန်းကျင် ထိခိုက်ဝန်ထုပ်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_065",
+      "lessonId": "supplement.n2",
+      "ja": "廃棄物",
+      "kana": "はいきぶつ",
+      "en": "Waste / refuse / discarded material",
+      "my": "စွန့်ပစ်ပစ္စည်းများ",
+      "meaningMy": "စွန့်ပစ်ပစ္စည်းများ",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_066",
+      "lessonId": "supplement.n2",
+      "ja": "二重チェック",
+      "kana": "にじゅうチェック",
+      "en": "Double check / two-step verification",
+      "my": "နှစ်ထပ်ပြန်စစ်ဆေးခြင်း",
+      "meaningMy": "နှစ်ထပ်ပြန်စစ်ဆေးခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_067",
+      "lessonId": "supplement.n2",
+      "ja": "納期",
+      "kana": "のうき",
+      "en": "Delivery deadline / due date",
+      "my": "ပစ္စည်းအပ်နှံရမည့် နောက်ဆုံးရက်",
+      "meaningMy": "ပစ္စည်းအပ်နှံရမည့် နောက်ဆုံးရက်",
+      "pos": "名詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_068",
+      "lessonId": "supplement.n2",
+      "ja": "見送る",
+      "kana": "みおくる",
+      "en": "Pass on / postpone / see off",
+      "my": "လက်လျှော့ဆိုင်းငံ့သည် / နှုတ်ဆက်လိုက်ပို့သည်",
+      "meaningMy": "လက်လျှော့ဆိုင်းငံ့သည် / နှုတ်ဆက်လိုက်ပို့သည်",
+      "pos": "他動詞",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    },
+    {
+      "id": "vocab_supp_n2_069",
+      "lessonId": "supplement.n2",
+      "ja": "徹底",
+      "kana": "てってい",
+      "en": "Thoroughness / strict enforcement",
+      "my": "အပြည့်အဝ တင်းကျပ်စွာ လုပ်ဆောင်ခြင်း",
+      "meaningMy": "အပြည့်အဝ တင်းကျပ်စွာ လုပ်ဆောင်ခြင်း",
+      "pos": "名詞・する",
+      "kanjiIds": [],
+      "level": "N2",
+      "difficulty": 4,
+      "importance": 5,
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "vault_batch4_supplement",
+        "license": "original_curated",
+        "status": "reviewed",
+        "updatedAt": "2026-12-14",
+        "rev": 1,
+        "authoringOrigin": "human-authored",
+        "verificationStatus": "editorial-reviewed"
+      }
+    }
+  ]
+}

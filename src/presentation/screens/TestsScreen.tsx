@@ -49,7 +49,16 @@ import {
 import { TestAnalyticsScreen } from './TestAnalyticsScreen';
 import { DokkaiReaderWorkbench } from '../components/DokkaiReaderWorkbench';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
-import { CURATED_DOKKAI_CATALOG } from '../../domain/assessment/dokkai-catalog';
+import { CURATED_DOKKAI_CATALOG, DokkaiPassageModel } from '../../domain/assessment/dokkai-catalog';
+import dokkaiPassagesSupplementJson from '../../../content/supplements/dokkai-passages.json';
+
+export const SUPPLEMENT_DOKKAI_PASSAGES: DokkaiPassageModel[] = (
+  (dokkaiPassagesSupplementJson as { passages?: DokkaiPassageModel[] }).passages ?? []
+);
+export const ALL_DOKKAI_PASSAGES: DokkaiPassageModel[] = [
+  ...CURATED_DOKKAI_CATALOG,
+  ...SUPPLEMENT_DOKKAI_PASSAGES,
+];
 import { ChoukaiWorkbench } from '../components/ChoukaiWorkbench';
 import { StarScrambleTrainer } from '../components/StarScrambleTrainer';
 import { OfficialMockExamScreen } from './OfficialMockExamScreen';
@@ -868,7 +877,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       {activeTab === 'dokkai' && (
         <div className="space-y-4">
           <DokkaiReaderWorkbench
-            availablePassages={CURATED_DOKKAI_CATALOG}
+            availablePassages={ALL_DOKKAI_PASSAGES}
             onExit={() => setActiveTab('tests')}
             onComplete={async (summary) => {
               const assessmentResult: AssessmentResult = {

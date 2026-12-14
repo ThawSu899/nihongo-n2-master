@@ -65,6 +65,8 @@ interface DokkaiReaderWorkbenchProps {
   availablePassages?: DokkaiPassageModel[];
 }
 
+export type DokkaiLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
+
 export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   passage: initialPassage,
   onExit,
@@ -72,18 +74,38 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   embeddedMode = false,
   availablePassages = CURATED_DOKKAI_CATALOG,
 }) => {
+  const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>('ALL');
+
+  const visiblePassages = useMemo(() => {
+    if (dokkaiLevelFilter === 'ALL') return availablePassages;
+    const matched = availablePassages.filter((p) => p.level === dokkaiLevelFilter);
+    return matched.length > 0 ? matched : availablePassages;
+  }, [availablePassages, dokkaiLevelFilter]);
+
   // Current active passage
   const [selectedPassageId, setSelectedPassageId] = useState<string>(
     initialPassage?.id || availablePassages[0]?.id || CURATED_DOKKAI_CATALOG[0].id
+  );
+
+  const handleSelectDokkaiLevel = useCallback(
+    (lvl: DokkaiLevelFilter) => {
+      setDokkaiLevelFilter(lvl);
+      if (lvl === 'ALL') return;
+      const firstMatch = availablePassages.find((p) => p.level === lvl);
+      if (firstMatch) {
+        setSelectedPassageId(firstMatch.id);
+      }
+    },
+    [availablePassages]
   );
 
   const activePassage = useMemo<DokkaiPassageModel>(() => {
     if (initialPassage && initialPassage.id === selectedPassageId) {
       return initialPassage;
     }
-    const found = availablePassages.find((p) => p.id === selectedPassageId);
-    return found || initialPassage || CURATED_DOKKAI_CATALOG[0];
-  }, [initialPassage, availablePassages, selectedPassageId]);
+    const found = visiblePassages.find((p) => p.id === selectedPassageId);
+    return found || visiblePassages[0] || initialPassage || CURATED_DOKKAI_CATALOG[0];
+  }, [initialPassage, visiblePassages, selectedPassageId]);
 
   // Typography & Reader display settings
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
@@ -429,23 +451,62 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
           </span>
         </div>
 
-        {/* Passage Format Switcher (if multiple available) */}
+        {/* Level Filter + Passage Switcher (if multiple available) */}
         {availablePassages.length > 1 && (
-          <div className="flex items-center gap-1 bg-card p-1 rounded-xl border border-border text-xs font-myanmar shadow-2xs">
-            {availablePassages.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setSelectedPassageId(p.id)}
-                className={`px-2.5 py-1 rounded-lg font-medium transition cursor-pointer ${
-                  selectedPassageId === p.id
-                    ? 'bg-indigo-600 text-white font-semibold shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)]'
-                }`}
-              >
-                {p.format === 'tanki' ? 'စာပိုဒ်တို (Tanki)' : p.format === 'chuki' ? 'စာပိုဒ်လတ် (Chuki)' : 'စာပိုဒ်ရှည် (Choubun)'}
-              </button>
-            ))}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-wrap">
+            <div
+              data-testid="dokkai-level-filter"
+              className="flex items-center gap-1 bg-card p-1 rounded-xl border border-border text-xs shadow-2xs"
+            >
+              {(['ALL', 'N5', 'N4', 'N3', 'N2'] as const).map((lvl) => {
+                const count =
+                  lvl === 'ALL'
+                    ? availablePassages.length
+                    : availablePassages.filter((p) => p.level === lvl).length;
+                if (lvl !== 'ALL' && count === 0) return null;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => handleSelectDokkaiLevel(lvl)}
+                    className={`px-2 py-1 rounded-lg font-mono text-[11px] font-semibold transition cursor-pointer ${
+                      dokkaiLevelFilter === lvl
+                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)]'
+                    }`}
+                  >
+                    {lvl === 'ALL' ? `All (${count})` : `${lvl} (${count})`}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1 bg-card p-1 rounded-xl border border-border text-xs font-myanmar shadow-2xs flex-wrap">
+              {visiblePassages.map((p) => {
+                const shortLabel =
+                  availablePassages.length <= 4
+                    ? p.format === 'tanki'
+                      ? 'စာပိုဒ်တို (Tanki)'
+                      : p.format === 'chuki'
+                      ? 'စာပိုဒ်လတ် (Chuki)'
+                      : 'စာပိုဒ်ရှည် (Choubun)'
+                    : `[${p.level}] ${p.titleJa.split('（')[0]}`;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setSelectedPassageId(p.id)}
+                    className={`px-2.5 py-1 rounded-lg font-medium transition cursor-pointer font-japanese ${
+                      activePassage.id === p.id
+                        ? 'bg-indigo-600 text-white font-semibold shadow-2xs'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)]'
+                    }`}
+                  >
+                    {shortLabel}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
 

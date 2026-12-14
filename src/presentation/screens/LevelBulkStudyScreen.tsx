@@ -32,6 +32,32 @@ import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
+import vocabSupplementsJson from '../../../content/supplements/vocab-supplements.json';
+import kanjiSupplementsJson from '../../../content/supplements/kanji-supplements.json';
+
+export const SUPPLEMENT_VOCABULARIES: Vocabulary[] = (
+  (vocabSupplementsJson as { vocabularies?: Vocabulary[] }).vocabularies ?? []
+);
+
+export const SUPPLEMENT_KANJIS: KanjiCardItem[] = (
+  (kanjiSupplementsJson as { kanjis?: KanjiCardItem[] }).kanjis ?? []
+);
+
+export function mergeSupplementVocabForLevel(loaded: Vocabulary[], level: JLPTLevel): Vocabulary[] {
+  const seenJa = new Set(loaded.map((v) => v.ja.trim()));
+  const extras = SUPPLEMENT_VOCABULARIES.filter(
+    (v) => v.level === level && !seenJa.has(v.ja.trim())
+  );
+  return extras.length > 0 ? [...loaded, ...extras] : loaded;
+}
+
+export function mergeSupplementKanjiForLevel(loaded: KanjiCardItem[], level: JLPTLevel): KanjiCardItem[] {
+  const seenLiterals = new Set(loaded.map((k) => k.literal.trim()));
+  const extras = SUPPLEMENT_KANJIS.filter(
+    (k) => k.jlptLevel === level && !seenLiterals.has(k.literal.trim())
+  );
+  return extras.length > 0 ? [...loaded, ...extras] : loaded;
+}
 
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
 export type StudyMode = 'list' | 'drill' | 'quiz';
@@ -387,7 +413,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
     ContentLoader.getVocabularyForLevel(selectedLevel)
       .then((loadedWords) => {
         if (!isCancelled) {
-          setWords(loadedWords);
+          setWords(mergeSupplementVocabForLevel(loadedWords, selectedLevel));
           setLoading(false);
         }
       })
@@ -427,7 +453,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
     extractKanjiForLevel(selectedLevel)
       .then((loaded) => {
         if (!isCancelled) {
-          setKanjiList(loaded);
+          setKanjiList(mergeSupplementKanjiForLevel(loaded, selectedLevel));
           setKanjiLoading(false);
         }
       })
