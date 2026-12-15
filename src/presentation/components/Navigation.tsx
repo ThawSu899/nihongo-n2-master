@@ -22,6 +22,7 @@ import {
   TrendingUp,
   PanelLeft,
   PanelLeftClose,
+  FileText,
 } from 'lucide-react';
 import { UserProfile } from '../../domain/models/types';
 import { ModalShell } from './ui/ModalShell';
@@ -43,6 +44,7 @@ interface NavigationProps {
   profile?: UserProfile | null;
   onOpenDiagnostics?: () => void;
   onOpenSearch?: () => void;
+  onOpenNotesHub?: () => void;
 }
 
 interface NavItemConfig {
@@ -68,6 +70,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   profile,
   onOpenDiagnostics,
   onOpenSearch,
+  onOpenNotesHub,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isGeneralCollapsed, setIsGeneralCollapsed] = useState<boolean>(() => {
@@ -444,6 +447,18 @@ export const Navigation: React.FC<NavigationProps> = ({
                   {progressPercent}%
                 </span>
               </div>
+              {onOpenNotesHub && (
+                <button
+                  type="button"
+                  data-testid="nav-notes-hub-btn"
+                  onClick={onOpenNotesHub}
+                  className="text-muted-foreground hover:text-foreground transition-colors p-2 hover:bg-muted rounded-lg cursor-pointer"
+                  title="Open Notes & Bookmarks Hub"
+                  aria-label="Open Notes & Bookmarks Hub"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                </button>
+              )}
               {onOpenDiagnostics && (
                 <button
                   type="button"
@@ -478,6 +493,21 @@ export const Navigation: React.FC<NavigationProps> = ({
                   <span>{goalMinutes}m goal</span>
                 </div>
               </PaperCard>
+
+              {onOpenNotesHub && (
+                <button
+                  type="button"
+                  data-testid="nav-notes-hub-btn"
+                  onClick={onOpenNotesHub}
+                  className="w-full py-2 px-3 rounded-xl bg-card hover:bg-muted border border-border flex items-center justify-between text-xs text-foreground transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 font-medium">
+                    <FileText className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />
+                    <span>Notes &amp; Bookmarks</span>
+                  </span>
+                  <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+                </button>
+              )}
 
               <div className="flex items-center justify-between px-1 text-[11px]">
                 <div className="flex items-center space-x-2 text-[var(--tone-emerald-fg)] font-medium">
@@ -626,6 +656,27 @@ export const Navigation: React.FC<NavigationProps> = ({
               </button>
             );
           })}
+
+          {onOpenNotesHub && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenNotesHub();
+              }}
+              className="p-3.5 rounded-2xl border bg-card border-border text-card-foreground hover:bg-muted flex flex-col items-start space-y-2 transition-colors cursor-pointer text-left min-h-[44px]"
+            >
+              <FileText className="w-5 h-5 text-[var(--tone-indigo-fg)]" />
+              <div className="space-y-0.5">
+                <span className="text-xs font-semibold block text-foreground leading-snug">
+                  Notes &amp; Bookmarks
+                </span>
+                <span className="text-[11px] text-muted-foreground block leading-snug">
+                  Saved AI &amp; lesson notes
+                </span>
+              </div>
+            </button>
+          )}
 
           {onOpenDiagnostics && (
             <button

@@ -22,6 +22,7 @@ import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { KanjiStrokePlayer } from './KanjiStrokePlayer';
+import { KanjiHandwritingPad } from './KanjiHandwritingPad';
 
 export interface KanjiDrawerProps {
   kanji: KanjiDetail | null;
@@ -335,12 +336,10 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   {kanji.strokes}画
                 </span>
               </div>
-              <KanjiStrokePlayer
+              <KanjiHandwritingPad
                 char={kanji.char}
                 strokeCount={kanji.strokes}
                 size="md"
-                showControls
-                showStepPills={false}
               />
             </PaperCard>
 

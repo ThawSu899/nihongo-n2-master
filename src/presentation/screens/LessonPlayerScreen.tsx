@@ -75,6 +75,11 @@ import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
+import {
+  saveLessonCheckpoint,
+  loadLessonCheckpoint,
+  clearLessonCheckpoint,
+} from '../../services/session-recovery';
 
 interface LessonPlayerScreenProps {
   pack: LessonPack;
@@ -280,6 +285,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   // Vocabulary view index & sub-batch pagination
   const [vocabIndex, setVocabIndex] = useState(0);
   const [activePartIndex, setActivePartIndex] = useState(0);
+  const [restoredFromStage, setRestoredFromStage] = useState<number | null>(null);
+  const hasCheckedRecoveryRef = useRef<boolean>(false);
   const vocabContainerRef = useRef<HTMLDivElement>(null);
   const [isKanjiDrawerOpen] = useState(false);
 
@@ -1212,6 +1219,53 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     onExit,
   ]);
 
+  // Restore interrupted lesson checkpoint from IndexedDB on mount (unless explicit initialStage)
+  useEffect(() => {
+    if (initialStage !== undefined) {
+      hasCheckedRecoveryRef.current = true;
+      return;
+    }
+    let isCancelled = false;
+    loadLessonCheckpoint(pack.id)
+      .then((cp) => {
+        if (isCancelled) return;
+        hasCheckedRecoveryRef.current = true;
+        if (cp && cp.currentStage > 1 && cp.currentStage < 15) {
+          setCurrentStage(cp.currentStage);
+          const safeVocabIdx = Math.min(cp.vocabIndex || 0, Math.max(0, pack.vocabularies.length - 1));
+          setVocabIndex(safeVocabIdx);
+          setActivePartIndex(cp.activePartIndex || 0);
+          setExerciseIndex(cp.exerciseIndex || 0);
+          setRestoredFromStage(cp.currentStage);
+        }
+      })
+      .catch(() => {
+        hasCheckedRecoveryRef.current = true;
+      });
+    return () => {
+      isCancelled = true;
+    };
+  }, [pack.id, pack.vocabularies.length, initialStage]);
+
+  // Persist current stage & progress to IndexedDB for refresh recovery
+  useEffect(() => {
+    if (!hasCheckedRecoveryRef.current) return;
+    if (currentStage >= 15) {
+      clearLessonCheckpoint().catch(() => {});
+      return;
+    }
+    if (currentStage > 1 || vocabIndex > 0 || exerciseIndex > 0) {
+      saveLessonCheckpoint({
+        lessonId: pack.id,
+        lessonTitle: pack.title,
+        currentStage,
+        vocabIndex,
+        activePartIndex,
+        exerciseIndex,
+      }).catch(() => {});
+    }
+  }, [pack.id, pack.title, currentStage, vocabIndex, activePartIndex, exerciseIndex]);
+
   const handlePrevCard = useCallback(() => {
     if (currentStage === 2) {
       if (vocabIndex > 0) {
@@ -1279,6 +1333,27 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   return (
     <PageContainer size="standard" spacing="normal" className="pb-20 sm:pb-12">
       {/* Learning Header, Stage Minimap & Audio Controls */}
+      {restoredFromStage !== null && (
+        <PaperCard
+          data-testid="lesson-recovery-banner"
+          variant="subtle"
+          padding="sm"
+          radius="2xl"
+          accent="indigo"
+          className="flex items-center justify-between gap-3 bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)]"
+        >
+          <span className="text-xs font-myanmar leading-[1.68] py-0.5 text-foreground">
+            🔄 Refresh ဖြစ်သွားသောကြောင့် အဆင့် {restoredFromStage}/15 မှ အလိုအလျောက် ပြန်လည်ဆက်လက်ပေးထားပါသည်။
+          </span>
+          <button
+            type="button"
+            onClick={() => setRestoredFromStage(null)}
+            className="text-xs font-mono text-[var(--tone-indigo-fg)] hover:underline shrink-0 cursor-pointer"
+          >
+            OK
+          </button>
+        </PaperCard>
+      )}
       <PaperCard variant="default" radius="3xl" padding="sm" accent="indigo" className="sm:p-5 space-y-4">
         {/* Row 1: Back/Exit, Level & Title Hierarchy, Quick Reference & Stage Stepper */}
         <div className="flex flex-col gap-2.5 text-xs text-muted-foreground">
@@ -1291,6 +1366,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   hasCompletedRef.current[pack.id] = true;
                   await onLessonCompleted(pack.id);
                 }
+                await clearLessonCheckpoint().catch(() => {});
                 onExit();
               }}
               className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition py-1.5 px-2.5 -ml-1 rounded-xl hover:bg-muted cursor-pointer pointer-events-auto relative z-20 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

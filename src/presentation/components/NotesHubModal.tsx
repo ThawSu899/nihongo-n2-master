@@ -1,0 +1,449 @@
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import {
+  FileText,
+  Search,
+  Star,
+  Sparkles,
+  BookOpen,
+  Trash2,
+  CheckCircle2,
+  ExternalLink,
+  Volume2,
+  Copy,
+  Check,
+  X,
+} from 'lucide-react';
+import { db, AINoteRecord } from '../../data/db/dexie-db';
+import {
+  getUserNotes,
+  setLessonBookmark,
+  setLessonNoteText,
+  UserLessonNote,
+} from '../../domain/notes/lesson-notes';
+import { ModalShell } from './ui/ModalShell';
+import { SegmentedControl } from './ui/SegmentedControl';
+import { PaperCard } from './ui/PaperCard';
+import { StatusBadge } from './ui/StatusBadge';
+import { Button } from './ui/Button';
+import { EmptyStateCard } from './ui/EmptyStateCard';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
+
+export type NotesHubFilterTab = 'all' | 'ai' | 'lessons';
+
+export interface NotesHubModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onOpenLesson?: (lessonId: string) => void;
+  initialTab?: NotesHubFilterTab;
+}
+
+export const NotesHubModal: React.FC<NotesHubModalProps> = ({
+  isOpen,
+  onClose,
+  onOpenLesson,
+  initialTab = 'all',
+}) => {
+  const feedback = useUIFeedbackOptional();
+  const [activeTab, setActiveTab] = useState<NotesHubFilterTab>(initialTab);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [aiNotes, setAiNotes] = useState<AINoteRecord[]>([]);
+  const [lessonNotes, setLessonNotes] = useState<UserLessonNote[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const loadAllNotes = useCallback(async () => {
+    setLoading(true);
+    try {
+      const savedAi = await db.ai_notes.toArray();
+      savedAi.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+      const rawUserMap = getUserNotes();
+      const nonEmptyLessons = Object.values(rawUserMap)
+        .filter((item) => Boolean(item.bookmarked) || Boolean(item.notes && item.notes.trim()))
+        .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+      setAiNotes(savedAi);
+      setLessonNotes(nonEmptyLessons);
+    } catch (err) {
+      console.warn('[NotesHubModal] Failed to load notes:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let isCancelled = false;
+
+    setLoading(true);
+    (async () => {
+      try {
+        const savedAi = await db.ai_notes.toArray();
+        savedAi.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+
+        const rawUserMap = getUserNotes();
+        const nonEmptyLessons = Object.values(rawUserMap)
+          .filter((item) => Boolean(item.bookmarked) || Boolean(item.notes && item.notes.trim()))
+          .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+        if (!isCancelled) {
+          setAiNotes(savedAi);
+          setLessonNotes(nonEmptyLessons);
+        }
+      } catch (err) {
+        console.warn('[NotesHubModal] Load failed:', err);
+      } finally {
+        if (!isCancelled) setLoading(false);
+      }
+    })();
+
+    return () => {
+      isCancelled = true;
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [isOpen]);
+
+  const queryLower = searchQuery.trim().toLowerCase();
+
+  const filteredAiNotes = useMemo(() => {
+    if (activeTab === 'lessons') return [];
+    if (!queryLower) return aiNotes;
+    return aiNotes.filter(
+      (n) =>
+        n.topic.toLowerCase().includes(queryLower) ||
+        n.prompt.toLowerCase().includes(queryLower) ||
+        n.response.toLowerCase().includes(queryLower)
+    );
+  }, [aiNotes, activeTab, queryLower]);
+
+  const filteredLessonNotes = useMemo(() => {
+    if (activeTab === 'ai') return [];
+    if (!queryLower) return lessonNotes;
+    return lessonNotes.filter(
+      (n) =>
+        n.lessonId.toLowerCase().includes(queryLower) ||
+        (n.notes || '').toLowerCase().includes(queryLower)
+    );
+  }, [lessonNotes, activeTab, queryLower]);
+
+  const handleToggleAiReviewed = async (note: AINoteRecord) => {
+    const nextStatus: AINoteRecord['status'] =
+      note.status === 'reviewed' ? 'ai_draft' : 'reviewed';
+    try {
+      await db.ai_notes.update(note.id, { status: nextStatus });
+      setAiNotes((prev) =>
+        prev.map((n) => (n.id === note.id ? { ...n, status: nextStatus } : n))
+      );
+      feedback?.showToast(
+        nextStatus === 'reviewed' ? 'Marked as reviewed' : 'Moved back to draft',
+        'success'
+      );
+    } catch (err) {
+      console.warn('[NotesHubModal] Failed to update AI note:', err);
+    }
+  };
+
+  const handleDeleteAiNote = async (noteId: string) => {
+    const promptText = 'ဒီ AI မှတ်စုကို ဖျက်လိုပါသလား။ (Delete AI note?)';
+    const confirmed = feedback
+      ? await feedback.confirmAction({
+          title: 'Delete AI Note',
+          message: promptText,
+          confirmLabel: 'Delete',
+          destructive: true,
+        })
+      : typeof window !== 'undefined' && typeof window.confirm === 'function'
+      ? window.confirm(promptText)
+      : false;
+
+    if (!confirmed) return;
+
+    await db.ai_notes.delete(noteId);
+    setAiNotes((prev) => prev.filter((n) => n.id !== noteId));
+    feedback?.showToast('AI မှတ်စုကို ဖျက်ပြီးပါပြီ။', 'info');
+  };
+
+  const handleDeleteLessonNote = async (lessonId: string) => {
+    const promptText = `${lessonId.toUpperCase()} မှတ်စုနှင့် bookmark ကို ဖျက်လိုပါသလား။`;
+    const confirmed = feedback
+      ? await feedback.confirmAction({
+          title: 'Clear Lesson Note',
+          message: promptText,
+          confirmLabel: 'Clear',
+          destructive: true,
+        })
+      : typeof window !== 'undefined' && typeof window.confirm === 'function'
+      ? window.confirm(promptText)
+      : false;
+
+    if (!confirmed) return;
+
+    setLessonNoteText(lessonId, '');
+    setLessonBookmark(lessonId, false);
+    await loadAllNotes();
+    feedback?.showToast('သင်ခန်းစာ မှတ်စုကို ရှင်းလင်းပြီးပါပြီ။', 'info');
+  };
+
+  const handleCopyText = async (key: string, text: string) => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        setCopiedKey(key);
+        setTimeout(() => setCopiedKey(null), 1800);
+        feedback?.showToast('Copied to clipboard', 'success');
+      }
+    } catch {
+      // Ignore clipboard failures in restricted contexts
+    }
+  };
+
+  const handleSpeak = (text: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const cleaned = text.replace(/[*#`_>]/g, ' ').slice(0, 300);
+    const utterance = new SpeechSynthesisUtterance(cleaned);
+    utterance.lang = 'ja-JP';
+    utterance.rate = 0.92;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const totalMatches = filteredAiNotes.length + filteredLessonNotes.length;
+
+  return (
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      size="xl"
+      title="Notes & Bookmarks Hub · ကိုယ်ပိုင်မှတ်စု စုစည်းမှု"
+      subtitle="သင်ခန်းစာ မှတ်စုများ၊ Bookmark များနှင့် AI Tutor မှ သိမ်းဆည်းထားသော ရှင်းလင်းချက်များ"
+      icon={<FileText className="w-5 h-5 text-[var(--tone-indigo-fg)]" />}
+      bodyClassName="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[75vh]"
+    >
+      {/* Controls Row */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div data-testid="notes-hub-tabs">
+          <SegmentedControl<NotesHubFilterTab>
+            ariaLabel="Notes filter tabs"
+            variant="primary"
+            size="sm"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+              {
+                value: 'all',
+                label: `All (${aiNotes.length + lessonNotes.length})`,
+              },
+              {
+                value: 'ai',
+                label: `AI Notes (${aiNotes.length})`,
+                icon: <Sparkles className="w-3 h-3" />,
+              },
+              {
+                value: 'lessons',
+                label: `Lessons (${lessonNotes.length})`,
+                icon: <BookOpen className="w-3 h-3" />,
+              },
+            ]}
+          />
+        </div>
+
+        <div className="relative flex-1 sm:max-w-xs">
+          <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-2.5 pointer-events-none" />
+          <input
+            data-testid="notes-hub-search"
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search notes, topics, lesson ID..."
+            className="w-full pl-8 pr-8 py-1.5 rounded-xl bg-[var(--surface-subtle)] border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear notes search"
+              className="absolute right-2 top-2 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Loading / Empty */}
+      {loading && (
+        <div className="py-10 text-center text-xs text-muted-foreground font-mono">
+          Loading saved notes...
+        </div>
+      )}
+
+      {!loading && totalMatches === 0 && (
+        <EmptyStateCard
+          icon={<FileText className="w-6 h-6" />}
+          title="သိမ်းဆည်းထားသော မှတ်စု မရှိသေးပါ (No Saved Notes)"
+          description="AI Tutor အဖြေများတွင် Save to Notes နှိပ်၍လည်းကောင်း၊ သင်ခန်းစာတွင်း မှတ်စုများရေး၍လည်းကောင်း ဤနေရာတွင် စုစည်းကြည့်ရှုနိုင်ပါသည်။"
+        />
+      )}
+
+      {/* Lesson Notes & Bookmarks */}
+      {!loading && filteredLessonNotes.length > 0 && (
+        <div className="space-y-2.5" data-testid="notes-hub-lessons-section">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />
+            Lesson Notes &amp; Bookmarks ({filteredLessonNotes.length})
+          </h3>
+
+          <div className="grid grid-cols-1 gap-2.5">
+            {filteredLessonNotes.map((item) => (
+              <PaperCard key={item.lessonId} variant="subtle" padding="sm" className="space-y-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
+                      {item.lessonId.toUpperCase()}
+                    </StatusBadge>
+                    {item.bookmarked && (
+                      <StatusBadge tone="amber" size="xs" icon={<Star className="w-3 h-3 fill-current" />}>
+                        Bookmarked
+                      </StatusBadge>
+                    )}
+                    {item.updatedAt && (
+                      <span className="text-[10px] font-mono text-muted-foreground">
+                        {new Date(item.updatedAt).toLocaleDateString()}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    {onOpenLesson && (
+                      <Button
+                        type="button"
+                        variant="tint-indigo"
+                        size="xs"
+                        onClick={() => {
+                          onClose();
+                          onOpenLesson(item.lessonId);
+                        }}
+                        rightIcon={<ExternalLink className="w-3 h-3" />}
+                      >
+                        Open Lesson
+                      </Button>
+                    )}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => handleDeleteLessonNote(item.lessonId)}
+                      aria-label={`Delete note for ${item.lessonId}`}
+                      className="text-muted-foreground hover:text-[var(--tone-rose-fg)] px-1.5"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                {item.notes && item.notes.trim() ? (
+                  <p className="text-xs sm:text-sm text-foreground font-myanmar leading-[1.68] py-0.5 whitespace-pre-wrap">
+                    {item.notes}
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted-foreground italic">
+                    Bookmarked lesson (no note text yet)
+                  </p>
+                )}
+              </PaperCard>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* AI Saved Notes */}
+      {!loading && filteredAiNotes.length > 0 && (
+        <div className="space-y-2.5" data-testid="notes-hub-ai-section">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />
+            AI Tutor Saved Notes ({filteredAiNotes.length})
+          </h3>
+
+          <div className="grid grid-cols-1 gap-2.5">
+            {filteredAiNotes.map((note) => (
+              <PaperCard key={note.id} variant="subtle" padding="sm" className="space-y-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <StatusBadge
+                      tone={note.status === 'reviewed' ? 'emerald' : 'indigo'}
+                      size="xs"
+                      className="font-mono"
+                    >
+                      {note.status === 'reviewed' ? 'Reviewed' : 'AI Draft'}
+                    </StatusBadge>
+                    <span className="text-xs font-semibold text-foreground truncate">
+                      {note.topic}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => handleSpeak(note.response)}
+                      aria-label="Speak AI note"
+                      className="px-1.5"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => handleCopyText(note.id, note.response)}
+                      aria-label="Copy AI note"
+                      className="px-1.5"
+                    >
+                      {copiedKey === note.id ? (
+                        <Check className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="xs"
+                      onClick={() => handleToggleAiReviewed(note)}
+                      leftIcon={<CheckCircle2 className="w-3 h-3" />}
+                    >
+                      {note.status === 'reviewed' ? 'Reviewed' : 'Mark Reviewed'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      onClick={() => handleDeleteAiNote(note.id)}
+                      aria-label={`Delete AI note ${note.id}`}
+                      className="text-muted-foreground hover:text-[var(--tone-rose-fg)] px-1.5"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
+                </div>
+
+                {note.prompt && (
+                  <p className="text-[11px] font-mono text-muted-foreground bg-card px-2.5 py-1.5 rounded-lg border border-border">
+                    Q: {note.prompt}
+                  </p>
+                )}
+
+                <p className="text-xs sm:text-sm text-foreground font-myanmar leading-[1.68] py-0.5 whitespace-pre-wrap">
+                  {note.response}
+                </p>
+              </PaperCard>
+            ))}
+          </div>
+        </div>
+      )}
+    </ModalShell>
+  );
+};

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Sparkles,
   Send,
@@ -32,6 +32,8 @@ import {
   Globe,
   ChevronUp,
   ChevronDown,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {
   useAppSessionOptional,
@@ -64,6 +66,12 @@ import { PaperCard } from '../components/ui/PaperCard';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { MarkdownMessage } from '../components/MarkdownMessage';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
+import type { KanjiDetail } from '../../domain/dictionary/kanji-catalog';
+
+const KanjiDrawer = lazy(() =>
+  import('../components/KanjiDrawer').then((m) => ({ default: m.KanjiDrawer }))
+);
 
 export const AI_TUTOR_CHATLIST_STORAGE_KEY = 'nihongo_aitutor_chatlist_open_v1';
 export const AI_TUTOR_KEYPANEL_STORAGE_KEY = 'nihongo_aitutor_keypanel_collapsed_v1';
@@ -109,6 +117,7 @@ interface AITutorScreenProps {
   initialLessonId?: string;
   onNavigate?: (view: string) => void;
   onOpenLesson?: (lessonId: string) => void;
+  onOpenNotesHub?: () => void;
   isViewActive?: boolean;
 }
 
@@ -175,9 +184,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   initialLessonId,
   onNavigate: _onNavigate,
   onOpenLesson,
+  onOpenNotesHub,
   isViewActive = true,
 }) => {
   const appSession = useAppSessionOptional();
+  const feedback = useUIFeedbackOptional();
 
   // Provider & FreeModel user-supplied key/model state (never hardcoded)
   const initialFreeModel = useMemo(() => loadStoredFreeModelConfig(), []);
@@ -337,6 +348,10 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   );
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
+  const [tappedKanji, setTappedKanji] = useState<KanjiDetail | null>(null);
+  const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
+  const [editingMessageDraft, setEditingMessageDraft] = useState<string>('');
   const [localSavedNoteMap, setLocalSavedNoteMap] = useState<Record<string, string>>({});
 
   const messages: ChatMessage[] = useMemo(() => {
@@ -407,8 +422,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         window.clearTimeout(copyTimerRef.current);
         copyTimerRef.current = null;
       }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, []);
+
+  useEffect(() => {
+    if (!isViewActive && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      setSpeakingMessageId(null);
+    }
+  }, [isViewActive]);
 
   // Monitor network online / offline events
   useEffect(() => {
@@ -710,7 +735,16 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   // Delete a session
   const handleDeleteSession = async (sessionId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!window.confirm('ဒီစကားပြောဆိုမှု မှတ်တမ်းကို ဖျက်လိုပါသလား။ (Delete chat?)')) {
+    const promptText = 'ဒီစကားပြောဆိုမှု မှတ်တမ်းကို ဖျက်လိုပါသလား။ (Delete chat?)';
+    const confirmed = feedback
+      ? await feedback.confirmAction({
+          title: 'စကားပြောမှတ်တမ်း ဖျက်မည်',
+          message: promptText,
+          confirmLabel: 'ဖျက်မည် (Delete)',
+          destructive: true,
+        })
+      : window.confirm(promptText);
+    if (!confirmed) {
       return;
     }
 
@@ -799,6 +833,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
       await db.ai_notes.put(note);
       setSavedNoteMap((prev) => ({ ...prev, [message.id]: noteId }));
+      feedback?.showToast('AI Notes ထဲသို့ သိမ်းဆည်းပြီးပါပြီ။', 'success');
     } catch (err: any) {
       console.error('Failed to save AI note:', err);
       setErrorMessage(`Failed to save note: ${err?.message || 'Database error'}`);
@@ -808,7 +843,19 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   // Clear current conversation messages
   const handleClearChat = async () => {
     if (!activeSessionId) return;
-    if (messages.length <= 1 || window.confirm('စကားပြောဆိုမှု မှတ်တမ်းအားလုံးကို ရှင်းလင်းလိုပါသလား။')) {
+    const promptText = 'စကားပြောဆိုမှု မှတ်တမ်းအားလုံးကို ရှင်းလင်းလိုပါသလား။';
+    const confirmed =
+      messages.length <= 1
+        ? true
+        : feedback
+          ? await feedback.confirmAction({
+              title: 'စကားပြောမှတ်တမ်း ရှင်းလင်းမည်',
+              message: promptText,
+              confirmLabel: 'ရှင်းလင်းမည် (Clear)',
+              destructive: true,
+            })
+          : window.confirm(promptText);
+    if (confirmed) {
       if (appSession && appSession.aiTutor.streamingSessionId === activeSessionId) {
         appSession.abortTutorStream();
       }
@@ -862,86 +909,65 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     }
   };
 
-  // Send message to Gemini / FreeModel with live streaming
-  const handleSendMessage = async (textToSend?: string) => {
-    const rawText = textToSend !== undefined ? textToSend : input;
-    const text = rawText.trim();
-    if (!text || isLoading || isStreaming || isAnyStreaming || isOffline) return;
-
-    if (provider === 'freemodel') {
-      if (!freeModelApiKey.trim()) {
-        setErrorMessage('FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (Please enter your FreeModel API key first).');
+  const handleToggleSpeak = useCallback(
+    (messageId: string, rawContent: string) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        feedback?.showToast('Speech synthesis is unavailable in this browser.', 'warning');
         return;
       }
-      if (!freeModelId.trim()) {
-        setErrorMessage('FreeModel Model ID ကို ရွေးချယ် သို့မဟုတ် ရိုက်ထည့်ပေးပါ (Please select or enter a FreeModel model ID).');
+
+      if (speakingMessageId === messageId) {
+        window.speechSynthesis.cancel();
+        setSpeakingMessageId(null);
         return;
       }
+
+      window.speechSynthesis.cancel();
+      const plainText = rawContent
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/[*#`_>]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 600);
+
+      if (!plainText) return;
+
+      const utterance = new SpeechSynthesisUtterance(plainText);
+      const voices = window.speechSynthesis.getVoices?.() || [];
+      const jaVoice = voices.find((v) => v.lang.toLowerCase().startsWith('ja'));
+      if (jaVoice) utterance.voice = jaVoice;
+      utterance.lang = 'ja-JP';
+      utterance.rate = 0.92;
+      utterance.onend = () => setSpeakingMessageId((cur) => (cur === messageId ? null : cur));
+      utterance.onerror = () => setSpeakingMessageId((cur) => (cur === messageId ? null : cur));
+
+      setSpeakingMessageId(messageId);
+      window.speechSynthesis.speak(utterance);
+    },
+    [speakingMessageId, feedback]
+  );
+
+  const handleInspectKanjiFromReply = useCallback(async (kanjiChar: string) => {
+    try {
+      const { getOrDecomposeKanji } = await import('../../domain/dictionary/kanji-catalog');
+      setTappedKanji(getOrDecomposeKanji(kanjiChar));
+    } catch (err) {
+      console.warn('[AITutorScreen] Failed to inspect kanji:', err);
     }
+  }, []);
 
-    setErrorMessage(null);
-
-    // Current active session check
-    let currentSessionId = activeSessionId;
-    if (!currentSessionId) {
-      const newSession: AIChatSession = {
-        id: `session_${Date.now()}`,
-        title: text.slice(0, 30),
-        mode,
-        level,
-        lessonId: selectedLessonId,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      await db.ai_sessions.put(newSession);
-      setSessions([newSession]);
-      setActiveSessionId(newSession.id);
-      currentSessionId = newSession.id;
-    }
-
-    const userMsgId = `user_${Date.now()}`;
-    const userMessage: ChatMessage = {
-      id: userMsgId,
-      role: 'user',
-      content: text,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      mode,
-    };
-
-    // Persist user message to Dexie
-    const dbUserMsg: AIChatMessage = {
-      id: userMsgId,
-      sessionId: currentSessionId,
-      role: 'user',
-      content: text,
-      mode,
-      createdAt: new Date().toISOString(),
-    };
-    await db.ai_messages.put(dbUserMsg);
-
-    // Auto-update session title if it was the default title
-    const currentSession = sessions.find((s) => s.id === currentSessionId);
-    if (
-      currentSession &&
-      (currentSession.title.includes('စကားပြောဆိုမှုအသစ်') ||
-        currentSession.title.includes('New Chat') ||
-        messages.filter((m) => m.role === 'user').length === 0)
-    ) {
-      const generatedTitle = text.slice(0, 28) + (text.length > 28 ? '...' : '');
-      await db.ai_sessions.update(currentSessionId, {
-        title: generatedTitle,
-        updatedAt: new Date().toISOString(),
-      });
-      setSessions((prev) =>
-        prev.map((s) => (s.id === currentSessionId ? { ...s, title: generatedTitle } : s))
-      );
-    } else {
-      await db.ai_sessions.update(currentSessionId, {
-        updatedAt: new Date().toISOString(),
-      });
-    }
-
-    const newMessages = [...messages, userMessage];
+  // Shared streaming core for Send, Edit & Resend, and Regenerate
+  const streamReplyForConversation = async ({
+    currentSessionId,
+    promptText,
+    historySource,
+    messagesBeforeModel,
+  }: {
+    currentSessionId: string;
+    promptText: string;
+    historySource: ChatMessage[];
+    messagesBeforeModel: ChatMessage[];
+  }) => {
     const modelMsgId = `model_${Date.now()}`;
     const placeholderModelMsg: ChatMessage = {
       id: modelMsgId,
@@ -952,13 +978,10 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       isStreaming: true,
     };
 
-    setMessages([...newMessages, placeholderModelMsg], currentSessionId);
-    setInput('');
+    setMessages([...messagesBeforeModel, placeholderModelMsg], currentSessionId);
 
-    // Prepare history: drop any entry where content is missing or content.trim().length === 0
-    const filteredHistory = newMessages
+    const filteredHistory = historySource
       .filter((m) => !m.id.startsWith('welcome_'))
-      .slice(0, -1) // exclude current user message
       .filter((m) => m && typeof m.content === 'string' && m.content.trim().length > 0)
       .slice(-8)
       .map((m) => ({
@@ -982,7 +1005,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       level,
       lessonId: selectedLessonId,
       language,
-      userMessage: text,
+      userMessage: promptText,
       conversationHistory: filteredHistory,
       lessonContext: compactContext,
       learnerContext: learnerContextPayload,
@@ -1039,7 +1062,6 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 prev.map((m) => (m.id === modelMsgId ? { ...m, isStreaming: false, content: finalContent } : m))
               );
 
-              // Persist completed model response to Dexie
               if (currentSessionId) {
                 const dbModelMsg: AIChatMessage = {
                   id: modelMsgId,
@@ -1052,7 +1074,6 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 await db.ai_messages.put(dbModelMsg).catch((e) => console.warn('Failed to save message:', e));
               }
             } else {
-              // Do NOT save empty assistant message to IndexedDB, remove empty placeholder
               setMessages((prev) => prev.filter((m) => m.id !== modelMsgId));
             }
           },
@@ -1066,7 +1087,6 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               err.name === 'TimeoutError';
 
             if (partial) {
-              // Keep and display the partial streamed text instead of showing only an error
               setMessages((prev) =>
                 prev.map((m) =>
                   m.id === modelMsgId ? { ...m, isStreaming: false, content: partial } : m
@@ -1091,7 +1111,6 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 setErrorMessage(err.message || 'Stream connection failed.');
               }
             } else {
-              // Do NOT save empty assistant message to IndexedDB, remove empty placeholder
               setMessages((prev) => prev.filter((m) => m.id !== modelMsgId));
               setErrorMessage(err.message || 'Stream connection failed.');
             }
@@ -1141,6 +1160,159 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     } finally {
       activeAbortControllerRef.current = null;
     }
+  };
+
+  // Send message to Gemini / FreeModel with live streaming
+  const handleSendMessage = async (textToSend?: string) => {
+    const rawText = textToSend !== undefined ? textToSend : input;
+    const text = rawText.trim();
+    if (!text || isLoading || isStreaming || isAnyStreaming || isOffline) return;
+
+    if (provider === 'freemodel') {
+      if (!freeModelApiKey.trim()) {
+        setErrorMessage('FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (Please enter your FreeModel API key first).');
+        return;
+      }
+      if (!freeModelId.trim()) {
+        setErrorMessage('FreeModel Model ID ကို ရွေးချယ် သို့မဟုတ် ရိုက်ထည့်ပေးပါ (Please select or enter a FreeModel model ID).');
+        return;
+      }
+    }
+
+    setErrorMessage(null);
+
+    // Current active session check
+    let currentSessionId = activeSessionId;
+    if (!currentSessionId) {
+      const newSession: AIChatSession = {
+        id: `session_${Date.now()}`,
+        title: text.slice(0, 30),
+        mode,
+        level,
+        lessonId: selectedLessonId,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      await db.ai_sessions.put(newSession);
+      setSessions([newSession]);
+      setActiveSessionId(newSession.id);
+      currentSessionId = newSession.id;
+    }
+
+    const userMsgId = `user_${Date.now()}`;
+    const userMessage: ChatMessage = {
+      id: userMsgId,
+      role: 'user',
+      content: text,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      mode,
+    };
+
+    const dbUserMsg: AIChatMessage = {
+      id: userMsgId,
+      sessionId: currentSessionId,
+      role: 'user',
+      content: text,
+      mode,
+      createdAt: new Date().toISOString(),
+    };
+    await db.ai_messages.put(dbUserMsg);
+
+    const currentSession = sessions.find((s) => s.id === currentSessionId);
+    if (
+      currentSession &&
+      (currentSession.title.includes('စကားပြောဆိုမှုအသစ်') ||
+        currentSession.title.includes('New Chat') ||
+        messages.filter((m) => m.role === 'user').length === 0)
+    ) {
+      const generatedTitle = text.slice(0, 28) + (text.length > 28 ? '...' : '');
+      await db.ai_sessions.update(currentSessionId, {
+        title: generatedTitle,
+        updatedAt: new Date().toISOString(),
+      });
+      setSessions((prev) =>
+        prev.map((s) => (s.id === currentSessionId ? { ...s, title: generatedTitle } : s))
+      );
+    } else {
+      await db.ai_sessions.update(currentSessionId, {
+        updatedAt: new Date().toISOString(),
+      });
+    }
+
+    const newMessages = [...messages, userMessage];
+    setInput('');
+
+    await streamReplyForConversation({
+      currentSessionId,
+      promptText: text,
+      historySource: messages,
+      messagesBeforeModel: newMessages,
+    });
+  };
+
+  // Edit user message and re-stream AI reply from that point
+  const handleSaveEditedMessage = async (messageId: string) => {
+    const trimmed = editingMessageDraft.trim();
+    if (!trimmed || !activeSessionId || isLoading || isStreaming || isAnyStreaming || isOffline) {
+      return;
+    }
+
+    const targetIndex = messages.findIndex((m) => m.id === messageId && m.role === 'user');
+    if (targetIndex === -1) return;
+
+    const toDelete = messages.slice(targetIndex + 1).map((m) => m.id);
+    if (toDelete.length > 0) {
+      await db.ai_messages.bulkDelete(toDelete).catch(() => {});
+    }
+
+    const updatedUserMsg: ChatMessage = { ...messages[targetIndex], content: trimmed };
+    await db.ai_messages.update(messageId, { content: trimmed }).catch(() => {});
+
+    const prefixMessages = [...messages.slice(0, targetIndex), updatedUserMsg];
+    const historyBefore = messages.slice(0, targetIndex);
+    setEditingMessageId(null);
+    setEditingMessageDraft('');
+    setErrorMessage(null);
+
+    await streamReplyForConversation({
+      currentSessionId: activeSessionId,
+      promptText: trimmed,
+      historySource: historyBefore,
+      messagesBeforeModel: prefixMessages,
+    });
+  };
+
+  // Regenerate AI response using its preceding user prompt
+  const handleRegenerateMessage = async (modelMessageId: string) => {
+    if (!activeSessionId || isLoading || isStreaming || isAnyStreaming || isOffline) return;
+
+    const modelIndex = messages.findIndex((m) => m.id === modelMessageId && m.role === 'model');
+    if (modelIndex <= 0) return;
+
+    let userIndex = modelIndex - 1;
+    while (userIndex >= 0 && messages[userIndex].role !== 'user') {
+      userIndex -= 1;
+    }
+    if (userIndex < 0) return;
+
+    const userPrompt = messages[userIndex].content.trim();
+    if (!userPrompt) return;
+
+    const toDelete = messages.slice(userIndex + 1).map((m) => m.id);
+    if (toDelete.length > 0) {
+      await db.ai_messages.bulkDelete(toDelete).catch(() => {});
+    }
+
+    const prefixMessages = messages.slice(0, userIndex + 1);
+    const historyBefore = messages.slice(0, userIndex);
+    setErrorMessage(null);
+
+    await streamReplyForConversation({
+      currentSessionId: activeSessionId,
+      promptText: userPrompt,
+      historySource: historyBefore,
+      messagesBeforeModel: prefixMessages,
+    });
   };
 
   // Dynamic suggestion chips based on active mode and selected lesson
@@ -1350,6 +1522,22 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           >
             {language === 'my' ? 'မြန်မာ' : 'English'}
           </Button>
+
+          {/* Notes Hub Shortcut */}
+          {onOpenNotesHub && (
+            <Button
+              data-testid="aitutor-notes-hub-btn"
+              type="button"
+              variant="secondary"
+              size="xs"
+              onClick={onOpenNotesHub}
+              leftIcon={<FileText className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />}
+              title="Open Notes & Bookmarks Hub"
+              className="shrink-0"
+            >
+              <span className="hidden sm:inline">Notes</span>
+            </Button>
+          )}
 
           {/* Clear Current Chat Messages */}
           <Button
@@ -1786,18 +1974,115 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                           : 'bg-card text-foreground border border-border rounded-tl-xs'
                       }`}
                     >
-                      <MarkdownMessage
-                        content={message.content}
-                        inverted={isUser}
-                        isStreaming={Boolean(message.isStreaming)}
-                      />
+                      {editingMessageId === message.id && isUser ? (
+                        <div className="space-y-2 min-w-[240px]">
+                          <textarea
+                            data-testid="aitutor-edit-textarea"
+                            rows={2}
+                            value={editingMessageDraft}
+                            onChange={(e) => setEditingMessageDraft(e.target.value)}
+                            className="w-full rounded-xl bg-white/15 border border-white/30 px-2.5 py-1.5 text-sm text-white placeholder:text-white/70 focus:outline-none resize-none"
+                          />
+                          <div className="flex items-center justify-end gap-1.5">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="xs"
+                              onClick={() => {
+                                setEditingMessageId(null);
+                                setEditingMessageDraft('');
+                              }}
+                              className="text-white hover:bg-white/15"
+                            >
+                              Cancel
+                            </Button>
+                            <Button
+                              data-testid="aitutor-edit-save-btn"
+                              type="button"
+                              variant="secondary"
+                              size="xs"
+                              disabled={!editingMessageDraft.trim() || isAnyStreaming || isOffline}
+                              onClick={() => handleSaveEditedMessage(message.id)}
+                            >
+                              Save &amp; Resend
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <MarkdownMessage
+                          content={message.content}
+                          inverted={isUser}
+                          isStreaming={Boolean(message.isStreaming)}
+                          onKanjiClick={!isUser && !message.isStreaming ? handleInspectKanjiFromReply : undefined}
+                        />
+                      )}
+
+                      {/* User Message Edit Utility Footer */}
+                      {isUser && !isAnyStreaming && editingMessageId !== message.id && (
+                        <div className="mt-1.5 pt-1 border-t border-white/20 flex items-center justify-end gap-2 text-[10px] text-white/85">
+                          <span className="font-mono">{message.timestamp}</span>
+                          <button
+                            data-testid="aitutor-edit-msg-btn"
+                            type="button"
+                            onClick={() => {
+                              setEditingMessageId(message.id);
+                              setEditingMessageDraft(message.content);
+                            }}
+                            className="inline-flex items-center gap-1 hover:text-white cursor-pointer"
+                            title="Edit prompt and resend"
+                          >
+                            <Edit2 className="w-3 h-3" />
+                            <span>Edit</span>
+                          </button>
+                        </div>
+                      )}
 
                       {/* Model Message Utility Footer */}
                       {!isUser && !message.isStreaming && message.content && (
                         <div className="mt-3 pt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-[10px] text-muted-foreground">
                           <span className="font-mono">{message.timestamp}</span>
 
-                          <div className="flex items-center space-x-3">
+                          <div className="flex items-center flex-wrap gap-3">
+                            {/* Speak TTS button */}
+                            <button
+                              data-testid="aitutor-speak-btn"
+                              type="button"
+                              onClick={() => handleToggleSpeak(message.id, message.content)}
+                              className={`flex items-center space-x-1 cursor-pointer transition ${
+                                speakingMessageId === message.id
+                                  ? 'text-[var(--tone-indigo-fg)] font-semibold'
+                                  : 'hover:text-foreground'
+                              }`}
+                              title={speakingMessageId === message.id ? 'Stop speaking' : 'Listen to reply (Japanese TTS)'}
+                            >
+                              {speakingMessageId === message.id ? (
+                                <>
+                                  <VolumeX className="w-3 h-3" />
+                                  <span>Stop</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Volume2 className="w-3 h-3" />
+                                  <span>Speak</span>
+                                </>
+                              )}
+                            </button>
+
+                            {/* Regenerate response button */}
+                            {!message.id.startsWith('welcome_') && (
+                              <button
+                                data-testid="aitutor-regenerate-btn"
+                                type="button"
+                                disabled={isAnyStreaming || isOffline}
+                                onClick={() => handleRegenerateMessage(message.id)}
+                                className="flex items-center space-x-1 hover:text-foreground cursor-pointer transition disabled:opacity-45"
+                                title="Regenerate response"
+                              >
+                                <RotateCcw className="w-3 h-3" />
+                                <span>Regenerate</span>
+                              </button>
+                            )}
+
                             {/* Copy button */}
                             <button
                               type="button"
@@ -1982,6 +2267,17 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Kanji Drawer when learner taps any Kanji character inside an AI response */}
+      {tappedKanji && (
+        <Suspense fallback={null}>
+          <KanjiDrawer
+            kanji={tappedKanji}
+            isOpen={Boolean(tappedKanji)}
+            onClose={() => setTappedKanji(null)}
+          />
+        </Suspense>
+      )}
     </PaperCard>
   );
 };

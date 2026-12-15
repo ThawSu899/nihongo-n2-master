@@ -24,6 +24,8 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const goalMinutes = profile.dailyTargetMinutes || 360;
   const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
+  const goalLabel =
+    goalMinutes >= 60 && goalMinutes % 60 === 0 ? `${goalMinutes / 60}h` : `${goalMinutes}m`;
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window !== 'undefined') {
@@ -129,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="text-xs text-foreground font-medium font-mono tabular-nums whitespace-nowrap">
             {todayMinutes}m / {goalMinutes}m{' '}
             <span className="text-muted-foreground font-normal hidden xl:inline">
-              ({(todayMinutes / 60).toFixed(1)}h / 6h)
+              {`(${(todayMinutes / 60).toFixed(1)}h / ${goalLabel})`}
             </span>
           </span>
         </div>

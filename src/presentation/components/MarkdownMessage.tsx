@@ -5,12 +5,71 @@ export interface MarkdownMessageProps {
   inverted?: boolean;
   isStreaming?: boolean;
   className?: string;
+  onKanjiClick?: (kanjiChar: string) => void;
+}
+
+const KANJI_CHAR_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf]/;
+
+function renderTextWithOptionalKanjiTap(
+  text: string,
+  inverted: boolean,
+  keyPrefix: string,
+  onKanjiClick?: (kanjiChar: string) => void
+): React.ReactNode {
+  if (!onKanjiClick || !KANJI_CHAR_REGEX.test(text)) {
+    return text;
+  }
+
+  const chars = Array.from(text);
+  const out: React.ReactNode[] = [];
+  let buffer = '';
+
+  chars.forEach((ch, idx) => {
+    if (KANJI_CHAR_REGEX.test(ch)) {
+      if (buffer) {
+        out.push(buffer);
+        buffer = '';
+      }
+      out.push(
+        <button
+          key={`${keyPrefix}-k-${idx}`}
+          type="button"
+          data-testid="aitutor-kanji-tap"
+          data-kanji={ch}
+          onClick={(e) => {
+            e.stopPropagation();
+            onKanjiClick(ch);
+          }}
+          title={`Inspect Kanji 「${ch}」 (Stroke Order & Meaning)`}
+          className={`inline font-japanese underline decoration-dotted underline-offset-4 rounded px-0.5 cursor-pointer transition-colors ${
+            inverted
+              ? 'decoration-white/60 hover:bg-white/20'
+              : 'decoration-[var(--tone-indigo-border)] hover:text-[var(--tone-indigo-fg)] hover:bg-[var(--tone-indigo-bg)]'
+          }`}
+        >
+          {ch}
+        </button>
+      );
+    } else {
+      buffer += ch;
+    }
+  });
+
+  if (buffer) {
+    out.push(buffer);
+  }
+  return out;
 }
 
 /**
  * Renders inline Markdown (**bold**, __bold__, `code`, *italic*) without leaking raw ** markers.
  */
-function renderInlineMarkdown(text: string, inverted: boolean, keyPrefix: string): React.ReactNode[] {
+function renderInlineMarkdown(
+  text: string,
+  inverted: boolean,
+  keyPrefix: string,
+  onKanjiClick?: (kanjiChar: string) => void
+): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const tokenRegex = /(\*\*[^*\n]+?\*\*|__[^_\n]+?__|`[^`\n]+?`|\*[^*\n]+?\*)/g;
   let lastIndex = 0;
@@ -19,7 +78,14 @@ function renderInlineMarkdown(text: string, inverted: boolean, keyPrefix: string
 
   while ((match = tokenRegex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
+      nodes.push(
+        renderTextWithOptionalKanjiTap(
+          text.slice(lastIndex, match.index),
+          inverted,
+          `${keyPrefix}-p-${idx}`,
+          onKanjiClick
+        )
+      );
     }
 
     const token = match[0];
@@ -31,7 +97,7 @@ function renderInlineMarkdown(text: string, inverted: boolean, keyPrefix: string
           key={key}
           className={`font-semibold ${inverted ? 'text-white' : 'text-foreground'}`}
         >
-          {token.slice(2, -2)}
+          {renderTextWithOptionalKanjiTap(token.slice(2, -2), inverted, `${key}-b`, onKanjiClick)}
         </strong>
       );
     } else if (token.startsWith('__') && token.endsWith('__')) {
@@ -40,7 +106,7 @@ function renderInlineMarkdown(text: string, inverted: boolean, keyPrefix: string
           key={key}
           className={`font-semibold ${inverted ? 'text-white' : 'text-foreground'}`}
         >
-          {token.slice(2, -2)}
+          {renderTextWithOptionalKanjiTap(token.slice(2, -2), inverted, `${key}-u`, onKanjiClick)}
         </strong>
       );
     } else if (token.startsWith('`') && token.endsWith('`')) {
@@ -59,7 +125,7 @@ function renderInlineMarkdown(text: string, inverted: boolean, keyPrefix: string
     } else if (token.startsWith('*') && token.endsWith('*')) {
       nodes.push(
         <em key={key} className="italic">
-          {token.slice(1, -1)}
+          {renderTextWithOptionalKanjiTap(token.slice(1, -1), inverted, `${key}-i`, onKanjiClick)}
         </em>
       );
     } else {
@@ -70,7 +136,14 @@ function renderInlineMarkdown(text: string, inverted: boolean, keyPrefix: string
   }
 
   if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
+    nodes.push(
+      renderTextWithOptionalKanjiTap(
+        text.slice(lastIndex),
+        inverted,
+        `${keyPrefix}-t`,
+        onKanjiClick
+      )
+    );
   }
 
   return nodes;
@@ -85,6 +158,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
   inverted = false,
   isStreaming = false,
   className = '',
+  onKanjiClick,
 }) => {
   const blocks: React.ReactNode[] = [];
   const lines = content.replace(/\r\n/g, '\n').split('\n');
@@ -145,7 +219,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
             inverted ? 'text-white' : 'text-foreground'
           } leading-[1.5]`}
         >
-          {renderInlineMarkdown(headingText, inverted, `h-${blockKey}`)}
+          {renderInlineMarkdown(headingText, inverted, `h-${blockKey}`, onKanjiClick)}
         </h3>
       );
       i += 1;
@@ -181,7 +255,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
           }`}
         >
           {quoteLines.map((ql, qIdx) => (
-            <p key={qIdx}>{renderInlineMarkdown(ql, inverted, `q-${blockKey}-${qIdx}`)}</p>
+            <p key={qIdx}>{renderInlineMarkdown(ql, inverted, `q-${blockKey}-${qIdx}`, onKanjiClick)}</p>
           ))}
         </blockquote>
       );
@@ -199,7 +273,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
         <ul key={`b-${blockKey++}`} className="list-disc pl-5 my-1.5 space-y-1">
           {items.map((item, lIdx) => (
             <li key={lIdx} className="leading-[1.7]">
-              {renderInlineMarkdown(item, inverted, `ul-${blockKey}-${lIdx}`)}
+              {renderInlineMarkdown(item, inverted, `ul-${blockKey}-${lIdx}`, onKanjiClick)}
             </li>
           ))}
         </ul>
@@ -218,7 +292,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
         <ol key={`b-${blockKey++}`} className="list-decimal pl-5 my-1.5 space-y-1">
           {items.map((item, lIdx) => (
             <li key={lIdx} className="leading-[1.7]">
-              {renderInlineMarkdown(item, inverted, `ol-${blockKey}-${lIdx}`)}
+              {renderInlineMarkdown(item, inverted, `ol-${blockKey}-${lIdx}`, onKanjiClick)}
             </li>
           ))}
         </ol>
@@ -251,7 +325,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
         {paraLines.map((pLine, pIdx) => (
           <React.Fragment key={pIdx}>
             {pIdx > 0 && <br />}
-            {renderInlineMarkdown(pLine, inverted, `p-${blockKey}-${pIdx}`)}
+            {renderInlineMarkdown(pLine, inverted, `p-${blockKey}-${pIdx}`, onKanjiClick)}
           </React.Fragment>
         ))}
       </p>

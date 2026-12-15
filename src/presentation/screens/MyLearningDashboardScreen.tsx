@@ -53,6 +53,7 @@ import { PaperCard } from '../components/ui/PaperCard';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 
 interface MyLearningDashboardProps {
   profile?: UserProfile | null;
@@ -67,6 +68,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
   onNavigate: _onNavigate,
   onOpenLesson,
 }) => {
+  const feedback = useUIFeedbackOptional();
   const [level, setLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>(
     () => (profile?.level as any) || 'N5'
   );
@@ -204,15 +206,33 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
       await saveLearningReportToNotes('weakness_diagnosis', level, diagnostic, studyPlan || undefined);
       const updated = await loadSavedLearningReports();
       setReports(updated);
-      alert('သင်ယူမှုအစီရင်ခံစာကို AI Notes ထဲတွင် သိမ်းဆည်းပြီးပါပြီ။ (Report saved!)');
+      const msg = 'သင်ယူမှုအစီရင်ခံစာကို AI Notes ထဲတွင် သိမ်းဆည်းပြီးပါပြီ။ (Report saved!)';
+      if (feedback) {
+        feedback.showToast(msg, 'success');
+      } else {
+        alert(msg);
+      }
     } catch (err: any) {
-      alert(`Report save failed: ${err.message}`);
+      const errMsg = `Report save failed: ${err.message}`;
+      if (feedback) {
+        feedback.showToast(errMsg, 'error');
+      } else {
+        alert(errMsg);
+      }
     }
   };
 
   // Delete saved report
   const handleDeleteReport = async (reportId: string) => {
-    if (!window.confirm('Delete this saved learning report?')) return;
+    const confirmed = feedback
+      ? await feedback.confirmAction({
+          title: 'Delete Saved Report',
+          message: 'Delete this saved learning report?',
+          confirmLabel: 'Delete',
+          destructive: true,
+        })
+      : window.confirm('Delete this saved learning report?');
+    if (!confirmed) return;
     await deleteLearningReport(reportId);
     setReports((prev) => prev.filter((r) => r.id !== reportId));
   };

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, Save, Trash2, Check, FileText } from 'lucide-react';
 import { Button } from './ui/Button';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import {
   getLessonNote,
   setLessonNoteText,
@@ -27,6 +28,7 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
   onToggleBookmark: externalOnToggleBookmark,
   onNotesUpdated,
 }) => {
+  const feedback = useUIFeedbackOptional();
   const [notes, setNotes] = useState<string>('');
   const [saved, setSaved] = useState<boolean>(false);
   const [internalBookmarked, setInternalBookmarked] = useState<boolean>(false);
@@ -70,11 +72,21 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
     setTimeout(() => setSaved(false), 2000);
   };
 
-  const handleClear = () => {
-    if (window.confirm('မှတ်စုအားလုံးကို ဖျက်မည်မှာ သေချာပါသလား? (Clear all notes?)')) {
+  const handleClear = async () => {
+    const promptText = 'မှတ်စုအားလုံးကို ဖျက်မည်မှာ သေချာပါသလား? (Clear all notes?)';
+    const confirmed = feedback
+      ? await feedback.confirmAction({
+          title: 'မှတ်စုအားလုံး ဖျက်မည်',
+          message: promptText,
+          confirmLabel: 'ဖျက်မည် (Clear)',
+          destructive: true,
+        })
+      : window.confirm(promptText);
+    if (confirmed) {
       setNotes('');
       setLessonNoteText(lessonId, '');
       onNotesUpdated?.('');
+      feedback?.showToast('မှတ်စုများကို ရှင်းလင်းပြီးပါပြီ။', 'info');
     }
   };
 

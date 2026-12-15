@@ -14,12 +14,14 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 
 interface KanaTrainerScreenProps {
   onBack: () => void;
 }
 
 export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) => {
+  const uiFeedback = useUIFeedbackOptional();
   const [selectedScript, setSelectedScript] = useState<'hiragana' | 'katakana'>('hiragana');
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'basic' | 'dakuten' | 'combo'>('basic');
   const [mode, setMode] = useState<'practice' | 'chart'>('practice');
@@ -209,7 +211,12 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
         await db.srs_cards.put(card);
       }
     }
-    alert(`Added ${filteredKana.length} ${selectedScript} cards to your SRS review queue!`);
+    const msg = `Added ${filteredKana.length} ${selectedScript} cards to your SRS review queue!`;
+    if (uiFeedback) {
+      uiFeedback.showToast(msg, 'success');
+    } else {
+      alert(msg);
+    }
   };
 
   const handleSwitchScript = (script: 'hiragana' | 'katakana') => {

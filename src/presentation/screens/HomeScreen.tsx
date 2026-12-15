@@ -39,6 +39,8 @@ import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { ProgressBar, ProgressRing } from '../components/ui/ProgressBar';
 import { Button } from '../components/ui/Button';
 
+export const ONBOARDING_DISMISSED_STORAGE_KEY = 'nihongo_onboarding_dismissed_v1';
+
 interface HomeScreenProps {
   profile: UserProfile;
   masteryRecord?: MasteryRecord;
@@ -83,9 +85,39 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   trueRetention,
 }) => {
   const goalMinutes = profile.dailyTargetMinutes || 360;
+  const goalLabel =
+    goalMinutes >= 60 && goalMinutes % 60 === 0 ? `${goalMinutes / 60}h` : `${goalMinutes}m`;
+  const goalTitlePeriod =
+    goalMinutes >= 60 && goalMinutes % 60 === 0
+      ? `${goalMinutes / 60}-Hour`
+      : `${goalMinutes}-Min`;
   const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
   const effectiveStreak = streakDays ?? profile.studyStreakDays ?? 0;
   const effectiveRetention = trueRetention !== undefined ? trueRetention : null;
+
+  const [isOnboardingDismissed, setIsOnboardingDismissed] = useState<boolean>(() => {
+    if (typeof globalThis.localStorage === 'undefined') return false;
+    try {
+      return globalThis.localStorage.getItem(ONBOARDING_DISMISSED_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const isFreshLearner =
+    Object.keys(masteryRecords || {}).length === 0 && (srsCards?.length ?? 0) === 0;
+  const showOnboardingCard = isFreshLearner && !isOnboardingDismissed;
+
+  const handleDismissOnboarding = () => {
+    setIsOnboardingDismissed(true);
+    if (typeof globalThis.localStorage !== 'undefined') {
+      try {
+        globalThis.localStorage.setItem(ONBOARDING_DISMISSED_STORAGE_KEY, 'true');
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  };
 
   // Real-time Leech & Weak items detection (lapses >= 2 or easeFactor <= 1.6)
   const [leechCardsCount, setLeechCardsCount] = useState<number>(() => {
@@ -201,7 +233,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     activeLesson.id === 'n5.l01' ? (
       <>
         Foundational Japanese greetings, affirmative copula (
-        <code className="text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200">
+        <code className="text-[var(--tone-rose-fg)] bg-[var(--tone-rose-bg)] px-1.5 py-0.5 rounded border border-[var(--tone-rose-border)]">
           X は Y です
         </code>
         ), question formation, and kanji in context (
@@ -370,6 +402,85 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Compact Offline Schedule Reminder Bar (below Hero so START STUDY stays at top) */}
       <ReminderBanner blocks={dailyPlan.blocks} dateIso={dailyPlan.date} />
 
+      {/* First-Time Learner Onboarding Checklist Card */}
+      {showOnboardingCard && (
+        <PaperCard
+          data-testid="home-onboarding-card"
+          variant="subtle"
+          radius="2xl"
+          padding="md"
+          accent="indigo"
+          className="space-y-3 bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)]"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
+                  QUICK START GUIDE
+                </StatusBadge>
+                <span className="text-xs sm:text-sm font-bold text-foreground font-myanmar py-0.5">
+                  ပထမဆုံး စတင်လေ့လာသူများအတွက် လမ်းညွှန် (၃ ဆင့်)
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                N5 မှ N2 ထိ စနစ်တကျ တိုးတက်စေရန် အောက်ပါ အဆင့် ၃ ဆင့်ဖြင့် နေ့စဉ် လေ့လာနိုင်ပါသည်။
+              </p>
+            </div>
+            <Button
+              data-testid="onboarding-dismiss-btn"
+              type="button"
+              variant="secondary"
+              size="xs"
+              onClick={handleDismissOnboarding}
+              className="shrink-0"
+            >
+              Hide Guide
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              onClick={() => onStartStudy(activeLesson.id)}
+              className="p-3 rounded-xl bg-card border border-border hover:border-primary/50 text-left transition cursor-pointer space-y-1"
+            >
+              <span className="text-[11px] font-mono font-bold text-[var(--tone-indigo-fg)] block">
+                STEP 1 · DAILY LESSON
+              </span>
+              <span className="text-xs font-semibold text-foreground block font-myanmar py-0.5">
+                15-Stage သင်ခန်းစာ စတင်ပါ ({activeLesson.level} D{activeLesson.number})
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenSrs}
+              className="p-3 rounded-xl bg-card border border-border hover:border-primary/50 text-left transition cursor-pointer space-y-1"
+            >
+              <span className="text-[11px] font-mono font-bold text-[var(--tone-emerald-fg)] block">
+                STEP 2 · SRS RETENTION
+              </span>
+              <span className="text-xs font-semibold text-foreground block font-myanmar py-0.5">
+                SRS Flashcards များဖြင့် နေ့စဉ် ပြန်လည်စစ်ဆေးပါ
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('settings')}
+              className="p-3 rounded-xl bg-card border border-border hover:border-primary/50 text-left transition cursor-pointer space-y-1"
+            >
+              <span className="text-[11px] font-mono font-bold text-[var(--tone-amber-fg)] block">
+                STEP 3 · VOICE &amp; GOAL
+              </span>
+              <span className="text-xs font-semibold text-foreground block font-myanmar py-0.5">
+                နေ့စဉ်အချိန်သတ်မှတ်ပြီး ဂျပန်အသံထွက် စစ်ဆေးပါ
+              </span>
+            </button>
+          </div>
+        </PaperCard>
+      )}
+
       {/* =========================================================================
           PRIORITY CALLOUT: Urgent SRS Reviews Due Today
           ========================================================================= */}
@@ -384,8 +495,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer group"
         >
           <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 shadow-xs">
-              <Zap className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <div className="w-10 h-10 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] flex items-center justify-center text-[var(--tone-indigo-fg)] shrink-0 shadow-xs">
+              <Zap className="w-5 h-5 text-[var(--tone-indigo-fg)]" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
@@ -478,7 +589,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           STREAMLINED BENTO METRICS GRID (Modern Academic Paper)
           ========================================================================= */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-        {/* Metric 1: Daily Target (6h) */}
+        {/* Metric 1: Daily Target (Dynamic Goal) */}
         <PaperCard
           variant="subtle"
           radius="2xl"
@@ -489,9 +600,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span className="flex items-center font-medium text-foreground">
-                <Clock className="w-4 h-4 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Daily Target (6h)
+                <Clock className="w-4 h-4 mr-1.5 text-[var(--tone-indigo-fg)]" /> {`Daily Target (${goalLabel})`}
               </span>
-              <span className="font-mono text-indigo-700 dark:text-indigo-400 font-bold">{progressPercent}%</span>
+              <span className="font-mono text-[var(--tone-indigo-fg)] font-bold">{progressPercent}%</span>
             </div>
             <div className="flex items-baseline space-x-1.5">
               <span className="text-2xl font-bold text-foreground font-mono tracking-tight">
@@ -505,7 +616,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <p className="text-[10px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
               {todayMinutes >= goalMinutes
                 ? '🎉 နေ့စဉ် ရည်မှန်းချက် ပြည့်မီပါပြီ!'
-                : 'နေ့စဉ် ၆ နာရီ လေ့လာရေး ပန်းတိုင်'}
+                : `နေ့စဉ် ${goalLabel} လေ့လာရေး ပန်းတိုင်`}
             </p>
           </div>
         </PaperCard>
@@ -927,24 +1038,26 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       )}
 
       {/* =========================================================================
-          TODAY'S 6-HOUR SCHEDULE BREAKDOWN
+          TODAY'S DYNAMIC SCHEDULE BREAKDOWN
           ========================================================================= */}
       <PaperCard
         as="section"
         variant="default"
         radius="3xl"
         padding="lg"
-        aria-label="Today's 6-Hour Study Plan"
+        aria-label={`Today's ${goalTitlePeriod} Study Plan`}
         className="space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
           <div className="flex items-center space-x-2.5">
-            <Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-            <h2 className="text-base font-bold text-foreground">Today&apos;s 6-Hour Study Plan</h2>
+            <Calendar className="w-4 h-4 text-[var(--tone-indigo-fg)]" />
+            <h2 className="text-base font-bold text-foreground">
+              {`Today's ${goalTitlePeriod} Study Plan`}
+            </h2>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <StatusBadge tone="indigo" size="xs">
-              🎯 {dailyPlan.focusedMinutes ?? 360}m Focused Study
+              🎯 {dailyPlan.focusedMinutes ?? goalMinutes}m Focused Study
             </StatusBadge>
             <StatusBadge tone="neutral" size="xs" className="font-mono">
               ⚙️ {dailyPlan.adminMinutes ?? 30}m Setup &amp; Wrap-up

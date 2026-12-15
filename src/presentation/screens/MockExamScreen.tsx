@@ -30,6 +30,13 @@ import { ModalShell } from '../components/ui/ModalShell';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
+import {
+  ExamSessionCheckpoint,
+  saveExamCheckpoint,
+  loadExamCheckpoint,
+  clearExamCheckpoint,
+} from '../../services/session-recovery';
 
 interface MockExamScreenProps {
   initialLevel?: JLPTLevel;
@@ -44,6 +51,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   onTestActiveChange,
   isViewActive = true,
 }) => {
+  const feedback = useUIFeedbackOptional();
   // Screen Mode: 'lobby' | 'exam' | 'result'
   const [examState, setExamState] = useState<'lobby' | 'exam' | 'result'>('lobby');
   const [selectedLevel, setSelectedLevel] = useState<JLPTLevel>(initialLevel);
@@ -69,6 +77,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
   // History for selected level
   const [examHistory, setExamHistory] = useState<ExamResultRecord[]>([]);
+  const [recoverableExam, setRecoverableExam] = useState<ExamSessionCheckpoint | null>(null);
 
   // Load history on mount or level change
   const loadHistory = useCallback(async (lvl: JLPTLevel) => {
@@ -83,6 +92,58 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   useEffect(() => {
     loadHistory(selectedLevel);
   }, [selectedLevel, loadHistory]);
+
+  // Load any interrupted exam checkpoint from IndexedDB on lobby entry
+  useEffect(() => {
+    if (examState !== 'lobby') return;
+    let isCancelled = false;
+    loadExamCheckpoint()
+      .then((cp) => {
+        if (!isCancelled) setRecoverableExam(cp);
+      })
+      .catch(() => {});
+    return () => {
+      isCancelled = true;
+    };
+  }, [examState]);
+
+  // Persist exam answers/position/wall-clock end time to IndexedDB on every update
+  useEffect(() => {
+    if (examState !== 'exam' || questions.length === 0 || targetEndTimeMsRef.current <= Date.now()) {
+      return;
+    }
+    saveExamCheckpoint({
+      level: selectedLevel,
+      questions,
+      answers,
+      currentIndex,
+      targetEndTimeMs: targetEndTimeMsRef.current,
+    }).catch(() => {});
+  }, [examState, selectedLevel, questions, answers, currentIndex]);
+
+  const handleResumeRecoverableExam = () => {
+    if (!recoverableExam || recoverableExam.targetEndTimeMs <= Date.now()) {
+      clearExamCheckpoint().catch(() => {});
+      setRecoverableExam(null);
+      return;
+    }
+    setSelectedLevel(recoverableExam.level);
+    setQuestions(recoverableExam.questions);
+    setAnswers(recoverableExam.answers);
+    const safeIdx = Math.min(recoverableExam.currentIndex, Math.max(0, recoverableExam.questions.length - 1));
+    setCurrentIndex(safeIdx);
+    targetEndTimeMsRef.current = recoverableExam.targetEndTimeMs;
+    setSecondsRemaining(Math.max(1, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000)));
+    setRecoverableExam(null);
+    setExamState('exam');
+    feedback?.showToast(`${recoverableExam.level} Mock Exam ပြန်လည်ဆက်လက်ဖြေဆိုနေပါသည်။`, 'info');
+  };
+
+  const handleDiscardRecoverableExam = async () => {
+    await clearExamCheckpoint();
+    setRecoverableExam(null);
+    feedback?.showToast('ယခင် Mock Exam မှတ်တမ်းကို ရှင်းလင်းပြီးပါပြီ။', 'info');
+  };
 
   // Notify parent if test is active (to hide nav bars)
   useEffect(() => {
@@ -118,7 +179,12 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       setExamState('exam');
     } catch (err) {
       console.error('[MockExam] Failed to generate exam:', err);
-      alert('စာမေးပွဲ မေးခွန်းများ ပြင်ဆင်ရာတွင် အမှားဖြစ်ပေါ်ခဲ့ပါသည်။');
+      const errMsg = 'စာမေးပွဲ မေးခွန်းများ ပြင်ဆင်ရာတွင် အမှားဖြစ်ပေါ်ခဲ့ပါသည်။';
+      if (feedback) {
+        feedback.showToast(errMsg, 'error');
+      } else {
+        alert(errMsg);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -141,8 +207,9 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       report.quarantinedCount = qCount;
       setQuarantinedCount(qCount);
 
-      // Persist report
+      // Persist report & clear recovery checkpoint
       await persistExamResult(report);
+      await clearExamCheckpoint().catch(() => {});
       setScoreReport(report);
       setExamState('result');
       setShowSubmitConfirm(false);
@@ -299,6 +366,55 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               </Button>
             </div>
           </PaperCard>
+
+          {/* Interrupted Exam Refresh Recovery Banner */}
+          {recoverableExam && (
+            <PaperCard
+              data-testid="exam-recovery-banner"
+              variant="subtle"
+              padding="md"
+              radius="2xl"
+              accent="amber"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)]"
+            >
+              <div className="space-y-0.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <StatusBadge tone="amber" size="xs" className="font-mono font-bold">
+                    INTERRUPTED EXAM FOUND
+                  </StatusBadge>
+                  <span className="text-xs sm:text-sm font-bold text-foreground">
+                    {recoverableExam.level} Mock Exam (
+                    {Object.values(recoverableExam.answers).filter((a) => a.selectedChoice !== null).length} /{' '}
+                    {recoverableExam.questions.length} answered)
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                  စာမေးပွဲဖြေဆိုနေစဉ် Page Refresh ဖြစ်သွားသည်ကို IndexedDB မှ ပြန်တွေ့ရှိပါသည်။ ကျန်ရှိချိန်{' '}
+                  {formatTime(Math.max(0, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000)))} မှ ဆက်ဖြေနိုင်ပါသည်။
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Button
+                  data-testid="exam-recovery-discard-btn"
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleDiscardRecoverableExam}
+                >
+                  Discard
+                </Button>
+                <Button
+                  data-testid="exam-recovery-resume-btn"
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  onClick={handleResumeRecoverableExam}
+                >
+                  Resume Exam
+                </Button>
+              </div>
+            </PaperCard>
+          )}
 
           {/* Level Selector Tabs */}
           <div className="space-y-4">

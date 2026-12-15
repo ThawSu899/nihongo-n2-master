@@ -30,6 +30,7 @@ import {
 import { BackupManager } from '../../data/backup/backup-manager';
 import { AnkiExporter, AnkiExportScope } from '../../data/backup/anki-exporter';
 import { AnkiSyncManager } from './AnkiSyncManager';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 
 interface StorageDiagnosticsModalProps {
   isOpen: boolean;
@@ -42,6 +43,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
   onClose,
   onDataRestored,
 }) => {
+  const feedback = useUIFeedbackOptional();
   const [diag, setDiag] = useState<OfflineStorageDiagnostics | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
@@ -165,7 +167,17 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
 
   // Handle Clear Cache & Re-sync
   const handleClearCacheAndResync = async () => {
-    if (!window.confirm('Clear temporary lesson cache and re-sync all local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.')) {
+    const promptText =
+      'Clear temporary lesson cache and re-sync all local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.';
+    const confirmed = feedback
+      ? await feedback.confirmAction({
+          title: 'Clear Cache & Re-sync',
+          message: promptText,
+          confirmLabel: 'Clear & Re-sync',
+          destructive: true,
+        })
+      : window.confirm(promptText);
+    if (!confirmed) {
       return;
     }
 
@@ -428,8 +440,8 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded font-mono font-medium ${
                     diag?.cacheAndSync.syncStatus === 'synced'
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      : 'bg-amber-50 text-amber-800 border border-amber-200'
+                      ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border border-[var(--tone-emerald-border)]'
+                      : 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)]'
                   }`}
                 >
                   {diag?.cacheAndSync.syncStatus === 'synced'
@@ -480,8 +492,8 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded font-mono font-medium ${
                     (diag?.pendingQueue.count || 0) === 0
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      : 'bg-amber-50 text-amber-800 border border-amber-200'
+                      ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border border-[var(--tone-emerald-border)]'
+                      : 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)]'
                   }`}
                 >
                   {(diag?.pendingQueue.count || 0) === 0 ? 'Queue Clear' : 'Pending Actions'}
@@ -709,7 +721,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
               <button
                 onClick={handleClearCacheAndResync}
                 disabled={!!actionLoading}
-                className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-rose-50 hover:border-rose-300 hover:text-rose-700 text-foreground border border-border rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 disabled:opacity-50"
+                className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-[var(--tone-rose-bg)] hover:border-[var(--tone-rose-border)] hover:text-[var(--tone-rose-fg)] text-foreground border border-border rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${actionLoading === 'resync' ? 'animate-spin text-indigo-600' : 'text-indigo-600'}`} />
                 <span>Clear Cache &amp; Re-sync</span>
@@ -727,7 +739,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                     <span className="text-xs font-semibold text-foreground">
                       Export to Anki (.tsv)
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)] font-mono">
                       8-Field Note Directives
                     </span>
                   </div>

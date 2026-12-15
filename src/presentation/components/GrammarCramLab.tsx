@@ -999,16 +999,16 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
             <div className="space-y-3 max-w-2xl">
               <div className="flex items-center space-x-2 flex-wrap gap-y-2">
-                <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-mono text-[11px] font-bold tracking-wider uppercase flex items-center space-x-1.5 shadow-2xs">
-                  <Flame className="w-3.5 h-3.5 text-amber-600" />
+                <span className="px-3 py-1 rounded-full bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)] font-mono text-[11px] font-bold tracking-wider uppercase flex items-center space-x-1.5 shadow-2xs">
+                  <Flame className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />
                   <span>Grammar Cram Lab · သဒ္ဒါ အထူးလေ့ကျင့်ရေး</span>
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-muted text-foreground border border-border text-[10px] font-mono">
                   Unranked • No FSRS Penalty
                 </span>
                 {quarantinedGhostsCount > 0 && (
-                  <span className="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-mono flex items-center space-x-1">
-                    <Bug className="w-3 h-3 text-rose-600" />
+                  <span className="px-2.5 py-1 rounded-full bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border border-[var(--tone-rose-border)] text-[10px] font-mono flex items-center space-x-1">
+                    <Bug className="w-3 h-3 text-[var(--tone-rose-fg)]" />
                     <span>{quarantinedGhostsCount} Ghosts in Quarantine</span>
                   </span>
                 )}
@@ -1115,7 +1115,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   onClick={() => setSelectedCategory(cat.key)}
                   className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative group flex flex-col justify-between shadow-2xs ${
                     isSelected
-                      ? 'bg-amber-50/70 border-amber-500 ring-1 ring-amber-400'
+                      ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] ring-1 ring-amber-400/50'
                       : 'bg-card border-border hover:bg-muted/50 hover:border-border'
                   }`}
                 >
@@ -1178,7 +1178,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   onClick={() => setDrillSize(size)}
                   className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col items-center justify-center shadow-2xs ${
                     drillSize === size
-                      ? 'bg-indigo-50 border-indigo-500 text-indigo-900 ring-1 ring-indigo-400'
+                      ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-400/50'
                       : 'bg-card border-border text-muted-foreground hover:text-foreground hover:border-border'
                   }`}
                 >
@@ -1205,16 +1205,16 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                 onClick={() => setDrillMode('cloze')}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between shadow-2xs ${
                   drillMode === 'cloze'
-                    ? 'bg-amber-50 border-amber-500 text-amber-900 ring-1 ring-amber-400'
+                    ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] ring-1 ring-amber-400/50'
                     : 'bg-card border-border text-muted-foreground hover:text-foreground hover:border-border'
                 }`}
               >
                 <div>
                   <span className="text-xs font-bold flex items-center space-x-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />
                     <span>Cloze Active Recall</span>
                   </span>
-                  <p className="text-[11px] text-amber-800 font-myanmar mt-1">
+                  <p className="text-[11px] text-[var(--tone-amber-fg)] font-myanmar mt-1">
                     ကွက်လပ် ရိုက်ထည့်ခြင်း
                   </p>
                 </div>
@@ -1228,16 +1228,16 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                 onClick={() => setDrillMode('multiple_choice')}
                 className={`p-3 rounded-xl border text-left transition cursor-pointer flex flex-col justify-between shadow-2xs ${
                   drillMode === 'multiple_choice'
-                    ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-1 ring-emerald-400'
+                    ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] ring-1 ring-emerald-400/50'
                     : 'bg-card border-border text-muted-foreground hover:text-foreground hover:border-border'
                 }`}
               >
                 <div>
                   <span className="text-xs font-bold flex items-center space-x-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
                     <span>Multiple Choice</span>
                   </span>
-                  <p className="text-[11px] text-emerald-800 font-myanmar mt-1">
+                  <p className="text-[11px] text-[var(--tone-emerald-fg)] font-myanmar mt-1">
                     ၄ ခုရွေး မေးခွန်း
                   </p>
                 </div>
@@ -1375,7 +1375,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
 
               {drillMode === 'cloze' ? (
                 /* Cloze Interactive Input Slot */
-                <span className="inline-block mx-2.5 px-3 py-1 rounded-xl bg-indigo-50 border-2 border-indigo-500 text-indigo-900 font-mono shadow-inner min-w-[140px] align-middle ring-2 ring-indigo-500/20">
+                <span className="inline-block mx-2.5 px-3 py-1 rounded-xl bg-[var(--tone-indigo-bg)] border-2 border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-mono shadow-inner min-w-[140px] align-middle ring-2 ring-indigo-500/20">
                   {!isEvaluated ? (
                     <form onSubmit={handleClozeSubmit} className="inline">
                       <input
@@ -1384,7 +1384,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                         value={clozeInput}
                         onChange={handleClozeInputChange}
                         placeholder="〜"
-                        className="bg-transparent text-center font-japanese text-lg sm:text-xl font-bold text-amber-800 outline-none w-28 sm:w-36 placeholder-stone-400"
+                        className="bg-transparent text-center font-japanese text-lg sm:text-xl font-bold text-[var(--tone-amber-fg)] outline-none w-28 sm:w-36 placeholder-stone-400"
                         autoCapitalize="none"
                         autoComplete="off"
                         autoCorrect="off"
@@ -1394,7 +1394,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   ) : (
                     <span
                       className={`font-japanese font-bold ${
-                        isCurrentCorrect ? 'text-emerald-300' : 'text-rose-300 line-through'
+                        isCurrentCorrect ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-rose-fg)] line-through'
                       }`}
                     >
                       {clozeInput || '空欄'}
@@ -1403,7 +1403,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                 </span>
               ) : (
                 /* Multiple Choice Blank Highlight */
-                <span className="inline-block mx-2.5 px-4 py-1 rounded-xl bg-amber-50 border-2 border-amber-500/60 text-amber-900 font-mono align-middle shadow-inner">
+                <span className="inline-block mx-2.5 px-4 py-1 rounded-xl bg-[var(--tone-amber-bg)] border-2 border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-mono align-middle shadow-inner">
                   {isEvaluated ? currentQ.target : '[ _____ ]'}
                 </span>
               )}
@@ -1689,7 +1689,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
               className={`p-4 rounded-2xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 ans.isCorrect
                   ? 'bg-card border-border hover:border-emerald-500/40'
-                  : 'bg-rose-50/50 border-rose-200 hover:border-rose-300'
+                  : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)]'
               }`}
             >
               <div className="space-y-1">
@@ -1697,13 +1697,13 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
                       ans.isCorrect
-                        ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
-                        : 'bg-rose-950 text-rose-400 border border-rose-500/40'
+                        ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border border-[var(--tone-emerald-border)]'
+                        : 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border border-[var(--tone-rose-border)]'
                     }`}
                   >
                     {ans.isCorrect ? <Check className="w-3 h-3" /> : <X className="w-3 h-3" />}
                   </span>
-                  <span className="font-mono text-xs font-bold text-amber-700 font-japanese">
+                  <span className="font-mono text-xs font-bold text-[var(--tone-amber-fg)] font-japanese">
                     「{ans.question.grammarPattern}」
                   </span>
                   <span className="text-[10px] font-mono text-muted-foreground">

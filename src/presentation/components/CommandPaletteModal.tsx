@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Search,
   X,
@@ -7,6 +7,16 @@ import {
   BookmarkCheck,
   Volume2,
   CheckCircle2,
+  Bot,
+  FileText,
+  BookOpen,
+  Layers,
+  Play,
+  Award,
+  Settings,
+  Database,
+  SunMoon,
+  Sparkles,
 } from 'lucide-react';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
@@ -19,11 +29,25 @@ import { KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import { db } from '../../data/db/dexie-db';
 import { SRSCard } from '../../domain/models/types';
 
+export interface PaletteQuickAction {
+  id: string;
+  label: string;
+  subtitle: string;
+  badge: string;
+  keywords: string;
+  icon: React.ComponentType<{ className?: string }>;
+  onExecute: () => void;
+}
+
 interface CommandPaletteModalProps {
   isOpen: boolean;
   onClose: () => void;
   onInspectKanji?: (kanji: KanjiDetail) => void;
   onOpenReference?: (tab: 'counters' | 'expressions' | 'mistakes') => void;
+  onNavigate?: (view: string) => void;
+  onOpenNotesHub?: () => void;
+  onOpenDiagnostics?: () => void;
+  onToggleTheme?: () => void;
 }
 
 export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
@@ -31,6 +55,10 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onClose,
   onInspectKanji,
   onOpenReference,
+  onNavigate,
+  onOpenNotesHub,
+  onOpenDiagnostics,
+  onToggleTheme,
 }) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<QuickSearchResult[]>([]);
@@ -41,6 +69,121 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsContainerRef = useRef<HTMLDivElement>(null);
+
+  const quickActions = useMemo<PaletteQuickAction[]>(() => {
+    const actions: PaletteQuickAction[] = [];
+
+    if (onNavigate) {
+      actions.push(
+        {
+          id: 'action-continue-study',
+          label: "Continue Today's Study",
+          subtitle: 'Jump straight into your active lesson room',
+          badge: 'Action',
+          keywords: 'study lesson player continue start',
+          icon: Play,
+          onExecute: () => onNavigate('player'),
+        },
+        {
+          id: 'action-srs-review',
+          label: 'Start SRS Flashcards Review',
+          subtitle: 'Review due vocabulary, kanji, and grammar cards',
+          badge: 'Action',
+          keywords: 'srs review flashcards spaced repetition',
+          icon: Layers,
+          onExecute: () => onNavigate('srs'),
+        },
+        {
+          id: 'action-ai-tutor',
+          label: 'Open AI Japanese Tutor (AI 先生)',
+          subtitle: 'Ask grammar, kanji, or Burmese explanation questions',
+          badge: 'AI',
+          keywords: 'ai tutor chat sensei ask',
+          icon: Bot,
+          onExecute: () => onNavigate('ai-tutor'),
+        },
+        {
+          id: 'action-curriculum',
+          label: 'Browse Curriculum (174 Lessons)',
+          subtitle: 'N5 -> N4 -> N3 -> N2 structured tracks',
+          badge: 'Navigate',
+          keywords: 'curriculum n5 n4 n3 n2 lessons map',
+          icon: BookOpen,
+          onExecute: () => onNavigate('curriculum'),
+        },
+        {
+          id: 'action-mock-exam',
+          label: 'JLPT Mock Exam (模試)',
+          subtitle: 'Timed N5-N2 section simulation',
+          badge: 'Exam',
+          keywords: 'mock exam test simulation jlpt',
+          icon: Award,
+          onExecute: () => onNavigate('mock-exam'),
+        },
+        {
+          id: 'action-settings',
+          label: 'Open System Settings',
+          subtitle: 'Daily study target, shortcuts, Cloud backup & Anki',
+          badge: 'System',
+          keywords: 'settings preferences shortcuts backup anki goal',
+          icon: Settings,
+          onExecute: () => onNavigate('settings'),
+        }
+      );
+    }
+
+    if (onOpenNotesHub) {
+      actions.push({
+        id: 'action-notes-hub',
+        label: 'Open Notes & Bookmarks Hub',
+        subtitle: 'Search AI saved explanations & personal lesson notes',
+        badge: 'Notes',
+        keywords: 'notes bookmarks ai notes library saved',
+        icon: FileText,
+        onExecute: () => onOpenNotesHub(),
+      });
+    }
+
+    if (onOpenDiagnostics) {
+      actions.push({
+        id: 'action-storage-diagnostics',
+        label: 'Offline Storage & Anki Sync Diagnostics',
+        subtitle: 'Inspect IndexedDB cache, JSON backup, and AnkiConnect',
+        badge: 'Sync',
+        keywords: 'storage diagnostics offline anki cache sync backup',
+        icon: Database,
+        onExecute: () => onOpenDiagnostics(),
+      });
+    }
+
+    if (onToggleTheme) {
+      actions.push({
+        id: 'action-toggle-theme',
+        label: 'Toggle Light / Dark Theme',
+        subtitle: 'Switch between Stone & Paper and Obsidian Glass',
+        badge: 'Theme',
+        keywords: 'theme dark light obsidian paper mode appearance',
+        icon: SunMoon,
+        onExecute: () => onToggleTheme(),
+      });
+    }
+
+    return actions;
+  }, [onNavigate, onOpenNotesHub, onOpenDiagnostics, onToggleTheme]);
+
+  const matchingQuickActions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return quickActions;
+    return quickActions.filter(
+      (a) =>
+        a.label.toLowerCase().includes(q) ||
+        a.subtitle.toLowerCase().includes(q) ||
+        a.keywords.toLowerCase().includes(q) ||
+        a.badge.toLowerCase().includes(q)
+    );
+  }, [query, quickActions]);
+
+  const totalSelectableCount = matchingQuickActions.length + results.length;
 
   // Focus input upon open
   useEffect(() => {
@@ -62,23 +205,36 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         onClose();
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSelectedIndex((prev) => (results.length > 0 ? (prev + 1) % results.length : 0));
+        setSelectedIndex((prev) =>
+          totalSelectableCount > 0 ? (prev + 1) % totalSelectableCount : 0
+        );
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         setSelectedIndex((prev) =>
-          results.length > 0 ? (prev - 1 + results.length) % results.length : 0
+          totalSelectableCount > 0
+            ? (prev - 1 + totalSelectableCount) % totalSelectableCount
+            : 0
         );
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        if (results[selectedIndex]) {
-          handleSelectResult(results[selectedIndex]);
+        if (selectedIndex < matchingQuickActions.length) {
+          const action = matchingQuickActions[selectedIndex];
+          if (action) {
+            onClose();
+            action.onExecute();
+          }
+        } else {
+          const resultIdx = selectedIndex - matchingQuickActions.length;
+          if (results[resultIdx]) {
+            handleSelectResult(results[resultIdx]);
+          }
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, results, selectedIndex, onClose]);
+  }, [isOpen, totalSelectableCount, matchingQuickActions, results, selectedIndex, onClose]);
 
   // Debounced search querying
   useEffect(() => {
@@ -232,30 +388,77 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           </div>
         )}
 
-        {!loading && query.trim() && results.length === 0 && (
+        {!loading && query.trim() && results.length === 0 && matchingQuickActions.length === 0 && (
           <div className="py-12 text-center space-y-2">
             <p className="text-sm text-foreground">No results found for &ldquo;{query}&rdquo;</p>
             <p className="text-xs text-muted-foreground">
-              Try searching by Kanji character, English meaning, or Japanese reading.
+              Try searching by Kanji character, English meaning, Japanese reading, or quick action.
             </p>
           </div>
         )}
 
-        {!query.trim() && (
-          <div className="py-10 px-6 text-center space-y-3">
-            <div className="flex justify-center gap-2 flex-wrap">
-              <StatusBadge tone="neutral" size="sm" className="font-mono">漢字 · Kanji</StatusBadge>
-              <StatusBadge tone="neutral" size="sm" className="font-mono">語彙 · Vocabulary</StatusBadge>
-              <StatusBadge tone="neutral" size="sm" className="font-mono">文法 · N2 Grammar</StatusBadge>
+        {/* Quick Command Actions (shown when idle or matching filter) */}
+        {matchingQuickActions.length > 0 && (
+          <div data-testid="cmd-palette-actions" className="space-y-1 pb-2">
+            <div className="px-2 pt-1 pb-0.5 flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-[var(--tone-indigo-fg)]" />
+                Quick Actions
+              </span>
+              {!query.trim() && (
+                <span className="text-[10px] font-mono text-muted-foreground">
+                  Type to search Kanji, Vocab &amp; Grammar
+                </span>
+              )}
             </div>
-            <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
-              Type any keyword to query all JLPT N2 curriculum items, official dokkai glossary terms, and your active SRS flashcard deck instantly.
-            </p>
+
+            {matchingQuickActions.map((action, actionIdx) => {
+              const Icon = action.icon;
+              const isSelected = selectedIndex === actionIdx;
+              return (
+                <button
+                  key={action.id}
+                  type="button"
+                  data-testid={action.id}
+                  onClick={() => {
+                    onClose();
+                    action.onExecute();
+                  }}
+                  onMouseEnter={() => setSelectedIndex(actionIdx)}
+                  className={`w-full text-left px-3 py-2.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                    isSelected
+                      ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] shadow-2xs'
+                      : 'bg-card border-border hover:bg-[var(--surface-subtle)]'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--surface-subtle)] border border-border flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-[var(--tone-indigo-fg)]" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs sm:text-sm font-semibold text-foreground truncate">
+                          {action.label}
+                        </span>
+                        <StatusBadge tone="indigo" size="xs" className="font-mono">
+                          {action.badge}
+                        </StatusBadge>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground truncate">
+                        {action.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                </button>
+              );
+            })}
           </div>
         )}
 
         {results.map((item, index) => {
-          const isSelected = selectedIndex === index;
+          const combinedIndex = matchingQuickActions.length + index;
+          const isSelected = selectedIndex === combinedIndex;
           const isMined = minedSet.has(item.id);
 
           let badgeTone: StatusTone = 'sky';
@@ -271,7 +474,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             <div
               key={item.id}
               onClick={() => handleSelectResult(item)}
-              onMouseEnter={() => setSelectedIndex(index)}
+              onMouseEnter={() => setSelectedIndex(combinedIndex)}
               className={`p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
                 isSelected
                   ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] shadow-2xs'

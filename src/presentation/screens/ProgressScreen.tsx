@@ -5,6 +5,9 @@ import { BackupManager } from '../../data/backup/backup-manager';
 import { calculateTrueRetention } from '../../domain/srs/srs-scheduler';
 import { SystemClock } from '../../domain/common/clock';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
+import { StudyActivityHeatmap } from '../components/StudyActivityHeatmap';
+import type { StudySessionRecord } from '../../data/db/dexie-db';
+import type { ReviewLogEntry } from '../../domain/models/types';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -26,6 +29,8 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
   const [masteredCount, setMasteredCount] = useState(0);
   const [totalCards, setTotalCards] = useState(0);
   const [trueRetention, setTrueRetention] = useState<number | null>(null);
+  const [studySessions, setStudySessions] = useState<StudySessionRecord[]>([]);
+  const [reviewLogs, setReviewLogs] = useState<ReviewLogEntry[]>([]);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
   const restoreInputRef = useRef<HTMLInputElement>(null);
   const isMountedRef = useRef<boolean>(true);
@@ -35,6 +40,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
   const loadData = async () => {
     const sessions = await db.study_sessions.toArray();
     if (!isMountedRef.current) return;
+    setStudySessions(sessions);
     const totalSec = sessions.reduce((acc, s) => acc + (s.durationSeconds || 0), 0);
     setTotalSessions(sessions.length);
     setTotalStudiedSec(totalSec);
@@ -50,6 +56,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
 
     const logs = await db.review_logs.toArray();
     if (!isMountedRef.current) return;
+    setReviewLogs(logs);
     const retention = calculateTrueRetention(logs, clock);
     setTrueRetention(retention);
   };
@@ -150,6 +157,9 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
           accentTop
         />
       </div>
+
+      {/* 12-Week Study Consistency Heatmap */}
+      <StudyActivityHeatmap sessions={studySessions} reviewLogs={reviewLogs} />
 
       {/* Accessible Table Alternative for Skill Analytics & Radar Link */}
       <PaperCard radius="3xl" padding="lg" className="space-y-4">

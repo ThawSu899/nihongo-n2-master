@@ -66,6 +66,7 @@ import { OfficialMockExamScreen } from './OfficialMockExamScreen';
 import { GhostQuarantineHub } from '../components/GhostQuarantineHub';
 import { GrammarCramLab } from '../components/GrammarCramLab';
 import { PitchContrastTrainer } from '../components/PitchContrastTrainer';
+import { ConjugationKeigoLab } from '../components/ConjugationKeigoLab';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -80,7 +81,8 @@ export type TestsScreenTab =
   | 'dokkai'
   | 'choukai'
   | 'scramble'
-  | 'pitch';
+  | 'pitch'
+  | 'conjugation';
 
 interface TestsScreenProps {
   profile: UserProfile;
@@ -698,6 +700,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             { id: 'dokkai' as const, label: 'Dokkai Workbench (読解)', icon: <BookOpen className="w-3.5 h-3.5" /> },
             { id: 'choukai' as const, label: 'Choukai Lab (聴解)', icon: <Headphones className="w-3.5 h-3.5" /> },
             { id: 'pitch' as const, label: 'Pitch Trainer (アクセント)', icon: <Volume2 className="w-3.5 h-3.5" /> },
+            { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
             { id: 'scramble' as const, label: '★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
             { id: 'analytics' as const, label: 'Radar Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
             { id: 'quarantine' as const, label: `Leech Quarantine (${quarantineLeeches.length})`, icon: <Bug className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
@@ -1106,6 +1109,16 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
           <PitchContrastTrainer
             isViewActive={isViewActive && activeTab === 'pitch'}
             onClose={() => setActiveTab('tests')}
+          />
+        </div>
+      )}
+
+      {/* TAB CONTENT: Verb Conjugation & Keigo Drills */}
+      {activeTab === 'conjugation' && (
+        <div className="space-y-4">
+          <ConjugationKeigoLab
+            isViewActive={isViewActive && activeTab === 'conjugation'}
+            onExit={() => setActiveTab('tests')}
           />
         </div>
       )}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   UserProfile,
@@ -19,36 +19,105 @@ import { BackupManager } from './data/backup/backup-manager';
 import { useTimer } from './presentation/hooks/useTimer';
 import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
-import { initTheme } from './services/theme';
+import { initTheme, getStoredTheme, applyTheme } from './services/theme';
+import {
+  LessonSessionCheckpoint,
+  ExamSessionCheckpoint,
+  loadLessonCheckpoint,
+  loadExamCheckpoint,
+  clearLessonCheckpoint,
+  clearExamCheckpoint,
+} from './services/session-recovery';
 
 import { Header } from './presentation/components/Header';
 import { Navigation } from './presentation/components/Navigation';
 import { TimerWidget } from './presentation/components/TimerWidget';
-import { StorageDiagnosticsModal } from './presentation/components/StorageDiagnosticsModal';
-import { CommandPaletteModal } from './presentation/components/CommandPaletteModal';
-import { KanjiDrawer } from './presentation/components/KanjiDrawer';
 import { PWAInstallBanner } from './presentation/components/PWAInstallBanner';
 import { PWAUpdateBanner } from './presentation/components/PWAUpdateBanner';
-import { N5ReferenceWorkbench } from './presentation/components/N5ReferenceWorkbench';
 import { ErrorBoundary } from './presentation/components/ErrorBoundary';
-import { KanjiDetail } from './domain/dictionary/kanji-catalog';
+import type { KanjiDetail } from './domain/dictionary/kanji-catalog';
 import { useGlobalShortcuts, useScopedShortcuts } from './presentation/context/GlobalShortcutContext';
 import { AppSessionProvider, useAppSessionOptional } from './presentation/context/AppSessionContext';
+import { UIFeedbackProvider } from './presentation/context/UIFeedbackContext';
 
 import { HomeScreen } from './presentation/screens/HomeScreen';
-import { CurriculumScreen } from './presentation/screens/CurriculumScreen';
-import { LessonPlayerScreen } from './presentation/screens/LessonPlayerScreen';
-import { SRSReviewScreen } from './presentation/screens/SRSReviewScreen';
-import { TestsScreen } from './presentation/screens/TestsScreen';
-import { ProgressScreen } from './presentation/screens/ProgressScreen';
-import { SettingsScreen } from './presentation/screens/SettingsScreen';
-import { KanaTrainerScreen } from './presentation/screens/KanaTrainerScreen';
-import { ShadowingScreen } from './presentation/screens/ShadowingScreen';
-import { QuarantineDrillScreen } from './presentation/screens/QuarantineDrillScreen';
-import { LevelBulkStudyScreen } from './presentation/screens/LevelBulkStudyScreen';
-import { MockExamScreen } from './presentation/screens/MockExamScreen';
-import { AITutorScreen } from './presentation/screens/AITutorScreen';
-import { MyLearningDashboardScreen } from './presentation/screens/MyLearningDashboardScreen';
+
+// Code-split secondary screens & heavy modals so initial boot bundle stays lean
+const CurriculumScreen = lazy(() =>
+  import('./presentation/screens/CurriculumScreen').then((m) => ({ default: m.CurriculumScreen }))
+);
+const LessonPlayerScreen = lazy(() =>
+  import('./presentation/screens/LessonPlayerScreen').then((m) => ({ default: m.LessonPlayerScreen }))
+);
+const SRSReviewScreen = lazy(() =>
+  import('./presentation/screens/SRSReviewScreen').then((m) => ({ default: m.SRSReviewScreen }))
+);
+const TestsScreen = lazy(() =>
+  import('./presentation/screens/TestsScreen').then((m) => ({ default: m.TestsScreen }))
+);
+const ProgressScreen = lazy(() =>
+  import('./presentation/screens/ProgressScreen').then((m) => ({ default: m.ProgressScreen }))
+);
+const SettingsScreen = lazy(() =>
+  import('./presentation/screens/SettingsScreen').then((m) => ({ default: m.SettingsScreen }))
+);
+const KanaTrainerScreen = lazy(() =>
+  import('./presentation/screens/KanaTrainerScreen').then((m) => ({ default: m.KanaTrainerScreen }))
+);
+const ShadowingScreen = lazy(() =>
+  import('./presentation/screens/ShadowingScreen').then((m) => ({ default: m.ShadowingScreen }))
+);
+const QuarantineDrillScreen = lazy(() =>
+  import('./presentation/screens/QuarantineDrillScreen').then((m) => ({ default: m.QuarantineDrillScreen }))
+);
+const LevelBulkStudyScreen = lazy(() =>
+  import('./presentation/screens/LevelBulkStudyScreen').then((m) => ({ default: m.LevelBulkStudyScreen }))
+);
+const MockExamScreen = lazy(() =>
+  import('./presentation/screens/MockExamScreen').then((m) => ({ default: m.MockExamScreen }))
+);
+const AITutorScreen = lazy(() =>
+  import('./presentation/screens/AITutorScreen').then((m) => ({ default: m.AITutorScreen }))
+);
+const MyLearningDashboardScreen = lazy(() =>
+  import('./presentation/screens/MyLearningDashboardScreen').then((m) => ({
+    default: m.MyLearningDashboardScreen,
+  }))
+);
+
+const StorageDiagnosticsModal = lazy(() =>
+  import('./presentation/components/StorageDiagnosticsModal').then((m) => ({
+    default: m.StorageDiagnosticsModal,
+  }))
+);
+const CommandPaletteModal = lazy(() =>
+  import('./presentation/components/CommandPaletteModal').then((m) => ({
+    default: m.CommandPaletteModal,
+  }))
+);
+const KanjiDrawer = lazy(() =>
+  import('./presentation/components/KanjiDrawer').then((m) => ({ default: m.KanjiDrawer }))
+);
+const N5ReferenceWorkbench = lazy(() =>
+  import('./presentation/components/N5ReferenceWorkbench').then((m) => ({
+    default: m.N5ReferenceWorkbench,
+  }))
+);
+const NotesHubModal = lazy(() =>
+  import('./presentation/components/NotesHubModal').then((m) => ({
+    default: m.NotesHubModal,
+  }))
+);
+
+const ViewLoadingFallback: React.FC = () => (
+  <div
+    data-testid="lazy-view-fallback"
+    className="min-h-[45vh] w-full flex flex-col items-center justify-center gap-3 text-muted-foreground"
+  >
+    <div className="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+    <span className="text-xs font-mono tracking-wider">LOADING MODULE...</span>
+  </div>
+);
 
 function getNextActiveLessonId(
   curriculum: CurriculumMapItem[],
@@ -122,9 +191,12 @@ function AppShell() {
 
   const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+  const [isNotesHubOpen, setIsNotesHubOpen] = useState<boolean>(false);
   const [paletteSelectedKanji, setPaletteSelectedKanji] = useState<KanjiDetail | null>(null);
   const [isReferenceModalOpen, setIsReferenceModalOpen] = useState<boolean>(false);
   const [referenceWorkbenchTab, setReferenceWorkbenchTab] = useState<'counters' | 'expressions' | 'mistakes'>('counters');
+  const [pendingRecoveryExam, setPendingRecoveryExam] = useState<ExamSessionCheckpoint | null>(null);
+  const [pendingRecoveryLesson, setPendingRecoveryLesson] = useState<LessonSessionCheckpoint | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   const { registerModal, unregisterModal } = useGlobalShortcuts();
@@ -305,6 +377,14 @@ function AppShell() {
     setLoading(false);
     hasBootedRef.current = true;
     ankiSyncService.refreshCounts().catch(() => {});
+
+    // Check IndexedDB for interrupted exam or lesson session across page refresh
+    Promise.all([loadExamCheckpoint(), loadLessonCheckpoint()])
+      .then(([examCp, lessonCp]) => {
+        setPendingRecoveryExam(examCp);
+        setPendingRecoveryLesson(lessonCp);
+      })
+      .catch(() => {});
   }, [clock]);
 
   // Lightweight mastery & daily stats refresh when switching views after initial boot
@@ -571,6 +651,7 @@ function AppShell() {
         profile={profile}
         onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
         onOpenSearch={() => setIsCommandPaletteOpen(true)}
+        onOpenNotesHub={() => setIsNotesHubOpen(true)}
       />
 
       {/* Main Content Viewport */}
@@ -616,6 +697,64 @@ function AppShell() {
           }
         >
           <ErrorBoundary componentName="MainView" onReset={() => navigateToView('home')}>
+            {/* Refresh Recovery Banner when an interrupted Exam or Lesson checkpoint exists in IndexedDB */}
+            {!isAITutorView &&
+              currentView !== 'player' &&
+              currentView !== 'mock-exam' &&
+              (pendingRecoveryExam || pendingRecoveryLesson) && (
+                <div
+                  data-testid="app-recovery-banner"
+                  className="mb-4 p-3.5 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--tone-amber-fg)] block">
+                      {pendingRecoveryExam ? 'INTERRUPTED MOCK EXAM RECOVERY' : 'INTERRUPTED LESSON RECOVERY'}
+                    </span>
+                    <p className="text-xs font-myanmar leading-[1.68] py-0.5">
+                      {pendingRecoveryExam
+                        ? `${pendingRecoveryExam.level} Mock Exam ဖြေဆိုမှု ကျန်ရှိနေပါသည် (${Object.values(pendingRecoveryExam.answers).filter((a) => a.selectedChoice !== null).length}/${pendingRecoveryExam.questions.length} answered)`
+                        : `${pendingRecoveryLesson!.lessonId.toUpperCase()} · ${pendingRecoveryLesson!.lessonTitle} (Stage ${pendingRecoveryLesson!.currentStage}/15) မှ ဆက်လက်သင်ယူနိုင်ပါသည်။`}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-testid="app-recovery-dismiss-btn"
+                      onClick={async () => {
+                        if (pendingRecoveryExam) {
+                          await clearExamCheckpoint();
+                          setPendingRecoveryExam(null);
+                        } else if (pendingRecoveryLesson) {
+                          await clearLessonCheckpoint();
+                          setPendingRecoveryLesson(null);
+                        }
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-card border border-border text-xs font-medium text-muted-foreground hover:text-foreground cursor-pointer"
+                    >
+                      Dismiss
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="app-recovery-resume-btn"
+                      onClick={() => {
+                        if (pendingRecoveryExam) {
+                          setPendingRecoveryExam(null);
+                          navigateToView('mock-exam');
+                        } else if (pendingRecoveryLesson) {
+                          const targetLessonId = pendingRecoveryLesson.lessonId;
+                          setPendingRecoveryLesson(null);
+                          handleStartStudy(targetLessonId);
+                        }
+                      }}
+                      className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-xs"
+                    >
+                      Resume Session
+                    </button>
+                  </div>
+                </div>
+              )}
+
+            <Suspense fallback={<ViewLoadingFallback />}>
             {/* Selective Lazy Keep-Alive Layer: mounts only on first entry / while active */}
             {shouldMountAITutor && (
               <div
@@ -633,6 +772,7 @@ function AppShell() {
                   initialLessonId={profile?.currentLessonId}
                   onNavigate={navigateToView}
                   onOpenLesson={handleStartStudy}
+                  onOpenNotesHub={() => setIsNotesHubOpen(true)}
                   isViewActive={currentView === 'ai-tutor'}
                 />
               </div>
@@ -817,41 +957,79 @@ function AppShell() {
                 </motion.div>
               </AnimatePresence>
             )}
+            </Suspense>
           </ErrorBoundary>
       </main>
       </div>
 
-      {/* Global PWA Offline Storage & Sync Diagnostics Modal */}
-      <StorageDiagnosticsModal
-        isOpen={isDiagnosticsOpen}
-        onClose={() => setIsDiagnosticsOpen(false)}
-        onDataRestored={refreshAppData}
-      />
+      {/* Global PWA Offline Storage & Sync Diagnostics Modal (lazy on demand) */}
+      {isDiagnosticsOpen && (
+        <Suspense fallback={null}>
+          <StorageDiagnosticsModal
+            isOpen={isDiagnosticsOpen}
+            onClose={() => setIsDiagnosticsOpen(false)}
+            onDataRestored={refreshAppData}
+          />
+        </Suspense>
+      )}
 
       {/* Global Command Palette & Quick Dictionary Search (Ctrl+K / Cmd+K / Slash) */}
-      <CommandPaletteModal
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        onInspectKanji={(k) => setPaletteSelectedKanji(k)}
-        onOpenReference={(tab) => {
-          setReferenceWorkbenchTab(tab);
-          setIsReferenceModalOpen(true);
-        }}
-      />
+      {isCommandPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPaletteModal
+            isOpen={isCommandPaletteOpen}
+            onClose={() => setIsCommandPaletteOpen(false)}
+            onInspectKanji={(k) => setPaletteSelectedKanji(k)}
+            onOpenReference={(tab) => {
+              setReferenceWorkbenchTab(tab);
+              setIsReferenceModalOpen(true);
+            }}
+            onNavigate={navigateToView}
+            onOpenNotesHub={() => setIsNotesHubOpen(true)}
+            onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
+            onToggleTheme={() => {
+              const nextTheme = getStoredTheme() === 'dark' ? 'light' : 'dark';
+              applyTheme(nextTheme);
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* Unified Notes & Bookmarks Hub Modal */}
+      {isNotesHubOpen && (
+        <Suspense fallback={null}>
+          <NotesHubModal
+            isOpen={isNotesHubOpen}
+            onClose={() => setIsNotesHubOpen(false)}
+            onOpenLesson={(lessonId) => {
+              setIsNotesHubOpen(false);
+              handleStartStudy(lessonId);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Kanji Drawer for Instant Inspection from Command Palette */}
-      <KanjiDrawer
-        kanji={paletteSelectedKanji}
-        isOpen={Boolean(paletteSelectedKanji)}
-        onClose={() => setPaletteSelectedKanji(null)}
-      />
+      {Boolean(paletteSelectedKanji) && (
+        <Suspense fallback={null}>
+          <KanjiDrawer
+            kanji={paletteSelectedKanji}
+            isOpen={Boolean(paletteSelectedKanji)}
+            onClose={() => setPaletteSelectedKanji(null)}
+          />
+        </Suspense>
+      )}
 
       {/* N5 Reference Workbench Modal (Counters, Expressions, Common Traps) */}
-      <N5ReferenceWorkbench
-        isOpen={isReferenceModalOpen}
-        onClose={() => setIsReferenceModalOpen(false)}
-        initialTab={referenceWorkbenchTab}
-      />
+      {isReferenceModalOpen && (
+        <Suspense fallback={null}>
+          <N5ReferenceWorkbench
+            isOpen={isReferenceModalOpen}
+            onClose={() => setIsReferenceModalOpen(false)}
+            initialTab={referenceWorkbenchTab}
+          />
+        </Suspense>
+      )}
 
       {/* Floating PWA Install Prompt Banner (hidden in full-screen AI Tutor / active test) */}
       <PWAInstallBanner isHidden={isAITutorView || hideBottomDock} />
@@ -864,8 +1042,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <AppSessionProvider>
-      <AppShell />
-    </AppSessionProvider>
+    <UIFeedbackProvider>
+      <AppSessionProvider>
+        <AppShell />
+      </AppSessionProvider>
+    </UIFeedbackProvider>
   );
 }

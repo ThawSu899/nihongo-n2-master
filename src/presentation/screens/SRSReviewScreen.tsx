@@ -78,6 +78,8 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     return false;
   });
   const [leechCount, setLeechCount] = useState<number>(0);
+  const [isCramMode, setIsCramMode] = useState<boolean>(false);
+  const [isReverseMode, setIsReverseMode] = useState<boolean>(false);
 
   // Bunpro Replica Enhancements: Cloze Mode & Ghost Quarantine
   const [viewMode, setViewMode] = useState<'review' | 'ghosts'>('review');
@@ -153,13 +155,17 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     }
   };
 
-  const loadCards = async (leechDrill = isLeechDrillMode) => {
+  const loadCards = async (leechDrill = isLeechDrillMode, cramMode = isCramMode) => {
     setLoading(true);
     const allCards = await db.srs_cards.toArray();
     const leeches = detectLeechCards(allCards);
     setLeechCount(leeches.length);
 
-    if (leechDrill) {
+    if (cramMode) {
+      // Cram Mode: unranked review of saved cards without altering FSRS schedule
+      const sortedForCram = [...allCards].sort((a, b) => (b.lapses || 0) - (a.lapses || 0));
+      setCards(sortedForCram.slice(0, 40));
+    } else if (leechDrill) {
       // Leech Drill Mode: isolate high-failure items immediately without waiting for standard schedule intervals
       const sortedLeeches = [...leeches].sort((a, b) => {
         if (b.lapses !== a.lapses) return b.lapses - a.lapses;
@@ -183,6 +189,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   const toggleLeechDrillMode = () => {
     const nextMode = !isLeechDrillMode;
     setIsLeechDrillMode(nextMode);
+    if (nextMode) setIsCramMode(false);
     if (typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
       if (nextMode) {
         sessionStorage.setItem('nihongo_srs_leech_mode', 'true');
@@ -190,17 +197,43 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         sessionStorage.removeItem('nihongo_srs_leech_mode');
       }
     }
-    loadCards(nextMode);
+    loadCards(nextMode, false);
+  };
+
+  const toggleCramMode = () => {
+    const nextCram = !isCramMode;
+    setIsCramMode(nextCram);
+    if (nextCram && isLeechDrillMode) {
+      setIsLeechDrillMode(false);
+    }
+    loadCards(false, nextCram);
   };
 
   useEffect(() => {
-    loadCards(isLeechDrillMode);
+    loadCards(isLeechDrillMode, false);
     refreshGhostCount();
   }, []);
 
   const handleRate = async (rating: SRSRating) => {
     if (cards.length === 0) return;
     const currentCard = cards[currentIndex];
+
+    if (isCramMode) {
+      // Cram Mode does not overwrite FSRS intervals or pollute review logs
+      setReviewedCount((prev) => prev + 1);
+      if (rating === 'again' && cards.length > 1) {
+        setCards((prev) => [...prev.slice(0, currentIndex), ...prev.slice(currentIndex + 1), currentCard]);
+        setIsFlipped(false);
+        return;
+      }
+      if (currentIndex < cards.length - 1) {
+        setCurrentIndex((prev) => prev + 1);
+        setIsFlipped(false);
+      } else {
+        loadCards(false, true);
+      }
+      return;
+    }
 
     const { updatedCard, logEntry } = scheduler.scheduleReview(currentCard, rating);
 
@@ -227,7 +260,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     } else {
       // Completed all cards in queue
       onReviewsCompleted();
-      loadCards(isLeechDrillMode);
+      loadCards(isLeechDrillMode, false);
     }
   };
 
@@ -453,6 +486,16 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
             <button
               type="button"
+              data-testid="srs-empty-cram-btn"
+              onClick={toggleCramMode}
+              className="w-full py-3 rounded-2xl bg-[var(--tone-indigo-bg)] hover:brightness-95 border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>⚡ Cram Review Mode (FSRS မပြောင်းဘဲ လေ့ကျင့်မည်)</span>
+            </button>
+
+            <button
+              type="button"
               onClick={onBack}
               className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold tracking-wide transition shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -546,7 +589,42 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
             </span>
           </button>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
+            <button
+              type="button"
+              data-testid="srs-cram-toggle"
+              aria-pressed={isCramMode}
+              onClick={toggleCramMode}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isCramMode
+                  ? 'bg-primary text-primary-foreground border-primary font-bold shadow-2xs'
+                  : 'bg-card text-muted-foreground border-border hover:text-foreground'
+              }`}
+              title="Practice saved cards anytime without altering FSRS schedules"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>{isCramMode ? 'Cram: On' : 'Cram'}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="srs-reverse-toggle"
+              aria-pressed={isReverseMode}
+              onClick={() => {
+                setIsReverseMode((prev) => !prev);
+                setIsFlipped(false);
+              }}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isReverseMode
+                  ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-bold shadow-2xs'
+                  : 'bg-card text-muted-foreground border-border hover:text-foreground'
+              }`}
+              title="Reverse Recall: Meaning on front -> Japanese word/reading on back"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>{isReverseMode ? 'Reverse: MY→JP' : 'Normal: JP→MY'}</span>
+            </button>
+
             {/* Cloze Mode Toggle for Grammar Cards */}
             {(currentCard.itemType === 'grammar' || currentCard.facet === 'cloze') && (
               <button
@@ -694,14 +772,30 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
                 {/* Card Body */}
                 <div className="my-auto py-6 space-y-5">
-                  <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-japanese text-foreground tracking-tight leading-normal break-words">
-                    <InteractiveKanjiText
-                      text={currentCard.prompt}
-                      sentenceContext={currentCard.exampleSentence || currentCard.prompt}
-                      onInspectKanji={handleInspectKanji}
-                      kanjiClassName="hover:text-primary"
-                    />
-                  </div>
+                  {isReverseMode ? (
+                    <div data-testid="srs-reverse-front" className="space-y-2 font-myanmar">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--tone-indigo-fg)] block">
+                        Reverse Recall · Meaning → Japanese
+                      </span>
+                      <div className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight leading-relaxed py-0.5">
+                        {(currentCard as any).meaningMyanmar || currentCard.meaning}
+                      </div>
+                      {(currentCard as any).meaningMyanmar && currentCard.meaning && (currentCard as any).meaningMyanmar !== currentCard.meaning && (
+                        <div className="text-xs sm:text-sm text-muted-foreground font-sans">
+                          {currentCard.meaning}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-japanese text-foreground tracking-tight leading-normal break-words">
+                      <InteractiveKanjiText
+                        text={currentCard.prompt}
+                        sentenceContext={currentCard.exampleSentence || currentCard.prompt}
+                        onInspectKanji={handleInspectKanji}
+                        kanjiClassName="hover:text-primary"
+                      />
+                    </div>
+                  )}
 
                   {/* Flipped content reveal */}
                   <AnimatePresence mode="wait">
@@ -714,20 +808,40 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                         transition={{ duration: 0.18 }}
                         className="space-y-3 pt-4 border-t border-border font-myanmar"
                       >
-                        {currentCard.reading && (
-                          <div className="text-xl sm:text-2xl text-[var(--tone-indigo-fg)] font-japanese font-medium tracking-wide">
-                            {currentCard.reading}
-                          </div>
-                        )}
+                        {isReverseMode ? (
+                          <>
+                            <div className="text-3xl sm:text-4xl font-bold font-japanese text-foreground tracking-tight">
+                              <InteractiveKanjiText
+                                text={currentCard.prompt}
+                                sentenceContext={currentCard.exampleSentence || currentCard.prompt}
+                                onInspectKanji={handleInspectKanji}
+                                kanjiClassName="hover:text-primary"
+                              />
+                            </div>
+                            {currentCard.reading && (
+                              <div className="text-xl sm:text-2xl text-[var(--tone-indigo-fg)] font-japanese font-medium tracking-wide">
+                                {currentCard.reading}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            {currentCard.reading && (
+                              <div className="text-xl sm:text-2xl text-[var(--tone-indigo-fg)] font-japanese font-medium tracking-wide">
+                                {currentCard.reading}
+                              </div>
+                            )}
 
-                        <div className="text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-relaxed py-0.5">
-                          {(currentCard as any).meaningMyanmar || currentCard.meaning}
-                        </div>
+                            <div className="text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-relaxed py-0.5">
+                              {(currentCard as any).meaningMyanmar || currentCard.meaning}
+                            </div>
 
-                        {(currentCard as any).meaningMyanmar && currentCard.meaning && (currentCard as any).meaningMyanmar !== currentCard.meaning && (
-                          <div className="text-xs sm:text-sm text-muted-foreground font-sans">
-                            {currentCard.meaning}
-                          </div>
+                            {(currentCard as any).meaningMyanmar && currentCard.meaning && (currentCard as any).meaningMyanmar !== currentCard.meaning && (
+                              <div className="text-xs sm:text-sm text-muted-foreground font-sans">
+                                {currentCard.meaning}
+                              </div>
+                            )}
+                          </>
                         )}
 
                         {currentCard.exampleSentence && (

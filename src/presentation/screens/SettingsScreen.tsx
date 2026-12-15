@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useRef, useEffect } from 'react';
 import {
   Settings,
   Globe,
@@ -53,8 +53,17 @@ import {
   OfflineSyncManager,
   OfflineStorageDiagnostics,
 } from '../../data/sync/offline-sync-manager';
-import { StorageDiagnosticsModal } from '../components/StorageDiagnosticsModal';
 import { AnkiSyncManager } from '../components/AnkiSyncManager';
+const StorageDiagnosticsModal = lazy(() =>
+  import('../components/StorageDiagnosticsModal').then((m) => ({
+    default: m.StorageDiagnosticsModal,
+  }))
+);
+const VoiceSetupGuideModal = lazy(() =>
+  import('../components/VoiceSetupGuideModal').then((m) => ({
+    default: m.VoiceSetupGuideModal,
+  }))
+);
 import { PWAInstallGuideCard } from '../components/PWAInstallGuideCard';
 import {
   useGlobalShortcuts,
@@ -69,6 +78,7 @@ import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { ModalShell } from '../components/ui/ModalShell';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 
 const SettingSwitch: React.FC<{
   checked: boolean;
@@ -89,11 +99,14 @@ const SettingSwitch: React.FC<{
   </button>
 );
 
+export type SettingsTab = 'general' | 'shortcuts' | 'sync' | 'system';
+
 interface SettingsScreenProps {
   profile: UserProfile;
   onUpdateProfile: (updated: UserProfile) => void;
   onDataRestored?: () => void;
   onOpenDiagnosticsModal?: () => void;
+  initialTab?: SettingsTab;
 }
 
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
@@ -101,7 +114,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onUpdateProfile,
   onDataRestored,
   onOpenDiagnosticsModal,
+  initialTab = 'general',
 }) => {
+  const feedback = useUIFeedbackOptional();
+  const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const [backupStatus, setBackupStatus] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
@@ -185,6 +201,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [ttsDiag, setTtsDiag] = useState<JapaneseVoiceDiagnostics | null>(null);
   const [ttsTesting, setTtsTesting] = useState<boolean>(false);
   const [ttsTestResult, setTtsTestResult] = useState<string | null>(null);
+  const [isVoiceGuideOpen, setIsVoiceGuideOpen] = useState<boolean>(false);
 
   const isMountedRef = useRef<boolean>(true);
   const shortcutTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -235,6 +252,19 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       setTtsTestResult(`အသံထွက် စမ်းသပ်မှု အောင်မြင်ပါသည် (${res.voiceName})`);
     } else {
       setTtsTestResult(`အသံထွက် ချို့ယွင်းချက်: ${res.error}`);
+    }
+  };
+
+  const handleRecheckVoices = async () => {
+    const refreshed = await checkJapaneseVoiceSupport(true);
+    if (isMountedRef.current) {
+      setTtsDiag(refreshed);
+      feedback?.showToast(
+        refreshed.hasJaVoice
+          ? `Detected ${refreshed.japaneseVoices.length} Japanese voice(s).`
+          : 'No native ja-JP voice detected yet.',
+        refreshed.hasJaVoice ? 'success' : 'warning'
+      );
     }
   };
 
@@ -406,9 +436,19 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   const handleClearCacheAndResync = async () => {
-    if (!window.confirm('Clear temporary lesson cache and re-sync local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.')) {
-      return;
-    }
+    const ok = feedback
+      ? await feedback.confirmAction({
+          title: 'Clear Cache & Re-sync',
+          message:
+            'Clear temporary lesson cache and re-sync local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.',
+          confirmLabel: 'Clear & Re-sync',
+        })
+      : typeof window !== 'undefined' && typeof window.confirm === 'function'
+      ? window.confirm(
+          'Clear temporary lesson cache and re-sync local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.'
+        )
+      : false;
+    if (!ok) return;
 
     try {
       setActionLoading('resync');
@@ -622,6 +662,48 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         divider
       />
 
+      {/* Tabbed Navigation Bar */}
+      <div className="flex items-center justify-between gap-3 flex-wrap" data-testid="settings-tabs">
+        <SegmentedControl<SettingsTab>
+          ariaLabel="Settings sections"
+          variant="primary"
+          size="md"
+          layout="scroll"
+          value={activeTab}
+          onChange={setActiveTab}
+          options={[
+            {
+              value: 'general',
+              label: 'Study & Audio',
+              icon: <Globe className="w-3.5 h-3.5" />,
+            },
+            {
+              value: 'shortcuts',
+              label: 'Shortcuts',
+              icon: <Keyboard className="w-3.5 h-3.5" />,
+            },
+            {
+              value: 'sync',
+              label: 'Cloud & Sync',
+              icon: <Cloud className="w-3.5 h-3.5" />,
+            },
+            {
+              value: 'system',
+              label: 'Install & Reset',
+              icon: <ShieldCheck className="w-3.5 h-3.5" />,
+            },
+          ]}
+        />
+      </div>
+
+      {/* Tab 1: Study, Schedule, Reminders & Speech */}
+      <div
+        role="tabpanel"
+        data-testid="settings-panel-general"
+        hidden={activeTab !== 'general'}
+        aria-hidden={activeTab !== 'general'}
+        className={activeTab === 'general' ? 'space-y-6' : 'hidden'}
+      >
       {/* Curriculum & Display Preferences */}
       <PaperCard className="space-y-4">
         <SectionHeader
@@ -708,19 +790,50 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               </p>
             </div>
 
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleTestVoice}
-              disabled={ttsTesting}
-              leftIcon={<Volume2 className="w-3.5 h-3.5" />}
-              className="shrink-0"
-            >
-              <span className="font-myanmar">
-                {ttsTesting ? 'စမ်းသပ်နေသည်...' : 'Test Voice (အသံ စမ်းသပ်မည်)'}
-              </span>
-            </Button>
+            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+              <Button
+                data-testid="settings-voice-guide-btn"
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setIsVoiceGuideOpen(true)}
+                leftIcon={<BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />}
+              >
+                <span className="font-myanmar">Voice Setup Guide</span>
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleTestVoice}
+                disabled={ttsTesting}
+                leftIcon={<Volume2 className="w-3.5 h-3.5" />}
+              >
+                <span className="font-myanmar">
+                  {ttsTesting ? 'စမ်းသပ်နေသည်...' : 'Test Voice (အသံ စမ်းသပ်မည်)'}
+                </span>
+              </Button>
+            </div>
           </div>
+
+          {ttsDiag && !ttsDiag.hasJaVoice && (
+            <div
+              data-testid="tts-missing-voice-guide-callout"
+              className="p-3 rounded-xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-xs text-[var(--tone-amber-fg)] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <span className="font-myanmar leading-[1.68] py-0.5">
+                စက်တွင် Native Japanese Voice မတွေ့ရသေးပါ — Windows / macOS / Android / iOS တွင် ဂျပန်အသံထွက် ထည့်သွင်းနည်းကို ကြည့်ရှုနိုင်ပါသည်။
+              </span>
+              <Button
+                type="button"
+                variant="tint-amber"
+                size="xs"
+                onClick={() => setIsVoiceGuideOpen(true)}
+                className="shrink-0 self-start sm:self-auto"
+              >
+                Open Voice Guide
+              </Button>
+            </div>
+          )}
 
           {ttsTestResult && (
             <div className="text-xs font-myanmar leading-relaxed p-2.5 rounded-lg bg-card border border-border text-foreground">
@@ -749,7 +862,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <option value={360}>6 Hours (360 min) — Standard Full-Day Immersion</option>
               <option value={180}>3 Hours (180 min) — Accelerated Part-Time</option>
               <option value={120}>2 Hours (120 min) — Consistent Pace</option>
+              <option value={90}>1.5 Hours (90 min) — Balanced Standard</option>
               <option value={60}>1 Hour (60 min) — Maintenance</option>
+              <option value={30}>30 Min (30 min) — Micro Habit</option>
             </select>
           </div>
 
@@ -843,6 +958,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </PaperCard>
 
+      </div>
+
+      {/* Tab 2: Keyboard Shortcuts */}
+      <div
+        role="tabpanel"
+        data-testid="settings-panel-shortcuts"
+        hidden={activeTab !== 'shortcuts'}
+        aria-hidden={activeTab !== 'shortcuts'}
+        className={activeTab === 'shortcuts' ? 'space-y-6' : 'hidden'}
+      >
       {/* Keyboard Shortcuts Customization Section */}
       <PaperCard className="space-y-4">
         <SectionHeader
@@ -979,6 +1104,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </PaperCard>
 
+      </div>
+
+      {/* Tab 3: Cloud Backup, Anki & Storage Diagnostics */}
+      <div
+        role="tabpanel"
+        data-testid="settings-panel-sync"
+        hidden={activeTab !== 'sync'}
+        aria-hidden={activeTab !== 'sync'}
+        className={activeTab === 'sync' ? 'space-y-6' : 'hidden'}
+      >
       {/* Google Account & Drive Cloud Backup Section */}
       <PaperCard className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1544,6 +1679,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </PaperCard>
       </PaperCard>
 
+      </div>
+
+      {/* Tab 4: App Install Guide & Danger Zone */}
+      <div
+        role="tabpanel"
+        data-testid="settings-panel-system"
+        hidden={activeTab !== 'system'}
+        aria-hidden={activeTab !== 'system'}
+        className={activeTab === 'system' ? 'space-y-6' : 'hidden'}
+      >
       {/* PWA Installation & Share Guide Hub in Burmese */}
       <PWAInstallGuideCard
         isInstalled={isInstalled}
@@ -1581,6 +1726,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </Button>
         </div>
       </PaperCard>
+
+      </div>
 
       {/* Strict Confirmation Modal for Reset Application / New Game */}
       <ModalShell
@@ -1648,15 +1795,33 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </ModalShell>
 
-      {/* Storage Diagnostics Modal */}
-      <StorageDiagnosticsModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onDataRestored={() => {
-          if (onDataRestored) onDataRestored();
-          fetchDiagnostics();
-        }}
-      />
+      {/* Storage Diagnostics Modal (lazy on demand) */}
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <StorageDiagnosticsModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onDataRestored={() => {
+              if (onDataRestored) onDataRestored();
+              fetchDiagnostics();
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* Japanese Voice Setup Guide Modal (lazy on demand) */}
+      {isVoiceGuideOpen && (
+        <Suspense fallback={null}>
+          <VoiceSetupGuideModal
+            isOpen={isVoiceGuideOpen}
+            onClose={() => setIsVoiceGuideOpen(false)}
+            ttsDiag={ttsDiag}
+            onRecheckVoices={handleRecheckVoices}
+            onTestVoice={handleTestVoice}
+            isTesting={ttsTesting}
+          />
+        </Suspense>
+      )}
     </PageContainer>
   );
 };

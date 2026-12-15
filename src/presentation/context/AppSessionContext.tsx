@@ -52,7 +52,8 @@ export interface TestsFilterState {
     | 'dokkai'
     | 'choukai'
     | 'scramble'
-    | 'pitch';
+    | 'pitch'
+    | 'conjugation';
 }
 
 export interface AITutorSessionState {
