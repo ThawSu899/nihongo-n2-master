@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Flame } from 'lucide-react';
 import { PaperCard } from './ui/PaperCard';
 import { SectionHeader } from './ui/SectionHeader';
@@ -110,6 +110,8 @@ export const StudyActivityHeatmap: React.FC<StudyActivityHeatmapProps> = ({
     [sessions, reviewLogs, weeks, now]
   );
 
+  const [selectedCell, setSelectedCell] = useState<ActivityDayCell | null>(null);
+
   return (
     <PaperCard
       radius="3xl"
@@ -142,22 +144,43 @@ export const StudyActivityHeatmap: React.FC<StudyActivityHeatmapProps> = ({
         >
           {columns.map((weekCol, wIdx) => (
             <div key={wIdx} className="flex flex-col gap-1.5">
-              {weekCol.map((cell) => (
-                <div
-                  key={cell.isoDate}
-                  data-testid="heatmap-day-cell"
-                  data-date={cell.isoDate}
-                  data-active={cell.score > 0 ? 'true' : 'false'}
-                  title={`${cell.isoDate}: ${cell.minutes}m studied · ${cell.reviews} SRS reviews`}
-                  className={`w-4 h-4 rounded-sm border transition-transform hover:scale-110 ${getIntensityClass(
-                    cell.score
-                  )}`}
-                />
-              ))}
+              {weekCol.map((cell) => {
+                const isSelected = selectedCell?.isoDate === cell.isoDate;
+                return (
+                  <button
+                    key={cell.isoDate}
+                    type="button"
+                    data-testid="heatmap-day-cell"
+                    data-date={cell.isoDate}
+                    data-active={cell.score > 0 ? 'true' : 'false'}
+                    onClick={() => setSelectedCell(cell)}
+                    aria-label={`${cell.isoDate}: ${cell.minutes}m studied, ${cell.reviews} SRS reviews`}
+                    title={`${cell.isoDate}: ${cell.minutes}m studied · ${cell.reviews} SRS reviews`}
+                    className={`w-4 h-4 rounded-sm border transition-transform hover:scale-110 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${getIntensityClass(
+                      cell.score
+                    )} ${isSelected ? 'ring-2 ring-primary ring-offset-1 ring-offset-card' : ''}`}
+                  />
+                );
+              })}
             </div>
           ))}
         </div>
       </div>
+
+      {selectedCell && (
+        <div
+          data-testid="heatmap-selected-day-card"
+          className="px-3.5 py-2.5 rounded-2xl bg-[var(--surface-subtle)] border border-border flex items-center justify-between gap-2 flex-wrap text-xs"
+        >
+          <span className="font-mono font-bold text-foreground">{selectedCell.isoDate}</span>
+          <span className="font-mono text-muted-foreground">
+            {selectedCell.minutes}m studied · {selectedCell.reviews} SRS reviews
+          </span>
+          <StatusBadge tone={selectedCell.score > 0 ? 'emerald' : 'neutral'} size="xs" className="font-mono">
+            {selectedCell.score > 0 ? 'Active Day' : 'Rest Day'}
+          </StatusBadge>
+        </div>
+      )}
 
       <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono flex-wrap gap-2">
         <span>Past {weeks * 7} days consistency log</span>

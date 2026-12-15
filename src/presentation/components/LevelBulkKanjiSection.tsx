@@ -65,6 +65,7 @@ interface LevelBulkKanjiSectionProps {
   onSelectKanji: (k: KanjiCardItem) => void;
   onRetryMissedKanji: () => void;
   onStartNewKanjiQuiz: (pool: KanjiCardItem[]) => void;
+  onStartUnmasteredSprint?: () => void;
   onSelectKanjiQuizOption: (option: string) => void;
   onNextKanjiQuizQuestion: () => void;
   onPlayAudio: (word: string, reading?: string) => void;
@@ -107,6 +108,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
   onSelectKanji,
   onRetryMissedKanji,
   onStartNewKanjiQuiz,
+  onStartUnmasteredSprint,
   onSelectKanjiQuizOption,
   onNextKanjiQuizQuestion,
   onPlayAudio,
@@ -147,6 +149,18 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
             <span>Card {kanjiDrillIndex + 1} of {kanjiDrillDeck.length}</span>
           </span>
           <div className="flex items-center gap-2">
+            {onStartUnmasteredSprint && (
+              <Button
+                type="button"
+                data-testid="bulk-unmastered-sprint-btn"
+                variant="tint-indigo"
+                size="xs"
+                onClick={onStartUnmasteredSprint}
+                leftIcon={<Shuffle className="w-3.5 h-3.5" />}
+              >
+                Shuffle Unmastered 10
+              </Button>
+            )}
             <button
               type="button"
               onClick={onToggleKanjiShuffle}
@@ -552,6 +566,23 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
 
   return (
     <div className="space-y-4">
+      {onStartUnmasteredSprint && (
+        <div className="flex items-center justify-between gap-2 px-1">
+          <span className="text-[11px] font-mono text-muted-foreground">
+            Flashcards support Space (Flip) &amp; Arrow keys (←/→)
+          </span>
+          <Button
+            type="button"
+            data-testid="bulk-unmastered-sprint-btn"
+            variant="tint-indigo"
+            size="xs"
+            onClick={onStartUnmasteredSprint}
+            leftIcon={<Shuffle className="w-3.5 h-3.5" />}
+          >
+            Shuffle Unmastered 10
+          </Button>
+        </div>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
         {filteredKanji.map((k) => (
           <PaperCard

@@ -13,7 +13,75 @@ export const APP_STORAGE_KEYS = {
   AI_TUTOR_KEYPANEL: 'nihongo_aitutor_keypanel_collapsed_v1',
   AI_TUTOR_ACTIVE_SESSION: 'nihongo_aitutor_active_session_v1',
   AI_TUTOR_FREEMODEL: 'nihongo_ai_tutor_freemodel_v1',
+  DEFAULT_FURIGANA: 'nihongo_show_furigana_v1',
+  KEYBINDINGS: 'nihongo_keybindings_v1',
 } as const;
+
+export function getDefaultShowFurigana(): boolean {
+  const saved = safeReadStorage(APP_STORAGE_KEYS.DEFAULT_FURIGANA);
+  if (saved === 'false') return false;
+  return true;
+}
+
+export function setDefaultShowFurigana(show: boolean): void {
+  safeWriteStorage(APP_STORAGE_KEYS.DEFAULT_FURIGANA, String(show));
+}
+
+export interface PortableUiPreferences {
+  version: 1;
+  exportedAt: string;
+  theme: 'light' | 'dark';
+  defaultShowFurigana: boolean;
+  aiTutorChatListOpen: boolean;
+  aiTutorKeyPanelCollapsed: boolean;
+  keyBindings: Record<string, string[]> | null;
+}
+
+export function exportUiPreferencesJson(): string {
+  const payload: PortableUiPreferences = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    theme: safeReadStorage(APP_STORAGE_KEYS.THEME) === 'dark' ? 'dark' : 'light',
+    defaultShowFurigana: getDefaultShowFurigana(),
+    aiTutorChatListOpen: safeReadStorage(APP_STORAGE_KEYS.AI_TUTOR_CHATLIST) === 'true',
+    aiTutorKeyPanelCollapsed: safeReadStorage(APP_STORAGE_KEYS.AI_TUTOR_KEYPANEL) !== 'false',
+    keyBindings: safeReadJson<Record<string, string[]> | null>(APP_STORAGE_KEYS.KEYBINDINGS, null),
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+export function importUiPreferencesJson(raw: string): { ok: boolean; message: string } {
+  try {
+    const parsed = JSON.parse(raw) as Partial<PortableUiPreferences>;
+    if (!parsed || parsed.version !== 1) {
+      return { ok: false, message: 'Unrecognized preferences file format.' };
+    }
+    if (parsed.theme === 'dark' || parsed.theme === 'light') {
+      safeWriteStorage(APP_STORAGE_KEYS.THEME, parsed.theme);
+    }
+    if (typeof parsed.defaultShowFurigana === 'boolean') {
+      setDefaultShowFurigana(parsed.defaultShowFurigana);
+    }
+    if (typeof parsed.aiTutorChatListOpen === 'boolean') {
+      safeWriteStorage(APP_STORAGE_KEYS.AI_TUTOR_CHATLIST, String(parsed.aiTutorChatListOpen));
+    }
+    if (typeof parsed.aiTutorKeyPanelCollapsed === 'boolean') {
+      safeWriteStorage(
+        APP_STORAGE_KEYS.AI_TUTOR_KEYPANEL,
+        String(parsed.aiTutorKeyPanelCollapsed)
+      );
+    }
+    if (parsed.keyBindings && typeof parsed.keyBindings === 'object') {
+      safeWriteJson(APP_STORAGE_KEYS.KEYBINDINGS, parsed.keyBindings);
+    }
+    return {
+      ok: true,
+      message: 'Preferences & keyboard shortcuts imported. Reload to apply bindings.',
+    };
+  } catch {
+    return { ok: false, message: 'Invalid JSON syntax in preferences file.' };
+  }
+}
 
 function getLocalStorage(): Storage | null {
   try {

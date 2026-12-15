@@ -421,6 +421,9 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
               )}
             </span>
             <div className="flex items-center space-x-2">
+              <span className="hidden sm:inline text-[10px] font-mono text-muted-foreground">
+                Space · ←/→ · R
+              </span>
               <Button
                 variant={isShuffled ? 'tint-amber' : 'secondary'}
                 size="xs"

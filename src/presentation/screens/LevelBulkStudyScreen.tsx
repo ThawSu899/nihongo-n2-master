@@ -28,6 +28,7 @@ import {
 } from '../components/ActiveRecallMaskingBar';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
+import { selectUnmasteredSprintItems } from '../../services/bulk-sprint';
 import { useAppSessionOptional, LevelDecksFilterState } from '../context/AppSessionContext';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -738,6 +739,20 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
     startNewKanjiQuiz(missedKanjiList);
   }, [missedKanjiList, startNewKanjiQuiz]);
 
+  const startUnmasteredKanjiSprint = useCallback(() => {
+    const pool = kanjiList.length > 0 ? kanjiList : filteredKanji;
+    const sprint = selectUnmasteredSprintItems(
+      pool,
+      (k) => masteredKanji.has(k.literal),
+      10
+    );
+    if (sprint.length === 0) return;
+    setKanjiDrillDeck(sprint);
+    setKanjiDrillIndex(0);
+    setIsKanjiRevealed(false);
+    setKanjiViewMode('flashcard');
+  }, [kanjiList, filteredKanji, masteredKanji, setKanjiViewMode]);
+
   const handleSelectKanjiQuizOption = useCallback(
     (option: string) => {
       if (isKanjiQuizSubmitted || !kanjiQuizQuestions[kanjiQuizCurrentIndex]) return;
@@ -893,8 +908,10 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
     }
   }, [studyMode, isRevealed, drillIndex, drillDeck, play]);
 
-  // Global keyboard shortcuts for Flashcard Drill Mode & Quiz Mode
+  // Global keyboard shortcuts for Flashcard Drill Mode & Quiz Mode (Vocab tab)
   useEffect(() => {
+    if (bulkTab !== 'vocab') return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
         return;
@@ -947,6 +964,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
+    bulkTab,
     studyMode,
     drillIndex,
     drillDeck,
@@ -1362,6 +1380,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           onSelectKanji={setSelectedKanji}
           onRetryMissedKanji={retryMissedKanji}
           onStartNewKanjiQuiz={startNewKanjiQuiz}
+          onStartUnmasteredSprint={startUnmasteredKanjiSprint}
           onSelectKanjiQuizOption={handleSelectKanjiQuizOption}
           onNextKanjiQuizQuestion={handleNextKanjiQuizQuestion}
           onPlayAudio={(word, reading) => play(word, undefined, undefined, reading)}

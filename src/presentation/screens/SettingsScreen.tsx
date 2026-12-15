@@ -38,6 +38,12 @@ import {
   warmLevelPacks,
   clearLevelPackCache,
 } from '../../services/offline-pack-cache';
+import {
+  getDefaultShowFurigana,
+  setDefaultShowFurigana,
+  exportUiPreferencesJson,
+  importUiPreferencesJson,
+} from '../../services/storage';
 import { SettingsBackupPreviewCard } from '../components/settings/SettingsBackupPreviewCard';
 import {
   signInWithGoogle,
@@ -97,10 +103,12 @@ const SettingSwitch: React.FC<{
   checked: boolean;
   label: string;
   onToggle: () => void;
-}> = ({ checked, label, onToggle }) => (
+  'data-testid'?: string;
+}> = ({ checked, label, onToggle, 'data-testid': dataTestId }) => (
   <button
     type="button"
     role="switch"
+    data-testid={dataTestId}
     aria-checked={checked}
     aria-label={label}
     onClick={onToggle}
@@ -182,6 +190,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   } = useGlobalShortcuts();
 
   const [recordingAction, setRecordingAction] = useState<ShortcutAction | null>(null);
+  const [defaultFurigana, setDefaultFuriganaState] = useState<boolean>(() =>
+    getDefaultShowFurigana()
+  );
   const [selectedShortcutCategory, setSelectedShortcutCategory] = useState<
     'all' | 'study' | 'choices' | 'srs' | 'shadowing' | 'dokkai' | 'global'
   >('all');
@@ -1018,6 +1029,28 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </select>
           </div>
         </div>
+
+        {/* Global Default Furigana Toggle */}
+        <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
+          <div className="space-y-0.5">
+            <span className="text-xs font-semibold text-foreground block">
+              Default Furigana Display (ဖတ်ရှုမှုပုံစံ မူလသတ်မှတ်ချက်)
+            </span>
+            <span className="text-[11px] text-muted-foreground block font-myanmar">
+              Dokkai နှင့် Shadowing စာမျက်နှာများ ဖွင့်တိုင်း Furigana အလိုအလျောက် ပြသထားမည်
+            </span>
+          </div>
+          <SettingSwitch
+            data-testid="settings-furigana-toggle"
+            checked={defaultFurigana}
+            label="Toggle Default Furigana Display"
+            onToggle={() => {
+              const nextVal = !defaultFurigana;
+              setDefaultShowFurigana(nextVal);
+              setDefaultFuriganaState(nextVal);
+            }}
+          />
+        </div>
       </PaperCard>
 
       {/* Notification Preferences & Quiet Hours */}
@@ -1138,17 +1171,66 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           subtitle="လေ့ကျင့်ခန်း၊ အသံဖွင့်ခြင်းနှင့် SRS ကတ်များအတွက် မိမိစိတ်ကြိုက် ကီးဘုတ်ခလုတ်များကို သတ်မှတ်နိုင်ပါသည်"
           icon={<Keyboard className="w-5 h-5 text-primary" />}
           actions={
-            <Button
-              variant="secondary"
-              size="xs"
-              onClick={() => {
-                resetAllBindings();
-                showShortcutFeedback('မူလဖြတ်လမ်းခလုတ်များအတိုင်း အားလုံးပြန်လည်သတ်မှတ်ပြီးပါပြီ');
-              }}
-              leftIcon={<RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />}
-            >
-              <span className="font-myanmar">မူလအတိုင်း ပြန်ထားမည် (Reset Defaults)</span>
-            </Button>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Button
+                data-testid="settings-export-prefs-btn"
+                variant="secondary"
+                size="xs"
+                onClick={() => {
+                  const rawJson = exportUiPreferencesJson();
+                  const blob = new Blob([rawJson], { type: 'application/json' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `nihongo-preferences-${new Date().toISOString().slice(0, 10)}.json`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                  showShortcutFeedback('UI နှင့် ကီးဘုတ်ဆက်တင်များကို JSON အဖြစ် သိမ်းဆည်းပြီးပါပြီ');
+                }}
+                leftIcon={<Download className="w-3.5 h-3.5 text-muted-foreground" />}
+              >
+                Export Preferences
+              </Button>
+              <label className="inline-flex items-center cursor-pointer">
+                <input
+                  data-testid="settings-import-prefs-input"
+                  type="file"
+                  accept="application/json,.json"
+                  className="hidden"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const text = await file.text();
+                    const res = importUiPreferencesJson(text);
+                    if (res.ok) {
+                      setDefaultFuriganaState(getDefaultShowFurigana());
+                      showShortcutFeedback('UI နှင့် ကီးဘုတ်ဆက်တင်များကို ပြန်လည်တင်သွင်းပြီးပါပြီ');
+                    } else {
+                      showShortcutFeedback(res.message);
+                    }
+                    e.target.value = '';
+                  }}
+                />
+                <span
+                  data-testid="settings-import-prefs-btn"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-border bg-card hover:bg-muted text-foreground text-xs font-medium transition shadow-2xs"
+                >
+                  <Upload className="w-3.5 h-3.5 text-muted-foreground" />
+                  Import Preferences
+                </span>
+              </label>
+              <Button
+                variant="secondary"
+                size="xs"
+                onClick={() => {
+                  resetAllBindings();
+                  showShortcutFeedback('မူလဖြတ်လမ်းခလုတ်များအတိုင်း အားလုံးပြန်လည်သတ်မှတ်ပြီးပါပြီ');
+                }}
+                leftIcon={<RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />}
+              >
+                <span className="font-myanmar">မူလအတိုင်း ပြန်ထားမည် (Reset Defaults)</span>
+              </Button>
+            </div>
           }
         />
 

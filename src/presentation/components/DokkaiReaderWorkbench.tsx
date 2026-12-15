@@ -33,6 +33,7 @@ import { SRSCard } from '../../domain/models/types';
 import { KanjiDetail, getOrDecomposeKanji, isKanjiChar } from '../../domain/dictionary/kanji-catalog';
 import { KanjiDrawer } from './KanjiDrawer';
 import { PaperCard } from './ui/PaperCard';
+import { getDefaultShowFurigana } from '../../services/storage';
 import { StatusBadge } from './ui/StatusBadge';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
@@ -120,7 +121,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   }, [initialPassage, visiblePassages, selectedPassageId]);
 
   // Typography & Reader display settings
-  const [showFurigana, setShowFurigana] = useState<boolean>(true);
+  const [showFurigana, setShowFurigana] = useState<boolean>(() => getDefaultShowFurigana());
   const [fontFamily, setFontFamily] = useState<'mincho' | 'gothic'>('mincho');
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
 

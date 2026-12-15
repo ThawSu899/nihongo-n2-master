@@ -408,10 +408,25 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 </div>
               </div>
 
-              {/* Right tools: Speed selector & Shadowing Loop toggle */}
+              {/* Right tools: Speed selector, Replay Line & Shadowing Loop toggle */}
               <div className="flex items-center gap-2 flex-wrap">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="xs"
+                  data-testid="choukai-replay-line-btn"
+                  onClick={() => playSingleLine(Math.max(0, currentLineIndex))}
+                  leftIcon={<RotateCcw className="w-3 h-3" />}
+                  title="Replay active dialogue line"
+                >
+                  Replay Line
+                </Button>
+
                 {/* Speed Selection */}
-                <div className="flex items-center bg-card p-1 rounded-lg border border-border text-xs font-mono">
+                <div
+                  data-testid="choukai-speed-controls"
+                  className="flex items-center bg-card p-1 rounded-lg border border-border text-xs font-mono"
+                >
                   {([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => (
                     <button
                       key={spd}

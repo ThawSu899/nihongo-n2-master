@@ -30,6 +30,7 @@ import { PaperCard } from './ui/PaperCard';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusBadge } from './ui/StatusBadge';
 import kaiwaSupplementJson from '../../../content/supplements/kaiwa-scenarios.json';
+import { getDefaultShowFurigana } from '../../services/storage';
 
 export interface KaiwaSpokenExpression {
   phraseJa: string;
@@ -144,7 +145,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   const [kaiwaLevelTab, setKaiwaLevelTab] = useState<ShadowingLevelTab>('lesson');
   const [selectedKaiwaId, setSelectedKaiwaId] = useState<string>('');
   const [showPitchContour, setShowPitchContour] = useState<boolean>(true);
-  const [showFurigana, setShowFurigana] = useState<boolean>(true);
+  const [showFurigana, setShowFurigana] = useState<boolean>(() => getDefaultShowFurigana());
   const [isRampEnabled, setIsRampEnabled] = useState<boolean>(false);
   const [showWaveformComparator] = useState<boolean>(true);
   const [ttsDiagnostics, setTtsDiagnostics] = useState<JapaneseVoiceDiagnostics | null>(null);

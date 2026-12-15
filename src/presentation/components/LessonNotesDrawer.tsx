@@ -8,6 +8,7 @@ import {
   setLessonNoteText,
   toggleLessonBookmark,
 } from '../../domain/notes/lesson-notes';
+import { NOTE_QUICK_TAGS, appendNoteTag } from '../../services/note-tags';
 
 export interface LessonNotesDrawerProps {
   isOpen: boolean;
@@ -164,6 +165,26 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
               <div className="flex items-center justify-between text-xs text-muted-foreground font-myanmar py-0.5">
                 <span>သဒ္ဒါစည်းမျဉ်းများနှင့် ဝေါဟာရ မှတ်စုများ ရေးရန်:</span>
                 <span className="font-mono text-[11px]">{notes.length} စာလုံး</span>
+              </div>
+
+              {/* Quick Tags Strip */}
+              <div data-testid="lesson-notes-quick-tags" className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[10px] font-mono text-muted-foreground uppercase">Tags:</span>
+                {NOTE_QUICK_TAGS.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => {
+                      const next = appendNoteTag(notes, tag);
+                      setNotes(next);
+                      setLessonNoteText(lessonId, next);
+                      onNotesUpdated?.(next);
+                    }}
+                    className="px-2 py-0.5 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--tone-indigo-bg)] hover:text-[var(--tone-indigo-fg)] border border-border text-[11px] font-mono cursor-pointer transition"
+                  >
+                    {tag}
+                  </button>
+                ))}
               </div>
 
               <textarea

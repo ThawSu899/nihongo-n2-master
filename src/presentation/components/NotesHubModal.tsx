@@ -22,6 +22,7 @@ import {
   setLessonNoteText,
   UserLessonNote,
 } from '../../domain/notes/lesson-notes';
+import { NOTE_QUICK_TAGS } from '../../services/note-tags';
 import { ModalShell } from './ui/ModalShell';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { PaperCard } from './ui/PaperCard';
@@ -81,6 +82,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
   const feedback = useUIFeedbackOptional();
   const [activeTab, setActiveTab] = useState<NotesHubFilterTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [aiNotes, setAiNotes] = useState<AINoteRecord[]>([]);
   const [lessonNotes, setLessonNotes] = useState<UserLessonNote[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -141,27 +143,35 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
   }, [isOpen]);
 
   const queryLower = searchQuery.trim().toLowerCase();
+  const activeTagLower = selectedTag?.toLowerCase() ?? null;
 
   const filteredAiNotes = useMemo(() => {
     if (activeTab === 'lessons') return [];
-    if (!queryLower) return aiNotes;
-    return aiNotes.filter(
-      (n) =>
+    return aiNotes.filter((n) => {
+      const textMatch =
+        !queryLower ||
         n.topic.toLowerCase().includes(queryLower) ||
         n.prompt.toLowerCase().includes(queryLower) ||
-        n.response.toLowerCase().includes(queryLower)
-    );
-  }, [aiNotes, activeTab, queryLower]);
+        n.response.toLowerCase().includes(queryLower);
+      const tagMatch =
+        !activeTagLower ||
+        `${n.topic} ${n.prompt} ${n.response}`.toLowerCase().includes(activeTagLower);
+      return textMatch && tagMatch;
+    });
+  }, [aiNotes, activeTab, queryLower, activeTagLower]);
 
   const filteredLessonNotes = useMemo(() => {
     if (activeTab === 'ai') return [];
-    if (!queryLower) return lessonNotes;
-    return lessonNotes.filter(
-      (n) =>
+    return lessonNotes.filter((n) => {
+      const textMatch =
+        !queryLower ||
         n.lessonId.toLowerCase().includes(queryLower) ||
-        (n.notes || '').toLowerCase().includes(queryLower)
-    );
-  }, [lessonNotes, activeTab, queryLower]);
+        (n.notes || '').toLowerCase().includes(queryLower);
+      const tagMatch =
+        !activeTagLower || (n.notes || '').toLowerCase().includes(activeTagLower);
+      return textMatch && tagMatch;
+    });
+  }, [lessonNotes, activeTab, queryLower, activeTagLower]);
 
   const handleToggleAiReviewed = async (note: AINoteRecord) => {
     const nextStatus: AINoteRecord['status'] =
@@ -370,6 +380,31 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
             </button>
           )}
         </div>
+      </div>
+
+      {/* Quick Tag Filters */}
+      <div
+        data-testid="notes-hub-tag-filters"
+        className="flex flex-wrap items-center gap-1.5"
+      >
+        <span className="text-[11px] font-mono text-muted-foreground mr-1">Tags:</span>
+        {NOTE_QUICK_TAGS.map((tag) => {
+          const isSelected = selectedTag === tag;
+          return (
+            <button
+              key={tag}
+              type="button"
+              onClick={() => setSelectedTag(isSelected ? null : tag)}
+              className={`px-2 py-0.5 rounded-full border text-[11px] font-mono transition cursor-pointer ${
+                isSelected
+                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-semibold'
+                  : 'bg-[var(--surface-subtle)] border-border text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              {tag}
+            </button>
+          );
+        })}
       </div>
 
       {/* Loading / Empty */}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, ShieldCheck, Flame, Database, Search, Sun, Moon, Cloud, CloudOff } from 'lucide-react';
+import { Clock, ShieldCheck, Flame, Database, Search, Sun, Moon, Cloud, CloudOff, Wifi, WifiOff } from 'lucide-react';
 import { UserProfile } from '../../domain/models/types';
 import { getStoredTheme, applyTheme, ThemeMode } from '../../services/theme';
 import { isGoogleConnected, auth } from '../../integrations/auth/firebase-auth';
@@ -35,6 +35,21 @@ export const Header: React.FC<HeaderProps> = ({
   });
 
   const [isGoogleAuthConnected, setIsGoogleAuthConnected] = useState<boolean>(() => isGoogleConnected());
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? navigator.onLine !== false : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
 
   useEffect(() => {
     setIsGoogleAuthConnected(isGoogleConnected());
@@ -93,6 +108,20 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <StatusBadge tone="indigo" size="xs" className="font-mono font-bold shrink-0">
               {profile.level} Track
+            </StatusBadge>
+            <StatusBadge
+              data-testid="header-network-status"
+              tone={isOnline ? 'emerald' : 'amber'}
+              size="xs"
+              icon={isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+              className="font-mono shrink-0"
+              title={
+                isOnline
+                  ? 'Connected: Cloud Backup & AI Tutor available'
+                  : 'Offline Mode: SRS, Lessons & Cached Packs continue normally'
+              }
+            >
+              {isOnline ? 'Online' : 'Offline Mode'}
             </StatusBadge>
             <span className="text-[var(--tone-emerald-fg)] hidden 2xl:inline-flex items-center text-[11px] font-medium shrink-0">
               <ShieldCheck className="w-3.5 h-3.5 mr-1 shrink-0" /> Offline DB Synced

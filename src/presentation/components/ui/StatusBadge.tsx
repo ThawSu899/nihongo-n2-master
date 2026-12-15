@@ -3,7 +3,7 @@ import React from 'react';
 export type StatusTone = 'neutral' | 'indigo' | 'emerald' | 'amber' | 'rose' | 'sky';
 export type StatusBadgeSize = 'xs' | 'sm' | 'md';
 
-export interface StatusBadgeProps {
+export interface StatusBadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'title'> {
   tone?: StatusTone;
   size?: StatusBadgeSize;
   icon?: React.ReactNode;
@@ -58,9 +58,11 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   title,
   className = '',
   children,
+  ...rest
 }) => {
   return (
     <span
+      {...rest}
       title={title}
       className={`inline-flex items-center rounded-full border font-medium leading-normal whitespace-nowrap ${
         TONE_CLASSES[tone]

@@ -33,6 +33,7 @@ import { ProgressBar } from './ui/ProgressBar';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusBadge } from './ui/StatusBadge';
 import grammarDrillsSupplementJson from '../../../content/supplements/grammar-contrast-drills.json';
+import { addDrillItemToSrs } from '../../services/drill-srs-miner';
 
 export type CramCategoryKey =
   | 'conditions'
@@ -693,6 +694,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
   const [showHint, setShowHint] = useState<boolean>(false);
   const [quarantinedGhostsCount, setQuarantinedGhostsCount] = useState<number>(0);
   const [speechAvailable, setSpeechAvailable] = useState<boolean>(false);
+  const [srsAddedIds, setSrsAddedIds] = useState<Set<string>>(() => new Set());
 
   const clozeInputRef = useRef<HTMLInputElement>(null);
 
@@ -1557,20 +1559,46 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   </p>
                 </div>
 
-                {/* Next Button */}
-                <Button
-                  variant="primary"
-                  size="md"
-                  onClick={handleNextQuestion}
-                  rightIcon={<ChevronRight className="w-4 h-4" />}
-                  className="shrink-0"
-                >
-                  <span className="font-myanmar">
-                    {currentIndex < sessionQuestions.length - 1
-                      ? 'နောက်တစ်ခု (Next)'
-                      : 'ရလဒ် ကြည့်မည် (Finish)'}
-                  </span>
-                </Button>
+                {/* Next Button & Add to SRS */}
+                <div className="flex items-center gap-2 shrink-0">
+                  <Button
+                    type="button"
+                    data-testid="cram-add-srs-btn"
+                    variant={srsAddedIds.has(currentQ.id) ? 'tint-emerald' : 'secondary'}
+                    size="sm"
+                    disabled={srsAddedIds.has(currentQ.id)}
+                    onClick={async () => {
+                      const ok = await addDrillItemToSrs({
+                        idSuffix: `cram_${currentQ.id}`,
+                        lessonId: `${(currentQ.level || 'N2').toLowerCase()}.cram`,
+                        itemType: 'grammar',
+                        prompt: currentQ.grammarPattern,
+                        reading: currentQ.target,
+                        meaning: currentQ.meaningEn,
+                        meaningMyanmar: currentQ.meaningMy,
+                        exampleSentence: currentQ.prefix + currentQ.target + currentQ.suffix,
+                      });
+                      if (ok) {
+                        setSrsAddedIds((prev) => new Set(prev).add(currentQ.id));
+                      }
+                    }}
+                  >
+                    {srsAddedIds.has(currentQ.id) ? 'Added to SRS' : '+ Add to SRS'}
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={handleNextQuestion}
+                    rightIcon={<ChevronRight className="w-4 h-4" />}
+                    className="shrink-0"
+                  >
+                    <span className="font-myanmar">
+                      {currentIndex < sessionQuestions.length - 1
+                        ? 'နောက်တစ်ခု (Next)'
+                        : 'ရလဒ် ကြည့်မည် (Finish)'}
+                    </span>
+                  </Button>
+                </div>
               </>
             )}
           </div>

@@ -1,5 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
+import { AlertTriangle, RotateCcw, Home, Copy, Check } from 'lucide-react';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 
@@ -14,6 +14,7 @@ export interface ErrorBoundaryState {
   hasError: boolean;
   error: Error | null;
   errorInfo: ErrorInfo | null;
+  copiedReport?: boolean;
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -47,6 +48,30 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   handleReload = () => {
     if (typeof window !== 'undefined') {
       window.location.reload();
+    }
+  };
+
+  handleGoHome = () => {
+    if (typeof window !== 'undefined') {
+      window.location.hash = '#/home';
+    }
+    this.handleReset();
+  };
+
+  handleCopyReport = async () => {
+    const diagnostic = {
+      component: this.props.componentName || 'unknown',
+      route: typeof window !== 'undefined' ? window.location.hash || '#/' : '#/',
+      errorName: this.state.error?.name,
+      errorMessage: this.state.error?.message,
+      timestamp: new Date().toISOString(),
+    };
+    try {
+      await navigator.clipboard?.writeText(JSON.stringify(diagnostic, null, 2));
+      this.setState({ copiedReport: true });
+      setTimeout(() => this.setState({ copiedReport: false }), 2000);
+    } catch {
+      // Ignore clipboard failures
     }
   };
 
@@ -96,6 +121,33 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
               >
                 <span className="font-myanmar py-0.5">ပြန်လည်ကြိုးစားမည် (Retry)</span>
+              </Button>
+
+              <Button
+                data-testid="error-boundary-copy-btn"
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={this.handleCopyReport}
+                leftIcon={
+                  this.state.copiedReport ? (
+                    <Check className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )
+                }
+              >
+                {this.state.copiedReport ? 'Copied Report' : 'Copy Debug Info'}
+              </Button>
+
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={this.handleGoHome}
+                leftIcon={<Home className="w-3.5 h-3.5" />}
+              >
+                Safe Home
               </Button>
 
               <Button

@@ -16,6 +16,12 @@ import { StatusBadge } from './ui/StatusBadge';
 import { Button } from './ui/Button';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { ProgressBar } from './ui/ProgressBar';
+import {
+  loadDrillStats,
+  recordDrillAttempt,
+  DrillLifetimeStats,
+} from '../../services/drill-stats';
+import { addDrillItemToSrs } from '../../services/drill-srs-miner';
 
 export type ConjugationDrillCategory = 'all' | 'conjugation' | 'keigo';
 export type ConjugationQuizMode = 'choice' | 'typing';
@@ -253,6 +259,10 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
   const [correctCount, setCorrectCount] = useState<number>(0);
   const [answeredCount, setAnsweredCount] = useState<number>(0);
   const [finished, setFinished] = useState<boolean>(false);
+  const [lifetimeStats, setLifetimeStats] = useState<DrillLifetimeStats>(() =>
+    loadDrillStats('conjugation')
+  );
+  const [srsAddedIds, setSrsAddedIds] = useState<Set<string>>(() => new Set());
 
   const items = useMemo(() => {
     if (category === 'all') return CONJUGATION_KEIGO_BANK;
@@ -302,6 +312,7 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
     setEvaluated(true);
     setAnsweredCount((c) => c + 1);
     if (pass) setCorrectCount((c) => c + 1);
+    setLifetimeStats(recordDrillAttempt('conjugation', pass));
   };
 
   const evaluateTyping = (e: React.FormEvent) => {
@@ -317,6 +328,7 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
     setEvaluated(true);
     setAnsweredCount((c) => c + 1);
     if (pass) setCorrectCount((c) => c + 1);
+    setLifetimeStats(recordDrillAttempt('conjugation', pass));
   };
 
   const handleNext = () => {
@@ -383,11 +395,16 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
           subtitle="て/ない/可能/受身/使役 verb forms and Sonkeigo / Kenjougo respectful Japanese drills (Unranked)."
           icon={<Languages className="w-5 h-5 text-[var(--tone-indigo-fg)]" />}
           actions={
-            onExit ? (
-              <Button variant="secondary" size="xs" onClick={onExit}>
-                Close Lab
-              </Button>
-            ) : undefined
+            <div className="flex items-center gap-2 flex-wrap">
+              <StatusBadge data-testid="drill-lifetime-stats" tone="neutral" size="xs" className="font-mono">
+                Lifetime: {lifetimeStats.totalCorrect}/{lifetimeStats.totalAnswered} · Best Streak {lifetimeStats.bestStreak}
+              </StatusBadge>
+              {onExit && (
+                <Button variant="secondary" size="xs" onClick={onExit}>
+                  Close Lab
+                </Button>
+              )}
+            </div>
           }
         />
 
@@ -529,15 +546,41 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
                   <Sparkles className="w-4 h-4 text-[var(--tone-indigo-fg)]" />
                   <span>Answer: {currentItem.answerDisplay}</span>
                 </span>
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="xs"
-                  onClick={handleNext}
-                  rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
-                >
-                  {currentIdx < items.length - 1 ? 'Next Drill' : 'Finish'}
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    data-testid="drill-add-srs-btn"
+                    variant={srsAddedIds.has(currentItem.id) ? 'tint-emerald' : 'secondary'}
+                    size="xs"
+                    disabled={srsAddedIds.has(currentItem.id)}
+                    onClick={async () => {
+                      const ok = await addDrillItemToSrs({
+                        idSuffix: `conj_${currentItem.id}`,
+                        lessonId: `${currentItem.level.toLowerCase()}.drill`,
+                        itemType: 'grammar',
+                        prompt: `${currentItem.baseForm} (${currentItem.targetLabel})`,
+                        reading: currentItem.answerKana,
+                        meaning: currentItem.answerDisplay,
+                        meaningMyanmar: currentItem.meaningMy,
+                        exampleSentence: currentItem.exampleSentence,
+                      });
+                      if (ok) {
+                        setSrsAddedIds((prev) => new Set(prev).add(currentItem.id));
+                      }
+                    }}
+                  >
+                    {srsAddedIds.has(currentItem.id) ? 'Added to SRS' : '+ Add to SRS'}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="xs"
+                    onClick={handleNext}
+                    rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
+                  >
+                    {currentIdx < items.length - 1 ? 'Next Drill' : 'Finish'}
+                  </Button>
+                </div>
               </div>
               <p className="text-xs text-foreground font-japanese">
                 例文: {currentItem.exampleSentence}

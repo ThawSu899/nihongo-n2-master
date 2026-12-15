@@ -7,6 +7,11 @@ import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusBadge } from './ui/StatusBadge';
+import {
+  loadDrillStats,
+  recordDrillAttempt,
+  DrillLifetimeStats,
+} from '../../services/drill-stats';
 
 export interface PitchPairWord {
   kanji: string;
@@ -228,6 +233,9 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
   const [quizTargetWord, setQuizTargetWord] = useState<PitchPairWord | null>(null);
   const [quizSelectedWord, setQuizSelectedWord] = useState<PitchPairWord | null>(null);
   const [quizScore, setQuizScore] = useState<{ correct: number; total: number }>({ correct: 0, total: 0 });
+  const [lifetimeStats, setLifetimeStats] = useState<DrillLifetimeStats>(() =>
+    loadDrillStats('pitch')
+  );
   const [isPlayingSeq, setIsPlayingSeq] = useState<boolean>(false);
   const isMountedRef = React.useRef<boolean>(true);
   const seqDelayTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -344,6 +352,7 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
       correct: prev.correct + (isCorrect ? 1 : 0),
       total: prev.total + 1,
     }));
+    setLifetimeStats(recordDrillAttempt('pitch', isCorrect));
   };
 
   return (
@@ -364,7 +373,10 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <StatusBadge data-testid="pitch-lifetime-stats" tone="neutral" size="xs" className="font-mono">
+            Lifetime: {lifetimeStats.totalCorrect}/{lifetimeStats.totalAnswered} · Best {lifetimeStats.bestStreak}
+          </StatusBadge>
           <Button
             type="button"
             variant={quizMode ? 'tint-amber' : 'secondary'}

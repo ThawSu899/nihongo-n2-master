@@ -24,6 +24,12 @@ import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import {
+  loadDrillStats,
+  recordDrillAttempt,
+  DrillLifetimeStats,
+} from '../../services/drill-stats';
+import { addDrillItemToSrs } from '../../services/drill-srs-miner';
 
 interface StarScrambleTrainerProps {
   onExit?: () => void;
@@ -47,6 +53,10 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
   const [slots, setSlots] = useState<(number | null)[]>([null, null, null, null]);
   const [evaluation, setEvaluation] = useState<ScrambleEvaluation | null>(null);
   const [historyScores, setHistoryScores] = useState<number[]>([]);
+  const [lifetimeStats, setLifetimeStats] = useState<DrillLifetimeStats>(() =>
+    loadDrillStats('star_scramble')
+  );
+  const [srsAddedIds, setSrsAddedIds] = useState<Set<string>>(() => new Set());
   const [, setShowExplanation] = useState(false);
 
   // Load example sentences from curriculum packs and generate interactive Star puzzles
@@ -180,6 +190,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
     const res = StarScrambleEngine.evaluate(currentPuzzle, slots);
     setEvaluation(res);
     setHistoryScores((prev) => [...prev, res.score]);
+    setLifetimeStats(recordDrillAttempt('star_scramble', res.isStarCorrect));
 
     // Save study event
     try {
@@ -332,6 +343,9 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
           <span className="text-foreground">
             မေးခွန်း {currentIndex + 1} / {activePuzzlePool.length}
           </span>
+          <StatusBadge data-testid="star-lifetime-stats" tone="neutral" size="xs" className="font-mono">
+            Lifetime: {lifetimeStats.totalCorrect}/{lifetimeStats.totalAnswered} · Best {lifetimeStats.bestStreak}
+          </StatusBadge>
           <StatusBadge tone="indigo" size="xs" className="font-mono">
             JLPT {currentPuzzle.level}
           </StatusBadge>
@@ -643,18 +657,44 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
               </div>
             </div>
 
-            <Button
-              type="button"
-              variant={evaluation.isStarCorrect ? 'primary' : 'urgent'}
-              size="md"
-              onClick={handleNextPuzzle}
-              rightIcon={<ChevronRight className="w-4 h-4" />}
-              className="shrink-0 w-full sm:w-auto"
-            >
-              {currentIndex < STAR_SCRAMBLE_CATALOG.length - 1
-                ? 'နောက်မေးခွန်းသို့ (Next)'
-                : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                data-testid="star-add-srs-btn"
+                variant={srsAddedIds.has(currentPuzzle.id) ? 'tint-emerald' : 'secondary'}
+                size="sm"
+                disabled={srsAddedIds.has(currentPuzzle.id)}
+                onClick={async () => {
+                  const ok = await addDrillItemToSrs({
+                    idSuffix: `star_${currentPuzzle.id}`,
+                    lessonId: `${currentPuzzle.level.toLowerCase()}.star`,
+                    itemType: 'grammar',
+                    prompt: currentPuzzle.fullSentenceJa,
+                    reading: currentPuzzle.fullSentenceJa,
+                    meaning: currentPuzzle.fullSentenceEn || currentPuzzle.fullSentenceJa,
+                    meaningMyanmar: currentPuzzle.fullSentenceMy,
+                    exampleSentence: currentPuzzle.fullSentenceJa,
+                  });
+                  if (ok) {
+                    setSrsAddedIds((prev) => new Set(prev).add(currentPuzzle.id));
+                  }
+                }}
+              >
+                {srsAddedIds.has(currentPuzzle.id) ? 'Added to SRS' : '+ Add to SRS'}
+              </Button>
+              <Button
+                type="button"
+                variant={evaluation.isStarCorrect ? 'primary' : 'urgent'}
+                size="md"
+                onClick={handleNextPuzzle}
+                rightIcon={<ChevronRight className="w-4 h-4" />}
+                className="shrink-0 w-full sm:w-auto"
+              >
+                {currentIndex < STAR_SCRAMBLE_CATALOG.length - 1
+                  ? 'နောက်မေးခွန်းသို့ (Next)'
+                  : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
+              </Button>
+            </div>
           </motion.div>
         )}
       </PaperCard>
