@@ -140,6 +140,20 @@ export function buildMockListeningQuestions(level: JLPTLevel): MockExamQuestionW
   }));
 }
 
+/**
+ * Detects whether the current browser runtime exposes at least one Japanese TTS voice.
+ */
+export function checkJapaneseVoiceAvailable(): boolean {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+  try {
+    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    if (voices.length === 0) return true; // Voices may load lazily in WebViews; treat unknown list optimistically until loaded
+    return voices.some((v) => v.lang?.toLowerCase().startsWith('ja'));
+  } catch {
+    return false;
+  }
+}
+
 interface MockExamScreenProps {
   initialLevel?: JLPTLevel;
   onExit: () => void;
@@ -163,6 +177,8 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const [questions, setQuestions] = useState<MockExamQuestionWithAudio[]>([]);
   const [includeListening, setIncludeListening] = useState<boolean>(true);
   const [listeningPlayCount, setListeningPlayCount] = useState<Record<string, number>>({});
+  const [showTranscriptIds, setShowTranscriptIds] = useState<Record<string, boolean>>({});
+  const [hasJapaneseVoice, setHasJapaneseVoice] = useState<boolean>(() => checkJapaneseVoiceAvailable());
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, UserExamAnswer>>({});
 
@@ -846,32 +862,67 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
             {(currentQ as MockExamQuestionWithAudio).audioScript && (
               <div
                 data-testid="mock-exam-listening-card"
-                className="p-4 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] space-y-2.5"
               >
-                <div className="space-y-0.5">
-                  <span className="text-xs font-bold text-[var(--tone-indigo-fg)] flex items-center gap-1.5">
-                    <Volume2 className="w-4 h-4" />
-                    <span>聴解音声 (Listening Audio Prompt)</span>
-                  </span>
-                  <span className="text-[11px] text-muted-foreground font-mono block">
-                    Played {listeningPlayCount[currentQ.id] || 0} time(s)
-                  </span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <span className="text-xs font-bold text-[var(--tone-indigo-fg)] flex items-center gap-1.5">
+                      <Volume2 className="w-4 h-4" />
+                      <span>聴解音声 (Listening Audio Prompt)</span>
+                    </span>
+                    <span className="text-[11px] text-muted-foreground font-mono block">
+                      Played {listeningPlayCount[currentQ.id] || 0} time(s)
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Button
+                      data-testid="mock-exam-transcript-toggle"
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() =>
+                        setShowTranscriptIds((prev) => ({
+                          ...prev,
+                          [currentQ.id]: !prev[currentQ.id],
+                        }))
+                      }
+                    >
+                      {showTranscriptIds[currentQ.id] ? 'Hide Script' : 'Transcript Fallback'}
+                    </Button>
+                    <Button
+                      data-testid="mock-exam-audio-btn"
+                      type="button"
+                      variant="primary"
+                      size="sm"
+                      onClick={() => {
+                        setHasJapaneseVoice(checkJapaneseVoiceAvailable());
+                        handlePlayListeningPrompt(
+                          currentQ.id,
+                          (currentQ as MockExamQuestionWithAudio).audioScript!
+                        );
+                      }}
+                      leftIcon={<Volume2 className="w-4 h-4" />}
+                    >
+                      Play Listening Audio
+                    </Button>
+                  </div>
                 </div>
-                <Button
-                  data-testid="mock-exam-audio-btn"
-                  type="button"
-                  variant="primary"
-                  size="sm"
-                  onClick={() =>
-                    handlePlayListeningPrompt(
-                      currentQ.id,
-                      (currentQ as MockExamQuestionWithAudio).audioScript!
-                    )
-                  }
-                  leftIcon={<Volume2 className="w-4 h-4" />}
-                >
-                  Play Listening Audio
-                </Button>
+                {!hasJapaneseVoice && (
+                  <p
+                    data-testid="mock-exam-voice-warning"
+                    className="text-[11px] text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5"
+                  >
+                    Japanese TTS voice မတွေ့သဖြင့် အသံမထွက်ပါက Transcript Fallback ကို ဖွင့်ကြည့်နိုင်ပါသည်။
+                  </p>
+                )}
+                {showTranscriptIds[currentQ.id] && (
+                  <div
+                    data-testid="mock-exam-transcript-body"
+                    className="p-3 rounded-xl bg-card/80 border border-border text-xs font-japanese text-foreground leading-relaxed"
+                  >
+                    {(currentQ as MockExamQuestionWithAudio).audioScript}
+                  </div>
+                )}
               </div>
             )}
 

@@ -33,6 +33,33 @@ async function waitForServer(url, timeoutMs = 15000) {
   throw new Error(`Timed out waiting for preview server at ${url}`);
 }
 
+async function assertMobileViewportAndAccessibility(page, label) {
+  const report = await page.evaluate(() => {
+    const overflowPx = document.documentElement.scrollWidth - window.innerWidth;
+    const buttons = Array.from(document.querySelectorAll('button'));
+    let unlabeledButtons = 0;
+    for (const btn of buttons) {
+      const rect = btn.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      const text = (btn.innerText || '').trim();
+      const aria = (btn.getAttribute('aria-label') || '').trim();
+      const title = (btn.getAttribute('title') || '').trim();
+      if (!text && !aria && !title) {
+        unlabeledButtons += 1;
+      }
+    }
+    return { overflowPx, unlabeledButtons, buttonCount: buttons.length };
+  });
+  if (report.overflowPx > 2) {
+    throw new Error(`[Mobile 375px] Horizontal overflow on ${label}: ${report.overflowPx}px`);
+  }
+  if (report.unlabeledButtons > 0) {
+    throw new Error(
+      `[A11y] Found ${report.unlabeledButtons} unlabeled visible button(s) on ${label}`
+    );
+  }
+}
+
 async function runSmoke() {
   const executablePath = findLocalBrowserExecutable();
   if (!executablePath) {
@@ -65,12 +92,15 @@ async function runSmoke() {
       pageErrors.push(err.message || String(err));
     });
 
-    // 1. Initial Boot & Home Dashboard
+    // 1. Initial Boot & Home Dashboard + Weak-Spot Quick Fix navigation
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
     await page.waitForSelector('text=START STUDY', { timeout: 15000 });
     await page.waitForSelector('[data-testid="home-weakspot-quickfix-btn"]', { timeout: 10000 });
+    await page.click('[data-testid="home-weakspot-quickfix-btn"]');
+    await page.waitForFunction(() => window.location.hash === '#/tests', { timeout: 10000 });
+    await page.waitForSelector('text=Radar Analytics', { timeout: 15000 });
 
-    // 2. Navigate to Settings -> switch to Cloud & Sync tab -> reload -> stays on Settings & Cloud & Sync
+    // 2. Navigate to Settings -> Cloud & Sync tab -> reload -> stays on Settings & Cloud & Sync
     await page.click('button:has-text("Settings")');
     await page.waitForSelector('[data-testid="settings-tabs"]', { timeout: 10000 });
     await page.click('[data-testid="settings-tabs"] button:has-text("Cloud & Sync")');
@@ -84,15 +114,30 @@ async function runSmoke() {
       throw new Error(`Expected URL hash #/settings after reload, got: ${page.url()}`);
     }
 
-    // 3. Navigate to AI Tutor -> reload -> stays on AI Tutor
+    // 3. AI Tutor -> reload -> switch to FreeModel -> run Endpoint diagnostic check
     await page.goto(`${BASE_URL}/#/ai-tutor`, { waitUntil: 'networkidle' });
     await page.waitForSelector('text=AI Japanese Tutor', { timeout: 15000 });
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('text=AI Japanese Tutor', { timeout: 15000 });
+    await page.click('button:has-text("FreeModel")');
+    const isPanelVisible = await page
+      .locator('[data-testid="aitutor-freemodel-panel"]')
+      .isVisible()
+      .catch(() => false);
+    if (!isPanelVisible) {
+      await page.click('button[title="Show API Key Panel"]');
+    }
+    await page.waitForSelector('[data-testid="ai-tutor-test-endpoint-btn"]', { timeout: 10000 });
+    await page.click('[data-testid="ai-tutor-test-endpoint-btn"]');
+    await page.waitForSelector('[data-testid="ai-tutor-endpoint-status"]', { timeout: 10000 });
 
-    // 4. Navigate to Mock Exam -> check Listening toggle -> reload -> stays on Mock Exam
+    // 4. Mock Exam -> check & toggle Listening option -> reload -> stays on Mock Exam
     await page.goto(`${BASE_URL}/#/mock-exam`, { waitUntil: 'networkidle' });
     await page.waitForSelector('[data-testid="mock-exam-listening-toggle"]', { timeout: 15000 });
+    await page.click('[data-testid="mock-exam-listening-toggle"]');
+    await page.waitForSelector('[data-testid="mock-exam-listening-toggle"]:has-text("OFF")', {
+      timeout: 5000,
+    });
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('[data-testid="mock-exam-listening-toggle"]', { timeout: 15000 });
 
@@ -102,12 +147,24 @@ async function runSmoke() {
     await page.click('[data-testid="action-notes-hub"]');
     await page.waitForSelector('[data-testid="notes-hub-export-md-btn"]', { timeout: 10000 });
     await page.waitForSelector('[data-testid="notes-hub-print-btn"]', { timeout: 5000 });
+    await page.keyboard.press('Escape');
+
+    // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks
+    await page.setViewportSize({ width: 375, height: 812 });
+    const mobileRoutes = ['#/home', '#/curriculum', '#/srs', '#/ai-tutor', '#/settings'];
+    for (const hash of mobileRoutes) {
+      await page.goto(`${BASE_URL}/${hash}`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(250);
+      await assertMobileViewportAndAccessibility(page, hash);
+    }
 
     if (pageErrors.length > 0) {
       throw new Error(`Uncaught browser pageerror(s): ${pageErrors.join(' | ')}`);
     }
 
-    console.log('PLAYWRIGHT_SMOKE_PASS: All 5 browser E2E checks passed cleanly with 0 page errors.');
+    console.log(
+      'PLAYWRIGHT_SMOKE_PASS: Desktop E2E + AI diagnostic + Mock Exam + Mobile 375px a11y checks passed with 0 page errors.'
+    );
   } finally {
     if (browser) {
       await browser.close().catch(() => {});

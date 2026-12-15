@@ -10,10 +10,8 @@ import {
   HelpCircle,
   BookOpen,
   Languages,
-  PenTool,
   WifiOff,
   AlertCircle,
-  GraduationCap,
   FileText,
   Plus,
   Search,
@@ -24,7 +22,6 @@ import {
   MessageSquare,
   X,
   RotateCcw,
-  TrendingUp,
   KeyRound,
   Eye,
   EyeOff,
@@ -54,8 +51,27 @@ import {
   streamAITutor,
   buildCompactLessonContext,
   fetchFreeModelModels,
+  testCustomEndpointConnection,
+  CustomEndpointDiagnostic,
   FREEMODEL_ENDPOINT,
 } from '../../services/ai-tutor-client';
+import { safeReadStorage, safeWriteStorage } from '../../services/storage';
+import {
+  AI_TUTOR_CHATLIST_STORAGE_KEY,
+  AI_TUTOR_KEYPANEL_STORAGE_KEY,
+  AI_TUTOR_ACTIVE_SESSION_STORAGE_KEY,
+  AI_TUTOR_FREEMODEL_STORAGE_KEY,
+  loadStoredFreeModelConfig,
+  saveStoredFreeModelConfig,
+  MODE_DEFINITIONS,
+} from '../components/ai-tutor/ai-tutor-config';
+
+export {
+  AI_TUTOR_CHATLIST_STORAGE_KEY,
+  AI_TUTOR_KEYPANEL_STORAGE_KEY,
+  AI_TUTOR_ACTIVE_SESSION_STORAGE_KEY,
+  AI_TUTOR_FREEMODEL_STORAGE_KEY,
+};
 import { diagnoseLearnerFromDB } from '../../domain/ai-learning/weakness-diagnosis';
 import {
   buildLearnerDiagnosticDigest,
@@ -72,36 +88,6 @@ import type { KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 const KanjiDrawer = lazy(() =>
   import('../components/KanjiDrawer').then((m) => ({ default: m.KanjiDrawer }))
 );
-
-export const AI_TUTOR_CHATLIST_STORAGE_KEY = 'nihongo_aitutor_chatlist_open_v1';
-export const AI_TUTOR_KEYPANEL_STORAGE_KEY = 'nihongo_aitutor_keypanel_collapsed_v1';
-export const AI_TUTOR_ACTIVE_SESSION_STORAGE_KEY = 'nihongo_aitutor_active_session_v1';
-
-export const AI_TUTOR_FREEMODEL_STORAGE_KEY = 'nihongo_ai_tutor_freemodel_v1';
-
-interface StoredFreeModelConfig {
-  provider: AITutorProvider;
-  apiKey: string;
-  modelId: string;
-}
-
-function loadStoredFreeModelConfig(): StoredFreeModelConfig {
-  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
-    return { provider: 'gemini', apiKey: '', modelId: '' };
-  }
-  try {
-    const raw = window.localStorage.getItem(AI_TUTOR_FREEMODEL_STORAGE_KEY);
-    if (!raw) return { provider: 'gemini', apiKey: '', modelId: '' };
-    const parsed = JSON.parse(raw);
-    return {
-      provider: parsed?.provider === 'freemodel' ? 'freemodel' : 'gemini',
-      apiKey: typeof parsed?.apiKey === 'string' ? parsed.apiKey : '',
-      modelId: typeof parsed?.modelId === 'string' ? parsed.modelId : '',
-    };
-  } catch {
-    return { provider: 'gemini', apiKey: '', modelId: '' };
-  }
-}
 
 export interface ChatMessage {
   id: string;
@@ -122,64 +108,6 @@ interface AITutorScreenProps {
   isViewActive?: boolean;
 }
 
-const MODE_DEFINITIONS: Array<{
-  id: TutorMode;
-  nameEn: string;
-  nameMy: string;
-  icon: React.ComponentType<{ className?: string }>;
-  description: string;
-}> = [
-  {
-    id: 'ask',
-    nameEn: 'Ask AI',
-    nameMy: 'အထွေထွေ မေးမြန်းမည်',
-    icon: HelpCircle,
-    description: 'Ask any Japanese language or JLPT preparation question.',
-  },
-  {
-    id: 'grammar',
-    nameEn: 'Grammar Tutor',
-    nameMy: 'သဒ္ဒါလမ်းညွှန်',
-    icon: BookOpen,
-    description: 'Deep dive into grammar meaning, formation, nuance, and comparisons.',
-  },
-  {
-    id: 'vocabulary',
-    nameEn: 'Vocabulary Tutor',
-    nameMy: 'ဝေါဟာရလမ်းညွှန်',
-    icon: Languages,
-    description: 'Explore word meanings, readings, collocations, and example sentences.',
-  },
-  {
-    id: 'kanji',
-    nameEn: 'Kanji Tutor',
-    nameMy: 'ခန်းဂျီးလမ်းညွှန်',
-    icon: FileText,
-    description: 'Study Onyomi, Kunyomi, stroke orders, radicals, and compound words.',
-  },
-  {
-    id: 'quiz',
-    nameEn: 'Interactive Quiz',
-    nameMy: 'ဉာဏ်စမ်းစစ်ဆေးမှု',
-    icon: GraduationCap,
-    description: 'Step-by-step interactive questions with hints and detailed feedback.',
-  },
-  {
-    id: 'correction',
-    nameEn: 'Sentence Correction',
-    nameMy: 'စာကြောင်း ပြင်ဆင်မည်',
-    icon: PenTool,
-    description: 'Submit Japanese sentences for grammatical and naturalness review.',
-  },
-  {
-    id: 'learning',
-    nameEn: 'My Learning Advisor',
-    nameMy: 'ကိုယ်ပိုင် လမ်းညွှန် (AI 分析)',
-    icon: TrendingUp,
-    description: 'Personalized AI tutor analyzing your real weaknesses, mistakes, and study plan.',
-  },
-];
-
 export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   profile,
   initialLessonId,
@@ -198,24 +126,14 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
   const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
 
-  // Sidebar & key-panel state (default closed for clean Focus Mode, persisted in localStorage)
-  const [localIsSidebarOpen, setLocalIsSidebarOpen] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return false;
-    try {
-      return window.localStorage.getItem(AI_TUTOR_CHATLIST_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  // Sidebar & key-panel state (default closed for clean Focus Mode, persisted safely)
+  const [localIsSidebarOpen, setLocalIsSidebarOpen] = useState<boolean>(
+    () => safeReadStorage(AI_TUTOR_CHATLIST_STORAGE_KEY) === 'true'
+  );
   const [localIsKeyPanelCollapsed, setLocalIsKeyPanelCollapsed] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return true;
-    try {
-      const saved = window.localStorage.getItem(AI_TUTOR_KEYPANEL_STORAGE_KEY);
-      if (saved === 'true' || saved === 'false') return saved === 'true';
-      return !(initialFreeModel.provider === 'freemodel' && !initialFreeModel.apiKey.trim());
-    } catch {
-      return true;
-    }
+    const saved = safeReadStorage(AI_TUTOR_KEYPANEL_STORAGE_KEY);
+    if (saved === 'true' || saved === 'false') return saved === 'true';
+    return !(initialFreeModel.provider === 'freemodel' && !initialFreeModel.apiKey.trim());
   });
   const [localSessions, setLocalSessions] = useState<AIChatSession[]>([]);
   const [localActiveSessionId, setLocalActiveSessionId] = useState<string>('');
@@ -238,13 +156,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       const setter = appSession ? appSession.setIsSidebarOpen : setLocalIsSidebarOpen;
       setter((prev) => {
         const val = typeof next === 'function' ? next(prev) : next;
-        if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
-          try {
-            window.localStorage.setItem(AI_TUTOR_CHATLIST_STORAGE_KEY, String(val));
-          } catch {
-            // Ignore quota issues
-          }
-        }
+        safeWriteStorage(AI_TUTOR_CHATLIST_STORAGE_KEY, String(val));
         return val;
       });
     },
@@ -259,13 +171,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       const setter = appSession ? appSession.setIsKeyPanelCollapsed : setLocalIsKeyPanelCollapsed;
       setter((prev) => {
         const val = typeof next === 'function' ? next(prev) : next;
-        if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
-          try {
-            window.localStorage.setItem(AI_TUTOR_KEYPANEL_STORAGE_KEY, String(val));
-          } catch {
-            // Ignore quota issues
-          }
-        }
+        safeWriteStorage(AI_TUTOR_KEYPANEL_STORAGE_KEY, String(val));
         return val;
       });
     },
@@ -293,23 +199,31 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     ? appSession.setAvailableFreeModels
     : setLocalAvailableFreeModels;
   const [isLoadingFreeModels, setIsLoadingFreeModels] = useState<boolean>(false);
+  const [isTestingEndpoint, setIsTestingEndpoint] = useState<boolean>(false);
+  const [endpointDiagnostic, setEndpointDiagnostic] = useState<CustomEndpointDiagnostic | null>(null);
   const [freeModelListError, setFreeModelListError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return;
-    try {
-      window.localStorage.setItem(
-        AI_TUTOR_FREEMODEL_STORAGE_KEY,
-        JSON.stringify({
-          provider,
-          apiKey: freeModelApiKey,
-          modelId: freeModelId,
-        })
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
+    saveStoredFreeModelConfig({
+      provider,
+      apiKey: freeModelApiKey,
+      modelId: freeModelId,
+    });
   }, [provider, freeModelApiKey, freeModelId]);
+
+  const handleTestFreeModelEndpoint = async () => {
+    setFreeModelListError(null);
+    setIsTestingEndpoint(true);
+    try {
+      const diag = await testCustomEndpointConnection(freeModelApiKey, FREEMODEL_ENDPOINT);
+      setEndpointDiagnostic(diag);
+      if (diag.status !== 'ok') {
+        setFreeModelListError(diag.message);
+      }
+    } finally {
+      setIsTestingEndpoint(false);
+    }
+  };
 
   const handleLoadFreeModelModels = async () => {
     setFreeModelListError(null);
@@ -1667,8 +1581,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               )}
             </div>
 
-            {/* Fetch Available Models */}
-            <div className="md:col-span-2 flex items-center justify-end">
+            {/* Fetch Available Models & Diagnostics */}
+            <div className="md:col-span-2 flex items-center justify-end gap-1.5">
+              <Button
+                data-testid="ai-tutor-test-endpoint-btn"
+                type="button"
+                variant="secondary"
+                size="xs"
+                onClick={handleTestFreeModelEndpoint}
+                disabled={isTestingEndpoint || isOffline}
+              >
+                {isTestingEndpoint ? 'Testing...' : 'Test'}
+              </Button>
               <Button
                 data-testid="freemodel-load-models-btn"
                 type="button"
@@ -1685,6 +1609,19 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               </Button>
             </div>
           </div>
+
+          {endpointDiagnostic && (
+            <div
+              data-testid="ai-tutor-endpoint-status"
+              className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border ${
+                endpointDiagnostic.status === 'ok'
+                  ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                  : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+              }`}
+            >
+              [{endpointDiagnostic.status}] {endpointDiagnostic.message} ({endpointDiagnostic.latencyMs}ms)
+            </div>
+          )}
 
           {availableFreeModels.length > 0 && (
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -1804,6 +1741,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleSaveRename(session.id)}
+                                aria-label="Save session title"
+                                title="Save"
                                 className="p-1 hover:text-emerald-600"
                               >
                                 <Check className="w-3 h-3" />
@@ -1811,6 +1750,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setEditingSessionId(null)}
+                                aria-label="Cancel rename"
+                                title="Cancel"
                                 className="p-1 hover:text-muted-foreground"
                               >
                                 <X className="w-3 h-3" />
@@ -2281,6 +2222,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                   size="md"
                   disabled={!input.trim() || isLoading || isStreaming || isOffline}
                   leftIcon={<Send className="w-4 h-4" />}
+                  aria-label="Send message"
                   className="shrink-0 h-[46px]"
                 >
                   <span className="hidden sm:inline">Send</span>

@@ -1,6 +1,8 @@
+import { APP_STORAGE_KEYS, safeReadStorage, safeWriteStorage } from './storage';
+
 export type ThemeMode = 'light' | 'dark';
 
-export const THEME_STORAGE_KEY = 'nihongo-theme';
+export const THEME_STORAGE_KEY = APP_STORAGE_KEYS.THEME;
 
 /**
  * Retrieves the persisted theme from localStorage.
@@ -8,13 +10,9 @@ export const THEME_STORAGE_KEY = 'nihongo-theme';
  */
 export function getStoredTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light') {
-      return saved;
-    }
-  } catch {
-    // Fallback if localStorage is unavailable
+  const saved = safeReadStorage(THEME_STORAGE_KEY);
+  if (saved === 'dark' || saved === 'light') {
+    return saved;
   }
   return 'light';
 }
@@ -28,7 +26,7 @@ export function applyTheme(theme: ThemeMode): void {
   try {
     const isDark = theme === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    safeWriteStorage(THEME_STORAGE_KEY, theme);
 
     // Synchronize browser theme-color meta tag
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');

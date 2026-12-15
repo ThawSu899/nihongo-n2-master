@@ -47,8 +47,15 @@ export default defineConfig(() => {
         manifest: false,
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg', 'manifest.webmanifest'],
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,mp3,wav,ogg,m4a}'],
-          maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15 MiB to cache all bundles and lesson packs
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: [
+            '**/content/**',
+            '**/assets/kanji-catalog-*.js',
+            '**/assets/kanji-gap-catalog-*.js',
+            '**/assets/shard-*.js',
+            '**/assets/n[2345].l*.js',
+          ],
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB cap; large packs & kanji shards cache at runtime
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: false,
@@ -160,7 +167,7 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
+          enabled: false,
           type: 'module',
         },
       }),
@@ -180,6 +187,7 @@ export default defineConfig(() => {
               if (id.includes('dexie') || id.includes('ts-fsrs')) return 'vendor-data';
               if (id.includes('react')) return 'vendor-react';
             }
+            if (id.includes('kanji-gap-catalog')) return 'kanji-gap-catalog';
           },
         },
       },

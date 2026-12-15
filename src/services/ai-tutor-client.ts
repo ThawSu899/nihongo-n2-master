@@ -422,6 +422,74 @@ export async function fetchFreeModelModels(
   return Array.isArray(data.models) ? data.models : [];
 }
 
+export interface CustomEndpointDiagnostic {
+  status: 'ok' | 'missing_key' | 'auth_error' | 'rate_limited' | 'cors_or_network' | 'http_error';
+  message: string;
+  latencyMs: number;
+  modelCount?: number;
+}
+
+/**
+ * Probes a user-configured OpenAI-compatible AI endpoint and classifies
+ * common failures (missing key, HTTP 401/403, 429 rate limit, CORS/network block).
+ */
+export async function testCustomEndpointConnection(
+  apiKey: string,
+  endpoint: string = FREEMODEL_ENDPOINT,
+  signal?: AbortSignal
+): Promise<CustomEndpointDiagnostic> {
+  const startedAt = Date.now();
+  const trimmedKey = apiKey.trim();
+  if (!trimmedKey) {
+    return {
+      status: 'missing_key',
+      message: 'API Key မရှိသေးပါ (Enter your API key first).',
+      latencyMs: 0,
+    };
+  }
+
+  try {
+    const models = await fetchFreeModelModels(trimmedKey, endpoint, signal);
+    return {
+      status: 'ok',
+      message: `Connected (${models.length} model${models.length === 1 ? '' : 's'} ready)`,
+      latencyMs: Date.now() - startedAt,
+      modelCount: models.length,
+    };
+  } catch (err: unknown) {
+    const latencyMs = Date.now() - startedAt;
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    const lower = rawMsg.toLowerCase();
+
+    if (lower.includes('401') || lower.includes('403') || lower.includes('unauthorized') || lower.includes('invalid api key')) {
+      return {
+        status: 'auth_error',
+        message: 'API Key မမှန်ကန်ပါ (401/403 Authentication failed).',
+        latencyMs,
+      };
+    }
+    if (lower.includes('429') || lower.includes('rate limit') || lower.includes('quota')) {
+      return {
+        status: 'rate_limited',
+        message: 'Rate limit ကျော်နေပါသည် (429 Too many requests).',
+        latencyMs,
+      };
+    }
+    if (lower.includes('failed to fetch') || lower.includes('networkerror') || lower.includes('cors')) {
+      return {
+        status: 'cors_or_network',
+        message: 'Network သို့မဟုတ် CORS ပိတ်ဆို့နေပါသည် (Check endpoint/CORS or use /api/ai-tutor proxy).',
+        latencyMs,
+      };
+    }
+    return {
+      status: 'http_error',
+      message: rawMsg || 'Endpoint connection failed.',
+      latencyMs,
+    };
+  }
+}
+
 /**
  * Transforms an in-memory LessonPack into a lightweight, compact context object
  * for the AI Tutor prompt. This extracts key pedagogical points while strictly bounding token usage.

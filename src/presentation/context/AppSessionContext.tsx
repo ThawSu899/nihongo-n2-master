@@ -16,6 +16,13 @@ import {
   ExplanationLanguage,
 } from '../../../server/gemini-tutor-service';
 import { streamAITutor } from '../../services/ai-tutor-client';
+import {
+  APP_STORAGE_KEYS,
+  safeReadJson,
+  safeReadSession,
+  safeReadStorage,
+  safeWriteSession,
+} from '../../services/storage';
 
 export interface SessionChatMessage {
   id: string;
@@ -121,12 +128,9 @@ interface AppSessionContextValue {
 const SESSION_FILTERS_KEY = 'nihongo_app_session_filters_v1';
 
 function readStoredFilters<T>(key: string, fallback: T): T {
-  if (typeof window === 'undefined' || typeof window.sessionStorage === 'undefined') {
-    return fallback;
-  }
+  const raw = safeReadSession(`${SESSION_FILTERS_KEY}_${key}`);
+  if (!raw) return fallback;
   try {
-    const raw = window.sessionStorage.getItem(`${SESSION_FILTERS_KEY}_${key}`);
-    if (!raw) return fallback;
     return { ...fallback, ...JSON.parse(raw) };
   } catch {
     return fallback;
@@ -134,13 +138,10 @@ function readStoredFilters<T>(key: string, fallback: T): T {
 }
 
 function writeStoredFilters<T>(key: string, val: T): void {
-  if (typeof window === 'undefined' || typeof window.sessionStorage === 'undefined') {
-    return;
-  }
   try {
-    window.sessionStorage.setItem(`${SESSION_FILTERS_KEY}_${key}`, JSON.stringify(val));
+    safeWriteSession(`${SESSION_FILTERS_KEY}_${key}`, JSON.stringify(val));
   } catch {
-    // Ignore sessionStorage quota issues
+    // Ignore serialization errors
   }
 }
 
@@ -158,30 +159,20 @@ export const AppSessionProvider: React.FC<{ children: ReactNode }> = ({ children
   const [selectedLessonId, setSelectedLessonId] = useState<string>('n5.l01');
   const [language, setTutorLanguage] = useState<ExplanationLanguage>('my');
   const [attachContext, setAttachContext] = useState<boolean>(true);
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return false;
-    try {
-      return window.localStorage.getItem('nihongo_aitutor_chatlist_open_v1') === 'true';
-    } catch {
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(
+    () => safeReadStorage(APP_STORAGE_KEYS.AI_TUTOR_CHATLIST) === 'true'
+  );
+  const [isKeyPanelCollapsed, setIsKeyPanelCollapsed] = useState<boolean>(() => {
+    const saved = safeReadStorage(APP_STORAGE_KEYS.AI_TUTOR_KEYPANEL);
+    if (saved === 'true' || saved === 'false') return saved === 'true';
+    const fmParsed = safeReadJson<{ provider?: string; apiKey?: string } | null>(
+      APP_STORAGE_KEYS.AI_TUTOR_FREEMODEL,
+      null
+    );
+    if (fmParsed?.provider === 'freemodel' && !String(fmParsed?.apiKey || '').trim()) {
       return false;
     }
-  });
-  const [isKeyPanelCollapsed, setIsKeyPanelCollapsed] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return true;
-    try {
-      const saved = window.localStorage.getItem('nihongo_aitutor_keypanel_collapsed_v1');
-      if (saved === 'true' || saved === 'false') return saved === 'true';
-      const fmRaw = window.localStorage.getItem('nihongo_ai_tutor_freemodel_v1');
-      if (fmRaw) {
-        const parsed = JSON.parse(fmRaw);
-        if (parsed?.provider === 'freemodel' && !String(parsed?.apiKey || '').trim()) {
-          return false;
-        }
-      }
-      return true;
-    } catch {
-      return true;
-    }
+    return true;
   });
   const [streamingSessionId, setStreamingSessionId] = useState<string | null>(null);
   const [loadingSessionId, setLoadingSessionId] = useState<string | null>(null);

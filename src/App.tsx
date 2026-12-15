@@ -5,7 +5,6 @@ import {
   MasteryRecord,
   DailyPlan,
   LessonPack,
-  CurriculumMapItem,
   SRSCard,
 } from './domain/models/types';
 import { ensureInitialProfile, db } from './data/db/dexie-db';
@@ -110,6 +109,22 @@ const NotesHubModal = lazy(() =>
   }))
 );
 
+import {
+  ACTIVE_VIEW_STORAGE_KEY,
+  VALID_APP_VIEWS,
+  parseViewFromLocationHash,
+  resolveInitialAppView,
+  persistActiveViewLocation,
+  getNextActiveLessonId,
+} from './presentation/utils/app-routing';
+
+export {
+  ACTIVE_VIEW_STORAGE_KEY,
+  VALID_APP_VIEWS,
+  parseViewFromLocationHash,
+  resolveInitialAppView,
+};
+
 const ViewLoadingFallback: React.FC = () => (
   <div
     data-testid="lazy-view-fallback"
@@ -119,93 +134,6 @@ const ViewLoadingFallback: React.FC = () => (
     <span className="text-xs font-mono tracking-wider">LOADING MODULE...</span>
   </div>
 );
-
-function getNextActiveLessonId(
-  curriculum: CurriculumMapItem[],
-  records: Record<string, MasteryRecord>,
-  preferredLessonId?: string
-): string {
-  if (preferredLessonId) {
-    const savedRecord = records[preferredLessonId];
-    // If the saved lesson is not yet mastered/retained, keep it as focus!
-    if (!savedRecord || (savedRecord.state !== 'mastered' && savedRecord.state !== 'retained')) {
-      return preferredLessonId;
-    }
-    // If it is mastered, advance to the next sequential published lesson
-    const savedIndex = curriculum.findIndex((item) => item.id === preferredLessonId);
-    if (savedIndex !== -1) {
-      for (let i = savedIndex + 1; i < curriculum.length; i++) {
-        if (curriculum[i].status === 'published') {
-          return curriculum[i].id;
-        }
-      }
-    }
-  }
-  // Otherwise, find the first unmastered published lesson
-  const firstUnmastered = curriculum.find(
-    (item) =>
-      item.status === 'published' &&
-      (!records[item.id] || (records[item.id].state !== 'mastered' && records[item.id].state !== 'retained'))
-  );
-  return firstUnmastered?.id || 'n5.l01';
-}
-
-export const ACTIVE_VIEW_STORAGE_KEY = 'nihongo_active_view_v1';
-
-export const VALID_APP_VIEWS = new Set<string>([
-  'home',
-  'curriculum',
-  'player',
-  'srs',
-  'ai-tutor',
-  'my-learning',
-  'level-bulk-study',
-  'mock-exam',
-  'tests',
-  'progress',
-  'settings',
-  'kana',
-  'shadowing',
-  'quarantine',
-]);
-
-export function parseViewFromLocationHash(hashStr: string): string | null {
-  if (!hashStr) return null;
-  const cleaned = hashStr.replace(/^#\/?/, '').split('?')[0].trim();
-  return VALID_APP_VIEWS.has(cleaned) ? cleaned : null;
-}
-
-export function resolveInitialAppView(): string {
-  if (typeof window === 'undefined') return 'home';
-  const fromHash = parseViewFromLocationHash(window.location.hash || '');
-  if (fromHash) return fromHash;
-  try {
-    if (typeof window.sessionStorage !== 'undefined') {
-      const saved = window.sessionStorage.getItem(ACTIVE_VIEW_STORAGE_KEY);
-      if (saved && VALID_APP_VIEWS.has(saved)) {
-        return saved;
-      }
-    }
-  } catch {
-    // Ignore storage access errors
-  }
-  return 'home';
-}
-
-function persistActiveViewLocation(view: string): void {
-  if (typeof window === 'undefined') return;
-  try {
-    if (typeof window.sessionStorage !== 'undefined') {
-      window.sessionStorage.setItem(ACTIVE_VIEW_STORAGE_KEY, view);
-    }
-  } catch {
-    // Ignore storage quota errors
-  }
-  const expectedHash = `#/${view}`;
-  if (window.location.hash !== expectedHash) {
-    window.location.hash = expectedHash;
-  }
-}
 
 function AppShell() {
   const appSession = useAppSessionOptional();

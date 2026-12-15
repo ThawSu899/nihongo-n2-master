@@ -20,8 +20,9 @@ repomix-output*.xml
 __pycache__/
 *.pyc
 
-# Scripts output baselines
+# Scripts output baselines & pipeline scratch
 scripts/out/
+tmp/
 
 .vercel
 .env*
