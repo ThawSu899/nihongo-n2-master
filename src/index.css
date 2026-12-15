@@ -463,3 +463,35 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
 
+/* ==========================================================================
+   Clean Study Sheet Print Layout (@media print)
+   ========================================================================== */
+@media print {
+  nav,
+  aside,
+  header,
+  .no-print,
+  [data-testid="pwa-install-banner"],
+  [data-testid="pwa-update-banner"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  main,
+  [role="dialog"] {
+    position: static !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+}
+

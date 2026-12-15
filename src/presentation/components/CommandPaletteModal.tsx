@@ -17,6 +17,7 @@ import {
   Database,
   SunMoon,
   Sparkles,
+  GitCompare,
 } from 'lucide-react';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
@@ -47,6 +48,7 @@ interface CommandPaletteModalProps {
   onNavigate?: (view: string) => void;
   onOpenNotesHub?: () => void;
   onOpenDiagnostics?: () => void;
+  onOpenGrammarContrast?: () => void;
   onToggleTheme?: () => void;
 }
 
@@ -58,6 +60,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onNavigate,
   onOpenNotesHub,
   onOpenDiagnostics,
+  onOpenGrammarContrast,
   onToggleTheme,
 }) => {
   const [query, setQuery] = useState('');
@@ -156,6 +159,18 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       });
     }
 
+    if (onOpenGrammarContrast) {
+      actions.push({
+        id: 'action-grammar-compare',
+        label: 'Compare Confusing Grammar Pairs',
+        subtitle: 'Side-by-side nuance lookup (〜ようにする vs 〜ようになる, 〜おかげで vs 〜せいで)',
+        badge: 'Grammar',
+        keywords: 'grammar contrast compare nuance pairs difference',
+        icon: GitCompare,
+        onExecute: () => onOpenGrammarContrast(),
+      });
+    }
+
     if (onToggleTheme) {
       actions.push({
         id: 'action-toggle-theme',
@@ -169,7 +184,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     }
 
     return actions;
-  }, [onNavigate, onOpenNotesHub, onOpenDiagnostics, onToggleTheme]);
+  }, [onNavigate, onOpenNotesHub, onOpenDiagnostics, onOpenGrammarContrast, onToggleTheme]);
 
   const matchingQuickActions = useMemo(() => {
     const q = query.trim().toLowerCase();

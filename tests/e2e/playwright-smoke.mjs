@@ -162,8 +162,24 @@ async function runSmoke() {
       timeout: 5000,
     });
     await page.goto(`${BASE_URL}/#/settings`, { waitUntil: 'networkidle' });
+    await page.click('[data-testid="settings-tabs"] button >> nth=0');
+    await page.waitForSelector('[data-testid="settings-test-notification-btn"]', { timeout: 10000 });
     await page.click('[data-testid="settings-tabs"] button:has-text("Cloud & Sync")');
     await page.waitForSelector('[data-testid="anki-dryrun-verify-btn"]', { timeout: 10000 });
+    await page.waitForSelector('[data-testid="offline-level-cache-panel"]', { timeout: 10000 });
+
+    // 5c. Progress CSV Export & Grammar Contrast Command Palette lookup
+    await page.goto(`${BASE_URL}/#/progress`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-testid="progress-export-csv-btn"]', { timeout: 10000 });
+    await page.keyboard.press('Control+k');
+    await page.waitForSelector('[data-testid="action-grammar-compare"]', { timeout: 10000 });
+    await page.click('[data-testid="action-grammar-compare"]');
+    await page.waitForSelector('[data-testid="grammar-contrast-modal"]', { timeout: 10000 });
+    await page.click('[role="dialog"] button:has-text("Close")');
+    await page.waitForSelector('[data-testid="grammar-contrast-modal"]', {
+      state: 'detached',
+      timeout: 5000,
+    });
 
     // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks
     await page.setViewportSize({ width: 375, height: 812 });

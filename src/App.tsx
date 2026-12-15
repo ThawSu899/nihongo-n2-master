@@ -113,6 +113,11 @@ const ShortcutsHelpModal = lazy(() =>
     default: m.ShortcutsHelpModal,
   }))
 );
+const GrammarContrastModal = lazy(() =>
+  import('./presentation/components/GrammarContrastModal').then((m) => ({
+    default: m.GrammarContrastModal,
+  }))
+);
 
 import {
   ACTIVE_VIEW_STORAGE_KEY,
@@ -185,6 +190,7 @@ function AppShell() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   const [isNotesHubOpen, setIsNotesHubOpen] = useState<boolean>(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState<boolean>(false);
+  const [isGrammarContrastOpen, setIsGrammarContrastOpen] = useState<boolean>(false);
   const [paletteSelectedKanji, setPaletteSelectedKanji] = useState<KanjiDetail | null>(null);
   const [isReferenceModalOpen, setIsReferenceModalOpen] = useState<boolean>(false);
   const [referenceWorkbenchTab, setReferenceWorkbenchTab] = useState<'counters' | 'expressions' | 'mistakes'>('counters');
@@ -319,6 +325,7 @@ function AppShell() {
         setIsCommandPaletteOpen(false);
         setIsDiagnosticsOpen(false);
         setIsReferenceModalOpen(false);
+        setIsGrammarContrastOpen(false);
         setPaletteSelectedKanji(null);
         return;
       }
@@ -1055,6 +1062,7 @@ function AppShell() {
             onNavigate={navigateToView}
             onOpenNotesHub={() => setIsNotesHubOpen(true)}
             onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
+            onOpenGrammarContrast={() => setIsGrammarContrastOpen(true)}
             onToggleTheme={() => {
               const nextTheme = getStoredTheme() === 'dark' ? 'light' : 'dark';
               applyTheme(nextTheme);
@@ -1105,6 +1113,16 @@ function AppShell() {
           <ShortcutsHelpModal
             isOpen={isShortcutsOpen}
             onClose={() => setIsShortcutsOpen(false)}
+          />
+        </Suspense>
+      )}
+
+      {/* Side-by-Side Grammar Contrast Comparison Modal */}
+      {isGrammarContrastOpen && (
+        <Suspense fallback={null}>
+          <GrammarContrastModal
+            isOpen={isGrammarContrastOpen}
+            onClose={() => setIsGrammarContrastOpen(false)}
           />
         </Suspense>
       )}

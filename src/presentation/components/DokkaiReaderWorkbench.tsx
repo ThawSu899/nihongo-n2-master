@@ -68,6 +68,16 @@ interface DokkaiReaderWorkbenchProps {
 
 export type DokkaiLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
 
+/**
+ * Formats Dokkai passage stopwatch seconds as MM:SS for pacing telemetry.
+ */
+export function formatDokkaiDuration(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
 export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   passage: initialPassage,
   onExit,
@@ -521,6 +531,39 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
 
         {/* Action Controls & Reader Tools */}
         <div className="flex items-center gap-2 flex-wrap">
+          {/* Timed Reading Pacing & CPM Stopwatch HUD */}
+          <div
+            data-testid="dokkai-pacing-hud"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card border border-border text-[11px] font-mono shadow-2xs"
+          >
+            <span className="font-semibold text-foreground tabular-nums">
+              ⏱ {formatDokkaiDuration(elapsedSeconds)}
+            </span>
+            <span className="text-muted-foreground">·</span>
+            <span className="text-[var(--tone-indigo-fg)] font-semibold tabular-nums">
+              {currentCpm} CPM
+            </span>
+            <span className={`hidden xl:inline text-[10px] ${cpmAssessment.color}`}>
+              ({cpmAssessment.label})
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsTimerRunning((prev) => !prev)}
+              className="ml-1 px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] hover:bg-muted border border-border text-[10px] cursor-pointer"
+              title={isTimerRunning ? 'Pause Reading Timer' : 'Resume Reading Timer'}
+            >
+              {isTimerRunning ? 'Pause' : 'Resume'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setElapsedSeconds(0)}
+              className="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] hover:bg-muted border border-border text-[10px] cursor-pointer"
+              title="Reset Reading Stopwatch"
+            >
+              Reset
+            </button>
+          </div>
+
           <Button
             variant={showFurigana ? 'tint-rose' : 'secondary'}
             size="xs"

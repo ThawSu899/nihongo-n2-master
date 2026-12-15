@@ -192,13 +192,31 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
     }));
   }, []);
 
-  // Personal Notes & Bookmark Filtering
+  // Personal Notes, Mastery & Weakness Filtering
   const [userNotes, setUserNotes] = useState<UserNotesMap>(() => getUserNotes());
-  const [notesFilter, setNotesFilter] = useState<'all' | 'bookmarked' | 'notes'>('all');
+  const [notesFilter, setNotesFilter] = useState<
+    'all' | 'bookmarked' | 'notes' | 'unmastered' | 'weak'
+  >('all');
 
   useEffect(() => {
     setUserNotes(getUserNotes());
   }, []);
+
+  const isLessonWeak = (lessonId: string): boolean => {
+    const m = masteryRecords[lessonId];
+    if (!m?.scores) return false;
+    const vals = [m.scores.vocab, m.scores.grammar, m.scores.reading, m.scores.listening].filter(
+      (v): v is number => typeof v === 'number' && Number.isFinite(v)
+    );
+    if (vals.length === 0) return false;
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    return avg < 0.8;
+  };
+
+  const isLessonMastered = (lessonId: string): boolean => {
+    const m = masteryRecords[lessonId];
+    return m?.state === 'mastered' || m?.state === 'retained' || Boolean(m?.passedThresholds);
+  };
 
   const filteredItems = allItems.filter((item) => {
     const matchesLevel = item.level === selectedLevel;
@@ -211,7 +229,9 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
     const matchesNotesFilter =
       notesFilter === 'all' ||
       (notesFilter === 'bookmarked' && Boolean(userNotes[item.id]?.bookmarked)) ||
-      (notesFilter === 'notes' && Boolean(userNotes[item.id]?.notes?.trim()));
+      (notesFilter === 'notes' && Boolean(userNotes[item.id]?.notes?.trim())) ||
+      (notesFilter === 'unmastered' && !isLessonMastered(item.id)) ||
+      (notesFilter === 'weak' && isLessonWeak(item.id));
 
     return matchesLevel && matchesSearch && matchesNotesFilter;
   });
@@ -236,6 +256,14 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   const notesCountInLevel = useMemo(() => {
     return levelAllItems.filter((i) => Boolean(userNotes[i.id]?.notes?.trim())).length;
   }, [levelAllItems, userNotes]);
+
+  const unmasteredCountInLevel = useMemo(() => {
+    return levelAllItems.filter((i) => !isLessonMastered(i.id)).length;
+  }, [levelAllItems, masteryRecords]);
+
+  const weakCountInLevel = useMemo(() => {
+    return levelAllItems.filter((i) => isLessonWeak(i.id)).length;
+  }, [levelAllItems, masteryRecords]);
 
   const levelPublishedItems = useMemo(
     () => levelAllItems.filter((i) => i.status === 'published'),
@@ -279,6 +307,14 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
     {
       value: 'all' as const,
       label: 'အားလုံး (All)',
+    },
+    {
+      value: 'unmastered' as const,
+      label: `မပြီးသေး (${unmasteredCountInLevel})`,
+    },
+    {
+      value: 'weak' as const,
+      label: `အားနည်း <80% (${weakCountInLevel})`,
     },
     {
       value: 'bookmarked' as const,

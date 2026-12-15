@@ -31,6 +31,13 @@ import {
   saveRollbackSnapshot,
   BackupRestorePreview,
 } from '../../services/backup-preview';
+import {
+  CacheableLevel,
+  LevelOfflineCacheStat,
+  getLevelOfflineCacheStats,
+  warmLevelPacks,
+  clearLevelPackCache,
+} from '../../services/offline-pack-cache';
 import { SettingsBackupPreviewCard } from '../components/settings/SettingsBackupPreviewCard';
 import {
   signInWithGoogle,
@@ -220,6 +227,77 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
   const handleRunAutoBackupNow = async () => {
     await googleDriveAutoBackup.triggerBackup();
+  };
+
+  // Item 9: Browser Notification Permission Diagnostics
+  const [notifPermission, setNotifPermission] = useState<'granted' | 'denied' | 'default' | 'unsupported'>(() => {
+    if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+    return Notification.permission;
+  });
+  const [notifTestStatus, setNotifTestStatus] = useState<string | null>(null);
+
+  const handleTestReminderNotification = async () => {
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      setNotifPermission('unsupported');
+      setNotifTestStatus('Browser Notification API unavailable here (In-App banners remain active).');
+      return;
+    }
+    let perm = Notification.permission;
+    if (perm === 'default') {
+      perm = await Notification.requestPermission().catch(() => 'default' as NotificationPermission);
+    }
+    setNotifPermission(perm);
+    if (perm === 'granted') {
+      new Notification('Nihongo N2 Master Reminder', {
+        body: 'Test reminder works! Ready for daily JLPT study blocks.',
+      });
+      setNotifTestStatus('Test browser notification sent successfully.');
+    } else if (perm === 'denied') {
+      setNotifTestStatus('Notifications are blocked by browser site settings. Click the lock icon in your address bar to allow.');
+    } else {
+      setNotifTestStatus('Notification permission dismissed.');
+    }
+  };
+
+  // Item 5: Per-Level Offline Pack Cache Manager
+  const [levelCacheStats, setLevelCacheStats] = useState<LevelOfflineCacheStat[]>([]);
+  const [activeLevelCacheOp, setActiveLevelCacheOp] = useState<CacheableLevel | null>(null);
+
+  const refreshLevelCacheStats = async () => {
+    const stats = await getLevelOfflineCacheStats();
+    setLevelCacheStats(stats);
+  };
+
+  useEffect(() => {
+    refreshLevelCacheStats();
+  }, []);
+
+  const handleWarmLevelCache = async (lvl: CacheableLevel) => {
+    setActiveLevelCacheOp(lvl);
+    try {
+      const res = await warmLevelPacks(lvl);
+      setBackupStatus({
+        type: 'success',
+        message: `Offline cache ready for ${lvl}: ${res.cachedCount}/${res.totalCount} packs cached.`,
+      });
+      await refreshLevelCacheStats();
+    } finally {
+      setActiveLevelCacheOp(null);
+    }
+  };
+
+  const handleClearLevelCache = async (lvl: CacheableLevel) => {
+    setActiveLevelCacheOp(lvl);
+    try {
+      const removed = await clearLevelPackCache(lvl);
+      setBackupStatus({
+        type: 'info',
+        message: `Cleared ${removed} cached ${lvl} pack(s) from offline cache.`,
+      });
+      await refreshLevelCacheStats();
+    } finally {
+      setActiveLevelCacheOp(null);
+    }
   };
 
   useEffect(() => {
@@ -969,9 +1047,28 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
 
           <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
-            <div>
-              <span className="text-xs font-semibold text-foreground block">Browser Notifications</span>
-              <span className="text-[11px] text-muted-foreground">Best-effort notification API alerts</span>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-semibold text-foreground block">Browser Notifications</span>
+                <StatusBadge
+                  data-testid="settings-notif-permission-badge"
+                  tone={notifPermission === 'granted' ? 'emerald' : notifPermission === 'denied' ? 'rose' : 'neutral'}
+                  size="xs"
+                  className="font-mono uppercase"
+                >
+                  {notifPermission}
+                </StatusBadge>
+              </div>
+              <span className="text-[11px] text-muted-foreground block">Best-effort notification API alerts</span>
+              <Button
+                data-testid="settings-test-notification-btn"
+                type="button"
+                variant="secondary"
+                size="xs"
+                onClick={handleTestReminderNotification}
+              >
+                Send Test Reminder
+              </Button>
             </div>
             <SettingSwitch
               checked={profile.notificationSettings.browser}
@@ -984,6 +1081,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               }
             />
           </div>
+
+          {notifTestStatus && (
+            <div className="sm:col-span-2 p-2.5 rounded-xl bg-[var(--surface-subtle)] border border-border text-[11px] font-mono text-foreground">
+              {notifTestStatus}
+            </div>
+          )}
 
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground block">Quiet Hours Start</label>
@@ -1683,6 +1786,61 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             onCancel={() => setPendingBackupPreview(null)}
           />
         )}
+
+        {/* Per-Level Offline Lesson Pack Downloader (N5-N2 Selective Runtime Cache) */}
+        <PaperCard
+          data-testid="offline-level-cache-panel"
+          variant="subtle"
+          padding="sm"
+          className="space-y-2.5 mt-2"
+        >
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <span className="text-xs font-bold text-foreground">
+              Per-Level Offline Pack Cache (N5 → N2)
+            </span>
+            <span className="text-[10px] font-mono text-muted-foreground">
+              Pre-cache only the JLPT level you need offline
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {levelCacheStats.map((st) => (
+              <div
+                key={st.level}
+                className="p-2.5 rounded-xl bg-card border border-border space-y-1.5 text-xs"
+              >
+                <div className="flex items-center justify-between font-mono">
+                  <span className="font-bold text-foreground">{st.level}</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    {st.cachedPacks}/{st.totalPacks} ({st.percentage}%)
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="xs"
+                    fullWidth
+                    disabled={activeLevelCacheOp !== null}
+                    onClick={() => handleWarmLevelCache(st.level)}
+                  >
+                    {activeLevelCacheOp === st.level ? '...' : 'Cache'}
+                  </Button>
+                  {st.cachedPacks > 0 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      disabled={activeLevelCacheOp !== null}
+                      onClick={() => handleClearLevelCache(st.level)}
+                    >
+                      Clear
+                    </Button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </PaperCard>
 
         {/* Anki Live Connection Status & Bridge */}
         <AnkiSyncManager className="mt-2" />

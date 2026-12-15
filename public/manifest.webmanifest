@@ -10,6 +10,36 @@
   "background_color": "#f5f5f4",
   "theme_color": "#f5f5f4",
   "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "SRS Review",
+      "short_name": "SRS",
+      "description": "Review due JLPT flashcards",
+      "url": "/#/srs",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Today's Lesson",
+      "short_name": "Lesson",
+      "description": "Continue your active lesson stage",
+      "url": "/#/player",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "AI Japanese Tutor",
+      "short_name": "AI Tutor",
+      "description": "Ask the bilingual JLPT AI Tutor",
+      "url": "/#/ai-tutor",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "JLPT Mock Exam",
+      "short_name": "Mock Exam",
+      "description": "Take a timed JLPT mock test",
+      "url": "/#/mock-exam",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     {
       "src": "/icon.svg",

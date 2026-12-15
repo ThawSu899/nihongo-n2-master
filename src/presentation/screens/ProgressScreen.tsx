@@ -21,6 +21,41 @@ interface ProgressScreenProps {
   onNavigate?: (view: string) => void;
 }
 
+/**
+ * Formats recorded study sessions & review logs into an escaped CSV activity sheet.
+ */
+export function formatProgressActivityCsv(
+  sessions: StudySessionRecord[],
+  logs: ReviewLogEntry[]
+): string {
+  const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = ['type,timestamp,label,durationSec,rating'];
+
+  for (const s of sessions) {
+    lines.push(
+      [
+        'study_session',
+        esc(s.startedAt || ''),
+        esc(s.blockId || 'session'),
+        Number(s.durationSeconds || 0),
+        '',
+      ].join(',')
+    );
+  }
+  for (const l of logs) {
+    lines.push(
+      [
+        'srs_review',
+        esc(l.reviewedAt || ''),
+        esc(l.cardId || ''),
+        0,
+        esc(l.rating || ''),
+      ].join(',')
+    );
+  }
+  return lines.join('\n');
+}
+
 export const ProgressScreen: React.FC<ProgressScreenProps> = ({
   profile,
   onNavigate,
@@ -89,6 +124,20 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
     }
   };
 
+  const handleExportActivityCsv = () => {
+    const csv = formatProgressActivityCsv(studySessions, reviewLogs);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nihongo-study-activity-${new Date().toISOString().substring(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setBackupStatus('Study activity log exported as CSV.');
+  };
+
   const handleImportJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -129,7 +178,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
       {/* JLPT Mission Control Panel */}
       <JLPTMissionControl profile={profile} onNavigate={onNavigate} />
 
-      {/* Metrics Grid */}
+      {/* Metrics Grid (Clickable drill-down into SRS & Tests) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         <MetricCard
           label="Total Study Time"
@@ -137,20 +186,34 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
           hint={`${totalSessions} recorded sessions`}
           tone="neutral"
         />
-        <MetricCard
-          label="Mastered Lessons"
-          value={masteredCount}
-          hint="of 174 total curriculum"
-          tone="rose"
-          accentTop
-        />
-        <MetricCard
-          label="Active SRS Cards"
-          value={totalCards}
-          hint="Multi-facet retention cards"
-          tone="indigo"
-          accentTop
-        />
+        <button
+          type="button"
+          data-testid="progress-drilldown-tests"
+          onClick={() => onNavigate?.('tests')}
+          className="text-left cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <MetricCard
+            label="Mastered Lessons"
+            value={masteredCount}
+            hint="of 174 · Open Weaknesses →"
+            tone="rose"
+            accentTop
+          />
+        </button>
+        <button
+          type="button"
+          data-testid="progress-drilldown-srs"
+          onClick={() => onNavigate?.('srs')}
+          className="text-left cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <MetricCard
+            label="Active SRS Cards"
+            value={totalCards}
+            hint="Open SRS Review →"
+            tone="indigo"
+            accentTop
+          />
+        </button>
         <MetricCard
           label="30-Day True Retention"
           value={trueRetention !== null ? `${Math.round(trueRetention * 100)}%` : 'N/A'}
@@ -239,6 +302,17 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
             leftIcon={<Download className="w-4 h-4" />}
           >
             Export Local JSON Snapshot
+          </Button>
+
+          <Button
+            data-testid="progress-export-csv-btn"
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={handleExportActivityCsv}
+            leftIcon={<Download className="w-4 h-4 text-[var(--tone-emerald-fg)]" />}
+          >
+            Export Study CSV
           </Button>
 
           <Button
