@@ -157,8 +157,31 @@ export const AppSessionProvider: React.FC<{ children: ReactNode }> = ({ children
   const [selectedLessonId, setSelectedLessonId] = useState<string>('n5.l01');
   const [language, setTutorLanguage] = useState<ExplanationLanguage>('my');
   const [attachContext, setAttachContext] = useState<boolean>(true);
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
-  const [isKeyPanelCollapsed, setIsKeyPanelCollapsed] = useState<boolean>(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return false;
+    try {
+      return window.localStorage.getItem('nihongo_aitutor_chatlist_open_v1') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [isKeyPanelCollapsed, setIsKeyPanelCollapsed] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return true;
+    try {
+      const saved = window.localStorage.getItem('nihongo_aitutor_keypanel_collapsed_v1');
+      if (saved === 'true' || saved === 'false') return saved === 'true';
+      const fmRaw = window.localStorage.getItem('nihongo_ai_tutor_freemodel_v1');
+      if (fmRaw) {
+        const parsed = JSON.parse(fmRaw);
+        if (parsed?.provider === 'freemodel' && !String(parsed?.apiKey || '').trim()) {
+          return false;
+        }
+      }
+      return true;
+    } catch {
+      return true;
+    }
+  });
   const [streamingSessionId, setStreamingSessionId] = useState<string | null>(null);
   const [loadingSessionId, setLoadingSessionId] = useState<string | null>(null);
   const [errorBySession, setErrorBySession] = useState<Record<string, string | null>>({});

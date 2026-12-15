@@ -63,6 +63,10 @@ import { Button } from '../components/ui/Button';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import { MarkdownMessage } from '../components/MarkdownMessage';
+
+export const AI_TUTOR_CHATLIST_STORAGE_KEY = 'nihongo_aitutor_chatlist_open_v1';
+export const AI_TUTOR_KEYPANEL_STORAGE_KEY = 'nihongo_aitutor_keypanel_collapsed_v1';
 
 export const AI_TUTOR_FREEMODEL_STORAGE_KEY = 'nihongo_ai_tutor_freemodel_v1';
 
@@ -175,9 +179,32 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 }) => {
   const appSession = useAppSessionOptional();
 
-  // Sidebar & key-panel state (falls back to local state when rendered standalone in tests)
-  const [localIsSidebarOpen, setLocalIsSidebarOpen] = useState<boolean>(true);
-  const [localIsKeyPanelCollapsed, setLocalIsKeyPanelCollapsed] = useState<boolean>(false);
+  // Provider & FreeModel user-supplied key/model state (never hardcoded)
+  const initialFreeModel = useMemo(() => loadStoredFreeModelConfig(), []);
+  const [provider, setProvider] = useState<AITutorProvider>(initialFreeModel.provider);
+  const [freeModelApiKey, setFreeModelApiKey] = useState<string>(initialFreeModel.apiKey);
+  const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
+  const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
+
+  // Sidebar & key-panel state (default closed for clean Focus Mode, persisted in localStorage)
+  const [localIsSidebarOpen, setLocalIsSidebarOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(AI_TUTOR_CHATLIST_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [localIsKeyPanelCollapsed, setLocalIsKeyPanelCollapsed] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return true;
+    try {
+      const saved = window.localStorage.getItem(AI_TUTOR_KEYPANEL_STORAGE_KEY);
+      if (saved === 'true' || saved === 'false') return saved === 'true';
+      return !(initialFreeModel.provider === 'freemodel' && !initialFreeModel.apiKey.trim());
+    } catch {
+      return true;
+    }
+  });
   const [localSessions, setLocalSessions] = useState<AIChatSession[]>([]);
   const [localActiveSessionId, setLocalActiveSessionId] = useState<string>('');
   const [sessionSearchQuery, setSessionSearchQuery] = useState<string>('');
@@ -194,13 +221,44 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const [localAttachContext, setLocalAttachContext] = useState<boolean>(true);
 
   const isSidebarOpen = appSession ? appSession.aiTutor.isSidebarOpen : localIsSidebarOpen;
-  const setIsSidebarOpen = appSession ? appSession.setIsSidebarOpen : setLocalIsSidebarOpen;
+  const setIsSidebarOpen = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const setter = appSession ? appSession.setIsSidebarOpen : setLocalIsSidebarOpen;
+      setter((prev) => {
+        const val = typeof next === 'function' ? next(prev) : next;
+        if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+          try {
+            window.localStorage.setItem(AI_TUTOR_CHATLIST_STORAGE_KEY, String(val));
+          } catch {
+            // Ignore quota issues
+          }
+        }
+        return val;
+      });
+    },
+    [appSession]
+  );
+
   const isKeyPanelCollapsed = appSession
     ? appSession.aiTutor.isKeyPanelCollapsed
     : localIsKeyPanelCollapsed;
-  const setIsKeyPanelCollapsed = appSession
-    ? appSession.setIsKeyPanelCollapsed
-    : setLocalIsKeyPanelCollapsed;
+  const setIsKeyPanelCollapsed = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const setter = appSession ? appSession.setIsKeyPanelCollapsed : setLocalIsKeyPanelCollapsed;
+      setter((prev) => {
+        const val = typeof next === 'function' ? next(prev) : next;
+        if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+          try {
+            window.localStorage.setItem(AI_TUTOR_KEYPANEL_STORAGE_KEY, String(val));
+          } catch {
+            // Ignore quota issues
+          }
+        }
+        return val;
+      });
+    },
+    [appSession]
+  );
   const sessions = appSession ? appSession.aiTutor.sessions : localSessions;
   const setSessions = appSession ? appSession.setSessions : setLocalSessions;
   const activeSessionId = appSession ? appSession.aiTutor.activeSessionId : localActiveSessionId;
@@ -215,13 +273,6 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const setLanguage = appSession ? appSession.setTutorLanguage : setLocalLanguage;
   const attachContext = appSession ? appSession.aiTutor.attachContext : localAttachContext;
   const setAttachContext = appSession ? appSession.setAttachContext : setLocalAttachContext;
-
-  // Provider & FreeModel user-supplied key/model state (never hardcoded)
-  const initialFreeModel = useMemo(() => loadStoredFreeModelConfig(), []);
-  const [provider, setProvider] = useState<AITutorProvider>(initialFreeModel.provider);
-  const [freeModelApiKey, setFreeModelApiKey] = useState<string>(initialFreeModel.apiKey);
-  const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
-  const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
   const [localAvailableFreeModels, setLocalAvailableFreeModels] = useState<string[]>([]);
   const availableFreeModels = appSession
     ? appSession.aiTutor.availableFreeModels
@@ -1600,75 +1651,77 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
         {/* Chat Main Area */}
         <div className="flex-1 min-h-0 flex flex-col min-w-0 bg-card">
-          {/* 2. Mode Selector Bar (single horizontal row) */}
+          {/* 2. Combined Compact Mode Tabs + Lesson Context Single Row */}
           <div
-            data-testid="aitutor-mode-tabs"
-            className="px-3 sm:px-4 py-1.5 bg-card border-b border-border flex flex-nowrap items-center overflow-x-auto no-scrollbar shrink-0"
+            data-testid="aitutor-mode-context-bar"
+            className="px-3 sm:px-4 py-1 bg-card border-b border-border flex flex-nowrap items-center justify-between gap-2 overflow-hidden shrink-0"
           >
-            <SegmentedControl
-              variant="primary"
-              size="sm"
-              layout="scroll"
-              ariaLabel="AI Tutor mode"
-              value={mode}
-              onChange={(nextMode) => {
-                setMode(nextMode);
-                if (activeSessionId) {
-                  db.ai_sessions.update(activeSessionId, { mode: nextMode });
-                }
-              }}
-              className="flex-nowrap shrink-0"
-              options={MODE_DEFINITIONS.map((m) => {
-                const Icon = m.icon;
-                return {
-                  value: m.id,
-                  icon: <Icon className="w-3.5 h-3.5" />,
-                  label: (
-                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                      <span>{m.nameEn}</span>
-                      <span className="text-[10px] opacity-85 font-myanmar">({m.nameMy})</span>
-                    </span>
-                  ),
-                };
-              })}
-            />
-          </div>
-
-          {/* 3. Active Context Notice Banner */}
-          <div className="px-3 sm:px-4 py-1 bg-[var(--tone-indigo-bg)] border-b border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-foreground shrink-0">
-            <div className="flex items-center space-x-2 truncate">
-              <BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)] shrink-0" />
-              <span className="font-semibold text-[var(--tone-indigo-fg)]">
-                {level} {selectedLessonId.toUpperCase()}:
-              </span>
-              <span className="truncate">
-                {lessonPack?.title ? `${lessonPack.title}` : 'Loading lesson pack...'}
-              </span>
-              {lessonPack && (
-                <span className="text-muted-foreground text-[10px] hidden sm:inline">
-                  ({lessonPack.grammars?.length || 0} Grammar, {lessonPack.vocabularies?.length || 0} Vocab, {lessonPack.kanjis?.length || 0} Kanji)
-                </span>
-              )}
+            <div
+              data-testid="aitutor-mode-tabs"
+              className="flex-1 min-w-0 flex flex-nowrap items-center overflow-x-auto no-scrollbar"
+            >
+              <SegmentedControl
+                variant="primary"
+                size="sm"
+                layout="scroll"
+                ariaLabel="AI Tutor mode"
+                value={mode}
+                onChange={(nextMode) => {
+                  setMode(nextMode);
+                  if (activeSessionId) {
+                    db.ai_sessions.update(activeSessionId, { mode: nextMode });
+                  }
+                }}
+                className="flex-nowrap shrink-0"
+                options={MODE_DEFINITIONS.map((m) => {
+                  const Icon = m.icon;
+                  return {
+                    value: m.id,
+                    icon: <Icon className="w-3.5 h-3.5" />,
+                    label: (
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <span>{m.nameEn}</span>
+                        <span className="hidden xl:inline text-[10px] opacity-85 font-myanmar">
+                          ({m.nameMy})
+                        </span>
+                      </span>
+                    ),
+                  };
+                })}
+              />
             </div>
 
-            <div className="flex items-center space-x-3 shrink-0">
-              <label className="flex items-center space-x-1 cursor-pointer">
+            {/* Compact Lesson Context Strip inside same row */}
+            <div
+              data-testid="aitutor-lesson-context-strip"
+              className="flex items-center gap-2 px-2 py-1 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[11px] text-foreground shrink-0 max-w-[260px] sm:max-w-[360px]"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)] shrink-0" />
+              <span className="font-semibold text-[var(--tone-indigo-fg)] whitespace-nowrap">
+                {level} {selectedLessonId.toUpperCase()}
+              </span>
+              <span className="truncate hidden md:inline text-muted-foreground">
+                {lessonPack?.title ? lessonPack.title : 'Loading...'}
+              </span>
+              <label
+                className="flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
+                title="Attach active lesson grammar & vocab context"
+              >
                 <input
                   type="checkbox"
                   checked={attachContext}
                   onChange={(e) => setAttachContext(e.target.checked)}
-                  className="rounded text-indigo-600 focus:ring-0 w-3.5 h-3.5 cursor-pointer"
+                  className="rounded text-indigo-600 focus:ring-0 w-3 h-3 cursor-pointer"
                 />
-                <span className="text-[10px] font-medium">Attach Lesson Context</span>
+                <span className="text-[10px] font-medium hidden sm:inline">Context</span>
               </label>
-
               {onOpenLesson && lessonPack && (
                 <button
                   type="button"
                   onClick={() => onOpenLesson(selectedLessonId)}
-                  className="text-[10px] text-[var(--tone-indigo-fg)] hover:underline font-semibold cursor-pointer"
+                  className="text-[10px] text-[var(--tone-indigo-fg)] hover:underline font-semibold cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  Open Lesson &rarr;
+                  Open &rarr;
                 </button>
               )}
             </div>
@@ -1684,7 +1737,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           )}
 
-          {/* 5. Chat Messages Scroll Area (centered max-w-[800px] reading column) */}
+          {/* 5. Chat Messages Scroll Area (centered max-w-[900px] reading column) */}
           <div
             ref={messagesScrollRef}
             onScroll={(e) => {
@@ -1697,7 +1750,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           >
             <div
               data-testid="aitutor-messages-inner"
-              className="max-w-[800px] mx-auto w-full space-y-4"
+              className="max-w-[900px] mx-auto w-full space-y-4 text-[16px] leading-[1.7]"
             >
               {messages.map((message, idx) => {
               const isUser = message.role === 'user';
@@ -1725,21 +1778,19 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                       {isUser ? <HelpCircle className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
                     </div>
 
-                    {/* Message Content Bubble */}
+                    {/* Message Content Bubble (16px font, 1.7 line-height, Markdown formatted) */}
                     <div
-                      className={`p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-xs transition-all ${
+                      className={`p-3.5 sm:p-4 rounded-2xl text-[16px] leading-[1.7] shadow-xs transition-all ${
                         isUser
                           ? 'bg-indigo-600 text-white rounded-tr-xs'
                           : 'bg-card text-foreground border border-border rounded-tl-xs'
                       }`}
                     >
-                      {/* Message body with Markdown line breaks */}
-                      <div className="whitespace-pre-wrap font-sans break-words selection:bg-indigo-500/20">
-                        {message.content}
-                        {message.isStreaming && (
-                          <span className="inline-block w-1.5 h-3.5 ml-1 bg-indigo-500 animate-pulse align-middle" />
-                        )}
-                      </div>
+                      <MarkdownMessage
+                        content={message.content}
+                        inverted={isUser}
+                        isStreaming={Boolean(message.isStreaming)}
+                      />
 
                       {/* Model Message Utility Footer */}
                       {!isUser && !message.isStreaming && message.content && (
@@ -1836,11 +1887,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 6. Prompt Suggestion Chips (single horizontal row, centered max-w-[800px]) */}
+          {/* 6. Prompt Suggestion Chips (single horizontal row above input, centered max-w-[900px]) */}
           <div className="px-3 py-1.5 sm:px-5 bg-card border-t border-border shrink-0">
             <div
               data-testid="aitutor-suggested-chips"
-              className="max-w-[800px] mx-auto w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
+              className="max-w-[900px] mx-auto w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
             >
               <span className="text-[10px] uppercase font-mono text-muted-foreground shrink-0 font-semibold">
                 Suggested:
@@ -1859,12 +1910,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 7. Bottom Fixed Input Form Area (centered max-w-[800px]) */}
+          {/* 7. Bottom Fixed Input Form Area (centered max-w-[900px]) */}
           <div
             data-testid="aitutor-input-footer"
             className="px-3 py-2 sm:px-5 sm:py-2.5 bg-[var(--surface-subtle)] border-t border-border shrink-0"
           >
-            <div className="max-w-[800px] mx-auto w-full">
+            <div className="max-w-[900px] mx-auto w-full">
               {isStreaming && (
                 <div className="mb-2 flex justify-center">
                   <Button

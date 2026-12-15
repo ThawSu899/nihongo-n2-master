@@ -565,6 +565,7 @@ function AppShell() {
         dueSrsCount={dueSrsCount}
         hasActiveSession={timerState.state === 'running' || timerState.state === 'paused'}
         isTestActive={hideBottomDock}
+        focusMode={isAITutorView}
         todayMinutes={todayStudiedMinutes}
         goalMinutes={profile.dailyTargetMinutes || 360}
         profile={profile}
@@ -574,28 +575,33 @@ function AppShell() {
 
       {/* Main Content Viewport */}
       <div className={`flex-1 flex flex-col min-w-0 ${isAITutorView ? 'h-full min-h-0 overflow-hidden' : ''}`}>
-        <Header
-          profile={profile}
-          todayMinutes={todayStudiedMinutes}
-          onNavigate={navigateToView}
-          isTestActive={isActiveViewTestFocused}
-          onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
-          onOpenSearch={() => setIsCommandPaletteOpen(true)}
-        />
+        {/* Hide global Header & VOCAB SRS Timer bar on AI Tutor tab; show again on other sections */}
+        {!isAITutorView && (
+          <>
+            <Header
+              profile={profile}
+              todayMinutes={todayStudiedMinutes}
+              onNavigate={navigateToView}
+              isTestActive={isActiveViewTestFocused}
+              onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
+              onOpenSearch={() => setIsCommandPaletteOpen(true)}
+            />
 
-        {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
-        <TimerWidget
-          timerState={timerState}
-          elapsedSec={elapsedSec}
-          remainingSec={remainingSec}
-          isIdlePaused={isIdlePaused}
-          onPause={pauseTimer}
-          onResume={resumeTimer}
-          onFinish={finishBlock}
-          onSkip={skipBlock}
-          todayStudiedMinutes={todayStudiedMinutes}
-          onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
-        />
+            {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
+            <TimerWidget
+              timerState={timerState}
+              elapsedSec={elapsedSec}
+              remainingSec={remainingSec}
+              isIdlePaused={isIdlePaused}
+              onPause={pauseTimer}
+              onResume={resumeTimer}
+              onFinish={finishBlock}
+              onSkip={skipBlock}
+              todayStudiedMinutes={todayStudiedMinutes}
+              onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
+            />
+          </>
+        )}
 
         {/* Single source of responsive safe-area bottom clearance across views */}
         <main

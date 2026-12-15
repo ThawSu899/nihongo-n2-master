@@ -29,6 +29,7 @@ import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 
 export const SIDEBAR_COLLAPSED_STORAGE_KEY = 'nihongo_sidebar_collapsed_v1';
+export const AITUTOR_SIDEBAR_COLLAPSED_STORAGE_KEY = 'nihongo_aitutor_sidebar_collapsed_v1';
 
 interface NavigationProps {
   currentView: string;
@@ -36,6 +37,7 @@ interface NavigationProps {
   dueSrsCount: number;
   hasActiveSession?: boolean;
   isTestActive?: boolean;
+  focusMode?: boolean;
   todayMinutes?: number;
   goalMinutes?: number;
   profile?: UserProfile | null;
@@ -60,6 +62,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   dueSrsCount,
   hasActiveSession,
   isTestActive = false,
+  focusMode = false,
   todayMinutes = 0,
   goalMinutes = 360,
   profile,
@@ -67,7 +70,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   onOpenSearch,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+  const [isGeneralCollapsed, setIsGeneralCollapsed] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return false;
     try {
       return window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === 'true';
@@ -75,19 +78,44 @@ export const Navigation: React.FC<NavigationProps> = ({
       return false;
     }
   });
+  const [isFocusCollapsed, setIsFocusCollapsed] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return true;
+    try {
+      const saved = window.localStorage.getItem(AITUTOR_SIDEBAR_COLLAPSED_STORAGE_KEY);
+      return saved === null ? true : saved === 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const isSidebarCollapsed = focusMode ? isFocusCollapsed : isGeneralCollapsed;
 
   const handleToggleSidebarCollapse = () => {
-    setIsSidebarCollapsed((prev) => {
-      const next = !prev;
-      if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
-        try {
-          window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
-        } catch {
-          // Ignore storage quota issues
+    if (focusMode) {
+      setIsFocusCollapsed((prev) => {
+        const next = !prev;
+        if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+          try {
+            window.localStorage.setItem(AITUTOR_SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
+          } catch {
+            // Ignore storage quota issues
+          }
         }
-      }
-      return next;
-    });
+        return next;
+      });
+    } else {
+      setIsGeneralCollapsed((prev) => {
+        const next = !prev;
+        if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+          try {
+            window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
+          } catch {
+            // Ignore storage quota issues
+          }
+        }
+        return next;
+      });
+    }
   };
 
   // Group 1: Core Daily Learning
