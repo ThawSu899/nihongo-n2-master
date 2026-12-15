@@ -34,6 +34,7 @@ import { LevelMasteryWidget } from '../components/LevelMasteryWidget';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
+import { getJlptLevelStyle } from '../../services/level-styles';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { ProgressBar, ProgressRing } from '../components/ui/ProgressBar';
@@ -293,27 +294,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* =========================================================================
           HERO STUDY CTA CARD: Immediate Above-the-Fold START STUDY Action
           ========================================================================= */}
+      {(() => {
+        const lvlStyle = getJlptLevelStyle(activeLesson.level);
+        return (
       <PaperCard
         as="section"
         variant="elevated"
         radius="3xl"
         padding="lg"
-        accent="indigo"
+        accent={lvlStyle.accent}
         aria-label="Continue Learning Hero Section"
-        className="relative overflow-hidden transition-all duration-300 border-l-4 border-l-primary"
+        className={`relative overflow-hidden transition-colors duration-300 ${lvlStyle.heroBorderClass} ${lvlStyle.heroWashClass}`}
       >
         {/* Subtle Background Kanji Watermark positioned cleanly behind empty backdrop */}
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute right-6 bottom-1 text-8xl font-japanese-serif font-bold leading-none text-foreground/[0.035] dark:text-foreground/[0.05] select-none pointer-events-none"
+          className="hidden sm:block absolute right-6 bottom-1 text-8xl font-japanese-serif font-bold leading-none text-foreground/[0.045] dark:text-foreground/[0.06] select-none pointer-events-none"
         >
-          {activeLesson.level === 'N5'
-            ? '始'
-            : activeLesson.level === 'N4'
-            ? '進'
-            : activeLesson.level === 'N3'
-            ? '磨'
-            : '極'}
+          {lvlStyle.kanjiChar}
         </div>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -400,6 +398,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         </div>
       </PaperCard>
+        );
+      })()}
 
       {/* Compact Offline Schedule Reminder Bar (below Hero so START STUDY stays at top) */}
       <ReminderBanner blocks={dailyPlan.blocks} dateIso={dailyPlan.date} />

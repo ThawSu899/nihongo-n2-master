@@ -1,7 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, ShieldCheck, Flame, Database, Search, Sun, Moon, Cloud, CloudOff, Wifi, WifiOff } from 'lucide-react';
+import { Clock, ShieldCheck, Flame, Database, Search, Sun, Moon, Cloud, CloudOff, Wifi, WifiOff, Palette } from 'lucide-react';
 import { UserProfile } from '../../domain/models/types';
-import { getStoredTheme, applyTheme, ThemeMode } from '../../services/theme';
+import {
+  getStoredTheme,
+  applyTheme,
+  ThemeMode,
+  getStoredPalette,
+  applyPalette,
+  ColorPalette,
+  VALID_PALETTES,
+  PALETTE_CATALOG,
+} from '../../services/theme';
 import { isGoogleConnected, auth } from '../../integrations/auth/firebase-auth';
 import { StatusBadge } from './ui/StatusBadge';
 
@@ -45,6 +54,7 @@ export const Header: React.FC<HeaderProps> = ({
     }
     return 'light';
   });
+  const [palette, setPalette] = useState<ColorPalette>(() => getStoredPalette());
 
   const [isGoogleAuthConnected, setIsGoogleAuthConnected] = useState<boolean>(() => isGoogleConnected());
   const [isOnline, setIsOnline] = useState<boolean>(() =>
@@ -78,9 +88,26 @@ export const Header: React.FC<HeaderProps> = ({
         setTheme(customEvent.detail.theme);
       }
     };
+    const handlePaletteChange = (e: Event) => {
+      const customEvent = e as CustomEvent<{ palette: ColorPalette }>;
+      if (customEvent.detail?.palette) {
+        setPalette(customEvent.detail.palette);
+      }
+    };
     window.addEventListener('theme-change', handleThemeChange);
-    return () => window.removeEventListener('theme-change', handleThemeChange);
+    window.addEventListener('palette-change', handlePaletteChange);
+    return () => {
+      window.removeEventListener('theme-change', handleThemeChange);
+      window.removeEventListener('palette-change', handlePaletteChange);
+    };
   }, []);
+
+  const handleCyclePalette = () => {
+    const idx = VALID_PALETTES.indexOf(palette);
+    const next = VALID_PALETTES[(idx + 1) % VALID_PALETTES.length];
+    setPalette(next);
+    applyPalette(next);
+  };
 
   const handleToggleTheme = () => {
     const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
@@ -89,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-border px-4 sm:px-6 lg:px-8 py-2.5 transition-colors text-foreground">
+    <header className="sticky top-0 z-20 bg-surface md:bg-surface/95 md:backdrop-blur-md border-b border-border px-4 sm:px-6 lg:px-8 py-2.5 transition-colors text-foreground">
       <div className="flex items-center justify-between gap-3 max-w-7xl mx-auto">
         {/* Left: Mobile Brand Mon / Desktop Breadcrumb */}
         <div className="flex items-center gap-3 min-w-0">
@@ -258,6 +285,26 @@ export const Header: React.FC<HeaderProps> = ({
             <Cloud className={`w-3.5 h-3.5 ${isGoogleAuthConnected ? 'text-primary' : 'text-muted-foreground'}`} />
             <span className="hidden xl:inline text-[11px] text-muted-foreground group-hover:text-foreground whitespace-nowrap">
               {isGoogleAuthConnected ? 'Google Sync' : 'Offline'}
+            </span>
+          </button>
+
+          {/* Color Palette Quick Switcher */}
+          <button
+            type="button"
+            data-testid="header-palette-btn"
+            onClick={handleCyclePalette}
+            title={`Color Palette: ${PALETTE_CATALOG[palette].label} — Click to switch theme color`}
+            aria-label={`Color Palette ${PALETTE_CATALOG[palette].label}`}
+            className="h-8 flex items-center space-x-1.5 px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs"
+          >
+            <span
+              aria-hidden="true"
+              className="w-3 h-3 rounded-full shrink-0 border border-black/10 dark:border-white/20"
+              style={{ backgroundColor: PALETTE_CATALOG[palette].swatchHex }}
+            />
+            <Palette className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors sm:hidden" />
+            <span className="hidden xl:inline text-muted-foreground group-hover:text-foreground">
+              {PALETTE_CATALOG[palette].label}
             </span>
           </button>
 

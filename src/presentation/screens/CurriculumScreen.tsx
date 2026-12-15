@@ -34,6 +34,7 @@ import {
   LevelOfflineCacheStat,
   CacheableLevel,
 } from '../../services/offline-pack-cache';
+import { getJlptLevelStyle } from '../../services/level-styles';
 import { useAppSessionOptional } from '../context/AppSessionContext';
 
 export function getAuthoringOriginBadge(origin?: AuthoringOrigin) {
@@ -391,11 +392,21 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
       </div>
 
       {/* Level Overview Progress Summary */}
-      <PaperCard variant="default" radius="3xl" padding="md" accent="indigo">
+      <PaperCard
+        variant="default"
+        radius="3xl"
+        padding="md"
+        accent={getJlptLevelStyle(selectedLevel).accent}
+        className={getJlptLevelStyle(selectedLevel).heroWashClass}
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge tone="indigo" size="sm" className="font-mono font-bold">
+              <StatusBadge
+                tone={getJlptLevelStyle(selectedLevel).tone}
+                size="sm"
+                className="font-mono font-bold"
+              >
                 {selectedLevel} Track
               </StatusBadge>
               <span className="text-sm font-bold text-foreground">

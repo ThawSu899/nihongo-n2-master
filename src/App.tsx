@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   UserProfile,
   MasteryRecord,
@@ -18,7 +18,7 @@ import { BackupManager } from './data/backup/backup-manager';
 import { useTimer } from './presentation/hooks/useTimer';
 import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
-import { initTheme, getStoredTheme, applyTheme } from './services/theme';
+import { initTheme, getStoredTheme, applyTheme, getAnimationsEnabled } from './services/theme';
 import {
   LessonSessionCheckpoint,
   ExamSessionCheckpoint,
@@ -1153,11 +1153,28 @@ function AppShell() {
 }
 
 export default function App() {
+  const [animationsEnabled, setAnimationsEnabled] = useState<boolean>(() =>
+    getAnimationsEnabled()
+  );
+
+  useEffect(() => {
+    const onAnimChange = (e: Event) => {
+      const ce = e as CustomEvent<{ enabled: boolean }>;
+      if (typeof ce.detail?.enabled === 'boolean') {
+        setAnimationsEnabled(ce.detail.enabled);
+      }
+    };
+    window.addEventListener('animations-change', onAnimChange);
+    return () => window.removeEventListener('animations-change', onAnimChange);
+  }, []);
+
   return (
-    <UIFeedbackProvider>
-      <AppSessionProvider>
-        <AppShell />
-      </AppSessionProvider>
-    </UIFeedbackProvider>
+    <MotionConfig reducedMotion={animationsEnabled ? 'user' : 'always'}>
+      <UIFeedbackProvider>
+        <AppSessionProvider>
+          <AppShell />
+        </AppSessionProvider>
+      </UIFeedbackProvider>
+    </MotionConfig>
   );
 }

@@ -6,6 +6,8 @@
 export const APP_STORAGE_KEYS = {
   ACTIVE_VIEW: 'nihongo_active_view_v1',
   THEME: 'nihongo-theme',
+  COLOR_PALETTE: 'nihongo-palette',
+  REDUCE_ANIMATIONS: 'nihongo_reduce_animations_v1',
   LAST_JSON_BACKUP: 'nihongo_last_json_export_time',
   LAST_DRIVE_BACKUP: 'google_drive_last_backup_time',
   BACKUP_NUDGE_LAST_SHOWN: 'nihongo_backup_nudge_last_shown',
@@ -31,6 +33,7 @@ export interface PortableUiPreferences {
   version: 1;
   exportedAt: string;
   theme: 'light' | 'dark';
+  palette?: string;
   defaultShowFurigana: boolean;
   aiTutorChatListOpen: boolean;
   aiTutorKeyPanelCollapsed: boolean;
@@ -42,6 +45,7 @@ export function exportUiPreferencesJson(): string {
     version: 1,
     exportedAt: new Date().toISOString(),
     theme: safeReadStorage(APP_STORAGE_KEYS.THEME) === 'dark' ? 'dark' : 'light',
+    palette: safeReadStorage(APP_STORAGE_KEYS.COLOR_PALETTE) || 'stone',
     defaultShowFurigana: getDefaultShowFurigana(),
     aiTutorChatListOpen: safeReadStorage(APP_STORAGE_KEYS.AI_TUTOR_CHATLIST) === 'true',
     aiTutorKeyPanelCollapsed: safeReadStorage(APP_STORAGE_KEYS.AI_TUTOR_KEYPANEL) !== 'false',
@@ -58,6 +62,12 @@ export function importUiPreferencesJson(raw: string): { ok: boolean; message: st
     }
     if (parsed.theme === 'dark' || parsed.theme === 'light') {
       safeWriteStorage(APP_STORAGE_KEYS.THEME, parsed.theme);
+    }
+    if (
+      parsed.palette &&
+      ['stone', 'sakura', 'matcha', 'fuji', 'yuzu'].includes(parsed.palette)
+    ) {
+      safeWriteStorage(APP_STORAGE_KEYS.COLOR_PALETTE, parsed.palette);
     }
     if (typeof parsed.defaultShowFurigana === 'boolean') {
       setDefaultShowFurigana(parsed.defaultShowFurigana);

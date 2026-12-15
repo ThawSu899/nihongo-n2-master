@@ -24,9 +24,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // White text ONLY on solid Indigo or solid Pink/Rose CTAs
+  // White text ONLY on solid Primary / Pink / Rose CTAs
   primary:
-    'bg-indigo-600 hover:bg-indigo-700 text-white border border-transparent shadow-xs',
+    'bg-primary hover:brightness-95 text-primary-foreground border border-transparent shadow-xs',
   urgent:
     'bg-pink-600 hover:bg-pink-700 text-white border border-transparent shadow-xs',
   danger:
