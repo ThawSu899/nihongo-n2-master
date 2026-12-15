@@ -307,7 +307,7 @@ describe('Pitch Accent Visualizer & Audio Resiliency Engine', () => {
       expect(html).toContain('(Atamadaka)');
       expect(html).toContain('အစမြင့် ချက်ချင်းဆင်း');
       // Red drop indicator
-      expect(html).toContain('fill="#ef4444"');
+      expect(html).toContain('fill="var(--destructive)"');
     });
 
     it('renders Nakadaka badge with amber theme', () => {

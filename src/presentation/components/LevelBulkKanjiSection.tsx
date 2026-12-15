@@ -166,7 +166,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
               onClick={onToggleKanjiShuffle}
               className={`p-2 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs ${
                 isKanjiShuffled
-                  ? 'bg-indigo-600 text-white font-semibold'
+                  ? 'bg-primary text-primary-foreground font-semibold'
                   : 'bg-card border border-border text-muted-foreground hover:text-foreground'
               }`}
               title="Shuffle Cards"
@@ -180,7 +180,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
         {currentKanjiDrill && (
           <div
             onClick={onToggleKanjiReveal}
-            className="group relative min-h-[380px] bg-card border border-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between items-center text-center cursor-pointer shadow-lg hover:border-indigo-400 dark:hover:border-indigo-500 transition-all select-none"
+            className="group relative min-h-[380px] bg-card border border-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between items-center text-center cursor-pointer shadow-lg hover:border-primary/60 transition-all select-none"
           >
             <div className="w-full flex items-center justify-between">
               <span className="text-xs font-mono text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">
@@ -192,7 +192,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                     {currentKanjiDrill.lessonId.replace(/^n\d\./i, 'L').toUpperCase()}
                   </span>
                 )}
-                <span className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
+                <span className="text-xs font-mono font-bold text-[var(--tone-indigo-fg)] bg-[var(--tone-indigo-bg)] px-2 py-0.5 rounded border border-[var(--tone-indigo-border)]">
                   {currentKanjiDrill.jlptLevel}
                 </span>
                 <button

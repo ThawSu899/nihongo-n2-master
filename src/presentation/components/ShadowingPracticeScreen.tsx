@@ -741,7 +741,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     onClick={() => setPlaybackRate(rate)}
                     className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
                       playbackRate === rate
-                        ? 'bg-indigo-600 text-white font-bold shadow-xs'
+                        ? 'bg-primary text-primary-foreground font-bold shadow-xs'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -998,7 +998,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 <div className="bg-[var(--surface-subtle)] border border-border rounded-xl p-3 space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono">
                     <span className="flex items-center gap-1.5">
-                      <Radio className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                      <Radio className="w-3.5 h-3.5 text-primary" />
                       <span>Waveform & Cadence Comparator</span>
                     </span>
                     {isThisTurnRecording && (
@@ -1015,7 +1015,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     <div className="bg-card rounded-lg p-2 border border-border flex flex-col justify-between h-14">
                       <div className="flex items-center justify-between text-[10px] text-muted-foreground">
                         <span>Model Target Cadence (မူရင်းပုံစံ)</span>
-                        <span className="font-mono text-indigo-600 dark:text-indigo-400">NHK Standard</span>
+                        <span className="font-mono text-primary">NHK Standard</span>
                       </div>
                       <div className="flex items-end gap-1 h-6">
                         {[40, 65, 85, 60, 95, 70, 50, 80, 45, 90, 75, 55].map((val, idx) => (
@@ -1023,8 +1023,8 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                             key={idx}
                             className={`flex-1 rounded-sm transition-all duration-200 ${
                               isHighlighted
-                                ? 'bg-indigo-600 shadow-xs'
-                                : 'bg-stone-300 dark:bg-stone-700'
+                                ? 'bg-primary shadow-xs'
+                                : 'bg-[var(--border-strong)]'
                             }`}
                             style={{ height: `${val}%` }}
                           />

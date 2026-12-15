@@ -136,12 +136,12 @@ export const N5ReferenceWorkbench: React.FC<N5ReferenceWorkbenchProps> = ({
       closeOnEscape={false}
       ariaLabel="N5 Master Reference Workbench"
       containerClassName="p-3 sm:p-6 select-none"
-      panelClassName="max-w-5xl rounded-3xl bg-card dark:bg-stone-900"
+      panelClassName="max-w-5xl rounded-3xl bg-card"
       bodyClassName="p-0 flex flex-col overflow-hidden"
     >
       <div
         data-reference-workbench="root"
-        className="flex flex-col max-h-[90vh] overflow-hidden bg-card dark:bg-stone-900"
+        className="flex flex-col max-h-[90vh] overflow-hidden bg-card"
       >
         {/* Top Header */}
         <div

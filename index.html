@@ -5,14 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nihongo N2 Master</title>
     <script>
-      // Early theme detection to prevent flash of unstyled content (FOUC)
+      // Early theme & palette detection to prevent flash of unstyled content (FOUC)
       (function() {
         try {
           var saved = localStorage.getItem('nihongo-theme');
-          if (saved === 'dark') {
+          var isDark = saved === 'dark';
+          if (isDark) {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
+          }
+          var palette = localStorage.getItem('nihongo-palette') || 'stone';
+          var valid = { stone: 1, sakura: 1, matcha: 1, fuji: 1, yuzu: 1 };
+          if (!valid[palette]) palette = 'stone';
+          if (palette === 'stone') {
+            document.documentElement.removeAttribute('data-palette');
+          } else {
+            document.documentElement.setAttribute('data-palette', palette);
+          }
+          var bgMap = {
+            stone: ['#f5f5f4', '#09090b'],
+            sakura: ['#fff5f7', '#13090e'],
+            matcha: ['#f2f7f3', '#08120c'],
+            fuji: ['#f1f5fb', '#080e1a'],
+            yuzu: ['#fbf7ed', '#140f07']
+          };
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme && bgMap[palette]) {
+            metaTheme.setAttribute('content', bgMap[palette][isDark ? 1 : 0]);
           }
         } catch (e) {}
       })();
@@ -46,7 +66,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-stone-100 text-stone-900 antialiased font-sans selection:bg-indigo-500/20 selection:text-indigo-900">
+  <body class="bg-background text-foreground antialiased font-sans selection:bg-primary/20 selection:text-foreground">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

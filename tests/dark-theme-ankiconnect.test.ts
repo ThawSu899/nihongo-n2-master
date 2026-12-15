@@ -29,7 +29,7 @@ describe('Dark Theme Harmonization & AnkiConnect Opt-In Verification', () => {
       expect(content).toContain('data-reference-workbench="root"');
       expect(content).toContain('data-reference-workbench="header"');
       expect(content).toContain('data-reference-workbench="tabs"');
-      expect(content).toContain('dark:bg-stone-900');
+      expect(content).toContain('bg-card');
     });
   });
 

@@ -686,7 +686,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-muted-foreground text-xs">
               <span className="flex items-center font-medium text-indigo-700 dark:text-indigo-400">
-                <Layers className="w-4 h-4 mr-1.5 text-indigo-600 dark:text-indigo-400" /> Reviews Due Today
+                <Layers className="w-4 h-4 mr-1.5 text-primary" /> Reviews Due Today
               </span>
               <ChevronRight className="w-4 h-4 text-muted-foreground/60 group-hover:text-foreground transition" />
             </div>
@@ -1060,7 +1060,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="flex items-center justify-between gap-3 cursor-pointer"
         >
           <div className="flex items-center space-x-3">
-            <TrendingUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <TrendingUp className="w-4 h-4 text-primary shrink-0" />
             <div className="text-xs">
               <span className="font-semibold text-foreground">
                 Adaptive Shift Active: Bolstering {dailyPlan.weakSkills?.[0]} (+15 min)

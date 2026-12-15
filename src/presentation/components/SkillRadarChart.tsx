@@ -103,9 +103,9 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
         <defs>
           {/* Glowing rose gradient for user polygon */}
           <radialGradient id="radarUserFill" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.45" />
-            <stop offset="85%" stopColor="#e11d48" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#9f1239" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="var(--destructive)" stopOpacity="0.45" />
+            <stop offset="85%" stopColor="var(--destructive)" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="var(--destructive)" stopOpacity="0.08" />
           </radialGradient>
           <filter id="radarGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3" result="blur" />
@@ -119,7 +119,7 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
             key={level}
             points={points}
             fill="none"
-            stroke="#292524" // stone-800
+            stroke="var(--border)"
             strokeWidth={level === 1 ? '1.5' : '1'}
             strokeDasharray={level < 1 ? '3 3' : undefined}
           />
@@ -133,7 +133,7 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
             y1={center}
             x2={spoke.axisX}
             y2={spoke.axisY}
-            stroke="#44403c" // stone-700
+            stroke="var(--border-strong)"
             strokeWidth="1"
           />
         ))}
@@ -146,7 +146,7 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
               key={lvl}
               x={center + 4}
               y={y + 3}
-              fill="#78716c" // stone-500
+              fill="var(--muted-foreground)"
               fontSize="8"
               fontFamily="monospace"
             >
@@ -155,12 +155,13 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
           );
         })}
 
-        {/* JLPT Target Benchmark Polygon (Indigo dotted outline) */}
+        {/* JLPT Target Benchmark Polygon */}
         {showComparisonTarget && (
           <polygon
             points={targetPoints}
-            fill="rgba(99, 102, 241, 0.06)"
-            stroke="#6366f1"
+            fill="var(--tone-indigo-bg)"
+            fillOpacity={0.35}
+            stroke="var(--primary)"
             strokeWidth="1.5"
             strokeDasharray="4 3"
             className="transition-all duration-300"
@@ -171,7 +172,7 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
         <polygon
           points={userPoints}
           fill="url(#radarUserFill)"
-          stroke="#f43f5e"
+          stroke="var(--destructive)"
           strokeWidth="2"
           filter="url(#radarGlow)"
           className="transition-all duration-500"
@@ -186,8 +187,8 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
                 cx={item.targetCoord.x}
                 cy={item.targetCoord.y}
                 r="3"
-                fill="#312e81"
-                stroke="#818cf8"
+                fill="var(--tone-indigo-bg)"
+                stroke="var(--primary)"
                 strokeWidth="1.5"
               />
             )}
@@ -196,8 +197,8 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
               cx={item.userCoord.x}
               cy={item.userCoord.y}
               r="4.5"
-              fill="#fb7185"
-              stroke="#881337"
+              fill="var(--destructive)"
+              stroke="var(--card)"
               strokeWidth="1.5"
             />
           </g>
@@ -212,7 +213,7 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
                 x={item.lx}
                 y={item.ly - 6}
                 textAnchor={item.textAnchor}
-                fill={isPassing ? '#f43f5e' : '#e7e5e4'}
+                fill={isPassing ? 'var(--destructive)' : 'var(--foreground)'}
                 fontSize="11"
                 fontWeight="600"
                 className="tracking-tight"
@@ -223,13 +224,13 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
                 x={item.lx}
                 y={item.ly + 7}
                 textAnchor={item.textAnchor}
-                fill={isPassing ? '#34d399' : '#a8a29e'}
+                fill={isPassing ? 'var(--success)' : 'var(--muted-foreground)'}
                 fontSize="10"
                 fontFamily="monospace"
                 fontWeight="500"
               >
                 {item.skill.scorePct}%
-                <tspan fill="#78716c" fontSize="9">
+                <tspan fill="var(--muted-foreground)" fontSize="9">
                   {' '}/ {item.skill.thresholdPct}%
                 </tspan>
               </text>

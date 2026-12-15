@@ -110,7 +110,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
                   cx="18"
                   cy="18"
                   r={radius}
-                  stroke={isPomodoroSprint ? '#ef4444' : isRunning ? '#10b981' : '#f59e0b'}
+                  stroke={isPomodoroSprint ? 'var(--destructive)' : isRunning ? 'var(--success)' : 'var(--warning)'}
                   strokeWidth="3.2"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}
@@ -191,7 +191,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
   return (
     <aside
       aria-label="Active Study Timer Dock"
-      className="w-full bg-surface/95 backdrop-blur-md border-b border-border shadow-2xs z-20 transition-all select-none"
+      className="w-full bg-surface md:bg-surface/95 md:backdrop-blur-md border-b border-border shadow-2xs z-20 transition-all select-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
         {/* Main Dock Row */}
@@ -212,7 +212,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
                   cx="18"
                   cy="18"
                   r={radius}
-                  stroke={isPomodoroSprint ? '#ef4444' : isRunning ? '#10b981' : '#f59e0b'}
+                  stroke={isPomodoroSprint ? 'var(--destructive)' : isRunning ? 'var(--success)' : 'var(--warning)'}
                   strokeWidth="3.2"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}

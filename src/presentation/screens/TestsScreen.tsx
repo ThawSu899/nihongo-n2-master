@@ -744,13 +744,13 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  isActive ? 'text-white' : 'text-muted-foreground hover:text-foreground'
+                  isActive ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeTestTab"
-                    className="absolute inset-0 bg-indigo-600 rounded-xl shadow-xs"
+                    className="absolute inset-0 bg-primary rounded-xl shadow-xs"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -1693,7 +1693,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             <PaperCard accent="indigo" padding="lg" radius="3xl" className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>

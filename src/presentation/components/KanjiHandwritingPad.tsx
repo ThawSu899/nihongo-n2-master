@@ -163,7 +163,11 @@ export const KanjiHandwritingPad: React.FC<KanjiHandwritingPadProps> = ({
       const isDark =
         typeof document !== 'undefined' &&
         document.documentElement.classList.contains('dark');
-      ctx.strokeStyle = isDark ? '#a5b4fc' : '#312e81';
+      const primaryCss =
+        typeof document !== 'undefined' && typeof getComputedStyle === 'function'
+          ? getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()
+          : '';
+      ctx.strokeStyle = primaryCss || (isDark ? '#818cf8' : '#4f46e5');
       ctx.lineWidth = 6;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';

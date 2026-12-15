@@ -1281,7 +1281,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFlipped(true)}
-                  className="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-[3px] border-indigo-800 active:translate-y-[1px] active:border-b-2 font-semibold text-xs tracking-wide transition-all shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="w-full py-4 rounded-2xl bg-primary hover:brightness-95 text-primary-foreground border border-b-[3px] border-black/20 active:translate-y-[1px] active:border-b-2 font-semibold text-xs tracking-wide transition-all shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span>အဖြေကြည့်မည် (Show Answer)</span>
                   <kbd className="px-2 py-0.5 rounded bg-black/20 border border-white/25 text-white text-[10px] font-mono">

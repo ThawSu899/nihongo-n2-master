@@ -386,7 +386,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       <div
                         key={i}
                         className={`w-1 rounded-full transition-all duration-100 ${
-                          isPlaying ? 'bg-rose-500 dark:bg-rose-400' : 'bg-stone-300 dark:bg-stone-700'
+                          isPlaying ? 'bg-rose-500 dark:bg-rose-400' : 'bg-[var(--border-strong)]'
                         }`}
                         style={{ height: `${Math.round(dynamicHeight * 24)}px` }}
                       />
@@ -613,7 +613,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       <div className="flex items-center gap-2">
                         <span
                           className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-xs ${
-                            speaker?.avatarBg || 'bg-stone-600'
+                            speaker?.avatarBg || 'bg-muted-foreground'
                           }`}
                         >
                           {speaker?.gender === 'female' ? 'မ' : speaker?.gender === 'male' ? 'ကျား' : 'ကြေညာ'}

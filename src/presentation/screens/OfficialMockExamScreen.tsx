@@ -532,7 +532,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                   <span>Flagged: {sectionFlaggedCount}</span>
                 </span>
                 <span className="flex items-center space-x-1.5 text-muted-foreground">
-                  <span className="w-2 h-2 rounded-full bg-stone-300 dark:bg-stone-700" />
+                  <span className="w-2 h-2 rounded-full bg-muted-foreground/40" />
                   <span>Remaining: {currentSectionQuestions.length - sectionAnsweredCount}</span>
                 </span>
               </div>
@@ -832,14 +832,14 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               onClick={() => handleSelectChoice(choice)}
                               className={`w-full text-left p-4 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                                 isSelected
-                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                                  ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-primary text-[var(--tone-indigo-fg)] ring-1 ring-ring'
                                   : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                               }`}
                             >
                               <span
                                 className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                                   isSelected
-                                    ? 'bg-indigo-600 text-white'
+                                    ? 'bg-primary text-primary-foreground'
                                     : 'bg-[var(--surface-subtle)] text-muted-foreground border border-border'
                                 }`}
                               >
@@ -899,14 +899,14 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           onClick={() => handleSelectChoice(choice)}
                           className={`w-full text-left p-4 rounded-xl border border-b-[3px] transition-all flex items-start space-x-3 cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             isSelected
-                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500'
+                              ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-primary text-[var(--tone-indigo-fg)] ring-1 ring-ring'
                               : 'bg-card border-border border-b-[var(--border-strong)] hover:bg-[var(--surface-subtle)] text-foreground'
                           }`}
                         >
                           <span
                             className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                               isSelected
-                                ? 'bg-indigo-600 text-white'
+                                ? 'bg-primary text-primary-foreground'
                                 : 'bg-[var(--surface-subtle)] text-muted-foreground border border-border'
                             }`}
                           >
@@ -1186,7 +1186,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                         </span>
                       </div>
 
-                      <div className="w-full bg-stone-200 dark:bg-stone-800 h-2 rounded-full overflow-hidden relative">
+                      <div className="w-full bg-muted h-2 rounded-full overflow-hidden relative">
                         <div
                           className="absolute top-0 bottom-0 w-0.5 bg-amber-500 z-10"
                           style={{ left: `${(19 / 60) * 100}%` }}

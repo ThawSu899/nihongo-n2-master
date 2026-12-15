@@ -127,7 +127,7 @@ const SettingSwitch: React.FC<{
     aria-label={label}
     onClick={onToggle}
     className={`w-11 h-6 flex items-center rounded-full p-1 transition duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-      checked ? 'bg-indigo-600 justify-end' : 'bg-[var(--border-strong)] justify-start'
+      checked ? 'bg-primary justify-end' : 'bg-[var(--border-strong)] justify-start'
     }`}
   >
     <span className="bg-white w-4 h-4 rounded-full shadow-xs" />

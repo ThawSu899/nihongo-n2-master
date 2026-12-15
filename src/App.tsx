@@ -830,7 +830,7 @@ function AppShell() {
                           handleStartStudy(targetLessonId);
                         }
                       }}
-                      className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-xs"
+                      className="px-3.5 py-1.5 rounded-xl bg-primary hover:brightness-95 text-primary-foreground text-xs font-semibold cursor-pointer shadow-xs"
                     >
                       Resume Session
                     </button>

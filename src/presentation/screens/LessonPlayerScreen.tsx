@@ -1511,7 +1511,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     setCurrentStage(9);
                     setExerciseIndex(0);
                   }}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-primary hover:brightness-95 text-primary-foreground text-xs font-semibold flex items-center gap-1.5 transition shadow-xs cursor-pointer"
                 >
                   <span>အဆင့် ၉: နားထောင်စွမ်းရည် လေ့ကျင့်ခန်း (Listening) →</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1722,7 +1722,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                                 <kbd
                                   className={`w-6 h-6 rounded-lg border text-[11px] flex items-center justify-center mr-2.5 font-mono font-bold shrink-0 ${
                                     isSelected && !feedback
-                                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                                      ? 'bg-primary border-primary text-primary-foreground'
                                       : isCorrectTile
                                       ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
                                       : isWrongSelectedTile
@@ -1822,7 +1822,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                             type="button"
                             onClick={handleCheckAnswer}
                             disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
-                            className="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-xs tracking-wide transition border-b-[3px] border-indigo-800 active:translate-y-[1px] active:border-b-2 shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="w-full py-3.5 rounded-2xl bg-primary hover:brightness-95 disabled:opacity-40 text-primary-foreground font-semibold text-xs tracking-wide transition border border-b-[3px] border-black/20 active:translate-y-[1px] active:border-b-2 shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <span>အဖြေစစ်ဆေးမည် (Check)</span>
                             <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">

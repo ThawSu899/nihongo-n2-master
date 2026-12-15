@@ -607,7 +607,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                     onClick={() => setSelectedLevel(lvl)}
                     className={`p-4 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between bg-card ${
                       active
-                        ? 'border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm'
+                        ? 'border-primary ring-2 ring-ring/20 shadow-sm'
                         : 'border-border hover:border-foreground/30 text-muted-foreground hover:text-foreground shadow-xs'
                     }`}
                   >
@@ -850,7 +850,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
           {/* Section Indicator Bar */}
           <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border pb-3 gap-2 flex-wrap">
             <div className="flex items-center space-x-2">
-              <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="font-bold text-foreground">{currentQ.sectionTitleJa}</span>
               <span className="text-muted-foreground font-myanmar">({currentQ.sectionTitleMy})</span>
             </div>
@@ -967,7 +967,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                     onClick={() => handleSelectChoice(currentQ.id, choice)}
                     className={`group relative flex items-center justify-between p-4 rounded-2xl border border-b-[3px] text-left transition-all cursor-pointer active:translate-y-[1px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isSelected
-                        ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 ring-2 ring-indigo-500/20 shadow-sm text-foreground'
+                        ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-primary ring-2 ring-ring/20 shadow-sm text-foreground'
                         : 'bg-[var(--surface-subtle)] hover:bg-card border-border border-b-[var(--border-strong)] text-foreground shadow-xs'
                     }`}
                   >
@@ -975,7 +975,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                       <span
                         className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-mono font-bold border transition ${
                           isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-600'
+                            ? 'bg-primary text-primary-foreground border-primary'
                             : 'bg-card border-border text-muted-foreground'
                         }`}
                       >
@@ -993,7 +993,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                     <div
                       className={`w-5 h-5 rounded-full border flex items-center justify-center transition ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-600 text-white'
+                          ? 'border-primary bg-primary text-primary-foreground'
                           : 'border-border bg-card'
                       }`}
                     >
@@ -1067,7 +1067,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                   <span>အလံပြ</span>
                 </span>
                 <span className="flex items-center space-x-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--border-strong)]" />
                   <span>မဖြေရသေး</span>
                 </span>
               </div>

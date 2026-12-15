@@ -134,7 +134,7 @@ export const PitchAccentVisualizer: React.FC<PitchAccentVisualizerProps> = ({
                 y1={highY}
                 x2={totalSvgWidth - paddingX}
                 y2={highY}
-                stroke="#e7e5e4"
+                stroke="var(--border)"
                 strokeWidth="1"
                 strokeDasharray="2,2"
                 opacity="0.8"
@@ -144,7 +144,7 @@ export const PitchAccentVisualizer: React.FC<PitchAccentVisualizerProps> = ({
                 y1={lowY}
                 x2={totalSvgWidth - paddingX}
                 y2={lowY}
-                stroke="#e7e5e4"
+                stroke="var(--border)"
                 strokeWidth="1"
                 strokeDasharray="2,2"
                 opacity="0.8"
@@ -154,7 +154,7 @@ export const PitchAccentVisualizer: React.FC<PitchAccentVisualizerProps> = ({
               <path
                 d={stepPath}
                 fill="none"
-                stroke="#4f46e5"
+                stroke="var(--primary)"
                 strokeWidth={compact ? 2.5 : 3}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -175,20 +175,26 @@ export const PitchAccentVisualizer: React.FC<PitchAccentVisualizerProps> = ({
                         cy={nodeY}
                         r={compact ? 6 : 8}
                         fill="none"
-                        stroke="#ef4444"
+                        stroke="var(--destructive)"
                         strokeWidth="1.2"
                         opacity="0.45"
                         className="animate-ping"
                       />
                     )}
 
-                    {/* Circle Node: High = Indigo, Low = Stone, Drop Nucleus = Rose */}
+                    {/* Circle Node: High = Primary, Low = Muted, Drop Nucleus = Destructive */}
                     <circle
                       cx={centerX}
                       cy={nodeY}
                       r={compact ? 3.5 : 4.5}
-                      fill={m.isDropNucleus ? '#ef4444' : m.level === 'H' ? '#4f46e5' : '#a8a29e'}
-                      stroke="#ffffff"
+                      fill={
+                        m.isDropNucleus
+                          ? 'var(--destructive)'
+                          : m.level === 'H'
+                          ? 'var(--primary)'
+                          : 'var(--muted-foreground)'
+                      }
+                      stroke="var(--card)"
                       strokeWidth={compact ? 1.5 : 2}
                     />
 
@@ -197,14 +203,14 @@ export const PitchAccentVisualizer: React.FC<PitchAccentVisualizerProps> = ({
                       <g>
                         <path
                           d={`M ${centerX - 3.5} ${nodeY - 6} L ${centerX + 3.5} ${nodeY - 6} L ${centerX} ${nodeY - 1.5} Z`}
-                          fill="#ef4444"
+                          fill="var(--destructive)"
                         />
                         <line
                           x1={centerX + moraStepWidth / 2}
                           y1={nodeY}
                           x2={centerX + moraStepWidth / 2}
                           y2={lowY}
-                          stroke="#ef4444"
+                          stroke="var(--destructive)"
                           strokeWidth="1.5"
                           strokeDasharray="1,1"
                         />
@@ -217,7 +223,13 @@ export const PitchAccentVisualizer: React.FC<PitchAccentVisualizerProps> = ({
                       y={nodeY - (compact ? 5 : 7)}
                       textAnchor="middle"
                       className="text-[9px] font-mono font-bold"
-                      fill={m.isDropNucleus ? '#ef4444' : m.level === 'H' ? '#4f46e5' : '#78716c'}
+                      fill={
+                        m.isDropNucleus
+                          ? 'var(--destructive)'
+                          : m.level === 'H'
+                          ? 'var(--primary)'
+                          : 'var(--muted-foreground)'
+                      }
                     >
                       {m.level}
                     </text>

@@ -432,7 +432,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                 }}
                 className={`p-3 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isPlaying && currentPlayingText === currentKana.char
-                    ? 'bg-indigo-600 text-white ring-4 ring-ring/20 animate-pulse shadow-sm'
+                    ? 'bg-primary text-primary-foreground ring-4 ring-ring/20 animate-pulse shadow-sm'
                     : 'bg-[var(--surface-subtle)] border border-border hover:border-[var(--border-strong)] text-foreground'
                 }`}
                 title={isPlaying && currentPlayingText === currentKana.char ? 'Stop audio' : 'Play pronunciation'}
@@ -595,7 +595,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                   }}
                   className={`p-2.5 rounded-xl border text-center cursor-pointer transition shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isActiveAudio
-                      ? 'bg-indigo-600 border-transparent text-white ring-2 ring-ring/40'
+                      ? 'bg-primary border-transparent text-primary-foreground ring-2 ring-ring/40'
                       : isMastered
                       ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
                       : 'bg-[var(--surface-subtle)] border-border text-foreground hover:bg-muted hover:border-[var(--border-strong)]'
