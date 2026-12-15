@@ -215,7 +215,8 @@ describe('Phase 2 AppSessionContext & Full-Screen AI Tutor Panel', () => {
     expect(standaloneHtml).toContain('flex-nowrap items-center overflow-x-auto no-scrollbar');
     expect(standaloneHtml).toContain('data-testid="aitutor-messages-scroll"');
     expect(standaloneHtml).toContain('data-testid="aitutor-messages-inner"');
-    expect(standaloneHtml).toContain('max-w-[900px] mx-auto w-full');
+    expect(standaloneHtml).toContain('w-full px-6');
+    expect(standaloneHtml).not.toContain('max-w-[900px]');
     expect(standaloneHtml).toContain('text-[16px] leading-[1.7]');
     expect(standaloneHtml).toContain('flex-1 min-h-0 overflow-y-auto');
     expect(standaloneHtml).toContain('data-testid="aitutor-suggested-chips"');

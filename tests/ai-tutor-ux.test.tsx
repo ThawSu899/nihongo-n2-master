@@ -155,7 +155,8 @@ describe('AI Tutor Focus Mode UX & Markdown Rendering', () => {
     expect(html).toContain('data-testid="aitutor-mode-context-bar"');
     expect(html).toContain('data-testid="aitutor-mode-tabs"');
     expect(html).toContain('data-testid="aitutor-lesson-context-strip"');
-    expect(html).toContain('max-w-[900px] mx-auto w-full');
+    expect(html).toContain('w-full px-6');
+    expect(html).not.toContain('max-w-[900px]');
     expect(html).toContain('text-[16px] leading-[1.7]');
     expect(html).toContain('data-testid="aitutor-suggested-chips"');
 

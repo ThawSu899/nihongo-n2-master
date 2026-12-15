@@ -1737,7 +1737,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           )}
 
-          {/* 5. Chat Messages Scroll Area (centered max-w-[900px] reading column) */}
+          {/* 5. Chat Messages Scroll Area (full-width w-full px-6) */}
           <div
             ref={messagesScrollRef}
             onScroll={(e) => {
@@ -1746,11 +1746,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               }
             }}
             data-testid="aitutor-messages-scroll"
-            className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-5 py-4 bg-[var(--surface-subtle)]/60"
+            className="flex-1 min-h-0 overflow-y-auto w-full px-6 py-4 bg-[var(--surface-subtle)]/60"
           >
             <div
               data-testid="aitutor-messages-inner"
-              className="max-w-[900px] mx-auto w-full space-y-4 text-[16px] leading-[1.7]"
+              className="w-full space-y-4 text-[16px] leading-[1.7]"
             >
               {messages.map((message, idx) => {
               const isUser = message.role === 'user';
@@ -1887,11 +1887,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 6. Prompt Suggestion Chips (single horizontal row above input, centered max-w-[900px]) */}
-          <div className="px-3 py-1.5 sm:px-5 bg-card border-t border-border shrink-0">
+          {/* 6. Prompt Suggestion Chips (single horizontal row above input, full-width w-full px-6) */}
+          <div className="w-full px-6 py-1.5 bg-card border-t border-border shrink-0">
             <div
               data-testid="aitutor-suggested-chips"
-              className="max-w-[900px] mx-auto w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
+              className="w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
             >
               <span className="text-[10px] uppercase font-mono text-muted-foreground shrink-0 font-semibold">
                 Suggested:
@@ -1910,12 +1910,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 7. Bottom Fixed Input Form Area (centered max-w-[900px]) */}
+          {/* 7. Bottom Fixed Input Form Area (full-width w-full px-6) */}
           <div
             data-testid="aitutor-input-footer"
-            className="px-3 py-2 sm:px-5 sm:py-2.5 bg-[var(--surface-subtle)] border-t border-border shrink-0"
+            className="w-full px-6 py-2 sm:py-2.5 bg-[var(--surface-subtle)] border-t border-border shrink-0"
           >
-            <div className="max-w-[900px] mx-auto w-full">
+            <div className="w-full">
               {isStreaming && (
                 <div className="mb-2 flex justify-center">
                   <Button
