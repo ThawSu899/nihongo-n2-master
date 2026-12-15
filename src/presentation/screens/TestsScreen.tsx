@@ -85,6 +85,7 @@ const TestsTabFallback: React.FC = () => (
   </div>
 );
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import {
   SUPPLEMENT_DOKKAI_PASSAGES,
   ALL_DOKKAI_PASSAGES,
@@ -190,6 +191,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       hasSrsData: false,
     });
   });
+  const feedback = useUIFeedbackOptional();
   const [weaknessReport, setWeaknessReport] = useState<WeaknessReport | null>(null);
   const [quarantineLeeches, setQuarantineLeeches] = useState<LeechItem[]>([]);
   const [rehabilitatingCardId, setRehabilitatingCardId] = useState<string | null>(null);
@@ -211,6 +213,10 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
 
   const showStatusNotification = (message: string, durationMs = 4000) => {
     if (!isMountedRef.current) return;
+    if (feedback) {
+      feedback.showToast(message, 'success', durationMs);
+      return;
+    }
     setStatusNotification(message);
     if (notificationTimerRef.current) {
       clearTimeout(notificationTimerRef.current);

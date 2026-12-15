@@ -304,11 +304,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     } catch (err) {
       console.error('[MockExam] Failed to generate exam:', err);
       const errMsg = 'စာမေးပွဲ မေးခွန်းများ ပြင်ဆင်ရာတွင် အမှားဖြစ်ပေါ်ခဲ့ပါသည်။';
-      if (feedback) {
-        feedback.showToast(errMsg, 'error');
-      } else {
-        alert(errMsg);
-      }
+      feedback?.showToast(errMsg, 'error');
     } finally {
       setIsLoading(false);
     }

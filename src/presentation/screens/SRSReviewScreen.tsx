@@ -54,6 +54,15 @@ const ITEM_TYPE_STYLES: Record<string, { label: string; tone: StatusTone }> = {
   kana: { label: 'ခါနာ (Kana)', tone: 'amber' },
 };
 
+export function maskClozeSentence(sentence: string, target: string): string {
+  if (!sentence || !target || target.trim().length === 0) return sentence;
+  const cleanTarget = target.trim();
+  if (sentence.includes(cleanTarget)) {
+    return sentence.split(cleanTarget).join('[ ____ ]');
+  }
+  return sentence;
+}
+
 export function resolveSrsSwipeAction(
   dx: number,
   dy: number,
@@ -101,6 +110,8 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   const [leechCount, setLeechCount] = useState<number>(0);
   const [isCramMode, setIsCramMode] = useState<boolean>(false);
   const [isReverseMode, setIsReverseMode] = useState<boolean>(false);
+  const [isContextClozeMode, setIsContextClozeMode] = useState<boolean>(false);
+  const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
 
   // Bunpro Replica Enhancements: Cloze Mode & Ghost Quarantine
   const [viewMode, setViewMode] = useState<'review' | 'ghosts'>('review');
@@ -123,6 +134,14 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   } = useAudioPlayer();
 
   const isDrawerOpen = selectedKanji !== null;
+
+  // Auto-play Japanese TTS audio when advancing or flipping if opted in
+  useEffect(() => {
+    const active = cards[currentIndex];
+    if (!autoPlayAudio || loading || !active || !active.prompt) return;
+    play(active.prompt);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlayAudio, currentIndex, isFlipped, loading]);
 
   // Reset timer when card changes or flips
   useEffect(() => {
@@ -629,6 +648,37 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
             <button
               type="button"
+              data-testid="srs-context-cloze-toggle"
+              aria-pressed={isContextClozeMode}
+              onClick={() => setIsContextClozeMode((prev) => !prev)}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isContextClozeMode
+                  ? 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)] font-bold shadow-2xs'
+                  : 'bg-card text-muted-foreground border-border hover:text-foreground'
+              }`}
+              title="Mask target word inside example sentences for active recall"
+            >
+              <span>{isContextClozeMode ? 'Blank: ON' : 'Blank: OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="srs-autoplay-toggle"
+              aria-pressed={autoPlayAudio}
+              onClick={() => setAutoPlayAudio((prev) => !prev)}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                autoPlayAudio
+                  ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border-[var(--tone-emerald-border)] font-bold shadow-2xs'
+                  : 'bg-card text-muted-foreground border-border hover:text-foreground'
+              }`}
+              title="Automatically play Japanese pronunciation when card opens or flips"
+            >
+              <Volume2 className="w-3 h-3" />
+              <span>{autoPlayAudio ? 'Auto Audio: ON' : 'Auto Audio'}</span>
+            </button>
+
+            <button
+              type="button"
               data-testid="srs-reverse-toggle"
               aria-pressed={isReverseMode}
               onClick={() => {
@@ -890,7 +940,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                           <div className="text-xs sm:text-sm text-foreground italic bg-[var(--surface-subtle)] p-3.5 rounded-2xl border border-border max-w-md mx-auto leading-relaxed">
                             &ldquo;
                             <InteractiveKanjiText
-                              text={currentCard.exampleSentence}
+                              text={
+                                isContextClozeMode && !isFlipped
+                                  ? maskClozeSentence(currentCard.exampleSentence, currentCard.prompt)
+                                  : isContextClozeMode
+                                  ? maskClozeSentence(currentCard.exampleSentence, currentCard.prompt)
+                                  : currentCard.exampleSentence
+                              }
                               sentenceContext={currentCard.exampleSentence}
                               onInspectKanji={handleInspectKanji}
                               kanjiClassName="hover:text-primary not-italic"

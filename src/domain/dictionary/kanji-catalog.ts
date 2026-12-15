@@ -4,7 +4,9 @@
  * and contextual example compounds for JLPT N2-N5 learners.
  */
 
-import { KANJI_GAP_CATALOG } from './kanji-gap-catalog';
+import { KANJI_GAP_PART1 } from './kanji-gap-part1';
+import { KANJI_GAP_PART2 } from './kanji-gap-part2';
+import { KANJI_GAP_PART3 } from './kanji-gap-part3';
 
 export interface KanjiRadicalComponent {
   char: string;
@@ -41,7 +43,9 @@ export interface KanjiDetail {
 // -------------------------------------------------------------------------------------
 
 export const CURATED_KANJI_CATALOG: Record<string, KanjiDetail> = {
-  ...KANJI_GAP_CATALOG,
+  ...KANJI_GAP_PART1,
+  ...KANJI_GAP_PART2,
+  ...KANJI_GAP_PART3,
 契: {
     char: '契',
     level: 'N2',
@@ -18320,4 +18324,41 @@ export function getOrDecomposeKanji(char: string, sentenceContext?: string): Kan
         ]
       : [],
   };
+}
+
+let asyncGapCache: Record<string, KanjiDetail> | null = null;
+
+/**
+ * Dynamically loads all 3 split Kanji gap shards on demand for async drawer/tutor inspection.
+ */
+export async function loadKanjiGapCatalogAsync(): Promise<Record<string, KanjiDetail>> {
+  if (asyncGapCache) return asyncGapCache;
+  const [m1, m2, m3] = await Promise.all([
+    import('./kanji-gap-part1'),
+    import('./kanji-gap-part2'),
+    import('./kanji-gap-part3'),
+  ]);
+  asyncGapCache = {
+    ...m1.KANJI_GAP_PART1,
+    ...m2.KANJI_GAP_PART2,
+    ...m3.KANJI_GAP_PART3,
+  };
+  return asyncGapCache;
+}
+
+/**
+ * Async-first Kanji lookup ensuring sharded gap modules are resolved before decomposition fallback.
+ */
+export async function getOrDecomposeKanjiAsync(
+  char: string,
+  sentenceContext?: string
+): Promise<KanjiDetail> {
+  if (CURATED_KANJI_CATALOG[char]) {
+    return CURATED_KANJI_CATALOG[char];
+  }
+  const gap = await loadKanjiGapCatalogAsync();
+  if (gap[char]) {
+    return gap[char];
+  }
+  return getOrDecomposeKanji(char, sentenceContext);
 }

@@ -212,11 +212,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
       }
     }
     const msg = `Added ${filteredKana.length} ${selectedScript} cards to your SRS review queue!`;
-    if (uiFeedback) {
-      uiFeedback.showToast(msg, 'success');
-    } else {
-      alert(msg);
-    }
+    uiFeedback?.showToast(msg, 'success');
   };
 
   const handleSwitchScript = (script: 'hiragana' | 'katakana') => {

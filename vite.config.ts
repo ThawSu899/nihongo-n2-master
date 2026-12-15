@@ -51,7 +51,7 @@ export default defineConfig(() => {
           globIgnores: [
             '**/content/**',
             '**/assets/kanji-catalog-*.js',
-            '**/assets/kanji-gap-catalog-*.js',
+            '**/assets/kanji-gap-*.js',
             '**/assets/shard-*.js',
             '**/assets/n[2345].l*.js',
           ],
@@ -187,7 +187,9 @@ export default defineConfig(() => {
               if (id.includes('dexie') || id.includes('ts-fsrs')) return 'vendor-data';
               if (id.includes('react')) return 'vendor-react';
             }
-            if (id.includes('kanji-gap-catalog')) return 'kanji-gap-catalog';
+            if (id.includes('kanji-gap-part1')) return 'kanji-gap-part1';
+            if (id.includes('kanji-gap-part2')) return 'kanji-gap-part2';
+            if (id.includes('kanji-gap-part3')) return 'kanji-gap-part3';
           },
         },
       },

@@ -10,10 +10,13 @@
     "preview": "vite preview",
     "test": "vitest run --maxWorkers=4",
     "test:e2e": "node tests/e2e/playwright-smoke.mjs",
+    "check:bundle": "node scripts/check-bundle-budget.mjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit && oxlint src"
   },
   "dependencies": {
+    "@fontsource/noto-sans-myanmar": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@google/genai": "^3.6.1",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",

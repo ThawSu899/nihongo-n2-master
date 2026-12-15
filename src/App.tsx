@@ -108,6 +108,11 @@ const NotesHubModal = lazy(() =>
     default: m.NotesHubModal,
   }))
 );
+const ShortcutsHelpModal = lazy(() =>
+  import('./presentation/components/ShortcutsHelpModal').then((m) => ({
+    default: m.ShortcutsHelpModal,
+  }))
+);
 
 import {
   ACTIVE_VIEW_STORAGE_KEY,
@@ -179,6 +184,7 @@ function AppShell() {
   const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   const [isNotesHubOpen, setIsNotesHubOpen] = useState<boolean>(false);
+  const [isShortcutsOpen, setIsShortcutsOpen] = useState<boolean>(false);
   const [paletteSelectedKanji, setPaletteSelectedKanji] = useState<KanjiDetail | null>(null);
   const [isReferenceModalOpen, setIsReferenceModalOpen] = useState<boolean>(false);
   const [referenceWorkbenchTab, setReferenceWorkbenchTab] = useState<'counters' | 'expressions' | 'mistakes'>('counters');
@@ -296,16 +302,51 @@ function AppShell() {
     priority: 1,
   });
 
-  // Secondary Ctrl+K handler
   useEffect(() => {
-    const handleCtrlK = (e: KeyboardEvent) => {
+    if (isShortcutsOpen) {
+      registerModal('shortcuts_help_modal');
+    } else {
+      unregisterModal('shortcuts_help_modal');
+    }
+  }, [isShortcutsOpen, registerModal, unregisterModal]);
+
+  // Global Ctrl+K (Command Palette) & ? / Ctrl+/ (Keyboard Shortcuts Cheatsheet)
+  useEffect(() => {
+    const handleGlobalKeys = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsShortcutsOpen(false);
+        setIsNotesHubOpen(false);
+        setIsCommandPaletteOpen(false);
+        setIsDiagnosticsOpen(false);
+        setIsReferenceModalOpen(false);
+        setPaletteSelectedKanji(null);
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsCommandPaletteOpen((prev) => !prev);
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === '/') {
+        e.preventDefault();
+        setIsShortcutsOpen((prev) => !prev);
+        return;
+      }
+      if (
+        e.key === '?' &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !(e.target instanceof HTMLInputElement) &&
+        !(e.target instanceof HTMLTextAreaElement) &&
+        !(e.target instanceof HTMLSelectElement)
+      ) {
+        e.preventDefault();
+        setIsShortcutsOpen((prev) => !prev);
       }
     };
-    window.addEventListener('keydown', handleCtrlK);
-    return () => window.removeEventListener('keydown', handleCtrlK);
+    window.addEventListener('keydown', handleGlobalKeys);
+    return () => window.removeEventListener('keydown', handleGlobalKeys);
   }, []);
 
   // Timer hook
@@ -1054,6 +1095,16 @@ function AppShell() {
             isOpen={isReferenceModalOpen}
             onClose={() => setIsReferenceModalOpen(false)}
             initialTab={referenceWorkbenchTab}
+          />
+        </Suspense>
+      )}
+
+      {/* Global Keyboard Shortcuts Help Overlay (? / Ctrl+/) */}
+      {isShortcutsOpen && (
+        <Suspense fallback={null}>
+          <ShortcutsHelpModal
+            isOpen={isShortcutsOpen}
+            onClose={() => setIsShortcutsOpen(false)}
           />
         </Suspense>
       )}

@@ -15,6 +15,7 @@ import {
 import {
   ankiSyncService,
   AnkiSyncStatus,
+  AnkiDryRunReport,
   DEFAULT_ANKI_TARGET_DECK,
   isRemoteHttpsContext,
 } from '../../services/anki-sync';
@@ -38,6 +39,8 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
   const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
   const [customDeckInput, setCustomDeckInput] = useState<string>('');
   const [deckSearchQuery, setDeckSearchQuery] = useState<string>('');
+  const [dryRunReport, setDryRunReport] = useState<AnkiDryRunReport | null>(null);
+  const [isVerifyingDryRun, setIsVerifyingDryRun] = useState<boolean>(false);
 
   // Subscribe to AnkiSyncService updates
   useEffect(() => {
@@ -65,6 +68,16 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
   const handleTestConnection = useCallback(async () => {
     await ankiSyncService.checkConnection();
     await ankiSyncService.refreshCounts();
+  }, []);
+
+  const handleDryRunVerify = useCallback(async () => {
+    setIsVerifyingDryRun(true);
+    try {
+      const report = await ankiSyncService.verifyAnkiDryRun();
+      setDryRunReport(report);
+    } finally {
+      setIsVerifyingDryRun(false);
+    }
   }, []);
 
   const handleSyncNow = useCallback(async () => {
@@ -196,6 +209,18 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                 {syncStatus.queueCount}
               </StatusBadge>
             )}
+          </Button>
+
+          {/* Dry-Run Compatibility Verify Button */}
+          <Button
+            data-testid="anki-dryrun-verify-btn"
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={handleDryRunVerify}
+            disabled={isVerifyingDryRun || syncStatus.isSyncing}
+          >
+            <span className="font-mono">{isVerifyingDryRun ? 'Verifying...' : 'Dry-Run Verify'}</span>
           </Button>
 
           {/* Test Connection Button */}
@@ -537,6 +562,65 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
               )}
             </AnimatePresence>
           </motion.div>
+        )}
+
+        {/* Dry-Run Payload & Model Field Compatibility Preview */}
+        {dryRunReport && (
+          <div
+            data-testid="anki-dryrun-preview"
+            className="p-3 rounded-xl bg-card border border-border space-y-2 text-xs"
+          >
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <span className="font-bold text-foreground">
+                Anki Dry-Run Preview ({dryRunReport.targetDeck})
+              </span>
+              <StatusBadge
+                tone={
+                  dryRunReport.connected && dryRunReport.missingFields.length === 0
+                    ? 'emerald'
+                    : 'amber'
+                }
+                size="xs"
+                className="font-mono"
+              >
+                {dryRunReport.connected
+                  ? `Deck: ${dryRunReport.deckExists ? 'OK' : 'Will Auto-Create'} · Model: ${
+                      dryRunReport.modelExists ? 'OK' : 'Missing'
+                    }`
+                  : 'Offline / Unreachable'}
+              </StatusBadge>
+            </div>
+            {dryRunReport.error && (
+              <p className="text-[11px] text-[var(--tone-rose-fg)] font-mono">
+                {dryRunReport.error}
+              </p>
+            )}
+            {dryRunReport.missingFields.length > 0 && dryRunReport.connected && (
+              <p className="text-[11px] text-[var(--tone-amber-fg)] font-mono">
+                Missing Note Fields for &ldquo;{dryRunReport.targetModel}&rdquo;:{' '}
+                {dryRunReport.missingFields.join(', ')}
+              </p>
+            )}
+            {dryRunReport.previewPayloads.length > 0 ? (
+              <div className="space-y-1">
+                {dryRunReport.previewPayloads.map((p) => (
+                  <div
+                    key={p.cardId}
+                    className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-subtle)] border border-border flex items-center justify-between text-[11px] font-mono"
+                  >
+                    <span className="truncate font-japanese">{p.prompt}</span>
+                    <span className="text-muted-foreground shrink-0 ml-2">
+                      Front:{p.hasFront ? '✓' : '✗'} Back:{p.hasBack ? '✓' : '✗'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-muted-foreground font-mono">
+                No SRS cards queued locally to preview yet.
+              </p>
+            )}
+          </div>
         )}
 
         {/* Disconnected View: Troubleshooting Instructions */}

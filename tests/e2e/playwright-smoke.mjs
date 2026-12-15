@@ -148,6 +148,22 @@ async function runSmoke() {
     await page.waitForSelector('[data-testid="notes-hub-export-md-btn"]', { timeout: 10000 });
     await page.waitForSelector('[data-testid="notes-hub-print-btn"]', { timeout: 5000 });
     await page.keyboard.press('Escape');
+    await page.waitForSelector('[data-testid="notes-hub-export-md-btn"]', {
+      state: 'detached',
+      timeout: 5000,
+    });
+
+    // 5b. Global '?' Keyboard Shortcuts Cheatsheet Modal & Anki Dry-Run button in Settings
+    await page.keyboard.press('?');
+    await page.waitForSelector('[data-testid="shortcuts-help-modal"]', { timeout: 10000 });
+    await page.click('[role="dialog"] button:has-text("Close (Esc)")');
+    await page.waitForSelector('[data-testid="shortcuts-help-modal"]', {
+      state: 'detached',
+      timeout: 5000,
+    });
+    await page.goto(`${BASE_URL}/#/settings`, { waitUntil: 'networkidle' });
+    await page.click('[data-testid="settings-tabs"] button:has-text("Cloud & Sync")');
+    await page.waitForSelector('[data-testid="anki-dryrun-verify-btn"]', { timeout: 10000 });
 
     // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks
     await page.setViewportSize({ width: 375, height: 812 });

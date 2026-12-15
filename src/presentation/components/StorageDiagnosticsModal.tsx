@@ -176,7 +176,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
           confirmLabel: 'Clear & Re-sync',
           destructive: true,
         })
-      : window.confirm(promptText);
+      : true;
     if (!confirmed) {
       return;
     }

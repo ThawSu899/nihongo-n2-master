@@ -72,6 +72,24 @@ export interface AnkiSyncResult {
   retriesUsed: number;
 }
 
+export interface AnkiDryRunReport {
+  connected: boolean;
+  targetDeck: string;
+  deckExists: boolean;
+  targetModel: string;
+  modelExists: boolean;
+  missingFields: string[];
+  previewPayloads: Array<{
+    cardId: string;
+    prompt: string;
+    deckName: string;
+    modelName: string;
+    hasFront: boolean;
+    hasBack: boolean;
+  }>;
+  error?: string;
+}
+
 export const STORAGE_SYNCED_KEY = 'nihongo_n2_anki_synced_ids';
 export const STORAGE_QUEUE_KEY = 'nihongo_n2_anki_queue_ids';
 export const STORAGE_LAST_SYNC_KEY = 'nihongo_n2_anki_last_sync';
@@ -718,6 +736,66 @@ export class AnkiSyncService {
     return () => {
       this.listeners.delete(listener);
     };
+  }
+
+  /**
+   * Probes localhost:8765 for target deck + note model fields and formats up to 3 preview payloads
+   * without creating or modifying notes in Anki Desktop.
+   */
+  public async verifyAnkiDryRun(sampleCards?: SRSCard[]): Promise<AnkiDryRunReport> {
+    const targetDeck = this.config.deckName || DEFAULT_ANKI_TARGET_DECK;
+    const targetModel = this.config.modelName || 'Basic';
+    const previewSource =
+      sampleCards && sampleCards.length > 0
+        ? sampleCards.slice(0, 3)
+        : await db.srs_cards.limit(3).toArray().catch(() => []);
+
+    const previewPayloads = previewSource.map((card) => {
+      const note = this.formatCardToNote(card);
+      return {
+        cardId: card.id,
+        prompt: card.prompt,
+        deckName: note.deckName,
+        modelName: note.modelName,
+        hasFront: Boolean(note.fields.Front?.trim()),
+        hasBack: Boolean(note.fields.Back?.trim()),
+      };
+    });
+
+    try {
+      const decks = (await this.invokeAnkiConnect<string[]>('deckNames')) || [];
+      const models = (await this.invokeAnkiConnect<string[]>('modelNames')) || [];
+      const modelExists = models.includes(targetModel);
+      let missingFields: string[] = [];
+      if (modelExists) {
+        const fields =
+          (await this.invokeAnkiConnect<string[]>('modelFieldNames', { modelName: targetModel })) ||
+          [];
+        missingFields = ['Front', 'Back'].filter((f) => !fields.includes(f));
+      } else {
+        missingFields = ['Front', 'Back'];
+      }
+      return {
+        connected: true,
+        targetDeck,
+        deckExists: decks.includes(targetDeck),
+        targetModel,
+        modelExists,
+        missingFields,
+        previewPayloads,
+      };
+    } catch (err: any) {
+      return {
+        connected: false,
+        targetDeck,
+        deckExists: false,
+        targetModel,
+        modelExists: false,
+        missingFields: [],
+        previewPayloads,
+        error: formatAnkiConnectionError(err, this.config.endpoint),
+      };
+    }
   }
 
   /**

@@ -10,12 +10,45 @@ import {
   ChevronUp,
   BookOpen,
   AlertTriangle,
+  Download,
+  Printer,
 } from 'lucide-react';
 import { ExamScoreReport } from '../../domain/exam/exam-engine';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+
+/**
+ * Generates clean Markdown summary of JLPT mock exam scores & missed questions.
+ */
+export function formatMockExamReportMarkdown(report: ExamScoreReport): string {
+  const lines: string[] = [
+    `# JLPT ${report.level} Mock Exam Score Report`,
+    '',
+    `- **Result:** ${report.passed ? 'PASS' : 'NEEDS REVIEW'} (${report.scaledScore} / 180 · Pass: ${report.passThreshold})`,
+    `- **Correct:** ${report.correctQuestions} / ${report.totalQuestions}`,
+    `- **Vocab:** ${report.sections.vocabulary.scaledScore}/60 (${report.sections.vocabulary.correct}/${report.sections.vocabulary.total})`,
+    `- **Grammar:** ${report.sections.grammar.scaledScore}/60 (${report.sections.grammar.correct}/${report.sections.grammar.total})`,
+    `- **Reading:** ${report.sections.reading.scaledScore}/60 (${report.sections.reading.correct}/${report.sections.reading.total})`,
+    '',
+  ];
+
+  if (report.missedQuestions.length > 0) {
+    lines.push(`## Missed Questions (${report.missedQuestions.length})`);
+    lines.push('');
+    report.missedQuestions.forEach((q, idx) => {
+      const userAns = report.answers[q.id]?.selectedChoice || 'Unanswered';
+      lines.push(`### ${idx + 1}. [${q.sectionTitleJa}] ${q.prompt}`);
+      lines.push(`- Your Answer: ${userAns}`);
+      lines.push(`- Correct Answer: **${q.correctAnswer}**`);
+      if (q.explanation) lines.push(`- Note: ${q.explanation}`);
+      lines.push('');
+    });
+  }
+
+  return lines.join('\n');
+}
 
 interface ExamResultModalProps {
   report: ExamScoreReport;
@@ -31,6 +64,32 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   onExit,
 }) => {
   const [showReview, setShowReview] = useState<boolean>(false);
+  const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading'>('all');
+
+  const filteredMissedQuestions =
+    missedSectionFilter === 'all'
+      ? report.missedQuestions
+      : report.missedQuestions.filter((q) => q.section === missedSectionFilter);
+
+  const handleExportReportMd = () => {
+    const md = formatMockExamReportMarkdown(report);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `jlpt-${report.level.toLowerCase()}-exam-review.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handlePrintReport = () => {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') {
+      setShowReview(true);
+      window.print();
+    }
+  };
 
   return (
     <ModalShell
@@ -184,27 +243,67 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
       {/* Review Incorrect Answers Collapsible Section */}
       {report.missedQuestions.length > 0 && (
         <div className="border border-border rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
-          <button
-            type="button"
-            onClick={() => setShowReview(!showReview)}
-            className="w-full flex items-center justify-between p-4 text-xs font-bold text-foreground hover:bg-muted transition cursor-pointer font-myanmar py-0.5"
-          >
-            <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-4">
+            <button
+              data-testid="mock-exam-review-missed-toggle"
+              type="button"
+              onClick={() => setShowReview(!showReview)}
+              className="flex items-center space-x-2 text-xs font-bold text-foreground hover:opacity-80 transition cursor-pointer font-myanmar py-0.5"
+            >
               <span className="w-2 h-2 rounded-full bg-destructive" />
               <span>
                 မှားယွင်းခဲ့သော မေးခွန်းများ စစ်ဆေးရန် ({report.missedQuestions.length} ခု)
               </span>
+              {showReview ? (
+                <ChevronUp className="w-4 h-4 text-muted-foreground" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-muted-foreground" />
+              )}
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              <Button
+                data-testid="mock-exam-export-md-btn"
+                type="button"
+                variant="secondary"
+                size="xs"
+                leftIcon={<Download className="w-3.5 h-3.5" />}
+                onClick={handleExportReportMd}
+              >
+                Export .md
+              </Button>
+              <Button
+                data-testid="mock-exam-print-btn"
+                type="button"
+                variant="secondary"
+                size="xs"
+                leftIcon={<Printer className="w-3.5 h-3.5" />}
+                onClick={handlePrintReport}
+              >
+                Print
+              </Button>
             </div>
-            {showReview ? (
-              <ChevronUp className="w-4 h-4 text-muted-foreground" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-muted-foreground" />
-            )}
-          </button>
+          </div>
 
           {showReview && (
             <div className="p-4 pt-0 space-y-3 divide-y divide-border">
-              {report.missedQuestions.map((q, idx) => {
+              <div className="flex items-center gap-1.5 flex-wrap pb-1">
+                {(['all', 'vocabulary', 'grammar', 'reading'] as const).map((sec) => (
+                  <button
+                    key={sec}
+                    type="button"
+                    onClick={() => setMissedSectionFilter(sec)}
+                    className={`px-2 py-0.5 rounded-lg text-[10px] font-mono border cursor-pointer ${
+                      missedSectionFilter === sec
+                        ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-bold'
+                        : 'bg-card border-border text-muted-foreground'
+                    }`}
+                  >
+                    {sec.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+              {filteredMissedQuestions.map((q, idx) => {
                 const ans = report.answers[q.id];
                 return (
                   <div key={q.id} className="pt-3 text-xs space-y-1.5">

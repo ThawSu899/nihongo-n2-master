@@ -36,6 +36,30 @@ export interface KaiwaSpokenExpression {
   nuanceMy: string;
 }
 
+/**
+ * Computes character bigram/unigram overlap score (0-100%) between expected Japanese line
+ * and learner SpeechRecognition transcript (ignoring punctuation and whitespace).
+ */
+export function calculateJapaneseTranscriptSimilarity(expected: string, spoken: string): number {
+  const clean = (s: string) =>
+    s.replace(/[\s。、！？「」『』・.,!?()（）]/g, '').trim();
+  const a = clean(expected);
+  const b = clean(spoken);
+  if (!a || !b) return 0;
+  if (a === b) return 100;
+
+  let matches = 0;
+  const remaining = b.split('');
+  for (const ch of a) {
+    const idx = remaining.indexOf(ch);
+    if (idx !== -1) {
+      matches += 1;
+      remaining.splice(idx, 1);
+    }
+  }
+  return Math.min(100, Math.round((matches / Math.max(a.length, b.length)) * 100));
+}
+
 export interface KaiwaScenarioItem {
   id: string;
   level: 'N5' | 'N4' | 'N3' | 'N2';
@@ -131,6 +155,12 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   const [pcmLevel, setPcmLevel] = useState<number>(0);
   const [recordings, setRecordings] = useState<Record<number, string>>({});
   const [playingRecordedTurn, setPlayingRecordedTurn] = useState<number | null>(null);
+  const [speechCheckTurnIdx, setSpeechCheckTurnIdx] = useState<number | null>(null);
+  const [speechResults, setSpeechResults] = useState<
+    Record<number, { transcript: string; score: number }>
+  >({});
+
+  const speechRecRef = useRef<any>(null);
 
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -144,6 +174,14 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
     checkJapaneseVoiceSupport().then(setTtsDiagnostics);
 
     return () => {
+      if (speechRecRef.current) {
+        try {
+          speechRecRef.current.abort();
+        } catch {
+          // Ignore SpeechRecognition abort error
+        }
+        speechRecRef.current = null;
+      }
       // Cleanup Web Audio, recorder streams, object URLs, and playback on unmount
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
       if (mediaRecorderRef.current) {
@@ -309,6 +347,57 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
       } else {
         play(turn.ja || turn.text, turn.audio, turn.speaker);
       }
+    }
+  };
+
+  const handleSpeechCheck = (turnIndex: number, expectedText: string) => {
+    if (typeof window === 'undefined') return;
+    const SpeechRecognitionCtor =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognitionCtor) {
+      setSpeechResults((prev) => ({
+        ...prev,
+        [turnIndex]: {
+          transcript: 'Browser SpeechRecognition unsupported (use Mic Record above).',
+          score: 0,
+        },
+      }));
+      return;
+    }
+
+    if (speechCheckTurnIdx === turnIndex && speechRecRef.current) {
+      try {
+        speechRecRef.current.stop();
+      } catch {
+        // Ignore stop errors
+      }
+      setSpeechCheckTurnIdx(null);
+      return;
+    }
+
+    try {
+      stop();
+      speechRecRef.current?.abort?.();
+      const rec = new SpeechRecognitionCtor();
+      rec.lang = 'ja-JP';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = (event: any) => {
+        const transcript = event?.results?.[0]?.[0]?.transcript || '';
+        const score = calculateJapaneseTranscriptSimilarity(expectedText, transcript);
+        setSpeechResults((prev) => ({ ...prev, [turnIndex]: { transcript, score } }));
+      };
+      rec.onerror = () => {
+        setSpeechCheckTurnIdx(null);
+      };
+      rec.onend = () => {
+        setSpeechCheckTurnIdx((cur) => (cur === turnIndex ? null : cur));
+      };
+      speechRecRef.current = rec;
+      setSpeechCheckTurnIdx(turnIndex);
+      rec.start();
+    } catch {
+      setSpeechCheckTurnIdx(null);
     }
   };
 
@@ -834,8 +923,41 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                       </span>
                     </motion.button>
                   )}
+
+                  {/* SpeechRecognition Live Check */}
+                  <button
+                    data-testid="shadowing-speech-check-btn"
+                    type="button"
+                    onClick={() => handleSpeechCheck(i, turn.ja || turn.text)}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs border transition cursor-pointer shadow-xs ${
+                      speechCheckTurnIdx === i
+                        ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-bold animate-pulse'
+                        : 'bg-card hover:bg-[var(--surface-subtle)] border-border text-foreground'
+                    }`}
+                    title="Check spoken Japanese accuracy using Web Speech Recognition"
+                  >
+                    {speechCheckTurnIdx === i ? 'Listening...' : 'Speech Check'}
+                  </button>
                 </div>
               </div>
+
+              {speechResults[i] && (
+                <div
+                  data-testid="shadowing-speech-result"
+                  className="px-3 py-1.5 rounded-xl bg-[var(--surface-subtle)] border border-border text-xs flex items-center justify-between gap-2"
+                >
+                  <span className="font-japanese text-foreground truncate">
+                    Heard: {speechResults[i].transcript}
+                  </span>
+                  <StatusBadge
+                    tone={speechResults[i].score >= 70 ? 'emerald' : 'amber'}
+                    size="xs"
+                    className="font-mono font-bold shrink-0"
+                  >
+                    Match: {speechResults[i].score}%
+                  </StatusBadge>
+                </div>
+              )}
 
               {/* Japanese dialogue line with Furigana Toggle */}
               <div className="text-base sm:text-lg font-japanese font-medium text-foreground leading-relaxed">

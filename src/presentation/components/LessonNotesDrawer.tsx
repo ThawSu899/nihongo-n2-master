@@ -81,7 +81,7 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
           confirmLabel: 'ဖျက်မည် (Clear)',
           destructive: true,
         })
-      : window.confirm(promptText);
+      : true;
     if (confirmed) {
       setNotes('');
       setLessonNoteText(lessonId, '');

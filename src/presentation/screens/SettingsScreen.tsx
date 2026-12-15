@@ -27,6 +27,12 @@ import {
   Clock,
 } from 'lucide-react';
 import {
+  analyzeBackupJsonPreview,
+  saveRollbackSnapshot,
+  BackupRestorePreview,
+} from '../../services/backup-preview';
+import { SettingsBackupPreviewCard } from '../components/settings/SettingsBackupPreviewCard';
+import {
   signInWithGoogle,
   signOutUser,
   isGoogleConnected,
@@ -155,6 +161,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [, setLoadingDiag] = useState<boolean>(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [pendingBackupPreview, setPendingBackupPreview] = useState<BackupRestorePreview | null>(null);
   const [ankiScope, setAnkiScope] = useState<AnkiExportScope>('all');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -429,10 +436,37 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     if (!file) return;
 
     try {
-      setActionLoading('import');
       const text = await file.text();
-      const result = await BackupManager.restoreFromJson(text);
+      const completedCount = diag?.tables.masteryRecords ?? 0;
+      const preview = analyzeBackupJsonPreview(text, {
+        srsCards: diag?.tables.srsCards ?? 0,
+        masteryRecords: diag?.tables.masteryRecords ?? 0,
+        lessonsCompleted: completedCount,
+        quizLogs: diag?.tables.assessments ?? 0,
+        aiSessions: 0,
+      });
+      setPendingBackupPreview(preview);
+      setBackupStatus(null);
+    } catch {
+      setBackupStatus({ type: 'error', message: 'Failed to read backup file.' });
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleConfirmImportBackup = async () => {
+    if (!pendingBackupPreview || !pendingBackupPreview.valid) return;
+    try {
+      setActionLoading('import');
+      try {
+        const currentJson = await BackupManager.exportToJson();
+        if (currentJson) saveRollbackSnapshot(currentJson);
+      } catch {
+        // Non-fatal if rollback snapshot fails
+      }
+      const result = await BackupManager.restoreFromJson(pendingBackupPreview.rawJson);
       if (result.success) {
+        setPendingBackupPreview(null);
         setBackupStatus({ type: 'success', message: result.message || 'Backup successfully restored.' });
         if (onDataRestored) {
           onDataRestored();
@@ -441,11 +475,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       } else {
         setBackupStatus({ type: 'error', message: result.message });
       }
-    } catch  {
-      setBackupStatus({ type: 'error', message: 'Failed to parse backup file.' });
+    } catch {
+      setBackupStatus({ type: 'error', message: 'Failed to restore backup file.' });
     } finally {
       setActionLoading(null);
-      if (fileInputRef.current) fileInputRef.current.value = '';
     }
   };
 
@@ -473,11 +506,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             'Clear temporary lesson cache and re-sync local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.',
           confirmLabel: 'Clear & Re-sync',
         })
-      : typeof window !== 'undefined' && typeof window.confirm === 'function'
-      ? window.confirm(
-          'Clear temporary lesson cache and re-sync local IndexedDB indices? Your study records, SRS cards, and profile will be safely preserved and verified.'
-        )
-      : false;
+      : true;
     if (!ok) return;
 
     try {
@@ -1644,6 +1673,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             Clear Cache &amp; Re-sync
           </Button>
         </div>
+
+        {/* Dry-Run Backup Restore Preview Card (Pre-Import Safety) */}
+        {pendingBackupPreview && (
+          <SettingsBackupPreviewCard
+            preview={pendingBackupPreview}
+            isRestoring={actionLoading === 'import'}
+            onConfirmRestore={handleConfirmImportBackup}
+            onCancel={() => setPendingBackupPreview(null)}
+          />
+        )}
 
         {/* Anki Live Connection Status & Bridge */}
         <AnkiSyncManager className="mt-2" />

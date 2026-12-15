@@ -207,18 +207,10 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
       const updated = await loadSavedLearningReports();
       setReports(updated);
       const msg = 'သင်ယူမှုအစီရင်ခံစာကို AI Notes ထဲတွင် သိမ်းဆည်းပြီးပါပြီ။ (Report saved!)';
-      if (feedback) {
-        feedback.showToast(msg, 'success');
-      } else {
-        alert(msg);
-      }
+      feedback?.showToast(msg, 'success');
     } catch (err: any) {
       const errMsg = `Report save failed: ${err.message}`;
-      if (feedback) {
-        feedback.showToast(errMsg, 'error');
-      } else {
-        alert(errMsg);
-      }
+      feedback?.showToast(errMsg, 'error');
     }
   };
 
@@ -231,7 +223,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
           confirmLabel: 'Delete',
           destructive: true,
         })
-      : window.confirm('Delete this saved learning report?');
+      : true;
     if (!confirmed) return;
     await deleteLearningReport(reportId);
     setReports((prev) => prev.filter((r) => r.id !== reportId));
