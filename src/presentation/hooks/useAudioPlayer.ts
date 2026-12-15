@@ -563,6 +563,13 @@ export function useAudioPlayer() {
     setActiveSpeaker(null);
   }, [stopShadowingLoop]);
 
+  // Cancel all active TTS, HTMLAudio, and shadowing loop timers when the host unmounts
+  useEffect(() => {
+    return () => {
+      stop();
+    };
+  }, [stop]);
+
   /**
    * Replays a Japanese sentence or item 3 times with a 1.5-second pause between repetitions
    * for vocal shadowing practice.

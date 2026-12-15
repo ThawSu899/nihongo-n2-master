@@ -28,6 +28,7 @@ import {
 } from '../components/ActiveRecallMaskingBar';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
+import { useAppSessionOptional, LevelDecksFilterState } from '../context/AppSessionContext';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
@@ -239,9 +240,55 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
   initialLevel = 'N5',
   initialTab = 'vocab',
 }) => {
-  const [selectedLevel, setSelectedLevel] = useState<JLPTLevel>(initialLevel);
-  const [studyMode, setStudyMode] = useState<StudyMode>('list');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const appSession = useAppSessionOptional();
+  const [localSelectedLevel, setLocalSelectedLevel] = useState<JLPTLevel>(initialLevel);
+  const [localStudyMode, setLocalStudyMode] = useState<StudyMode>('list');
+  const [localSearchQuery, setLocalSearchQuery] = useState<string>('');
+
+  const updateFilter = useCallback(
+    <K extends keyof LevelDecksFilterState>(
+      key: K,
+      value: LevelDecksFilterState[K] | ((prev: LevelDecksFilterState[K]) => LevelDecksFilterState[K])
+    ) => {
+      if (!appSession) return;
+      appSession.setLevelDecksFilter((prev) => ({
+        ...prev,
+        [key]:
+          typeof value === 'function'
+            ? (value as (p: LevelDecksFilterState[K]) => LevelDecksFilterState[K])(prev[key])
+            : value,
+      }));
+    },
+    [appSession]
+  );
+
+  const selectedLevel = appSession ? appSession.levelDecksFilter.selectedLevel : localSelectedLevel;
+  const setSelectedLevel = useCallback(
+    (next: JLPTLevel | ((prev: JLPTLevel) => JLPTLevel)) => {
+      if (appSession) updateFilter('selectedLevel', next);
+      else setLocalSelectedLevel(next);
+    },
+    [appSession, updateFilter]
+  );
+
+  const studyMode = appSession ? appSession.levelDecksFilter.studyMode : localStudyMode;
+  const setStudyMode = useCallback(
+    (next: StudyMode | ((prev: StudyMode) => StudyMode)) => {
+      if (appSession) updateFilter('studyMode', next);
+      else setLocalStudyMode(next);
+    },
+    [appSession, updateFilter]
+  );
+
+  const searchQuery = appSession ? appSession.levelDecksFilter.searchQuery : localSearchQuery;
+  const setSearchQuery = useCallback(
+    (next: string | ((prev: string) => string)) => {
+      if (appSession) updateFilter('searchQuery', next);
+      else setLocalSearchQuery(next);
+    },
+    [appSession, updateFilter]
+  );
+
   const [words, setWords] = useState<Vocabulary[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [displayCount, setDisplayCount] = useState<number>(PAGE_SIZE);
@@ -261,24 +308,74 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
   const [isQuizCompleted, setIsQuizCompleted] = useState<boolean>(false);
 
   // Kanji Deck State
-  const [bulkTab, setBulkTab] = useState<BulkTab>(initialTab);
+  const [localBulkTab, setLocalBulkTab] = useState<BulkTab>(initialTab);
+  const bulkTab = appSession ? appSession.levelDecksFilter.bulkTab : localBulkTab;
+  const setBulkTab = useCallback(
+    (next: BulkTab | ((prev: BulkTab) => BulkTab)) => {
+      if (appSession) updateFilter('bulkTab', next);
+      else setLocalBulkTab(next);
+    },
+    [appSession, updateFilter]
+  );
+
   const [kanjiList, setKanjiList] = useState<KanjiCardItem[]>([]);
   const [kanjiLoading, setKanjiLoading] = useState<boolean>(true);
   const [selectedKanji, setSelectedKanji] = useState<KanjiCardItem | null>(null);
-  const [kanjiSearchQuery, setKanjiSearchQuery] = useState<string>('');
+  const [localKanjiSearchQuery, setLocalKanjiSearchQuery] = useState<string>('');
+  const kanjiSearchQuery = appSession
+    ? appSession.levelDecksFilter.kanjiSearchQuery
+    : localKanjiSearchQuery;
+  const setKanjiSearchQuery = useCallback(
+    (next: string | ((prev: string) => string)) => {
+      if (appSession) updateFilter('kanjiSearchQuery', next);
+      else setLocalKanjiSearchQuery(next);
+    },
+    [appSession, updateFilter]
+  );
 
   // Kanji Modes, Filtering & Mastery State
-  const [kanjiViewMode, setKanjiViewMode] = useState<KanjiViewMode>('grid');
-  const [kanjiFilter, setKanjiFilter] = useState<KanjiFilter>('all');
-  const [selectedLessonFilter, setSelectedLessonFilter] = useState<string>('all');
+  const [localKanjiViewMode, setLocalKanjiViewMode] = useState<KanjiViewMode>('grid');
+  const [localKanjiFilter, setLocalKanjiFilter] = useState<KanjiFilter>('all');
+  const [localSelectedLessonFilter, setLocalSelectedLessonFilter] = useState<string>('all');
+
+  const kanjiViewMode = appSession ? appSession.levelDecksFilter.kanjiViewMode : localKanjiViewMode;
+  const setKanjiViewMode = useCallback(
+    (next: KanjiViewMode | ((prev: KanjiViewMode) => KanjiViewMode)) => {
+      if (appSession) updateFilter('kanjiViewMode', next);
+      else setLocalKanjiViewMode(next);
+    },
+    [appSession, updateFilter]
+  );
+
+  const kanjiFilter = appSession ? appSession.levelDecksFilter.kanjiFilter : localKanjiFilter;
+  const setKanjiFilter = useCallback(
+    (next: KanjiFilter | ((prev: KanjiFilter) => KanjiFilter)) => {
+      if (appSession) updateFilter('kanjiFilter', next);
+      else setLocalKanjiFilter(next);
+    },
+    [appSession, updateFilter]
+  );
+
+  const selectedLessonFilter = appSession
+    ? appSession.levelDecksFilter.selectedLessonFilter
+    : localSelectedLessonFilter;
+  const setSelectedLessonFilter = useCallback(
+    (next: string | ((prev: string) => string)) => {
+      if (appSession) updateFilter('selectedLessonFilter', next);
+      else setLocalSelectedLessonFilter(next);
+    },
+    [appSession, updateFilter]
+  );
+
   const [kanjiSort, setKanjiSort] = useState<KanjiSort>('default');
   const [isStarScrambleOpen, setIsStarScrambleOpen] = useState<boolean>(false);
 
   const [masteredKanji, setMasteredKanji] = useState<Set<string>>(() => {
+    const startLvl = appSession ? appSession.levelDecksFilter.selectedLevel : initialLevel;
     try {
       const saved =
         typeof window !== 'undefined'
-          ? localStorage.getItem(`nihongo_mastered_kanji_${initialLevel}`)
+          ? localStorage.getItem(`nihongo_mastered_kanji_${startLvl}`)
           : null;
       return saved ? new Set(JSON.parse(saved)) : new Set();
     } catch {

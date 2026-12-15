@@ -66,12 +66,14 @@ interface OfficialMockExamScreenProps {
   onExit: () => void;
   onLaunchRemediationDrill?: (missedQuestionIds: string[]) => void;
   onExamCompleted?: (report: MockExamScoreReport) => void;
+  isViewActive?: boolean;
 }
 
 export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   onExit,
   onLaunchRemediationDrill,
   onExamCompleted,
+  isViewActive = true,
 }) => {
   // 1. Build canonical exam structure
   const examData = useMemo(() => buildOfficialN2MockExam(), []);
@@ -84,7 +86,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   >({});
   const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
 
-  // Timers: Section countdown & Total elapsed
+  // Timers: Wall-clock section countdown & total elapsed (never pauses when inactive)
   const [sectionTimeRemaining, setSectionTimeRemaining] = useState<number>(
     OFFICIAL_N2_SECTIONS.section_1.allocatedSeconds
   );
@@ -92,6 +94,13 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   const [section1TimeSpent, setSection1TimeSpent] = useState<number>(0);
   const [section2TimeSpent, setSection2TimeSpent] = useState<number>(0);
   const [isTimerPaused] = useState<boolean>(false);
+  const examStartTimeMsRef = useRef<number>(Date.now());
+  const sectionStartTimeMsRef = useRef<number>(Date.now());
+  const sectionTargetEndTimeMsRef = useRef<number>(
+    Date.now() + OFFICIAL_N2_SECTIONS.section_1.allocatedSeconds * 1000
+  );
+  const handleSectionTransitionRef = useRef<() => void>(() => {});
+  const handleFinalSubmitRef = useRef<() => Promise<void>>(async () => {});
 
   // Modals & Drawers
   const [isNavigatorOpen, setIsNavigatorOpen] = useState<boolean>(false);
@@ -147,36 +156,68 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
     return map;
   }, [examData.choukaiScenarios]);
 
-  // Dual Timer Interval
+  // Wall-clock dual timer engine (continues accurately via targetEndTimeMs even when view is backgrounded)
   useEffect(() => {
     if (scoreReport || isTimerPaused) return;
 
-    const interval = setInterval(() => {
-      setTotalElapsedSeconds((prev) => prev + 1);
+    const checkTimer = () => {
+      const now = Date.now();
+      const remaining = Math.max(
+        0,
+        Math.ceil((sectionTargetEndTimeMsRef.current - now) / 1000)
+      );
+      const totalElapsed = Math.max(0, Math.floor((now - examStartTimeMsRef.current) / 1000));
+      const secElapsed = Math.max(0, Math.floor((now - sectionStartTimeMsRef.current) / 1000));
 
+      setTotalElapsedSeconds(totalElapsed);
       if (activeSection === 'section_1') {
-        setSection1TimeSpent((prev) => prev + 1);
+        setSection1TimeSpent(secElapsed);
       } else {
-        setSection2TimeSpent((prev) => prev + 1);
+        setSection2TimeSpent(secElapsed);
       }
+      setSectionTimeRemaining(remaining);
 
-      setSectionTimeRemaining((prev) => {
-        if (prev <= 1) {
-          // Time expired for this section
-          if (activeSection === 'section_1') {
-            handleSectionTransition();
-            return OFFICIAL_N2_SECTIONS.section_2.allocatedSeconds;
-          } else {
-            handleFinalSubmit();
-            return 0;
-          }
+      if (remaining <= 0) {
+        if (activeSection === 'section_1') {
+          handleSectionTransitionRef.current();
+        } else {
+          handleFinalSubmitRef.current();
         }
-        return prev - 1;
-      });
-    }, 1000);
+      }
+    };
 
-    return () => clearInterval(interval);
+    checkTimer();
+    const interval = setInterval(checkTimer, 500);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        checkTimer();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [scoreReport, isTimerPaused, activeSection]);
+
+  // Pause Choukai audio & TTS when hidden in keep-alive, resync wall-clock timer on return
+  useEffect(() => {
+    if (!isViewActive) {
+      if (audioEngineRef.current) {
+        audioEngineRef.current.pause();
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } else if (!scoreReport) {
+      const now = Date.now();
+      setSectionTimeRemaining(
+        Math.max(0, Math.ceil((sectionTargetEndTimeMsRef.current - now) / 1000))
+      );
+      setTotalElapsedSeconds(Math.max(0, Math.floor((now - examStartTimeMsRef.current) / 1000)));
+    }
+  }, [isViewActive, scoreReport]);
 
   // Audio scenario sync for Choukai question changes
   useEffect(() => {
@@ -250,7 +291,12 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   // Centralized scoped keyboard navigation (1-4 to answer, arrow keys to navigate)
   useScopedShortcuts({
     scopeId: 'official_mock_exam',
-    enabled: !scoreReport && !showSubmitConfirmModal && !showExitConfirmModal && Boolean(activeQuestionMeta),
+    enabled:
+      isViewActive &&
+      !scoreReport &&
+      !showSubmitConfirmModal &&
+      !showExitConfirmModal &&
+      Boolean(activeQuestionMeta),
     priority: 15,
     handlers: {
       SELECT_CHOICE_1: () => {
@@ -287,15 +333,19 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
     setCurrentQuestionIndex(index);
   };
 
-  // Section 1 -> Section 2 transition
+  // Section 1 -> Section 2 transition (reset section wall-clock targetEndTimeMs)
   const handleSectionTransition = () => {
     if (audioEngineRef.current) {
       audioEngineRef.current.stop();
     }
+    const now = Date.now();
+    setSection1TimeSpent(Math.max(0, Math.floor((now - sectionStartTimeMsRef.current) / 1000)));
+    sectionStartTimeMsRef.current = now;
+    sectionTargetEndTimeMsRef.current = now + OFFICIAL_N2_SECTIONS.section_2.allocatedSeconds * 1000;
     setActiveSection('section_2');
     setCurrentQuestionIndex(0);
     setSectionTimeRemaining(OFFICIAL_N2_SECTIONS.section_2.allocatedSeconds);
-    setQuestionStartTime(Date.now());
+    setQuestionStartTime(now);
   };
 
   // Final Exam Submission & Scoring
@@ -305,13 +355,23 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
     }
     setShowSubmitConfirmModal(false);
 
+    const now = Date.now();
+    const totalElapsedWallClock = Math.max(
+      totalElapsedSeconds,
+      Math.floor((now - examStartTimeMsRef.current) / 1000)
+    );
+    const s2Elapsed =
+      activeSection === 'section_2'
+        ? Math.max(section2TimeSpent, Math.floor((now - sectionStartTimeMsRef.current) / 1000))
+        : section2TimeSpent;
+
     const report = MockExamEngine.evaluateMockExam({
       section1Questions: examData.section1Questions,
       section2Questions: examData.section2Questions,
       answers,
-      durationSeconds: totalElapsedSeconds,
+      durationSeconds: totalElapsedWallClock,
       section1DurationSeconds: section1TimeSpent,
-      section2DurationSeconds: section2TimeSpent,
+      section2DurationSeconds: s2Elapsed,
     });
 
     setScoreReport(report);
@@ -323,6 +383,9 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
       onExamCompleted(report);
     }
   };
+
+  handleSectionTransitionRef.current = handleSectionTransition;
+  handleFinalSubmitRef.current = handleFinalSubmit;
 
   // Helper formats
   const formatTime = (totalSec: number) => {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   UserProfile,
@@ -33,6 +33,7 @@ import { N5ReferenceWorkbench } from './presentation/components/N5ReferenceWorkb
 import { ErrorBoundary } from './presentation/components/ErrorBoundary';
 import { KanjiDetail } from './domain/dictionary/kanji-catalog';
 import { useGlobalShortcuts, useScopedShortcuts } from './presentation/context/GlobalShortcutContext';
+import { AppSessionProvider, useAppSessionOptional } from './presentation/context/AppSessionContext';
 
 import { HomeScreen } from './presentation/screens/HomeScreen';
 import { CurriculumScreen } from './presentation/screens/CurriculumScreen';
@@ -79,7 +80,8 @@ function getNextActiveLessonId(
   return firstUnmastered?.id || 'n5.l01';
 }
 
-export default function App() {
+function AppShell() {
+  const appSession = useAppSessionOptional();
   const clock = useMemo(() => new SystemClock(), []);
   const [currentView, setCurrentView] = useState<string>('home');
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -104,7 +106,20 @@ export default function App() {
     totalQuestions: 0,
     totalCorrect: 0,
   });
-  const [isTestActive, setIsTestActive] = useState<boolean>(false);
+  const [isPlayerTestActive, setIsPlayerTestActive] = useState<boolean>(false);
+  const [isTestsFormalActive, setIsTestsFormalActive] = useState<boolean>(false);
+  const [isTestsDrillActive, setIsTestsDrillActive] = useState<boolean>(false);
+  const [isMockExamRunning, setIsMockExamRunning] = useState<boolean>(false);
+
+  // Lazy selective keep-alive flags (mounted only after first visit / while session active)
+  const [hasVisitedAITutor, setHasVisitedAITutor] = useState<boolean>(false);
+  const [hasActiveLessonSession, setHasActiveLessonSession] = useState<boolean>(false);
+
+  const currentViewRef = useRef<string>('home');
+  const scrollPositionsRef = useRef<Record<string, number>>({});
+  const hasBootedRef = useRef<boolean>(false);
+  const prevPackIdRef = useRef<string | undefined>(undefined);
+
   const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState<boolean>(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   const [paletteSelectedKanji, setPaletteSelectedKanji] = useState<KanjiDetail | null>(null);
@@ -119,10 +134,43 @@ export default function App() {
     initTheme();
   }, []);
 
-  // Reset scroll to top on primary view or active pack change
+  // Track lazy keep-alive visit/active session state & preserve scroll per view
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    currentViewRef.current = currentView;
+    if (currentView === 'ai-tutor') {
+      setHasVisitedAITutor(true);
+    }
+    if (currentView === 'player') {
+      setHasActiveLessonSession(true);
+    }
+  }, [currentView]);
+
+  const navigateToView = useCallback((nextView: string) => {
+    if (typeof window !== 'undefined' && currentViewRef.current !== 'ai-tutor') {
+      scrollPositionsRef.current[currentViewRef.current] = window.scrollY;
+    }
+    setCurrentView(nextView);
+  }, []);
+
+  // Restore saved scroll position for returning keep-alive views; reset for non-keep-alive views or new packs
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isNewPack = prevPackIdRef.current !== undefined && prevPackIdRef.current !== pack?.id;
+    prevPackIdRef.current = pack?.id;
+    if (isNewPack) {
+      scrollPositionsRef.current['player'] = 0;
+    }
+
+    const isKeepAliveScrollView =
+      currentView === 'player' || currentView === 'mock-exam' || currentView === 'tests';
+    const targetTop = isKeepAliveScrollView ? (scrollPositionsRef.current[currentView] ?? 0) : 0;
+
+    window.scrollTo({ top: targetTop, left: 0, behavior: 'instant' });
+    if (isKeepAliveScrollView && targetTop > 0) {
+      const raf = window.requestAnimationFrame(() => {
+        window.scrollTo({ top: targetTop, left: 0, behavior: 'instant' });
+      });
+      return () => window.cancelAnimationFrame(raf);
     }
   }, [currentView, pack?.id]);
 
@@ -255,8 +303,51 @@ export default function App() {
     setTodayStudiedMinutes(Math.round(totalTodaySec / 60));
 
     setLoading(false);
+    hasBootedRef.current = true;
     ankiSyncService.refreshCounts().catch(() => {});
   }, [clock]);
+
+  // Lightweight mastery & daily stats refresh when switching views after initial boot
+  const refreshLightweightStats = useCallback(async () => {
+    if (!hasBootedRef.current) return;
+    try {
+      const prof = await db.profile.get('current_user');
+      const records = await db.mastery_records.toArray();
+      const recordsMap: Record<string, MasteryRecord> = {};
+      records.forEach((r) => {
+        recordsMap[r.lessonId] = r;
+      });
+      setMasteryRecords(recordsMap);
+
+      const rolloverHour = prof?.dayRolloverHour || 4;
+      const streak = await syncUserStudyStreak(db, rolloverHour, clock.now());
+      setStudyStreak(streak);
+
+      const rollingData = await get14DayRollingAccuracy(db, rolloverHour, clock.now());
+      setRollingMetrics(rollingData);
+
+      const logs = await db.review_logs.toArray();
+      setTrueRetentionRate(calculateTrueRetention(logs, clock));
+
+      const allCards = await db.srs_cards.toArray();
+      setSrsCards(allCards);
+      setDueSrsCount(getCardsDueToday(allCards, clock, rolloverHour).length);
+
+      const todayIso = clock.nowIso().substring(0, 10);
+      const sessions = await db.study_sessions.toArray();
+      const totalTodaySec = sessions
+        .filter((s) => s.startedAt?.startsWith(todayIso))
+        .reduce((sum, s) => sum + (s.durationSeconds || 0), 0);
+      setTodayStudiedMinutes(Math.round(totalTodaySec / 60));
+    } catch (err) {
+      console.warn('[App] Lightweight stats refresh failed:', err);
+    }
+  }, [clock]);
+
+  useEffect(() => {
+    if (!hasBootedRef.current) return;
+    refreshLightweightStats();
+  }, [currentView, refreshLightweightStats]);
 
   useEffect(() => {
     refreshAppData();
@@ -318,8 +409,9 @@ export default function App() {
     if (timerState.state === 'idle') {
       startBlock('block_vocab_srs', 60);
     }
-    setCurrentView('player');
-  }, [profile, pack, timerState.state, startBlock]);
+    setHasActiveLessonSession(true);
+    navigateToView('player');
+  }, [profile, pack, timerState.state, startBlock, navigateToView]);
 
   const handleSelectLesson = useCallback(async (lessonId: string) => {
     let loaded = await ContentLoader.getLessonPack(lessonId);
@@ -336,11 +428,12 @@ export default function App() {
       if (timerState.state === 'idle') {
         startBlock('block_vocab_srs', 60);
       }
-      setCurrentView('player');
+      setHasActiveLessonSession(true);
+      navigateToView('player');
     } else {
       console.error(`[App] Failed to load pack for ${lessonId}`);
     }
-  }, [profile, timerState.state, startBlock]);
+  }, [profile, timerState.state, startBlock, navigateToView]);
 
   const handleMasteryUpdated = useCallback((rec: MasteryRecord) => {
     setMasteryRecords((prev) => {
@@ -350,15 +443,30 @@ export default function App() {
   }, []);
 
   const handleExitPlayer = useCallback(() => {
-    setCurrentView('home');
-  }, []);
+    setHasActiveLessonSession(false);
+    setIsPlayerTestActive(false);
+    scrollPositionsRef.current['player'] = 0;
+    navigateToView('home');
+  }, [navigateToView]);
+
+  const handleBackToHome = useCallback(() => {
+    navigateToView('home');
+  }, [navigateToView]);
 
   const handleBlockProgress = useCallback((mins: number) => {
     setTodayStudiedMinutes((prev) => prev + mins);
   }, []);
 
-  const handleTestActiveChange = useCallback((active: boolean) => {
-    setIsTestActive(active);
+  const handlePlayerTestActiveChange = useCallback((active: boolean) => {
+    setIsPlayerTestActive(active);
+  }, []);
+
+  const handleTestsActiveChange = useCallback((active: boolean) => {
+    setIsTestsFormalActive(active);
+  }, []);
+
+  const handleTestsDrillActiveChange = useCallback((active: boolean) => {
+    setIsTestsDrillActive(active);
   }, []);
 
   const handleLessonCompleted = useCallback(async (lessonId: string) => {
@@ -412,9 +520,10 @@ export default function App() {
       if (timerState.state === 'idle') {
         startBlock('block_test', 60);
       }
-      setCurrentView('player');
+      setHasActiveLessonSession(true);
+      navigateToView('player');
     }
-  }, [handleStartStudy, timerState.state, startBlock]);
+  }, [handleStartStudy, timerState.state, startBlock, navigateToView]);
 
   if (loading || !profile || !pack) {
     return (
@@ -425,14 +534,34 @@ export default function App() {
     );
   }
 
-  const hideBottomDock = isTestActive || currentView === 'player';
+  const isAITutorView = currentView === 'ai-tutor';
+  const isKeepAliveView =
+    currentView === 'ai-tutor' ||
+    currentView === 'player' ||
+    currentView === 'mock-exam' ||
+    currentView === 'tests';
+  const isActiveViewTestFocused =
+    (currentView === 'player' && isPlayerTestActive) ||
+    (currentView === 'tests' && isTestsFormalActive) ||
+    (currentView === 'mock-exam' && isMockExamRunning);
+  const hideBottomDock = isActiveViewTestFocused || currentView === 'player';
+
+  const shouldMountAITutor = currentView === 'ai-tutor' || hasVisitedAITutor;
+  const shouldMountPlayer = currentView === 'player' || hasActiveLessonSession;
+  const shouldMountMockExam = currentView === 'mock-exam' || isMockExamRunning;
+  const shouldMountTests =
+    currentView === 'tests' || isTestsDrillActive || isTestsFormalActive;
 
   return (
-    <div className="min-h-screen bg-background text-foreground bg-pattern-asanoha flex flex-col md:flex-row font-sans selection:bg-primary/20 selection:text-primary">
+    <div
+      className={`${
+        isAITutorView ? 'h-[100dvh] md:h-screen overflow-hidden' : 'min-h-screen'
+      } bg-background text-foreground bg-pattern-asanoha flex flex-col md:flex-row font-sans selection:bg-primary/20 selection:text-primary`}
+    >
       {/* Persistent Desktop Sidebar & Mobile Bottom Navigation */}
       <Navigation
         currentView={currentView}
-        onNavigate={setCurrentView}
+        onNavigate={navigateToView}
         dueSrsCount={dueSrsCount}
         hasActiveSession={timerState.state === 'running' || timerState.state === 'paused'}
         isTestActive={hideBottomDock}
@@ -444,12 +573,12 @@ export default function App() {
       />
 
       {/* Main Content Viewport */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className={`flex-1 flex flex-col min-w-0 ${isAITutorView ? 'h-full min-h-0 overflow-hidden' : ''}`}>
         <Header
           profile={profile}
           todayMinutes={todayStudiedMinutes}
-          onNavigate={setCurrentView}
-          isTestActive={isTestActive}
+          onNavigate={navigateToView}
+          isTestActive={isActiveViewTestFocused}
           onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
@@ -470,159 +599,219 @@ export default function App() {
 
         {/* Single source of responsive safe-area bottom clearance across views */}
         <main
-          className={`flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 max-w-7xl w-full mx-auto ${
-            hideBottomDock
-              ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-12'
-              : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12'
-          }`}
+          className={
+            isAITutorView
+              ? 'flex-1 min-h-0 w-full p-0 overflow-hidden flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0'
+              : `flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 max-w-7xl w-full mx-auto ${
+                  hideBottomDock
+                    ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-12'
+                    : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12'
+                }`
+          }
         >
-          <ErrorBoundary componentName="MainView" onReset={() => setCurrentView('home')}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentView}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="w-full"
+          <ErrorBoundary componentName="MainView" onReset={() => navigateToView('home')}>
+            {/* Selective Lazy Keep-Alive Layer: mounts only on first entry / while active */}
+            {shouldMountAITutor && (
+              <div
+                data-testid="keepalive-ai-tutor"
+                data-view-active={currentView === 'ai-tutor'}
+                hidden={currentView !== 'ai-tutor'}
+                inert={currentView !== 'ai-tutor' ? true : undefined}
+                aria-hidden={currentView !== 'ai-tutor'}
+                className={
+                  currentView === 'ai-tutor' ? 'w-full h-full flex-1 min-h-0 flex flex-col' : 'hidden'
+                }
               >
-            {currentView === 'home' && (
-              <HomeScreen
-                profile={profile}
-                masteryRecord={currentMastery}
-                masteryRecords={masteryRecords}
-                srsCards={srsCards}
-                dailyPlan={dailyPlan}
-                dueSrsCount={dueSrsCount}
-                todayMinutes={todayStudiedMinutes}
-                timerState={timerState}
-                onStartStudy={handleStartStudy}
-                onOpenSrs={() => setCurrentView('srs')}
-                onOpenTests={() => setCurrentView('tests')}
-                onNavigate={setCurrentView}
-                onSelectLevel={(lvl) => {
-                  setSelectedBulkLevel(lvl);
-                  setCurrentView('level-bulk-study');
-                }}
-                onOpenReference={(tab) => {
-                  setReferenceWorkbenchTab(tab || 'counters');
-                  setIsReferenceModalOpen(true);
-                }}
-                focusedLesson={focusedLesson}
-                streakDays={studyStreak}
-                trueRetention={trueRetentionRate}
-              />
+                <AITutorScreen
+                  profile={profile}
+                  initialLessonId={profile?.currentLessonId}
+                  onNavigate={navigateToView}
+                  onOpenLesson={handleStartStudy}
+                  isViewActive={currentView === 'ai-tutor'}
+                />
+              </div>
             )}
 
-            {currentView === 'curriculum' && (
-              <CurriculumScreen
-                onSelectLesson={handleSelectLesson}
-                masteryRecords={masteryRecords}
-                currentLessonId={profile?.currentLessonId}
-                srsCards={srsCards}
-              />
+            {shouldMountPlayer && (
+              <div
+                data-testid="keepalive-player"
+                data-view-active={currentView === 'player'}
+                hidden={currentView !== 'player'}
+                inert={currentView !== 'player' ? true : undefined}
+                aria-hidden={currentView !== 'player'}
+                className={currentView === 'player' ? 'w-full' : 'hidden'}
+              >
+                <LessonPlayerScreen
+                  key={pack.id}
+                  pack={pack}
+                  profile={profile}
+                  masteryRecord={currentMastery}
+                  onMasteryUpdated={handleMasteryUpdated}
+                  onExit={handleExitPlayer}
+                  onLessonCompleted={handleLessonCompleted}
+                  onBlockProgress={handleBlockProgress}
+                  onTestActiveChange={handlePlayerTestActiveChange}
+                  isViewActive={currentView === 'player'}
+                />
+              </div>
             )}
 
-            {currentView === 'kana' && (
-              <KanaTrainerScreen onBack={() => setCurrentView('home')} />
+            {shouldMountMockExam && (
+              <div
+                data-testid="keepalive-mock-exam"
+                data-view-active={currentView === 'mock-exam'}
+                hidden={currentView !== 'mock-exam'}
+                inert={currentView !== 'mock-exam' ? true : undefined}
+                aria-hidden={currentView !== 'mock-exam'}
+                className={currentView === 'mock-exam' ? 'w-full' : 'hidden'}
+              >
+                <MockExamScreen
+                  initialLevel={selectedMockExamLevel}
+                  onExit={() => {
+                    setIsMockExamRunning(false);
+                    scrollPositionsRef.current['mock-exam'] = 0;
+                    handleBackToHome();
+                  }}
+                  onTestActiveChange={setIsMockExamRunning}
+                  isViewActive={currentView === 'mock-exam'}
+                />
+              </div>
             )}
 
-            {currentView === 'player' && (
-              <LessonPlayerScreen
-                pack={pack}
-                profile={profile}
-                masteryRecord={currentMastery}
-                onMasteryUpdated={handleMasteryUpdated}
-                onExit={handleExitPlayer}
-                onLessonCompleted={handleLessonCompleted}
-                onBlockProgress={handleBlockProgress}
-                onTestActiveChange={handleTestActiveChange}
-              />
+            {shouldMountTests && (
+              <div
+                data-testid="keepalive-tests"
+                data-view-active={currentView === 'tests'}
+                hidden={currentView !== 'tests'}
+                inert={currentView !== 'tests' ? true : undefined}
+                aria-hidden={currentView !== 'tests'}
+                className={currentView === 'tests' ? 'w-full' : 'hidden'}
+              >
+                <TestsScreen
+                  profile={profile}
+                  masteryRecord={currentMastery}
+                  onStartLessonTest={handleStartLessonTest}
+                  onTestActiveChange={handleTestsActiveChange}
+                  onDrillActiveChange={handleTestsDrillActiveChange}
+                  isViewActive={currentView === 'tests'}
+                />
+              </div>
             )}
 
-            {currentView === 'srs' && (
-              <SRSReviewScreen
-                onBack={handleExitPlayer}
-                onReviewsCompleted={refreshAppData}
-              />
-            )}
+            {/* Regular non-keep-alive views */}
+            {!isKeepAliveView && (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentView}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                  className="w-full"
+                >
+                  {currentView === 'home' && (
+                    <HomeScreen
+                      profile={profile}
+                      masteryRecord={currentMastery}
+                      masteryRecords={masteryRecords}
+                      srsCards={srsCards}
+                      dailyPlan={dailyPlan}
+                      dueSrsCount={dueSrsCount}
+                      todayMinutes={todayStudiedMinutes}
+                      timerState={timerState}
+                      onStartStudy={handleStartStudy}
+                      onOpenSrs={() => navigateToView('srs')}
+                      onOpenTests={() => navigateToView('tests')}
+                      onNavigate={navigateToView}
+                      onSelectLevel={(lvl) => {
+                        setSelectedBulkLevel(lvl);
+                        appSession?.setLevelDecksFilter((prev) => ({
+                          ...prev,
+                          selectedLevel: lvl,
+                        }));
+                        navigateToView('level-bulk-study');
+                      }}
+                      onOpenReference={(tab) => {
+                        setReferenceWorkbenchTab(tab || 'counters');
+                        setIsReferenceModalOpen(true);
+                      }}
+                      focusedLesson={focusedLesson}
+                      streakDays={studyStreak}
+                      trueRetention={trueRetentionRate}
+                    />
+                  )}
 
-            {currentView === 'tests' && (
-              <TestsScreen
-                profile={profile}
-                masteryRecord={currentMastery}
-                onStartLessonTest={handleStartLessonTest}
-                onTestActiveChange={handleTestActiveChange}
-              />
-            )}
+                  {currentView === 'curriculum' && (
+                    <CurriculumScreen
+                      onSelectLesson={handleSelectLesson}
+                      masteryRecords={masteryRecords}
+                      currentLessonId={profile?.currentLessonId}
+                      srsCards={srsCards}
+                    />
+                  )}
 
-            {currentView === 'progress' && (
-              <ProgressScreen
-                profile={profile}
-                onNavigate={setCurrentView}
-              />
-            )}
+                  {currentView === 'kana' && (
+                    <KanaTrainerScreen onBack={handleBackToHome} />
+                  )}
 
-            {currentView === 'settings' && (
-              <SettingsScreen
-                profile={profile}
-                onUpdateProfile={setProfile}
-                onDataRestored={refreshAppData}
-                onOpenDiagnosticsModal={() => setIsDiagnosticsOpen(true)}
-              />
-            )}
+                  {currentView === 'srs' && (
+                    <SRSReviewScreen
+                      onBack={handleBackToHome}
+                      onReviewsCompleted={refreshAppData}
+                    />
+                  )}
 
-            {currentView === 'shadowing' && (
-              <ShadowingScreen
-                pack={pack}
-                onBack={() => setCurrentView('home')}
-              />
-            )}
+                  {currentView === 'progress' && (
+                    <ProgressScreen
+                      profile={profile}
+                      onNavigate={navigateToView}
+                    />
+                  )}
 
-            {currentView === 'quarantine' && (
-              <QuarantineDrillScreen
-                onBack={() => {
-                  refreshAppData();
-                  setCurrentView('home');
-                }}
-              />
-            )}
+                  {currentView === 'settings' && (
+                    <SettingsScreen
+                      profile={profile}
+                      onUpdateProfile={setProfile}
+                      onDataRestored={refreshAppData}
+                      onOpenDiagnosticsModal={() => setIsDiagnosticsOpen(true)}
+                    />
+                  )}
 
-            {currentView === 'level-bulk-study' && (
-              <LevelBulkStudyScreen
-                initialLevel={selectedBulkLevel}
-                onBack={() => setCurrentView('home')}
-              />
-            )}
+                  {currentView === 'shadowing' && (
+                    <ShadowingScreen
+                      pack={pack}
+                      onBack={handleBackToHome}
+                    />
+                  )}
 
-            {currentView === 'mock-exam' && (
-              <MockExamScreen
-                initialLevel={selectedMockExamLevel}
-                onExit={() => setCurrentView('home')}
-                onTestActiveChange={setIsTestActive}
-              />
-            )}
+                  {currentView === 'quarantine' && (
+                    <QuarantineDrillScreen
+                      onBack={() => {
+                        refreshAppData();
+                        navigateToView('home');
+                      }}
+                    />
+                  )}
 
-            {currentView === 'ai-tutor' && (
-              <AITutorScreen
-                profile={profile}
-                initialLessonId={profile?.currentLessonId}
-                onNavigate={setCurrentView}
-                onOpenLesson={handleStartStudy}
-              />
-            )}
+                  {currentView === 'level-bulk-study' && (
+                    <LevelBulkStudyScreen
+                      initialLevel={selectedBulkLevel}
+                      onBack={handleBackToHome}
+                    />
+                  )}
 
-            {currentView === 'my-learning' && (
-              <MyLearningDashboardScreen
-                profile={profile}
-                dueSrsCount={dueSrsCount}
-                onNavigate={setCurrentView}
-                onOpenLesson={handleStartStudy}
-              />
+                  {currentView === 'my-learning' && (
+                    <MyLearningDashboardScreen
+                      profile={profile}
+                      dueSrsCount={dueSrsCount}
+                      onNavigate={navigateToView}
+                      onOpenLesson={handleStartStudy}
+                    />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             )}
-          </motion.div>
-        </AnimatePresence>
-        </ErrorBoundary>
+          </ErrorBoundary>
       </main>
       </div>
 
@@ -658,11 +847,19 @@ export default function App() {
         initialTab={referenceWorkbenchTab}
       />
 
-      {/* Floating PWA Install Prompt Banner */}
-      <PWAInstallBanner />
+      {/* Floating PWA Install Prompt Banner (hidden in full-screen AI Tutor / active test) */}
+      <PWAInstallBanner isHidden={isAITutorView || hideBottomDock} />
 
       {/* Floating PWA Service Worker Update Banner */}
       <PWAUpdateBanner />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AppSessionProvider>
+      <AppShell />
+    </AppSessionProvider>
   );
 }

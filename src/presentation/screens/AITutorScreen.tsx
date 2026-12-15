@@ -30,7 +30,13 @@ import {
   EyeOff,
   RefreshCw,
   Globe,
+  ChevronUp,
+  ChevronDown,
 } from 'lucide-react';
+import {
+  useAppSessionOptional,
+  SessionChatMessage,
+} from '../context/AppSessionContext';
 import { UserProfile, LessonPack } from '../../domain/models/types';
 import { db, AINoteRecord, AIChatSession, AIChatMessage } from '../../data/db/dexie-db';
 import { ContentLoader } from '../../data/content/content-loader';
@@ -99,6 +105,7 @@ interface AITutorScreenProps {
   initialLessonId?: string;
   onNavigate?: (view: string) => void;
   onOpenLesson?: (lessonId: string) => void;
+  isViewActive?: boolean;
 }
 
 const MODE_DEFINITIONS: Array<{
@@ -164,23 +171,50 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   initialLessonId,
   onNavigate: _onNavigate,
   onOpenLesson,
+  isViewActive = true,
 }) => {
-  // Sidebar state
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
-  const [sessions, setSessions] = useState<AIChatSession[]>([]);
-  const [activeSessionId, setActiveSessionId] = useState<string>('');
+  const appSession = useAppSessionOptional();
+
+  // Sidebar & key-panel state (falls back to local state when rendered standalone in tests)
+  const [localIsSidebarOpen, setLocalIsSidebarOpen] = useState<boolean>(true);
+  const [localIsKeyPanelCollapsed, setLocalIsKeyPanelCollapsed] = useState<boolean>(false);
+  const [localSessions, setLocalSessions] = useState<AIChatSession[]>([]);
+  const [localActiveSessionId, setLocalActiveSessionId] = useState<string>('');
   const [sessionSearchQuery, setSessionSearchQuery] = useState<string>('');
   const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState<string>('');
 
   // Mode and context controls
-  const [mode, setMode] = useState<TutorMode>('ask');
-  const [level, setLevel] = useState<JLPTLevel>(() => (profile?.level as JLPTLevel) || 'N5');
-  const [selectedLessonId, setSelectedLessonId] = useState<string>(
+  const [localMode, setLocalMode] = useState<TutorMode>('ask');
+  const [localLevel, setLocalLevel] = useState<JLPTLevel>(() => (profile?.level as JLPTLevel) || 'N5');
+  const [localSelectedLessonId, setLocalSelectedLessonId] = useState<string>(
     () => initialLessonId || profile?.currentLessonId || 'n5.l01'
   );
-  const [language, setLanguage] = useState<ExplanationLanguage>('my');
-  const [attachContext, setAttachContext] = useState<boolean>(true);
+  const [localLanguage, setLocalLanguage] = useState<ExplanationLanguage>('my');
+  const [localAttachContext, setLocalAttachContext] = useState<boolean>(true);
+
+  const isSidebarOpen = appSession ? appSession.aiTutor.isSidebarOpen : localIsSidebarOpen;
+  const setIsSidebarOpen = appSession ? appSession.setIsSidebarOpen : setLocalIsSidebarOpen;
+  const isKeyPanelCollapsed = appSession
+    ? appSession.aiTutor.isKeyPanelCollapsed
+    : localIsKeyPanelCollapsed;
+  const setIsKeyPanelCollapsed = appSession
+    ? appSession.setIsKeyPanelCollapsed
+    : setLocalIsKeyPanelCollapsed;
+  const sessions = appSession ? appSession.aiTutor.sessions : localSessions;
+  const setSessions = appSession ? appSession.setSessions : setLocalSessions;
+  const activeSessionId = appSession ? appSession.aiTutor.activeSessionId : localActiveSessionId;
+  const setActiveSessionId = appSession ? appSession.setActiveSessionId : setLocalActiveSessionId;
+  const mode = appSession ? appSession.aiTutor.mode : localMode;
+  const setMode = appSession ? appSession.setTutorMode : setLocalMode;
+  const level = appSession ? appSession.aiTutor.level : localLevel;
+  const setLevel = appSession ? appSession.setTutorLevel : setLocalLevel;
+  const selectedLessonId = appSession ? appSession.aiTutor.selectedLessonId : localSelectedLessonId;
+  const setSelectedLessonId = appSession ? appSession.setSelectedLessonId : setLocalSelectedLessonId;
+  const language = appSession ? appSession.aiTutor.language : localLanguage;
+  const setLanguage = appSession ? appSession.setTutorLanguage : setLocalLanguage;
+  const attachContext = appSession ? appSession.aiTutor.attachContext : localAttachContext;
+  const setAttachContext = appSession ? appSession.setAttachContext : setLocalAttachContext;
 
   // Provider & FreeModel user-supplied key/model state (never hardcoded)
   const initialFreeModel = useMemo(() => loadStoredFreeModelConfig(), []);
@@ -188,7 +222,13 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const [freeModelApiKey, setFreeModelApiKey] = useState<string>(initialFreeModel.apiKey);
   const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
   const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
-  const [availableFreeModels, setAvailableFreeModels] = useState<string[]>([]);
+  const [localAvailableFreeModels, setLocalAvailableFreeModels] = useState<string[]>([]);
+  const availableFreeModels = appSession
+    ? appSession.aiTutor.availableFreeModels
+    : localAvailableFreeModels;
+  const setAvailableFreeModels = appSession
+    ? appSession.setAvailableFreeModels
+    : setLocalAvailableFreeModels;
   const [isLoadingFreeModels, setIsLoadingFreeModels] = useState<boolean>(false);
   const [freeModelListError, setFreeModelListError] = useState<string | null>(null);
 
@@ -235,23 +275,89 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const [lessonPack, setLessonPack] = useState<LessonPack | null>(null);
   const [, setIsLoadingPack] = useState<boolean>(false);
 
-  // Chat message state
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState<string>('');
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [isStreaming, setIsStreaming] = useState<boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Chat message state (mirrored to AppSessionContext so streams survive sidebar switching)
+  const [localMessages, setLocalMessages] = useState<ChatMessage[]>([]);
+  const [localInput, setLocalInput] = useState<string>('');
+  const [localIsLoading, setLocalIsLoading] = useState<boolean>(false);
+  const [localIsStreaming, setLocalIsStreaming] = useState<boolean>(false);
+  const [localErrorMessage, setLocalErrorMessage] = useState<string | null>(null);
   const [isOffline, setIsOffline] = useState<boolean>(
     () => typeof navigator !== 'undefined' && navigator.onLine === false
   );
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [savedNoteMap, setSavedNoteMap] = useState<Record<string, string>>({});
+  const [localSavedNoteMap, setLocalSavedNoteMap] = useState<Record<string, string>>({});
+
+  const messages: ChatMessage[] = useMemo(() => {
+    if (!appSession) return localMessages;
+    return (activeSessionId && appSession.aiTutor.messagesBySession[activeSessionId]) || [];
+  }, [appSession, activeSessionId, localMessages]);
+
+  const setMessages = useCallback(
+    (
+      updater: ChatMessage[] | ((prev: ChatMessage[]) => ChatMessage[]),
+      explicitSessionId?: string
+    ) => {
+      if (appSession) {
+        const sid = explicitSessionId ?? activeSessionId;
+        if (!sid) return;
+        appSession.setMessagesForSession(
+          sid,
+          updater as SessionChatMessage[] | ((prev: SessionChatMessage[]) => SessionChatMessage[])
+        );
+      } else {
+        setLocalMessages(updater);
+      }
+    },
+    [appSession, activeSessionId]
+  );
+
+  const input = appSession ? appSession.aiTutor.inputDraft : localInput;
+  const setInput = appSession ? appSession.setInputDraft : setLocalInput;
+  const isLoading = appSession
+    ? Boolean(activeSessionId && appSession.aiTutor.loadingSessionId === activeSessionId)
+    : localIsLoading;
+  const isStreaming = appSession
+    ? Boolean(activeSessionId && appSession.aiTutor.streamingSessionId === activeSessionId)
+    : localIsStreaming;
+  const isAnyStreaming = appSession ? Boolean(appSession.aiTutor.streamingSessionId) : localIsStreaming;
+  const errorMessage = appSession
+    ? activeSessionId
+      ? appSession.aiTutor.errorBySession[activeSessionId] || null
+      : null
+    : localErrorMessage;
+  const setErrorMessage = useCallback(
+    (err: string | null, explicitSessionId?: string) => {
+      if (appSession) {
+        const sid = explicitSessionId ?? activeSessionId;
+        if (sid) appSession.setErrorForSession(sid, err);
+      } else {
+        setLocalErrorMessage(err);
+      }
+    },
+    [appSession, activeSessionId]
+  );
+  const savedNoteMap = appSession ? appSession.aiTutor.savedNoteMap : localSavedNoteMap;
+  const setSavedNoteMap = appSession ? appSession.setSavedNoteMap : setLocalSavedNoteMap;
 
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const messagesScrollRef = useRef<HTMLDivElement>(null);
+  const savedMessagesScrollTopRef = useRef<number>(0);
+  const wasViewActiveRef = useRef<boolean>(isViewActive);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const activeAbortControllerRef = useRef<AbortController | null>(null);
   const streamingTextRef = useRef<string>('');
+  const copyTimerRef = useRef<number | null>(null);
+  const lastAppliedInitialLessonRef = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Monitor network online / offline events
   useEffect(() => {
@@ -274,13 +380,13 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     return curriculumMap.filter((item) => item.level === level);
   }, [curriculumMap, level]);
 
-  // Adjust selected lesson if level changes
+  // Adjust selected lesson if level changes (explicit setSelectedLessonId kept stable)
   useEffect(() => {
     const matchesLevel = selectedLessonId.toLowerCase().startsWith(level.toLowerCase());
     if (!matchesLevel && lessonsForSelectedLevel.length > 0) {
       setSelectedLessonId(lessonsForSelectedLevel[0].id);
     }
-  }, [level, selectedLessonId, lessonsForSelectedLevel]);
+  }, [level, selectedLessonId, lessonsForSelectedLevel, setSelectedLessonId]);
 
   // Lazily load selected lesson pack for compact context
   useEffect(() => {
@@ -311,10 +417,27 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     return buildCompactLessonContext(lessonPack);
   }, [attachContext, lessonPack]);
 
-  // Auto-scroll chat to bottom
+  // Auto-scroll chat to bottom while visible, and restore saved scroll position on return
   useEffect(() => {
+    if (!isViewActive) return;
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isLoading, isStreaming]);
+  }, [messages, isLoading, isStreaming, isViewActive]);
+
+  useEffect(() => {
+    const prevActive = wasViewActiveRef.current;
+    wasViewActiveRef.current = isViewActive;
+
+    if (prevActive && !isViewActive && messagesScrollRef.current) {
+      savedMessagesScrollTopRef.current = messagesScrollRef.current.scrollTop;
+    } else if (!prevActive && isViewActive && typeof window !== 'undefined') {
+      const targetTop = savedMessagesScrollTopRef.current;
+      window.requestAnimationFrame(() => {
+        if (messagesScrollRef.current) {
+          messagesScrollRef.current.scrollTop = targetTop;
+        }
+      });
+    }
+  }, [isViewActive]);
 
   // Helper to generate a welcome message
   const getWelcomeMessage = useCallback(
@@ -349,9 +472,15 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     [language]
   );
 
-  // Load chat messages for a specific session from Dexie
+  // Load chat messages for a specific session from Dexie (skip overwriting active in-memory session stream)
   const loadSessionMessages = useCallback(
     async (sessionId: string, sessionMode: TutorMode, sessionLevel: JLPTLevel) => {
+      if (appSession) {
+        const cached = appSession.aiTutor.messagesBySession[sessionId];
+        if (cached && cached.length > 0) {
+          return;
+        }
+      }
       try {
         const storedMessages = await db.ai_messages
           .where('sessionId')
@@ -369,20 +498,35 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             mode: m.mode,
             savedNoteId: m.savedNoteId,
           }));
-          setMessages(mapped);
+          setMessages(mapped, sessionId);
         } else {
-          setMessages([getWelcomeMessage(sessionMode, sessionLevel)]);
+          setMessages([getWelcomeMessage(sessionMode, sessionLevel)], sessionId);
         }
       } catch (err) {
         console.error('[AITutorScreen] Failed to load session messages:', err);
-        setMessages([getWelcomeMessage(sessionMode, sessionLevel)]);
+        setMessages([getWelcomeMessage(sessionMode, sessionLevel)], sessionId);
       }
     },
-    [getWelcomeMessage]
+    [appSession, getWelcomeMessage, setMessages]
   );
 
-  // Initialize sessions on mount
+  // Sync explicit initialLessonId when navigated here with a lesson context
   useEffect(() => {
+    if (initialLessonId && lastAppliedInitialLessonRef.current !== initialLessonId) {
+      lastAppliedInitialLessonRef.current = initialLessonId;
+      setSelectedLessonId(initialLessonId);
+      const lvl = initialLessonId.split('.')[0]?.toUpperCase() as JLPTLevel;
+      if (lvl === 'N5' || lvl === 'N4' || lvl === 'N3' || lvl === 'N2') {
+        setLevel(lvl);
+      }
+    }
+  }, [initialLessonId, setSelectedLessonId, setLevel]);
+
+  // Initialize sessions on mount (skip re-init when AppSessionContext is already populated)
+  useEffect(() => {
+    if (appSession?.aiTutor.initialized && appSession.aiTutor.sessions.length > 0) {
+      return;
+    }
     let isCancelled = false;
 
     async function initSessions() {
@@ -397,17 +541,22 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           setActiveSessionId(firstSession.id);
           setMode(firstSession.mode);
           setLevel(firstSession.level);
-          if (firstSession.lessonId) setSelectedLessonId(firstSession.lessonId);
+          if (firstSession.lessonId && !initialLessonId) {
+            setSelectedLessonId(firstSession.lessonId);
+          }
           await loadSessionMessages(firstSession.id, firstSession.mode, firstSession.level);
+          appSession?.markTutorInitialized();
         } else {
           // Create initial default session
           const now = new Date().toISOString();
+          const defaultLevel = (profile?.level as JLPTLevel) || 'N5';
+          const defaultLesson = initialLessonId || profile?.currentLessonId || 'n5.l01';
           const defaultSession: AIChatSession = {
             id: `session_${Date.now()}`,
             title: 'စကားပြောဆိုမှုအသစ် (New Chat)',
             mode: 'ask',
-            level: (profile?.level as JLPTLevel) || 'N5',
-            lessonId: initialLessonId || profile?.currentLessonId || 'n5.l01',
+            level: defaultLevel,
+            lessonId: defaultLesson,
             createdAt: now,
             updatedAt: now,
           };
@@ -417,7 +566,9 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           setActiveSessionId(defaultSession.id);
           setMode(defaultSession.mode);
           setLevel(defaultSession.level);
-          setMessages([getWelcomeMessage(defaultSession.mode, defaultSession.level)]);
+          setSelectedLessonId(defaultLesson);
+          setMessages([getWelcomeMessage(defaultSession.mode, defaultSession.level)], defaultSession.id);
+          appSession?.markTutorInitialized();
         }
       } catch (err) {
         console.error('[AITutorScreen] Failed to initialize AI sessions:', err);
@@ -429,16 +580,32 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [profile, initialLessonId, loadSessionMessages, getWelcomeMessage]);
+  }, [
+    appSession,
+    profile,
+    initialLessonId,
+    loadSessionMessages,
+    getWelcomeMessage,
+    setSessions,
+    setActiveSessionId,
+    setMode,
+    setLevel,
+    setSelectedLessonId,
+    setMessages,
+  ]);
 
   // Create a brand new session
   const handleCreateNewSession = async (customMode?: TutorMode) => {
-    if (activeAbortControllerRef.current) {
-      activeAbortControllerRef.current.abort();
-      activeAbortControllerRef.current = null;
+    if (appSession) {
+      appSession.abortTutorStream();
+    } else {
+      if (activeAbortControllerRef.current) {
+        activeAbortControllerRef.current.abort();
+        activeAbortControllerRef.current = null;
+      }
+      setLocalIsStreaming(false);
+      setLocalIsLoading(false);
     }
-    setIsStreaming(false);
-    setIsLoading(false);
     setErrorMessage(null);
 
     const targetMode = customMode || mode;
@@ -458,7 +625,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       setSessions((prev) => [newSession, ...prev]);
       setActiveSessionId(newSession.id);
       setMode(targetMode);
-      setMessages([getWelcomeMessage(targetMode, level)]);
+      setMessages([getWelcomeMessage(targetMode, level)], newSession.id);
     } catch (err) {
       console.error('[AITutorScreen] Failed to create session:', err);
     }
@@ -468,12 +635,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const handleSelectSession = async (session: AIChatSession) => {
     if (session.id === activeSessionId) return;
 
-    if (activeAbortControllerRef.current) {
-      activeAbortControllerRef.current.abort();
-      activeAbortControllerRef.current = null;
+    if (appSession) {
+      if (appSession.aiTutor.streamingSessionId) {
+        appSession.abortTutorStream();
+      }
+    } else {
+      if (activeAbortControllerRef.current) {
+        activeAbortControllerRef.current.abort();
+        activeAbortControllerRef.current = null;
+      }
+      setLocalIsStreaming(false);
+      setLocalIsLoading(false);
     }
-    setIsStreaming(false);
-    setIsLoading(false);
     setErrorMessage(null);
 
     setActiveSessionId(session.id);
@@ -544,7 +717,13 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
         setCopiedId(messageId);
-        setTimeout(() => setCopiedId(null), 2000);
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current);
+        }
+        copyTimerRef.current = window.setTimeout(() => {
+          setCopiedId(null);
+          copyTimerRef.current = null;
+        }, 2000);
       }
     } catch (e) {
       console.warn('Copy failed:', e);
@@ -579,24 +758,32 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const handleClearChat = async () => {
     if (!activeSessionId) return;
     if (messages.length <= 1 || window.confirm('စကားပြောဆိုမှု မှတ်တမ်းအားလုံးကို ရှင်းလင်းလိုပါသလား။')) {
+      if (appSession && appSession.aiTutor.streamingSessionId === activeSessionId) {
+        appSession.abortTutorStream();
+      }
       try {
         await db.ai_messages.where('sessionId').equals(activeSessionId).delete();
-        setMessages([getWelcomeMessage(mode, level)]);
-        setErrorMessage(null);
+        setMessages([getWelcomeMessage(mode, level)], activeSessionId);
+        setErrorMessage(null, activeSessionId);
       } catch (err) {
         console.error('[AITutorScreen] Failed to clear chat:', err);
       }
     }
   };
 
-  // Stop Generation button handler
+  // Stop Generation button handler (ONLY this / New Chat / Clear Chat should abort active streams)
   const handleStopGeneration = () => {
+    if (appSession) {
+      appSession.stopTutorGeneration();
+      return;
+    }
+
     if (activeAbortControllerRef.current) {
       activeAbortControllerRef.current.abort();
       activeAbortControllerRef.current = null;
     }
-    setIsStreaming(false);
-    setIsLoading(false);
+    setLocalIsStreaming(false);
+    setLocalIsLoading(false);
 
     // Persist whatever was accumulated so far, but ONLY if non-empty
     const finalContent = streamingTextRef.current.trim();
@@ -624,11 +811,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     }
   };
 
-  // Send message to Gemini with live streaming
+  // Send message to Gemini / FreeModel with live streaming
   const handleSendMessage = async (textToSend?: string) => {
     const rawText = textToSend !== undefined ? textToSend : input;
     const text = rawText.trim();
-    if (!text || isLoading || isStreaming || isOffline) return;
+    if (!text || isLoading || isStreaming || isAnyStreaming || isOffline) return;
 
     if (provider === 'freemodel') {
       if (!freeModelApiKey.trim()) {
@@ -704,10 +891,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     }
 
     const newMessages = [...messages, userMessage];
-    setMessages(newMessages);
+    const modelMsgId = `model_${Date.now()}`;
+    const placeholderModelMsg: ChatMessage = {
+      id: modelMsgId,
+      role: 'model',
+      content: '',
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      mode,
+      isStreaming: true,
+    };
+
+    setMessages([...newMessages, placeholderModelMsg], currentSessionId);
     setInput('');
-    setIsLoading(true);
-    setIsStreaming(true);
 
     // Prepare history: drop any entry where content is missing or content.trim().length === 0
     const filteredHistory = newMessages
@@ -750,21 +945,21 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         : {}),
     };
 
-    const modelMsgId = `model_${Date.now()}`;
-    streamingTextRef.current = '';
-
-    // Append streaming model placeholder
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: modelMsgId,
-        role: 'model',
-        content: '',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    // Delegate stream execution to global AppSessionContext when available so switching sidebar tabs keeps the stream alive
+    if (appSession) {
+      await appSession.startTutorStream({
+        sessionId: currentSessionId,
+        requestPayload,
         mode,
-        isStreaming: true,
-      },
-    ]);
+        modelMsgId,
+      });
+      return;
+    }
+
+    // Standalone fallback path for isolated tests
+    setLocalIsLoading(true);
+    setLocalIsStreaming(true);
+    streamingTextRef.current = '';
 
     const controller = new AbortController();
     activeAbortControllerRef.current = controller;
@@ -774,7 +969,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         requestPayload,
         {
           onStart: () => {
-            setIsLoading(false);
+            setLocalIsLoading(false);
           },
           onChunk: (chunk: string) => {
             streamingTextRef.current += chunk;
@@ -785,8 +980,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             );
           },
           onDone: async () => {
-            setIsStreaming(false);
-            setIsLoading(false);
+            setLocalIsStreaming(false);
+            setLocalIsLoading(false);
             const finalContent = streamingTextRef.current.trim();
             if (finalContent) {
               setMessages((prev) =>
@@ -811,8 +1006,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             }
           },
           onError: async (err: Error) => {
-            setIsStreaming(false);
-            setIsLoading(false);
+            setLocalIsStreaming(false);
+            setLocalIsLoading(false);
             const partial = streamingTextRef.current.trim();
             const isTimeout =
               err.message?.includes('timed out') ||
@@ -855,8 +1050,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       );
     } catch (err: any) {
       if (!controller.signal.aborted) {
-        setIsStreaming(false);
-        setIsLoading(false);
+        setLocalIsStreaming(false);
+        setLocalIsLoading(false);
         const partial = streamingTextRef.current.trim();
         const isTimeout =
           err?.message?.includes('timed out') ||
@@ -967,56 +1162,58 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
   return (
     <PaperCard
+      data-testid="aitutor-fullscreen-panel"
       variant="default"
       padding="none"
-      radius="2xl"
-      className="flex flex-col h-[calc(100vh-140px)] md:h-[calc(100vh-120px)] max-w-7xl mx-auto w-full overflow-hidden"
+      radius="xl"
+      className={`flex flex-col ${
+        appSession ? 'h-full min-h-0' : 'h-[100vh] max-h-[100dvh]'
+      } w-full overflow-hidden rounded-none md:rounded-xl border-border`}
     >
-      {/* 1. Header Toolbar */}
-      <div className="p-3.5 sm:p-4 bg-[var(--surface-subtle)] border-b border-border flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center space-x-3">
+      {/* 1. Compact Header Toolbar */}
+      <div className="px-3 py-1.5 sm:px-4 bg-[var(--surface-subtle)] border-b border-border flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
           <Button
+            data-testid="aitutor-chatlist-toggle"
             type="button"
             variant="secondary"
             size="xs"
             onClick={() => setIsSidebarOpen((prev) => !prev)}
-            title={isSidebarOpen ? 'Hide Chat History' : 'Show Chat History'}
+            aria-expanded={isSidebarOpen}
+            title={isSidebarOpen ? 'Hide Chat List' : 'Show Chat List'}
             aria-label={isSidebarOpen ? 'Hide Chat History' : 'Show Chat History'}
           >
             {isSidebarOpen ? (
-              <PanelLeftClose className="w-4 h-4" />
+              <PanelLeftClose className="w-3.5 h-3.5" />
             ) : (
-              <PanelLeft className="w-4 h-4" />
+              <PanelLeft className="w-3.5 h-3.5" />
             )}
           </Button>
 
-          <div className="w-9 h-9 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] flex items-center justify-center shadow-2xs shrink-0">
-            <Sparkles className="w-5 h-5" />
+          <div className="w-7 h-7 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] flex items-center justify-center shadow-2xs shrink-0">
+            <Sparkles className="w-3.5 h-3.5" />
           </div>
-          <div>
-            <div className="flex items-center flex-wrap gap-2">
-              <h1 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-1.5">
+          <div className="min-w-0">
+            <div className="flex items-center flex-wrap gap-1.5">
+              <h1 className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1 truncate">
                 <span>AI Japanese Tutor</span>
-                <span className="text-xs font-normal text-muted-foreground font-myanmar">
+                <span className="text-[11px] font-normal text-muted-foreground font-myanmar">
                   (AI 先生)
                 </span>
               </h1>
-              <StatusBadge tone="indigo" size="xs" className="font-mono">
+              <StatusBadge tone="indigo" size="xs" className="font-mono text-[10px]">
                 {provider === 'freemodel'
                   ? `FreeModel · ${freeModelId.trim() || 'freemodel.in/v1'}`
                   : 'Gemini 3.8 Flash Streaming'}
               </StatusBadge>
             </div>
-            <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
-              JLPT N5–N2 သင်ရိုးညွှန်းတမ်း အထောက်အကူပြု မြန်မာဘာသာ ရှင်းလင်းချက် AI သင်ကြားသူ
-            </p>
           </div>
         </div>
 
-        {/* Global Controls: Provider, Level, Lesson, Language, Clear */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Global Controls: Provider, Key Toggle, Level, Lesson, Language, Clear */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full shrink-0">
           {/* Provider Option Toggle */}
-          <div data-testid="aitutor-provider-selector">
+          <div data-testid="aitutor-provider-selector" className="shrink-0">
             <SegmentedControl<AITutorProvider>
               variant="primary"
               size="sm"
@@ -1024,6 +1221,9 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               value={provider}
               onChange={(nextProvider) => {
                 setProvider(nextProvider);
+                if (nextProvider === 'freemodel') {
+                  setIsKeyPanelCollapsed(false);
+                }
                 setErrorMessage(null);
               }}
               className="font-mono"
@@ -1034,25 +1234,51 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             />
           </div>
 
+          {provider === 'freemodel' && (
+            <Button
+              data-testid="aitutor-keypanel-toggle"
+              type="button"
+              variant="secondary"
+              size="xs"
+              onClick={() => setIsKeyPanelCollapsed((prev) => !prev)}
+              aria-expanded={!isKeyPanelCollapsed}
+              title={isKeyPanelCollapsed ? 'Show API Key Panel' : 'Collapse API Key Panel'}
+              className="shrink-0"
+              rightIcon={
+                isKeyPanelCollapsed ? (
+                  <ChevronDown className="w-3.5 h-3.5" />
+                ) : (
+                  <ChevronUp className="w-3.5 h-3.5" />
+                )
+              }
+            >
+              <span className="font-mono text-[11px]">
+                {isKeyPanelCollapsed ? 'API Key' : 'Hide Key'}
+              </span>
+            </Button>
+          )}
+
           {/* Level Switcher */}
-          <SegmentedControl
-            variant="primary"
-            size="sm"
-            ariaLabel="JLPT Level"
-            value={level}
-            onChange={setLevel}
-            className="font-mono"
-            options={(['N5', 'N4', 'N3', 'N2'] as JLPTLevel[]).map((lvl) => ({
-              value: lvl,
-              label: lvl,
-            }))}
-          />
+          <div className="shrink-0">
+            <SegmentedControl
+              variant="primary"
+              size="sm"
+              ariaLabel="JLPT Level"
+              value={level}
+              onChange={setLevel}
+              className="font-mono"
+              options={(['N5', 'N4', 'N3', 'N2'] as JLPTLevel[]).map((lvl) => ({
+                value: lvl,
+                label: lvl,
+              }))}
+            />
+          </div>
 
           {/* Lesson Selector */}
           <select
             value={selectedLessonId}
             onChange={(e) => setSelectedLessonId(e.target.value)}
-            className="text-xs bg-card border border-border rounded-xl px-2.5 py-1.5 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[160px] sm:max-w-[200px] truncate"
+            className="text-[11px] bg-card border border-border rounded-xl px-2 py-1 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[130px] sm:max-w-[165px] truncate shrink-0"
           >
             {lessonsForSelectedLevel.map((l) => (
               <option key={l.id} value={l.id}>
@@ -1069,6 +1295,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             onClick={() => setLanguage((prev) => (prev === 'my' ? 'en' : 'my'))}
             leftIcon={<Languages className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />}
             title="ရှင်းလင်းချက်ဘာသာစကား ပြောင်းလဲမည် (Language Toggle)"
+            className="shrink-0"
           >
             {language === 'my' ? 'မြန်မာ' : 'English'}
           </Button>
@@ -1079,20 +1306,20 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             variant="secondary"
             size="xs"
             onClick={handleClearChat}
-            className="hover:text-rose-600"
+            className="hover:text-rose-600 shrink-0"
             title="စကားပြောဆိုမှု ရှင်းလင်းမည် (Clear Current Chat)"
             aria-label="Clear Current Chat"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5" />
           </Button>
         </div>
       </div>
 
-      {/* Optional FreeModel Endpoint & User API Key Config Strip */}
-      {provider === 'freemodel' && (
+      {/* Optional Collapsible FreeModel Endpoint & User API Key Config Strip */}
+      {provider === 'freemodel' && !isKeyPanelCollapsed && (
         <div
           data-testid="aitutor-freemodel-panel"
-          className="px-4 py-3 bg-card border-b border-border flex flex-col gap-2.5"
+          className="px-3 py-2 sm:px-4 bg-card border-b border-border flex flex-col gap-1.5 shrink-0"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 flex-wrap">
@@ -1104,18 +1331,31 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 သင်၏ FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းအသုံးပြုပါ (code ထဲတွင် Key မရေးထားပါ)။
               </span>
             </div>
-            {freeModelApiKey && (
+            <div className="flex items-center gap-3 shrink-0">
+              {freeModelApiKey && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFreeModelApiKey('');
+                    setAvailableFreeModels([]);
+                  }}
+                  className="text-[11px] font-mono text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                >
+                  Clear Key
+                </button>
+              )}
               <button
+                data-testid="aitutor-keypanel-collapse-inline"
                 type="button"
-                onClick={() => {
-                  setFreeModelApiKey('');
-                  setAvailableFreeModels([]);
-                }}
-                className="text-[11px] font-mono text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+                onClick={() => setIsKeyPanelCollapsed(true)}
+                className="inline-flex items-center gap-0.5 text-[11px] font-mono text-muted-foreground hover:text-foreground cursor-pointer"
+                title="Collapse Key Panel"
+                aria-label="Collapse API Key Panel"
               >
-                Clear Key
+                <ChevronUp className="w-3.5 h-3.5" />
+                <span>Collapse</span>
               </button>
-            )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
@@ -1215,12 +1455,15 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       )}
 
       {/* Main Content Body: Sidebar + Chat Area */}
-      <div className="flex-1 flex overflow-hidden relative">
-        {/* Session Sidebar */}
+      <div className="flex-1 min-h-0 flex overflow-hidden relative">
+        {/* Session Sidebar (toggleable drawer on mobile, side column on md+) */}
         {isSidebarOpen && (
-          <aside className="w-72 sm:w-80 border-r border-border bg-[var(--surface-subtle)] flex flex-col shrink-0">
-            {/* New Chat Button */}
-            <div className="p-3 border-b border-border flex items-center gap-2">
+          <aside
+            data-testid="aitutor-chatlist-sidebar"
+            className="absolute inset-y-0 left-0 z-20 md:static w-64 border-r border-border bg-[var(--surface-subtle)] flex flex-col shrink-0 min-h-0 shadow-lg md:shadow-none"
+          >
+            {/* New Chat Button + Mobile Close */}
+            <div className="p-2.5 border-b border-border flex items-center gap-2">
               <Button
                 type="button"
                 variant="primary"
@@ -1231,6 +1474,17 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 className="font-myanmar"
               >
                 စကားပြောဆိုမှုအသစ် (+ New)
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="xs"
+                onClick={() => setIsSidebarOpen(false)}
+                className="md:hidden shrink-0"
+                title="Hide Chat List"
+                aria-label="Hide Chat List"
+              >
+                <X className="w-3.5 h-3.5" />
               </Button>
             </div>
 
@@ -1345,9 +1599,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         )}
 
         {/* Chat Main Area */}
-        <div className="flex-1 flex flex-col min-w-0 bg-card">
-          {/* 2. Mode Selector Bar */}
-          <div className="px-3 sm:px-4 py-2 bg-card border-b border-border flex items-center overflow-x-auto no-scrollbar">
+        <div className="flex-1 min-h-0 flex flex-col min-w-0 bg-card">
+          {/* 2. Mode Selector Bar (single horizontal row) */}
+          <div
+            data-testid="aitutor-mode-tabs"
+            className="px-3 sm:px-4 py-1.5 bg-card border-b border-border flex flex-nowrap items-center overflow-x-auto no-scrollbar shrink-0"
+          >
             <SegmentedControl
               variant="primary"
               size="sm"
@@ -1360,13 +1617,14 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                   db.ai_sessions.update(activeSessionId, { mode: nextMode });
                 }
               }}
+              className="flex-nowrap shrink-0"
               options={MODE_DEFINITIONS.map((m) => {
                 const Icon = m.icon;
                 return {
                   value: m.id,
                   icon: <Icon className="w-3.5 h-3.5" />,
                   label: (
-                    <span className="inline-flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
                       <span>{m.nameEn}</span>
                       <span className="text-[10px] opacity-85 font-myanmar">({m.nameMy})</span>
                     </span>
@@ -1377,7 +1635,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           </div>
 
           {/* 3. Active Context Notice Banner */}
-          <div className="px-3 sm:px-4 py-1.5 bg-[var(--tone-indigo-bg)] border-b border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-foreground">
+          <div className="px-3 sm:px-4 py-1 bg-[var(--tone-indigo-bg)] border-b border-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-foreground shrink-0">
             <div className="flex items-center space-x-2 truncate">
               <BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)] shrink-0" />
               <span className="font-semibold text-[var(--tone-indigo-fg)]">
@@ -1418,7 +1676,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
           {/* 4. Offline Warning Banner */}
           {isOffline && (
-            <div className="p-2.5 bg-[var(--tone-amber-bg)] border-b border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs flex items-center space-x-2">
+            <div className="p-2.5 bg-[var(--tone-amber-bg)] border-b border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs flex items-center space-x-2 shrink-0">
               <WifiOff className="w-4 h-4 shrink-0" />
               <span className="font-myanmar leading-relaxed py-0.5">
                 အင်တာနက်လိုင်း မရှိပါ (Offline)။ AI Tutor အသုံးပြုရန် အင်တာနက်ချိတ်ဆက်မှု လိုအပ်ပါသည်။
@@ -1426,9 +1684,22 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           )}
 
-          {/* 5. Chat Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[var(--surface-subtle)]/60">
-            {messages.map((message, idx) => {
+          {/* 5. Chat Messages Scroll Area (centered max-w-[800px] reading column) */}
+          <div
+            ref={messagesScrollRef}
+            onScroll={(e) => {
+              if (isViewActive) {
+                savedMessagesScrollTopRef.current = e.currentTarget.scrollTop;
+              }
+            }}
+            data-testid="aitutor-messages-scroll"
+            className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-5 py-4 bg-[var(--surface-subtle)]/60"
+          >
+            <div
+              data-testid="aitutor-messages-inner"
+              className="max-w-[800px] mx-auto w-full space-y-4"
+            >
+              {messages.map((message, idx) => {
               const isUser = message.role === 'user';
               const prevMessage = idx > 0 ? messages[idx - 1] : undefined;
               const isSaved = Boolean(savedNoteMap[message.id]);
@@ -1562,11 +1833,15 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             )}
 
             <div ref={chatEndRef} />
+            </div>
           </div>
 
-          {/* 6. Prompt Suggestion Chips */}
-          <div className="p-2 sm:px-4 bg-card border-t border-border">
-            <div className="flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5">
+          {/* 6. Prompt Suggestion Chips (single horizontal row, centered max-w-[800px]) */}
+          <div className="px-3 py-1.5 sm:px-5 bg-card border-t border-border shrink-0">
+            <div
+              data-testid="aitutor-suggested-chips"
+              className="max-w-[800px] mx-auto w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
+            >
               <span className="text-[10px] uppercase font-mono text-muted-foreground shrink-0 font-semibold">
                 Suggested:
               </span>
@@ -1584,70 +1859,75 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 7. Input Form Area with Stop Generation Button */}
-          <div className="p-3 sm:p-4 bg-[var(--surface-subtle)] border-t border-border">
-            {isStreaming && (
-              <div className="mb-2 flex justify-center">
-                <Button
-                  type="button"
-                  variant="tint-rose"
-                  size="xs"
-                  onClick={handleStopGeneration}
-                  leftIcon={<Square className="w-3 h-3 fill-current" />}
-                >
-                  ထုတ်ယူမှု ရပ်တန့်မည် (Stop Generation)
-                </Button>
-              </div>
-            )}
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSendMessage();
-              }}
-              className="flex items-end space-x-2"
-            >
-              <div className="relative flex-1">
-                <textarea
-                  ref={textareaRef}
-                  rows={2}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSendMessage();
-                    }
-                  }}
-                  disabled={isLoading || isStreaming || isOffline}
-                  placeholder={
-                    isOffline
-                      ? 'အင်တာနက်လိုင်းမရှိပါ (Offline)'
-                      : mode === 'quiz'
-                      ? 'အဖြေ သို့မဟုတ် "Hint ပေးပါ" ဟု ရိုက်ထည့်ပါ...'
-                      : mode === 'correction'
-                      ? 'စစ်ဆေးလိုသော ဂျပန်စာကြောင်းကို ရိုက်ထည့်ပါ...'
-                      : `${level} သင်ခန်းစာ သို့မဟုတ် ဂျပန်စာအကြောင်း မေးမြန်းပါ... (Shift+Enter for newline)`
-                  }
-                  maxLength={1000}
-                  className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition resize-none disabled:opacity-60 shadow-xs"
-                />
-                <div className="absolute bottom-2 right-2 text-[10px] font-mono text-muted-foreground">
-                  {input.length}/1000
+          {/* 7. Bottom Fixed Input Form Area (centered max-w-[800px]) */}
+          <div
+            data-testid="aitutor-input-footer"
+            className="px-3 py-2 sm:px-5 sm:py-2.5 bg-[var(--surface-subtle)] border-t border-border shrink-0"
+          >
+            <div className="max-w-[800px] mx-auto w-full">
+              {isStreaming && (
+                <div className="mb-2 flex justify-center">
+                  <Button
+                    type="button"
+                    variant="tint-rose"
+                    size="xs"
+                    onClick={handleStopGeneration}
+                    leftIcon={<Square className="w-3 h-3 fill-current" />}
+                  >
+                    ထုတ်ယူမှု ရပ်တန့်မည် (Stop Generation)
+                  </Button>
                 </div>
-              </div>
+              )}
 
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                disabled={!input.trim() || isLoading || isStreaming || isOffline}
-                leftIcon={<Send className="w-4 h-4" />}
-                className="shrink-0 h-[46px]"
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSendMessage();
+                }}
+                className="flex items-end space-x-2"
               >
-                <span className="hidden sm:inline">Send</span>
-              </Button>
-            </form>
+                <div className="relative flex-1">
+                  <textarea
+                    ref={textareaRef}
+                    rows={2}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendMessage();
+                      }
+                    }}
+                    disabled={isLoading || isStreaming || isOffline}
+                    placeholder={
+                      isOffline
+                        ? 'အင်တာနက်လိုင်းမရှိပါ (Offline)'
+                        : mode === 'quiz'
+                        ? 'အဖြေ သို့မဟုတ် "Hint ပေးပါ" ဟု ရိုက်ထည့်ပါ...'
+                        : mode === 'correction'
+                        ? 'စစ်ဆေးလိုသော ဂျပန်စာကြောင်းကို ရိုက်ထည့်ပါ...'
+                        : `${level} သင်ခန်းစာ သို့မဟုတ် ဂျပန်စာအကြောင်း မေးမြန်းပါ... (Shift+Enter for newline)`
+                    }
+                    maxLength={1000}
+                    className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition resize-none disabled:opacity-60 shadow-xs"
+                  />
+                  <div className="absolute bottom-2 right-2 text-[10px] font-mono text-muted-foreground">
+                    {input.length}/1000
+                  </div>
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  disabled={!input.trim() || isLoading || isStreaming || isOffline}
+                  leftIcon={<Send className="w-4 h-4" />}
+                  className="shrink-0 h-[46px]"
+                >
+                  <span className="hidden sm:inline">Send</span>
+                </Button>
+              </form>
+            </div>
           </div>
         </div>
       </div>

@@ -76,6 +76,20 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
   }, [kanji]);
 
   // Handle ESC key to close drawer
+  const toastTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = null;
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -171,7 +185,10 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
         title: `「${kanji.char}」をSRS単語帳に追加しました`,
         deck: activeDeckName,
       });
-      setTimeout(() => setToastMessage(null), 3500);
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = setTimeout(() => setToastMessage(null), 3500);
     } catch (err) {
       console.error('Failed to add kanji to SRS:', err);
     }

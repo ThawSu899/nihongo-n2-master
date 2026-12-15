@@ -86,6 +86,7 @@ interface LessonPlayerScreenProps {
   onBlockProgress?: (minutes: number) => void;
   onTestActiveChange?: (active: boolean) => void;
   initialStage?: number;
+  isViewActive?: boolean;
 }
 
 const STAGE_NAMES = [
@@ -178,6 +179,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   onBlockProgress: _onBlockProgress,
   onTestActiveChange,
   initialStage,
+  isViewActive = true,
 }) => {
   const [currentStage, setCurrentStage] = useState<number>(initialStage ?? 1);
   const [isReferenceOpen, setIsReferenceOpen] = useState<boolean>(false);
@@ -242,12 +244,12 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     }
   }, [currentStage, pack.id, onLessonCompleted]);
 
-  // Reset scroll to top whenever lesson stage transitions
+  // Reset scroll to top whenever lesson stage transitions (only when view is active)
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (isViewActive && typeof window !== 'undefined') {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-  }, [currentStage]);
+  }, [currentStage, isViewActive]);
 
   // Active exercises state
   const [exerciseIndex, setExerciseIndex] = useState(0);
@@ -870,6 +872,27 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     };
   }, [stop]);
 
+  // Auto-pause/stop audio, shadowing loops & sequential TTS when LessonPlayerScreen becomes inactive
+  useEffect(() => {
+    if (isViewActive) return;
+    sentenceSeqRunIdRef.current += 1;
+    if (sentenceAutoTimerRef.current) {
+      clearTimeout(sentenceAutoTimerRef.current);
+      sentenceAutoTimerRef.current = null;
+    }
+    stopSentenceAutoPlay(true);
+    stop();
+    stopShadowingLoop();
+    if (loopControllerRef.current) {
+      loopControllerRef.current.cancel();
+    }
+    setIsLooping3x(false);
+    setIsSpeakingTts(false);
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive, stop, stopShadowingLoop, stopSentenceAutoPlay]);
+
   const handleCheckAnswer = async () => {
     const q = getCurrentQuestion();
     if (!q || feedback) return;
@@ -1248,7 +1271,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     },
     priority: 10,
     allowInInputs: false,
-    enabled: currentStage !== 8 && currentStage !== 10 && !isKanjiDrawerOpen && !isNotesDrawerOpen,
+    enabled: isViewActive && currentStage !== 8 && currentStage !== 10 && !isKanjiDrawerOpen && !isNotesDrawerOpen,
   });
 
   const progressPct = Math.round(((currentStage - 1) / (STAGE_NAMES.length - 1)) * 100);
@@ -1559,6 +1582,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 passage={dokkaiPassage}
                 availablePassages={dokkaiAvailablePassages}
                 embeddedMode={true}
+                isViewActive={isViewActive && currentStage === 8}
                 onComplete={handleDokkaiComplete}
               />
               <div className="flex justify-between items-center px-1">
@@ -1964,6 +1988,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               stopShadowingLoop={stopShadowingLoop}
               playbackRate={playbackRate}
               setPlaybackRate={setPlaybackRate}
+              isViewActive={isViewActive && currentStage === 10}
               onProceed={() => setCurrentStage(11)}
             />
           )}

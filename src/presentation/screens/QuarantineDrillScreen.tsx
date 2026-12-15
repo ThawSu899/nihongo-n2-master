@@ -145,29 +145,54 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
   const [loading, setLoading] = useState<boolean>(true);
   const [graduatedFeedback, setGraduatedFeedback] = useState<boolean>(false);
   const { play, stop, isPlaying, currentPlayingText } = useAudioPlayer();
+  const graduationTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isMountedRef = React.useRef<boolean>(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (graduationTimerRef.current) {
+        clearTimeout(graduationTimerRef.current);
+        graduationTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Load from Dexie DB or initialize with seed demo cards
   useEffect(() => {
+    let isCancelled = false;
     async function loadQuarantinedCards() {
       try {
         const stored = await db.getAllQuarantinedCards();
+        if (isCancelled) return;
         if (stored.length > 0) {
           setCards(stored);
         } else {
           // Persist seed demo cards so learner can immediately drill
           for (const seed of SEED_QUARANTINE_CARDS) {
+            if (isCancelled) return;
             await db.upsertQuarantinedCard(seed);
           }
-          setCards(SEED_QUARANTINE_CARDS);
+          if (!isCancelled) {
+            setCards(SEED_QUARANTINE_CARDS);
+          }
         }
       } catch (err) {
         console.warn('[QuarantineDrill] IndexedDB read fallback to memory seeds:', err);
-        setCards(SEED_QUARANTINE_CARDS);
+        if (!isCancelled) {
+          setCards(SEED_QUARANTINE_CARDS);
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled) {
+          setLoading(false);
+        }
       }
     }
     loadQuarantinedCards();
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   // Filter cards by level
@@ -197,7 +222,12 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
 
     if (result.graduatedNow) {
       setGraduatedFeedback(true);
-      setTimeout(() => {
+      if (graduationTimerRef.current) {
+        clearTimeout(graduationTimerRef.current);
+      }
+      graduationTimerRef.current = setTimeout(() => {
+        graduationTimerRef.current = null;
+        if (!isMountedRef.current) return;
         setGraduatedFeedback(false);
         setIsRevealed(false);
         setCurrentIndex((prev) => (activeCards.length > 1 ? prev : 0));

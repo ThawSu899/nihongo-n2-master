@@ -28,29 +28,38 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
   const [trueRetention, setTrueRetention] = useState<number | null>(null);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
   const restoreInputRef = useRef<HTMLInputElement>(null);
+  const isMountedRef = useRef<boolean>(true);
 
   const clock = new SystemClock();
 
   const loadData = async () => {
     const sessions = await db.study_sessions.toArray();
+    if (!isMountedRef.current) return;
     const totalSec = sessions.reduce((acc, s) => acc + (s.durationSeconds || 0), 0);
     setTotalSessions(sessions.length);
     setTotalStudiedSec(totalSec);
 
     const records = await db.mastery_records.toArray();
+    if (!isMountedRef.current) return;
     const mastered = records.filter((r) => r.state === 'mastered' || r.state === 'retained').length;
     setMasteredCount(mastered);
 
     const cards = await db.srs_cards.toArray();
+    if (!isMountedRef.current) return;
     setTotalCards(cards.length);
 
     const logs = await db.review_logs.toArray();
+    if (!isMountedRef.current) return;
     const retention = calculateTrueRetention(logs, clock);
     setTrueRetention(retention);
   };
 
   useEffect(() => {
+    isMountedRef.current = true;
     loadData();
+    return () => {
+      isMountedRef.current = false;
+    };
   }, []);
 
   const handleExportJson = async () => {

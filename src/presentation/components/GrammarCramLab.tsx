@@ -661,9 +661,14 @@ export const CRAM_QUESTION_BANK: CramQuestion[] = [
 interface GrammarCramLabProps {
   profile: UserProfile;
   onExit?: () => void;
+  isViewActive?: boolean;
 }
 
-export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit }) => {
+export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
+  profile,
+  onExit,
+  isViewActive = true,
+}) => {
   // Navigation & Drill State
   const [viewState, setViewState] = useState<'setup' | 'drilling' | 'summary'>('setup');
   const [selectedLevelFilter, setSelectedLevelFilter] = useState<CramLevelFilter>('ALL');
@@ -691,24 +696,42 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
 
   const clozeInputRef = useRef<HTMLInputElement>(null);
 
-  // Check speech synthesis availability
+  // Check speech synthesis availability and cancel playback on unmount
   useEffect(() => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       setSpeechAvailable(true);
     }
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
   }, []);
+
+  // Stop active TTS automatically when Grammar Cram Lab becomes inactive
+  useEffect(() => {
+    if (!isViewActive && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive]);
 
   // Fetch ghost count for setup badge
   useEffect(() => {
+    let isCancelled = false;
     const loadGhostCount = async () => {
       try {
         const count = await db.ghost_cards.filter((g) => !g.conquered).count();
-        setQuarantinedGhostsCount(count);
+        if (!isCancelled) {
+          setQuarantinedGhostsCount(count);
+        }
       } catch {
         // Non-blocking
       }
     };
     loadGhostCount();
+    return () => {
+      isCancelled = true;
+    };
   }, [viewState]);
 
   // Focus Cloze input on question switch
@@ -720,7 +743,8 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
       setIsEvaluated(false);
       setIsCurrentCorrect(false);
       setSelectedChoice(null);
-      setTimeout(() => clozeInputRef.current?.focus(), 80);
+      const focusTimer = setTimeout(() => clozeInputRef.current?.focus(), 80);
+      return () => clearTimeout(focusTimer);
     } else if (viewState === 'drilling' && drillMode === 'multiple_choice') {
       setSelectedChoice(null);
       setIsEvaluated(false);
@@ -960,7 +984,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({ profile, onExit 
     },
     priority: 20,
     allowInInputs: true,
-    enabled: viewState === 'drilling',
+    enabled: isViewActive && viewState === 'drilling',
   });
 
   // ==========================================

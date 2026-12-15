@@ -31,7 +31,6 @@ import { db } from '../../data/db/dexie-db';
 import { detectLeechCards } from '../../domain/srs/srs-scheduler';
 import { ReminderBanner } from '../components/ReminderBanner';
 import { LevelMasteryWidget } from '../components/LevelMasteryWidget';
-import { DailyTargetStreakWidget } from '../components/DailyTargetStreakWidget';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
@@ -81,8 +80,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   focusedLesson,
   totalLessonsInLevel,
   streakDays,
-  longestStreak,
-  todayCompletedWords,
   trueRetention,
 }) => {
   const goalMinutes = profile.dailyTargetMinutes || 360;
@@ -247,7 +244,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <PageContainer size="wide" spacing="normal">
-      {/* Top Welcome & Progression Bar */}
+      {/* Compact Welcome Header */}
       <SectionHeader
         divider
         title={
@@ -256,30 +253,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <span className="text-sm font-normal text-muted-foreground hidden sm:inline">👋</span>
           </span>
         }
-        subtitle={`JLPT ${activeLesson.level} Track • ${Math.round(progressPercent)}% of today's 6-hour goal achieved`}
-        actions={
-          <>
-            {effectiveStreak > 0 && (
-              <StatusBadge
-                tone="amber"
-                size="md"
-                icon={<Flame className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />}
-              >
-                {effectiveStreak}d Streak
-              </StatusBadge>
-            )}
-            <span className="px-3 py-1 rounded-full bg-muted/60 border border-border text-xs font-mono text-muted-foreground">
-              {todayMinutes}m / {goalMinutes}m
-            </span>
-          </>
-        }
+        subtitle={`JLPT ${activeLesson.level} Track • ${Math.round(progressPercent)}% of today's daily goal`}
       />
 
-      {/* Reminder Banner */}
-      <ReminderBanner blocks={dailyPlan.blocks} dateIso={dailyPlan.date} />
-
       {/* =========================================================================
-          HERO STUDY CTA CARD: Modern Academic Paper Styling
+          HERO STUDY CTA CARD: Immediate Above-the-Fold START STUDY Action
           ========================================================================= */}
       <PaperCard
         as="section"
@@ -290,45 +268,36 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         aria-label="Continue Learning Hero Section"
         className="relative overflow-hidden transition-all duration-300 border-l-4 border-l-primary"
       >
-        {/* Dynamic Per-Level Japanese Stationery Watermark & Hanko Seal */}
-        <div className="absolute right-5 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 select-none pointer-events-none">
-          <div className="text-[7rem] sm:text-9xl font-japanese-serif font-bold leading-none text-foreground/[0.045] dark:text-foreground/[0.06]">
-            {activeLesson.level === 'N5'
-              ? '始'
-              : activeLesson.level === 'N4'
-              ? '進'
-              : activeLesson.level === 'N3'
-              ? '磨'
-              : '極'}
-          </div>
-          <span className="hanko-stamp px-2 py-1 text-[10px] tracking-widest border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] bg-[var(--tone-rose-bg)] opacity-75 -rotate-3">
-            {activeLesson.level} · 必勝
-          </span>
+        {/* Subtle Background Kanji Watermark positioned cleanly behind empty backdrop */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute right-6 bottom-1 text-8xl font-japanese-serif font-bold leading-none text-foreground/[0.035] dark:text-foreground/[0.05] select-none pointer-events-none"
+        >
+          {activeLesson.level === 'N5'
+            ? '始'
+            : activeLesson.level === 'N4'
+            ? '進'
+            : activeLesson.level === 'N3'
+            ? '磨'
+            : '極'}
         </div>
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-3.5 max-w-2xl">
-            {/* Meta Tags: Focus, Lesson Position, Mastery, Streak */}
-            <div className="flex items-center space-x-2 text-xs flex-wrap gap-y-1.5">
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl min-w-0">
+            {/* Clean Meta Tags Row (No duplicated streak badge) */}
+            <div className="flex items-center flex-wrap gap-2 text-xs">
               <StatusBadge tone="indigo" size="sm" uppercase>
                 Current Focus
               </StatusBadge>
-              <span className="text-muted-foreground/40">·</span>
-              <span className="text-muted-foreground font-mono text-[11px]">
-                {activeLesson.level} Day {activeLesson.number} • Lesson {activeLesson.number} of {totalInLevel}
+              <span className="text-muted-foreground font-mono text-[11px] whitespace-nowrap">
+                {activeLesson.level} Day {activeLesson.number} · {activeLesson.number}/{totalInLevel}
               </span>
               <StatusBadge tone={getMasteryTone(masteryState)} size="xs" uppercase>
                 {masteryState}
               </StatusBadge>
-              {effectiveStreak > 0 ? (
-                <StatusBadge
-                  tone="amber"
-                  size="xs"
-                  icon={<Flame className="w-3 h-3 text-amber-600 dark:text-amber-400" />}
-                >
-                  {`${effectiveStreak}d Streak`}
-                </StatusBadge>
-              ) : null}
+              <span className="hanko-stamp px-1.5 py-0.5 text-[10px] tracking-wider border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] bg-[var(--tone-rose-bg)]">
+                {activeLesson.level} · 必勝
+              </span>
             </div>
 
             {/* Lesson Title */}
@@ -341,29 +310,29 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   </span>
                 )}
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 font-myanmar py-0.5">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1.5 font-myanmar py-0.5">
                 {descriptionNode}
               </p>
             </div>
 
-            {/* Competency Badges */}
-            <div className="flex items-center gap-2 flex-wrap text-xs pt-1">
-              <StatusBadge tone="neutral" size="sm" className="font-mono">
-                🎯 {activeLesson.targetVocabCount} Vocabulary
+            {/* Competency Chips: clean horizontal strip without awkward multi-line sprawl */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs pt-0.5">
+              <StatusBadge tone="neutral" size="xs" className="font-mono whitespace-nowrap shrink-0">
+                {activeLesson.targetVocabCount} Vocabulary
               </StatusBadge>
-              <StatusBadge tone="neutral" size="sm" className="font-mono">
-                ✍️ {activeLesson.targetKanjiCount} Kanji
+              <StatusBadge tone="neutral" size="xs" className="font-mono whitespace-nowrap shrink-0">
+                {activeLesson.targetKanjiCount} Kanji
               </StatusBadge>
               {activeLesson.grammarTopics?.length > 0 && (
-                <StatusBadge tone="neutral" size="sm" className="font-mono">
-                  📖 {activeLesson.grammarTopics.length} Patterns
+                <StatusBadge tone="neutral" size="xs" className="font-mono whitespace-nowrap shrink-0">
+                  {activeLesson.grammarTopics.length} Patterns
                 </StatusBadge>
               )}
             </div>
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-2.5 shrink-0">
             <Button
               variant="primary"
               size="lg"
@@ -397,6 +366,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         </div>
       </PaperCard>
+
+      {/* Compact Offline Schedule Reminder Bar (below Hero so START STUDY stays at top) */}
+      <ReminderBanner blocks={dailyPlan.blocks} dateIso={dailyPlan.date} />
 
       {/* =========================================================================
           PRIORITY CALLOUT: Urgent SRS Reviews Due Today
@@ -583,7 +555,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <Flame className="w-4 h-4 mr-1.5 text-amber-600 dark:text-amber-400" /> Study Streak
               </span>
               <StatusBadge tone="amber" size="xs">
-                {effectiveStreak > 0 ? 'Active 🔥' : 'Start'}
+                {effectiveStreak > 0 ? `${effectiveStreak}d Streak` : 'Start'}
               </StatusBadge>
             </div>
             <div className="flex items-baseline space-x-1.5">
@@ -671,16 +643,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </p>
         </PaperCard>
       </div>
-
-      {/* =========================================================================
-          DAILY TARGET & STUDY STREAK ENGINE WIDGET
-          ========================================================================= */}
-      <DailyTargetStreakWidget
-        currentStreak={effectiveStreak}
-        longestStreak={longestStreak}
-        todayCompletedCount={todayCompletedWords}
-        onStartStudy={() => onStartStudy(activeLesson.id)}
-      />
 
       {/* =========================================================================
           JLPT LEVEL PROGRESS & MASTERY WORKBENCH

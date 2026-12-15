@@ -26,6 +26,7 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { EmptyStateCard } from '../components/ui/EmptyStateCard';
 import { MetricCard } from '../components/ui/MetricCard';
+import { useAppSessionOptional } from '../context/AppSessionContext';
 
 export function getAuthoringOriginBadge(origin?: AuthoringOrigin) {
   switch (origin) {
@@ -112,8 +113,42 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   initialLevel = 'N5',
   srsCards,
 }) => {
-  const [selectedLevel, setSelectedLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>(initialLevel);
-  const [searchQuery, setSearchQuery] = useState('');
+  const appSession = useAppSessionOptional();
+  const [localSelectedLevel, setLocalSelectedLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>(initialLevel);
+  const [localSearchQuery, setLocalSearchQuery] = useState('');
+
+  const selectedLevel = appSession ? appSession.curriculumFilter.selectedLevel : localSelectedLevel;
+  const searchQuery = appSession ? appSession.curriculumFilter.searchQuery : localSearchQuery;
+
+  const setSelectedLevel = (
+    next:
+      | 'N5'
+      | 'N4'
+      | 'N3'
+      | 'N2'
+      | ((prev: 'N5' | 'N4' | 'N3' | 'N2') => 'N5' | 'N4' | 'N3' | 'N2')
+  ) => {
+    if (appSession) {
+      appSession.setCurriculumFilter((prev) => ({
+        ...prev,
+        selectedLevel: typeof next === 'function' ? next(prev.selectedLevel) : next,
+      }));
+    } else {
+      setLocalSelectedLevel(next);
+    }
+  };
+
+  const setSearchQuery = (next: string | ((prev: string) => string)) => {
+    if (appSession) {
+      appSession.setCurriculumFilter((prev) => ({
+        ...prev,
+        searchQuery: typeof next === 'function' ? next(prev.searchQuery) : next,
+      }));
+    } else {
+      setLocalSearchQuery(next);
+    }
+  };
+
   const [loadedCards, setLoadedCards] = useState<SRSCard[]>(srsCards || []);
 
   // Fetch SRS cards from indexedDB if not provided or to stay up-to-date

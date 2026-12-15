@@ -186,8 +186,44 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [ttsTesting, setTtsTesting] = useState<boolean>(false);
   const [ttsTestResult, setTtsTestResult] = useState<string | null>(null);
 
+  const isMountedRef = useRef<boolean>(true);
+  const shortcutTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
-    checkJapaneseVoiceSupport().then(setTtsDiag);
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (shortcutTimerRef.current) {
+        clearTimeout(shortcutTimerRef.current);
+        shortcutTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const showShortcutFeedback = (msg: string) => {
+    if (!isMountedRef.current) return;
+    setShortcutFeedbackMsg(msg);
+    if (shortcutTimerRef.current) {
+      clearTimeout(shortcutTimerRef.current);
+    }
+    shortcutTimerRef.current = setTimeout(() => {
+      shortcutTimerRef.current = null;
+      if (isMountedRef.current) {
+        setShortcutFeedbackMsg(null);
+      }
+    }, 3500);
+  };
+
+  useEffect(() => {
+    let isCancelled = false;
+    checkJapaneseVoiceSupport().then((diag) => {
+      if (!isCancelled) {
+        setTtsDiag(diag);
+      }
+    });
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const handleTestVoice = async () => {
@@ -247,8 +283,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
       const newKey = e.code || e.key;
       updateKeyBinding(recordingAction, [newKey]);
-      setShortcutFeedbackMsg(`"${SHORTCUT_REGISTRY[recordingAction]?.nameMy}" အတွက် ခလုတ်ပြောင်းလဲပြီးပါပြီ`);
-      setTimeout(() => setShortcutFeedbackMsg(null), 3500);
+      showShortcutFeedback(`"${SHORTCUT_REGISTRY[recordingAction]?.nameMy}" အတွက် ခလုတ်ပြောင်းလဲပြီးပါပြီ`);
       setRecordingAction(null);
       unregisterModal('shortcut_key_recorder');
     };
@@ -821,8 +856,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               size="xs"
               onClick={() => {
                 resetAllBindings();
-                setShortcutFeedbackMsg('မူလဖြတ်လမ်းခလုတ်များအတိုင်း အားလုံးပြန်လည်သတ်မှတ်ပြီးပါပြီ');
-                setTimeout(() => setShortcutFeedbackMsg(null), 3500);
+                showShortcutFeedback('မူလဖြတ်လမ်းခလုတ်များအတိုင်း အားလုံးပြန်လည်သတ်မှတ်ပြီးပါပြီ');
               }}
               leftIcon={<RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />}
             >

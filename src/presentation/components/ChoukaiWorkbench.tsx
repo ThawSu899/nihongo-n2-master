@@ -51,6 +51,7 @@ interface ChoukaiWorkbenchProps {
     scenarioId: string;
   }) => void;
   embeddedMode?: boolean;
+  isViewActive?: boolean;
 }
 
 export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
@@ -58,6 +59,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
   onExit,
   onComplete,
   embeddedMode = false,
+  isViewActive = true,
 }) => {
   // Scenario state
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(
@@ -118,6 +120,19 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
     loadScenario,
   } = useChoukaiAudio(scenario);
 
+  // Auto-pause/stop audio & TTS when host screen becomes inactive
+  useEffect(() => {
+    if (isViewActive) return;
+    if (isPlaying) {
+      pause();
+    } else {
+      stop();
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive, isPlaying, pause, stop]);
+
   // Line element refs for scrolling into view
   const lineRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
@@ -166,6 +181,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
   useScopedShortcuts({
     scopeId: 'choukai_workbench',
     priority: 20,
+    enabled: isViewActive,
     handlers: {
       SELECT_CHOICE_1: () => {
         if (!isAnswerSubmitted && scenario.choices.length > 0) setSelectedChoiceIndex(0);

@@ -35,12 +35,14 @@ interface MockExamScreenProps {
   initialLevel?: JLPTLevel;
   onExit: () => void;
   onTestActiveChange?: (active: boolean) => void;
+  isViewActive?: boolean;
 }
 
 export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   initialLevel = 'N5',
   onExit,
   onTestActiveChange,
+  isViewActive = true,
 }) => {
   // Screen Mode: 'lobby' | 'exam' | 'result'
   const [examState, setExamState] = useState<'lobby' | 'exam' | 'result'>('lobby');
@@ -52,10 +54,12 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, UserExamAnswer>>({});
 
-  // Countdown Timer State
+  // Countdown Timer State (wall-clock targetEndTimeMs)
   const [secondsRemaining, setSecondsRemaining] = useState<number>(0);
-  const targetEndTimeRef = useRef<number>(0);
+  const targetEndTimeMsRef = useRef<number>(0);
   const timerIntervalRef = useRef<any>(null);
+  const answersRef = useRef<Record<string, UserExamAnswer>>(answers);
+  answersRef.current = answers;
 
   // Modals & Drawers
   const [isMatrixOpen, setIsMatrixOpen] = useState<boolean>(false);
@@ -109,7 +113,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       const config = JLPT_EXAM_CONFIGS[selectedLevel];
       const duration = config.durationSeconds;
       setSecondsRemaining(duration);
-      targetEndTimeRef.current = Date.now() + duration * 1000;
+      targetEndTimeMsRef.current = Date.now() + duration * 1000;
 
       setExamState('exam');
     } catch (err) {
@@ -147,18 +151,18 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     [questions, selectedLevel, loadHistory]
   );
 
-  // Resilient Countdown Engine with visibility change listener
+  // Resilient Wall-Clock Countdown Engine (never pauses when view is backgrounded)
   useEffect(() => {
     if (examState !== 'exam') return;
 
     const checkTimer = () => {
       const now = Date.now();
-      const diff = Math.max(0, Math.ceil((targetEndTimeRef.current - now) / 1000));
+      const diff = Math.max(0, Math.ceil((targetEndTimeMsRef.current - now) / 1000));
       setSecondsRemaining(diff);
 
       if (diff <= 0) {
-        // Time expired! Auto-submit
-        finalizeExam(answers);
+        // Time expired! Auto-submit using latest answers snapshot
+        finalizeExam(answersRef.current);
       }
     };
 
@@ -176,11 +180,23 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [examState, finalizeExam, answers]);
+  }, [examState, finalizeExam]);
 
-  // Hotkeys: 1-4 for choices, F for flag, Arrows for navigation
+  // Immediately re-sync wall-clock remaining display & stop any lingering TTS on view transition
   useEffect(() => {
-    if (examState !== 'exam' || questions.length === 0) return;
+    if (isViewActive) {
+      if (examState === 'exam' && targetEndTimeMsRef.current > 0) {
+        const diff = Math.max(0, Math.ceil((targetEndTimeMsRef.current - Date.now()) / 1000));
+        setSecondsRemaining(diff);
+      }
+    } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive, examState]);
+
+  // Hotkeys: 1-4 for choices, F for flag, Arrows for navigation (only when view is active)
+  useEffect(() => {
+    if (!isViewActive || examState !== 'exam' || questions.length === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -210,7 +226,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [examState, questions, currentIndex]);
+  }, [isViewActive, examState, questions, currentIndex]);
 
   const handleSelectChoice = (questionId: string, choice: string) => {
     setAnswers((prev) => ({

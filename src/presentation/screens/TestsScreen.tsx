@@ -33,6 +33,7 @@ import {
 import { AssessmentEngine } from '../../domain/assessment/assessment-engine';
 import { SystemClock } from '../../domain/common/clock';
 import { db } from '../../data/db/dexie-db';
+import { useAppSessionOptional } from '../context/AppSessionContext';
 import { calculateTrueRetention } from '../../domain/srs/srs-scheduler';
 import { ContentLoader } from '../../data/content/content-loader';
 import {
@@ -86,6 +87,8 @@ interface TestsScreenProps {
   masteryRecord?: MasteryRecord;
   onStartLessonTest: (lessonId: string) => void;
   onTestActiveChange?: (active: boolean) => void;
+  onDrillActiveChange?: (active: boolean) => void;
+  isViewActive?: boolean;
   defaultTab?: TestsScreenTab;
 }
 
@@ -94,12 +97,26 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
   masteryRecord,
   onStartLessonTest,
   onTestActiveChange,
+  onDrillActiveChange,
+  isViewActive = true,
   defaultTab = 'tests',
 }) => {
+  const appSession = useAppSessionOptional();
   const clock = new SystemClock();
   const engine = new AssessmentEngine(clock);
 
-  const [activeTab, setActiveTab] = useState<TestsScreenTab>(defaultTab);
+  const [localActiveTab, setLocalActiveTab] = useState<TestsScreenTab>(defaultTab);
+  const activeTab = appSession ? appSession.testsFilter.activeTab : localActiveTab;
+  const setActiveTab = (next: TestsScreenTab | ((prev: TestsScreenTab) => TestsScreenTab)) => {
+    if (appSession) {
+      appSession.setTestsFilter((prev) => ({
+        ...prev,
+        activeTab: typeof next === 'function' ? next(prev.activeTab) : next,
+      }));
+    } else {
+      setLocalActiveTab(next);
+    }
+  };
   const [activeTestType, setActiveTestType] = useState<AssessmentType | null>(null);
   const [isMockExamActive, setIsMockExamActive] = useState<boolean>(false);
 
@@ -152,9 +169,37 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
   const [rehabilitatingCardId, setRehabilitatingCardId] = useState<string | null>(null);
   const [statusNotification, setStatusNotification] = useState<string | null>(null);
 
+  const isMountedRef = useRef<boolean>(true);
+  const notificationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (notificationTimerRef.current) {
+        clearTimeout(notificationTimerRef.current);
+        notificationTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const showStatusNotification = (message: string, durationMs = 4000) => {
+    if (!isMountedRef.current) return;
+    setStatusNotification(message);
+    if (notificationTimerRef.current) {
+      clearTimeout(notificationTimerRef.current);
+    }
+    notificationTimerRef.current = setTimeout(() => {
+      notificationTimerRef.current = null;
+      if (isMountedRef.current) {
+        setStatusNotification(null);
+      }
+    }, durationMs);
+  };
+
   const prevIsAnyActiveRef = useRef<boolean>(false);
   useEffect(() => {
-    const isAnyActive = activeTestType !== null || activeDrill !== null;
+    const isAnyActive = activeTestType !== null || activeDrill !== null || isMockExamActive;
     if (onTestActiveChange && prevIsAnyActiveRef.current !== isAnyActive) {
       prevIsAnyActiveRef.current = isAnyActive;
       onTestActiveChange(isAnyActive);
@@ -165,7 +210,40 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
         onTestActiveChange(false);
       }
     };
-  }, [activeTestType, activeDrill, onTestActiveChange]);
+  }, [activeTestType, activeDrill, isMockExamActive, onTestActiveChange]);
+
+  const prevDrillKeepAliveRef = useRef<boolean>(false);
+  useEffect(() => {
+    const hasActiveDrillOrTool =
+      activeTestType !== null ||
+      activeDrill !== null ||
+      isMockExamActive ||
+      ['cram', 'quarantine', 'dokkai', 'choukai', 'scramble', 'pitch'].includes(activeTab);
+
+    if (onDrillActiveChange && prevDrillKeepAliveRef.current !== hasActiveDrillOrTool) {
+      prevDrillKeepAliveRef.current = hasActiveDrillOrTool;
+      onDrillActiveChange(hasActiveDrillOrTool);
+    }
+    return () => {
+      if (onDrillActiveChange && prevDrillKeepAliveRef.current) {
+        prevDrillKeepAliveRef.current = false;
+        onDrillActiveChange(false);
+      }
+    };
+  }, [activeTestType, activeDrill, isMockExamActive, activeTab, onDrillActiveChange]);
+
+  // Auto-stop TTS when hidden in keep-alive, and do lightweight stats refresh on return
+  const wasViewActiveRef = useRef<boolean>(isViewActive);
+  useEffect(() => {
+    if (!isViewActive) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } else if (!wasViewActiveRef.current) {
+      loadAssessmentData().catch(() => {});
+    }
+    wasViewActiveRef.current = isViewActive;
+  }, [isViewActive]);
 
   const curriculumMap = ContentLoader.getCurriculumMap();
   const activeLesson =
@@ -178,18 +256,22 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
 
   const loadAssessmentData = async () => {
     const history = await db.assessments.orderBy('takenAt').reverse().toArray();
+    if (!isMountedRef.current) return;
     setAssessmentHistory(history);
 
     const records = await db.mastery_records.toArray();
+    if (!isMountedRef.current) return;
     const masteredCount = records.filter(
       (r) => r.state === 'mastered' || r.state === 'retained'
     ).length;
     const retainedCount = records.filter((r) => r.state === 'retained').length;
 
     const cards = await db.srs_cards.toArray();
+    if (!isMountedRef.current) return;
     const dueCount = cards.filter((c) => new Date(c.due).getTime() <= Date.now()).length;
 
     const logs = await db.review_logs.toArray();
+    if (!isMountedRef.current) return;
     const hasSrsData = logs.length > 0;
     const srsRetention = hasSrsData ? (calculateTrueRetention(logs, clock) ?? 0) : 0;
 
@@ -219,6 +301,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
 
     // Load weakness analysis
     const report = await WeaknessRemediator.analyzeWeaknesses();
+    if (!isMountedRef.current) return;
     setWeaknessReport(report);
     setQuarantineLeeches(report.leeches);
   };
@@ -438,7 +521,11 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
   // Centralized scoped keyboard shortcuts (1-4 for choices) in formal tests
   useScopedShortcuts({
     scopeId: 'tests_screen',
-    enabled: Boolean(activeTestType) && !testResult && Boolean(testQuestions[currentQIndex]),
+    enabled:
+      isViewActive &&
+      Boolean(activeTestType) &&
+      !testResult &&
+      Boolean(testQuestions[currentQIndex]),
     priority: 15,
     handlers: {
       SELECT_CHOICE_1: () => {
@@ -525,33 +612,33 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
     setRehabilitatingCardId(cardId);
     await WeaknessRemediator.rehabilitateLeech(cardId);
     await loadAssessmentData();
+    if (!isMountedRef.current) return;
     setRehabilitatingCardId(null);
-    setStatusNotification('Item rehabilitated and returned to review pool.');
-    setTimeout(() => setStatusNotification(null), 3000);
+    showStatusNotification('Item rehabilitated and returned to review pool.', 3000);
   };
 
   const handleSeedQuarantine = async () => {
     await WeaknessRemediator.seedSampleLeechesIfEmpty();
     await loadAssessmentData();
-    setStatusNotification('Diagnostic leech cards loaded into Quarantine.');
-    setTimeout(() => setStatusNotification(null), 3000);
+    showStatusNotification('Diagnostic leech cards loaded into Quarantine.', 3000);
   };
 
   if (isMockExamActive) {
     return (
       <OfficialMockExamScreen
+        isViewActive={isViewActive}
         onExit={() => {
           setIsMockExamActive(false);
           onTestActiveChange?.(false);
         }}
         onExamCompleted={async (report) => {
           await loadAssessmentData();
-          setStatusNotification(
+          showStatusNotification(
             report.passed
               ? `【合格】公式模試スコア ${report.totalScaledScore}/180 点！レーダーチャートが更新されました。`
-              : `公式模試結果が保存されました（${report.totalScaledScore}/180 点）。弱点補強ドリルで復習しましょう。`
+              : `公式模試結果が保存されました（${report.totalScaledScore}/180 点）。弱点補強ドリルで復習しましょう。`,
+            5000
           );
-          setTimeout(() => setStatusNotification(null), 5000);
         }}
         onLaunchRemediationDrill={async () => {
           setIsMockExamActive(false);
@@ -878,6 +965,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
         <div className="space-y-4">
           <DokkaiReaderWorkbench
             availablePassages={ALL_DOKKAI_PASSAGES}
+            isViewActive={isViewActive && activeTab === 'dokkai'}
             onExit={() => setActiveTab('tests')}
             onComplete={async (summary) => {
               const assessmentResult: AssessmentResult = {
@@ -907,12 +995,12 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
               };
               await db.assessments.add(assessmentResult);
               await loadAssessmentData();
-              setStatusNotification(
+              showStatusNotification(
                 summary.accuracy >= 80
                   ? `読解スコア（${summary.cpm} CPM）が正常に記録され、レーダーチャートが更新されました！`
-                  : `読解スコア（${summary.cpm} CPM）が記録されました。弱点補強ドリルで読解力を鍛えましょう。`
+                  : `読解スコア（${summary.cpm} CPM）が記録されました。弱点補強ドリルで読解力を鍛えましょう。`,
+                4000
               );
-              setTimeout(() => setStatusNotification(null), 4000);
             }}
           />
         </div>
@@ -922,6 +1010,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       {activeTab === 'choukai' && (
         <div className="space-y-4">
           <ChoukaiWorkbench
+            isViewActive={isViewActive && activeTab === 'choukai'}
             onExit={() => setActiveTab('tests')}
             onComplete={async (result) => {
               const assessmentResult: AssessmentResult = {
@@ -951,12 +1040,12 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
               };
               await db.assessments.add(assessmentResult);
               await loadAssessmentData();
-              setStatusNotification(
+              showStatusNotification(
                 result.accuracy >= 0.8
                   ? '聴解スコアが正常に記録され、レーダーチャートが更新されました！'
-                  : '聴解スコアが記録されました。弱点補強ドリルで復習しましょう。'
+                  : '聴解スコアが記録されました。弱点補強ドリルで復習しましょう。',
+                4000
               );
-              setTimeout(() => setStatusNotification(null), 4000);
             }}
           />
         </div>
@@ -966,6 +1055,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       {activeTab === 'scramble' && (
         <div className="space-y-4">
           <StarScrambleTrainer
+            isViewActive={isViewActive && activeTab === 'scramble'}
             onExit={() => setActiveTab('tests')}
             onComplete={async (summary) => {
               const assessmentResult: AssessmentResult = {
@@ -999,12 +1089,12 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
               };
               await db.assessments.add(assessmentResult);
               await loadAssessmentData();
-              setStatusNotification(
+              showStatusNotification(
                 summary.score >= 75
                   ? '★ 文法・並べ替えスコアが正常に記録され、レーダー分析が更新されました！'
-                  : '★ 文法・並べ替えスコアが記録されました。接続ルールを確認して再挑戦しましょう。'
+                  : '★ 文法・並べ替えスコアが記録されました。接続ルールを確認して再挑戦しましょう。',
+                4000
               );
-              setTimeout(() => setStatusNotification(null), 4000);
             }}
           />
         </div>
@@ -1013,14 +1103,21 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       {/* TAB CONTENT: Pitch Accent Auditory Contrast Trainer (アクセント対比訓練) */}
       {activeTab === 'pitch' && (
         <div className="space-y-4">
-          <PitchContrastTrainer onClose={() => setActiveTab('tests')} />
+          <PitchContrastTrainer
+            isViewActive={isViewActive && activeTab === 'pitch'}
+            onClose={() => setActiveTab('tests')}
+          />
         </div>
       )}
 
       {/* TAB CONTENT: Grammar Cram Lab (သဒ္ဒါ အထူးလေ့ကျင့်ရေး) */}
       {activeTab === 'cram' && (
         <div className="space-y-4">
-          <GrammarCramLab profile={profile} onExit={() => setActiveTab('tests')} />
+          <GrammarCramLab
+            profile={profile}
+            isViewActive={isViewActive && activeTab === 'cram'}
+            onExit={() => setActiveTab('tests')}
+          />
         </div>
       )}
 

@@ -63,6 +63,7 @@ interface DokkaiReaderWorkbenchProps {
   }) => void;
   embeddedMode?: boolean; // When rendered inside Stage 8 of LessonPlayer
   availablePassages?: DokkaiPassageModel[];
+  isViewActive?: boolean;
 }
 
 export type DokkaiLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
@@ -73,6 +74,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   onComplete,
   embeddedMode = false,
   availablePassages = CURATED_DOKKAI_CATALOG,
+  isViewActive = true,
 }) => {
   const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>('ALL');
 
@@ -159,8 +161,15 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     setSelectedKanjiContext(undefined);
   }, [activePassage.id]);
 
-  // Timer tick
+  // Timer tick (pause reading CPM timer & stop TTS when view is inactive)
   useEffect(() => {
+    if (!isViewActive) {
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      return;
+    }
     if (isTimerRunning && !showSessionSummary) {
       timerRef.current = setInterval(() => {
         setElapsedSeconds((prev) => prev + 1);
@@ -171,7 +180,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isTimerRunning, showSessionSummary]);
+  }, [isViewActive, isTimerRunning, showSessionSummary]);
 
   // Compute live character count and CPM
   const totalCharacters = useMemo(() => {
@@ -408,7 +417,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
       },
     },
     priority: 20,
-    enabled: !showSessionSummary && Boolean(activeQuestion),
+    enabled: isViewActive && !showSessionSummary && Boolean(activeQuestion),
   });
 
   // Compute accuracy summary

@@ -8,7 +8,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-export const PWAInstallBanner: React.FC = () => {
+export interface PWAInstallBannerProps {
+  isHidden?: boolean;
+}
+
+export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({ isHidden = false }) => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
   const [isIOS, setIsIOS] = useState<boolean>(false);
@@ -85,6 +89,9 @@ export const PWAInstallBanner: React.FC = () => {
     setIsDismissed(true);
     sessionStorage.setItem('nihongo_pwa_install_dismissed', '1');
   };
+
+  // Hide banner cleanly when an immersive full-screen workspace (e.g. AI Tutor) is active
+  if (isHidden) return null;
 
   // If already installed or explicitly dismissed, don't show
   if (isInstalled && !installSuccess) return null;

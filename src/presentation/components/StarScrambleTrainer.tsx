@@ -30,6 +30,7 @@ interface StarScrambleTrainerProps {
   onComplete?: (summary: { score: number; accuracy: number; totalPuzzles: number }) => void;
   initialLevel?: 'N5' | 'N4' | 'N3' | 'N2';
   customPuzzles?: StarScramblePuzzle[];
+  isViewActive?: boolean;
 }
 
 export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
@@ -37,6 +38,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
   onComplete,
   initialLevel = 'N2',
   customPuzzles,
+  isViewActive = true,
 }) => {
   const [selectedLevel, setSelectedLevel] = useState<'All' | 'N5' | 'N4' | 'N3' | 'N2'>(initialLevel);
   const [curriculumPuzzles, setCurriculumPuzzles] = useState<StarScramblePuzzle[]>([]);
@@ -202,6 +204,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
   useScopedShortcuts({
     scopeId: 'star_scramble_trainer',
     priority: 20,
+    enabled: isViewActive,
     handlers: {
       SELECT_CHOICE_1: () => handleAssignOption(1),
       SELECT_CHOICE_2: () => handleAssignOption(2),
@@ -254,6 +257,22 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
   };
 
   const isAllFilled = slots.every((s) => s !== null);
+
+  // Cancel native speech on unmount
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  // Stop speech synthesis automatically if the host tab/view becomes inactive
+  useEffect(() => {
+    if (!isViewActive && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive]);
 
   // Native Speech
   const handleSpeak = (text: string) => {

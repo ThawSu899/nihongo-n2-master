@@ -84,6 +84,7 @@ export interface ShadowingPracticeScreenProps {
   playbackRate?: number;
   setPlaybackRate?: (rate: number) => void;
   onProceed: () => void;
+  isViewActive?: boolean;
   className?: string;
 }
 
@@ -102,6 +103,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   playbackRate = 1.0,
   setPlaybackRate,
   onProceed,
+  isViewActive = true,
   className = '',
 }) => {
   // Local fallback state if not supplied from parent
@@ -129,24 +131,47 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   const animFrameRef = useRef<number | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const userAudioPlayerRef = useRef<HTMLAudioElement | null>(null);
+  const recordingUrlsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     checkJapaneseVoiceSupport().then(setTtsDiagnostics);
 
     return () => {
-      // Cleanup Web Audio & recorder resources on unmount
+      // Cleanup Web Audio, recorder streams, object URLs, and playback on unmount
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        mediaRecorderRef.current.stop();
+      if (mediaRecorderRef.current) {
+        if (mediaRecorderRef.current.state !== 'inactive') {
+          mediaRecorderRef.current.stop();
+        }
+        mediaRecorderRef.current.stream?.getTracks().forEach((track) => track.stop());
       }
       if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
         audioContextRef.current.close().catch(() => {});
       }
       if (userAudioPlayerRef.current) {
         userAudioPlayerRef.current.pause();
+        userAudioPlayerRef.current = null;
       }
+      if (typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        recordingUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      }
+      recordingUrlsRef.current.clear();
     };
   }, []);
+
+  // Auto-stop/pause shadowing playback & user recording when host screen becomes inactive
+  useEffect(() => {
+    if (isViewActive) return;
+    stop();
+    stopShadowingLoop?.();
+    if (userAudioPlayerRef.current) {
+      userAudioPlayerRef.current.pause();
+    }
+    setPlayingRecordedTurn(null);
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive, stop, stopShadowingLoop]);
 
   const filteredKaiwaScenarios =
     kaiwaLevelTab === 'lesson'
@@ -318,7 +343,15 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
       recorder.onstop = () => {
         const blob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
         const url = URL.createObjectURL(blob);
-        setRecordings((prev) => ({ ...prev, [turnIndex]: url }));
+        recordingUrlsRef.current.add(url);
+        setRecordings((prev) => {
+          const oldUrl = prev[turnIndex];
+          if (oldUrl && oldUrl !== url && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+            URL.revokeObjectURL(oldUrl);
+            recordingUrlsRef.current.delete(oldUrl);
+          }
+          return { ...prev, [turnIndex]: url };
+        });
         stream.getTracks().forEach((track) => track.stop());
         if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
         setPcmLevel(0);
@@ -399,6 +432,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
       NEXT_ITEM: () => onProceed(),
     },
     priority: 20,
+    enabled: isViewActive,
   });
 
   return (

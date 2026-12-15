@@ -20,11 +20,15 @@ import {
   Award,
   Bot,
   TrendingUp,
+  PanelLeft,
+  PanelLeftClose,
 } from 'lucide-react';
 import { UserProfile } from '../../domain/models/types';
 import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+
+export const SIDEBAR_COLLAPSED_STORAGE_KEY = 'nihongo_sidebar_collapsed_v1';
 
 interface NavigationProps {
   currentView: string;
@@ -63,6 +67,28 @@ export const Navigation: React.FC<NavigationProps> = ({
   onOpenSearch,
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return false;
+    try {
+      return window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleToggleSidebarCollapse = () => {
+    setIsSidebarCollapsed((prev) => {
+      const next = !prev;
+      if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+        try {
+          window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
+        } catch {
+          // Ignore storage quota issues
+        }
+      }
+      return next;
+    });
+  };
 
   // Group 1: Core Daily Learning
   const coreNavItems: NavItemConfig[] = [
@@ -207,13 +233,21 @@ export const Navigation: React.FC<NavigationProps> = ({
         type="button"
         onClick={() => onNavigate(item.id)}
         aria-current={active ? 'page' : undefined}
-        className={`w-full group relative flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-colors duration-150 cursor-pointer border ${
+        title={isSidebarCollapsed ? item.label : undefined}
+        aria-label={isSidebarCollapsed ? item.label : undefined}
+        className={`w-full group relative flex items-center ${
+          isSidebarCollapsed ? 'justify-center px-1.5 py-2' : 'justify-between gap-2 px-3 py-2'
+        } rounded-xl text-xs transition-colors duration-150 cursor-pointer border ${
           active
             ? 'bg-card text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
             : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted font-medium'
         }`}
       >
-        <div className="flex items-center space-x-2.5 min-w-0">
+        <div
+          className={`flex items-center ${
+            isSidebarCollapsed ? 'justify-center' : 'space-x-2.5 min-w-0'
+          }`}
+        >
           <div
             className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
               active
@@ -227,10 +261,12 @@ export const Navigation: React.FC<NavigationProps> = ({
           >
             <Icon className="w-4 h-4" />
           </div>
-          <span className="tracking-tight leading-normal text-left">{item.label}</span>
+          {!isSidebarCollapsed && (
+            <span className="tracking-tight leading-normal text-left truncate">{item.label}</span>
+          )}
         </div>
 
-        {item.badge !== undefined && (
+        {!isSidebarCollapsed && item.badge !== undefined && (
           <StatusBadge
             tone={typeof item.badge === 'number' ? 'indigo' : 'amber'}
             size="xs"
@@ -238,6 +274,13 @@ export const Navigation: React.FC<NavigationProps> = ({
           >
             {item.badge}
           </StatusBadge>
+        )}
+
+        {isSidebarCollapsed && item.badge !== undefined && (
+          <span
+            aria-hidden="true"
+            className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"
+          />
         )}
 
         {active && (
@@ -254,111 +297,181 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <>
       {/* =========================================================================
-          1. PERSISTENT DESKTOP SIDEBAR (md:flex)
+          1. PERSISTENT DESKTOP SIDEBAR (md:flex, 256px expanded / 64px icon-only)
           ========================================================================= */}
-      <aside className="hidden md:flex flex-col justify-between w-64 shrink-0 h-screen sticky top-0 bg-sidebar-background border-r border-border text-sidebar-foreground p-4 z-30 select-none">
-        <div className="space-y-4 overflow-y-auto pr-1">
-          {/* Brand Emblem & Level Header */}
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="w-full flex items-center space-x-3 cursor-pointer group px-1.5 py-1.5 rounded-xl hover:bg-muted/60 transition-colors text-left"
+      <aside
+        data-testid="desktop-sidebar"
+        data-collapsed={isSidebarCollapsed}
+        className={`hidden md:flex flex-col justify-between ${
+          isSidebarCollapsed ? 'w-16 p-2' : 'w-64 p-4'
+        } shrink-0 h-screen sticky top-0 bg-sidebar-background border-r border-border text-sidebar-foreground z-30 select-none transition-[width,padding] duration-200`}
+      >
+        <div className="space-y-3 overflow-y-auto no-scrollbar">
+          {/* Brand Emblem & Icon-Only Mode Toggle */}
+          <div
+            className={`flex ${
+              isSidebarCollapsed ? 'flex-col items-center gap-1.5' : 'items-center justify-between gap-1.5'
+            }`}
           >
-            <div className="w-9 h-9 rounded-xl bg-primary border border-primary/25 flex items-center justify-center font-bold text-primary-foreground shadow-xs shrink-0">
-              <span className="font-japanese font-semibold text-base">日</span>
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center space-x-2">
-                <span className="font-bold text-sm text-foreground tracking-tight font-sans truncate">
-                  NIHONGO N2
-                </span>
-                <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
-                  {profile?.level || 'N2'}
-                </StatusBadge>
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              title={isSidebarCollapsed ? 'NIHONGO N2 — Home' : undefined}
+              className={`flex items-center cursor-pointer group rounded-xl hover:bg-muted/60 transition-colors text-left ${
+                isSidebarCollapsed ? 'justify-center p-1.5 w-10 h-10' : 'space-x-2.5 px-1.5 py-1.5 min-w-0 flex-1'
+              }`}
+            >
+              <div className="w-8 h-8 rounded-xl bg-primary border border-primary/25 flex items-center justify-center font-bold text-primary-foreground shadow-xs shrink-0">
+                <span className="font-japanese font-semibold text-sm">日</span>
               </div>
-              <span className="text-[11px] text-muted-foreground font-sans block truncate">
-                JLPT OS • 174 Lessons
-              </span>
-            </div>
-          </button>
+              {!isSidebarCollapsed && (
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center space-x-1.5">
+                    <span className="font-bold text-sm text-foreground tracking-tight font-sans truncate">
+                      NIHONGO N2
+                    </span>
+                    <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
+                      {profile?.level || 'N2'}
+                    </StatusBadge>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground font-sans block truncate">
+                    JLPT OS • 174 Lessons
+                  </span>
+                </div>
+              )}
+            </button>
+
+            <button
+              type="button"
+              data-testid="sidebar-collapse-toggle"
+              onClick={handleToggleSidebarCollapse}
+              aria-expanded={!isSidebarCollapsed}
+              aria-label={isSidebarCollapsed ? 'Expand navigation sidebar' : 'Collapse sidebar to 64px icon-only mode'}
+              title={isSidebarCollapsed ? 'Expand Sidebar (256px)' : 'Icon-only Sidebar (64px)'}
+              className="p-1.5 rounded-lg border border-transparent hover:border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer shrink-0"
+            >
+              {isSidebarCollapsed ? (
+                <PanelLeft className="w-4 h-4" />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" />
+              )}
+            </button>
+          </div>
 
           {/* Quick Search Shortcut Trigger */}
           {onOpenSearch && (
             <button
               type="button"
               onClick={onOpenSearch}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-card hover:bg-muted/60 border border-border text-xs text-muted-foreground hover:text-foreground transition-colors group cursor-pointer shadow-2xs"
+              title="Search curriculum (⌘K)"
+              aria-label="Search curriculum"
+              className={`w-full flex items-center ${
+                isSidebarCollapsed ? 'justify-center p-2' : 'justify-between px-3 py-2'
+              } rounded-xl bg-card hover:bg-muted/60 border border-border text-xs text-muted-foreground hover:text-foreground transition-colors group cursor-pointer shadow-2xs`}
             >
-              <div className="flex items-center space-x-2">
+              <div className={`flex items-center ${isSidebarCollapsed ? '' : 'space-x-2'}`}>
                 <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
-                <span>Search curriculum...</span>
+                {!isSidebarCollapsed && <span>Search curriculum...</span>}
               </div>
-              <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border text-[10px] font-mono text-muted-foreground">
-                ⌘K
-              </kbd>
+              {!isSidebarCollapsed && (
+                <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border text-[10px] font-mono text-muted-foreground">
+                  ⌘K
+                </kbd>
+              )}
             </button>
           )}
 
           {/* Navigation Groups */}
-          <nav aria-label="Primary sidebar navigation" className="space-y-4">
+          <nav aria-label="Primary sidebar navigation" className="space-y-3">
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3 py-1 block">
-                Daily Study
-              </span>
+              {!isSidebarCollapsed && (
+                <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3 py-1 block">
+                  Daily Study
+                </span>
+              )}
               {coreNavItems.map(renderDesktopNavItem)}
             </div>
 
-            <div className="space-y-1 pt-3 border-t border-border">
-              <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3 py-1 block">
-                Mastery &amp; Tools
-              </span>
+            <div className="space-y-1 pt-2.5 border-t border-border">
+              {!isSidebarCollapsed && (
+                <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-muted-foreground px-3 py-1 block">
+                  Mastery &amp; Tools
+                </span>
+              )}
               {secondaryNavItems.map(renderDesktopNavItem)}
             </div>
           </nav>
         </div>
 
         {/* Bottom Sidebar Utility: Daily Target Meter & Storage Status */}
-        <div className="space-y-3 pt-3 border-t border-border">
-          <PaperCard padding="none" radius="xl" className="p-3 space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-foreground font-medium flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-primary" /> Daily Target
-              </span>
-              <span className="font-mono text-[var(--tone-indigo-fg)] font-bold text-[11px] tabular-nums">
-                {progressPercent}%
-              </span>
-            </div>
-            <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
+        <div className="space-y-2.5 pt-2.5 border-t border-border">
+          {isSidebarCollapsed ? (
+            <div className="flex flex-col items-center gap-2">
               <div
-                className="bg-primary h-1.5 rounded-full transition-all duration-300"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-[10px] text-muted-foreground font-mono tabular-nums">
-              <span>{todayMinutes}m studied</span>
-              <span>{goalMinutes}m goal</span>
-            </div>
-          </PaperCard>
-
-          <div className="flex items-center justify-between px-1 text-[11px]">
-            <div className="flex items-center space-x-2 text-[var(--tone-emerald-fg)] font-medium">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
-              </span>
-              <span className="text-[11px] text-muted-foreground">Offline DB Primed</span>
-            </div>
-            {onOpenDiagnostics && (
-              <button
-                type="button"
-                onClick={onOpenDiagnostics}
-                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 hover:bg-muted rounded-lg cursor-pointer"
-                title="Open Storage & Sync Diagnostics"
-                aria-label="Open Storage and Sync Diagnostics"
+                title={`Daily Target: ${todayMinutes}m / ${goalMinutes}m (${progressPercent}%)`}
+                className="w-10 py-1.5 rounded-xl bg-card border border-border flex flex-col items-center gap-1"
               >
-                <Database className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+                <Clock className="w-3.5 h-3.5 text-primary" />
+                <span className="text-[10px] font-mono font-bold text-[var(--tone-indigo-fg)] tabular-nums">
+                  {progressPercent}%
+                </span>
+              </div>
+              {onOpenDiagnostics && (
+                <button
+                  type="button"
+                  onClick={onOpenDiagnostics}
+                  className="text-muted-foreground hover:text-foreground transition-colors p-2 hover:bg-muted rounded-lg cursor-pointer"
+                  title="Offline DB Primed — Open Storage & Sync Diagnostics"
+                  aria-label="Open Storage and Sync Diagnostics"
+                >
+                  <Database className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <PaperCard padding="none" radius="xl" className="p-3 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-foreground font-medium flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-primary" /> Daily Target
+                  </span>
+                  <span className="font-mono text-[var(--tone-indigo-fg)] font-bold text-[11px] tabular-nums">
+                    {progressPercent}%
+                  </span>
+                </div>
+                <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
+                  <div
+                    className="bg-primary h-1.5 rounded-full transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+                <div className="flex justify-between text-[10px] text-muted-foreground font-mono tabular-nums">
+                  <span>{todayMinutes}m studied</span>
+                  <span>{goalMinutes}m goal</span>
+                </div>
+              </PaperCard>
+
+              <div className="flex items-center justify-between px-1 text-[11px]">
+                <div className="flex items-center space-x-2 text-[var(--tone-emerald-fg)] font-medium">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
+                  </span>
+                  <span className="text-[11px] text-muted-foreground">Offline DB Primed</span>
+                </div>
+                {onOpenDiagnostics && (
+                  <button
+                    type="button"
+                    onClick={onOpenDiagnostics}
+                    className="text-muted-foreground hover:text-foreground transition-colors p-1.5 hover:bg-muted rounded-lg cursor-pointer"
+                    title="Open Storage & Sync Diagnostics"
+                    aria-label="Open Storage and Sync Diagnostics"
+                  >
+                    <Database className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </>
+          )}
         </div>
       </aside>
 

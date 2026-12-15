@@ -215,11 +215,13 @@ export const MINIMAL_PAIRS_CATALOG: PitchMinimalPair[] = [
 export interface PitchContrastTrainerProps {
   className?: string;
   onClose?: () => void;
+  isViewActive?: boolean;
 }
 
 export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
   className = '',
   onClose,
+  isViewActive = true,
 }) => {
   const [selectedPairIndex, setSelectedPairIndex] = useState<number>(0);
   const [quizMode, setQuizMode] = useState<boolean>(false);
@@ -227,6 +229,43 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
   const [quizSelectedWord, setQuizSelectedWord] = useState<PitchPairWord | null>(null);
   const [quizScore, setQuizScore] = useState<{ correct: number; total: number }>({ correct: 0, total: 0 });
   const [isPlayingSeq, setIsPlayingSeq] = useState<boolean>(false);
+  const isMountedRef = React.useRef<boolean>(true);
+  const seqDelayTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const seqDelayResolveRef = React.useRef<(() => void) | null>(null);
+
+  React.useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (seqDelayTimerRef.current) {
+        clearTimeout(seqDelayTimerRef.current);
+        seqDelayTimerRef.current = null;
+      }
+      if (seqDelayResolveRef.current) {
+        seqDelayResolveRef.current();
+        seqDelayResolveRef.current = null;
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (isViewActive) return;
+    if (seqDelayTimerRef.current) {
+      clearTimeout(seqDelayTimerRef.current);
+      seqDelayTimerRef.current = null;
+    }
+    if (seqDelayResolveRef.current) {
+      seqDelayResolveRef.current();
+      seqDelayResolveRef.current = null;
+    }
+    setIsPlayingSeq(false);
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isViewActive]);
 
   const currentPair = MINIMAL_PAIRS_CATALOG[selectedPairIndex];
 
@@ -269,12 +308,23 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
     if (isPlayingSeq) return;
     setIsPlayingSeq(true);
     for (let i = 0; i < words.length; i++) {
+      if (!isMountedRef.current) break;
       await playWordAudio(words[i]);
+      if (!isMountedRef.current) break;
       if (i < words.length - 1) {
-        await new Promise((r) => setTimeout(r, 650));
+        await new Promise<void>((r) => {
+          seqDelayResolveRef.current = r;
+          seqDelayTimerRef.current = setTimeout(() => {
+            seqDelayTimerRef.current = null;
+            seqDelayResolveRef.current = null;
+            r();
+          }, 650);
+        });
       }
     }
-    setIsPlayingSeq(false);
+    if (isMountedRef.current) {
+      setIsPlayingSeq(false);
+    }
   };
 
   const startQuiz = () => {

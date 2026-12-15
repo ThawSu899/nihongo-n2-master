@@ -28,7 +28,58 @@ export interface JLPTExamTarget {
 }
 
 export const EXAM_TARGET_STORAGE_KEY = 'nihongo_exam_target';
-export const DEFAULT_EXAM_DATE = '2026-12-06';
+export const MAX_DAILY_PACE_MINUTES = 360;
+
+function formatIsoDateLocal(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function firstSundayOfMonth(year: number, monthZeroBased: number): Date {
+  const firstDay = new Date(year, monthZeroBased, 1);
+  const offset = (7 - firstDay.getDay()) % 7;
+  return new Date(year, monthZeroBased, 1 + offset);
+}
+
+/**
+ * Returns the next upcoming official JLPT exam Sunday (1st Sunday of July or December)
+ * strictly after/on the provided reference date.
+ */
+export function getNextJLPTExamDate(referenceDate: Date = new Date()): string {
+  const todayMidnight = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate()
+  ).getTime();
+
+  for (let yearOffset = 0; yearOffset <= 2; yearOffset += 1) {
+    const year = referenceDate.getFullYear() + yearOffset;
+    const candidates = [firstSundayOfMonth(year, 6), firstSundayOfMonth(year, 11)];
+    for (const candidate of candidates) {
+      if (candidate.getTime() > todayMidnight) {
+        return formatIsoDateLocal(candidate);
+      }
+    }
+  }
+  return '2027-07-04';
+}
+
+export function isExamDateInPast(isoDate: string, referenceDate: Date = new Date()): boolean {
+  const parts = isoDate.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return true;
+  const [y, m, d] = parts;
+  const targetMidnight = new Date(y, (m || 1) - 1, d || 1).getTime();
+  const todayMidnight = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate()
+  ).getTime();
+  return targetMidnight < todayMidnight;
+}
+
+export const DEFAULT_EXAM_DATE = getNextJLPTExamDate();
 export const DEFAULT_EXAM_LEVEL: JLPTLevel = 'N2';
 export const TARGET_LEVELS: JLPTLevel[] = ['N5', 'N4', 'N3', 'N2'];
 
@@ -190,19 +241,29 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
   // Uncompleted lessons remaining
   const remainingLessons = Math.max(0, totalLessonsInLevel - completedLessonsCount);
 
-  // Days remaining calculation
+  // Roll any past exam date forward to the next upcoming official JLPT Sunday
+  const isStoredDatePast = useMemo(
+    () => isExamDateInPast(examTarget.targetDate),
+    [examTarget.targetDate]
+  );
+  const effectiveTargetDate = useMemo(
+    () => (isStoredDatePast ? getNextJLPTExamDate() : examTarget.targetDate),
+    [isStoredDatePast, examTarget.targetDate]
+  );
+
+  // Days remaining calculation against effective (never-past) JLPT date
   const daysRemaining = useMemo(() => {
     try {
-      const [year, month, day] = examTarget.targetDate.split('-').map(Number);
+      const [year, month, day] = effectiveTargetDate.split('-').map(Number);
       const targetMidnight = new Date(year, (month || 1) - 1, day || 1).getTime();
       const now = new Date();
       const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       const diffMs = targetMidnight - todayMidnight;
-      return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      return Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
     } catch {
-      return 0;
+      return 1;
     }
-  }, [examTarget.targetDate]);
+  }, [effectiveTargetDate]);
 
   // Pure calculation of JLPT Mission Control Readiness and Required Daily Velocity
   const readinessResult: MissionControlReadinessResult = useMemo(() => {
@@ -210,12 +271,29 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
       remainingLessons,
       daysRemaining,
       targetMinutesPerLesson: 60,
-      configuredDailyTargetMinutes: profile?.dailyTargetMinutes || 360,
+      configuredDailyTargetMinutes: Math.min(
+        MAX_DAILY_PACE_MINUTES,
+        profile?.dailyTargetMinutes || MAX_DAILY_PACE_MINUTES
+      ),
     });
   }, [remainingLessons, daysRemaining, profile?.dailyTargetMinutes]);
 
   const requiredDailyVelocity = readinessResult.requiredDailyVelocity;
-  const estimatedDailyStudyMinutes = readinessResult.estimatedDailyStudyMinutes;
+  const rawEstimatedDailyStudyMinutes = readinessResult.estimatedDailyStudyMinutes;
+  const isPaceCapped = rawEstimatedDailyStudyMinutes > MAX_DAILY_PACE_MINUTES;
+  const estimatedDailyStudyMinutes = Math.min(
+    MAX_DAILY_PACE_MINUTES,
+    rawEstimatedDailyStudyMinutes
+  );
+  const realisticCompletionDate = useMemo(() => {
+    const daysAtCap = Math.max(
+      1,
+      Math.ceil((remainingLessons * 60) / MAX_DAILY_PACE_MINUTES)
+    );
+    const d = new Date();
+    d.setDate(d.getDate() + daysAtCap);
+    return formatIsoDateLocal(d);
+  }, [remainingLessons]);
   const isOnTrack = readinessResult.isOnTrack;
   const readinessTextCombined = readinessResult.readinessTextCombined;
 
@@ -312,23 +390,30 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
             <input
               type="date"
-              value={examTarget.targetDate}
+              value={effectiveTargetDate}
               onChange={handleDateChange}
               aria-label="Target JLPT Exam Date"
               className="text-xs font-mono text-foreground bg-transparent border-0 focus:outline-hidden focus:ring-0 cursor-pointer"
             />
-            {examTarget.targetDate !== DEFAULT_EXAM_DATE && (
+            {effectiveTargetDate !== getNextJLPTExamDate() && (
               <button
                 type="button"
                 onClick={handleResetDefaultDate}
                 className="p-1 text-muted-foreground hover:text-[var(--tone-indigo-fg)] rounded transition cursor-pointer"
-                title="Reset to December 6, 2026"
+                title={`Reset to next JLPT (${getNextJLPTExamDate()})`}
                 aria-label="Reset target date to default"
               >
                 <RotateCcw className="w-3 h-3" />
               </button>
             )}
           </div>
+          {isStoredDatePast && (
+            <span data-testid="mission-control-rolled-date-badge" className="inline-flex">
+              <StatusBadge tone="sky" size="xs" className="font-mono">
+                Next JLPT · {effectiveTargetDate}
+              </StatusBadge>
+            </span>
+          )}
         </div>
       </div>
 
@@ -359,7 +444,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
           </div>
           <p className="text-xs text-muted-foreground truncate">
-            Target: <span className="font-mono font-medium">{examTarget.targetDate}</span> (
+            Target: <span className="font-mono font-medium">{effectiveTargetDate}</span> (
             {examTarget.targetLevel})
           </p>
         </PaperCard>
@@ -408,13 +493,18 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
           </div>
           <div className="flex items-baseline space-x-1.5">
-            <span className="text-2xl font-bold font-mono text-foreground tracking-tight">
+            <span
+              data-testid="mission-control-daily-minutes"
+              className="text-2xl font-bold font-mono text-foreground tracking-tight"
+            >
               {estimatedDailyStudyMinutes}
             </span>
             <span className="text-xs text-muted-foreground whitespace-nowrap">min / day</span>
           </div>
           <p className="text-xs text-muted-foreground truncate" title={`Target goal: ${readinessResult.configuredDailyTargetMinutes}m immersion`}>
-            {estimatedDailyStudyMinutes >= 60
+            {isPaceCapped
+              ? `Capped at 360m/d max · realistic finish ${realisticCompletionDate}`
+              : estimatedDailyStudyMinutes >= 60
               ? `~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h required pace (Target: ${readinessResult.configuredDailyTargetMinutes}m)`
               : `Required pace: ~${estimatedDailyStudyMinutes}m/d (Target: ${readinessResult.configuredDailyTargetMinutes}m)`}
           </p>
