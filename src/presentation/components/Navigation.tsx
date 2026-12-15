@@ -254,6 +254,9 @@ export const Navigation: React.FC<NavigationProps> = ({
     setIsMobileMenuOpen(false);
   };
 
+  const hasDomEvents =
+    typeof window !== 'undefined' && typeof window.addEventListener === 'function';
+
   const renderDesktopNavItem = (item: NavItemConfig) => {
     const Icon = item.icon;
     const active = currentView === item.id;
@@ -270,12 +273,23 @@ export const Navigation: React.FC<NavigationProps> = ({
           isSidebarCollapsed ? 'justify-center px-1.5 py-2' : 'justify-between gap-2 px-3 py-2'
         } rounded-xl text-xs transition-colors duration-150 cursor-pointer border ${
           active
-            ? 'bg-card text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
+            ? 'text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold'
             : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted font-medium'
         }`}
       >
+        {active &&
+          (hasDomEvents ? (
+            <motion.span
+              layoutId="desktop-nav-active-pill"
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              aria-hidden="true"
+              className="absolute inset-0 rounded-xl bg-card shadow-2xs"
+            />
+          ) : (
+            <span aria-hidden="true" className="absolute inset-0 rounded-xl bg-card shadow-2xs" />
+          ))}
         <div
-          className={`flex items-center ${
+          className={`relative z-10 flex items-center ${
             isSidebarCollapsed ? 'justify-center' : 'space-x-2.5 min-w-0'
           }`}
         >
@@ -301,7 +315,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           <StatusBadge
             tone={typeof item.badge === 'number' ? 'indigo' : 'amber'}
             size="xs"
-            className="font-mono font-bold tabular-nums shrink-0"
+            className="relative z-10 font-mono font-bold tabular-nums shrink-0"
           >
             {item.badge}
           </StatusBadge>

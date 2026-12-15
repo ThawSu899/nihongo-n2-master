@@ -926,13 +926,20 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         />
       ) : (
         <>
-          {/* Tactile Flashcard Surface */}
+          {/* Tactile 3D Flip Flashcard Surface */}
           <div className="perspective-1000 w-full" style={{ perspective: 1000 }}>
             <motion.div
               key={currentCard.id}
+              data-testid="srs-3d-flip-stage"
               initial={{ opacity: 0, y: 10, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                rotateY: isFlipped ? [0, 8, 0] : 0,
+              }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformStyle: 'preserve-3d' }}
             >
               <PaperCard
                 data-testid="srs-swipe-card"

@@ -454,16 +454,17 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
         </PaperCard>
 
         {currentDrillWord && (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${currentDrillWord.id}-${isRevealed ? 'revealed' : 'hidden'}`}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
-              onClick={onToggleReveal}
-              className="bg-card border border-border hover:border-[var(--border-strong)] rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xs relative overflow-hidden cursor-pointer select-none group min-h-[360px] flex flex-col justify-between"
-            >
+          <div className="perspective-1000" style={{ perspective: 1000 }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${currentDrillWord.id}-${isRevealed ? 'revealed' : 'hidden'}`}
+                initial={{ opacity: 0, rotateY: isRevealed ? -14 : 14, scale: 0.98 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                exit={{ opacity: 0, rotateY: isRevealed ? 14 : -14, scale: 0.98 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                onClick={onToggleReveal}
+                className="bg-card border border-border hover:border-[var(--border-strong)] rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xs relative overflow-hidden cursor-pointer select-none group min-h-[360px] flex flex-col justify-between"
+              >
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
@@ -613,6 +614,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
               </div>
             </motion.div>
           </AnimatePresence>
+          </div>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

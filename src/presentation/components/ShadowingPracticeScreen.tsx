@@ -29,6 +29,7 @@ import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { StatusBadge } from './ui/StatusBadge';
+import { SoundEqualizer } from './ui/SoundEqualizer';
 import kaiwaSupplementJson from '../../../content/supplements/kaiwa-scenarios.json';
 import { getDefaultShowFurigana } from '../../services/storage';
 
@@ -777,12 +778,15 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
         </div>
 
         {/* Live Loop Status Feedback */}
-        {isShadowingLoop && (
-          <div className="pt-1 text-[11px] text-[var(--tone-amber-fg)] font-myanmar flex items-center space-x-1.5 animate-pulse">
+        {(isShadowingLoop || isPlaying) && (
+          <div className="pt-1 text-[11px] text-[var(--tone-amber-fg)] font-myanmar flex items-center space-x-2">
+            <SoundEqualizer isPlaying={isPlaying} />
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>
               {activeTurnIndex >= 0
                 ? `စကားပြောသူ ${turns[activeTurnIndex]?.speaker || 'Turn'} • သင့်အလှည့် လိုက်ဆိုပါ (${currentDelay / 1000}s ကြားကာလ)`
+                : isPlaying
+                ? 'Audio ဖွင့်နေပါသည်...'
                 : 'Shadowing Loop လည်ပတ်နေပါသည်...'}
             </span>
           </div>

@@ -37,6 +37,7 @@ import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { SoundEqualizer } from './ui/SoundEqualizer';
 
 export type VisibilityMode = 'blind' | 'script' | 'clue';
 
@@ -408,8 +409,9 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 </div>
               </div>
 
-              {/* Right tools: Speed selector, Replay Line & Shadowing Loop toggle */}
+              {/* Right tools: Sound Equalizer, Speed selector, Replay Line & Shadowing Loop toggle */}
               <div className="flex items-center gap-2 flex-wrap">
+                <SoundEqualizer isPlaying={isPlaying && !isPaused} />
                 <Button
                   type="button"
                   variant="secondary"

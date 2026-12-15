@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useId } from 'react';
+import { motion } from 'framer-motion';
 
 export interface SegmentedOption<T extends string = string> {
   value: T;
@@ -22,7 +23,7 @@ export interface SegmentedControlProps<T extends string = string> {
 }
 
 /**
- * Accessible Stone & Paper segmented tablist preserving text legibility across scripts.
+ * Accessible Stone & Paper segmented tablist with GPU sliding pill indicator.
  */
 export function SegmentedControl<T extends string = string>({
   options,
@@ -35,6 +36,9 @@ export function SegmentedControl<T extends string = string>({
   fullWidth = false,
   className = '',
 }: SegmentedControlProps<T>) {
+  const pillId = useId();
+  const hasDomEvents =
+    typeof window !== 'undefined' && typeof window.addEventListener === 'function';
   const layoutClasses =
     layout === 'scroll'
       ? 'flex-nowrap overflow-x-auto max-w-full'
@@ -53,12 +57,12 @@ export function SegmentedControl<T extends string = string>({
     >
       {options.map((opt) => {
         const isActive = opt.value === value;
-        const activeClasses =
+        const activeTextClass =
           variant === 'primary'
-            ? 'bg-primary text-primary-foreground shadow-xs font-semibold'
-            : 'bg-card text-foreground border border-border shadow-2xs font-semibold';
-        const inactiveClasses =
-          'border border-transparent text-muted-foreground hover:text-foreground hover:bg-card/50 font-medium';
+            ? 'text-primary-foreground font-semibold'
+            : 'text-foreground font-semibold';
+        const inactiveTextClass =
+          'text-muted-foreground hover:text-foreground font-medium';
 
         return (
           <button
@@ -69,13 +73,37 @@ export function SegmentedControl<T extends string = string>({
             disabled={opt.disabled}
             title={opt.title}
             onClick={() => onChange(opt.value)}
-            className={`inline-flex items-center justify-center rounded-lg transition-colors duration-150 shrink-0 leading-normal cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${sizeClasses} ${
+            className={`relative inline-flex items-center justify-center rounded-lg transition-colors duration-150 shrink-0 leading-normal cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${sizeClasses} ${
               fullWidth ? 'flex-1' : ''
-            } ${isActive ? activeClasses : inactiveClasses}`.trim()}
+            } ${isActive ? activeTextClass : inactiveTextClass}`.trim()}
           >
-            {opt.icon && <span className="shrink-0 inline-flex items-center">{opt.icon}</span>}
-            <span>{opt.label}</span>
-            {opt.badge !== undefined && <span className="shrink-0">{opt.badge}</span>}
+            {isActive &&
+              (hasDomEvents ? (
+                <motion.span
+                  layoutId={`seg-pill-${pillId}`}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  aria-hidden="true"
+                  className={`absolute inset-0 rounded-lg ${
+                    variant === 'primary'
+                      ? 'bg-primary shadow-xs'
+                      : 'bg-card border border-border shadow-2xs'
+                  }`}
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-0 rounded-lg ${
+                    variant === 'primary'
+                      ? 'bg-primary shadow-xs'
+                      : 'bg-card border border-border shadow-2xs'
+                  }`}
+                />
+              ))}
+            <span className="relative z-10 inline-flex items-center gap-1.5">
+              {opt.icon && <span className="shrink-0 inline-flex items-center">{opt.icon}</span>}
+              <span>{opt.label}</span>
+              {opt.badge !== undefined && <span className="shrink-0">{opt.badge}</span>}
+            </span>
           </button>
         );
       })}

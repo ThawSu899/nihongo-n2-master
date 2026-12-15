@@ -15,6 +15,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { MetricCard } from '../components/ui/MetricCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
+import { ProgressRing } from '../components/ui/ProgressBar';
 
 interface ProgressScreenProps {
   profile?: any;
@@ -178,13 +179,17 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
       {/* JLPT Mission Control Panel */}
       <JLPTMissionControl profile={profile} onNavigate={onNavigate} />
 
-      {/* Metrics Grid (Clickable drill-down into SRS & Tests) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+      {/* Metrics Bento Grid with ProgressRings (Clickable drill-down into SRS & Tests) */}
+      <div
+        data-testid="progress-bento-grid"
+        className="grid grid-cols-2 sm:grid-cols-4 gap-3.5"
+      >
         <MetricCard
           label="Total Study Time"
           value={`${totalHours}h`}
           hint={`${totalSessions} recorded sessions`}
-          tone="neutral"
+          tone="sky"
+          accentTop
         />
         <button
           type="button"
@@ -192,13 +197,29 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
           onClick={() => onNavigate?.('tests')}
           className="text-left cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <MetricCard
-            label="Mastered Lessons"
-            value={masteredCount}
-            hint="of 174 · Open Weaknesses →"
-            tone="rose"
-            accentTop
-          />
+          <PaperCard variant="default" padding="sm" accent="rose" className="h-full flex items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <span className="text-[11px] font-medium text-muted-foreground block">
+                Mastered Lessons
+              </span>
+              <span className="text-xl font-bold font-mono text-foreground tabular-nums">
+                {masteredCount}
+              </span>
+              <span className="text-[10px] text-muted-foreground block">
+                of 174 · Tests →
+              </span>
+            </div>
+            <ProgressRing
+              percent={Math.round((masteredCount / 174) * 100)}
+              size={52}
+              strokeWidth={5}
+              tone="rose"
+            >
+              <span className="text-[10px] font-mono font-bold">
+                {Math.round((masteredCount / 174) * 100)}%
+              </span>
+            </ProgressRing>
+          </PaperCard>
         </button>
         <button
           type="button"
@@ -214,13 +235,29 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
             accentTop
           />
         </button>
-        <MetricCard
-          label="30-Day True Retention"
-          value={trueRetention !== null ? `${Math.round(trueRetention * 100)}%` : 'N/A'}
-          hint={trueRetention !== null ? 'Target: ≥ 90% (FSRS)' : 'No valid review history (N/A)'}
-          tone="emerald"
-          accentTop
-        />
+        <PaperCard variant="default" padding="sm" accent="emerald" className="flex items-center justify-between gap-2.5">
+          <div className="min-w-0">
+            <span className="text-[11px] font-medium text-muted-foreground block">
+              30-Day True Retention
+            </span>
+            <span className="text-xl font-bold font-mono text-foreground tabular-nums">
+              {trueRetention !== null ? `${Math.round(trueRetention * 100)}%` : 'N/A'}
+            </span>
+            <span className="text-[10px] text-muted-foreground block">
+              {trueRetention !== null ? 'Target: ≥ 90% (FSRS)' : 'No valid review history (N/A)'}
+            </span>
+          </div>
+          <ProgressRing
+            percent={trueRetention !== null ? Math.round(trueRetention * 100) : 0}
+            size={52}
+            strokeWidth={5}
+            tone="emerald"
+          >
+            <span className="text-[10px] font-mono font-bold">
+              {trueRetention !== null ? `${Math.round(trueRetention * 100)}%` : '—'}
+            </span>
+          </ProgressRing>
+        </PaperCard>
       </div>
 
       {/* 12-Week Study Consistency Heatmap */}

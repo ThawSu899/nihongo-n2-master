@@ -24,16 +24,16 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // White text ONLY on solid Primary / Pink / Rose CTAs
+  // White text ONLY on solid Primary / Pink / Rose CTAs with tactile bottom edge
   primary:
-    'bg-primary hover:brightness-95 text-primary-foreground border border-transparent shadow-xs',
+    'bg-primary hover:brightness-95 text-primary-foreground border border-b-2 border-black/20 active:border-b shadow-xs',
   urgent:
-    'bg-pink-600 hover:bg-pink-700 text-white border border-transparent shadow-xs',
+    'bg-pink-600 hover:bg-pink-700 text-white border border-b-2 border-pink-800 active:border-b shadow-xs',
   danger:
-    'bg-rose-600 hover:bg-rose-700 text-white border border-transparent shadow-xs',
+    'bg-rose-600 hover:bg-rose-700 text-white border border-b-2 border-rose-800 active:border-b shadow-xs',
   // Light surfaces strictly use dark ink tokens (stone-900 / stone-600)
   secondary:
-    'bg-card hover:bg-[var(--surface-subtle)] text-foreground border border-border hover:border-[var(--border-strong)] shadow-2xs',
+    'bg-card hover:bg-[var(--surface-subtle)] text-foreground border border-border border-b-2 hover:border-[var(--border-strong)] active:border-b shadow-2xs',
   subtle:
     'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border border-border hover:border-[var(--border-strong)]',
   ghost:
@@ -76,7 +76,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center justify-center font-semibold transition-[transform,colors] duration-150 cursor-pointer active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed ${
         VARIANT_CLASSES[variant]
       } ${SIZE_CLASSES[size]} ${fullWidth ? 'w-full' : ''} ${className}`.trim()}
       {...rest}
