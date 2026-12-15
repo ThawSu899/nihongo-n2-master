@@ -416,6 +416,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
 
       {!loading && totalMatches === 0 && (
         <EmptyStateCard
+          illustration="scroll"
           icon={<FileText className="w-6 h-6" />}
           title="သိမ်းဆည်းထားသော မှတ်စု မရှိသေးပါ (No Saved Notes)"
           description="AI Tutor အဖြေများတွင် Save to Notes နှိပ်၍လည်းကောင်း၊ သင်ခန်းစာတွင်း မှတ်စုများရေး၍လည်းကောင်း ဤနေရာတွင် စုစည်းကြည့်ရှုနိုင်ပါသည်။"

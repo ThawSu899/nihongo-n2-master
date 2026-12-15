@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Award,
   CheckCircle2,
@@ -18,6 +18,8 @@ import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { HankoStamp } from './ui/HankoStamp';
+import { triggerCelebrationConfetti } from '../../services/celebration';
 
 /**
  * Generates clean Markdown summary of JLPT mock exam scores & missed questions.
@@ -67,6 +69,12 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
 }) => {
   const [showReview, setShowReview] = useState<boolean>(false);
   const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'flagged'>('all');
+
+  useEffect(() => {
+    if (report.passed) {
+      void triggerCelebrationConfetti();
+    }
+  }, [report.id, report.passed]);
 
   const filteredMissedQuestions =
     missedSectionFilter === 'all'
@@ -136,11 +144,14 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
             : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
         }`}
       >
-        <div className="flex justify-center mb-3">
+        <div className="flex items-center justify-center gap-4 mb-3">
           {report.passed ? (
-            <div className="w-16 h-16 rounded-2xl bg-card border border-[var(--tone-emerald-border)] flex items-center justify-center shadow-xs">
-              <Award className="w-9 h-9 text-[var(--tone-emerald-fg)]" />
-            </div>
+            <>
+              <div className="w-16 h-16 rounded-2xl bg-card border border-[var(--tone-emerald-border)] flex items-center justify-center shadow-xs">
+                <Award className="w-9 h-9 text-[var(--tone-emerald-fg)]" />
+              </div>
+              <HankoStamp label="合格" subLabel={report.level} />
+            </>
           ) : (
             <div className="w-16 h-16 rounded-2xl bg-card border border-[var(--tone-rose-border)] flex items-center justify-center shadow-xs">
               <AlertTriangle className="w-9 h-9 text-[var(--tone-rose-fg)]" />

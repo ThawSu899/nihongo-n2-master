@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   RotateCcw,
   Volume2,
-  CheckCircle,
   ShieldAlert,
   ArrowLeft,
   Sparkles,
@@ -39,6 +38,7 @@ import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { MetricCard } from '../components/ui/MetricCard';
+import { JapaneseIllustration } from '../components/ui/JapaneseIllustration';
 
 interface SRSReviewScreenProps {
   onBack: () => void;
@@ -547,9 +547,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     return (
       <PageContainer size="narrow" spacing="normal" className="max-w-lg pb-20 sm:pb-12 font-myanmar">
         <PaperCard variant="default" radius="3xl" padding="lg" accent="emerald" className="text-center space-y-6">
-          <div className="w-20 h-20 rounded-full bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] mx-auto flex items-center justify-center text-[var(--tone-emerald-fg)] shadow-2xs">
-            <CheckCircle className="w-10 h-10" />
-          </div>
+          <JapaneseIllustration kind="daruma" />
 
           <div className="space-y-2.5">
             <StatusBadge tone="emerald" size="sm" uppercase className="font-mono font-semibold">

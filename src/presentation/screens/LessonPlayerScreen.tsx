@@ -72,6 +72,8 @@ import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
+import { HankoStamp } from '../components/ui/HankoStamp';
+import { triggerCelebrationConfetti } from '../../services/celebration';
 import {
   saveLessonCheckpoint,
   loadLessonCheckpoint,
@@ -161,8 +163,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   }, [currentStage, onTestActiveChange]);
 
   const hasCompletedRef = useRef<Record<string, boolean>>({});
+  const hasCelebratedRef = useRef<Record<string, boolean>>({});
 
   useEffect(() => {
+    if (currentStage === 15 && !hasCelebratedRef.current[pack.id]) {
+      hasCelebratedRef.current[pack.id] = true;
+      void triggerCelebrationConfetti();
+    }
     if (currentStage === 15 && onLessonCompleted && !hasCompletedRef.current[pack.id]) {
       hasCompletedRef.current[pack.id] = true;
       onLessonCompleted(pack.id);
@@ -2057,8 +2064,11 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
           {/* STAGE 15: PROGRESS UPDATE */}
           {currentStage === 15 && (
             <PaperCard variant="default" radius="3xl" padding="lg" accent="emerald" className="text-center space-y-6 font-myanmar">
-              <div className="w-20 h-20 rounded-full bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] mx-auto flex items-center justify-center text-[var(--tone-emerald-fg)] shadow-2xs">
-                <Check className="w-10 h-10" />
+              <div className="flex items-center justify-center gap-4">
+                <div className="w-20 h-20 rounded-full bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] flex items-center justify-center text-[var(--tone-emerald-fg)] shadow-2xs">
+                  <Check className="w-10 h-10" />
+                </div>
+                <HankoStamp label="済" subLabel="修了" />
               </div>
 
               <div className="space-y-2.5">

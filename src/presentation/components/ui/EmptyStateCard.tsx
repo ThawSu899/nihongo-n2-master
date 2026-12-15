@@ -1,9 +1,11 @@
 import React from 'react';
 import { PaperCard } from './PaperCard';
 import { StatusTone } from './StatusBadge';
+import { JapaneseIllustration, JapaneseIllustrationKind } from './JapaneseIllustration';
 
 export interface EmptyStateCardProps {
   icon?: React.ReactNode;
+  illustration?: JapaneseIllustrationKind;
   badge?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
@@ -31,6 +33,7 @@ const ICON_WELL_CLASSES: Record<Exclude<StatusTone, 'sky'>, string> = {
  */
 export const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
   icon,
+  illustration,
   badge,
   title,
   description,
@@ -48,12 +51,16 @@ export const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
       className={`text-center ${dashed ? 'bg-[var(--surface-subtle)]' : ''} ${className}`.trim()}
     >
       <div className="max-w-md mx-auto space-y-4">
-        {icon && (
-          <div
-            className={`w-14 h-14 mx-auto rounded-2xl border flex items-center justify-center ${ICON_WELL_CLASSES[tone]}`}
-          >
-            {icon}
-          </div>
+        {illustration ? (
+          <JapaneseIllustration kind={illustration} />
+        ) : (
+          icon && (
+            <div
+              className={`w-14 h-14 mx-auto rounded-2xl border flex items-center justify-center ${ICON_WELL_CLASSES[tone]}`}
+            >
+              {icon}
+            </div>
+          )
         )}
 
         {badge && <div className="flex justify-center">{badge}</div>}

@@ -511,6 +511,7 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
         <EmptyStateCard
           dashed
           tone="indigo"
+          illustration="fuji"
           icon={<Search className="w-6 h-6" />}
           title={`No ${selectedLevel} lessons match your filters`}
           description="Try clearing the search query or switching back to All lessons in this JLPT track."
