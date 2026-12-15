@@ -21,7 +21,6 @@ import { SRSCard } from '../../domain/models/types';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
-import { KanjiStrokePlayer } from './KanjiStrokePlayer';
 import { KanjiHandwritingPad } from './KanjiHandwritingPad';
 
 export interface KanjiDrawerProps {

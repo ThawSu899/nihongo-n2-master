@@ -101,6 +101,24 @@ const SettingSwitch: React.FC<{
 
 export type SettingsTab = 'general' | 'shortcuts' | 'sync' | 'system';
 
+export const SETTINGS_ACTIVE_TAB_STORAGE_KEY = 'nihongo_settings_active_tab_v1';
+const VALID_SETTINGS_TABS = new Set<SettingsTab>(['general', 'shortcuts', 'sync', 'system']);
+
+function resolveInitialSettingsTab(explicitTab?: SettingsTab): SettingsTab {
+  if (explicitTab) return explicitTab;
+  if (typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
+    try {
+      const saved = window.sessionStorage.getItem(SETTINGS_ACTIVE_TAB_STORAGE_KEY) as SettingsTab | null;
+      if (saved && VALID_SETTINGS_TABS.has(saved)) {
+        return saved;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+  return 'general';
+}
+
 interface SettingsScreenProps {
   profile: UserProfile;
   onUpdateProfile: (updated: UserProfile) => void;
@@ -114,10 +132,22 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   onUpdateProfile,
   onDataRestored,
   onOpenDiagnosticsModal,
-  initialTab = 'general',
+  initialTab,
 }) => {
   const feedback = useUIFeedbackOptional();
-  const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
+  const [activeTab, setActiveTabState] = useState<SettingsTab>(() =>
+    resolveInitialSettingsTab(initialTab)
+  );
+  const setActiveTab = (nextTab: SettingsTab) => {
+    setActiveTabState(nextTab);
+    if (typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
+      try {
+        window.sessionStorage.setItem(SETTINGS_ACTIVE_TAB_STORAGE_KEY, nextTab);
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+  };
   const [backupStatus, setBackupStatus] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);

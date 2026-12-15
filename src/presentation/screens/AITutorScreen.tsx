@@ -75,6 +75,7 @@ const KanjiDrawer = lazy(() =>
 
 export const AI_TUTOR_CHATLIST_STORAGE_KEY = 'nihongo_aitutor_chatlist_open_v1';
 export const AI_TUTOR_KEYPANEL_STORAGE_KEY = 'nihongo_aitutor_keypanel_collapsed_v1';
+export const AI_TUTOR_ACTIVE_SESSION_STORAGE_KEY = 'nihongo_aitutor_active_session_v1';
 
 export const AI_TUTOR_FREEMODEL_STORAGE_KEY = 'nihongo_ai_tutor_freemodel_v1';
 
@@ -613,14 +614,24 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
         if (loadedSessions.length > 0) {
           setSessions(loadedSessions);
-          const firstSession = loadedSessions[0];
-          setActiveSessionId(firstSession.id);
-          setMode(firstSession.mode);
-          setLevel(firstSession.level);
-          if (firstSession.lessonId && !initialLessonId) {
-            setSelectedLessonId(firstSession.lessonId);
+          let preferredId: string | null = null;
+          if (typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined') {
+            try {
+              preferredId = window.sessionStorage.getItem(AI_TUTOR_ACTIVE_SESSION_STORAGE_KEY);
+            } catch {
+              preferredId = null;
+            }
           }
-          await loadSessionMessages(firstSession.id, firstSession.mode, firstSession.level);
+          const initialSession =
+            (preferredId ? loadedSessions.find((s) => s.id === preferredId) : undefined) ||
+            loadedSessions[0];
+          setActiveSessionId(initialSession.id);
+          setMode(initialSession.mode);
+          setLevel(initialSession.level);
+          if (initialSession.lessonId && !initialLessonId) {
+            setSelectedLessonId(initialSession.lessonId);
+          }
+          await loadSessionMessages(initialSession.id, initialSession.mode, initialSession.level);
           appSession?.markTutorInitialized();
         } else {
           // Create initial default session
@@ -669,6 +680,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
     setSelectedLessonId,
     setMessages,
   ]);
+
+  // Persist active chat session ID for refresh recovery
+  useEffect(() => {
+    if (!activeSessionId || typeof window === 'undefined' || typeof window.sessionStorage === 'undefined') {
+      return;
+    }
+    try {
+      window.sessionStorage.setItem(AI_TUTOR_ACTIVE_SESSION_STORAGE_KEY, activeSessionId);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [activeSessionId]);
 
   // Create a brand new session
   const handleCreateNewSession = async (customMode?: TutorMode) => {

@@ -149,10 +149,67 @@ function getNextActiveLessonId(
   return firstUnmastered?.id || 'n5.l01';
 }
 
+export const ACTIVE_VIEW_STORAGE_KEY = 'nihongo_active_view_v1';
+
+export const VALID_APP_VIEWS = new Set<string>([
+  'home',
+  'curriculum',
+  'player',
+  'srs',
+  'ai-tutor',
+  'my-learning',
+  'level-bulk-study',
+  'mock-exam',
+  'tests',
+  'progress',
+  'settings',
+  'kana',
+  'shadowing',
+  'quarantine',
+]);
+
+export function parseViewFromLocationHash(hashStr: string): string | null {
+  if (!hashStr) return null;
+  const cleaned = hashStr.replace(/^#\/?/, '').split('?')[0].trim();
+  return VALID_APP_VIEWS.has(cleaned) ? cleaned : null;
+}
+
+export function resolveInitialAppView(): string {
+  if (typeof window === 'undefined') return 'home';
+  const fromHash = parseViewFromLocationHash(window.location.hash || '');
+  if (fromHash) return fromHash;
+  try {
+    if (typeof window.sessionStorage !== 'undefined') {
+      const saved = window.sessionStorage.getItem(ACTIVE_VIEW_STORAGE_KEY);
+      if (saved && VALID_APP_VIEWS.has(saved)) {
+        return saved;
+      }
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'home';
+}
+
+function persistActiveViewLocation(view: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (typeof window.sessionStorage !== 'undefined') {
+      window.sessionStorage.setItem(ACTIVE_VIEW_STORAGE_KEY, view);
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+  const expectedHash = `#/${view}`;
+  if (window.location.hash !== expectedHash) {
+    window.location.hash = expectedHash;
+  }
+}
+
 function AppShell() {
   const appSession = useAppSessionOptional();
   const clock = useMemo(() => new SystemClock(), []);
-  const [currentView, setCurrentView] = useState<string>('home');
+  const [currentView, setCurrentView] = useState<string>(() => resolveInitialAppView());
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [pack, setPack] = useState<LessonPack | null>(null);
   const [masteryRecords, setMasteryRecords] = useState<Record<string, MasteryRecord>>({});
@@ -206,9 +263,10 @@ function AppShell() {
     initTheme();
   }, []);
 
-  // Track lazy keep-alive visit/active session state & preserve scroll per view
+  // Track lazy keep-alive visit/active session state & keep URL hash + sessionStorage synced
   useEffect(() => {
     currentViewRef.current = currentView;
+    persistActiveViewLocation(currentView);
     if (currentView === 'ai-tutor') {
       setHasVisitedAITutor(true);
     }
@@ -217,11 +275,29 @@ function AppShell() {
     }
   }, [currentView]);
 
+  // Support browser Back / Forward navigation across hash views (#/settings, #/ai-tutor, #/mock-exam)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleHashChange = () => {
+      const nextFromHash = parseViewFromLocationHash(window.location.hash || '');
+      if (nextFromHash && nextFromHash !== currentViewRef.current) {
+        if (currentViewRef.current !== 'ai-tutor') {
+          scrollPositionsRef.current[currentViewRef.current] = window.scrollY;
+        }
+        setCurrentView(nextFromHash);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   const navigateToView = useCallback((nextView: string) => {
+    const safeView = VALID_APP_VIEWS.has(nextView) ? nextView : 'home';
     if (typeof window !== 'undefined' && currentViewRef.current !== 'ai-tutor') {
       scrollPositionsRef.current[currentViewRef.current] = window.scrollY;
     }
-    setCurrentView(nextView);
+    persistActiveViewLocation(safeView);
+    setCurrentView(safeView);
   }, []);
 
   // Restore saved scroll position for returning keep-alive views; reset for non-keep-alive views or new packs
@@ -380,9 +456,15 @@ function AppShell() {
 
     // Check IndexedDB for interrupted exam or lesson session across page refresh
     Promise.all([loadExamCheckpoint(), loadLessonCheckpoint()])
-      .then(([examCp, lessonCp]) => {
+      .then(async ([examCp, lessonCp]) => {
         setPendingRecoveryExam(examCp);
         setPendingRecoveryLesson(lessonCp);
+        if (currentViewRef.current === 'player' && lessonCp?.lessonId) {
+          const cpPack = await ContentLoader.getLessonPack(lessonCp.lessonId);
+          if (cpPack && cpPack.status === 'published') {
+            setPack(cpPack);
+          }
+        }
       })
       .catch(() => {});
   }, [clock]);
