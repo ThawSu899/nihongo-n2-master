@@ -706,6 +706,13 @@ function AppShell() {
         isAITutorView ? 'h-[100dvh] md:h-screen overflow-hidden' : 'min-h-screen'
       } bg-background text-foreground bg-pattern-asanoha flex flex-col md:flex-row font-sans selection:bg-primary/20 selection:text-primary`}
     >
+      <a
+        href="#main-content"
+        data-testid="skip-to-main-link"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-3.5 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:text-xs focus:font-semibold shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Persistent Desktop Sidebar & Mobile Bottom Navigation */}
       <Navigation
         currentView={currentView}
@@ -734,6 +741,13 @@ function AppShell() {
               isTestActive={isActiveViewTestFocused}
               onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
               onOpenSearch={() => setIsCommandPaletteOpen(true)}
+              timerRemainingSec={
+                timerState.state === 'running' || timerState.state === 'paused' ? remainingSec : null
+              }
+              isPomodoroRunning={timerState.state === 'running'}
+              isPomodoroSprint={
+                timerState.targetMinutes === 25 || Boolean(timerState.blockId?.includes('pomodoro'))
+              }
             />
 
             {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
@@ -754,6 +768,8 @@ function AppShell() {
 
         {/* Single source of responsive safe-area bottom clearance across views */}
         <main
+          id="main-content"
+          tabIndex={-1}
           className={
             isAITutorView
               ? 'flex-1 min-h-0 w-full p-0 overflow-hidden flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0'

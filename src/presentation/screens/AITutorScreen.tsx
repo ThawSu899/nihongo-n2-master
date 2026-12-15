@@ -259,6 +259,22 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   );
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [customPresets, setCustomPresets] = useState<string[]>(() => {
+    try {
+      const saved =
+        typeof localStorage !== 'undefined'
+          ? localStorage.getItem('nihongo_ai_custom_presets_v1')
+          : null;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {}
+    return [
+      'Explain using N4-level Japanese words + Burmese',
+      'Break down every particle in my last sentence',
+    ];
+  });
   const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
   const [tappedKanji, setTappedKanji] = useState<KanjiDetail | null>(null);
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
@@ -2006,8 +2022,52 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 6. Prompt Suggestion Chips (single horizontal row above input, full-width w-full px-6) */}
-          <div className="w-full px-6 py-1.5 bg-card border-t border-border shrink-0">
+          {/* 6. Prompt Suggestion Chips & Custom Presets (full-width w-full px-6) */}
+          <div className="w-full px-6 py-1.5 bg-card border-t border-border shrink-0 space-y-1">
+            {copiedId && (
+              <div
+                data-testid="aitutor-copied-pill"
+                className="text-[11px] font-mono text-[var(--tone-emerald-fg)] font-semibold"
+              >
+                ✓ Copied response to clipboard
+              </div>
+            )}
+            <div
+              data-testid="aitutor-prompt-presets"
+              className="w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
+            >
+              <span className="text-[10px] uppercase font-mono text-muted-foreground shrink-0 font-semibold">
+                Presets:
+              </span>
+              {customPresets.map((preset, idx) => (
+                <button
+                  key={`${idx}-${preset}`}
+                  type="button"
+                  onClick={() => setInput(preset)}
+                  className="px-2 py-0.5 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[11px] whitespace-nowrap cursor-pointer shrink-0 hover:brightness-95"
+                  title="Insert preset into draft"
+                >
+                  {preset}
+                </button>
+              ))}
+              {input.trim().length > 0 && !customPresets.includes(input.trim()) && (
+                <button
+                  type="button"
+                  data-testid="aitutor-save-preset-btn"
+                  onClick={() => {
+                    const trimmed = input.trim();
+                    const next = [trimmed, ...customPresets].slice(0, 6);
+                    setCustomPresets(next);
+                    try {
+                      localStorage.setItem('nihongo_ai_custom_presets_v1', JSON.stringify(next));
+                    } catch {}
+                  }}
+                  className="px-2 py-0.5 rounded-lg bg-[var(--surface-subtle)] border border-border text-foreground text-[11px] whitespace-nowrap cursor-pointer shrink-0 hover:bg-muted"
+                >
+                  + Save Preset
+                </button>
+              )}
+            </div>
             <div
               data-testid="aitutor-suggested-chips"
               className="w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"

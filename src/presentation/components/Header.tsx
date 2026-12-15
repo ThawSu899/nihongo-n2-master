@@ -12,6 +12,15 @@ interface HeaderProps {
   isTestActive?: boolean;
   onOpenDiagnostics?: () => void;
   onOpenSearch?: () => void;
+  timerRemainingSec?: number | null;
+  isPomodoroRunning?: boolean;
+  isPomodoroSprint?: boolean;
+}
+
+function formatMiniCountdown(totalSec: number): string {
+  const mins = Math.floor(Math.max(0, totalSec) / 60);
+  const secs = Math.max(0, totalSec) % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -21,6 +30,9 @@ export const Header: React.FC<HeaderProps> = ({
   isTestActive = false,
   onOpenDiagnostics,
   onOpenSearch,
+  timerRemainingSec = null,
+  isPomodoroRunning = false,
+  isPomodoroSprint = false,
 }) => {
   const goalMinutes = profile.dailyTargetMinutes || 360;
   const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
@@ -123,6 +135,23 @@ export const Header: React.FC<HeaderProps> = ({
             >
               {isOnline ? 'Online' : 'Offline Mode'}
             </StatusBadge>
+            {timerRemainingSec !== null && timerRemainingSec > 0 && (
+              <StatusBadge
+                data-testid="header-pomodoro-pill"
+                tone={isPomodoroRunning ? 'rose' : 'amber'}
+                size="xs"
+                pulse={isPomodoroRunning}
+                dot={isPomodoroRunning}
+                className="font-mono tabular-nums shrink-0"
+                title={
+                  isPomodoroSprint
+                    ? 'Active 25m Pomodoro focus timer'
+                    : 'Active study session timer'
+                }
+              >
+                {`${isPomodoroSprint ? '🍅 ' : '⏱ '}${formatMiniCountdown(timerRemainingSec)}`}
+              </StatusBadge>
+            )}
             <span className="text-[var(--tone-emerald-fg)] hidden 2xl:inline-flex items-center text-[11px] font-medium shrink-0">
               <ShieldCheck className="w-3.5 h-3.5 mr-1 shrink-0" /> Offline DB Synced
             </span>

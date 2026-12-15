@@ -20,6 +20,43 @@ interface KanaTrainerScreenProps {
   onBack: () => void;
 }
 
+const KANA_ROW_DEFS: Array<{ rowKey: string; label: string; prefixes: string[] }> = [
+  { rowKey: 'a', label: 'あ行 (a–o)', prefixes: ['a', 'i', 'u', 'e', 'o'] },
+  { rowKey: 'k', label: 'か行 (k/g)', prefixes: ['ka', 'ki', 'ku', 'ke', 'ko', 'ga', 'gi', 'gu', 'ge', 'go'] },
+  { rowKey: 's', label: 'さ行 (s/z)', prefixes: ['sa', 'shi', 'su', 'se', 'so', 'za', 'ji', 'zu', 'ze', 'zo'] },
+  { rowKey: 't', label: 'た行 (t/d)', prefixes: ['ta', 'chi', 'tsu', 'te', 'to', 'da', 'de', 'do'] },
+  { rowKey: 'n', label: 'な行 (n)', prefixes: ['na', 'ni', 'nu', 'ne', 'no'] },
+  { rowKey: 'h', label: 'は行 (h/b/p)', prefixes: ['ha', 'hi', 'fu', 'he', 'ho', 'ba', 'bi', 'bu', 'be', 'bo', 'pa', 'pi', 'pu', 'pe', 'po'] },
+  { rowKey: 'm', label: 'ま行 (m)', prefixes: ['ma', 'mi', 'mu', 'me', 'mo'] },
+  { rowKey: 'y', label: 'や行 (y)', prefixes: ['ya', 'yu', 'yo'] },
+  { rowKey: 'r', label: 'ら行 (r)', prefixes: ['ra', 'ri', 'ru', 're', 'ro'] },
+  { rowKey: 'w', label: 'わ行 (w/n)', prefixes: ['wa', 'wo', 'n'] },
+];
+
+export function computeKanaRowAccuracy(
+  dataset: RawKanaDef[],
+  records: Record<string, KanaRecord>
+): Array<{ rowKey: string; label: string; attempts: number; accuracyPct: number | null }> {
+  return KANA_ROW_DEFS.map((row) => {
+    const matching = dataset.filter((k) => row.prefixes.includes(k.romaji[0]));
+    let totalAttempts = 0;
+    let weightedCorrect = 0;
+    for (const k of matching) {
+      const rec = records[k.char];
+      if (rec && rec.attempts > 0) {
+        totalAttempts += rec.attempts;
+        weightedCorrect += rec.recognitionAccuracy * rec.attempts;
+      }
+    }
+    return {
+      rowKey: row.rowKey,
+      label: row.label,
+      attempts: totalAttempts,
+      accuracyPct: totalAttempts > 0 ? Math.round((weightedCorrect / totalAttempts) * 100) : null,
+    };
+  });
+}
+
 export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) => {
   const uiFeedback = useUIFeedbackOptional();
   const [selectedScript, setSelectedScript] = useState<'hiragana' | 'katakana'>('hiragana');
@@ -33,6 +70,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
   const [feedback, setFeedback] = useState<{ isCorrect: boolean; answer: string } | null>(null);
   const [questionStartMs, setQuestionStartMs] = useState<number>(Date.now());
   const [autoAdvance, setAutoAdvance] = useState(true);
+  const [audioOnlyMode, setAudioOnlyMode] = useState(false);
   const [stats, setStats] = useState({ mastered: 0, learning: 0, total: 0 });
 
   const autoAdvanceTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -113,6 +151,18 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
     setQuestionStartMs(Date.now());
     setCurrentIndex((prev) => (prev + 1) % totalKana);
   };
+
+  const rowAccuracyList = React.useMemo(
+    () => computeKanaRowAccuracy(KANA_DATASET.filter((k) => k.script === selectedScript), records),
+    [selectedScript, records]
+  );
+
+  useEffect(() => {
+    if (audioOnlyMode && mode === 'practice' && currentKana && !feedback) {
+      play(currentKana.char);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audioOnlyMode, mode, currentIndex, selectedScript]);
 
   const handleCheck = async (answerToCheck: string) => {
     if (!currentKana || feedback) return;
@@ -299,6 +349,17 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
 
         <div className="flex items-center flex-wrap gap-2">
           <Button
+            data-testid="kana-dictation-toggle"
+            variant={audioOnlyMode ? 'tint-indigo' : 'subtle'}
+            size="xs"
+            onClick={() => setAudioOnlyMode((prev) => !prev)}
+            leftIcon={<Volume2 className="w-3.5 h-3.5" />}
+            title="Audio-Only Dictation: hide visual kana until answered"
+          >
+            {audioOnlyMode ? 'Dictation: ON' : 'Dictation: OFF'}
+          </Button>
+
+          <Button
             variant={autoAdvance ? 'tint-amber' : 'subtle'}
             size="xs"
             onClick={() => setAutoAdvance(!autoAdvance)}
@@ -350,7 +411,14 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
           </div>
 
           <div className="py-4 space-y-4">
-            <div className="text-7xl font-bold font-japanese text-foreground">{currentKana.char}</div>
+            <div className="text-7xl font-bold font-japanese text-foreground">
+              {audioOnlyMode && !feedback ? '🎧' : currentKana.char}
+            </div>
+            {audioOnlyMode && !feedback && (
+              <p className="text-xs text-muted-foreground font-myanmar">
+                အသံကို နားထောင်ပြီး မှန်ကန်သော Romaji ကို ရွေးချယ်ပါ
+              </p>
+            )}
 
             <div className="flex justify-center">
               <button
@@ -486,6 +554,29 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
             titleAs="h2"
             className="capitalize"
           />
+          <div
+            data-testid="kana-row-heatmap"
+            className="flex flex-wrap gap-1.5 pb-1"
+          >
+            {rowAccuracyList.map((row) => (
+              <StatusBadge
+                key={row.rowKey}
+                tone={
+                  row.accuracyPct === null
+                    ? 'neutral'
+                    : row.accuracyPct >= 80
+                    ? 'emerald'
+                    : row.accuracyPct >= 60
+                    ? 'amber'
+                    : 'rose'
+                }
+                size="xs"
+                className="font-mono"
+              >
+                {row.label}: {row.accuracyPct === null ? '—' : `${row.accuracyPct}%`}
+              </StatusBadge>
+            ))}
+          </div>
           <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2.5">
             {filteredKana.map((k) => {
               const rec = records[k.char];

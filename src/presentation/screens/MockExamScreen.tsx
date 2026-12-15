@@ -273,6 +273,26 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     };
   }, [examState, onTestActiveChange]);
 
+  const handleRetryMissedExam = () => {
+    if (!scoreReport || scoreReport.missedQuestions.length === 0) return;
+    const missedIds = new Set(scoreReport.missedQuestions.map((q) => q.id));
+    const retryQuestions = questions.filter((q) => missedIds.has(q.id));
+    if (retryQuestions.length === 0) return;
+    const resetAnswers: Record<string, UserExamAnswer> = {};
+    for (const q of retryQuestions) {
+      resetAnswers[q.id] = { selectedChoice: null, isFlagged: false };
+    }
+    const duration = Math.max(120, retryQuestions.length * 60);
+    setQuestions(retryQuestions);
+    setAnswers(resetAnswers);
+    setListeningPlayCount({});
+    setCurrentIndex(0);
+    setSecondsRemaining(duration);
+    targetEndTimeMsRef.current = Date.now() + duration * 1000;
+    setScoreReport(null);
+    setExamState('exam');
+  };
+
   // Start Exam Handler
   const handleStartExam = async () => {
     setIsLoading(true);
@@ -1163,6 +1183,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
           setExamState('lobby');
           setScoreReport(null);
         }}
+        onRetryMissed={scoreReport.missedQuestions.length > 0 ? handleRetryMissedExam : undefined}
         onExit={onExit}
       />
     );

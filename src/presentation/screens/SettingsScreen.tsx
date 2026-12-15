@@ -1028,6 +1028,43 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <option value={5}>05:00 AM</option>
             </select>
           </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="settings-daily-new-cap" className="text-xs font-medium text-foreground block">
+              Daily New Cards Cap
+            </label>
+            <select
+              id="settings-daily-new-cap"
+              data-testid="settings-daily-new-cap"
+              value={profile.dailyNewCap ?? 30}
+              onChange={(e) => handleChange('dailyNewCap', Number(e.target.value))}
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
+            >
+              <option value={10}>10 new cards / day (Light)</option>
+              <option value={20}>20 new cards / day (Steady)</option>
+              <option value={30}>30 new cards / day (Default)</option>
+              <option value={50}>50 new cards / day (Intensive)</option>
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="settings-daily-review-cap" className="text-xs font-medium text-foreground block">
+              Daily SRS Review Cap
+            </label>
+            <select
+              id="settings-daily-review-cap"
+              data-testid="settings-daily-review-cap"
+              value={profile.dailyReviewCap ?? 200}
+              onChange={(e) => handleChange('dailyReviewCap', Number(e.target.value))}
+              className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
+            >
+              <option value={50}>50 reviews / day</option>
+              <option value={100}>100 reviews / day</option>
+              <option value={200}>200 reviews / day (Default)</option>
+              <option value={300}>300 reviews / day</option>
+              <option value={500}>500 reviews / day (Unlimited)</option>
+            </select>
+          </div>
         </div>
 
         {/* Global Default Furigana Toggle */}

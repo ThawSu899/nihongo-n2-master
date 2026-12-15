@@ -54,6 +54,7 @@ interface ExamResultModalProps {
   report: ExamScoreReport;
   quarantinedCount: number;
   onRetake: () => void;
+  onRetryMissed?: () => void;
   onExit: () => void;
 }
 
@@ -61,14 +62,17 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   report,
   quarantinedCount,
   onRetake,
+  onRetryMissed,
   onExit,
 }) => {
   const [showReview, setShowReview] = useState<boolean>(false);
-  const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading'>('all');
+  const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'flagged'>('all');
 
   const filteredMissedQuestions =
     missedSectionFilter === 'all'
       ? report.missedQuestions
+      : missedSectionFilter === 'flagged'
+      ? report.missedQuestions.filter((q) => Boolean(report.answers[q.id]?.isFlagged))
       : report.missedQuestions.filter((q) => q.section === missedSectionFilter);
 
   const handleExportReportMd = () => {
@@ -261,7 +265,19 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
               )}
             </button>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {onRetryMissed && (
+                <Button
+                  data-testid="mock-exam-retry-missed-btn"
+                  type="button"
+                  variant="tint-amber"
+                  size="xs"
+                  leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+                  onClick={onRetryMissed}
+                >
+                  {`Retry Missed (${report.missedQuestions.length})`}
+                </Button>
+              )}
               <Button
                 data-testid="mock-exam-export-md-btn"
                 type="button"
@@ -288,7 +304,7 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           {showReview && (
             <div className="p-4 pt-0 space-y-3 divide-y divide-border">
               <div className="flex items-center gap-1.5 flex-wrap pb-1">
-                {(['all', 'vocabulary', 'grammar', 'reading'] as const).map((sec) => (
+                {(['all', 'flagged', 'vocabulary', 'grammar', 'reading'] as const).map((sec) => (
                   <button
                     key={sec}
                     type="button"

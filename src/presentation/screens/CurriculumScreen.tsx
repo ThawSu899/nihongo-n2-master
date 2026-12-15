@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Layers,
   X,
+  Download,
 } from 'lucide-react';
 import { ContentLoader } from '../../data/content/content-loader';
 import { db } from '../../data/db/dexie-db';
@@ -26,6 +27,13 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { EmptyStateCard } from '../components/ui/EmptyStateCard';
 import { MetricCard } from '../components/ui/MetricCard';
+import { Button } from '../components/ui/Button';
+import {
+  getLevelOfflineCacheStats,
+  warmLevelPacks,
+  LevelOfflineCacheStat,
+  CacheableLevel,
+} from '../../services/offline-pack-cache';
 import { useAppSessionOptional } from '../context/AppSessionContext';
 
 export function getAuthoringOriginBadge(origin?: AuthoringOrigin) {
@@ -197,10 +205,39 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   const [notesFilter, setNotesFilter] = useState<
     'all' | 'bookmarked' | 'notes' | 'unmastered' | 'weak'
   >('all');
+  const [levelCacheStat, setLevelCacheStat] = useState<LevelOfflineCacheStat | null>(null);
+  const [isCachingLevel, setIsCachingLevel] = useState<boolean>(false);
 
   useEffect(() => {
     setUserNotes(getUserNotes());
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    const lvl = selectedLevel as CacheableLevel;
+    getLevelOfflineCacheStats()
+      .then((stats) => {
+        if (active) setLevelCacheStat(stats.find((s) => s.level === lvl) || null);
+      })
+      .catch(() => {
+        if (active) setLevelCacheStat(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedLevel]);
+
+  const handleQuickCacheLevel = async () => {
+    const lvl = selectedLevel as CacheableLevel;
+    setIsCachingLevel(true);
+    try {
+      await warmLevelPacks(lvl);
+      const stats = await getLevelOfflineCacheStats();
+      setLevelCacheStat(stats.find((s) => s.level === lvl) || null);
+    } finally {
+      setIsCachingLevel(false);
+    }
+  };
 
   const isLessonWeak = (lessonId: string): boolean => {
     const m = masteryRecords[lessonId];
@@ -364,6 +401,27 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
               <span className="text-sm font-bold text-foreground">
                 Level Mastery Overview
               </span>
+              {levelCacheStat && (
+                <StatusBadge
+                  data-testid="curriculum-offline-status"
+                  tone={levelCacheStat.cachedPacks >= levelCacheStat.totalPacks && levelCacheStat.totalPacks > 0 ? 'emerald' : 'neutral'}
+                  size="xs"
+                  className="font-mono"
+                >
+                  Offline: {levelCacheStat.cachedPacks}/{levelCacheStat.totalPacks}
+                </StatusBadge>
+              )}
+              <Button
+                type="button"
+                data-testid="curriculum-cache-level-btn"
+                variant="secondary"
+                size="xs"
+                disabled={isCachingLevel}
+                onClick={handleQuickCacheLevel}
+                leftIcon={<Download className="w-3 h-3" />}
+              >
+                {isCachingLevel ? 'Caching...' : `Cache ${selectedLevel} Offline`}
+              </Button>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               {levelCompletedCount} of {levelPublishedItems.length} published lessons mastered ({levelPercent}%) • {levelTotalSrsMastered} SRS cards retained

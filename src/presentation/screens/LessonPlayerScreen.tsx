@@ -2073,6 +2073,37 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 </p>
               </div>
 
+              <div
+                data-testid="stage-15-weak-recap"
+                className="max-w-lg mx-auto p-3.5 rounded-2xl bg-[var(--surface-subtle)] border border-border text-left space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-semibold text-foreground">
+                    {testIncorrectQuestions.length > 0
+                      ? `Stage 13 Test Weak Items (${testIncorrectQuestions.length})`
+                      : 'Stage 13 Test: Clean Mastery (0 Missed)'}
+                  </span>
+                  <Button
+                    type="button"
+                    data-testid="stage-15-bookmark-btn"
+                    variant={isBookmarked ? 'tint-amber' : 'secondary'}
+                    size="xs"
+                    onClick={handleToggleBookmark}
+                  >
+                    {isBookmarked ? '★ Bookmarked Lesson' : 'Bookmark Lesson'}
+                  </Button>
+                </div>
+                {testIncorrectQuestions.length > 0 && (
+                  <div className="space-y-1">
+                    {testIncorrectQuestions.slice(0, 3).map((q, idx) => (
+                      <div key={idx} className="text-[11px] text-muted-foreground truncate font-japanese">
+                        • {q.prompt} → <strong className="text-foreground">{q.answer}</strong>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2 relative z-20">
                 <button
                   type="button"

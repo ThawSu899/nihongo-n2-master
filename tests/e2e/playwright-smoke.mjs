@@ -92,9 +92,11 @@ async function runSmoke() {
       pageErrors.push(err.message || String(err));
     });
 
-    // 1. Initial Boot & Home Dashboard + Network Pill + Weak-Spot Quick Fix navigation
+    // 1. Initial Boot & Home Dashboard + Skip Link + Network Pill + Weak-Spot Quick Fix navigation
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
     await page.waitForSelector('text=START STUDY', { timeout: 15000 });
+    await page.waitForSelector('[data-testid="skip-to-main-link"]', { state: 'attached', timeout: 10000 });
+    await page.waitForSelector('main#main-content', { timeout: 10000 });
     await page.waitForSelector('[data-testid="header-network-status"]', { timeout: 10000 });
     await page.waitForSelector('[data-testid="home-weakspot-quickfix-btn"]', { timeout: 10000 });
     await page.click('[data-testid="home-weakspot-quickfix-btn"]');
@@ -131,6 +133,7 @@ async function runSmoke() {
     await page.waitForSelector('[data-testid="ai-tutor-test-endpoint-btn"]', { timeout: 10000 });
     await page.click('[data-testid="ai-tutor-test-endpoint-btn"]');
     await page.waitForSelector('[data-testid="ai-tutor-endpoint-status"]', { timeout: 10000 });
+    await page.waitForSelector('[data-testid="aitutor-prompt-presets"]', { timeout: 10000 });
 
     // 4. Mock Exam -> check & toggle Listening option -> reload -> stays on Mock Exam
     await page.goto(`${BASE_URL}/#/mock-exam`, { waitUntil: 'networkidle' });
@@ -166,6 +169,8 @@ async function runSmoke() {
     await page.goto(`${BASE_URL}/#/settings`, { waitUntil: 'networkidle' });
     await page.click('[data-testid="settings-tabs"] button >> nth=0');
     await page.waitForSelector('[data-testid="settings-furigana-toggle"]', { timeout: 10000 });
+    await page.waitForSelector('[data-testid="settings-daily-new-cap"]', { timeout: 10000 });
+    await page.waitForSelector('[data-testid="settings-daily-review-cap"]', { timeout: 10000 });
     await page.waitForSelector('[data-testid="settings-test-notification-btn"]', { timeout: 10000 });
     await page.click('[data-testid="settings-tabs"] button:has-text("Shortcuts")');
     await page.waitForSelector('[data-testid="settings-export-prefs-btn"]', { timeout: 10000 });
@@ -174,7 +179,9 @@ async function runSmoke() {
     await page.waitForSelector('[data-testid="anki-dryrun-verify-btn"]', { timeout: 10000 });
     await page.waitForSelector('[data-testid="offline-level-cache-panel"]', { timeout: 10000 });
 
-    // 5c. Progress CSV Export + Interactive Heatmap Day Detail + Grammar Contrast Command Palette lookup
+    // 5c. Curriculum Offline Cache button + Progress CSV Export + Interactive Heatmap Day Detail + Grammar Contrast Command Palette lookup
+    await page.goto(`${BASE_URL}/#/curriculum`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-testid="curriculum-cache-level-btn"]', { timeout: 10000 });
     await page.goto(`${BASE_URL}/#/progress`, { waitUntil: 'networkidle' });
     await page.waitForSelector('[data-testid="progress-export-csv-btn"]', { timeout: 10000 });
     await page.waitForSelector('[data-testid="heatmap-day-cell"]', { timeout: 10000 });

@@ -83,6 +83,23 @@ export function resolveSrsSwipeAction(
   return null;
 }
 
+export type SrsLevelScope = 'all' | 'N5' | 'N4' | 'N3' | 'N2';
+export type SrsItemTypeScope = 'all' | 'vocab' | 'kanji' | 'grammar';
+
+export function filterSrsCardsByScope(
+  cards: SRSCard[],
+  levelScope: SrsLevelScope,
+  typeScope: SrsItemTypeScope
+): SRSCard[] {
+  return cards.filter((card) => {
+    const levelOk =
+      levelScope === 'all' ||
+      (card.lessonId || '').toLowerCase().startsWith(levelScope.toLowerCase());
+    const typeOk = typeScope === 'all' || card.itemType === typeScope;
+    return levelOk && typeOk;
+  });
+}
+
 export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   onBack,
   onReviewsCompleted,
@@ -112,6 +129,14 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   const [isReverseMode, setIsReverseMode] = useState<boolean>(false);
   const [isContextClozeMode, setIsContextClozeMode] = useState<boolean>(false);
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
+  const [levelScope, setLevelScope] = useState<SrsLevelScope>('all');
+  const [itemTypeScope, setItemTypeScope] = useState<SrsItemTypeScope>('all');
+  const [undoSnapshot, setUndoSnapshot] = useState<{
+    previousCard: SRSCard;
+    queueIndex: number;
+    logId?: string;
+    wasCram: boolean;
+  } | null>(null);
 
   // Bunpro Replica Enhancements: Cloze Mode & Ghost Quarantine
   const [viewMode, setViewMode] = useState<'review' | 'ghosts'>('review');
@@ -195,7 +220,12 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     }
   };
 
-  const loadCards = async (leechDrill = isLeechDrillMode, cramMode = isCramMode) => {
+  const loadCards = async (
+    leechDrill = isLeechDrillMode,
+    cramMode = isCramMode,
+    lvlScope = levelScope,
+    typeScope = itemTypeScope
+  ) => {
     setLoading(true);
     const allCards = await db.srs_cards.toArray();
     const leeches = detectLeechCards(allCards);
@@ -203,11 +233,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
     if (cramMode) {
       // Cram Mode: unranked review of saved cards without altering FSRS schedule
-      const sortedForCram = [...allCards].sort((a, b) => (b.lapses || 0) - (a.lapses || 0));
+      const sortedForCram = filterSrsCardsByScope([...allCards], lvlScope, typeScope).sort(
+        (a, b) => (b.lapses || 0) - (a.lapses || 0)
+      );
       setCards(sortedForCram.slice(0, 40));
     } else if (leechDrill) {
       // Leech Drill Mode: isolate high-failure items immediately without waiting for standard schedule intervals
-      const sortedLeeches = [...leeches].sort((a, b) => {
+      const sortedLeeches = filterSrsCardsByScope([...leeches], lvlScope, typeScope).sort((a, b) => {
         if (b.lapses !== a.lapses) return b.lapses - a.lapses;
         return getCardEaseFactor(a) - getCardEaseFactor(b);
       });
@@ -215,7 +247,8 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       setCards(buried);
     } else {
       const due = getCardsDueToday(allCards, clock, 4);
-      const buried = burySiblings(due);
+      const scoped = filterSrsCardsByScope(due, lvlScope, typeScope);
+      const buried = burySiblings(scoped);
       setCards(buried);
     }
 
@@ -259,6 +292,11 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     const currentCard = cards[currentIndex];
 
     if (isCramMode) {
+      setUndoSnapshot({
+        previousCard: currentCard,
+        queueIndex: currentIndex,
+        wasCram: true,
+      });
       // Cram Mode does not overwrite FSRS intervals or pollute review logs
       setReviewedCount((prev) => prev + 1);
       if (rating === 'again' && cards.length > 1) {
@@ -279,6 +317,12 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
     await db.srs_cards.put(updatedCard);
     await db.review_logs.add(logEntry);
+    setUndoSnapshot({
+      previousCard: currentCard,
+      queueIndex: currentIndex,
+      logId: logEntry.id,
+      wasCram: false,
+    });
     await EventRepository.record('srs_reviewed', {
       cardId: currentCard.id,
       rating,
@@ -303,6 +347,45 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       loadCards(isLeechDrillMode, false);
     }
   };
+
+  const handleUndoLastRating = async () => {
+    if (!undoSnapshot) return;
+    const snap = undoSnapshot;
+    setUndoSnapshot(null);
+
+    if (!snap.wasCram) {
+      await db.srs_cards.put(snap.previousCard);
+      if (snap.logId) {
+        await db.review_logs.delete(snap.logId);
+      }
+    }
+
+    setReviewedCount((prev) => Math.max(0, prev - 1));
+    setCards((prev) => {
+      const next = [...prev];
+      const existingIdx = next.findIndex((c) => c.id === snap.previousCard.id);
+      if (existingIdx >= 0) {
+        next[existingIdx] = snap.previousCard;
+      } else {
+        next.splice(Math.min(snap.queueIndex, next.length), 0, snap.previousCard);
+      }
+      return next;
+    });
+    setCurrentIndex(snap.queueIndex);
+    setIsFlipped(true);
+  };
+
+  useEffect(() => {
+    if (!undoSnapshot || loading || cards.length === 0) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        handleUndoLastRating();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   const { getDisplayBadge } = useGlobalShortcuts();
 
@@ -695,6 +778,53 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               <RotateCcw className="w-3 h-3" />
               <span>{isReverseMode ? 'Reverse: MY→JP' : 'Normal: JP→MY'}</span>
             </button>
+
+            <button
+              type="button"
+              data-testid="srs-undo-btn"
+              disabled={!undoSnapshot}
+              onClick={handleUndoLastRating}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border border-border bg-card text-foreground hover:bg-muted transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              title="Undo last SRS rating (Ctrl+Z)"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Undo</span>
+            </button>
+
+            <select
+              aria-label="Filter SRS deck by JLPT level"
+              data-testid="srs-scope-level"
+              value={levelScope}
+              onChange={(e) => {
+                const nextLvl = e.target.value as SrsLevelScope;
+                setLevelScope(nextLvl);
+                loadCards(isLeechDrillMode, isCramMode, nextLvl, itemTypeScope);
+              }}
+              className="px-2 py-1 rounded-xl text-[11px] font-mono border border-border bg-card text-foreground cursor-pointer"
+            >
+              <option value="all">All Levels</option>
+              <option value="N5">N5</option>
+              <option value="N4">N4</option>
+              <option value="N3">N3</option>
+              <option value="N2">N2</option>
+            </select>
+
+            <select
+              aria-label="Filter SRS deck by item type"
+              data-testid="srs-scope-type"
+              value={itemTypeScope}
+              onChange={(e) => {
+                const nextType = e.target.value as SrsItemTypeScope;
+                setItemTypeScope(nextType);
+                loadCards(isLeechDrillMode, isCramMode, levelScope, nextType);
+              }}
+              className="px-2 py-1 rounded-xl text-[11px] font-mono border border-border bg-card text-foreground cursor-pointer"
+            >
+              <option value="all">All Types</option>
+              <option value="vocab">Vocab</option>
+              <option value="kanji">Kanji</option>
+              <option value="grammar">Grammar</option>
+            </select>
 
             {/* Cloze Mode Toggle for Grammar Cards */}
             {(currentCard.itemType === 'grammar' || currentCard.facet === 'cloze') && (
