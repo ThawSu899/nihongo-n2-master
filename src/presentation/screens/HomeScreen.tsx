@@ -53,6 +53,7 @@ interface HomeScreenProps {
   onStartStudy: (lessonId?: string) => void;
   onOpenSrs: () => void;
   onOpenTests: () => void;
+  onStartWeakSpotFix?: () => void;
   onNavigate: (view: string) => void;
   onSelectLevel?: (level: 'N5' | 'N4' | 'N3' | 'N2') => void;
   onOpenReference?: (tab?: 'counters' | 'expressions' | 'mistakes') => void;
@@ -76,6 +77,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onStartStudy,
   onOpenSrs,
   onOpenTests,
+  onStartWeakSpotFix,
   onNavigate,
   onSelectLevel,
   onOpenReference,
@@ -480,6 +482,56 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
         </PaperCard>
       )}
+
+      {/* Quick 10-Minute Weak-Spot Fix Callout */}
+      <PaperCard
+        data-testid="home-weakspot-quickfix-card"
+        interactive
+        variant="default"
+        radius="2xl"
+        padding="md"
+        accent="amber"
+        onClick={() => (onStartWeakSpotFix ? onStartWeakSpotFix() : onNavigate('tests'))}
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer group"
+      >
+        <div className="flex items-center space-x-3.5">
+          <div className="w-10 h-10 rounded-xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] flex items-center justify-center text-[var(--tone-amber-fg)] shrink-0 shadow-xs">
+            <Clock className="w-5 h-5 text-[var(--tone-amber-fg)]" />
+          </div>
+          <div>
+            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+              <span className="text-sm font-bold text-foreground">
+                10-Min Weak-Spot Quick Fix
+              </span>
+              <StatusBadge tone="amber" size="xs" className="font-mono">
+                Fast Warmup
+              </StatusBadge>
+            </div>
+            <p className="text-xs text-muted-foreground mt-0.5 font-myanmar leading-[1.68] py-0.5">
+              အချိန်နည်းသောနေ့များတွင် အားနည်းသော သဒ္ဒါ၊ Leech နှင့် စာမေးပွဲအမှားများကို ၁၀ မိနစ်အတွင်း ပြန်လည်လေ့ကျင့်ပါ။
+            </p>
+          </div>
+        </div>
+
+        <Button
+          data-testid="home-weakspot-quickfix-btn"
+          type="button"
+          variant="tint-amber"
+          size="sm"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (onStartWeakSpotFix) {
+              onStartWeakSpotFix();
+            } else {
+              onNavigate('tests');
+            }
+          }}
+          rightIcon={<ChevronRight className="w-4 h-4" />}
+          className="shrink-0"
+        >
+          Start 10m Fix
+        </Button>
+      </PaperCard>
 
       {/* =========================================================================
           PRIORITY CALLOUT: Urgent SRS Reviews Due Today

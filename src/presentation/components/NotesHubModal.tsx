@@ -12,6 +12,8 @@ import {
   Copy,
   Check,
   X,
+  Download,
+  Printer,
 } from 'lucide-react';
 import { db, AINoteRecord } from '../../data/db/dexie-db';
 import {
@@ -29,6 +31,39 @@ import { EmptyStateCard } from './ui/EmptyStateCard';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 
 export type NotesHubFilterTab = 'all' | 'ai' | 'lessons';
+
+export function formatNotesHubMarkdown(
+  aiNotes: AINoteRecord[],
+  lessonNotes: UserLessonNote[]
+): string {
+  const lines: string[] = [
+    '# Nihongo N2 Master — Personal Study & AI Notes',
+    `Exported: ${new Date().toISOString().slice(0, 10)}`,
+    '',
+  ];
+
+  if (lessonNotes.length > 0) {
+    lines.push(`## Lesson Notes & Bookmarks (${lessonNotes.length})`, '');
+    for (const ln of lessonNotes) {
+      lines.push(
+        `### ${ln.lessonId.toUpperCase()}${ln.bookmarked ? ' ★ Bookmarked' : ''}`,
+        ln.notes?.trim() ? ln.notes.trim() : '_Bookmarked lesson (no note text)_',
+        ''
+      );
+    }
+  }
+
+  if (aiNotes.length > 0) {
+    lines.push(`## AI Tutor Saved Notes (${aiNotes.length})`, '');
+    for (const an of aiNotes) {
+      lines.push(`### ${an.topic} [${an.status === 'reviewed' ? 'Reviewed' : 'AI Draft'}]`);
+      if (an.prompt) lines.push(`> **Q:** ${an.prompt}`, '');
+      lines.push(an.response, '');
+    }
+  }
+
+  return lines.join('\n');
+}
 
 export interface NotesHubModalProps {
   isOpen: boolean;
@@ -211,6 +246,40 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
 
   const totalMatches = filteredAiNotes.length + filteredLessonNotes.length;
 
+  const handleExportMarkdown = () => {
+    const md = formatNotesHubMarkdown(aiNotes, lessonNotes);
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nihongo-notes-${new Date().toISOString().slice(0, 10)}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    feedback?.showToast('Notes exported as Markdown (.md)!', 'success');
+  };
+
+  const handlePrintNotes = () => {
+    if (typeof window === 'undefined') return;
+    const md = formatNotesHubMarkdown(aiNotes, lessonNotes);
+    const printWin = window.open?.('', '_blank', 'width=800,height=700');
+    if (printWin) {
+      const escaped = md
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      printWin.document.write(
+        `<!doctype html><html><head><title>Nihongo N2 Master Study Notes</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.65;color:#1c1917}pre{white-space:pre-wrap;font-family:inherit}</style></head><body><pre>${escaped}</pre></body></html>`
+      );
+      printWin.document.close();
+      printWin.focus();
+      printWin.print();
+    } else if (typeof window.print === 'function') {
+      window.print();
+    }
+  };
+
   return (
     <ModalShell
       isOpen={isOpen}
@@ -220,6 +289,37 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
       subtitle="သင်ခန်းစာ မှတ်စုများ၊ Bookmark များနှင့် AI Tutor မှ သိမ်းဆည်းထားသော ရှင်းလင်းချက်များ"
       icon={<FileText className="w-5 h-5 text-[var(--tone-indigo-fg)]" />}
       bodyClassName="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[75vh]"
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+          <div className="flex items-center gap-2">
+            <Button
+              data-testid="notes-hub-export-md-btn"
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={aiNotes.length + lessonNotes.length === 0}
+              onClick={handleExportMarkdown}
+              leftIcon={<Download className="w-3.5 h-3.5" />}
+            >
+              Export .md
+            </Button>
+            <Button
+              data-testid="notes-hub-print-btn"
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={aiNotes.length + lessonNotes.length === 0}
+              onClick={handlePrintNotes}
+              leftIcon={<Printer className="w-3.5 h-3.5" />}
+            >
+              Print Study Sheet
+            </Button>
+          </div>
+          <Button type="button" variant="primary" size="sm" onClick={onClose}>
+            Close
+          </Button>
+        </div>
+      }
     >
       {/* Controls Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

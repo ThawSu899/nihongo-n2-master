@@ -83,6 +83,9 @@ export interface ShadowingPracticeScreenProps {
   stopShadowingLoop?: () => void;
   playbackRate?: number;
   setPlaybackRate?: (rate: number) => void;
+  playShadowingRamp?: (text: string, audioRef?: any, speaker?: string) => void;
+  isRamping?: boolean;
+  rampPhase?: 'slow' | 'normal' | 'pause' | null;
   onProceed: () => void;
   isViewActive?: boolean;
   className?: string;
@@ -102,6 +105,9 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   stopShadowingLoop,
   playbackRate = 1.0,
   setPlaybackRate,
+  playShadowingRamp,
+  isRamping = false,
+  rampPhase = null,
   onProceed,
   isViewActive = true,
   className = '',
@@ -115,6 +121,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   const [selectedKaiwaId, setSelectedKaiwaId] = useState<string>('');
   const [showPitchContour, setShowPitchContour] = useState<boolean>(true);
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
+  const [isRampEnabled, setIsRampEnabled] = useState<boolean>(false);
   const [showWaveformComparator] = useState<boolean>(true);
   const [ttsDiagnostics, setTtsDiagnostics] = useState<JapaneseVoiceDiagnostics | null>(null);
 
@@ -288,6 +295,13 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
   const handlePlaySingleTurn = (turn: any, index: number) => {
     if (isShadowingLoop) {
       startShadowingLoop?.(turns, currentDelay, index);
+    } else if (isRampEnabled && playShadowingRamp) {
+      const isCurrentTurnPlaying = isPlaying && currentPlayingText === (turn.ja || turn.text);
+      if (isCurrentTurnPlaying || isRamping) {
+        stop();
+      } else {
+        playShadowingRamp(turn.ja || turn.text, turn.audio, turn.speaker);
+      }
     } else {
       const isCurrentTurnPlaying = isPlaying && currentPlayingText === (turn.ja || turn.text);
       if (isCurrentTurnPlaying) {
@@ -581,6 +595,29 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
             >
               <Activity className="w-3.5 h-3.5" />
               <span>{`Pitch Contour: ${showPitchContour ? 'ON' : 'OFF'}`}</span>
+            </button>
+
+            {/* Progressive Speed Ramp Toggle (0.8x -> 1.0x -> Pause) */}
+            <button
+              data-testid="shadowing-ramp-btn"
+              type="button"
+              aria-pressed={isRampEnabled}
+              onClick={() => setIsRampEnabled((prev) => !prev)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition cursor-pointer border ${
+                isRampEnabled
+                  ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] shadow-xs'
+                  : 'bg-card border-border text-muted-foreground hover:text-foreground'
+              }`}
+              title="Play each turn at 0.8x slow clarity, then 1.0x natural pace, then shadow pause"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>
+                {isRamping && rampPhase
+                  ? `Ramp: ${rampPhase === 'slow' ? '0.8x' : rampPhase === 'normal' ? '1.0x' : 'Repeat!'}`
+                  : isRampEnabled
+                  ? 'Ramp 0.8x→1.0x: ON'
+                  : 'Ramp 0.8x→1.0x'}
+              </span>
             </button>
 
             {/* Furigana Toggle */}

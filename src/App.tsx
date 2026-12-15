@@ -38,7 +38,8 @@ import { ErrorBoundary } from './presentation/components/ErrorBoundary';
 import type { KanjiDetail } from './domain/dictionary/kanji-catalog';
 import { useGlobalShortcuts, useScopedShortcuts } from './presentation/context/GlobalShortcutContext';
 import { AppSessionProvider, useAppSessionOptional } from './presentation/context/AppSessionContext';
-import { UIFeedbackProvider } from './presentation/context/UIFeedbackContext';
+import { UIFeedbackProvider, useUIFeedbackOptional } from './presentation/context/UIFeedbackContext';
+import { shouldShowBackupNudge, markBackupNudgeShown } from './services/backup-nudge';
 
 import { HomeScreen } from './presentation/screens/HomeScreen';
 
@@ -208,6 +209,7 @@ function persistActiveViewLocation(view: string): void {
 
 function AppShell() {
   const appSession = useAppSessionOptional();
+  const feedback = useUIFeedbackOptional();
   const clock = useMemo(() => new SystemClock(), []);
   const [currentView, setCurrentView] = useState<string>(() => resolveInitialAppView());
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -673,7 +675,15 @@ function AppShell() {
       }
     }
     await refreshAppData();
-  }, [refreshAppData]);
+    if (shouldShowBackupNudge()) {
+      markBackupNudgeShown();
+      feedback?.showToast(
+        'Lesson complete! Reminder: Consider exporting a backup or syncing Google Drive in Settings.',
+        'info',
+        6000
+      );
+    }
+  }, [refreshAppData, feedback]);
 
   const handleStartLessonTest = useCallback(async (lessonId?: string) => {
     if (lessonId) {
@@ -950,6 +960,13 @@ function AppShell() {
                       onStartStudy={handleStartStudy}
                       onOpenSrs={() => navigateToView('srs')}
                       onOpenTests={() => navigateToView('tests')}
+                      onStartWeakSpotFix={() => {
+                        appSession?.setTestsFilter((prev) => ({
+                          ...prev,
+                          activeTab: 'cram',
+                        }));
+                        navigateToView('tests');
+                      }}
                       onNavigate={navigateToView}
                       onSelectLevel={(lvl) => {
                         setSelectedBulkLevel(lvl);

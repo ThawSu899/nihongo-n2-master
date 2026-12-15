@@ -221,6 +221,9 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     activeTurnIndex,
     startShadowingLoop,
     stopShadowingLoop,
+    playShadowingRamp,
+    isRamping,
+    rampPhase,
   } = useAudioPlayer();
   const clock = useRef(new SystemClock()).current;
   const masteryEngine = useRef(new MasteryEngine(clock)).current;
@@ -2064,6 +2067,9 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               stopShadowingLoop={stopShadowingLoop}
               playbackRate={playbackRate}
               setPlaybackRate={setPlaybackRate}
+              playShadowingRamp={playShadowingRamp}
+              isRamping={isRamping}
+              rampPhase={rampPhase}
               isViewActive={isViewActive && currentStage === 10}
               onProceed={() => setCurrentStage(11)}
             />

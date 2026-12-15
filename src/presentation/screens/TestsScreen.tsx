@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   CheckSquare,
@@ -47,8 +47,43 @@ import {
   LeechItem,
   WeaknessReport,
 } from '../../domain/assessment/weakness-remediator';
-import { TestAnalyticsScreen } from './TestAnalyticsScreen';
-import { DokkaiReaderWorkbench } from '../components/DokkaiReaderWorkbench';
+const TestAnalyticsScreen = lazy(() =>
+  import('./TestAnalyticsScreen').then((m) => ({ default: m.TestAnalyticsScreen }))
+);
+const DokkaiReaderWorkbench = lazy(() =>
+  import('../components/DokkaiReaderWorkbench').then((m) => ({ default: m.DokkaiReaderWorkbench }))
+);
+const ChoukaiWorkbench = lazy(() =>
+  import('../components/ChoukaiWorkbench').then((m) => ({ default: m.ChoukaiWorkbench }))
+);
+const StarScrambleTrainer = lazy(() =>
+  import('../components/StarScrambleTrainer').then((m) => ({ default: m.StarScrambleTrainer }))
+);
+const OfficialMockExamScreen = lazy(() =>
+  import('./OfficialMockExamScreen').then((m) => ({ default: m.OfficialMockExamScreen }))
+);
+const GhostQuarantineHub = lazy(() =>
+  import('../components/GhostQuarantineHub').then((m) => ({ default: m.GhostQuarantineHub }))
+);
+const GrammarCramLab = lazy(() =>
+  import('../components/GrammarCramLab').then((m) => ({ default: m.GrammarCramLab }))
+);
+const PitchContrastTrainer = lazy(() =>
+  import('../components/PitchContrastTrainer').then((m) => ({ default: m.PitchContrastTrainer }))
+);
+const ConjugationKeigoLab = lazy(() =>
+  import('../components/ConjugationKeigoLab').then((m) => ({ default: m.ConjugationKeigoLab }))
+);
+
+const TestsTabFallback: React.FC = () => (
+  <div
+    data-testid="tests-tab-fallback"
+    className="min-h-[30vh] w-full flex flex-col items-center justify-center gap-2 text-muted-foreground"
+  >
+    <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+    <span className="text-xs font-mono tracking-wider">LOADING WORKBENCH...</span>
+  </div>
+);
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { CURATED_DOKKAI_CATALOG, DokkaiPassageModel } from '../../domain/assessment/dokkai-catalog';
 import dokkaiPassagesSupplementJson from '../../../content/supplements/dokkai-passages.json';
@@ -60,13 +95,6 @@ export const ALL_DOKKAI_PASSAGES: DokkaiPassageModel[] = [
   ...CURATED_DOKKAI_CATALOG,
   ...SUPPLEMENT_DOKKAI_PASSAGES,
 ];
-import { ChoukaiWorkbench } from '../components/ChoukaiWorkbench';
-import { StarScrambleTrainer } from '../components/StarScrambleTrainer';
-import { OfficialMockExamScreen } from './OfficialMockExamScreen';
-import { GhostQuarantineHub } from '../components/GhostQuarantineHub';
-import { GrammarCramLab } from '../components/GrammarCramLab';
-import { PitchContrastTrainer } from '../components/PitchContrastTrainer';
-import { ConjugationKeigoLab } from '../components/ConjugationKeigoLab';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -627,27 +655,29 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
 
   if (isMockExamActive) {
     return (
-      <OfficialMockExamScreen
-        isViewActive={isViewActive}
-        onExit={() => {
-          setIsMockExamActive(false);
-          onTestActiveChange?.(false);
-        }}
-        onExamCompleted={async (report) => {
-          await loadAssessmentData();
-          showStatusNotification(
-            report.passed
-              ? `【合格】公式模試スコア ${report.totalScaledScore}/180 点！レーダーチャートが更新されました。`
-              : `公式模試結果が保存されました（${report.totalScaledScore}/180 点）。弱点補強ドリルで復習しましょう。`,
-            5000
-          );
-        }}
-        onLaunchRemediationDrill={async () => {
-          setIsMockExamActive(false);
-          onTestActiveChange?.(false);
-          await startWeakPointDrill();
-        }}
-      />
+      <Suspense fallback={<TestsTabFallback />}>
+        <OfficialMockExamScreen
+          isViewActive={isViewActive}
+          onExit={() => {
+            setIsMockExamActive(false);
+            onTestActiveChange?.(false);
+          }}
+          onExamCompleted={async (report) => {
+            await loadAssessmentData();
+            showStatusNotification(
+              report.passed
+                ? `【合格】公式模試スコア ${report.totalScaledScore}/180 点！レーダーチャートが更新されました。`
+                : `公式模試結果が保存されました（${report.totalScaledScore}/180 点）。弱点補強ドリルで復習しましょう。`,
+              5000
+            );
+          }}
+          onLaunchRemediationDrill={async () => {
+            setIsMockExamActive(false);
+            onTestActiveChange?.(false);
+            await startWeakPointDrill();
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -966,188 +996,204 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       {/* TAB CONTENT: Dokkai Reading Workbench */}
       {activeTab === 'dokkai' && (
         <div className="space-y-4">
-          <DokkaiReaderWorkbench
-            availablePassages={ALL_DOKKAI_PASSAGES}
-            isViewActive={isViewActive && activeTab === 'dokkai'}
-            onExit={() => setActiveTab('tests')}
-            onComplete={async (summary) => {
-              const assessmentResult: AssessmentResult = {
-                id: `asmt_dokkai_${Date.now()}`,
-                type: 'weekly',
-                level: profile.level,
-                takenAt: new Date().toISOString(),
-                score: Math.round(summary.accuracy),
-                accuracy: Math.round(summary.accuracy) / 100,
-                totalQuestions: summary.totalQuestions,
-                correctQuestions: summary.correctCount,
-                durationSeconds: summary.elapsedSeconds,
-                bySkill: {
-                  vocab: { correct: 0, total: 0, accuracy: 0 },
-                  kanji: { correct: 0, total: 0, accuracy: 0 },
-                  grammar: { correct: 0, total: 0, accuracy: 0 },
-                  reading: {
-                    correct: summary.correctCount,
-                    total: summary.totalQuestions,
-                    accuracy: summary.totalQuestions > 0 ? summary.correctCount / summary.totalQuestions : 0,
+          <Suspense fallback={<TestsTabFallback />}>
+            <DokkaiReaderWorkbench
+              availablePassages={ALL_DOKKAI_PASSAGES}
+              isViewActive={isViewActive && activeTab === 'dokkai'}
+              onExit={() => setActiveTab('tests')}
+              onComplete={async (summary) => {
+                const assessmentResult: AssessmentResult = {
+                  id: `asmt_dokkai_${Date.now()}`,
+                  type: 'weekly',
+                  level: profile.level,
+                  takenAt: new Date().toISOString(),
+                  score: Math.round(summary.accuracy),
+                  accuracy: Math.round(summary.accuracy) / 100,
+                  totalQuestions: summary.totalQuestions,
+                  correctQuestions: summary.correctCount,
+                  durationSeconds: summary.elapsedSeconds,
+                  bySkill: {
+                    vocab: { correct: 0, total: 0, accuracy: 0 },
+                    kanji: { correct: 0, total: 0, accuracy: 0 },
+                    grammar: { correct: 0, total: 0, accuracy: 0 },
+                    reading: {
+                      correct: summary.correctCount,
+                      total: summary.totalQuestions,
+                      accuracy: summary.totalQuestions > 0 ? summary.correctCount / summary.totalQuestions : 0,
+                    },
+                    listening: { correct: 0, total: 0, accuracy: 0 },
                   },
-                  listening: { correct: 0, total: 0, accuracy: 0 },
-                },
-                passed: summary.accuracy >= 80,
-                weakSkills: summary.accuracy < 80 ? ['reading'] : [],
-                failedItemIds: [],
-              };
-              await db.assessments.add(assessmentResult);
-              await loadAssessmentData();
-              showStatusNotification(
-                summary.accuracy >= 80
-                  ? `読解スコア（${summary.cpm} CPM）が正常に記録され、レーダーチャートが更新されました！`
-                  : `読解スコア（${summary.cpm} CPM）が記録されました。弱点補強ドリルで読解力を鍛えましょう。`,
-                4000
-              );
-            }}
-          />
+                  passed: summary.accuracy >= 80,
+                  weakSkills: summary.accuracy < 80 ? ['reading'] : [],
+                  failedItemIds: [],
+                };
+                await db.assessments.add(assessmentResult);
+                await loadAssessmentData();
+                showStatusNotification(
+                  summary.accuracy >= 80
+                    ? `読解スコア（${summary.cpm} CPM）が正常に記録され、レーダーチャートが更新されました！`
+                    : `読解スコア（${summary.cpm} CPM）が記録されました。弱点補強ドリルで読解力を鍛えましょう。`,
+                  4000
+                );
+              }}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* TAB CONTENT: Choukai Listening Studio */}
       {activeTab === 'choukai' && (
         <div className="space-y-4">
-          <ChoukaiWorkbench
-            isViewActive={isViewActive && activeTab === 'choukai'}
-            onExit={() => setActiveTab('tests')}
-            onComplete={async (result) => {
-              const assessmentResult: AssessmentResult = {
-                id: `asmt_choukai_${Date.now()}`,
-                type: 'weekly',
-                level: profile.level,
-                takenAt: new Date().toISOString(),
-                score: result.score,
-                accuracy: result.accuracy,
-                totalQuestions: result.total,
-                correctQuestions: result.correct,
-                durationSeconds: 90,
-                bySkill: {
-                  vocab: { correct: 0, total: 0, accuracy: 0 },
-                  kanji: { correct: 0, total: 0, accuracy: 0 },
-                  grammar: { correct: 0, total: 0, accuracy: 0 },
-                  reading: { correct: 0, total: 0, accuracy: 0 },
-                  listening: {
-                    correct: result.correct,
-                    total: result.total,
-                    accuracy: result.accuracy,
+          <Suspense fallback={<TestsTabFallback />}>
+            <ChoukaiWorkbench
+              isViewActive={isViewActive && activeTab === 'choukai'}
+              onExit={() => setActiveTab('tests')}
+              onComplete={async (result) => {
+                const assessmentResult: AssessmentResult = {
+                  id: `asmt_choukai_${Date.now()}`,
+                  type: 'weekly',
+                  level: profile.level,
+                  takenAt: new Date().toISOString(),
+                  score: result.score,
+                  accuracy: result.accuracy,
+                  totalQuestions: result.total,
+                  correctQuestions: result.correct,
+                  durationSeconds: 90,
+                  bySkill: {
+                    vocab: { correct: 0, total: 0, accuracy: 0 },
+                    kanji: { correct: 0, total: 0, accuracy: 0 },
+                    grammar: { correct: 0, total: 0, accuracy: 0 },
+                    reading: { correct: 0, total: 0, accuracy: 0 },
+                    listening: {
+                      correct: result.correct,
+                      total: result.total,
+                      accuracy: result.accuracy,
+                    },
                   },
-                },
-                passed: result.accuracy >= 0.8,
-                weakSkills: result.accuracy < 0.8 ? ['listening'] : [],
-                failedItemIds: result.accuracy < 0.8 ? [result.scenarioId] : [],
-              };
-              await db.assessments.add(assessmentResult);
-              await loadAssessmentData();
-              showStatusNotification(
-                result.accuracy >= 0.8
-                  ? '聴解スコアが正常に記録され、レーダーチャートが更新されました！'
-                  : '聴解スコアが記録されました。弱点補強ドリルで復習しましょう。',
-                4000
-              );
-            }}
-          />
+                  passed: result.accuracy >= 0.8,
+                  weakSkills: result.accuracy < 0.8 ? ['listening'] : [],
+                  failedItemIds: result.accuracy < 0.8 ? [result.scenarioId] : [],
+                };
+                await db.assessments.add(assessmentResult);
+                await loadAssessmentData();
+                showStatusNotification(
+                  result.accuracy >= 0.8
+                    ? '聴解スコアが正常に記録され、レーダーチャートが更新されました！'
+                    : '聴解スコアが記録されました。弱点補強ドリルで復習しましょう。',
+                  4000
+                );
+              }}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* TAB CONTENT: Star Scramble Lab (★ 文法・並べ替え) */}
       {activeTab === 'scramble' && (
         <div className="space-y-4">
-          <StarScrambleTrainer
-            isViewActive={isViewActive && activeTab === 'scramble'}
-            onExit={() => setActiveTab('tests')}
-            onComplete={async (summary) => {
-              const assessmentResult: AssessmentResult = {
-                id: `asmt_scramble_${Date.now()}`,
-                type: 'weekly',
-                level: profile.level,
-                takenAt: new Date().toISOString(),
-                score: summary.score,
-                accuracy: summary.accuracy / 100,
-                totalQuestions: summary.totalPuzzles,
-                correctQuestions: Math.round((summary.accuracy / 100) * summary.totalPuzzles),
-                durationSeconds: 150,
-                bySkill: {
-                  vocab: { correct: 0, total: 0, accuracy: 0 },
-                  kanji: { correct: 0, total: 0, accuracy: 0 },
-                  grammar: {
-                    correct: Math.round((summary.accuracy / 100) * summary.totalPuzzles),
-                    total: summary.totalPuzzles,
-                    accuracy: summary.accuracy / 100,
+          <Suspense fallback={<TestsTabFallback />}>
+            <StarScrambleTrainer
+              isViewActive={isViewActive && activeTab === 'scramble'}
+              onExit={() => setActiveTab('tests')}
+              onComplete={async (summary) => {
+                const assessmentResult: AssessmentResult = {
+                  id: `asmt_scramble_${Date.now()}`,
+                  type: 'weekly',
+                  level: profile.level,
+                  takenAt: new Date().toISOString(),
+                  score: summary.score,
+                  accuracy: summary.accuracy / 100,
+                  totalQuestions: summary.totalPuzzles,
+                  correctQuestions: Math.round((summary.accuracy / 100) * summary.totalPuzzles),
+                  durationSeconds: 150,
+                  bySkill: {
+                    vocab: { correct: 0, total: 0, accuracy: 0 },
+                    kanji: { correct: 0, total: 0, accuracy: 0 },
+                    grammar: {
+                      correct: Math.round((summary.accuracy / 100) * summary.totalPuzzles),
+                      total: summary.totalPuzzles,
+                      accuracy: summary.accuracy / 100,
+                    },
+                    reading: {
+                      correct: Math.round((summary.accuracy / 100) * summary.totalPuzzles),
+                      total: summary.totalPuzzles,
+                      accuracy: summary.accuracy / 100,
+                    },
+                    listening: { correct: 0, total: 0, accuracy: 0 },
                   },
-                  reading: {
-                    correct: Math.round((summary.accuracy / 100) * summary.totalPuzzles),
-                    total: summary.totalPuzzles,
-                    accuracy: summary.accuracy / 100,
-                  },
-                  listening: { correct: 0, total: 0, accuracy: 0 },
-                },
-                passed: summary.score >= 75,
-                weakSkills: summary.score < 75 ? ['grammar'] : [],
-                failedItemIds: [],
-              };
-              await db.assessments.add(assessmentResult);
-              await loadAssessmentData();
-              showStatusNotification(
-                summary.score >= 75
-                  ? '★ 文法・並べ替えスコアが正常に記録され、レーダー分析が更新されました！'
-                  : '★ 文法・並べ替えスコアが記録されました。接続ルールを確認して再挑戦しましょう。',
-                4000
-              );
-            }}
-          />
+                  passed: summary.score >= 75,
+                  weakSkills: summary.score < 75 ? ['grammar'] : [],
+                  failedItemIds: [],
+                };
+                await db.assessments.add(assessmentResult);
+                await loadAssessmentData();
+                showStatusNotification(
+                  summary.score >= 75
+                    ? '★ 文法・並べ替えスコアが正常に記録され、レーダー分析が更新されました！'
+                    : '★ 文法・並べ替えスコアが記録されました。接続ルールを確認して再挑戦しましょう。',
+                  4000
+                );
+              }}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* TAB CONTENT: Pitch Accent Auditory Contrast Trainer (アクセント対比訓練) */}
       {activeTab === 'pitch' && (
         <div className="space-y-4">
-          <PitchContrastTrainer
-            isViewActive={isViewActive && activeTab === 'pitch'}
-            onClose={() => setActiveTab('tests')}
-          />
+          <Suspense fallback={<TestsTabFallback />}>
+            <PitchContrastTrainer
+              isViewActive={isViewActive && activeTab === 'pitch'}
+              onClose={() => setActiveTab('tests')}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* TAB CONTENT: Verb Conjugation & Keigo Drills */}
       {activeTab === 'conjugation' && (
         <div className="space-y-4">
-          <ConjugationKeigoLab
-            isViewActive={isViewActive && activeTab === 'conjugation'}
-            onExit={() => setActiveTab('tests')}
-          />
+          <Suspense fallback={<TestsTabFallback />}>
+            <ConjugationKeigoLab
+              isViewActive={isViewActive && activeTab === 'conjugation'}
+              onExit={() => setActiveTab('tests')}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* TAB CONTENT: Grammar Cram Lab (သဒ္ဒါ အထူးလေ့ကျင့်ရေး) */}
       {activeTab === 'cram' && (
         <div className="space-y-4">
-          <GrammarCramLab
-            profile={profile}
-            isViewActive={isViewActive && activeTab === 'cram'}
-            onExit={() => setActiveTab('tests')}
-          />
+          <Suspense fallback={<TestsTabFallback />}>
+            <GrammarCramLab
+              profile={profile}
+              isViewActive={isViewActive && activeTab === 'cram'}
+              onExit={() => setActiveTab('tests')}
+            />
+          </Suspense>
         </div>
       )}
 
       {/* TAB CONTENT: Radar Analytics */}
       {activeTab === 'analytics' && (
-        <TestAnalyticsScreen
-          profile={profile}
-          onNavigateToTests={() => setActiveTab('tests')}
-          onLaunchDrill={startWeakPointDrill}
-        />
+        <Suspense fallback={<TestsTabFallback />}>
+          <TestAnalyticsScreen
+            profile={profile}
+            onNavigateToTests={() => setActiveTab('tests')}
+            onLaunchDrill={startWeakPointDrill}
+          />
+        </Suspense>
       )}
 
       {/* TAB CONTENT: Leech Quarantine */}
       {activeTab === 'quarantine' && (
         <div className="space-y-6">
           {/* Bunpro-Inspired 4-Stage Leech Ghost Quarantine */}
-          <GhostQuarantineHub />
+          <Suspense fallback={<TestsTabFallback />}>
+            <GhostQuarantineHub />
+          </Suspense>
 
           <PaperCard padding="lg" className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

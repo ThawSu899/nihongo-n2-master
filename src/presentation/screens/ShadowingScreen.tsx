@@ -32,6 +32,9 @@ export const ShadowingScreen: React.FC<ShadowingScreenProps> = ({
     activeTurnIndex,
     shadowingTurnDelay,
     setShadowingTurnDelay,
+    playShadowingRamp,
+    isRamping,
+    rampPhase,
   } = useAudioPlayer();
 
   if (!pack) {
@@ -89,6 +92,9 @@ export const ShadowingScreen: React.FC<ShadowingScreenProps> = ({
         stopShadowingLoop={stopShadowingLoop}
         playbackRate={playbackRate}
         setPlaybackRate={setPlaybackRate}
+        playShadowingRamp={playShadowingRamp}
+        isRamping={isRamping}
+        rampPhase={rampPhase}
         onProceed={onBack}
       />
     </PageContainer>

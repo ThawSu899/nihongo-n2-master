@@ -183,7 +183,8 @@ describe('Phase 2 AppSessionContext & Full-Screen AI Tutor Panel', () => {
     expect(testsHtml).toContain(
       'class="absolute inset-0 bg-indigo-600 rounded-xl shadow-xs"></div><span class="relative z-10 flex items-center space-x-1.5 font-myanmar leading-relaxed"><svg'
     );
-    expect(testsHtml).toContain('Aggregating test metrics, radar scores &amp; leech logs...');
+    expect(testsHtml).toContain('Radar Analytics');
+    expect(testsHtml).toContain('tests-tab-fallback');
   });
 
   it('renders AI Tutor as a full-screen 100vh panel with single-row mode tabs, single-row chips, middle scroll, fixed footer, and collapsible key panel', () => {

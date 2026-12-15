@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   RotateCcw,
@@ -54,11 +54,32 @@ const ITEM_TYPE_STYLES: Record<string, { label: string; tone: StatusTone }> = {
   kana: { label: 'ခါနာ (Kana)', tone: 'amber' },
 };
 
+export function resolveSrsSwipeAction(
+  dx: number,
+  dy: number,
+  isFlipped: boolean
+): 'flip' | 'good' | 'again' | 'easy' | null {
+  if (!isFlipped) {
+    if (Math.abs(dx) < 25 && Math.abs(dy) < 25) return 'flip';
+    if (Math.abs(dx) >= 60) return 'flip';
+    return null;
+  }
+
+  if (Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy)) {
+    return dx > 0 ? 'good' : 'again';
+  }
+  if (dy <= -65 && Math.abs(dy) > Math.abs(dx)) {
+    return 'easy';
+  }
+  return null;
+}
+
 export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   onBack,
   onReviewsCompleted,
   initialLeechDrill = false,
 }) => {
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [cards, setCards] = useState<SRSCard[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -734,12 +755,33 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               transition={{ duration: 0.2, ease: 'easeOut' }}
             >
               <PaperCard
+                data-testid="srs-swipe-card"
                 variant={isFlipped ? 'elevated' : 'default'}
                 radius="3xl"
                 padding="lg"
                 accent={currentCard.isLeech ? 'rose' : isFlipped ? 'indigo' : 'none'}
                 onClick={() => !isFlipped && setIsFlipped(true)}
-                className={`min-h-[340px] flex flex-col justify-between text-center cursor-pointer transition-colors select-none ${
+                onTouchStart={(e) => {
+                  const touch = e.changedTouches?.[0];
+                  if (touch) {
+                    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+                  }
+                }}
+                onTouchEnd={(e) => {
+                  const start = touchStartRef.current;
+                  const touch = e.changedTouches?.[0];
+                  touchStartRef.current = null;
+                  if (!start || !touch) return;
+                  const dx = touch.clientX - start.x;
+                  const dy = touch.clientY - start.y;
+                  const action = resolveSrsSwipeAction(dx, dy, isFlipped);
+                  if (action === 'flip') {
+                    setIsFlipped(true);
+                  } else if (action === 'good' || action === 'again' || action === 'easy') {
+                    handleRate(action);
+                  }
+                }}
+                className={`min-h-[340px] flex flex-col justify-between text-center cursor-pointer transition-colors select-none touch-pan-y ${
                   isFlipped
                     ? 'border-primary ring-2 ring-primary/15'
                     : 'hover:border-[var(--border-strong)]'
@@ -870,7 +912,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                           <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border text-[10px] text-foreground font-mono">
                             {getDisplayBadge('FLIP_CARD')}
                           </kbd>{' '}
-                          ကို နှိပ်ပါ
+                          ကို နှိပ်ပါ · Mobile Swipe: ← Again / → Good / ↑ Easy
                         </span>
                       </motion.div>
                     )}

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BarChart2, Download, Upload, Database, CheckCircle } from 'lucide-react';
 import { db } from '../../data/db/dexie-db';
 import { BackupManager } from '../../data/backup/backup-manager';
+import { recordLocalJsonBackup } from '../../services/backup-nudge';
 import { calculateTrueRetention } from '../../domain/srs/srs-scheduler';
 import { SystemClock } from '../../domain/common/clock';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
@@ -81,6 +82,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      recordLocalJsonBackup();
       setBackupStatus('JSON snapshot downloaded successfully.');
     } catch (err: any) {
       setBackupStatus(`Export failed: ${err.message}`);

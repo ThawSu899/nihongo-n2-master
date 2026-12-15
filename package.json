@@ -9,6 +9,7 @@
     "start": "tsx server.ts",
     "preview": "vite preview",
     "test": "vitest run --maxWorkers=4",
+    "test:e2e": "node tests/e2e/playwright-smoke.mjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit && oxlint src"
   },
@@ -36,6 +37,7 @@
     "@types/wanakana": "^5.3.0",
     "fake-indexeddb": "^6.2.5",
     "oxlint": "^1.97.0",
+    "playwright-core": "^1.66.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",

@@ -11,6 +11,7 @@ import {
   Check,
   Layers,
   ListOrdered,
+  Volume2,
 } from 'lucide-react';
 import {
   JLPTLevel,
@@ -37,6 +38,107 @@ import {
   loadExamCheckpoint,
   clearExamCheckpoint,
 } from '../../services/session-recovery';
+import {
+  shouldShowBackupNudge,
+  markBackupNudgeShown,
+} from '../../services/backup-nudge';
+
+export interface MockExamQuestionWithAudio extends ExamQuestion {
+  audioScript?: string;
+}
+
+export function buildMockListeningQuestions(level: JLPTLevel): MockExamQuestionWithAudio[] {
+  const bank: Record<JLPTLevel, Array<{
+    prompt: string;
+    promptMy: string;
+    audioScript: string;
+    choices: string[];
+    correctAnswer: string;
+  }>> = {
+    N5: [
+      {
+        prompt: '男の人と女の人が話しています。二人は何時に会いますか。',
+        promptMy: 'နားထောင်ပြီး မှန်ကန်သော အချိန်ကို ရွေးပါ။',
+        audioScript: '男：明日、何時に駅で会いましょうか。女：十時はどうですか。男：すみません、十時はちょっと…。十一時はいいですか。女：はい、十一時にしましょう。',
+        choices: ['10時', '11時', '12時', '9時'],
+        correctAnswer: '11時',
+      },
+      {
+        prompt: '女の人はこれから何をしますか。',
+        promptMy: 'နားထောင်ပြီး မိန်းကလေး ဘာလုပ်မည်ကို ရွေးပါ။',
+        audioScript: '男：ちょっと買い物に行ってきます。コーヒーはありますか。女：あ、もうありませんよ。私は今から部屋を掃除します。',
+        choices: ['買い物に行く', 'コーヒーを飲む', '部屋を掃除する', '料理を作る'],
+        correctAnswer: '部屋を掃除する',
+      },
+    ],
+    N4: [
+      {
+        prompt: '女の人はどうして遅れましたか。',
+        promptMy: 'မိန်းကလေး နောက်ကျရသည့် အကြောင်းရင်းကို ရွေးပါ။',
+        audioScript: '男：遅かったですね。寝坊しましたか。女：いいえ、七時に起きたんですが、電車が事故で止まってしまって、バスに乗り換えたんです。',
+        choices: ['寝坊したから', '電車が止まったから', 'バスが来なかったから', '道に迷ったから'],
+        correctAnswer: '電車が止まったから',
+      },
+      {
+        prompt: '男の人は週末に何をしますか。',
+        promptMy: 'အမျိုးသား စနေ/တနင်္ဂနွေတွင် ဘာလုပ်မည်နည်း။',
+        audioScript: '女：今度の土曜日、映画を見に行きませんか。男：土曜日は友達の引っ越しを手伝わなければならないんです。日曜日なら大丈夫ですよ。',
+        choices: ['映画を見る', '友達の引っ越しを手伝う', '家で休む', 'アルバイトをする'],
+        correctAnswer: '友達の引っ越しを手伝う',
+      },
+    ],
+    N3: [
+      {
+        prompt: '会議の資料は誰がコピーしますか。',
+        promptMy: 'အစည်းအဝေး စာရွက်စာတမ်းများကို မည်သူ မိတ္တူကူးမည်နည်း။',
+        audioScript: '女：課長、明日の会議の資料、私がコピーしておきましょうか。男：ありがとう。でも内容はまだ変更があるかもしれないから、午後私がチェックしてから、田中さんに頼むよ。',
+        choices: ['女の社員', '課長', '田中さん', '社長'],
+        correctAnswer: '田中さん',
+      },
+      {
+        prompt: '二人は新しいレストランについてどう思っていますか。',
+        promptMy: 'စားသောက်ဆိုင်အသစ်နှင့် ပတ်သက်၍ သဘောထားကို ရွေးပါ။',
+        audioScript: '男：駅前にできたレストラン、昨日行ってみたよ。女：どうだった？男：味は悪くなかったんだけど、値段のわりに量が少なかったな。女：そうなんだ、じゃあ別の店にしようか。',
+        choices: ['安くて量が多い', '味はおいしいが量が少ない', 'まずくて高い', 'サービスがとても悪い'],
+        correctAnswer: '味はおいしいが量が少ない',
+      },
+    ],
+    N2: [
+      {
+        prompt: '会社は新しい制度をいつから導入しますか。',
+        promptMy: 'ကုမ္ပဏီက စနစ်သစ်ကို မည်သည့်အချိန်တွင် စတင်မည်နည်း။',
+        audioScript: '男：フレックスタイム制の導入ですが、当初は四月からを予定していました。女：準備が間に合いますか。男：社内システムの調整に時間がかかるため、七月開始に延期することになりました。',
+        choices: ['四月から', '五月から', '七月から', '来年から'],
+        correctAnswer: '七月から',
+      },
+      {
+        prompt: '部長が最も重視している点は何ですか。',
+        promptMy: 'ဌာနမှူး အဓိက အလေးထားသော အချက်မှာ အဘယ်နည်း။',
+        audioScript: '男：今回の企画書、コスト削減も大事ですが、それ以上に顧客からの信頼を損なわない安全性を最優先に考えてください。スピードは二の次で構いません。',
+        choices: ['コスト削減', '作業スピード', '顧客からの信頼と安全性', '広告のデザイン'],
+        correctAnswer: '顧客からの信頼と安全性',
+      },
+    ],
+  };
+
+  return bank[level].map((item, idx) => ({
+    id: `mock_listen_${level}_${idx + 1}`,
+    originalId: `listen_${level}_${idx + 1}`,
+    level,
+    section: 'reading',
+    sectionTitleJa: '聴解 (Listening)',
+    sectionTitleMy: 'နားထောင်စွမ်းရည်',
+    prompt: item.prompt,
+    promptMy: item.promptMy,
+    audioScript: item.audioScript,
+    choices: item.choices,
+    correctAnswer: item.correctAnswer,
+    explanation: item.audioScript,
+    explanationMy: `အသံဖိုင်စာသား: ${item.audioScript}`,
+    itemType: 'vocabulary',
+    wordOrPattern: item.correctAnswer,
+  }));
+}
 
 interface MockExamScreenProps {
   initialLevel?: JLPTLevel;
@@ -58,7 +160,9 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   // Active Exam Data
-  const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+  const [questions, setQuestions] = useState<MockExamQuestionWithAudio[]>([]);
+  const [includeListening, setIncludeListening] = useState<boolean>(true);
+  const [listeningPlayCount, setListeningPlayCount] = useState<Record<string, number>>({});
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, UserExamAnswer>>({});
 
@@ -157,8 +261,12 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const handleStartExam = async () => {
     setIsLoading(true);
     try {
-      const generated = await generateMockExam(selectedLevel);
+      const baseQuestions: MockExamQuestionWithAudio[] = await generateMockExam(selectedLevel);
+      const generated: MockExamQuestionWithAudio[] = includeListening
+        ? [...baseQuestions, ...buildMockListeningQuestions(selectedLevel)]
+        : baseQuestions;
       setQuestions(generated);
+      setListeningPlayCount({});
       setCurrentIndex(0);
 
       // Initialize answers map
@@ -214,8 +322,16 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       setExamState('result');
       setShowSubmitConfirm(false);
       loadHistory(selectedLevel);
+      if (shouldShowBackupNudge()) {
+        markBackupNudgeShown();
+        feedback?.showToast(
+          'Reminder: Consider saving a Google Drive or JSON backup in Settings so exam results stay safe.',
+          'info',
+          6000
+        );
+      }
     },
-    [questions, selectedLevel, loadHistory]
+    [questions, selectedLevel, loadHistory, feedback]
   );
 
   // Resilient Wall-Clock Countdown Engine (never pauses when view is backgrounded)
@@ -312,6 +428,31 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         ...prev[questionId],
         isFlagged: !prev[questionId]?.isFlagged,
       },
+    }));
+  };
+
+  // Stop TTS listening playback when switching questions or unmounting
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [currentIndex, examState]);
+
+  const handlePlayListeningPrompt = (questionId: string, script: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      feedback?.showToast('Web Speech TTS unavailable in this browser.', 'warning');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(script);
+    u.lang = 'ja-JP';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+    setListeningPlayCount((prev) => ({
+      ...prev,
+      [questionId]: (prev[questionId] || 0) + 1,
     }));
   };
 
@@ -489,6 +630,33 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
+              </Button>
+            </div>
+
+            {/* Optional Timed Listening Section Add-On Toggle */}
+            <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[var(--surface-subtle)] border border-border">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] flex items-center justify-center text-[var(--tone-indigo-fg)] shrink-0">
+                  <Volume2 className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-bold text-foreground block">
+                    Include Timed Listening Section (聴解 +2 Questions)
+                  </span>
+                  <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 block">
+                    ဂျပန်စာ နားထောင်စွမ်းရည် (Audio TTS) မေးခွန်းများကို Mock Exam ထဲ ထည့်သွင်းဖြေဆိုမည်။
+                  </span>
+                </div>
+              </div>
+              <Button
+                data-testid="mock-exam-listening-toggle"
+                type="button"
+                variant={includeListening ? 'tint-indigo' : 'secondary'}
+                size="xs"
+                onClick={() => setIncludeListening((prev) => !prev)}
+                className="shrink-0 font-mono"
+              >
+                {includeListening ? 'Listening: ON' : 'Listening: OFF'}
               </Button>
             </div>
 
@@ -674,6 +842,39 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
           {/* Question Card */}
           <PaperCard variant="default" padding="lg" radius="3xl" className="space-y-6">
+            {/* Optional Audio Prompt Player for Mock Listening Questions */}
+            {(currentQ as MockExamQuestionWithAudio).audioScript && (
+              <div
+                data-testid="mock-exam-listening-card"
+                className="p-4 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="space-y-0.5">
+                  <span className="text-xs font-bold text-[var(--tone-indigo-fg)] flex items-center gap-1.5">
+                    <Volume2 className="w-4 h-4" />
+                    <span>聴解音声 (Listening Audio Prompt)</span>
+                  </span>
+                  <span className="text-[11px] text-muted-foreground font-mono block">
+                    Played {listeningPlayCount[currentQ.id] || 0} time(s)
+                  </span>
+                </div>
+                <Button
+                  data-testid="mock-exam-audio-btn"
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  onClick={() =>
+                    handlePlayListeningPrompt(
+                      currentQ.id,
+                      (currentQ as MockExamQuestionWithAudio).audioScript!
+                    )
+                  }
+                  leftIcon={<Volume2 className="w-4 h-4" />}
+                >
+                  Play Listening Audio
+                </Button>
+              </div>
+            )}
+
             {/* Prompt */}
             <div className="space-y-2">
               <div className="text-lg sm:text-2xl font-bold text-foreground font-japanese tracking-wide leading-relaxed whitespace-pre-wrap">

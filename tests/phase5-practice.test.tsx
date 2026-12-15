@@ -145,7 +145,7 @@ describe('Phase 5 Practice: Handwriting, SRS Cram/Reverse, Heatmap & Conjugation
         )
       );
       expect(testsHtml).toContain('Conjugation &amp; Keigo');
-      expect(testsHtml).toContain('data-testid="conjugation-keigo-lab"');
+      expect(testsHtml).toContain('data-testid="tests-tab-fallback"');
     });
   });
 });

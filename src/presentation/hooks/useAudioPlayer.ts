@@ -192,6 +192,12 @@ export function useAudioPlayer() {
   const isShadowing3xRef = useRef<boolean>(false);
   const shadowing3xTimeoutRef = useRef<any>(null);
 
+  // Progressive Speed Ramp state (0.8x slow -> 1.0x natural -> silent shadow pause)
+  const [isRamping, setIsRamping] = useState<boolean>(false);
+  const [rampPhase, setRampPhase] = useState<'slow' | 'normal' | 'pause' | null>(null);
+  const isRampingRef = useRef<boolean>(false);
+  const rampTimeoutRef = useRef<any>(null);
+
   const audioElemRef = useRef<HTMLAudioElement | null>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const isPlayingRef = useRef(false);
@@ -270,7 +276,8 @@ export function useAudioPlayer() {
       text: string,
       speaker?: string,
       phoneticReading?: string,
-      onComplete?: () => void
+      onComplete?: () => void,
+      rateOverride?: number
     ) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
         setIsPlaying(false);
@@ -298,7 +305,8 @@ export function useAudioPlayer() {
 
         const acoustics = resolveSpeakerAcoustics(speaker);
         utterance.pitch = acoustics.pitch;
-        utterance.rate = Math.max(0.5, Math.min(2.0, playbackRate * acoustics.rateMultiplier));
+        const baseRate = rateOverride !== undefined ? rateOverride : playbackRate;
+        utterance.rate = Math.max(0.5, Math.min(2.0, baseRate * acoustics.rateMultiplier));
 
         const matchedVoice = selectBestVoice(acoustics.genderPreference);
         if (matchedVoice) {
@@ -550,6 +558,13 @@ export function useAudioPlayer() {
       clearTimeout(shadowing3xTimeoutRef.current);
       shadowing3xTimeoutRef.current = null;
     }
+    isRampingRef.current = false;
+    setIsRamping(false);
+    setRampPhase(null);
+    if (rampTimeoutRef.current) {
+      clearTimeout(rampTimeoutRef.current);
+      rampTimeoutRef.current = null;
+    }
     stopShadowingLoop();
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -620,6 +635,47 @@ export function useAudioPlayer() {
       runTurn(1);
     },
     [play, stop]
+  );
+
+  /**
+   * Progressive shadowing ramp: 0.8x slow clarity -> 1.0x natural -> 1.6s silent shadow pause.
+   */
+  const playShadowingRamp = useCallback(
+    (
+      text: string,
+      _audioRef?: AudioRef,
+      speaker?: string,
+      phoneticReading?: string,
+      onComplete?: () => void
+    ) => {
+      if (typeof window === 'undefined') return;
+      const spokenText = cleanJapanesePrompt(text);
+      if (!spokenText && !phoneticReading) return;
+
+      stop();
+      isRampingRef.current = true;
+      setIsRamping(true);
+      setRampPhase('slow');
+
+      speakTts(spokenText, speaker, phoneticReading, () => {
+        if (!isRampingRef.current) return;
+        rampTimeoutRef.current = setTimeout(() => {
+          if (!isRampingRef.current) return;
+          setRampPhase('normal');
+          speakTts(spokenText, speaker, phoneticReading, () => {
+            if (!isRampingRef.current) return;
+            setRampPhase('pause');
+            rampTimeoutRef.current = setTimeout(() => {
+              isRampingRef.current = false;
+              setIsRamping(false);
+              setRampPhase(null);
+              onComplete?.();
+            }, 1600);
+          }, 1.0);
+        }, 500);
+      }, 0.8);
+    },
+    [speakTts, stop]
   );
 
   const startShadowingLoop = useCallback(
@@ -729,6 +785,9 @@ export function useAudioPlayer() {
     play3xShadowingLoop,
     isShadowing3x,
     shadowing3xIteration,
+    playShadowingRamp,
+    isRamping,
+    rampPhase,
     stop,
     isPlaying,
     currentPlayingText,
