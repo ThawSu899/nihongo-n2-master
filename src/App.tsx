@@ -11,6 +11,9 @@ import { ensureInitialProfile, db } from './data/db/dexie-db';
 import { ContentLoader } from './data/content/content-loader';
 import { buildDailyPlan } from './domain/scheduler/daily-scheduler';
 import { getCardsDueToday, calculateTrueRetention } from './domain/srs/srs-scheduler';
+import { getHiddenSrsCardIds } from './services/srs-preferences';
+import { OfflineStatusPill } from './presentation/components/OfflineStatusPill';
+import { PlacementDiagnosticModal } from './presentation/components/PlacementDiagnosticModal';
 import { syncUserStudyStreak } from './domain/analytics/streak-calculator';
 import { get14DayRollingAccuracy, Rolling14DayMetrics } from './domain/analytics/rolling-accuracy';
 import { SystemClock } from './domain/common/clock';
@@ -187,7 +190,9 @@ function AppShell() {
 
   // Lazy selective keep-alive flags (mounted only after first visit / while session active)
   const [hasVisitedAITutor, setHasVisitedAITutor] = useState<boolean>(false);
+  const [hasVisitedSrs, setHasVisitedSrs] = useState<boolean>(false);
   const [hasActiveLessonSession, setHasActiveLessonSession] = useState<boolean>(false);
+  const [isPlacementOpen, setIsPlacementOpen] = useState<boolean>(false);
 
   const currentViewRef = useRef<string>('home');
   const scrollPositionsRef = useRef<Record<string, number>>({});
@@ -220,6 +225,9 @@ function AppShell() {
     persistActiveViewLocation(currentView);
     if (currentView === 'ai-tutor') {
       setHasVisitedAITutor(true);
+    }
+    if (currentView === 'srs') {
+      setHasVisitedSrs(true);
     }
     if (currentView === 'player') {
       setHasActiveLessonSession(true);
@@ -427,7 +435,12 @@ function AppShell() {
 
     const allCards = await db.srs_cards.toArray();
     setSrsCards(allCards);
-    const due = getCardsDueToday(allCards, clock, rolloverHour);
+    const hiddenSrs = getHiddenSrsCardIds(clock.now());
+    const due = getCardsDueToday(
+      allCards.filter((c) => !hiddenSrs.has(c.id)),
+      clock,
+      rolloverHour
+    );
     setDueSrsCount(due.length);
 
     // Calculate today's studied minutes
@@ -480,7 +493,14 @@ function AppShell() {
 
       const allCards = await db.srs_cards.toArray();
       setSrsCards(allCards);
-      setDueSrsCount(getCardsDueToday(allCards, clock, rolloverHour).length);
+      const hiddenSrs = getHiddenSrsCardIds(clock.now());
+      setDueSrsCount(
+        getCardsDueToday(
+          allCards.filter((c) => !hiddenSrs.has(c.id)),
+          clock,
+          rolloverHour
+        ).length
+      );
 
       const todayIso = clock.nowIso().substring(0, 10);
       const sessions = await db.study_sessions.toArray();
@@ -516,7 +536,7 @@ function AppShell() {
       {
         level: profile?.level || 'N5',
         currentLessonId: profile?.currentLessonId || 'n5.l01',
-        targetDailyMinutes: profile?.dailyTargetMinutes || 360,
+        targetDailyMinutes: profile?.dailyTargetMinutes || 90,
         srsDueCount: dueSrsCount,
         srsAvgSecondsPerReview: 15,
         srsDailyCap: profile?.dailyReviewCap || 200,
@@ -694,6 +714,7 @@ function AppShell() {
   const isAITutorView = currentView === 'ai-tutor';
   const isKeepAliveView =
     currentView === 'ai-tutor' ||
+    currentView === 'srs' ||
     currentView === 'player' ||
     currentView === 'mock-exam' ||
     currentView === 'tests';
@@ -705,6 +726,7 @@ function AppShell() {
   const hideBottomDock = isActiveViewTestFocused || currentView === 'player' || isSrsFocusedView;
 
   const shouldMountAITutor = currentView === 'ai-tutor' || hasVisitedAITutor;
+  const shouldMountSrs = currentView === 'srs' || hasVisitedSrs;
   const shouldMountPlayer = currentView === 'player' || hasActiveLessonSession;
   const shouldMountMockExam = currentView === 'mock-exam' || isMockExamRunning;
   const shouldMountTests =
@@ -732,7 +754,7 @@ function AppShell() {
         isTestActive={hideBottomDock}
         focusMode={isAITutorView}
         todayMinutes={todayStudiedMinutes}
-        goalMinutes={profile.dailyTargetMinutes || 360}
+        goalMinutes={profile.dailyTargetMinutes || 90}
         profile={profile}
         onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
         onOpenSearch={() => setIsCommandPaletteOpen(true)}
@@ -946,6 +968,27 @@ function AppShell() {
               </motion.div>
             )}
 
+            {shouldMountSrs && (
+              <motion.div
+                data-testid="keepalive-srs"
+                data-view-active={currentView === 'srs'}
+                hidden={currentView !== 'srs'}
+                inert={currentView !== 'srs' ? true : undefined}
+                aria-hidden={currentView !== 'srs'}
+                {...getKeepAliveTransitionProps(currentView === 'srs')}
+                className={currentView === 'srs' ? 'w-full' : 'hidden'}
+              >
+                <SRSReviewScreen
+                  profile={profile}
+                  onBack={handleBackToHome}
+                  onReviewsCompleted={refreshAppData}
+                  isFocusMode={isSrsFocusMode}
+                  onToggleFocusMode={() => setIsSrsFocusMode((prev) => !prev)}
+                  isViewActive={currentView === 'srs'}
+                />
+              </motion.div>
+            )}
+
             {/* Regular non-keep-alive views */}
             {!isKeepAliveView && (
               <AnimatePresence mode="wait">
@@ -993,6 +1036,7 @@ function AppShell() {
                       focusedLesson={focusedLesson}
                       streakDays={studyStreak}
                       trueRetention={trueRetentionRate}
+                      onOpenPlacement={() => setIsPlacementOpen(true)}
                     />
                   )}
 
@@ -1007,16 +1051,6 @@ function AppShell() {
 
                   {currentView === 'kana' && (
                     <KanaTrainerScreen onBack={handleBackToHome} />
-                  )}
-
-                  {currentView === 'srs' && (
-                    <SRSReviewScreen
-                      profile={profile}
-                      onBack={handleBackToHome}
-                      onReviewsCompleted={refreshAppData}
-                      isFocusMode={isSrsFocusMode}
-                      onToggleFocusMode={() => setIsSrsFocusMode((prev) => !prev)}
-                    />
                   )}
 
                   {currentView === 'progress' && (
@@ -1097,6 +1131,7 @@ function AppShell() {
               setIsReferenceModalOpen(true);
             }}
             onNavigate={navigateToView}
+            onSelectLesson={handleSelectLesson}
             onOpenNotesHub={() => setIsNotesHubOpen(true)}
             onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
             onOpenGrammarContrast={() => setIsGrammarContrastOpen(true)}
@@ -1163,6 +1198,28 @@ function AppShell() {
           />
         </Suspense>
       )}
+
+      <PlacementDiagnosticModal
+        isOpen={isPlacementOpen}
+        onClose={() => setIsPlacementOpen(false)}
+        onApplyRecommendation={async (level, lessonId) => {
+          if (profile) {
+            const updated: UserProfile = {
+              ...profile,
+              level,
+              currentLessonId: lessonId,
+            };
+            setProfile(updated);
+            await db.profile.put({ ...updated, id: 'current_user' });
+            await refreshAppData();
+          }
+          await handleStartStudy(lessonId);
+        }}
+      />
+
+      <OfflineStatusPill
+        visibleInDistractionFreeMode={isAITutorView || isSrsFocusedView || currentView === 'player'}
+      />
 
       {/* Floating PWA Install Prompt Banner (hidden in full-screen AI Tutor / active test) */}
       <PWAInstallBanner isHidden={isAITutorView || hideBottomDock} />

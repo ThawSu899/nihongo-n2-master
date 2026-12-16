@@ -292,7 +292,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                       isPlaying &&
                       (currentPlayingText === currentQuizQ.vocab.ja ||
                         currentPlayingText === currentQuizQ.vocab.kana)
-                        ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
+                        ? 'bg-primary text-primary-foreground shadow-sm animate-pulse'
                         : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border border-border'
                     }`}
                   >
@@ -515,7 +515,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                       leftIcon={<Eye className="w-4 h-4" />}
                     >
                       <span>Show Answer (အဖြေကြည့်မည်)</span>
-                      <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700/70 border border-indigo-400/60 font-mono text-white ml-1">
+                      <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground ml-1">
                         Space
                       </kbd>
                     </Button>
@@ -585,7 +585,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                         (currentPlayingText === currentDrillWord.ja ||
                           currentPlayingText === currentQuizQ?.vocab.kana ||
                           currentPlayingText === currentDrillWord.kana)
-                          ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
+                          ? 'bg-primary text-primary-foreground shadow-sm animate-pulse'
                           : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border border-border'
                       }`}
                     >
@@ -676,7 +676,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
             rightIcon={<ChevronRight className="w-4 h-4" />}
           >
             <span>Next (နောက်သို့)</span>
-            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-700/70 border border-indigo-400/60 font-mono text-white hidden sm:inline">
+            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground hidden sm:inline">
               →
             </kbd>
           </Button>
@@ -758,7 +758,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                   onClick={() => onTogglePlay(v)}
                   className={`p-2.5 rounded-xl transition cursor-pointer flex items-center justify-center shrink-0 ${
                     isItemPlaying
-                      ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
+                      ? 'bg-primary text-primary-foreground shadow-sm animate-pulse'
                       : 'bg-[var(--surface-subtle)] hover:bg-muted text-muted-foreground hover:text-foreground border border-border'
                   }`}
                   title="Listen to Japanese pronunciation"

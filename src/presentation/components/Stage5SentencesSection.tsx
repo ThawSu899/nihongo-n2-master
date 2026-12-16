@@ -5,6 +5,7 @@ import { ActiveRecallMaskState } from './ActiveRecallMaskingBar';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { InteractiveKanjiText } from './InteractiveKanjiText';
 
 type LessonSentence = LessonPack['sentences'][number];
 
@@ -30,6 +31,7 @@ export interface Stage5SentencesSectionProps {
   onStopAudio: () => void;
   onAdvanceStage: () => void;
   sentenceRowRefs: React.MutableRefObject<Array<HTMLDivElement | null>>;
+  onInspectKanji?: (char: string, contextText: string) => void;
 }
 
 /**
@@ -58,6 +60,7 @@ export const Stage5SentencesSection: React.FC<Stage5SentencesSectionProps> = ({
   onStopAudio,
   onAdvanceStage,
   sentenceRowRefs,
+  onInspectKanji,
 }) => {
   return (
     <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6">
@@ -178,7 +181,16 @@ export const Stage5SentencesSection: React.FC<Stage5SentencesSectionProps> = ({
                     }`}
                     title={maskState.hideKanji && !revealedItems[s.id]?.kanji ? 'Tap to reveal sentence' : undefined}
                   >
-                    {s.ja}
+                    {onInspectKanji ? (
+                      <InteractiveKanjiText
+                        text={s.ja}
+                        sentenceContext={s.ja}
+                        onInspectKanji={onInspectKanji}
+                        kanjiClassName="hover:text-primary"
+                      />
+                    ) : (
+                      s.ja
+                    )}
                   </div>
                   <div
                     onClick={(e) => {

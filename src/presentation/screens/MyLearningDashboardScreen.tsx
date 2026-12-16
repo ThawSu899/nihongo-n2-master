@@ -246,7 +246,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-xs shrink-0">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
@@ -264,6 +264,9 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
 
         {/* Level Switcher & Consent */}
         <div className="flex flex-wrap items-center gap-2.5">
+          <StatusBadge tone="indigo" size="xs" className="font-mono">
+            Goal: {profile?.dailyTargetMinutes || 90}m · 🔥 {profile?.studyStreakDays ?? 0}d
+          </StatusBadge>
           <div className="flex items-center rounded-xl bg-[var(--surface-subtle)] border border-border p-0.5">
             {(['N5', 'N4', 'N3', 'N2'] as const).map((lvl) => (
               <button
@@ -272,7 +275,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                 onClick={() => setLevel(lvl)}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition cursor-pointer ${
                   level === lvl
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-primary text-primary-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >

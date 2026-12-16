@@ -34,6 +34,8 @@ import {
   LevelOfflineCacheStat,
   CacheableLevel,
 } from '../../services/offline-pack-cache';
+import { buildLevelCheatSheetMarkdown } from '../../services/cheat-sheet-export';
+import { extractKanjiForLevel } from '../../domain/curriculum/kanji-extractor';
 import { getJlptLevelStyle } from '../../services/level-styles';
 import { useAppSessionOptional } from '../context/AppSessionContext';
 
@@ -208,6 +210,7 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   >('all');
   const [levelCacheStat, setLevelCacheStat] = useState<LevelOfflineCacheStat | null>(null);
   const [isCachingLevel, setIsCachingLevel] = useState<boolean>(false);
+  const [isExportingCheatSheet, setIsExportingCheatSheet] = useState<boolean>(false);
 
   useEffect(() => {
     setUserNotes(getUserNotes());
@@ -237,6 +240,29 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
       setLevelCacheStat(stats.find((s) => s.level === lvl) || null);
     } finally {
       setIsCachingLevel(false);
+    }
+  };
+
+  const handleExportLevelCheatSheet = async () => {
+    const lvl = selectedLevel as CacheableLevel;
+    setIsExportingCheatSheet(true);
+    try {
+      const [packs, kanji] = await Promise.all([
+        ContentLoader.getPacksForLevel(lvl),
+        extractKanjiForLevel(lvl),
+      ]);
+      const md = buildLevelCheatSheetMarkdown(lvl, packs, kanji);
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jlpt-${lvl.toLowerCase()}-cheat-sheet.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } finally {
+      setIsExportingCheatSheet(false);
     }
   };
 
@@ -432,6 +458,17 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
                 leftIcon={<Download className="w-3 h-3" />}
               >
                 {isCachingLevel ? 'Caching...' : `Cache ${selectedLevel} Offline`}
+              </Button>
+              <Button
+                type="button"
+                data-testid="curriculum-export-cheatsheet-btn"
+                variant="secondary"
+                size="xs"
+                disabled={isExportingCheatSheet}
+                onClick={handleExportLevelCheatSheet}
+                leftIcon={<Download className="w-3 h-3" />}
+              >
+                {isExportingCheatSheet ? 'Exporting...' : `Export ${selectedLevel} Sheet (.md)`}
               </Button>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

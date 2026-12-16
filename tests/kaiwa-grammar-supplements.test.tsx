@@ -176,7 +176,7 @@ describe('Vault-Synthesized Kaiwa & Grammar Supplement Suites', () => {
     expect(html).toContain('leading-[1.68]');
   });
 
-  it('renders GrammarCramLab setup screen with JLPT level scope tabs and 130 drills', () => {
+  it('renders GrammarCramLab setup screen with JLPT level scope tabs and 134 drills', () => {
     const html = renderToString(
       React.createElement(
         GlobalShortcutProvider,
@@ -192,7 +192,7 @@ describe('Vault-Synthesized Kaiwa & Grammar Supplement Suites', () => {
     expect(html).toContain('N4 Traps');
     expect(html).toContain('N3 Focus');
     expect(html).toContain('N2 Core');
-    expect(html).toContain('130 Drills');
+    expect(html).toContain('134 Drills');
     expect(html).toContain('leading-[1.68]');
   });
 });

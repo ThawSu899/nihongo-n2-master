@@ -180,6 +180,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const [includeListening, setIncludeListening] = useState<boolean>(true);
   const [listeningPlayCount, setListeningPlayCount] = useState<Record<string, number>>({});
   const [showTranscriptIds, setShowTranscriptIds] = useState<Record<string, boolean>>({});
+  const [strictOnePlayListening, setStrictOnePlayListening] = useState<boolean>(false);
   const [hasJapaneseVoice, setHasJapaneseVoice] = useState<boolean>(() => checkJapaneseVoiceAvailable());
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, UserExamAnswer>>({});
@@ -953,10 +954,20 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                       {showTranscriptIds[currentQ.id] ? 'Hide Script' : 'Transcript Fallback'}
                     </Button>
                     <Button
+                      data-testid="mock-exam-strict-audio-toggle"
+                      type="button"
+                      variant={strictOnePlayListening ? 'tint-amber' : 'secondary'}
+                      size="sm"
+                      onClick={() => setStrictOnePlayListening((p) => !p)}
+                    >
+                      {strictOnePlayListening ? '1x Limit: ON' : 'Unlimited'}
+                    </Button>
+                    <Button
                       data-testid="mock-exam-audio-btn"
                       type="button"
                       variant="primary"
                       size="sm"
+                      disabled={strictOnePlayListening && (listeningPlayCount[currentQ.id] || 0) >= 1}
                       onClick={() => {
                         setHasJapaneseVoice(checkJapaneseVoiceAvailable());
                         handlePlayListeningPrompt(

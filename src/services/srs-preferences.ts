@@ -1,4 +1,5 @@
 export const SRS_SUSPENDED_STORAGE_KEY = 'nihongo_srs_suspended_ids_v1';
+export const SRS_BURIED_STORAGE_KEY = 'nihongo_srs_buried_today_v1';
 
 /** Reads persisted suspended SRS card IDs safely. */
 export function getSuspendedSrsCardIds(): Set<string> {
@@ -14,6 +15,65 @@ export function getSuspendedSrsCardIds(): Set<string> {
   } catch {
     return new Set();
   }
+}
+
+function getTodayDateStamp(now = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+/** Reads SRS card IDs buried only for today (automatically expires on a new calendar date). */
+export function getBuriedTodayCardIds(now = new Date()): Set<string> {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return new Set();
+  }
+  try {
+    const raw = window.localStorage.getItem(SRS_BURIED_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return new Set();
+    if (parsed.date !== getTodayDateStamp(now) || !Array.isArray(parsed.ids)) {
+      return new Set();
+    }
+    return new Set(parsed.ids.filter((x: unknown): x is string => typeof x === 'string' && x.length > 0));
+  } catch {
+    return new Set();
+  }
+}
+
+export function burySrsCardForToday(cardId: string, now = new Date()): Set<string> {
+  const next = getBuriedTodayCardIds(now);
+  next.add(cardId);
+  if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+    try {
+      window.localStorage.setItem(
+        SRS_BURIED_STORAGE_KEY,
+        JSON.stringify({ date: getTodayDateStamp(now), ids: Array.from(next) })
+      );
+    } catch {
+      // Ignore quota errors
+    }
+  }
+  return next;
+}
+
+export function clearBuriedTodayCardIds(): Set<string> {
+  if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+    try {
+      window.localStorage.removeItem(SRS_BURIED_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return new Set();
+}
+
+/** Combines permanently suspended cards and today's buried cards for queue/badge parity. */
+export function getHiddenSrsCardIds(now = new Date()): Set<string> {
+  const combined = new Set<string>(getSuspendedSrsCardIds());
+  for (const id of getBuriedTodayCardIds(now)) {
+    combined.add(id);
+  }
+  return combined;
 }
 
 function writeSuspendedIds(ids: Set<string>): void {

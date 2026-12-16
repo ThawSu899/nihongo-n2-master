@@ -80,11 +80,10 @@ import {
 import { UserProfile } from '../../domain/models/types';
 import { db } from '../../data/db/dexie-db';
 import {
-  appendBulkMasteryToBackupJson,
-  extractAndRestoreBulkMasteryFromBackupJson,
+  exportFullBackupSnapshot,
+  restoreFullBackupSnapshot,
 } from '../../services/bulk-study-backup';
 import { resetApplicationData } from '../../data/db/reset-app';
-import { BackupManager } from '../../data/backup/backup-manager';
 import { AnkiExporter, AnkiExportScope } from '../../data/backup/anki-exporter';
 import {
   OfflineSyncManager,
@@ -524,7 +523,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const handleExportBackup = async () => {
     try {
       setActionLoading('export');
-      const json = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
+      const json = await exportFullBackupSnapshot();
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -571,14 +570,13 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     try {
       setActionLoading('import');
       try {
-        const currentJson = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
+        const currentJson = await exportFullBackupSnapshot();
         if (currentJson) saveRollbackSnapshot(currentJson);
       } catch {
         // Non-fatal if rollback snapshot fails
       }
-      const result = await BackupManager.restoreFromJson(pendingBackupPreview.rawJson);
+      const result = await restoreFullBackupSnapshot(pendingBackupPreview.rawJson);
       if (result.success) {
-        extractAndRestoreBulkMasteryFromBackupJson(pendingBackupPreview.rawJson);
         setPendingBackupPreview(null);
         setBackupStatus({ type: 'success', message: result.message || 'Backup successfully restored.' });
         if (onDataRestored) {
@@ -712,7 +710,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         return;
       }
 
-      const jsonContent = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
+      const jsonContent = await exportFullBackupSnapshot();
       const driveAdapter = new GoogleDriveAdapter();
       const filename = `nihongo_master_backup_${new Date().toISOString().substring(0, 10)}.json`;
       const success = await driveAdapter.saveBackup(filename, jsonContent);
@@ -789,9 +787,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         return;
       }
 
-      const restoreResult = await BackupManager.restoreFromJson(backupJson);
+      const restoreResult = await restoreFullBackupSnapshot(backupJson);
       if (restoreResult.success) {
-        extractAndRestoreBulkMasteryFromBackupJson(backupJson);
         setDriveStatus({
           type: 'success',
           message: `Successfully restored study progress from Google Drive (${latestBackup.name}).`,
@@ -1709,12 +1706,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 </span>
               </div>
               <Button
+                data-testid="settings-reauth-autobackup-btn"
                 variant="tint-rose"
                 size="xs"
-                onClick={handleGoogleSignIn}
-                disabled={googleAuthLoading}
+                onClick={async () => {
+                  await handleGoogleSignIn();
+                  await handleRunAutoBackupNow();
+                }}
+                disabled={googleAuthLoading || autoBackupStatus.inProgress}
               >
-                Re-Authorize
+                Re-Authorize &amp; Backup Now
               </Button>
             </div>
           )}

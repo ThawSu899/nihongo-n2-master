@@ -298,7 +298,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
               onClick={() => setSelectedScenarioId(s.id)}
               className={`px-3 py-1 rounded-lg font-medium transition cursor-pointer ${
                 selectedScenarioId === s.id
-                  ? 'bg-rose-600 text-white shadow-xs'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -364,10 +364,10 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                     else if (isPaused) resume();
                     else play(0);
                   }}
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-white transition shadow-sm cursor-pointer ${
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold text-primary-foreground transition shadow-sm cursor-pointer ${
                     isPlaying
-                      ? 'bg-rose-500 hover:bg-rose-400 ring-2 ring-rose-500/35'
-                      : 'bg-rose-600 hover:bg-rose-500'
+                      ? 'bg-destructive hover:brightness-95 ring-2 ring-destructive/35'
+                      : 'bg-primary hover:brightness-95'
                   }`}
                   title={isPlaying ? 'Pause Audio' : 'Play Audio Scenario'}
                 >
@@ -438,7 +438,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       onClick={() => setSpeed(spd)}
                       className={`px-2 py-0.5 rounded transition cursor-pointer ${
                         playbackRate === spd
-                          ? 'bg-rose-600 text-white font-bold shadow-xs'
+                          ? 'bg-primary text-primary-foreground font-bold shadow-xs'
                           : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >

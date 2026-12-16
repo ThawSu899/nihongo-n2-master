@@ -1,6 +1,13 @@
 import { SRSCard, Vocabulary } from '../domain/models/types';
 import { KanjiCardItem } from '../domain/curriculum/kanji-extractor';
 import { db } from '../data/db/dexie-db';
+import { BackupManager } from '../data/backup/backup-manager';
+import {
+  STORAGE_SYNCED_KEY,
+  STORAGE_QUEUE_KEY,
+  STORAGE_LAST_SYNC_KEY,
+  STORAGE_TARGET_DECK_KEY,
+} from './anki-sync';
 
 export const BULK_KANJI_MASTERY_LEVELS = ['N5', 'N4', 'N3', 'N2'] as const;
 export type BulkMasteryLevel = (typeof BULK_KANJI_MASTERY_LEVELS)[number];
@@ -61,7 +68,55 @@ export function restoreBulkKanjiMastery(payload: unknown): number {
   return restoredTotal;
 }
 
-/** Attaches bulkKanjiMastery onto serialized JSON backup without altering core schema keys. */
+/** Collects AnkiConnect queue/synced state from localStorage safely. */
+export function collectAnkiSyncState(): Record<string, unknown> | null {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return null;
+  }
+  try {
+    const syncedRaw = window.localStorage.getItem(STORAGE_SYNCED_KEY);
+    const queueRaw = window.localStorage.getItem(STORAGE_QUEUE_KEY);
+    const lastSync = window.localStorage.getItem(STORAGE_LAST_SYNC_KEY);
+    const targetDeck = window.localStorage.getItem(STORAGE_TARGET_DECK_KEY);
+    return {
+      syncedIds: syncedRaw ? JSON.parse(syncedRaw) : [],
+      queuedIds: queueRaw ? JSON.parse(queueRaw) : [],
+      lastSyncTime: lastSync || null,
+      targetDeck: targetDeck || null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Restores AnkiConnect queue/synced metadata back into localStorage safely. */
+export function restoreAnkiSyncState(payload: unknown): number {
+  if (!payload || typeof payload !== 'object') return 0;
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return 0;
+  const rec = payload as Record<string, unknown>;
+  let restored = 0;
+  try {
+    if (Array.isArray(rec.syncedIds)) {
+      window.localStorage.setItem(STORAGE_SYNCED_KEY, JSON.stringify(rec.syncedIds));
+      restored += rec.syncedIds.length;
+    }
+    if (Array.isArray(rec.queuedIds)) {
+      window.localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(rec.queuedIds));
+      restored += rec.queuedIds.length;
+    }
+    if (typeof rec.lastSyncTime === 'string') {
+      window.localStorage.setItem(STORAGE_LAST_SYNC_KEY, rec.lastSyncTime);
+    }
+    if (typeof rec.targetDeck === 'string' && rec.targetDeck.trim()) {
+      window.localStorage.setItem(STORAGE_TARGET_DECK_KEY, rec.targetDeck);
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+  return restored;
+}
+
+/** Attaches bulkKanjiMastery and ankiSyncState onto serialized JSON backup without altering core schema keys. */
 export function appendBulkMasteryToBackupJson(rawJson: string): string {
   try {
     const parsed = JSON.parse(rawJson);
@@ -69,23 +124,54 @@ export function appendBulkMasteryToBackupJson(rawJson: string): string {
       return rawJson;
     }
     parsed.bulkKanjiMastery = collectBulkKanjiMastery();
+    const ankiState = collectAnkiSyncState();
+    if (ankiState) {
+      parsed.ankiSyncState = ankiState;
+    }
     return JSON.stringify(parsed, null, 2);
   } catch {
     return rawJson;
   }
 }
 
-/** Restores bulkKanjiMastery field from a parsed/raw JSON backup if present. */
+/** Restores bulkKanjiMastery and ankiSyncState fields from a parsed/raw JSON backup if present. */
 export function extractAndRestoreBulkMasteryFromBackupJson(rawJson: string): number {
+  let total = 0;
   try {
     const parsed = JSON.parse(rawJson);
-    if (parsed && typeof parsed === 'object' && 'bulkKanjiMastery' in parsed) {
-      return restoreBulkKanjiMastery((parsed as Record<string, unknown>).bulkKanjiMastery);
+    if (parsed && typeof parsed === 'object') {
+      if ('bulkKanjiMastery' in parsed) {
+        total += restoreBulkKanjiMastery((parsed as Record<string, unknown>).bulkKanjiMastery);
+      }
+      if ('ankiSyncState' in parsed) {
+        restoreAnkiSyncState((parsed as Record<string, unknown>).ankiSyncState);
+      }
     }
   } catch {
     // Ignore parse errors; main restore handler reports invalid JSON
   }
-  return 0;
+  return total;
+}
+
+/** Shared full snapshot exporter consolidating BackupManager + localStorage mastery/Anki state. */
+export async function exportFullBackupSnapshot(): Promise<string> {
+  const baseJson = await BackupManager.exportToJson();
+  return appendBulkMasteryToBackupJson(baseJson);
+}
+
+/** Shared full snapshot restorer consolidating BackupManager + localStorage mastery/Anki state. */
+export async function restoreFullBackupSnapshot(
+  rawJson: string
+): Promise<
+  Awaited<ReturnType<typeof BackupManager.restoreFromJson>> & {
+    restoredBulkKanjiCount: number;
+  }
+> {
+  const result = await BackupManager.restoreFromJson(rawJson);
+  const restoredBulkKanjiCount = result.success
+    ? extractAndRestoreBulkMasteryFromBackupJson(rawJson)
+    : 0;
+  return { ...result, restoredBulkKanjiCount };
 }
 
 function createBaseSrsCardFields(): Pick<

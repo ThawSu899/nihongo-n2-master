@@ -33,6 +33,28 @@ const KANA_ROW_DEFS: Array<{ rowKey: string; label: string; prefixes: string[] }
   { rowKey: 'w', label: 'わ行 (w/n)', prefixes: ['wa', 'wo', 'n'] },
 ];
 
+export interface KatakanaLoanwordItem {
+  katakana: string;
+  romaji: string;
+  meaningMy: string;
+  level: 'N5' | 'N4' | 'N3' | 'N2';
+}
+
+export const KATAKANA_LOANWORD_DRILLS: KatakanaLoanwordItem[] = [
+  { katakana: 'パソコン', romaji: 'pasokon', meaningMy: 'ကွန်ပျူတာ (Personal Computer)', level: 'N5' },
+  { katakana: 'アルバイト', romaji: 'arubaito', meaningMy: 'အချိန်ပိုင်းအလုပ် (Part-time job)', level: 'N5' },
+  { katakana: 'レストラン', romaji: 'resutoran', meaningMy: 'စားသောက်ဆိုင် (Restaurant)', level: 'N5' },
+  { katakana: 'デパート', romaji: 'depaato', meaningMy: 'ကုန်တိုက်ကြီး (Department store)', level: 'N5' },
+  { katakana: 'インターネット', romaji: 'intaanetto', meaningMy: 'အင်တာနက် (Internet)', level: 'N4' },
+  { katakana: 'スケジュール', romaji: 'sukejuuru', meaningMy: 'အချိန်ဇယား (Schedule)', level: 'N4' },
+  { katakana: 'アンケート', romaji: 'ankeeto', meaningMy: 'စစ်တမ်း/မေးခွန်းလွှာ (Survey)', level: 'N3' },
+  { katakana: 'キャンセル', romaji: 'kyanseru', meaningMy: 'ပယ်ဖျက်ခြင်း (Cancel)', level: 'N3' },
+  { katakana: 'アドバイス', romaji: 'adobaisu', meaningMy: 'အကြံဉာဏ် (Advice)', level: 'N3' },
+  { katakana: 'コミュニケーション', romaji: 'komyunikeeshon', meaningMy: 'ဆက်သွယ်ပြောဆိုမှု (Communication)', level: 'N2' },
+  { katakana: 'インターンシップ', romaji: 'intaan shippu', meaningMy: 'အလုပ်သင် (Internship)', level: 'N2' },
+  { katakana: 'プレゼンテーション', romaji: 'purezenteeshon', meaningMy: 'တင်ဆက်ရှင်းလင်းမှု (Presentation)', level: 'N2' },
+];
+
 export function computeKanaRowAccuracy(
   dataset: RawKanaDef[],
   records: Record<string, KanaRecord>
@@ -61,7 +83,10 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
   const uiFeedback = useUIFeedbackOptional();
   const [selectedScript, setSelectedScript] = useState<'hiragana' | 'katakana'>('hiragana');
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'basic' | 'dakuten' | 'combo'>('basic');
-  const [mode, setMode] = useState<'practice' | 'chart'>('practice');
+  const [mode, setMode] = useState<'practice' | 'chart' | 'loanwords'>('practice');
+  const [loanIdx, setLoanIdx] = useState(0);
+  const [loanTyped, setLoanTyped] = useState('');
+  const [loanChecked, setLoanChecked] = useState<boolean | null>(null);
 
   const [records, setRecords] = useState<Record<string, KanaRecord>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -378,6 +403,15 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
           </Button>
 
           <Button
+            data-testid="kana-loanword-tab"
+            variant={mode === 'loanwords' ? 'tint-indigo' : 'secondary'}
+            size="xs"
+            onClick={() => setMode(mode === 'loanwords' ? 'practice' : 'loanwords')}
+          >
+            外来語 Loanwords
+          </Button>
+
+          <Button
             variant="primary"
             size="xs"
             onClick={handleAddAllToSRS}
@@ -546,7 +580,77 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
         </PaperCard>
       )}
 
-      {/* Mode 2: Full Kana Grid Chart */}
+      {/* Mode 2: Katakana Loanword Typing & Audio Drill (外来語) */}
+      {mode === 'loanwords' && (
+        <PaperCard accent="sky" padding="lg" className="max-w-xl mx-auto text-center space-y-5" data-testid="kana-loanwords-panel">
+          {(() => {
+            const item = KATAKANA_LOANWORD_DRILLS[loanIdx % KATAKANA_LOANWORD_DRILLS.length];
+            return (
+              <>
+                <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
+                  <StatusBadge tone="sky" size="xs">{item.level} 外来語</StatusBadge>
+                  <span>{loanIdx + 1} / {KATAKANA_LOANWORD_DRILLS.length}</span>
+                </div>
+                <div className="space-y-2 py-2">
+                  <div className="text-4xl sm:text-5xl font-bold font-japanese text-foreground">{item.katakana}</div>
+                  <p className="text-xs font-myanmar text-muted-foreground leading-[1.68] py-0.5">{item.meaningMy}</p>
+                </div>
+                <div className="flex items-center justify-center gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => play(item.katakana)}
+                    leftIcon={<Volume2 className="w-3.5 h-3.5" />}
+                  >
+                    Listen
+                  </Button>
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const clean = loanTyped.trim().toLowerCase().replace(/\s+/g, '');
+                    const expected = item.romaji.toLowerCase().replace(/\s+/g, '');
+                    setLoanChecked(clean === expected);
+                  }}
+                  className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
+                >
+                  <input
+                    data-testid="kana-loanword-input"
+                    type="text"
+                    value={loanTyped}
+                    onChange={(e) => setLoanTyped(e.target.value)}
+                    placeholder="Type romaji (e.g. sukejuuru)..."
+                    className="flex-1 px-3 py-2 rounded-xl border border-border bg-[var(--surface-subtle)] text-xs font-mono text-foreground"
+                  />
+                  <Button type="submit" variant="primary" size="sm">Check</Button>
+                </form>
+                {loanChecked !== null && (
+                  <div className={`text-xs font-mono p-2 rounded-xl border ${loanChecked ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]' : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'}`}>
+                    {loanChecked ? `✓ Correct (${item.romaji})` : `Expected: ${item.romaji}`}
+                  </div>
+                )}
+                <div className="flex justify-center pt-1">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => {
+                      setLoanIdx((p) => (p + 1) % KATAKANA_LOANWORD_DRILLS.length);
+                      setLoanTyped('');
+                      setLoanChecked(null);
+                    }}
+                  >
+                    Next Loanword →
+                  </Button>
+                </div>
+              </>
+            );
+          })()}
+        </PaperCard>
+      )}
+
+      {/* Mode 3: Full Kana Grid Chart */}
       {mode === 'chart' && (
         <PaperCard padding="lg" className="space-y-4">
           <SectionHeader

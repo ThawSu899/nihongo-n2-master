@@ -51,8 +51,12 @@ import {
   getSuspendedSrsCardIds,
   suspendSrsCardId,
   clearSuspendedSrsCardIds,
+  getHiddenSrsCardIds,
+  burySrsCardForToday,
+  clearBuriedTodayCardIds,
   toBasicRomaji,
 } from '../../services/srs-preferences';
+import { ankiSyncService } from '../../services/anki-sync';
 
 interface SRSReviewScreenProps {
   profile?: UserProfile;
@@ -61,6 +65,7 @@ interface SRSReviewScreenProps {
   initialLeechDrill?: boolean;
   isFocusMode?: boolean;
   onToggleFocusMode?: () => void;
+  isViewActive?: boolean;
 }
 
 const ITEM_TYPE_STYLES: Record<string, { label: string; tone: StatusTone }> = {
@@ -124,6 +129,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   initialLeechDrill = false,
   isFocusMode = true,
   onToggleFocusMode,
+  isViewActive = true,
 }) => {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [cards, setCards] = useState<SRSCard[]>([]);
@@ -157,6 +163,8 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     () => (profile?.furiganaMode ?? 'always') !== 'never'
   );
   const [isCustomModalOpen, setIsCustomModalOpen] = useState<boolean>(false);
+  const [showShortcutLegend, setShowShortcutLegend] = useState<boolean>(false);
+  const [ankiQueuedIds, setAnkiQueuedIds] = useState<Set<string>>(() => new Set());
   const dailyReviewCap = profile?.dailyReviewCap ?? 200;
   const showRomajiHints = Boolean(profile?.showRomaji);
   const [undoSnapshot, setUndoSnapshot] = useState<{
@@ -188,13 +196,20 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
   const isDrawerOpen = selectedKanji !== null;
 
+  // Pause audio/TTS immediately when SRS keep-alive tab goes inactive
+  useEffect(() => {
+    if (!isViewActive) {
+      stop();
+    }
+  }, [isViewActive, stop]);
+
   // Auto-play Japanese TTS audio when advancing or flipping if opted in or Audio-Only
   useEffect(() => {
     const active = cards[currentIndex];
-    if ((!autoPlayAudio && !isAudioOnlyMode) || loading || !active || !active.prompt) return;
+    if (!isViewActive || (!autoPlayAudio && !isAudioOnlyMode) || loading || !active || !active.prompt) return;
     play(active.prompt);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlayAudio, isAudioOnlyMode, currentIndex, isFlipped, loading]);
+  }, [isViewActive, autoPlayAudio, isAudioOnlyMode, currentIndex, isFlipped, loading]);
 
   // Reset timer when card changes or flips
   useEffect(() => {
@@ -257,7 +272,10 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   ) => {
     setLoading(true);
     const allCards = await db.srs_cards.toArray();
-    const activePool = allCards.filter((c) => !activeSuspendedIds.has(c.id));
+    const hiddenSet = getHiddenSrsCardIds(clock.now());
+    const activePool = allCards.filter(
+      (c) => !activeSuspendedIds.has(c.id) && !hiddenSet.has(c.id)
+    );
     const leeches = detectLeechCards(activePool);
     setLeechCount(leeches.length);
 
@@ -276,7 +294,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       const buried = burySiblings(sortedLeeches);
       setCards(buried);
     } else {
-      const due = getCardsDueToday(activePool, clock, 4);
+      const due = getCardsDueToday(activePool, clock, profile?.dayRolloverHour ?? 4);
       const scoped = filterSrsCardsByScope(due, lvlScope, typeScope);
       const buried = burySiblings(scoped);
       setCards(buried);
@@ -298,12 +316,26 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     setCards(remaining);
     setCurrentIndex((prev) => Math.min(prev, Math.max(0, remaining.length - 1)));
     setIsFlipped(false);
+    onReviewsCompleted();
+  };
+
+  const handleBuryCurrentCard = () => {
+    if (cards.length === 0) return;
+    const cardToBury = cards[currentIndex];
+    burySrsCardForToday(cardToBury.id, clock.now());
+    const remaining = cards.filter((_, idx) => idx !== currentIndex);
+    setCards(remaining);
+    setCurrentIndex((prev) => Math.min(prev, Math.max(0, remaining.length - 1)));
+    setIsFlipped(false);
+    onReviewsCompleted();
   };
 
   const handleRestoreSuspendedCards = () => {
     const empty = clearSuspendedSrsCardIds();
+    clearBuriedTodayCardIds();
     setSuspendedIds(empty);
     loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope, empty);
+    onReviewsCompleted();
   };
 
   const toggleLeechDrillMode = () => {
@@ -439,7 +471,12 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   // Centralized scoped keyboard shortcuts for SRS reviews
   useScopedShortcuts({
     scopeId: 'srs_review',
-    enabled: cards.length > 0 && !loading && selectedKanji === null && activeGhostDrill === null,
+    enabled:
+      isViewActive &&
+      cards.length > 0 &&
+      !loading &&
+      selectedKanji === null &&
+      activeGhostDrill === null,
     priority: 15,
     handlers: {
       FLIP_CARD: () => {
@@ -1158,6 +1195,19 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                   <div className="flex items-center gap-2 flex-wrap">
                     <button
                       type="button"
+                      data-testid="srs-bury-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleBuryCurrentCard();
+                      }}
+                      className="px-2 py-0.5 rounded-lg border border-border bg-[var(--surface-subtle)] text-muted-foreground hover:text-foreground text-[10px] font-mono cursor-pointer transition"
+                      title="Hide this card until tomorrow without suspending permanently"
+                    >
+                      Bury Today
+                    </button>
+
+                    <button
+                      type="button"
                       data-testid="srs-suspend-btn"
                       onClick={(e) => {
                         e.stopPropagation();
@@ -1167,6 +1217,24 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                       title="Suspend this card from daily SRS queue"
                     >
                       Suspend
+                    </button>
+
+                    <button
+                      type="button"
+                      data-testid="srs-queue-anki-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        ankiSyncService.queueCard(currentCard.id);
+                        setAnkiQueuedIds((prev) => new Set(prev).add(currentCard.id));
+                      }}
+                      className={`px-2 py-0.5 rounded-lg border text-[10px] font-mono cursor-pointer transition ${
+                        ankiQueuedIds.has(currentCard.id)
+                          ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border-[var(--tone-emerald-border)] font-semibold'
+                          : 'border-border bg-[var(--surface-subtle)] text-muted-foreground hover:text-foreground'
+                      }`}
+                      title="Queue this card for Anki Desktop sync"
+                    >
+                      {ankiQueuedIds.has(currentCard.id) ? 'Queued Anki' : 'To Anki'}
                     </button>
 
                     {/* Visual Leech Badge showing lapse count and current ease factor */}
@@ -1485,9 +1553,31 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                     <span className="text-[10px] opacity-85 font-normal mt-1">1.3x+</span>
                   </button>
                 </div>
-                <p className="text-[10px] text-center text-muted-foreground font-mono">
-                  ကီးဘုတ်ရှိ နံပါတ်ခလုတ် [{getDisplayBadge('SRS_AGAIN')}], [{getDisplayBadge('SRS_HARD')}], [{getDisplayBadge('SRS_GOOD')}], [{getDisplayBadge('SRS_EASY')}] များကို နှိပ်နိုင်ပါသည်
-                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] text-muted-foreground font-mono">
+                  <span>
+                    ကီးဘုတ်ရှိ နံပါတ်ခလုတ် [{getDisplayBadge('SRS_AGAIN')}], [{getDisplayBadge('SRS_HARD')}], [{getDisplayBadge('SRS_GOOD')}], [{getDisplayBadge('SRS_EASY')}] များကို နှိပ်နိုင်ပါသည်
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="srs-shortcut-legend-btn"
+                    aria-expanded={showShortcutLegend}
+                    onClick={() => setShowShortcutLegend((prev) => !prev)}
+                    className="px-1.5 py-0.5 rounded border border-border bg-[var(--surface-subtle)] text-foreground hover:bg-muted cursor-pointer"
+                  >
+                    {showShortcutLegend ? 'Hide Keys' : '? Keys'}
+                  </button>
+                </div>
+                {showShortcutLegend && (
+                  <div
+                    data-testid="srs-shortcut-legend-panel"
+                    className="rounded-xl border border-border bg-[var(--surface-subtle)] px-3 py-2 text-[11px] font-mono text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
+                  >
+                    <span>Flip: {getDisplayBadge('FLIP_CARD')}</span>
+                    <span>Audio: {getDisplayBadge('PLAY_AUDIO')}</span>
+                    <span>Rate: 1-4</span>
+                    <span>Swipe: ← Again · → Good · ↑ Easy</span>
+                  </div>
+                )}
               </motion.div>
             ) : (
               <motion.div

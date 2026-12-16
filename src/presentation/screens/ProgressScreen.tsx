@@ -1,11 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { BarChart2, Download, Upload, Database, CheckCircle } from 'lucide-react';
 import { db } from '../../data/db/dexie-db';
-import { BackupManager } from '../../data/backup/backup-manager';
 import {
-  appendBulkMasteryToBackupJson,
-  extractAndRestoreBulkMasteryFromBackupJson,
+  exportFullBackupSnapshot,
+  restoreFullBackupSnapshot,
 } from '../../services/bulk-study-backup';
+import { getHiddenSrsCardIds } from '../../services/srs-preferences';
+import { SrsForecastCard } from '../components/SrsForecastCard';
+import { buildLevelCheatSheetMarkdown } from '../../services/cheat-sheet-export';
+import { ContentLoader } from '../../data/content/content-loader';
+import { extractKanjiForLevel } from '../../domain/curriculum/kanji-extractor';
+import { SRSCard } from '../../domain/models/types';
 import { recordLocalJsonBackup } from '../../services/backup-nudge';
 import { calculateTrueRetention } from '../../domain/srs/srs-scheduler';
 import { SystemClock } from '../../domain/common/clock';
@@ -69,6 +74,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
   const [totalStudiedSec, setTotalStudiedSec] = useState(0);
   const [masteredCount, setMasteredCount] = useState(0);
   const [totalCards, setTotalCards] = useState(0);
+  const [srsCardsList, setSrsCardsList] = useState<SRSCard[]>([]);
   const [trueRetention, setTrueRetention] = useState<number | null>(null);
   const [studySessions, setStudySessions] = useState<StudySessionRecord[]>([]);
   const [reviewLogs, setReviewLogs] = useState<ReviewLogEntry[]>([]);
@@ -93,6 +99,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
 
     const cards = await db.srs_cards.toArray();
     if (!isMountedRef.current) return;
+    setSrsCardsList(cards);
     setTotalCards(cards.length);
 
     const logs = await db.review_logs.toArray();
@@ -112,7 +119,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
 
   const handleExportJson = async () => {
     try {
-      const json = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
+      const json = await exportFullBackupSnapshot();
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -150,10 +157,9 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
     const reader = new FileReader();
     reader.onload = async (event) => {
       const content = event.target?.result as string;
-      const res = await BackupManager.restoreFromJson(content);
+      const res = await restoreFullBackupSnapshot(content);
       setBackupStatus(res.message);
       if (res.success) {
-        extractAndRestoreBulkMasteryFromBackupJson(content);
         await loadData();
       }
     };
@@ -265,8 +271,9 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
         </PaperCard>
       </div>
 
-      {/* 12-Week Study Consistency Heatmap */}
+      {/* 12-Week Study Consistency Heatmap & Next 7-30 Days SRS Workload Forecast */}
       <StudyActivityHeatmap sessions={studySessions} reviewLogs={reviewLogs} />
+      <SrsForecastCard cards={srsCardsList} hiddenIds={getHiddenSrsCardIds()} />
 
       {/* Accessible Table Alternative for Skill Analytics & Radar Link */}
       <PaperCard radius="3xl" padding="lg" className="space-y-4">
@@ -355,6 +362,44 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
             leftIcon={<Download className="w-4 h-4 text-[var(--tone-emerald-fg)]" />}
           >
             Export Study CSV
+          </Button>
+
+          <Button
+            data-testid="progress-export-cheatsheet-btn"
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={async () => {
+              const lvl =
+                profile?.level === 'N2' ||
+                profile?.level === 'N3' ||
+                profile?.level === 'N4' ||
+                profile?.level === 'N5'
+                  ? profile.level
+                  : 'N5';
+              try {
+                const [packs, kanji] = await Promise.all([
+                  ContentLoader.getPacksForLevel(lvl),
+                  extractKanjiForLevel(lvl),
+                ]);
+                const md = buildLevelCheatSheetMarkdown(lvl, packs, kanji);
+                const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `jlpt-${lvl.toLowerCase()}-cheat-sheet.md`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                setBackupStatus(`JLPT ${lvl} printable cheat sheet (.md) exported.`);
+              } catch (err: any) {
+                setBackupStatus(`Cheat sheet export failed: ${err?.message || 'Error'}`);
+              }
+            }}
+            leftIcon={<Download className="w-4 h-4 text-primary" />}
+          >
+            Export {profile?.level || 'N5'} Cheat Sheet
           </Button>
 
           <Button

@@ -121,6 +121,9 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const [provider, setProvider] = useState<AITutorProvider>(initialFreeModel.provider);
   const [freeModelApiKey, setFreeModelApiKey] = useState<string>(initialFreeModel.apiKey);
   const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
+  const [freeModelEndpoint, setFreeModelEndpoint] = useState<string>(
+    initialFreeModel.customEndpoint || FREEMODEL_ENDPOINT
+  );
   const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
 
   // Sidebar & key-panel state (default closed for clean Focus Mode, persisted safely)
@@ -205,14 +208,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       provider,
       apiKey: freeModelApiKey,
       modelId: freeModelId,
+      customEndpoint: freeModelEndpoint,
     });
-  }, [provider, freeModelApiKey, freeModelId]);
+  }, [provider, freeModelApiKey, freeModelId, freeModelEndpoint]);
 
   const handleTestFreeModelEndpoint = async () => {
     setFreeModelListError(null);
     setIsTestingEndpoint(true);
     try {
-      const diag = await testCustomEndpointConnection(freeModelApiKey, FREEMODEL_ENDPOINT);
+      const diag = await testCustomEndpointConnection(
+        freeModelApiKey,
+        freeModelEndpoint.trim() || FREEMODEL_ENDPOINT
+      );
       setEndpointDiagnostic(diag);
       if (diag.status !== 'ok') {
         setFreeModelListError(diag.message);
@@ -224,13 +231,15 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
   const handleLoadFreeModelModels = async () => {
     setFreeModelListError(null);
-    if (!freeModelApiKey.trim()) {
+    const activeEp = freeModelEndpoint.trim() || FREEMODEL_ENDPOINT;
+    const isLocalEp = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(activeEp);
+    if (!freeModelApiKey.trim() && !isLocalEp) {
       setFreeModelListError('FreeModel API Key ကို အရင်ထည့်သွင်းပေးပါ (Enter your API key first).');
       return;
     }
     setIsLoadingFreeModels(true);
     try {
-      const models = await fetchFreeModelModels(freeModelApiKey, FREEMODEL_ENDPOINT);
+      const models = await fetchFreeModelModels(freeModelApiKey, activeEp);
       setAvailableFreeModels(models);
       if (models.length > 0 && !freeModelId.trim()) {
         setFreeModelId(models[0]);
@@ -962,7 +971,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       ...(provider === 'freemodel'
         ? {
             provider: 'freemodel' as const,
-            customEndpoint: FREEMODEL_ENDPOINT,
+            customEndpoint: freeModelEndpoint.trim() || FREEMODEL_ENDPOINT,
             customApiKey: freeModelApiKey.trim(),
             customModel: freeModelId.trim(),
           }
@@ -1514,10 +1523,19 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               <StatusBadge tone="emerald" size="xs" className="font-mono">
                 <Globe className="w-3 h-3 inline mr-1" />
-                Endpoint: {FREEMODEL_ENDPOINT}
+                OpenAI-Compatible Endpoint
               </StatusBadge>
+              <input
+                data-testid="freemodel-endpoint-input"
+                type="url"
+                value={freeModelEndpoint}
+                onChange={(e) => setFreeModelEndpoint(e.target.value)}
+                placeholder={FREEMODEL_ENDPOINT}
+                aria-label="Custom OpenAI-Compatible Endpoint URL"
+                className="px-2.5 py-1 text-[11px] font-mono bg-[var(--surface-subtle)] border border-border rounded-lg text-foreground w-60 sm:w-72"
+              />
               <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
-                သင်၏ FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းအသုံးပြုပါ (code ထဲတွင် Key မရေးထားပါ)။
+                သင်၏ FreeModel သို့မဟုတ် Ollama (`http://localhost:11434/v1`) endpoint နှင့် Key ကို ထည့်သုံးပါ။
               </span>
             </div>
             <div className="flex items-center gap-3 shrink-0">

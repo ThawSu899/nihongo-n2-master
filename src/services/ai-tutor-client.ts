@@ -9,6 +9,28 @@ import { LessonPack } from '../domain/models/types';
 
 export { FREEMODEL_ENDPOINT };
 
+/**
+ * Validates user-supplied browser-direct OpenAI-compatible endpoints (HTTPS or local Ollama/LM Studio)
+ * while blocking SSRF/cloud metadata hosts. Server proxy keeps strict FREEMODEL_ENDPOINT allowlist.
+ */
+export function normalizeUserCustomEndpoint(rawEndpoint?: string): string | null {
+  if (!rawEndpoint || !rawEndpoint.trim()) return FREEMODEL_ENDPOINT;
+  try {
+    const u = new URL(rawEndpoint.trim());
+    const host = u.hostname.toLowerCase();
+    if (host === '169.254.169.254' || host === 'metadata.google.internal') {
+      return null;
+    }
+    const isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+    if (u.protocol === 'https:' || (u.protocol === 'http:' && isLocalHost)) {
+      return u.toString().replace(/\/+$/, '');
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export interface StreamCallbacks {
   onStart?: (info: { model?: string; provider?: string; mode?: string }) => void;
   onChunk: (chunk: string) => void;
@@ -81,6 +103,19 @@ export async function streamAITutor(
 
   try {
     const isFreeModel = sanitizedRequest.provider === 'freemodel';
+    const rawCustomEndpoint = (sanitizedRequest.customEndpoint?.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+    if (isFreeModel && rawCustomEndpoint !== FREEMODEL_ENDPOINT) {
+      const safeCustom = normalizeUserCustomEndpoint(rawCustomEndpoint);
+      if (!safeCustom) {
+        throw new Error('Invalid custom endpoint. Use https:// or http://localhost (e.g. Ollama).');
+      }
+      await streamFreeModelDirectFallback(
+        { ...sanitizedRequest, customEndpoint: safeCustom },
+        callbacks,
+        internalController.signal
+      );
+      return;
+    }
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       Accept: 'text/event-stream',
@@ -273,10 +308,11 @@ async function streamFreeModelDirectFallback(
   callbacks: StreamCallbacks,
   signal: AbortSignal
 ): Promise<void> {
-  const apiKey = request.customApiKey?.trim();
+  const apiKey = request.customApiKey?.trim() || '';
   const model = request.customModel?.trim();
   const endpoint = (request.customEndpoint?.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
-  if (!apiKey) {
+  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(endpoint);
+  if (!apiKey && !isLocal) {
     throw new Error('FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (FreeModel API key is required).');
   }
   if (!model) {
@@ -306,7 +342,7 @@ async function streamFreeModelDirectFallback(
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
+      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
       Accept: 'text/event-stream',
     },
     body: JSON.stringify({
@@ -377,10 +413,34 @@ export async function fetchFreeModelModels(
   signal?: AbortSignal
 ): Promise<string[]> {
   const trimmedKey = apiKey.trim();
-  if (!trimmedKey) {
+  const cleanEndpoint = (endpoint.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(cleanEndpoint);
+  if (!trimmedKey && !isLocal) {
     throw new Error('FreeModel API Key ကို အရင်ထည့်သွင်းပေးပါ (Please enter your FreeModel API key first).');
   }
-  const cleanEndpoint = (endpoint.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+
+  if (cleanEndpoint !== FREEMODEL_ENDPOINT) {
+    const safeCustom = normalizeUserCustomEndpoint(cleanEndpoint);
+    if (!safeCustom) {
+      throw new Error('Invalid custom endpoint. Use https:// or http://localhost.');
+    }
+    const direct = await fetch(`${safeCustom}/models`, {
+      method: 'GET',
+      headers: {
+        ...(trimmedKey ? { Authorization: `Bearer ${trimmedKey}` } : {}),
+        Accept: 'application/json',
+      },
+      signal,
+    });
+    const directData = await direct.json().catch(() => ({}));
+    if (!direct.ok) {
+      throw new Error(directData?.error?.message || `Failed to load models (${direct.status})`);
+    }
+    const list = Array.isArray(directData?.data) ? directData.data : Array.isArray(directData?.models) ? directData.models : [];
+    return list
+      .map((item: any) => (typeof item === 'string' ? item : item?.id || item?.name))
+      .filter((id: any): id is string => typeof id === 'string' && id.trim().length > 0);
+  }
 
   const resp = await fetch('/api/ai-tutor', {
     method: 'POST',
@@ -440,7 +500,8 @@ export async function testCustomEndpointConnection(
 ): Promise<CustomEndpointDiagnostic> {
   const startedAt = Date.now();
   const trimmedKey = apiKey.trim();
-  if (!trimmedKey) {
+  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(endpoint.trim());
+  if (!trimmedKey && !isLocal) {
     return {
       status: 'missing_key',
       message: 'API Key မရှိသေးပါ (Enter your API key first).',

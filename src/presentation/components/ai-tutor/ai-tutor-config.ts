@@ -20,6 +20,7 @@ export interface StoredFreeModelConfig {
   provider: AITutorProvider;
   apiKey: string;
   modelId: string;
+  customEndpoint?: string;
 }
 
 export function loadStoredFreeModelConfig(): StoredFreeModelConfig {
@@ -31,6 +32,7 @@ export function loadStoredFreeModelConfig(): StoredFreeModelConfig {
     provider: parsed?.provider === 'freemodel' ? 'freemodel' : 'gemini',
     apiKey: typeof parsed?.apiKey === 'string' ? parsed.apiKey : '',
     modelId: typeof parsed?.modelId === 'string' ? parsed.modelId : '',
+    customEndpoint: typeof parsed?.customEndpoint === 'string' ? parsed.customEndpoint : '',
   };
 }
 

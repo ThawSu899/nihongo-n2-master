@@ -26,9 +26,83 @@ import {
   QuickSearchEngine,
   QuickSearchResult,
 } from '../../domain/search/quick-search-engine';
+import { ContentLoader } from '../../data/content/content-loader';
 import { KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import { db } from '../../data/db/dexie-db';
-import { SRSCard } from '../../domain/models/types';
+import { LessonPack, SRSCard } from '../../domain/models/types';
+
+export interface DeepPaletteResult extends QuickSearchResult {
+  lessonId?: string;
+}
+
+/** Searches loaded lesson packs (all 174 N5-N2 lessons) for matching vocab or grammar entries. */
+export function searchLessonPacksDeep(
+  packs: LessonPack[],
+  rawQuery: string,
+  limit = 10
+): DeepPaletteResult[] {
+  const q = rawQuery.trim().toLowerCase();
+  if (q.length < 2) return [];
+
+  const matches: DeepPaletteResult[] = [];
+  const seen = new Set<string>();
+
+  for (const pack of packs) {
+    for (const g of pack.grammars || []) {
+      const meaning = (g.meaningMyanmar || g.meaningMy || g.meaning || '').toLowerCase();
+      if (
+        (g.pattern || '').toLowerCase().includes(q) ||
+        meaning.includes(q) ||
+        (g.meaning || '').toLowerCase().includes(q) ||
+        (g.formation || '').toLowerCase().includes(q)
+      ) {
+        const key = `lesson_g_${pack.id}_${g.id}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          matches.push({
+            id: key,
+            category: 'grammar',
+            title: g.pattern,
+            reading: g.formation || `${pack.level} ${pack.id.toUpperCase()}`,
+            meaningEn: g.meaning || g.meaningMyanmar || '',
+            meaningMy: g.meaningMyanmar || g.meaningMy,
+            badge: `${pack.level} ${pack.id.toUpperCase()}`,
+            lessonId: pack.id,
+          });
+          if (matches.length >= limit) return matches;
+        }
+      }
+    }
+
+    for (const v of pack.vocabularies || []) {
+      const meaningMy = (v.meaningMyanmar || v.meaningMy || v.my || '').toLowerCase();
+      if (
+        (v.ja || '').toLowerCase().includes(q) ||
+        (v.kana || '').toLowerCase().includes(q) ||
+        (v.en || '').toLowerCase().includes(q) ||
+        meaningMy.includes(q)
+      ) {
+        const key = `lesson_v_${pack.id}_${v.id}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          matches.push({
+            id: key,
+            category: 'vocab',
+            title: v.ja,
+            reading: v.kana,
+            meaningEn: v.en || '',
+            meaningMy: v.meaningMyanmar || v.meaningMy || v.my,
+            badge: `${pack.level} ${pack.id.toUpperCase()}`,
+            lessonId: pack.id,
+          });
+          if (matches.length >= limit) return matches;
+        }
+      }
+    }
+  }
+
+  return matches;
+}
 
 export interface PaletteQuickAction {
   id: string;
@@ -50,6 +124,7 @@ interface CommandPaletteModalProps {
   onOpenDiagnostics?: () => void;
   onOpenGrammarContrast?: () => void;
   onToggleTheme?: () => void;
+  onSelectLesson?: (lessonId: string) => void;
 }
 
 export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
@@ -62,13 +137,16 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onOpenDiagnostics,
   onOpenGrammarContrast,
   onToggleTheme,
+  onSelectLesson,
 }) => {
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<QuickSearchResult[]>([]);
+  const [results, setResults] = useState<DeepPaletteResult[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [deepSearchEnabled, setDeepSearchEnabled] = useState(true);
   const [minedSet, setMinedSet] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const deepPacksCacheRef = useRef<LessonPack[] | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsContainerRef = useRef<HTMLDivElement>(null);
@@ -251,7 +329,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, totalSelectableCount, matchingQuickActions, results, selectedIndex, onClose]);
 
-  // Debounced search querying
+  // Debounced search querying (QuickSearchEngine + optional 174-lesson deep search)
   useEffect(() => {
     if (!query.trim()) {
       setResults([]);
@@ -259,20 +337,53 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       return;
     }
 
+    let cancelled = false;
     setLoading(true);
     const timer = setTimeout(async () => {
-      const res = await QuickSearchEngine.search(query);
-      setResults(res);
-      setSelectedIndex(0);
-      setLoading(false);
+      try {
+        const res = await QuickSearchEngine.search(query);
+        let combined: DeepPaletteResult[] = [...res];
+
+        if (deepSearchEnabled && query.trim().length >= 2) {
+          if (!deepPacksCacheRef.current) {
+            const loaded = await Promise.all(
+              (['N5', 'N4', 'N3', 'N2'] as const).map((lvl) =>
+                ContentLoader.getPacksForLevel(lvl).catch(() => [])
+              )
+            );
+            deepPacksCacheRef.current = loaded.flat();
+          }
+          const deepHits = searchLessonPacksDeep(deepPacksCacheRef.current || [], query, 10);
+          const existingTitles = new Set(combined.map((r) => `${r.category}:${r.title}`));
+          for (const hit of deepHits) {
+            if (!existingTitles.has(`${hit.category}:${hit.title}`)) {
+              combined.push(hit);
+            }
+          }
+        }
+
+        if (!cancelled) {
+          setResults(combined);
+          setSelectedIndex(0);
+          setLoading(false);
+        }
+      } catch {
+        if (!cancelled) setLoading(false);
+      }
     }, 150);
 
-    return () => clearTimeout(timer);
-  }, [query]);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, deepSearchEnabled]);
 
   // Handle action on result item
-  const handleSelectResult = (item: QuickSearchResult) => {
-    if (item.category === 'kanji' && item.kanjiData && onInspectKanji) {
+  const handleSelectResult = (item: DeepPaletteResult) => {
+    if (item.lessonId && onSelectLesson) {
+      onSelectLesson(item.lessonId);
+      onClose();
+    } else if (item.category === 'kanji' && item.kanjiData && onInspectKanji) {
       onInspectKanji(item.kanjiData);
       onClose();
     } else if (item.referenceTab && onOpenReference) {
@@ -354,7 +465,15 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             <span>Close: <kbd className="text-foreground font-semibold">ESC</kbd></span>
           </div>
           <div>
-            <span>JLPT N2 Command Palette</span>
+            <button
+              type="button"
+              data-testid="cmd-deep-search-toggle"
+              aria-pressed={deepSearchEnabled}
+              onClick={() => setDeepSearchEnabled((prev) => !prev)}
+              className="hover:text-foreground underline decoration-dotted cursor-pointer"
+            >
+              {deepSearchEnabled ? 'All 174 Lessons: ON' : 'All 174 Lessons: OFF'}
+            </button>
           </div>
         </div>
       }
@@ -577,6 +696,26 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                     title="Open in N5 Reference Workbench"
                   >
                     Open Ref
+                  </Button>
+                )}
+
+                {item.lessonId && onSelectLesson && (
+                  <Button
+                    type="button"
+                    data-testid={`cmd-open-lesson-${item.lessonId}`}
+                    variant="tint-indigo"
+                    size="xs"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (item.lessonId) {
+                        onSelectLesson(item.lessonId);
+                        onClose();
+                      }
+                    }}
+                    rightIcon={<ArrowRight className="w-3 h-3" />}
+                    title={`Open lesson ${item.lessonId.toUpperCase()}`}
+                  >
+                    Lesson
                   </Button>
                 )}
 

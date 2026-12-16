@@ -64,6 +64,7 @@ interface HomeScreenProps {
   longestStreak?: number;
   todayCompletedWords?: number;
   trueRetention?: number | null;
+  onOpenPlacement?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -86,8 +87,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   totalLessonsInLevel,
   streakDays,
   trueRetention,
+  onOpenPlacement,
 }) => {
-  const goalMinutes = profile.dailyTargetMinutes || 360;
+  const goalMinutes = profile.dailyTargetMinutes || 90;
   const goalLabel =
     goalMinutes >= 60 && goalMinutes % 60 === 0 ? `${goalMinutes / 60}h` : `${goalMinutes}m`;
   const goalTitlePeriod =
@@ -290,7 +292,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         }
         subtitle={`JLPT ${activeLesson.level} Track • ${Math.round(progressPercent)}% of today's daily goal`}
         actions={
-          <div className="flex items-center gap-2.5" data-testid="home-top-goal-streak">
+          <div className="flex items-center gap-2.5 flex-wrap" data-testid="home-top-goal-streak">
+            {onOpenPlacement && (
+              <Button
+                type="button"
+                data-testid="home-placement-quiz-btn"
+                variant="secondary"
+                size="xs"
+                onClick={onOpenPlacement}
+                className="font-mono"
+              >
+                Placement Quiz
+              </Button>
+            )}
             <div
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs font-semibold shadow-2xs"
               title="Consecutive daily study streak"

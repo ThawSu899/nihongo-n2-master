@@ -97,9 +97,16 @@ export function renderTextWithKanji(
   kanjiClassName?: string
 ): React.ReactNode {
   const chars = Array.from(text);
-  return chars.map((ch, idx) => {
+  const nodes: React.ReactNode[] = [];
+  let textBuffer = '';
+
+  chars.forEach((ch, idx) => {
     if (isKanjiChar(ch)) {
-      return (
+      if (textBuffer) {
+        nodes.push(textBuffer);
+        textBuffer = '';
+      }
+      nodes.push(
         <InteractiveKanjiSpan
           key={idx}
           char={ch}
@@ -108,9 +115,15 @@ export function renderTextWithKanji(
           className={kanjiClassName}
         />
       );
+    } else {
+      textBuffer += ch;
     }
-    return ch;
   });
+
+  if (textBuffer) {
+    nodes.push(textBuffer);
+  }
+  return nodes;
 }
 
 export interface InteractiveKanjiTextProps {

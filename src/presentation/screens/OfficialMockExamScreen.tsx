@@ -28,6 +28,7 @@ import {
 import { DokkaiPassageModel } from '../../domain/assessment/dokkai-catalog';
 import { ChoukaiScenario } from '../../domain/assessment/choukai-catalog';
 import { ChoukaiAudioEngine, ChoukaiSpeed } from '../../domain/audio/choukai-audio-engine';
+import { db } from '../../data/db/dexie-db';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { Button } from '../components/ui/Button';
 import { ModalShell } from '../components/ui/ModalShell';
@@ -79,11 +80,41 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   const examData = useMemo(() => buildOfficialN2MockExam(), []);
 
   // Exam state
-  const [activeSection, setActiveSection] = useState<MockExamSection>('section_1');
+  const [activeSection, setActiveSection] = useState<MockExamSection>(() => {
+    if (typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
+      try {
+        const raw = sessionStorage.getItem('nihongo_official_mock_checkpoint_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.activeSection === 'section_2') return 'section_2';
+        }
+      } catch {
+        // Ignore checkpoint parse failure
+      }
+    }
+    return 'section_1';
+  });
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<
     Record<string, { choice: string | null; timeSpent: number; isFlagged: boolean }>
-  >({});
+  >(() => {
+    if (typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
+      try {
+        const raw = sessionStorage.getItem('nihongo_official_mock_checkpoint_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.answers && typeof parsed.answers === 'object') {
+            return parsed.answers;
+          }
+        }
+      } catch {
+        // Ignore checkpoint parse failure
+      }
+    }
+    return {};
+  });
+  const [strictOnePlayAudio, setStrictOnePlayAudio] = useState<boolean>(false);
+  const [playedScenarioIds, setPlayedScenarioIds] = useState<Record<string, number>>({});
   const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
 
   // Timers: Wall-clock section countdown & total elapsed (never pauses when inactive)
@@ -108,6 +139,20 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   const [showExitConfirmModal, setShowExitConfirmModal] = useState<boolean>(false);
   const [scoreReport, setScoreReport] = useState<MockExamScoreReport | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'missed' | 'flagged'>('all');
+
+  useEffect(() => {
+    if (scoreReport) return;
+    if (typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
+      try {
+        sessionStorage.setItem(
+          'nihongo_official_mock_checkpoint_v1',
+          JSON.stringify({ activeSection, answers, updatedAt: Date.now() })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  }, [activeSection, answers, scoreReport]);
 
   // Dokkai Reading Pane preferences
   const [dokkaiFuriganaMode, setDokkaiFuriganaMode] = useState<'off' | 'adaptive' | 'full'>('adaptive');
@@ -236,9 +281,17 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   // Play audio toggle
   const handleToggleAudio = () => {
     if (!audioEngineRef.current) return;
+    const scenarioId = activeQuestionMeta?.choukaiScenarioId || 'default';
+    if (!isAudioPlaying && strictOnePlayAudio && (playedScenarioIds[scenarioId] || 0) >= 1) {
+      return;
+    }
     if (isAudioPlaying) {
       audioEngineRef.current.pause();
     } else {
+      setPlayedScenarioIds((prev) => ({
+        ...prev,
+        [scenarioId]: (prev[scenarioId] || 0) + 1,
+      }));
       audioEngineRef.current.play();
     }
   };
@@ -376,8 +429,56 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
 
     setScoreReport(report);
 
-    // Persist to DB
+    // Persist to DB (Exam history + Skill Radar assessment analytics) and clear checkpoint
     await MockExamEngine.persistMockExamResult(report);
+    try {
+      await db.assessments.put({
+        id: report.id,
+        type: 'level',
+        level: 'N2',
+        takenAt: report.completedAt || new Date().toISOString(),
+        score: report.overallRawScore.pct,
+        accuracy: report.overallRawScore.pct / 100,
+        totalQuestions: report.overallRawScore.total,
+        correctQuestions: report.overallRawScore.correct,
+        durationSeconds: report.durationSeconds,
+        bySkill: {
+          vocab: {
+            correct: report.languageRawScore.correct,
+            total: report.languageRawScore.total,
+            accuracy: report.languageRawScore.pct / 100,
+          },
+          kanji: { correct: 0, total: 0, accuracy: 1 },
+          grammar: {
+            correct: report.languageRawScore.correct,
+            total: report.languageRawScore.total,
+            accuracy: report.languageRawScore.pct / 100,
+          },
+          reading: {
+            correct: report.readingRawScore.correct,
+            total: report.readingRawScore.total,
+            accuracy: report.readingRawScore.pct / 100,
+          },
+          listening: {
+            correct: report.listeningRawScore.correct,
+            total: report.listeningRawScore.total,
+            accuracy: report.listeningRawScore.pct / 100,
+          },
+        },
+        passed: report.passed,
+        weakSkills: ([
+          report.languageRawScore.pct < 70 ? 'grammar' : null,
+          report.readingRawScore.pct < 70 ? 'reading' : null,
+          report.listeningRawScore.pct < 70 ? 'listening' : null,
+        ].filter(Boolean)) as Array<'grammar' | 'reading' | 'listening'>,
+        failedItemIds: report.missedQuestionIds,
+      });
+    } catch {
+      // Non-fatal if IndexedDB assessments table is unavailable
+    }
+    if (typeof window !== 'undefined' && typeof sessionStorage !== 'undefined') {
+      sessionStorage.removeItem('nihongo_official_mock_checkpoint_v1');
+    }
 
     if (onExamCompleted) {
       onExamCompleted(report);
@@ -762,19 +863,33 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           </div>
                         </div>
 
-                        {/* Speed Pills */}
-                        <SegmentedControl
-                          variant="primary"
-                          size="sm"
-                          ariaLabel="Choukai playback speed"
-                          value={String(audioSpeed)}
-                          onChange={(val) => handleChangeAudioSpeed(Number(val) as ChoukaiSpeed)}
-                          className="font-mono"
-                          options={([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => ({
-                            value: String(spd),
-                            label: `${spd}x`,
-                          }))}
-                        />
+                        {/* Speed Pills & Strict 1x Toggle */}
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <button
+                            type="button"
+                            data-testid="official-mock-strict-audio-toggle"
+                            onClick={() => setStrictOnePlayAudio((prev) => !prev)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border cursor-pointer transition ${
+                              strictOnePlayAudio
+                                ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-bold'
+                                : 'bg-card border-border text-muted-foreground hover:text-foreground'
+                            }`}
+                          >
+                            {strictOnePlayAudio ? 'Exam 1x Limit: ON' : 'Unlimited Replay'}
+                          </button>
+                          <SegmentedControl
+                            variant="primary"
+                            size="sm"
+                            ariaLabel="Choukai playback speed"
+                            value={String(audioSpeed)}
+                            onChange={(val) => handleChangeAudioSpeed(Number(val) as ChoukaiSpeed)}
+                            className="font-mono"
+                            options={([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => ({
+                              value: String(spd),
+                              label: `${spd}x`,
+                            }))}
+                          />
+                        </div>
                       </div>
 
                       {/* Waveform & Play Controller */}
@@ -783,6 +898,11 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           variant="primary"
                           size="md"
                           onClick={handleToggleAudio}
+                          disabled={
+                            !isAudioPlaying &&
+                            strictOnePlayAudio &&
+                            (playedScenarioIds[scenario.id] || 0) >= 1
+                          }
                           title={isAudioPlaying ? 'Pause Audio' : 'Play Scenario Dialogue'}
                           aria-label={isAudioPlaying ? 'Pause Audio' : 'Play Scenario Dialogue'}
                           className="w-11 h-11 px-0 shrink-0"

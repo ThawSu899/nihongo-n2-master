@@ -113,15 +113,15 @@ describe('Audit 10f: All 10 New Improvements Verification', () => {
         path.resolve(process.cwd(), 'src/presentation/screens/SettingsScreen.tsx'),
         'utf8'
       );
-      expect(settingsSrc).toContain('appendBulkMasteryToBackupJson(await BackupManager.exportToJson())');
-      expect(settingsSrc).toContain('extractAndRestoreBulkMasteryFromBackupJson(backupJson)');
+      expect(settingsSrc).toContain('exportFullBackupSnapshot');
+      expect(settingsSrc).toContain('restoreFullBackupSnapshot');
 
       const diagSrc = fs.readFileSync(
         path.resolve(process.cwd(), 'src/presentation/components/StorageDiagnosticsModal.tsx'),
         'utf8'
       );
-      expect(diagSrc).toContain('appendBulkMasteryToBackupJson');
-      expect(diagSrc).toContain('extractAndRestoreBulkMasteryFromBackupJson');
+      expect(diagSrc).toContain('exportFullBackupSnapshot');
+      expect(diagSrc).toContain('restoreFullBackupSnapshot');
 
       const autoBackupSrc = fs.readFileSync(
         path.resolve(process.cwd(), 'src/services/google-drive-auto-backup.ts'),

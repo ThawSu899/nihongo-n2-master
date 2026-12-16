@@ -22,6 +22,9 @@ import {
 } from '../../domain/models/types';
 import { useAudioPlayer, cleanJapanesePrompt } from '../hooks/useAudioPlayer';
 import { GrammarContrastModal } from '../components/GrammarContrastModal';
+import { KanjiDrawer } from '../components/KanjiDrawer';
+import { InteractiveKanjiText } from '../components/InteractiveKanjiText';
+import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import {
   TTS_SPEED_PRESETS,
   BLIND_LISTENING_STORAGE_KEY,
@@ -216,8 +219,16 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   const [restoredFromStage, setRestoredFromStage] = useState<number | null>(null);
   const hasCheckedRecoveryRef = useRef<boolean>(false);
   const vocabContainerRef = useRef<HTMLDivElement>(null);
-  const [isKanjiDrawerOpen] = useState(false);
+  const [selectedKanji, setSelectedKanji] = useState<KanjiDetail | null>(null);
+  const [selectedKanjiContext, setSelectedKanjiContext] = useState<string | undefined>(undefined);
+  const isKanjiDrawerOpen = Boolean(selectedKanji);
   const [contrastPairId, setContrastPairId] = useState<string | null>(null);
+
+  const handleInspectKanji = useCallback((char: string, contextSentence: string) => {
+    if (!isKanjiChar(char)) return;
+    setSelectedKanji(getOrDecomposeKanji(char, contextSentence));
+    setSelectedKanjiContext(contextSentence);
+  }, []);
 
   // Blind Listening Mode preference & Active TTS Loop Controller
   const [isSpeakingTts, setIsSpeakingTts] = useState<boolean>(false);
@@ -1484,6 +1495,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               onStopAudio={stop}
               onAdvanceStage={() => setCurrentStage(6)}
               sentenceRowRefs={sentenceRowRefs}
+              onInspectKanji={handleInspectKanji}
             />
           )}
 
@@ -2110,7 +2122,14 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   <div className="space-y-1">
                     {testIncorrectQuestions.slice(0, 3).map((q, idx) => (
                       <div key={idx} className="text-[11px] text-muted-foreground truncate font-japanese">
-                        • {q.prompt} → <strong className="text-foreground">{q.answer}</strong>
+                        •{' '}
+                        <InteractiveKanjiText
+                          text={q.prompt}
+                          sentenceContext={q.prompt}
+                          onInspectKanji={handleInspectKanji}
+                          kanjiClassName="hover:text-primary"
+                        />{' '}
+                        → <strong className="text-foreground">{q.answer}</strong>
                       </div>
                     ))}
                   </div>
@@ -2159,6 +2178,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         isOpen={Boolean(contrastPairId)}
         highlightPairId={contrastPairId || undefined}
         onClose={() => setContrastPairId(null)}
+      />
+
+      <KanjiDrawer
+        kanji={selectedKanji}
+        isOpen={isKanjiDrawerOpen}
+        onClose={() => setSelectedKanji(null)}
+        sentenceContext={selectedKanjiContext}
       />
     </PageContainer>
   );
