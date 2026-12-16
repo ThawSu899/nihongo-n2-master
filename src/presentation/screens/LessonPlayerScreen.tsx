@@ -1258,7 +1258,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   const progressPct = Math.round(((currentStage - 1) / (STAGE_NAMES.length - 1)) * 100);
 
   return (
-    <PageContainer size="standard" spacing="normal" className="pb-20 sm:pb-12">
+    <PageContainer size="standard" spacing="normal" className="lg:max-w-6xl pb-20 sm:pb-12">
       {/* Learning Header, Stage Minimap & Audio Controls */}
       {restoredFromStage !== null && (
         <PaperCard

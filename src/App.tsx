@@ -145,6 +145,14 @@ const ViewLoadingFallback: React.FC = () => (
   </div>
 );
 
+function getKeepAliveTransitionProps(isActive: boolean) {
+  return {
+    initial: { opacity: 0, y: 8 },
+    animate: isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 },
+    transition: { duration: 0.18, ease: 'easeOut' as const },
+  };
+}
+
 function AppShell() {
   const appSession = useAppSessionOptional();
   const feedback = useUIFeedbackOptional();
@@ -847,12 +855,13 @@ function AppShell() {
             <Suspense fallback={<ViewLoadingFallback />}>
             {/* Selective Lazy Keep-Alive Layer: mounts only on first entry / while active */}
             {shouldMountAITutor && (
-              <div
+              <motion.div
                 data-testid="keepalive-ai-tutor"
                 data-view-active={currentView === 'ai-tutor'}
                 hidden={currentView !== 'ai-tutor'}
                 inert={currentView !== 'ai-tutor' ? true : undefined}
                 aria-hidden={currentView !== 'ai-tutor'}
+                {...getKeepAliveTransitionProps(currentView === 'ai-tutor')}
                 className={
                   currentView === 'ai-tutor' ? 'w-full h-full flex-1 min-h-0 flex flex-col' : 'hidden'
                 }
@@ -865,16 +874,17 @@ function AppShell() {
                   onOpenNotesHub={() => setIsNotesHubOpen(true)}
                   isViewActive={currentView === 'ai-tutor'}
                 />
-              </div>
+              </motion.div>
             )}
 
             {shouldMountPlayer && (
-              <div
+              <motion.div
                 data-testid="keepalive-player"
                 data-view-active={currentView === 'player'}
                 hidden={currentView !== 'player'}
                 inert={currentView !== 'player' ? true : undefined}
                 aria-hidden={currentView !== 'player'}
+                {...getKeepAliveTransitionProps(currentView === 'player')}
                 className={currentView === 'player' ? 'w-full' : 'hidden'}
               >
                 <LessonPlayerScreen
@@ -889,16 +899,17 @@ function AppShell() {
                   onTestActiveChange={handlePlayerTestActiveChange}
                   isViewActive={currentView === 'player'}
                 />
-              </div>
+              </motion.div>
             )}
 
             {shouldMountMockExam && (
-              <div
+              <motion.div
                 data-testid="keepalive-mock-exam"
                 data-view-active={currentView === 'mock-exam'}
                 hidden={currentView !== 'mock-exam'}
                 inert={currentView !== 'mock-exam' ? true : undefined}
                 aria-hidden={currentView !== 'mock-exam'}
+                {...getKeepAliveTransitionProps(currentView === 'mock-exam')}
                 className={currentView === 'mock-exam' ? 'w-full' : 'hidden'}
               >
                 <MockExamScreen
@@ -911,16 +922,17 @@ function AppShell() {
                   onTestActiveChange={setIsMockExamRunning}
                   isViewActive={currentView === 'mock-exam'}
                 />
-              </div>
+              </motion.div>
             )}
 
             {shouldMountTests && (
-              <div
+              <motion.div
                 data-testid="keepalive-tests"
                 data-view-active={currentView === 'tests'}
                 hidden={currentView !== 'tests'}
                 inert={currentView !== 'tests' ? true : undefined}
                 aria-hidden={currentView !== 'tests'}
+                {...getKeepAliveTransitionProps(currentView === 'tests')}
                 className={currentView === 'tests' ? 'w-full' : 'hidden'}
               >
                 <TestsScreen
@@ -931,7 +943,7 @@ function AppShell() {
                   onDrillActiveChange={handleTestsDrillActiveChange}
                   isViewActive={currentView === 'tests'}
                 />
-              </div>
+              </motion.div>
             )}
 
             {/* Regular non-keep-alive views */}

@@ -465,7 +465,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     };
 
     return (
-      <PageContainer size="narrow" spacing="normal" className="max-w-xl pb-20 sm:pb-12">
+      <PageContainer size="standard" spacing="normal" className="max-w-xl lg:max-w-2xl pb-20 sm:pb-12">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground font-myanmar">
           <button
             type="button"
@@ -502,7 +502,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   // 2. Ghost Quarantine Hub Screen
   if (viewMode === 'ghosts') {
     return (
-      <PageContainer size="standard" spacing="normal" className="max-w-3xl pb-20 sm:pb-12 font-myanmar">
+      <PageContainer size="standard" spacing="normal" className="max-w-3xl lg:max-w-4xl pb-20 sm:pb-12 font-myanmar">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
@@ -548,7 +548,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
   if (cards.length === 0) {
     return (
-      <PageContainer size="narrow" spacing="normal" className="max-w-lg pb-20 sm:pb-12 font-myanmar">
+      <PageContainer size="standard" spacing="normal" className="max-w-lg lg:max-w-2xl pb-20 sm:pb-12 font-myanmar">
         <PaperCard variant="default" radius="3xl" padding="lg" accent="emerald" className="text-center space-y-6">
           <JapaneseIllustration kind="daruma" />
 
@@ -655,7 +655,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   ];
 
   return (
-    <PageContainer size="narrow" spacing="normal" className="max-w-2xl pb-20 sm:pb-12">
+    <PageContainer size="standard" spacing="normal" className="max-w-2xl lg:max-w-4xl pb-20 sm:pb-12">
       {/* Top SRS Control Bar & Queue Progress */}
       <PaperCard variant="default" radius="2xl" padding="sm" className="space-y-3 font-myanmar">
         {/* Row 1: Exit, Queue/Ghost SegmentedControl, Card Index & Band */}
