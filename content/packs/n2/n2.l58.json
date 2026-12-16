@@ -1006,10 +1006,17 @@
           "preview": true
         },
         {
-          "word": "展開",
-          "reading": "てんかい",
-          "meaning": "development / unfolding",
-          "meaningMy": "ဖြစ်ပေါ်တိုးတက်မှု",
+          "word": "運転",
+          "reading": "うんてん",
+          "meaning": "driving / operation",
+          "meaningMy": "မောင်းနှင်ခြင်း / စက်လည်ပတ်ခြင်း",
+          "preview": false
+        },
+        {
+          "word": "転勤",
+          "reading": "てんきん",
+          "meaning": "job transfer / relocation",
+          "meaningMy": "အလုပ်နေရာ ပြောင်းရွှေ့တာဝန်ထမ်းဆောင်ခြင်း",
           "preview": false
         },
         {

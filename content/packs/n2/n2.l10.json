@@ -1010,9 +1010,10 @@
           "preview": false
         },
         {
-          "word": "格安",
-          "reading": "かくやす",
-          "meaning": "bargain price",
+          "word": "割引",
+          "reading": "わりびき",
+          "meaning": "discount / price reduction",
+          "meaningMy": "ဈေးလျှော့ပေးခြင်း / လျှော့ဈေး",
           "preview": true
         }
       ],
