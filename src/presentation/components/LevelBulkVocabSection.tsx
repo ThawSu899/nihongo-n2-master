@@ -25,6 +25,7 @@ import { StatusBadge } from './ui/StatusBadge';
 import { Button } from './ui/Button';
 import { ProgressBar } from './ui/ProgressBar';
 import { EmptyStateCard } from './ui/EmptyStateCard';
+import { LoadingState } from './ui/LoadingState';
 
 export interface LevelBulkVocabQuizItem {
   vocab: Vocabulary;
@@ -122,12 +123,12 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
 }) => {
   if (loading) {
     return (
-      <div className="p-16 text-center space-y-3">
-        <div className="w-8 h-8 mx-auto border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs text-muted-foreground font-mono">
-          {`Loading JLPT ${selectedLevel} comprehensive vocabulary deck...`}
-        </p>
-      </div>
+      <LoadingState
+        size="lg"
+        className="p-16"
+        label={`Loading JLPT ${selectedLevel} comprehensive vocabulary deck...`}
+        labelClassName="text-xs text-muted-foreground font-mono"
+      />
     );
   }
 

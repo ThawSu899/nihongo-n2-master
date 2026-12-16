@@ -32,6 +32,7 @@ import {
   SessionChatMessage,
 } from '../context/AppSessionContext';
 import { UserProfile, LessonPack } from '../../domain/models/types';
+import { LoadingState } from '../components/ui/LoadingState';
 import { db, AINoteRecord, AIChatSession, AIChatMessage } from '../../data/db/dexie-db';
 import { ContentLoader } from '../../data/content/content-loader';
 import {
@@ -1992,9 +1993,13 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 <div className="w-7 h-7 rounded-lg bg-card text-indigo-600 dark:text-indigo-400 border border-border flex items-center justify-center shrink-0 shadow-xs animate-pulse">
                   <Sparkles className="w-4 h-4" />
                 </div>
-                <div className="p-3.5 rounded-2xl rounded-tl-xs bg-card border border-border shadow-xs flex items-center space-x-2 text-xs text-foreground">
-                  <div className="w-3.5 h-3.5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-                  <span className="font-myanmar">AI 先生 ချိတ်ဆက်စဉ်းစားနေပါသည်...</span>
+                <div className="p-3.5 rounded-2xl rounded-tl-xs bg-card border border-border shadow-xs">
+                  <LoadingState
+                    size="xs"
+                    layout="inline"
+                    label="AI 先生 ချိတ်ဆက်စဉ်းစားနေပါသည်..."
+                    labelClassName="font-myanmar text-xs text-foreground leading-[1.68] py-0.5"
+                  />
                 </div>
               </div>
             )}

@@ -76,13 +76,13 @@ const ConjugationKeigoLab = lazy(() =>
 );
 
 const TestsTabFallback: React.FC = () => (
-  <div
-    data-testid="tests-tab-fallback"
-    className="min-h-[30vh] w-full flex flex-col items-center justify-center gap-2 text-muted-foreground"
-  >
-    <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-    <span className="text-xs font-mono tracking-wider">LOADING WORKBENCH...</span>
-  </div>
+  <LoadingState
+    testId="tests-tab-fallback"
+    size="md"
+    className="min-h-[30vh]"
+    label="LOADING WORKBENCH..."
+    labelClassName="text-xs font-mono tracking-wider text-muted-foreground"
+  />
 );
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
@@ -93,6 +93,7 @@ import {
 
 export { SUPPLEMENT_DOKKAI_PASSAGES, ALL_DOKKAI_PASSAGES };
 import { PageContainer } from '../components/ui/PageContainer';
+import { LoadingState } from '../components/ui/LoadingState';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
@@ -912,7 +913,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                         onClick={handleSubmitDrillAnswer}
                         disabled={!drillSelectedChoice}
                       >
-                        <span className="font-myanmar">အဖြေစစ်ဆေးမည် (Check)</span>
+                        <span className="font-myanmar leading-[1.68] py-0.5">အဖြေစစ်ဆေးမည် (Check)</span>
                       </Button>
                     ) : (
                       <Button
@@ -921,7 +922,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                         onClick={handleNextDrillQuestion}
                         rightIcon={<ChevronRight className="w-4 h-4" />}
                       >
-                        <span className="font-myanmar">
+                        <span className="font-myanmar leading-[1.68] py-0.5">
                           {currentDrillIndex < activeDrill.questions.length - 1
                             ? 'နောက်မေးခွန်းသို့ (Next)'
                             : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
@@ -1730,7 +1731,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                       Current Step
                     </StatusBadge>
                   </div>
-                  <h3 className="text-xs font-bold text-foreground font-myanmar">
+                  <h3 className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
                     Step 1: First Lesson (ပထမဆုံး သင်ခန်းစာ)
                   </h3>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -1747,7 +1748,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                       Next Up
                     </StatusBadge>
                   </div>
-                  <h3 className="text-xs font-bold text-foreground font-myanmar">
+                  <h3 className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
                     Step 2: First SRS Review (ပထမဆုံး SRS ကတ်လေ့ကျင့်မှု)
                   </h3>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -1764,7 +1765,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                       Milestone
                     </StatusBadge>
                   </div>
-                  <h3 className="text-xs font-bold text-foreground font-myanmar">
+                  <h3 className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
                     Step 3: First Assessment (ပထမဆုံး အကဲဖြတ် စာမေးပွဲ)
                   </h3>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -1792,7 +1793,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--tone-amber-fg)] block">
                         Recommended Next Step · အကြံပြုထားသော နောက်တစ်ဆင့်
                       </span>
-                      <h3 className="text-sm sm:text-base font-bold text-foreground font-myanmar">
+                      <h3 className="text-sm sm:text-base font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
                         {recommendation.title}
                       </h3>
                     </div>

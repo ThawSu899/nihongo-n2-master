@@ -196,6 +196,7 @@ function AppShell() {
   const [referenceWorkbenchTab, setReferenceWorkbenchTab] = useState<'counters' | 'expressions' | 'mistakes'>('counters');
   const [pendingRecoveryExam, setPendingRecoveryExam] = useState<ExamSessionCheckpoint | null>(null);
   const [pendingRecoveryLesson, setPendingRecoveryLesson] = useState<LessonSessionCheckpoint | null>(null);
+  const [isSrsFocusMode, setIsSrsFocusMode] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
 
   const { registerModal, unregisterModal } = useGlobalShortcuts();
@@ -692,7 +693,8 @@ function AppShell() {
     (currentView === 'player' && isPlayerTestActive) ||
     (currentView === 'tests' && isTestsFormalActive) ||
     (currentView === 'mock-exam' && isMockExamRunning);
-  const hideBottomDock = isActiveViewTestFocused || currentView === 'player';
+  const isSrsFocusedView = currentView === 'srs' && isSrsFocusMode;
+  const hideBottomDock = isActiveViewTestFocused || currentView === 'player' || isSrsFocusedView;
 
   const shouldMountAITutor = currentView === 'ai-tutor' || hasVisitedAITutor;
   const shouldMountPlayer = currentView === 'player' || hasActiveLessonSession;
@@ -731,39 +733,43 @@ function AppShell() {
 
       {/* Main Content Viewport */}
       <div className={`flex-1 flex flex-col min-w-0 ${isAITutorView ? 'h-full min-h-0 overflow-hidden' : ''}`}>
-        {/* Hide global Header & VOCAB SRS Timer bar on AI Tutor tab; show again on other sections */}
-        {!isAITutorView && (
-          <>
-            <Header
-              profile={profile}
-              todayMinutes={todayStudiedMinutes}
-              onNavigate={navigateToView}
-              isTestActive={isActiveViewTestFocused}
-              onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
-              onOpenSearch={() => setIsCommandPaletteOpen(true)}
-              timerRemainingSec={
-                timerState.state === 'running' || timerState.state === 'paused' ? remainingSec : null
-              }
-              isPomodoroRunning={timerState.state === 'running'}
-              isPomodoroSprint={
-                timerState.targetMinutes === 25 || Boolean(timerState.blockId?.includes('pomodoro'))
-              }
-            />
+        {/* Hide global Header & VOCAB SRS Timer bar on AI Tutor or SRS Focus Mode; show again on other sections */}
+        {!isSrsFocusedView && (
+          <React.Fragment>
+            {!isAITutorView && (
+              <>
+                <Header
+                  profile={profile}
+                  todayMinutes={todayStudiedMinutes}
+                  onNavigate={navigateToView}
+                  isTestActive={isActiveViewTestFocused}
+                  onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
+                  onOpenSearch={() => setIsCommandPaletteOpen(true)}
+                  timerRemainingSec={
+                    timerState.state === 'running' || timerState.state === 'paused' ? remainingSec : null
+                  }
+                  isPomodoroRunning={timerState.state === 'running'}
+                  isPomodoroSprint={
+                    timerState.targetMinutes === 25 || Boolean(timerState.blockId?.includes('pomodoro'))
+                  }
+                />
 
-            {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
-            <TimerWidget
-              timerState={timerState}
-              elapsedSec={elapsedSec}
-              remainingSec={remainingSec}
-              isIdlePaused={isIdlePaused}
-              onPause={pauseTimer}
-              onResume={resumeTimer}
-              onFinish={finishBlock}
-              onSkip={skipBlock}
-              todayStudiedMinutes={todayStudiedMinutes}
-              onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
-            />
-          </>
+                {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
+                <TimerWidget
+                  timerState={timerState}
+                  elapsedSec={elapsedSec}
+                  remainingSec={remainingSec}
+                  isIdlePaused={isIdlePaused}
+                  onPause={pauseTimer}
+                  onResume={resumeTimer}
+                  onFinish={finishBlock}
+                  onSkip={skipBlock}
+                  todayStudiedMinutes={todayStudiedMinutes}
+                  onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
+                />
+              </>
+            )}
+          </React.Fragment>
         )}
 
         {/* Single source of responsive safe-area bottom clearance across views */}
@@ -995,6 +1001,8 @@ function AppShell() {
                     <SRSReviewScreen
                       onBack={handleBackToHome}
                       onReviewsCompleted={refreshAppData}
+                      isFocusMode={isSrsFocusMode}
+                      onToggleFocusMode={() => setIsSrsFocusMode((prev) => !prev)}
                     />
                   )}
 

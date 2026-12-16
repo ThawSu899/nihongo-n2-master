@@ -289,6 +289,45 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </span>
         }
         subtitle={`JLPT ${activeLesson.level} Track • ${Math.round(progressPercent)}% of today's daily goal`}
+        actions={
+          <div className="flex items-center gap-2.5" data-testid="home-top-goal-streak">
+            <div
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs font-semibold shadow-2xs"
+              title="Consecutive daily study streak"
+              data-testid="home-top-streak-pill"
+            >
+              <Flame className="w-3.5 h-3.5 fill-current shrink-0" />
+              <span className="font-mono tabular-nums">{effectiveStreak}d</span>
+            </div>
+            <div
+              className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-2xl bg-card border border-border shadow-2xs"
+              title={`Daily goal: ${todayMinutes}/${goalMinutes} min`}
+              data-testid="home-top-goal-ring"
+            >
+              <ProgressRing
+                percent={progressPercent}
+                size={34}
+                strokeWidth={3.5}
+                tone={(() => {
+                  const t = getJlptLevelStyle(activeLesson.level).tone;
+                  return t === 'neutral' ? 'indigo' : t;
+                })()}
+              >
+                <span className="text-[10px] font-mono font-bold text-foreground tabular-nums">
+                  {progressPercent}%
+                </span>
+              </ProgressRing>
+              <div className="leading-tight hidden sm:block">
+                <span className="block text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                  Daily Goal
+                </span>
+                <span className="block text-xs font-mono font-semibold text-foreground tabular-nums">
+                  {todayMinutes}/{goalMinutes}m
+                </span>
+              </div>
+            </div>
+          </div>
+        }
       />
 
       {/* =========================================================================

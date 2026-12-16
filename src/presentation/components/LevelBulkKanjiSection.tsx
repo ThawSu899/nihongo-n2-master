@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -21,6 +21,7 @@ import { StatusBadge } from './ui/StatusBadge';
 import { Button } from './ui/Button';
 import { ProgressBar } from './ui/ProgressBar';
 import { EmptyStateCard } from './ui/EmptyStateCard';
+import { LoadingState } from './ui/LoadingState';
 
 export interface LevelBulkKanjiQuizItem {
   kanji: KanjiCardItem;
@@ -115,12 +116,12 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
 }) => {
   if (kanjiLoading) {
     return (
-      <div className="p-16 text-center space-y-3">
-        <div className="w-8 h-8 mx-auto border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs text-muted-foreground font-mono">
-          {`Loading JLPT ${selectedLevel} Kanji Deck...`}
-        </p>
-      </div>
+      <LoadingState
+        size="lg"
+        className="p-16"
+        label={`Loading JLPT ${selectedLevel} Kanji Deck...`}
+        labelClassName="text-xs text-muted-foreground font-mono"
+      />
     );
   }
 
@@ -178,10 +179,18 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
         </div>
 
         {currentKanjiDrill && (
-          <div
-            onClick={onToggleKanjiReveal}
-            className="group relative min-h-[380px] bg-card border border-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between items-center text-center cursor-pointer shadow-lg hover:border-primary/60 transition-all select-none"
-          >
+          <div className="perspective-1000" style={{ perspective: 1000 }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${currentKanjiDrill.literal}-${isKanjiRevealed ? 'revealed' : 'hidden'}`}
+                initial={{ opacity: 0, rotateY: isKanjiRevealed ? -14 : 14, scale: 0.98 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                exit={{ opacity: 0, rotateY: isKanjiRevealed ? 14 : -14, scale: 0.98 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                onClick={onToggleKanjiReveal}
+                data-testid="bulk-kanji-flashcard"
+                className="group relative min-h-[380px] bg-card border border-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between items-center text-center cursor-pointer shadow-lg hover:border-primary/60 transition-colors select-none"
+              >
             <div className="w-full flex items-center justify-between">
               <span className="text-xs font-mono text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">
                 {`画数: ${currentKanjiDrill.strokeCount}`}
@@ -303,6 +312,8 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                 Space / Click to Flip
               </span>
             </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         )}
 

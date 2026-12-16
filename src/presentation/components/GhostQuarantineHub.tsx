@@ -15,6 +15,7 @@ import { GhostScheduler, GHOST_STAGE_INTERVALS_HOURS } from '../../domain/srs/gh
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { EmptyStateCard } from './ui/EmptyStateCard';
+import { LoadingState } from './ui/LoadingState';
 
 export interface GhostQuarantineHubProps {
   onStartGhostReview?: (ghost: GhostCardRecord) => void;
@@ -87,10 +88,13 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
 
   if (loading) {
     return (
-      <div className="py-12 flex flex-col items-center justify-center space-y-3">
-        <div className="w-8 h-8 border-2 border-rose-500/30 border-t-rose-500 rounded-full animate-spin" />
-        <span className="text-xs text-muted-foreground font-mono">Loading Ghost Quarantine...</span>
-      </div>
+      <LoadingState
+        size="lg"
+        tone="rose"
+        className="py-12"
+        label="Loading Ghost Quarantine..."
+        labelClassName="text-xs text-muted-foreground font-mono"
+      />
     );
   }
 

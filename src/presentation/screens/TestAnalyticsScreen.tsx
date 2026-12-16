@@ -26,6 +26,7 @@ import {
   History,
 } from 'lucide-react';
 import { db } from '../../data/db/dexie-db';
+import { LoadingState } from '../components/ui/LoadingState';
 import {
   TestAnalyticsAggregator,
   TestAnalyticsSummary,
@@ -258,10 +259,13 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
 
   if (loading || !data || !weaknessReport) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-3">
-        <RotateCcw className="w-8 h-8 text-rose-500 animate-spin" />
-        <span className="text-xs text-muted-foreground font-mono">Aggregating test metrics, radar scores &amp; leech logs...</span>
-      </div>
+      <LoadingState
+        size="lg"
+        tone="rose"
+        className="min-h-[50vh]"
+        label="Aggregating test metrics, radar scores & leech logs..."
+        labelClassName="text-xs text-muted-foreground font-mono"
+      />
     );
   }
 
@@ -751,7 +755,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                 onClick={() => onLaunchDrill('mixed_leeches')}
                 leftIcon={<Play className="w-3.5 h-3.5 fill-current" />}
               >
-                <span className="font-myanmar">Launch New Drill (အသစ် လေ့ကျင့်မည်)</span>
+                <span className="font-myanmar leading-[1.68] py-0.5">Launch New Drill (အသစ် လေ့ကျင့်မည်)</span>
               </Button>
             )}
           </div>
@@ -782,7 +786,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                     size="xs"
                     onClick={() => onLaunchDrill('mixed_leeches')}
                   >
-                    <span className="font-myanmar">Launch Weakness Drill (အားနည်းချက် စတင်လေ့ကျင့်မည်)</span>
+                    <span className="font-myanmar leading-[1.68] py-0.5">Launch Weakness Drill (အားနည်းချက် စတင်လေ့ကျင့်မည်)</span>
                   </Button>
                 )}
               </PaperCard>
@@ -807,7 +811,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                           <StatusBadge tone="indigo" size="xs" uppercase className="font-mono font-semibold">
                             Cram Drill
                           </StatusBadge>
-                          <span className="text-xs font-bold text-foreground font-myanmar">
+                          <span className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
                             {catInfo.name} ({catInfo.burmese})
                           </span>
                           <StatusBadge tone="neutral" size="xs" className="font-mono">
@@ -815,7 +819,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                           </StatusBadge>
                         </div>
                         <div className="flex items-center space-x-2 text-[11px] text-muted-foreground">
-                          <span className="font-myanmar text-foreground">{formatBurmeseDate(dateStr)}</span>
+                          <span className="font-myanmar leading-[1.68] py-0.5 text-foreground">{formatBurmeseDate(dateStr)}</span>
                           <span className="text-muted-foreground font-mono">({new Date(dateStr).toLocaleDateString()})</span>
                           {drill.durationSeconds > 0 && (
                             <>
@@ -846,7 +850,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                             onClick={() => onLaunchDrill(mapCategoryToSkill(drill.category))}
                             leftIcon={<RotateCcw className="w-3.5 h-3.5 text-primary" />}
                           >
-                            <span className="font-myanmar">Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
+                            <span className="font-myanmar leading-[1.68] py-0.5">Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
                           </Button>
                         )}
                       </div>
@@ -874,7 +878,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                           <StatusBadge tone="amber" size="xs" uppercase className="font-mono font-semibold">
                             Remediation Plan
                           </StatusBadge>
-                          <span className="text-xs font-bold text-foreground font-myanmar">
+                          <span className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
                             {catInfo.name} ({catInfo.burmese})
                           </span>
                           <span className="text-[10px] font-mono text-muted-foreground">
@@ -882,7 +886,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                           </span>
                         </div>
                         <div className="flex items-center space-x-2 text-[11px] text-muted-foreground">
-                          <span className="font-myanmar text-foreground">{formatBurmeseDate(dateStr)}</span>
+                          <span className="font-myanmar leading-[1.68] py-0.5 text-foreground">{formatBurmeseDate(dateStr)}</span>
                           <span className="text-muted-foreground font-mono">({new Date(dateStr).toLocaleDateString()})</span>
                         </div>
                       </div>
@@ -904,7 +908,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                             onClick={() => onLaunchDrill(mapCategoryToSkill(targetCat))}
                             leftIcon={<RotateCcw className="w-3.5 h-3.5 text-primary" />}
                           >
-                            <span className="font-myanmar">Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
+                            <span className="font-myanmar leading-[1.68] py-0.5">Retake Drill (ထပ်မံလေ့ကျင့်မည်)</span>
                           </Button>
                         )}
                       </div>

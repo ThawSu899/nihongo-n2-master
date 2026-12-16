@@ -26,6 +26,7 @@ import { MetricCard } from '../components/ui/MetricCard';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface QuarantineDrillScreenProps {
   onBack: () => void;
@@ -250,11 +251,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
   };
 
   if (loading) {
-    return (
-      <div className="min-h-[500px] flex items-center justify-center text-muted-foreground">
-        <div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <LoadingState size="lg" className="min-h-[500px]" />;
   }
 
   return (

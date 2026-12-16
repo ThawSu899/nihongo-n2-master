@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { UserProfile, LessonPack } from '../../domain/models/types';
+import { LoadingState } from '../components/ui/LoadingState';
 import {
   diagnoseLearnerFromDB,
   LearnerDiagnosticProfile,
@@ -300,10 +301,13 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
       </PaperCard>
 
       {isLoading ? (
-        <div className="p-12 text-center text-sm text-muted-foreground flex items-center justify-center space-x-2">
-          <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-          <span className="font-myanmar">ဆန်းစစ်ချက်များကို တွက်ချက်နေပါသည်...</span>
-        </div>
+        <LoadingState
+          size="sm"
+          layout="inline"
+          className="p-12"
+          label="ဆန်းစစ်ချက်များကို တွက်ချက်နေပါသည်..."
+          labelClassName="font-myanmar text-sm text-muted-foreground leading-[1.68] py-0.5"
+        />
       ) : diagnostic ? (
         <>
           {/* 2. Overview Metrics Cards */}

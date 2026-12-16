@@ -10,6 +10,8 @@ import {
   Clock,
   Pause,
   Edit3,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import { SRSCard, SRSRating, GhostCardRecord } from '../../domain/models/types';
 import { db } from '../../data/db/dexie-db';
@@ -39,11 +41,14 @@ import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { MetricCard } from '../components/ui/MetricCard';
 import { JapaneseIllustration } from '../components/ui/JapaneseIllustration';
+import { LoadingState } from '../components/ui/LoadingState';
 
 interface SRSReviewScreenProps {
   onBack: () => void;
   onReviewsCompleted: () => void;
   initialLeechDrill?: boolean;
+  isFocusMode?: boolean;
+  onToggleFocusMode?: () => void;
 }
 
 const ITEM_TYPE_STYLES: Record<string, { label: string; tone: StatusTone }> = {
@@ -104,6 +109,8 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   onBack,
   onReviewsCompleted,
   initialLeechDrill = false,
+  isFocusMode = true,
+  onToggleFocusMode,
 }) => {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [cards, setCards] = useState<SRSCard[]>([]);
@@ -530,16 +537,12 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-28 space-y-4 font-myanmar">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
-          className="w-10 h-10 border-2 border-primary/25 border-t-primary rounded-full"
-        />
-        <p className="text-muted-foreground text-xs font-medium tracking-wide leading-relaxed">
-          SRS မှတ်ဉာဏ်လေ့ကျင့်ရေး ကတ်များကို ဆွဲယူနေပါသည်...
-        </p>
-      </div>
+      <LoadingState
+        size="lg"
+        className="py-28 font-myanmar"
+        label="SRS မှတ်ဉာဏ်လေ့ကျင့်ရေး ကတ်များကို ဆွဲယူနေပါသည်..."
+        labelClassName="text-muted-foreground text-xs font-medium tracking-wide leading-[1.68] py-0.5"
+      />
     );
   }
 
@@ -617,6 +620,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
             <button
               type="button"
+              data-testid="srs-exit-btn"
               onClick={onBack}
               className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold tracking-wide transition shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -656,14 +660,34 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       <PaperCard variant="default" radius="2xl" padding="sm" className="space-y-3 font-myanmar">
         {/* Row 1: Exit, Queue/Ghost SegmentedControl, Card Index & Band */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <button
-            type="button"
-            onClick={onBack}
-            className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition py-1.5 px-2.5 -ml-1 rounded-xl hover:bg-muted cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="font-medium">ထွက်မည်</span>
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-testid="srs-exit-btn"
+              onClick={onBack}
+              className="flex items-center gap-1.5 text-foreground bg-muted/70 hover:bg-muted border border-border transition py-1.5 px-3 rounded-xl cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span className="font-semibold font-myanmar leading-[1.68] py-0.5">ထွက်မည် (Exit)</span>
+            </button>
+            {onToggleFocusMode && (
+              <button
+                type="button"
+                data-testid="srs-focus-toggle"
+                aria-pressed={isFocusMode}
+                onClick={onToggleFocusMode}
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  isFocusMode
+                    ? 'bg-primary text-primary-foreground border-primary font-bold shadow-2xs'
+                    : 'bg-card text-muted-foreground border-border hover:text-foreground'
+                }`}
+                title="Toggle distraction-free SRS Focus Mode (hides sidebar and header)"
+              >
+                {isFocusMode ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+                <span>{isFocusMode ? 'Focus: ON' : 'Focus Mode'}</span>
+              </button>
+            )}
+          </div>
 
           <SegmentedControl
             ariaLabel="Select SRS Review Queue or Ghost Quarantine"
