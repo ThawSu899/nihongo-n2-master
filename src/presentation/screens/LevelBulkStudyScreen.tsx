@@ -29,6 +29,7 @@ import {
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { selectUnmasteredSprintItems } from '../../services/bulk-sprint';
+import { enqueueBulkKanjiToSrs, enqueueBulkVocabToSrs } from '../../services/bulk-study-backup';
 import { useAppSessionOptional, LevelDecksFilterState } from '../context/AppSessionContext';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -637,6 +638,42 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
   );
   const masteryPercent =
     kanjiList.length > 0 ? Math.round((masteredCount / kanjiList.length) * 100) : 0;
+
+  const [srsActionNotice, setSrsActionNotice] = useState<string | null>(null);
+
+  const handleSendKanjiToSrs = useCallback(
+    async (items: KanjiCardItem[]) => {
+      try {
+        const res = await enqueueBulkKanjiToSrs(items, selectedLevel);
+        setSrsActionNotice(
+          res.added > 0
+            ? `✓ Added ${res.added} Kanji card(s) to FSRS queue.`
+            : 'Already in FSRS queue.'
+        );
+      } catch {
+        setSrsActionNotice('Could not queue Kanji cards.');
+      }
+      setTimeout(() => setSrsActionNotice(null), 3500);
+    },
+    [selectedLevel]
+  );
+
+  const handleSendVocabToSrs = useCallback(
+    async (items: Vocabulary[]) => {
+      try {
+        const res = await enqueueBulkVocabToSrs(items, selectedLevel);
+        setSrsActionNotice(
+          res.added > 0
+            ? `✓ Added ${res.added} Vocabulary card(s) to FSRS queue.`
+            : 'Already in FSRS queue.'
+        );
+      } catch {
+        setSrsActionNotice('Could not queue Vocabulary cards.');
+      }
+      setTimeout(() => setSrsActionNotice(null), 3500);
+    },
+    [selectedLevel]
+  );
 
   // Toggle or mark Mastered kanji
   const toggleMastery = useCallback(
@@ -1321,6 +1358,14 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
       </PaperCard>
 
       {/* Sticky Multi-Layer Active Recall Masking Bar */}
+      {srsActionNotice && (
+        <div
+          data-testid="bulk-srs-notice"
+          className="px-3.5 py-2 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-mono"
+        >
+          {srsActionNotice}
+        </div>
+      )}
       {bulkTab === 'vocab' && studyMode !== 'quiz' && (
         <ActiveRecallMaskingBar
           maskState={maskState}
@@ -1381,6 +1426,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           onRetryMissedKanji={retryMissedKanji}
           onStartNewKanjiQuiz={startNewKanjiQuiz}
           onStartUnmasteredSprint={startUnmasteredKanjiSprint}
+          onSendToSrs={handleSendKanjiToSrs}
           onSelectKanjiQuizOption={handleSelectKanjiQuizOption}
           onNextKanjiQuizQuestion={handleNextKanjiQuizQuestion}
           onPlayAudio={(word, reading) => play(word, undefined, undefined, reading)}
@@ -1428,6 +1474,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           }}
           onToggleReveal={() => setIsRevealed((prev) => !prev)}
           onOpenReveal={() => setIsRevealed(true)}
+          onSendToSrs={handleSendVocabToSrs}
           onPrevDrill={handlePrevDrill}
           onNextDrill={handleNextDrill}
           onHardLapseDrill={handleHardLapseDrill}

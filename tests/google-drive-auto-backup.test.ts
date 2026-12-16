@@ -168,7 +168,16 @@ describe('Google Drive Automatic 24-Hour Backup Scheduler', () => {
 
       expect(success).toBe(true);
       expect(exportSpy).toHaveBeenCalled();
-      expect(uploadSpy).toHaveBeenCalledWith('{"version": 2, "test": true}', 'mock_valid_token_123');
+      expect(uploadSpy).toHaveBeenCalledTimes(1);
+      const [uploadedPayload, uploadedToken] = uploadSpy.mock.calls[0];
+      expect(uploadedToken).toBe('mock_valid_token_123');
+      expect(JSON.parse(uploadedPayload)).toEqual(
+        expect.objectContaining({
+          version: 2,
+          test: true,
+          bulkKanjiMastery: { N5: [], N4: [], N3: [], N2: [] },
+        })
+      );
 
       const lastSuccess = service.getLastSuccessfulBackup();
       expect(lastSuccess).not.toBeNull();

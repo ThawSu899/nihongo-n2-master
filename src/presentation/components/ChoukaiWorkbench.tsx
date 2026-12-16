@@ -33,6 +33,7 @@ import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dict
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
 import { inferPitchAccent } from '../../domain/audio/pitch-accent';
+import { VoiceMissingBanner } from './VoiceMissingBanner';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
@@ -345,6 +346,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
       </AnimatePresence>
 
       {/* 2. SPLIT-PANE CONTAINER */}
+      <VoiceMissingBanner className="mx-4 mt-3 shrink-0" />
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
         {/* ========================================================= */}
         {/* LEFT PANE: AUDIO STUDIO & 3-STAGE TRANSCRIPT VIEWER      */}

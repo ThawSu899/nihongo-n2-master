@@ -32,6 +32,7 @@ import { StatusBadge } from './ui/StatusBadge';
 import { SoundEqualizer } from './ui/SoundEqualizer';
 import kaiwaSupplementJson from '../../../content/supplements/kaiwa-scenarios.json';
 import { getDefaultShowFurigana } from '../../services/storage';
+import { VoiceMissingBanner } from './VoiceMissingBanner';
 
 export interface KaiwaSpokenExpression {
   phraseJa: string;
@@ -554,6 +555,8 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
           ဂျပန်အသံထွက်ကို နားထောင်ပြီး ချက်ချင်းလိုက်ဆိုပါ။ မိမိအသံကို အသံဖမ်းယူပြီး လှိုင်းပုံစံနှင့် အသံအတက်အကျ (Pitch Accent) ကို စစ်ဆေးနိုင်ပါသည်။
         </p>
       </div>
+
+      <VoiceMissingBanner />
 
       {/* Kaiwa Level Tabs & Situational Dialogue Library */}
       {KAIWA_SUPPLEMENT_SCENARIOS.length > 0 && (

@@ -12,6 +12,7 @@
  */
 
 import { BackupManager } from '../data/backup/backup-manager';
+import { appendBulkMasteryToBackupJson } from './bulk-study-backup';
 import { GoogleDriveService } from '../integrations/drive/google-drive-service';
 import {
   isGoogleConnected,
@@ -385,7 +386,7 @@ export class GoogleDriveAutoBackupService {
 
     try {
       // 3. Export learner data to JSON (read-only export; never modifies DB)
-      const content = await BackupManager.exportToJson();
+      const content = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
 
       // 4. Upload to Google Drive using dedicated auto-backup filename & file ID cache
       await GoogleDriveService.uploadAutoBackup(content, token);

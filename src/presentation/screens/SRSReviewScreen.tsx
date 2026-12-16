@@ -12,8 +12,12 @@ import {
   Edit3,
   Maximize2,
   Minimize2,
+  Plus,
+  Eye,
+  EyeOff,
+  Headphones,
 } from 'lucide-react';
-import { SRSCard, SRSRating, GhostCardRecord } from '../../domain/models/types';
+import { SRSCard, SRSRating, GhostCardRecord, UserProfile } from '../../domain/models/types';
 import { db } from '../../data/db/dexie-db';
 import {
   FSRSScheduler,
@@ -42,8 +46,16 @@ import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { MetricCard } from '../components/ui/MetricCard';
 import { JapaneseIllustration } from '../components/ui/JapaneseIllustration';
 import { LoadingState } from '../components/ui/LoadingState';
+import { CustomSrsCardModal } from '../components/CustomSrsCardModal';
+import {
+  getSuspendedSrsCardIds,
+  suspendSrsCardId,
+  clearSuspendedSrsCardIds,
+  toBasicRomaji,
+} from '../../services/srs-preferences';
 
 interface SRSReviewScreenProps {
+  profile?: UserProfile;
   onBack: () => void;
   onReviewsCompleted: () => void;
   initialLeechDrill?: boolean;
@@ -106,6 +118,7 @@ export function filterSrsCardsByScope(
 }
 
 export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
+  profile,
   onBack,
   onReviewsCompleted,
   initialLeechDrill = false,
@@ -138,6 +151,14 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
   const [levelScope, setLevelScope] = useState<SrsLevelScope>('all');
   const [itemTypeScope, setItemTypeScope] = useState<SrsItemTypeScope>('all');
+  const [suspendedIds, setSuspendedIds] = useState<Set<string>>(() => getSuspendedSrsCardIds());
+  const [isAudioOnlyMode, setIsAudioOnlyMode] = useState<boolean>(false);
+  const [showReadingOnCard, setShowReadingOnCard] = useState<boolean>(
+    () => (profile?.furiganaMode ?? 'always') !== 'never'
+  );
+  const [isCustomModalOpen, setIsCustomModalOpen] = useState<boolean>(false);
+  const dailyReviewCap = profile?.dailyReviewCap ?? 200;
+  const showRomajiHints = Boolean(profile?.showRomaji);
   const [undoSnapshot, setUndoSnapshot] = useState<{
     previousCard: SRSCard;
     queueIndex: number;
@@ -167,13 +188,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
   const isDrawerOpen = selectedKanji !== null;
 
-  // Auto-play Japanese TTS audio when advancing or flipping if opted in
+  // Auto-play Japanese TTS audio when advancing or flipping if opted in or Audio-Only
   useEffect(() => {
     const active = cards[currentIndex];
-    if (!autoPlayAudio || loading || !active || !active.prompt) return;
+    if ((!autoPlayAudio && !isAudioOnlyMode) || loading || !active || !active.prompt) return;
     play(active.prompt);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlayAudio, currentIndex, isFlipped, loading]);
+  }, [autoPlayAudio, isAudioOnlyMode, currentIndex, isFlipped, loading]);
 
   // Reset timer when card changes or flips
   useEffect(() => {
@@ -231,11 +252,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     leechDrill = isLeechDrillMode,
     cramMode = isCramMode,
     lvlScope = levelScope,
-    typeScope = itemTypeScope
+    typeScope = itemTypeScope,
+    activeSuspendedIds = suspendedIds
   ) => {
     setLoading(true);
     const allCards = await db.srs_cards.toArray();
-    const leeches = detectLeechCards(allCards);
+    const activePool = allCards.filter((c) => !activeSuspendedIds.has(c.id));
+    const leeches = detectLeechCards(activePool);
     setLeechCount(leeches.length);
 
     if (cramMode) {
@@ -253,7 +276,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       const buried = burySiblings(sortedLeeches);
       setCards(buried);
     } else {
-      const due = getCardsDueToday(allCards, clock, 4);
+      const due = getCardsDueToday(activePool, clock, 4);
       const scoped = filterSrsCardsByScope(due, lvlScope, typeScope);
       const buried = burySiblings(scoped);
       setCards(buried);
@@ -264,6 +287,23 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     setSelectedKanji(null);
     setSelectedKanjiContext(undefined);
     setLoading(false);
+  };
+
+  const handleSuspendCurrentCard = () => {
+    if (cards.length === 0) return;
+    const cardToSuspend = cards[currentIndex];
+    const nextSuspended = suspendSrsCardId(cardToSuspend.id);
+    setSuspendedIds(new Set(nextSuspended));
+    const remaining = cards.filter((_, idx) => idx !== currentIndex);
+    setCards(remaining);
+    setCurrentIndex((prev) => Math.min(prev, Math.max(0, remaining.length - 1)));
+    setIsFlipped(false);
+  };
+
+  const handleRestoreSuspendedCards = () => {
+    const empty = clearSuspendedSrsCardIds();
+    setSuspendedIds(empty);
+    loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope, empty);
   };
 
   const toggleLeechDrillMode = () => {
@@ -620,6 +660,27 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
             <button
               type="button"
+              data-testid="srs-add-custom-btn"
+              onClick={() => setIsCustomModalOpen(true)}
+              className="w-full py-3 rounded-2xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Plus className="w-4 h-4 text-primary" />
+              <span>ကိုယ်ပိုင် SRS ကတ်အသစ် ထည့်မည် (+ Add Card)</span>
+            </button>
+
+            {suspendedIds.size > 0 && (
+              <button
+                type="button"
+                data-testid="srs-restore-suspended-btn"
+                onClick={handleRestoreSuspendedCards}
+                className="w-full py-2.5 rounded-2xl bg-[var(--surface-subtle)] hover:bg-muted border border-border text-muted-foreground text-xs font-mono transition cursor-pointer"
+              >
+                Restore Suspended Cards ({suspendedIds.size})
+              </button>
+            )}
+
+            <button
+              type="button"
               data-testid="srs-exit-btn"
               onClick={onBack}
               className="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold tracking-wide transition shadow-2xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -628,6 +689,14 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
             </button>
           </div>
         </PaperCard>
+        <CustomSrsCardModal
+          isOpen={isCustomModalOpen}
+          onClose={() => setIsCustomModalOpen(false)}
+          defaultLevel={profile?.level === 'N2' || profile?.level === 'N3' || profile?.level === 'N4' || profile?.level === 'N5' ? profile.level : 'N4'}
+          onSaved={() => {
+            loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope);
+          }}
+        />
       </PageContainer>
     );
   }
@@ -661,6 +730,27 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         {/* Row 1: Exit, Queue/Ghost SegmentedControl, Card Index & Band */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-testid="srs-add-custom-btn"
+              onClick={() => setIsCustomModalOpen(true)}
+              className="w-full py-3 rounded-2xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Plus className="w-4 h-4 text-primary" />
+              <span>ကိုယ်ပိုင် SRS ကတ်အသစ် ထည့်မည် (+ Add Card)</span>
+            </button>
+
+            {suspendedIds.size > 0 && (
+              <button
+                type="button"
+                data-testid="srs-restore-suspended-btn"
+                onClick={handleRestoreSuspendedCards}
+                className="w-full py-2.5 rounded-2xl bg-[var(--surface-subtle)] hover:bg-muted border border-border text-muted-foreground text-xs font-mono transition cursor-pointer"
+              >
+                Restore Suspended Cards ({suspendedIds.size})
+              </button>
+            )}
+
             <button
               type="button"
               data-testid="srs-exit-btn"
@@ -800,6 +890,64 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               <RotateCcw className="w-3 h-3" />
               <span>{isReverseMode ? 'Reverse: MY→JP' : 'Normal: JP→MY'}</span>
             </button>
+
+            <button
+              type="button"
+              data-testid="srs-audio-only-toggle"
+              aria-pressed={isAudioOnlyMode}
+              onClick={() => {
+                setIsAudioOnlyMode((prev) => !prev);
+                setIsFlipped(false);
+              }}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isAudioOnlyMode
+                  ? 'bg-[var(--tone-sky-bg)] text-[var(--tone-sky-fg)] border-[var(--tone-sky-border)] font-bold shadow-2xs'
+                  : 'bg-card text-muted-foreground border-border hover:text-foreground'
+              }`}
+              title="Audio-Only Listening Recall: hide prompt until flipped"
+            >
+              <Headphones className="w-3 h-3" />
+              <span>{isAudioOnlyMode ? 'Audio: ON' : 'Audio Only'}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="srs-furigana-toggle"
+              aria-pressed={showReadingOnCard}
+              onClick={() => setShowReadingOnCard((prev) => !prev)}
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                showReadingOnCard
+                  ? 'bg-card text-foreground border-border hover:bg-muted'
+                  : 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)] font-bold shadow-2xs'
+              }`}
+              title="Show/Hide Kana reading based on your Furigana setting"
+            >
+              {showReadingOnCard ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+              <span>{showReadingOnCard ? 'Kana: ON' : 'Kana: OFF'}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="srs-add-custom-btn"
+              onClick={() => setIsCustomModalOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-mono border border-border bg-card text-foreground hover:bg-muted transition cursor-pointer"
+              title="Add custom card or paste TSV/CSV"
+            >
+              <Plus className="w-3 h-3 text-primary" />
+              <span>Add Card</span>
+            </button>
+
+            <span
+              data-testid="srs-daily-cap-badge"
+              className={`px-2 py-1 rounded-xl text-[11px] font-mono border ${
+                reviewedCount >= dailyReviewCap
+                  ? 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)] font-bold'
+                  : 'bg-[var(--surface-subtle)] text-muted-foreground border-border'
+              }`}
+              title="Daily review cap tracker"
+            >
+              {`Cap ${reviewedCount}/${dailyReviewCap}`}
+            </span>
 
             <button
               type="button"
@@ -1007,18 +1155,33 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                     </StatusBadge>
                   </div>
 
-                  {/* Visual Leech Badge showing lapse count and current ease factor */}
-                  {isLeechCard(currentCard) && (
-                    <StatusBadge
-                      tone="rose"
-                      size="xs"
-                      icon={<Flame className="w-3 h-3" />}
-                      title="Leech & Weak Item: lapses >= 2 or easeFactor <= 1.6"
-                      className="font-mono font-bold"
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      data-testid="srs-suspend-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSuspendCurrentCard();
+                      }}
+                      className="px-2 py-0.5 rounded-lg border border-border bg-[var(--surface-subtle)] text-muted-foreground hover:text-foreground text-[10px] font-mono cursor-pointer transition"
+                      title="Suspend this card from daily SRS queue"
                     >
-                      Leech Badge (Lapses: {currentCard.lapses} · EF: {getCardEaseFactor(currentCard).toFixed(2)})
-                    </StatusBadge>
-                  )}
+                      Suspend
+                    </button>
+
+                    {/* Visual Leech Badge showing lapse count and current ease factor */}
+                    {isLeechCard(currentCard) && (
+                      <StatusBadge
+                        tone="rose"
+                        size="xs"
+                        icon={<Flame className="w-3 h-3" />}
+                        title="Leech & Weak Item: lapses >= 2 or easeFactor <= 1.6"
+                        className="font-mono font-bold"
+                      >
+                        Leech Badge (Lapses: {currentCard.lapses} · EF: {getCardEaseFactor(currentCard).toFixed(2)})
+                      </StatusBadge>
+                    )}
+                  </div>
                 </div>
 
                 {/* Card Body */}
@@ -1036,6 +1199,23 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                           {currentCard.meaning}
                         </div>
                       )}
+                    </div>
+                  ) : isAudioOnlyMode && !isFlipped ? (
+                    <div data-testid="srs-audio-only-front" className="py-6 space-y-3 flex flex-col items-center">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          play(currentCard.prompt, currentCard.audio, undefined, currentCard.reading);
+                        }}
+                        className="w-16 h-16 rounded-2xl bg-[var(--tone-sky-bg)] border border-[var(--tone-sky-border)] text-[var(--tone-sky-fg)] flex items-center justify-center hover:brightness-95 transition cursor-pointer shadow-xs"
+                        aria-label="Play audio prompt"
+                      >
+                        <Headphones className="w-7 h-7" />
+                      </button>
+                      <span className="text-xs font-myanmar text-muted-foreground leading-[1.68] py-0.5">
+                        🎧 အသံနားထောင်ပြီး မှတ်ဉာဏ်စမ်းသပ်ပါ (Audio Listening Recall)
+                      </span>
                     </div>
                   ) : (
                     <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-japanese text-foreground tracking-tight leading-normal break-words">
@@ -1077,9 +1257,24 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                           </>
                         ) : (
                           <>
-                            {currentCard.reading && (
+                            {currentCard.reading && showReadingOnCard && (
                               <div className="text-xl sm:text-2xl text-[var(--tone-indigo-fg)] font-japanese font-medium tracking-wide">
                                 {currentCard.reading}
+                              </div>
+                            )}
+
+                            {currentCard.reading && showRomajiHints && (
+                              <div
+                                data-testid="srs-romaji-hint"
+                                className="text-xs font-mono text-muted-foreground italic"
+                              >
+                                {toBasicRomaji(currentCard.reading)}
+                              </div>
+                            )}
+
+                            {isAudioOnlyMode && (
+                              <div className="text-2xl sm:text-3xl font-bold font-japanese text-foreground">
+                                {currentCard.prompt}
                               </div>
                             )}
 
@@ -1324,6 +1519,15 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         isOpen={Boolean(selectedKanji)}
         onClose={() => setSelectedKanji(null)}
         sentenceContext={selectedKanjiContext}
+      />
+
+      <CustomSrsCardModal
+        isOpen={isCustomModalOpen}
+        onClose={() => setIsCustomModalOpen(false)}
+        defaultLevel={profile?.level === 'N2' || profile?.level === 'N3' || profile?.level === 'N4' || profile?.level === 'N5' ? profile.level : 'N4'}
+        onSaved={() => {
+          loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope);
+        }}
       />
     </PageContainer>
   );

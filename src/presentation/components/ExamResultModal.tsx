@@ -20,6 +20,9 @@ import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { HankoStamp } from './ui/HankoStamp';
 import { triggerCelebrationConfetti } from '../../services/celebration';
+import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
+import { InteractiveKanjiText } from './InteractiveKanjiText';
+import { KanjiDrawer } from './KanjiDrawer';
 
 /**
  * Generates clean Markdown summary of JLPT mock exam scores & missed questions.
@@ -57,6 +60,7 @@ interface ExamResultModalProps {
   quarantinedCount: number;
   onRetake: () => void;
   onRetryMissed?: () => void;
+  onSendMissedToSrs?: () => Promise<number> | void;
   onExit: () => void;
 }
 
@@ -65,10 +69,20 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   quarantinedCount,
   onRetake,
   onRetryMissed,
+  onSendMissedToSrs,
   onExit,
 }) => {
   const [showReview, setShowReview] = useState<boolean>(false);
   const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'flagged'>('all');
+  const [selectedKanji, setSelectedKanji] = useState<KanjiDetail | null>(null);
+  const [selectedKanjiContext, setSelectedKanjiContext] = useState<string | undefined>(undefined);
+  const [srsSentCount, setSrsSentCount] = useState<number | null>(null);
+
+  const handleInspectKanji = (char: string, contextText: string) => {
+    if (!isKanjiChar(char)) return;
+    setSelectedKanji(getOrDecomposeKanji(char, contextText));
+    setSelectedKanjiContext(contextText);
+  };
 
   useEffect(() => {
     if (report.passed) {
@@ -104,7 +118,8 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   };
 
   return (
-    <ModalShell
+    <>
+      <ModalShell
       isOpen={true}
       onClose={onExit}
       size="lg"
@@ -289,6 +304,23 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
                   {`Retry Missed (${report.missedQuestions.length})`}
                 </Button>
               )}
+              {onSendMissedToSrs && report.missedQuestions.length > 0 && (
+                <Button
+                  data-testid="mock-exam-send-srs-btn"
+                  type="button"
+                  variant="tint-indigo"
+                  size="xs"
+                  disabled={srsSentCount !== null}
+                  onClick={async () => {
+                    const count = await onSendMissedToSrs();
+                    setSrsSentCount(typeof count === 'number' ? count : report.missedQuestions.length);
+                  }}
+                >
+                  {srsSentCount !== null
+                    ? `Sent to SRS (+${srsSentCount})`
+                    : `Send Missed to SRS (${report.missedQuestions.length})`}
+                </Button>
+              )}
               <Button
                 data-testid="mock-exam-export-md-btn"
                 type="button"
@@ -340,7 +372,14 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
                         {q.sectionTitleJa}
                       </StatusBadge>
                     </div>
-                    <div className="font-medium text-foreground whitespace-pre-wrap">{q.prompt}</div>
+                    <div className="font-medium text-foreground whitespace-pre-wrap">
+                      <InteractiveKanjiText
+                        text={q.prompt}
+                        sentenceContext={q.prompt}
+                        onInspectKanji={handleInspectKanji}
+                        kanjiClassName="hover:text-primary"
+                      />
+                    </div>
                     {q.promptMy && (
                       <div className="text-[11px] text-muted-foreground font-myanmar py-0.5">{q.promptMy}</div>
                     )}
@@ -373,6 +412,14 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           )}
         </div>
       )}
-    </ModalShell>
+      </ModalShell>
+
+      <KanjiDrawer
+        kanji={selectedKanji}
+        isOpen={Boolean(selectedKanji)}
+        onClose={() => setSelectedKanji(null)}
+        sentenceContext={selectedKanjiContext}
+      />
+    </>
   );
 };

@@ -916,10 +916,16 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                     )}
                   </div>
                   <h3 className="text-sm sm:text-base font-bold text-foreground font-japanese leading-relaxed">
-                    {(activeQuestion as any).promptMy || (activeQuestion as any).questionMy || activeQuestion.prompt}
+                    {renderTextWithKanji(
+                      (activeQuestion as any).promptMy || (activeQuestion as any).questionMy || activeQuestion.prompt,
+                      activeQuestion.prompt,
+                      handleInspectKanji
+                    )}
                   </h3>
                   {activeQuestion.promptJa && activeQuestion.promptJa !== activeQuestion.prompt && (
-                    <p className="text-xs text-muted-foreground font-japanese">{activeQuestion.promptJa}</p>
+                    <p className="text-xs text-muted-foreground font-japanese">
+                      {renderTextWithKanji(activeQuestion.promptJa, activeQuestion.promptJa, handleInspectKanji)}
+                    </p>
                   )}
                 </PaperCard>
 
@@ -1012,7 +1018,11 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                         <span>အဖြေမှန် ရှင်းလင်းချက်</span>
                       </div>
                       <p className="text-foreground font-japanese leading-relaxed">
-                        {(activeQuestion as any).explanationMy || activeQuestion.explanation}
+                        {renderTextWithKanji(
+                          (activeQuestion as any).explanationMy || activeQuestion.explanation,
+                          activeQuestion.prompt,
+                          handleInspectKanji
+                        )}
                       </p>
 
                       {activeQuestion.strategyTip && (
@@ -1247,6 +1257,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
       {/* Kanji Slide-Over Inspector Drawer */}
       <KanjiDrawer
         kanji={selectedKanji}
+        isOpen={Boolean(selectedKanji)}
         onClose={() => setSelectedKanji(null)}
         sentenceContext={selectedKanjiContext}
         onMined={(char) => {
@@ -1262,6 +1273,7 @@ interface InteractiveKanjiSpanProps {
   char: string;
   sentenceText: string;
   onInspect: (char: string, sentenceText: string) => void;
+  allowClick?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
@@ -1270,6 +1282,7 @@ const InteractiveKanjiSpan: React.FC<InteractiveKanjiSpanProps> = ({
   char,
   sentenceText,
   onInspect,
+  allowClick = true,
   className = '',
   children,
 }) => {
@@ -1324,8 +1337,15 @@ const InteractiveKanjiSpan: React.FC<InteractiveKanjiSpanProps> = ({
     onInspect(char, sentenceText);
   };
 
+  const handleClick = (e: React.MouseEvent) => {
+    if (!allowClick) return;
+    e.stopPropagation();
+    onInspect(char, sentenceText);
+  };
+
   return (
     <span
+      onClick={handleClick}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -1333,7 +1353,7 @@ const InteractiveKanjiSpan: React.FC<InteractiveKanjiSpanProps> = ({
       onDoubleClick={handleDoubleClick}
       onContextMenu={handleContextMenu}
       className={`inline cursor-pointer transition-colors duration-150 hover:text-rose-300 hover:underline decoration-rose-400/50 decoration-1 underline-offset-2 ${className}`}
-      title={`漢字: ${char} (長押し/ダブルクリック/右クリックで詳細)`}
+      title={allowClick ? `漢字: ${char} (タップ/長押しで詳細)` : `漢字: ${char} (長押し/ダブルクリック/右クリックで詳細)`}
     >
       {children || char}
     </span>
@@ -1411,6 +1431,7 @@ function renderSentenceWithGlossary(
                     char={ch}
                     sentenceText={sentenceText}
                     onInspect={onInspectKanji}
+                    allowClick={false}
                   >
                     {ch}
                   </InteractiveKanjiSpan>
@@ -1431,6 +1452,7 @@ function renderSentenceWithGlossary(
                     char={ch}
                     sentenceText={sentenceText}
                     onInspect={onInspectKanji}
+                    allowClick={false}
                   >
                     {ch}
                   </InteractiveKanjiSpan>

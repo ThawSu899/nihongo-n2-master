@@ -21,6 +21,7 @@ import {
   UserProfile,
 } from '../../domain/models/types';
 import { useAudioPlayer, cleanJapanesePrompt } from '../hooks/useAudioPlayer';
+import { GrammarContrastModal } from '../components/GrammarContrastModal';
 import {
   TTS_SPEED_PRESETS,
   BLIND_LISTENING_STORAGE_KEY,
@@ -216,6 +217,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   const hasCheckedRecoveryRef = useRef<boolean>(false);
   const vocabContainerRef = useRef<HTMLDivElement>(null);
   const [isKanjiDrawerOpen] = useState(false);
+  const [contrastPairId, setContrastPairId] = useState<string | null>(null);
 
   // Blind Listening Mode preference & Active TTS Loop Controller
   const [isSpeakingTts, setIsSpeakingTts] = useState<boolean>(false);
@@ -1455,6 +1457,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               setReferenceTab('mistakes');
               setIsReferenceOpen(true);
             }}
+            onOpenGrammarContrast={(pairId) => setContrastPairId(pairId)}
           />
 
           {/* STAGE 5: EXAMPLE SENTENCES */}
@@ -2150,6 +2153,12 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         lessonTitle={pack.titleMyanmar || (pack as any).titleMy || pack.title}
         isBookmarked={isBookmarked}
         onToggleBookmark={handleToggleBookmark}
+      />
+
+      <GrammarContrastModal
+        isOpen={Boolean(contrastPairId)}
+        highlightPairId={contrastPairId || undefined}
+        onClose={() => setContrastPairId(null)}
       />
     </PageContainer>
   );

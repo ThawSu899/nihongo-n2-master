@@ -81,12 +81,27 @@ export const GRAMMAR_CONTRAST_PAIRS: GrammarContrastPair[] = [
   },
 ];
 
+export function findMatchingGrammarContrastPair(text: string): GrammarContrastPair | undefined {
+  const clean = text.trim();
+  if (!clean) return undefined;
+  return GRAMMAR_CONTRAST_PAIRS.find((pair) => {
+    const leftCore = pair.leftPattern.replace(/^[〜~]+/, '');
+    const rightCore = pair.rightPattern.replace(/^[〜~]+/, '');
+    return clean.includes(leftCore) || clean.includes(rightCore);
+  });
+}
+
 interface GrammarContrastModalProps {
   isOpen: boolean;
   onClose: () => void;
+  highlightPairId?: string;
 }
 
-export const GrammarContrastModal: React.FC<GrammarContrastModalProps> = ({ isOpen, onClose }) => {
+export const GrammarContrastModal: React.FC<GrammarContrastModalProps> = ({
+  isOpen,
+  onClose,
+  highlightPairId,
+}) => {
   return (
     <ModalShell
       isOpen={isOpen}
@@ -105,7 +120,14 @@ export const GrammarContrastModal: React.FC<GrammarContrastModalProps> = ({ isOp
     >
       <div data-testid="grammar-contrast-modal" className="space-y-3 max-h-[65vh] overflow-y-auto pr-1">
         {GRAMMAR_CONTRAST_PAIRS.map((pair) => (
-          <PaperCard key={pair.id} variant="subtle" padding="sm" radius="2xl" className="space-y-2">
+          <PaperCard
+            key={pair.id}
+            variant="subtle"
+            padding="sm"
+            radius="2xl"
+            accent={highlightPairId === pair.id ? 'indigo' : 'none'}
+            className="space-y-2"
+          >
             <div className="flex items-center justify-between">
               <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
                 {pair.level} Contrast

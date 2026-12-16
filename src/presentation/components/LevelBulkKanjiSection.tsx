@@ -67,6 +67,7 @@ interface LevelBulkKanjiSectionProps {
   onRetryMissedKanji: () => void;
   onStartNewKanjiQuiz: (pool: KanjiCardItem[]) => void;
   onStartUnmasteredSprint?: () => void;
+  onSendToSrs?: (items: KanjiCardItem[]) => void;
   onSelectKanjiQuizOption: (option: string) => void;
   onNextKanjiQuizQuestion: () => void;
   onPlayAudio: (word: string, reading?: string) => void;
@@ -110,6 +111,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
   onRetryMissedKanji,
   onStartNewKanjiQuiz,
   onStartUnmasteredSprint,
+  onSendToSrs,
   onSelectKanjiQuizOption,
   onNextKanjiQuizQuestion,
   onPlayAudio,
@@ -149,7 +151,19 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
           <span className="flex items-center gap-1.5 font-bold">
             <span>Card {kanjiDrillIndex + 1} of {kanjiDrillDeck.length}</span>
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            {onSendToSrs && currentKanjiDrill && (
+              <Button
+                type="button"
+                data-testid="bulk-kanji-add-srs-btn"
+                variant="secondary"
+                size="xs"
+                onClick={() => onSendToSrs([currentKanjiDrill])}
+                leftIcon={<Zap className="w-3.5 h-3.5" />}
+              >
+                Send to SRS
+              </Button>
+            )}
             {onStartUnmasteredSprint && (
               <Button
                 type="button"

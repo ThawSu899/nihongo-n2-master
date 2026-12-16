@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BarChart2, Download, Upload, Database, CheckCircle } from 'lucide-react';
 import { db } from '../../data/db/dexie-db';
 import { BackupManager } from '../../data/backup/backup-manager';
+import {
+  appendBulkMasteryToBackupJson,
+  extractAndRestoreBulkMasteryFromBackupJson,
+} from '../../services/bulk-study-backup';
 import { recordLocalJsonBackup } from '../../services/backup-nudge';
 import { calculateTrueRetention } from '../../domain/srs/srs-scheduler';
 import { SystemClock } from '../../domain/common/clock';
@@ -108,7 +112,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
 
   const handleExportJson = async () => {
     try {
-      const json = await BackupManager.exportToJson();
+      const json = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -149,6 +153,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
       const res = await BackupManager.restoreFromJson(content);
       setBackupStatus(res.message);
       if (res.success) {
+        extractAndRestoreBulkMasteryFromBackupJson(content);
         await loadData();
       }
     };

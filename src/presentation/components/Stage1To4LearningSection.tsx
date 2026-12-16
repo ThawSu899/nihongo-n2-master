@@ -11,6 +11,7 @@ import { FuriganaRuby } from './FuriganaRuby';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { findMatchingGrammarContrastPair } from './GrammarContrastModal';
 
 export interface Stage1To4LearningSectionProps {
   currentStage: number;
@@ -42,6 +43,7 @@ export interface Stage1To4LearningSectionProps {
   getDisplayBadge: (action: ShortcutAction) => string;
   getMatchingMistakes: (pack: LessonPack) => N5CommonMistake[];
   onOpenTrapsReference: () => void;
+  onOpenGrammarContrast?: (pairId: string) => void;
 }
 
 export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> = ({
@@ -74,6 +76,7 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
   getDisplayBadge,
   getMatchingMistakes,
   onOpenTrapsReference,
+  onOpenGrammarContrast,
 }) => {
   return (
     <>
@@ -549,6 +552,21 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                     {g.nuanceExplanationMy}
                   </p>
                 )}
+
+                {(() => {
+                  const contrastMatch = findMatchingGrammarContrastPair(g.pattern);
+                  if (!contrastMatch || !onOpenGrammarContrast) return null;
+                  return (
+                    <button
+                      type="button"
+                      data-testid="compare-grammar-btn"
+                      onClick={() => onOpenGrammarContrast(contrastMatch.id)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-mono bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] hover:brightness-95 transition cursor-pointer"
+                    >
+                      <span>{`Compare: ${contrastMatch.leftPattern} vs ${contrastMatch.rightPattern}`}</span>
+                    </button>
+                  );
+                })()}
 
                 {g.commonMistakes.length > 0 && (
                   <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-xl p-3.5 text-xs text-[var(--tone-amber-fg)] space-y-1.5">

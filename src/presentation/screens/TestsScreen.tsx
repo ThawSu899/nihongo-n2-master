@@ -98,6 +98,13 @@ import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar, ProgressRing } from '../components/ui/ProgressBar';
+import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
+import { InteractiveKanjiText } from '../components/InteractiveKanjiText';
+import { KanjiDrawer } from '../components/KanjiDrawer';
+import {
+  GrammarContrastModal,
+  findMatchingGrammarContrastPair,
+} from '../components/GrammarContrastModal';
 
 export type TestsScreenTab =
   | 'tests'
@@ -158,6 +165,9 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
 
   // Active Weak-Point / Leech Drill execution state
   const [activeDrill, setActiveDrill] = useState<WeakPointDrillSession | null>(null);
+  const [drillKanji, setDrillKanji] = useState<KanjiDetail | null>(null);
+  const [drillKanjiContext, setDrillKanjiContext] = useState<string | undefined>(undefined);
+  const [drillContrastPairId, setDrillContrastPairId] = useState<string | null>(null);
   const [drillAnswers, setDrillAnswers] = useState<Array<{ question: Question; isCorrect: boolean }>>([]);
   const [currentDrillIndex, setCurrentDrillIndex] = useState(0);
   const [drillStartMs, setDrillStartMs] = useState<number>(Date.now());
@@ -813,7 +823,16 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                       )}
                     </div>
                     <h3 className="text-lg font-bold text-foreground font-japanese tracking-wide leading-relaxed">
-                      {activeDrill.questions[currentDrillIndex].prompt}
+                      <InteractiveKanjiText
+                        text={activeDrill.questions[currentDrillIndex].prompt}
+                        sentenceContext={activeDrill.questions[currentDrillIndex].prompt}
+                        onInspectKanji={(char, ctx) => {
+                          if (!isKanjiChar(char)) return;
+                          setDrillKanji(getOrDecomposeKanji(char, ctx));
+                          setDrillKanjiContext(ctx);
+                        }}
+                        kanjiClassName="hover:text-primary"
+                      />
                     </h3>
                   </div>
 
@@ -895,8 +914,32 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                         </span>
                       </div>
                       <p className="text-xs text-foreground leading-relaxed font-myanmar py-0.5">
-                        {activeDrill.questions[currentDrillIndex].explanation}
+                        <InteractiveKanjiText
+                          text={activeDrill.questions[currentDrillIndex].explanation}
+                          sentenceContext={activeDrill.questions[currentDrillIndex].prompt}
+                          onInspectKanji={(char, ctx) => {
+                            if (!isKanjiChar(char)) return;
+                            setDrillKanji(getOrDecomposeKanji(char, ctx));
+                            setDrillKanjiContext(ctx);
+                          }}
+                          kanjiClassName="hover:text-primary"
+                        />
                       </p>
+                      {(() => {
+                        const q = activeDrill.questions[currentDrillIndex];
+                        const pair = findMatchingGrammarContrastPair(`${q.prompt} ${q.answer} ${q.explanation}`);
+                        if (!pair) return null;
+                        return (
+                          <button
+                            type="button"
+                            data-testid="drill-compare-grammar-btn"
+                            onClick={() => setDrillContrastPairId(pair.id)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-mono bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] hover:brightness-95 transition cursor-pointer"
+                          >
+                            <span>{`Compare: ${pair.leftPattern} vs ${pair.rightPattern}`}</span>
+                          </button>
+                        );
+                      })()}
                     </PaperCard>
                   )}
 
@@ -2123,6 +2166,19 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
           </div>
         </>
       )}
+
+      <KanjiDrawer
+        kanji={drillKanji}
+        isOpen={Boolean(drillKanji)}
+        onClose={() => setDrillKanji(null)}
+        sentenceContext={drillKanjiContext}
+      />
+
+      <GrammarContrastModal
+        isOpen={Boolean(drillContrastPairId)}
+        highlightPairId={drillContrastPairId || undefined}
+        onClose={() => setDrillContrastPairId(null)}
+      />
     </PageContainer>
   );
 };

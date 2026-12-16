@@ -163,6 +163,24 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
       animate={{ opacity: 1, y: 0 }}
       className={`rounded-2xl border ${cardTheme.border} ${cardTheme.bg} ${cardTheme.glow} p-4 sm:p-5 transition-all duration-300 ${className}`}
     >
+      {/* Remote HTTPS / Vercel Mixed-Content Guard Banner */}
+      {isRemoteHttpsContext() && (
+        <div
+          data-testid="anki-remote-origin-warning"
+          className="mb-3 p-3 rounded-xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-xs text-foreground flex items-start gap-2.5"
+        >
+          <AlertCircle className="w-4 h-4 text-[var(--tone-amber-fg)] shrink-0 mt-0.5" />
+          <div className="space-y-0.5 font-myanmar leading-[1.68] py-0.5">
+            <p className="font-semibold text-[var(--tone-amber-fg)]">
+              HTTPS Production Origin မှ Local AnkiConnect (localhost:8765) သို့ တိုက်ရိုက် ချိတ်ဆက်မရပါ
+            </p>
+            <p className="text-[11px] text-muted-foreground">
+              Browser security မူဝါဒအရ Anki Desktop နှင့် တိုက်ရိုက် sync လုပ်လိုပါက local server (<code className="font-mono text-foreground">http://localhost:3000</code>) မှ ဖွင့်၍ သုံးပါ။
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Header Row: Title, Port Badge & Action Buttons */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-border">
         <div className="space-y-1">
@@ -210,6 +228,21 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
               </StatusBadge>
             )}
           </Button>
+
+          {/* Retry Failed Queue Button */}
+          {syncStatus.queueCount > 0 && !syncStatus.isSyncing && (
+            <Button
+              data-testid="anki-retry-failed-btn"
+              type="button"
+              variant="tint-amber"
+              size="sm"
+              onClick={handleSyncNow}
+              disabled={!syncStatus.isConnected}
+              leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
+            >
+              <span className="font-mono">{`Retry Queued (${syncStatus.queueCount})`}</span>
+            </Button>
+          )}
 
           {/* Dry-Run Compatibility Verify Button */}
           <Button

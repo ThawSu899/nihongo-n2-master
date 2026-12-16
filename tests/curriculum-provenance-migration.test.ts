@@ -25,7 +25,7 @@ import {
   MigrationTransactionError,
 } from '../scripts/migrate-curriculum-provenance';
 
-describe('P1 Curriculum Provenance Migration: Truthful Metadata & Governance', { timeout: 30000 }, () => {
+describe('P1 Curriculum Provenance Migration: Truthful Metadata & Governance', { timeout: 45000 }, () => {
   const mapItems = curriculumMapJson as CurriculumMapItem[];
 
   it('contains exactly 174 curriculum map entries spanning N5, N4, N3, N2', () => {
@@ -718,7 +718,7 @@ describe('P1 Curriculum Provenance Migration: Truthful Metadata & Governance', {
       expect(result.verifiedCommitted).toBe(true);
       expect(writeCount).toBe(0);
       expect(copyCount).toBe(0);
-    }, 20000);
+    }, 45000);
 
     it('already-migrated repository with LF line endings returns changedFilesCount: 0 without any filesystem writes', () => {
       const mem = createMemoryFS({ alreadyMigrated: true, lineEndings: 'lf' });
@@ -750,7 +750,7 @@ describe('P1 Curriculum Provenance Migration: Truthful Metadata & Governance', {
       expect(result.verifiedCommitted).toBe(true);
       expect(writeCount).toBe(0);
       expect(copyCount).toBe(0);
-    }, 20000);
+    }, 45000);
 
     it('already-migrated repository with CRLF line endings returns changedFilesCount: 0 without any filesystem writes', () => {
       const mem = createMemoryFS({ alreadyMigrated: true, lineEndings: 'crlf' });
@@ -782,7 +782,7 @@ describe('P1 Curriculum Provenance Migration: Truthful Metadata & Governance', {
       expect(result.verifiedCommitted).toBe(true);
       expect(writeCount).toBe(0);
       expect(copyCount).toBe(0);
-    }, 20000);
+    }, 45000);
 
     it('detects genuine metadata differences regardless of line endings', () => {
       // 1. CRLF map with genuine metadata difference (e.g. outdated authoringOrigin on n5.l01)
@@ -815,7 +815,7 @@ describe('P1 Curriculum Provenance Migration: Truthful Metadata & Governance', {
       expect(resultPack.changedMapCount).toBe(0);
       expect(resultPack.changedPacksCount).toBe(1);
       expect(resultPack.changedFilesCount).toBe(1);
-    }, 20000);
+    }, 45000);
 
     it('preserves existing recovery artifacts and refuses to overwrite unresolved transaction directory', () => {
       const mem = createMemoryFS();

@@ -1011,6 +1011,7 @@ function AppShell() {
 
                   {currentView === 'srs' && (
                     <SRSReviewScreen
+                      profile={profile}
                       onBack={handleBackToHome}
                       onReviewsCompleted={refreshAppData}
                       isFocusMode={isSrsFocusMode}

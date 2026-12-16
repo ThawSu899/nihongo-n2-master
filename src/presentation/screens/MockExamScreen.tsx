@@ -25,6 +25,8 @@ import {
   persistExamResult,
 } from '../../domain/exam/exam-engine';
 import { db, ExamResultRecord } from '../../data/db/dexie-db';
+import { SRSCard } from '../../domain/models/types';
+import { VoiceMissingBanner } from '../components/VoiceMissingBanner';
 import { ExamResultModal } from '../components/ExamResultModal';
 import { Button } from '../components/ui/Button';
 import { ModalShell } from '../components/ui/ModalShell';
@@ -349,6 +351,50 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
       // Persist report & clear recovery checkpoint
       await persistExamResult(report);
+      try {
+        const vocabSec = report.sections.vocabulary;
+        const grammarSec = report.sections.grammar;
+        const readingSec = report.sections.reading;
+        await db.assessments.put({
+          id: report.id,
+          type: 'level',
+          level: selectedLevel,
+          takenAt: report.completedAt || new Date().toISOString(),
+          score: Math.round((report.correctQuestions / Math.max(1, report.totalQuestions)) * 100),
+          accuracy: report.correctQuestions / Math.max(1, report.totalQuestions),
+          totalQuestions: report.totalQuestions,
+          correctQuestions: report.correctQuestions,
+          durationSeconds: Math.round(report.durationSeconds || 0),
+          bySkill: {
+            vocab: {
+              correct: vocabSec.correct,
+              total: vocabSec.total,
+              accuracy: vocabSec.total > 0 ? vocabSec.correct / vocabSec.total : 1,
+            },
+            kanji: { correct: 0, total: 0, accuracy: 1 },
+            grammar: {
+              correct: grammarSec.correct,
+              total: grammarSec.total,
+              accuracy: grammarSec.total > 0 ? grammarSec.correct / grammarSec.total : 1,
+            },
+            reading: {
+              correct: readingSec.correct,
+              total: readingSec.total,
+              accuracy: readingSec.total > 0 ? readingSec.correct / readingSec.total : 1,
+            },
+            listening: { correct: 0, total: 0, accuracy: 1 },
+          },
+          passed: report.passed,
+          weakSkills: ([
+            vocabSec.total > 0 && vocabSec.correct / vocabSec.total < 0.7 ? 'vocab' : null,
+            grammarSec.total > 0 && grammarSec.correct / grammarSec.total < 0.7 ? 'grammar' : null,
+            readingSec.total > 0 && readingSec.correct / readingSec.total < 0.7 ? 'reading' : null,
+          ].filter(Boolean)) as Array<'vocab' | 'grammar' | 'reading'>,
+          failedItemIds: report.missedQuestions.map((q) => q.id),
+        });
+      } catch {
+        // Non-fatal if assessment_results store is unavailable
+      }
       await clearExamCheckpoint().catch(() => {});
       setScoreReport(report);
       setExamState('result');
@@ -635,6 +681,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
           </div>
 
           {/* Selected Level Exam Specification Card */}
+          <VoiceMissingBanner />
           <PaperCard variant="default" padding="lg" radius="3xl" className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
               <div>
@@ -1184,6 +1231,45 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
           setScoreReport(null);
         }}
         onRetryMissed={scoreReport.missedQuestions.length > 0 ? handleRetryMissedExam : undefined}
+        onSendMissedToSrs={
+          scoreReport.missedQuestions.length > 0
+            ? async () => {
+                const existing = await db.srs_cards.toArray();
+                const existingIds = new Set(existing.map((c) => c.id));
+                const cardsToAdd: SRSCard[] = [];
+                for (const q of scoreReport.missedQuestions) {
+                  const id = `mock_${q.id}:meaning`;
+                  if (existingIds.has(id)) continue;
+                  cardsToAdd.push({
+                    id,
+                    itemId: q.id,
+                    lessonId: selectedLevel.toLowerCase(),
+                    itemType: q.section === 'grammar' ? 'grammar' : 'vocab',
+                    facet: 'meaning',
+                    prompt: q.prompt,
+                    meaning: q.correctAnswer,
+                    meaningMy: q.explanation || q.correctAnswer,
+                    meaningMyanmar: q.explanation || q.correctAnswer,
+                    state: 'new',
+                    intervalDays: 0,
+                    repetition: 0,
+                    stability: 0.4,
+                    difficulty: 5,
+                    lapses: 0,
+                    isLeech: false,
+                    easeFactor: 2.5,
+                    due: new Date().toISOString(),
+                  });
+                  existingIds.add(id);
+                }
+                if (cardsToAdd.length > 0) {
+                  await db.srs_cards.bulkPut(cardsToAdd);
+                  feedback?.showToast(`Added ${cardsToAdd.length} missed question(s) to SRS deck.`, 'success');
+                }
+                return cardsToAdd.length;
+              }
+            : undefined
+        }
         onExit={onExit}
       />
     );

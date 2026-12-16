@@ -28,6 +28,10 @@ import {
   OfflineStorageDiagnostics,
 } from '../../data/sync/offline-sync-manager';
 import { BackupManager } from '../../data/backup/backup-manager';
+import {
+  appendBulkMasteryToBackupJson,
+  extractAndRestoreBulkMasteryFromBackupJson,
+} from '../../services/bulk-study-backup';
 import { AnkiExporter, AnkiExportScope } from '../../data/backup/anki-exporter';
 import { AnkiSyncManager } from './AnkiSyncManager';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
@@ -85,7 +89,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
   const handleExportBackup = async () => {
     try {
       setActionLoading('export');
-      const json = await BackupManager.exportToJson();
+      const json = appendBulkMasteryToBackupJson(await BackupManager.exportToJson());
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -120,6 +124,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
       const text = await file.text();
       const result = await BackupManager.restoreFromJson(text);
       if (result.success) {
+        extractAndRestoreBulkMasteryFromBackupJson(text);
         setNotification({
           type: 'success',
           message: result.message || 'Data successfully restored from backup snapshot.',

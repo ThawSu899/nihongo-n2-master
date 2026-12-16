@@ -74,6 +74,7 @@ interface LevelBulkVocabSectionProps {
   onHardLapseDrill: () => void;
   onToggleRevealItem: (id: string, field: 'furigana' | 'burmese' | 'kanji') => void;
   onLoadMore: () => void;
+  onSendToSrs?: (items: Vocabulary[]) => void;
 }
 
 /**
@@ -120,6 +121,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
   onHardLapseDrill,
   onToggleRevealItem,
   onLoadMore,
+  onSendToSrs,
 }) => {
   if (loading) {
     return (
@@ -434,6 +436,18 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
               >
                 {isShuffled ? 'Shuffled' : 'Shuffle (မွှေမည်)'}
               </Button>
+              {onSendToSrs && currentDrillWord && (
+                <Button
+                  type="button"
+                  data-testid="bulk-vocab-add-srs-btn"
+                  variant="tint-indigo"
+                  size="xs"
+                  onClick={() => onSendToSrs([currentDrillWord])}
+                  leftIcon={<Zap className="w-3.5 h-3.5" />}
+                >
+                  Send to SRS
+                </Button>
+              )}
               <Button
                 variant="secondary"
                 size="xs"
