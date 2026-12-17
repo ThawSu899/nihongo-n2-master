@@ -185,8 +185,12 @@ export default defineConfig(() => {
               if (id.includes('framer-motion')) return 'vendor-motion';
               if (id.includes('lucide-react')) return 'vendor-icons';
               if (id.includes('dexie') || id.includes('ts-fsrs')) return 'vendor-data';
+              if (id.includes('zod')) return 'vendor-validation';
+              if (id.includes('wanakana')) return 'vendor-wanakana';
+              if (id.includes('@google/genai')) return 'vendor-genai';
               if (id.includes('react')) return 'vendor-react';
             }
+            if (id.includes('curriculum-map.json')) return 'curriculum-map';
             if (id.includes('kanji-gap-part1')) return 'kanji-gap-part1';
             if (id.includes('kanji-gap-part2')) return 'kanji-gap-part2';
             if (id.includes('kanji-gap-part3')) return 'kanji-gap-part3';

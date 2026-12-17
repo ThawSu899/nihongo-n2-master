@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { logger } from '../../utils/logger';
 import {
   FileText,
   Search,
@@ -87,6 +88,12 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
   const [lessonNotes, setLessonNotes] = useState<UserLessonNote[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [pendingDeleteConfirm, setPendingDeleteConfirm] = useState<{
+    type: 'ai' | 'lesson';
+    id: string;
+    message: string;
+  } | null>(null);
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const loadAllNotes = useCallback(async () => {
     setLoading(true);
@@ -102,7 +109,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
       setAiNotes(savedAi);
       setLessonNotes(nonEmptyLessons);
     } catch (err) {
-      console.warn('[NotesHubModal] Failed to load notes:', err);
+      logger.warn('NotesHubModal', 'Failed to load notes:', err);
     } finally {
       setLoading(false);
     }
@@ -128,7 +135,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
           setLessonNotes(nonEmptyLessons);
         }
       } catch (err) {
-        console.warn('[NotesHubModal] Load failed:', err);
+        logger.warn('NotesHubModal', 'Load failed:', err);
       } finally {
         if (!isCancelled) setLoading(false);
       }
@@ -136,6 +143,10 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
 
     return () => {
       isCancelled = true;
+      if (copiedTimerRef.current) {
+        clearTimeout(copiedTimerRef.current);
+        copiedTimerRef.current = null;
+      }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -186,49 +197,53 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
         'success'
       );
     } catch (err) {
-      console.warn('[NotesHubModal] Failed to update AI note:', err);
+      logger.warn('NotesHubModal', 'Failed to update AI note:', err);
     }
   };
 
-  const handleDeleteAiNote = async (noteId: string) => {
-    const promptText = 'ဒီ AI မှတ်စုကို ဖျက်လိုပါသလား။ (Delete AI note?)';
-    const confirmed = feedback
-      ? await feedback.confirmAction({
-          title: 'Delete AI Note',
-          message: promptText,
-          confirmLabel: 'Delete',
-          destructive: true,
-        })
-      : typeof window !== 'undefined' && typeof window.confirm === 'function'
-      ? window.confirm(promptText)
-      : false;
-
-    if (!confirmed) return;
-
+  const performDeleteAiNote = async (noteId: string) => {
     await db.ai_notes.delete(noteId);
     setAiNotes((prev) => prev.filter((n) => n.id !== noteId));
     feedback?.showToast('AI မှတ်စုကို ဖျက်ပြီးပါပြီ။', 'info');
   };
 
-  const handleDeleteLessonNote = async (lessonId: string) => {
-    const promptText = `${lessonId.toUpperCase()} မှတ်စုနှင့် bookmark ကို ဖျက်လိုပါသလား။`;
-    const confirmed = feedback
-      ? await feedback.confirmAction({
-          title: 'Clear Lesson Note',
-          message: promptText,
-          confirmLabel: 'Clear',
-          destructive: true,
-        })
-      : typeof window !== 'undefined' && typeof window.confirm === 'function'
-      ? window.confirm(promptText)
-      : false;
-
+  const handleDeleteAiNote = async (noteId: string) => {
+    const promptText = 'ဒီ AI မှတ်စုကို ဖျက်လိုပါသလား။ (Delete AI note?)';
+    if (!feedback) {
+      setPendingDeleteConfirm({ type: 'ai', id: noteId, message: promptText });
+      return;
+    }
+    const confirmed = await feedback.confirmAction({
+      title: 'Delete AI Note',
+      message: promptText,
+      confirmLabel: 'Delete',
+      destructive: true,
+    });
     if (!confirmed) return;
+    await performDeleteAiNote(noteId);
+  };
 
+  const performDeleteLessonNote = async (lessonId: string) => {
     setLessonNoteText(lessonId, '');
     setLessonBookmark(lessonId, false);
     await loadAllNotes();
     feedback?.showToast('သင်ခန်းစာ မှတ်စုကို ရှင်းလင်းပြီးပါပြီ။', 'info');
+  };
+
+  const handleDeleteLessonNote = async (lessonId: string) => {
+    const promptText = `${lessonId.toUpperCase()} မှတ်စုနှင့် bookmark ကို ဖျက်လိုပါသလား။`;
+    if (!feedback) {
+      setPendingDeleteConfirm({ type: 'lesson', id: lessonId, message: promptText });
+      return;
+    }
+    const confirmed = await feedback.confirmAction({
+      title: 'Clear Lesson Note',
+      message: promptText,
+      confirmLabel: 'Clear',
+      destructive: true,
+    });
+    if (!confirmed) return;
+    await performDeleteLessonNote(lessonId);
   };
 
   const handleCopyText = async (key: string, text: string) => {
@@ -236,7 +251,13 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
         setCopiedKey(key);
-        setTimeout(() => setCopiedKey(null), 1800);
+        if (copiedTimerRef.current) {
+          clearTimeout(copiedTimerRef.current);
+        }
+        copiedTimerRef.current = setTimeout(() => {
+          setCopiedKey(null);
+          copiedTimerRef.current = null;
+        }, 1800);
         feedback?.showToast('Copied to clipboard', 'success');
       }
     } catch {
@@ -332,6 +353,44 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
       }
     >
       {/* Controls Row */}
+      {pendingDeleteConfirm && (
+        <div
+          data-testid="notes-hub-inline-confirm"
+          role="alertdialog"
+          aria-live="assertive"
+          className="p-3 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+        >
+          <span className="text-xs font-myanmar leading-[1.68] py-0.5 text-[var(--tone-rose-fg)] font-semibold">
+            {pendingDeleteConfirm.message}
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="secondary"
+              size="xs"
+              onClick={() => setPendingDeleteConfirm(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="danger"
+              size="xs"
+              onClick={async () => {
+                const target = pendingDeleteConfirm;
+                setPendingDeleteConfirm(null);
+                if (target.type === 'ai') {
+                  await performDeleteAiNote(target.id);
+                } else {
+                  await performDeleteLessonNote(target.id);
+                }
+              }}
+            >
+              Delete
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div data-testid="notes-hub-tabs">
           <SegmentedControl<NotesHubFilterTab>

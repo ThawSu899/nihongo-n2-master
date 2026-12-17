@@ -11,15 +11,23 @@ import { ensureInitialProfile, db } from './data/db/dexie-db';
 import { ContentLoader } from './data/content/content-loader';
 import { buildDailyPlan } from './domain/scheduler/daily-scheduler';
 import { getCardsDueToday, calculateTrueRetention } from './domain/srs/srs-scheduler';
+import { logger } from './utils/logger';
 import { getHiddenSrsCardIds } from './services/srs-preferences';
-import { OfflineStatusPill } from './presentation/components/OfflineStatusPill';
-import { PlacementDiagnosticModal } from './presentation/components/PlacementDiagnosticModal';
+const OfflineStatusPill = lazy(() =>
+  import('./presentation/components/OfflineStatusPill').then((m) => ({
+    default: m.OfflineStatusPill,
+  }))
+);
+const PlacementDiagnosticModal = lazy(() =>
+  import('./presentation/components/PlacementDiagnosticModal').then((m) => ({
+    default: m.PlacementDiagnosticModal,
+  }))
+);
 import { syncUserStudyStreak } from './domain/analytics/streak-calculator';
 import { get14DayRollingAccuracy, Rolling14DayMetrics } from './domain/analytics/rolling-accuracy';
 import { SystemClock } from './domain/common/clock';
 import { BackupManager } from './data/backup/backup-manager';
 import { useTimer } from './presentation/hooks/useTimer';
-import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
 import { initTheme, getStoredTheme, applyTheme, getAnimationsEnabled } from './services/theme';
 import {
@@ -452,7 +460,9 @@ function AppShell() {
 
     setLoading(false);
     hasBootedRef.current = true;
-    ankiSyncService.refreshCounts().catch(() => {});
+    import('./services/anki-sync')
+      .then(({ ankiSyncService }) => ankiSyncService.refreshCounts())
+      .catch(() => {});
 
     // Check IndexedDB for interrupted exam or lesson session across page refresh
     Promise.all([loadExamCheckpoint(), loadLessonCheckpoint()])
@@ -509,7 +519,7 @@ function AppShell() {
         .reduce((sum, s) => sum + (s.durationSeconds || 0), 0);
       setTodayStudiedMinutes(Math.round(totalTodaySec / 60));
     } catch (err) {
-      console.warn('[App] Lightweight stats refresh failed:', err);
+      logger.warn('App', 'Lightweight stats refresh failed:', err);
     }
   }, [clock]);
 
@@ -520,12 +530,20 @@ function AppShell() {
 
   useEffect(() => {
     refreshAppData();
-    if (ankiSyncService.config.autoSyncEnabled) {
-      ankiSyncService.startAutoSync();
-    }
+    let mounted = true;
+    import('./services/anki-sync')
+      .then(({ ankiSyncService }) => {
+        if (mounted && ankiSyncService.config.autoSyncEnabled) {
+          ankiSyncService.startAutoSync();
+        }
+      })
+      .catch(() => {});
     googleDriveAutoBackup.init();
     return () => {
-      ankiSyncService.stopAutoSync();
+      mounted = false;
+      import('./services/anki-sync')
+        .then(({ ankiSyncService }) => ankiSyncService.stopAutoSync())
+        .catch(() => {});
       googleDriveAutoBackup.destroy();
     };
   }, [refreshAppData]);
@@ -888,14 +906,16 @@ function AppShell() {
                   currentView === 'ai-tutor' ? 'w-full h-full flex-1 min-h-0 flex flex-col' : 'hidden'
                 }
               >
-                <AITutorScreen
-                  profile={profile}
-                  initialLessonId={profile?.currentLessonId}
-                  onNavigate={navigateToView}
-                  onOpenLesson={handleStartStudy}
-                  onOpenNotesHub={() => setIsNotesHubOpen(true)}
-                  isViewActive={currentView === 'ai-tutor'}
-                />
+                <ErrorBoundary componentName="AITutorPanel" onReset={() => navigateToView('home')}>
+                  <AITutorScreen
+                    profile={profile}
+                    initialLessonId={profile?.currentLessonId}
+                    onNavigate={navigateToView}
+                    onOpenLesson={handleStartStudy}
+                    onOpenNotesHub={() => setIsNotesHubOpen(true)}
+                    isViewActive={currentView === 'ai-tutor'}
+                  />
+                </ErrorBoundary>
               </motion.div>
             )}
 
@@ -909,18 +929,20 @@ function AppShell() {
                 {...getKeepAliveTransitionProps(currentView === 'player')}
                 className={currentView === 'player' ? 'w-full' : 'hidden'}
               >
-                <LessonPlayerScreen
-                  key={pack.id}
-                  pack={pack}
-                  profile={profile}
-                  masteryRecord={currentMastery}
-                  onMasteryUpdated={handleMasteryUpdated}
-                  onExit={handleExitPlayer}
-                  onLessonCompleted={handleLessonCompleted}
-                  onBlockProgress={handleBlockProgress}
-                  onTestActiveChange={handlePlayerTestActiveChange}
-                  isViewActive={currentView === 'player'}
-                />
+                <ErrorBoundary componentName="LessonPlayerPanel" onReset={handleExitPlayer}>
+                  <LessonPlayerScreen
+                    key={pack.id}
+                    pack={pack}
+                    profile={profile}
+                    masteryRecord={currentMastery}
+                    onMasteryUpdated={handleMasteryUpdated}
+                    onExit={handleExitPlayer}
+                    onLessonCompleted={handleLessonCompleted}
+                    onBlockProgress={handleBlockProgress}
+                    onTestActiveChange={handlePlayerTestActiveChange}
+                    isViewActive={currentView === 'player'}
+                  />
+                </ErrorBoundary>
               </motion.div>
             )}
 
@@ -934,16 +956,18 @@ function AppShell() {
                 {...getKeepAliveTransitionProps(currentView === 'mock-exam')}
                 className={currentView === 'mock-exam' ? 'w-full' : 'hidden'}
               >
-                <MockExamScreen
-                  initialLevel={selectedMockExamLevel}
-                  onExit={() => {
-                    setIsMockExamRunning(false);
-                    scrollPositionsRef.current['mock-exam'] = 0;
-                    handleBackToHome();
-                  }}
-                  onTestActiveChange={setIsMockExamRunning}
-                  isViewActive={currentView === 'mock-exam'}
-                />
+                <ErrorBoundary componentName="MockExamPanel" onReset={handleBackToHome}>
+                  <MockExamScreen
+                    initialLevel={selectedMockExamLevel}
+                    onExit={() => {
+                      setIsMockExamRunning(false);
+                      scrollPositionsRef.current['mock-exam'] = 0;
+                      handleBackToHome();
+                    }}
+                    onTestActiveChange={setIsMockExamRunning}
+                    isViewActive={currentView === 'mock-exam'}
+                  />
+                </ErrorBoundary>
               </motion.div>
             )}
 
@@ -957,14 +981,16 @@ function AppShell() {
                 {...getKeepAliveTransitionProps(currentView === 'tests')}
                 className={currentView === 'tests' ? 'w-full' : 'hidden'}
               >
-                <TestsScreen
-                  profile={profile}
-                  masteryRecord={currentMastery}
-                  onStartLessonTest={handleStartLessonTest}
-                  onTestActiveChange={handleTestsActiveChange}
-                  onDrillActiveChange={handleTestsDrillActiveChange}
-                  isViewActive={currentView === 'tests'}
-                />
+                <ErrorBoundary componentName="TestsPanel" onReset={handleBackToHome}>
+                  <TestsScreen
+                    profile={profile}
+                    masteryRecord={currentMastery}
+                    onStartLessonTest={handleStartLessonTest}
+                    onTestActiveChange={handleTestsActiveChange}
+                    onDrillActiveChange={handleTestsDrillActiveChange}
+                    isViewActive={currentView === 'tests'}
+                  />
+                </ErrorBoundary>
               </motion.div>
             )}
 
@@ -978,19 +1004,22 @@ function AppShell() {
                 {...getKeepAliveTransitionProps(currentView === 'srs')}
                 className={currentView === 'srs' ? 'w-full' : 'hidden'}
               >
-                <SRSReviewScreen
-                  profile={profile}
-                  onBack={handleBackToHome}
-                  onReviewsCompleted={refreshAppData}
-                  isFocusMode={isSrsFocusMode}
-                  onToggleFocusMode={() => setIsSrsFocusMode((prev) => !prev)}
-                  isViewActive={currentView === 'srs'}
-                />
+                <ErrorBoundary componentName="SRSPanel" onReset={handleBackToHome}>
+                  <SRSReviewScreen
+                    profile={profile}
+                    onBack={handleBackToHome}
+                    onReviewsCompleted={refreshAppData}
+                    isFocusMode={isSrsFocusMode}
+                    onToggleFocusMode={() => setIsSrsFocusMode((prev) => !prev)}
+                    isViewActive={currentView === 'srs'}
+                  />
+                </ErrorBoundary>
               </motion.div>
             )}
 
             {/* Regular non-keep-alive views */}
             {!isKeepAliveView && (
+              <ErrorBoundary componentName={`View:${currentView}`} onReset={handleBackToHome}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentView}
@@ -1102,6 +1131,7 @@ function AppShell() {
                   )}
                 </motion.div>
               </AnimatePresence>
+              </ErrorBoundary>
             )}
             </Suspense>
           </ErrorBoundary>
@@ -1199,27 +1229,33 @@ function AppShell() {
         </Suspense>
       )}
 
-      <PlacementDiagnosticModal
-        isOpen={isPlacementOpen}
-        onClose={() => setIsPlacementOpen(false)}
-        onApplyRecommendation={async (level, lessonId) => {
-          if (profile) {
-            const updated: UserProfile = {
-              ...profile,
-              level,
-              currentLessonId: lessonId,
-            };
-            setProfile(updated);
-            await db.profile.put({ ...updated, id: 'current_user' });
-            await refreshAppData();
-          }
-          await handleStartStudy(lessonId);
-        }}
-      />
+      {isPlacementOpen && (
+        <Suspense fallback={null}>
+          <PlacementDiagnosticModal
+            isOpen={isPlacementOpen}
+            onClose={() => setIsPlacementOpen(false)}
+            onApplyRecommendation={async (level, lessonId) => {
+              if (profile) {
+                const updated: UserProfile = {
+                  ...profile,
+                  level,
+                  currentLessonId: lessonId,
+                };
+                setProfile(updated);
+                await db.profile.put({ ...updated, id: 'current_user' });
+                await refreshAppData();
+              }
+              await handleStartStudy(lessonId);
+            }}
+          />
+        </Suspense>
+      )}
 
-      <OfflineStatusPill
-        visibleInDistractionFreeMode={isAITutorView || isSrsFocusedView || currentView === 'player'}
-      />
+      <Suspense fallback={null}>
+        <OfflineStatusPill
+          visibleInDistractionFreeMode={isAITutorView || isSrsFocusedView || currentView === 'player'}
+        />
+      </Suspense>
 
       {/* Floating PWA Install Prompt Banner (hidden in full-screen AI Tutor / active test) */}
       <PWAInstallBanner isHidden={isAITutorView || hideBottomDock} />

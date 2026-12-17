@@ -494,9 +494,16 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                 </div>
                 {kanji.meaningMy && (
                   <div className="pt-2 border-t border-border">
-                    <span className="text-[10px] text-muted-foreground font-mono uppercase block">
-                      Burmese Meaning
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] text-muted-foreground font-mono uppercase">
+                        Burmese Meaning
+                      </span>
+                      {kanji.meaningMy.startsWith('ခန်းဂျီးစာလုံး (') && (
+                        <StatusBadge tone="amber" size="xs" className="font-mono">
+                          Pending review
+                        </StatusBadge>
+                      )}
+                    </div>
                     <p className="text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5">{kanji.meaningMy}</p>
                   </div>
                 )}

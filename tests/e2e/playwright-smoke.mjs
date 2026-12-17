@@ -197,9 +197,30 @@ async function runSmoke() {
       timeout: 5000,
     });
 
+    // 5d. LessonPlayer open + Stage 1 visible + clean exit via lesson-player-exit-btn + SRS screen boot
+    await page.goto(`${BASE_URL}/#/home`, { waitUntil: 'networkidle' });
+    const startStudyBtn = page.locator('[data-testid="home-start-today-btn"], button:has-text("START STUDY")').first();
+    if (await startStudyBtn.isVisible().catch(() => false)) {
+      await startStudyBtn.click();
+      await page.waitForSelector('[data-testid="lesson-player-exit-btn"]', { timeout: 15000 });
+      await page.click('[data-testid="lesson-player-exit-btn"]');
+      await page.waitForFunction(() => window.location.hash !== '#/player', { timeout: 10000 });
+    }
+    await page.goto(`${BASE_URL}/#/srs`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('main#main-content', { timeout: 10000 });
+
     // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks
     await page.setViewportSize({ width: 375, height: 812 });
-    const mobileRoutes = ['#/home', '#/curriculum', '#/srs', '#/ai-tutor', '#/settings'];
+    const mobileRoutes = [
+      '#/home',
+      '#/curriculum',
+      '#/srs',
+      '#/tests',
+      '#/progress',
+      '#/shadowing',
+      '#/ai-tutor',
+      '#/settings',
+    ];
     for (const hash of mobileRoutes) {
       await page.goto(`${BASE_URL}/${hash}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(250);

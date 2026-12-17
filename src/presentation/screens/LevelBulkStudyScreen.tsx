@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -640,6 +640,26 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
     kanjiList.length > 0 ? Math.round((masteredCount / kanjiList.length) * 100) : 0;
 
   const [srsActionNotice, setSrsActionNotice] = useState<string | null>(null);
+  const srsNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleNoticeClear = useCallback(() => {
+    if (srsNoticeTimerRef.current) {
+      clearTimeout(srsNoticeTimerRef.current);
+    }
+    srsNoticeTimerRef.current = setTimeout(() => {
+      setSrsActionNotice(null);
+      srsNoticeTimerRef.current = null;
+    }, 3500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (srsNoticeTimerRef.current) {
+        clearTimeout(srsNoticeTimerRef.current);
+        srsNoticeTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const handleSendKanjiToSrs = useCallback(
     async (items: KanjiCardItem[]) => {
@@ -653,9 +673,9 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
       } catch {
         setSrsActionNotice('Could not queue Kanji cards.');
       }
-      setTimeout(() => setSrsActionNotice(null), 3500);
+      scheduleNoticeClear();
     },
-    [selectedLevel]
+    [selectedLevel, scheduleNoticeClear]
   );
 
   const handleSendVocabToSrs = useCallback(
@@ -670,9 +690,9 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
       } catch {
         setSrsActionNotice('Could not queue Vocabulary cards.');
       }
-      setTimeout(() => setSrsActionNotice(null), 3500);
+      scheduleNoticeClear();
     },
-    [selectedLevel]
+    [selectedLevel, scheduleNoticeClear]
   );
 
   // Toggle or mark Mastered kanji

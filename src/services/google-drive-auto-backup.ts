@@ -56,7 +56,7 @@ export class GoogleDriveAutoBackupService {
   private state: AutoBackupStatusState = 'idle';
   private inProgress: boolean = false;
   private lastError: string | null = null;
-  private timerId: any = null;
+  private timerId: ReturnType<typeof setTimeout> | null = null;
   private retryCount: number = 0;
   private initialized: boolean = false;
 

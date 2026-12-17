@@ -314,7 +314,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                 }}
                 className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition cursor-pointer ${
                   selectedLevel === lvl
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-primary text-primary-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -399,7 +399,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                       isPlaying &&
                       (currentPlayingText === currentCard.wordOrPattern ||
                         currentPlayingText === currentCard.reading)
-                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm animate-pulse'
+                        ? 'bg-primary text-primary-foreground border-primary shadow-sm animate-pulse'
                         : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
                     }`}
                     title="Play Japanese pronunciation"

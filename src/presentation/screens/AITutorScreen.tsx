@@ -1828,7 +1828,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                     <div
                       className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
                         isUser
-                          ? 'bg-indigo-600 text-white'
+                          ? 'bg-primary text-primary-foreground'
                           : 'bg-card text-[var(--tone-indigo-fg)] border border-border'
                       }`}
                     >
@@ -1839,7 +1839,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                     <div
                       className={`p-3.5 sm:p-4 rounded-2xl text-[16px] leading-[1.7] shadow-xs transition-all ${
                         isUser
-                          ? 'bg-indigo-600 text-white rounded-tr-xs'
+                          ? 'bg-primary text-primary-foreground rounded-tr-xs'
                           : 'bg-card text-foreground border border-border rounded-tl-xs'
                       }`}
                     >
@@ -1850,7 +1850,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                             rows={2}
                             value={editingMessageDraft}
                             onChange={(e) => setEditingMessageDraft(e.target.value)}
-                            className="w-full rounded-xl bg-white/15 border border-white/30 px-2.5 py-1.5 text-sm text-white placeholder:text-white/70 focus:outline-none resize-none"
+                            className="w-full rounded-xl bg-primary-foreground/15 border border-primary-foreground/30 px-2.5 py-1.5 text-sm text-primary-foreground placeholder:text-primary-foreground/70 focus:outline-none resize-none"
                           />
                           <div className="flex items-center justify-end gap-1.5">
                             <Button
@@ -1861,7 +1861,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                                 setEditingMessageId(null);
                                 setEditingMessageDraft('');
                               }}
-                              className="text-white hover:bg-white/15"
+                              className="text-primary-foreground hover:bg-primary-foreground/15"
                             >
                               Cancel
                             </Button>
@@ -1888,7 +1888,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
                       {/* User Message Edit Utility Footer */}
                       {isUser && !isAnyStreaming && editingMessageId !== message.id && (
-                        <div className="mt-1.5 pt-1 border-t border-white/20 flex items-center justify-end gap-2 text-[10px] text-white/85">
+                        <div className="mt-1.5 pt-1 border-t border-primary-foreground/20 flex items-center justify-end gap-2 text-[10px] text-primary-foreground/85">
                           <span className="font-mono">{message.timestamp}</span>
                           <button
                             data-testid="aitutor-edit-msg-btn"
@@ -1897,7 +1897,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                               setEditingMessageId(message.id);
                               setEditingMessageDraft(message.content);
                             }}
-                            className="inline-flex items-center gap-1 hover:text-white cursor-pointer"
+                            className="inline-flex items-center gap-1 hover:text-primary-foreground cursor-pointer"
                             title="Edit prompt and resend"
                           >
                             <Edit2 className="w-3 h-3" />

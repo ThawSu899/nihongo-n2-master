@@ -2,6 +2,7 @@ import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RotateCcw, Home, Copy, Check } from 'lucide-react';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
+import { logger } from '../../utils/logger';
 
 export interface ErrorBoundaryProps {
   children?: ReactNode;
@@ -33,8 +34,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     this.setState({ errorInfo });
-    console.error(
-      `[ErrorBoundary] Caught error in ${this.props.componentName || 'component'}:`,
+    logger.error(
+      'ErrorBoundary',
+      `Caught error in ${this.props.componentName || 'component'}:`,
       error,
       errorInfo.componentStack
     );

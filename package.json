@@ -12,6 +12,7 @@
     "test:fast": "vitest run --maxWorkers=4 --exclude tests/curriculum-provenance-migration.test.ts --exclude tests/curriculum-map-sync.test.ts",
     "test:e2e": "node tests/e2e/playwright-smoke.mjs",
     "check:bundle": "node scripts/check-bundle-budget.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit && oxlint src"
   },

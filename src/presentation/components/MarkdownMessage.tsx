@@ -43,7 +43,7 @@ function renderTextWithOptionalKanjiTap(
           title={`Inspect Kanji 「${ch}」 (Stroke Order & Meaning)`}
           className={`inline font-japanese underline decoration-dotted underline-offset-4 rounded px-0.5 cursor-pointer transition-colors ${
             inverted
-              ? 'decoration-white/60 hover:bg-white/20'
+              ? 'decoration-primary-foreground/60 hover:bg-primary-foreground/20'
               : 'decoration-[var(--tone-indigo-border)] hover:text-[var(--tone-indigo-fg)] hover:bg-[var(--tone-indigo-bg)]'
           }`}
         >
@@ -95,7 +95,7 @@ function renderInlineMarkdown(
       nodes.push(
         <strong
           key={key}
-          className={`font-semibold ${inverted ? 'text-white' : 'text-foreground'}`}
+          className={`font-semibold ${inverted ? 'text-primary-foreground' : 'text-foreground'}`}
         >
           {renderTextWithOptionalKanjiTap(token.slice(2, -2), inverted, `${key}-b`, onKanjiClick)}
         </strong>
@@ -104,7 +104,7 @@ function renderInlineMarkdown(
       nodes.push(
         <strong
           key={key}
-          className={`font-semibold ${inverted ? 'text-white' : 'text-foreground'}`}
+          className={`font-semibold ${inverted ? 'text-primary-foreground' : 'text-foreground'}`}
         >
           {renderTextWithOptionalKanjiTap(token.slice(2, -2), inverted, `${key}-u`, onKanjiClick)}
         </strong>
@@ -115,7 +115,7 @@ function renderInlineMarkdown(
           key={key}
           className={`px-1.5 py-0.5 rounded font-mono text-[0.875em] ${
             inverted
-              ? 'bg-white/15 text-white border border-white/20'
+              ? 'bg-primary-foreground/15 text-primary-foreground border border-primary-foreground/20'
               : 'bg-[var(--surface-subtle)] text-foreground border border-border'
           }`}
         >
@@ -191,7 +191,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
           key={`b-${blockKey++}`}
           className={`my-2 p-3 rounded-xl overflow-x-auto text-sm font-mono border ${
             inverted
-              ? 'bg-black/25 border-white/20 text-white'
+              ? 'bg-black/25 border-primary-foreground/20 text-primary-foreground'
               : 'bg-[var(--surface-subtle)] border-border text-foreground'
           }`}
         >
@@ -216,7 +216,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
         <h3
           key={`b-${blockKey++}`}
           className={`${sizeClass} ${
-            inverted ? 'text-white' : 'text-foreground'
+            inverted ? 'text-primary-foreground' : 'text-foreground'
           } leading-[1.5]`}
         >
           {renderInlineMarkdown(headingText, inverted, `h-${blockKey}`, onKanjiClick)}
@@ -231,7 +231,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
       blocks.push(
         <hr
           key={`b-${blockKey++}`}
-          className={`my-2.5 border-t ${inverted ? 'border-white/25' : 'border-border'}`}
+          className={`my-2.5 border-t ${inverted ? 'border-primary-foreground/25' : 'border-border'}`}
         />
       );
       i += 1;
@@ -250,7 +250,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({
           key={`b-${blockKey++}`}
           className={`my-2 pl-3 border-l-2 space-y-1 ${
             inverted
-              ? 'border-white/50 text-white/95'
+              ? 'border-primary-foreground/50 text-primary-foreground/95'
               : 'border-[var(--tone-indigo-border)] text-muted-foreground'
           }`}
         >

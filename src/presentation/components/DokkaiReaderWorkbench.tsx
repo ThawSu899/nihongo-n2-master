@@ -491,7 +491,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                     onClick={() => handleSelectDokkaiLevel(lvl)}
                     className={`px-2 py-1 rounded-lg font-mono text-[11px] font-semibold transition cursor-pointer ${
                       dokkaiLevelFilter === lvl
-                        ? 'bg-indigo-600 text-white shadow-2xs'
+                        ? 'bg-primary text-primary-foreground shadow-2xs'
                         : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)]'
                     }`}
                   >
@@ -518,7 +518,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                     onClick={() => setSelectedPassageId(p.id)}
                     className={`px-2.5 py-1 rounded-lg font-medium transition cursor-pointer font-japanese ${
                       activePassage.id === p.id
-                        ? 'bg-indigo-600 text-white font-semibold shadow-2xs'
+                        ? 'bg-primary text-primary-foreground font-semibold shadow-2xs'
                         : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)]'
                     }`}
                   >

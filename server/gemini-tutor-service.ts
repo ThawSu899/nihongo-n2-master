@@ -1297,6 +1297,22 @@ function buildOpenAIMessages(request: AITutorRequest): Array<{ role: 'system' | 
   return messages;
 }
 
+const FreeModelEntrySchema = z.union([
+  z.string().min(1),
+  z.object({ id: z.string().min(1) }).passthrough(),
+]);
+
+const FreeModelListResponseSchema = z
+  .object({
+    data: z.array(FreeModelEntrySchema).optional(),
+    models: z.array(FreeModelEntrySchema).optional(),
+    error: z.object({ message: z.string().optional() }).optional(),
+  })
+  .passthrough();
+
+const FREEMODEL_MODELS_CACHE_TTL_MS = 5 * 60 * 1000;
+const freeModelListCache = new Map<string, { models: string[]; expiresAt: number }>();
+
 function mapOpenAIErrorStatus(status: number, rawMessage: string, modelName: string): string {
   if (status === 401 || status === 403) {
     return 'Invalid or unauthorized FreeModel API key. Please check your key.';
@@ -1335,32 +1351,45 @@ export async function listFreeModelModels({
     };
   }
 
+  const trimmedKey = apiKey.trim();
+  const cacheKey = `${validatedEndpoint}::${trimmedKey.slice(-8)}:${trimmedKey.length}`;
+  const cached = freeModelListCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { success: true, models: cached.models };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const resp = await fetch(`${validatedEndpoint}/models`, {
       method: 'GET',
       headers: {
-        Authorization: `Bearer ${apiKey.trim()}`,
+        Authorization: `Bearer ${trimmedKey}`,
         Accept: 'application/json',
       },
       signal: controller.signal,
     });
-    const data: any = await resp.json().catch(() => ({}));
+    const rawJson: unknown = await resp.json().catch(() => ({}));
+    const parsed = FreeModelListResponseSchema.safeParse(rawJson);
+    const data = parsed.success ? parsed.data : {};
     if (!resp.ok) {
       return {
         success: false,
         statusCode: resp.status,
-        error: mapOpenAIErrorStatus(resp.status, data?.error?.message || resp.statusText, ''),
+        error: mapOpenAIErrorStatus(resp.status, data.error?.message || resp.statusText, ''),
       };
     }
-    const rawList = Array.isArray(data?.data) ? data.data : Array.isArray(data?.models) ? data.models : [];
+    const rawList = data.data ?? data.models ?? [];
     const models = rawList
-      .map((item: any) => (typeof item === 'string' ? item : item?.id))
-      .filter((id: any): id is string => typeof id === 'string' && id.trim().length > 0);
+      .map((item) => (typeof item === 'string' ? item : item.id))
+      .filter((id): id is string => typeof id === 'string' && id.trim().length > 0);
+    freeModelListCache.set(cacheKey, {
+      models,
+      expiresAt: Date.now() + FREEMODEL_MODELS_CACHE_TTL_MS,
+    });
     return { success: true, models };
-  } catch (err: any) {
-    const isAbort = err?.name === 'AbortError';
+  } catch (err: unknown) {
+    const isAbort = err instanceof Error && err.name === 'AbortError';
     return {
       success: false,
       statusCode: isAbort ? 504 : 502,

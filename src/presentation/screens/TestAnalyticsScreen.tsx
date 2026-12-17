@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { logger } from '../../utils/logger';
 import {
   Award,
   CheckCircle,
@@ -190,6 +191,26 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
   const [cramDrills, setCramDrills] = useState<CramDrillRecord[]>(initialCramDrills || []);
   const [rehabilitatingId, setRehabilitatingId] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const actionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleClearActionMessage = (ms: number) => {
+    if (actionTimerRef.current) {
+      clearTimeout(actionTimerRef.current);
+    }
+    actionTimerRef.current = setTimeout(() => {
+      setActionMessage(null);
+      actionTimerRef.current = null;
+    }, ms);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (actionTimerRef.current) {
+        clearTimeout(actionTimerRef.current);
+        actionTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const loadAnalytics = async () => {
     if (!initialData || !initialWeaknessReport) {
@@ -213,7 +234,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
       );
       setCramDrills(cramList);
     } catch (e) {
-      console.warn('Error reading remediations or cram drills from Dexie:', e);
+      logger.warn('TestAnalyticsScreen', 'Error reading remediations or cram drills from Dexie:', e);
     }
 
     setLoading(false);
@@ -228,14 +249,14 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
     await WeaknessRemediator.seedSampleLeechesIfEmpty();
     await loadAnalytics();
     setActionMessage('Diagnostic assessment baseline and sample quarantine cards loaded.');
-    setTimeout(() => setActionMessage(null), 4000);
+    scheduleClearActionMessage(4000);
   };
 
   const handleSeedLeeches = async () => {
     await WeaknessRemediator.seedSampleLeechesIfEmpty();
     await loadAnalytics();
     setActionMessage('Quarantine populated with high-lapse stubborn items.');
-    setTimeout(() => setActionMessage(null), 4000);
+    scheduleClearActionMessage(4000);
   };
 
   const handleRehabilitate = async (cardId: string) => {
@@ -244,7 +265,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
     await loadAnalytics();
     setRehabilitatingId(null);
     setActionMessage('Card successfully rehabilitated and returned to review cycle.');
-    setTimeout(() => setActionMessage(null), 3000);
+    scheduleClearActionMessage(3000);
   };
 
   const skillAccuracies = React.useMemo(() => {
