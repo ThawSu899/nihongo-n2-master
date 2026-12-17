@@ -941,7 +941,7 @@
       "meaningMy": "ကောလာဟလ / သတင်းစကား / လူပြောများသောစကား",
       "meaningMyanmar": "ကောလာဟလ / သတင်းစကား / လူပြောများသောစကား",
       "onyomi": [
-        "エン"
+        "ソン"
       ],
       "kunyomi": [
         "うわさ"
@@ -962,10 +962,10 @@
           "preview": false
         },
         {
-          "word": "世評",
-          "reading": "せひょう",
-          "meaning": "popular opinion / reputation",
-          "meaningMy": "လူအများ၏ ဝေဖန်အကဲဖြတ်ချက်",
+          "word": "噂通り",
+          "reading": "うわさどおり",
+          "meaning": "as rumored / just as people say",
+          "meaningMy": "ကောလာဟလသတင်းအတိုင်း / လူပြောသူပြောအတိုင်း",
           "preview": true
         }
       ],
