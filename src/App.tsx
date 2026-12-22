@@ -951,7 +951,9 @@ function AppShell() {
               >
                 <ErrorBoundary componentName="MockExamPanel" onReset={handleBackToHome}>
                   <MockExamScreen
-                    initialLevel={selectedMockExamLevel}
+                    initialLevel={
+                      (focusedLesson?.level as 'N5' | 'N4' | 'N3' | 'N2') || selectedMockExamLevel
+                    }
                     onExit={() => {
                       setIsMockExamRunning(false);
                       scrollPositionsRef.current['mock-exam'] = 0;

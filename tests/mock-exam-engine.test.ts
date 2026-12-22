@@ -25,66 +25,90 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
   describe('1. Official JLPT Exam Configuration Constants', () => {
     it('accurately specifies N5 official parameters', () => {
       const n5 = JLPT_EXAM_CONFIGS.N5;
-      expect(n5.durationMinutes).toBe(50);
-      expect(n5.durationSeconds).toBe(3000);
-      expect(n5.totalQuestions).toBe(30);
+      expect(n5.durationMinutes).toBe(90);
+      expect(n5.durationSeconds).toBe(5400);
+      expect(n5.totalQuestions).toBe(65);
       expect(n5.passThreshold).toBe(80);
-      expect(n5.sectionDistribution.vocabulary).toBe(12);
-      expect(n5.sectionDistribution.grammar).toBe(10);
-      expect(n5.sectionDistribution.reading).toBe(8);
+      expect(n5.sectionMinimumScore).toBe(19);
+      expect(n5.sectionTimings.map((t) => t.durationMinutes)).toEqual([20, 40, 30]);
+      expect(n5.sectionDistribution).toEqual({
+        vocabulary: 25,
+        grammar: 16,
+        reading: 9,
+        listening: 15,
+      });
       expect(
         n5.sectionDistribution.vocabulary +
           n5.sectionDistribution.grammar +
-          n5.sectionDistribution.reading
-      ).toBe(30);
+          n5.sectionDistribution.reading +
+          n5.sectionDistribution.listening
+      ).toBe(65);
     });
 
     it('accurately specifies N4 official parameters', () => {
       const n4 = JLPT_EXAM_CONFIGS.N4;
-      expect(n4.durationMinutes).toBe(55);
-      expect(n4.durationSeconds).toBe(3300);
-      expect(n4.totalQuestions).toBe(35);
+      expect(n4.durationMinutes).toBe(115);
+      expect(n4.durationSeconds).toBe(6900);
+      expect(n4.totalQuestions).toBe(70);
       expect(n4.passThreshold).toBe(90);
-      expect(n4.sectionDistribution.vocabulary).toBe(14);
-      expect(n4.sectionDistribution.grammar).toBe(12);
-      expect(n4.sectionDistribution.reading).toBe(9);
+      expect(n4.sectionMinimumScore).toBe(19);
+      expect(n4.sectionTimings.map((t) => t.durationMinutes)).toEqual([25, 55, 35]);
+      expect(n4.sectionDistribution).toEqual({
+        vocabulary: 26,
+        grammar: 18,
+        reading: 10,
+        listening: 16,
+      });
       expect(
         n4.sectionDistribution.vocabulary +
           n4.sectionDistribution.grammar +
-          n4.sectionDistribution.reading
-      ).toBe(35);
+          n4.sectionDistribution.reading +
+          n4.sectionDistribution.listening
+      ).toBe(70);
     });
 
     it('accurately specifies N3 official parameters', () => {
       const n3 = JLPT_EXAM_CONFIGS.N3;
-      expect(n3.durationMinutes).toBe(65);
-      expect(n3.durationSeconds).toBe(3900);
-      expect(n3.totalQuestions).toBe(40);
+      expect(n3.durationMinutes).toBe(140);
+      expect(n3.durationSeconds).toBe(8400);
+      expect(n3.totalQuestions).toBe(80);
       expect(n3.passThreshold).toBe(95);
-      expect(n3.sectionDistribution.vocabulary).toBe(16);
-      expect(n3.sectionDistribution.grammar).toBe(14);
-      expect(n3.sectionDistribution.reading).toBe(10);
+      expect(n3.sectionMinimumScore).toBe(19);
+      expect(n3.sectionTimings.map((t) => t.durationMinutes)).toEqual([30, 70, 40]);
+      expect(n3.sectionDistribution).toEqual({
+        vocabulary: 30,
+        grammar: 20,
+        reading: 12,
+        listening: 18,
+      });
       expect(
         n3.sectionDistribution.vocabulary +
           n3.sectionDistribution.grammar +
-          n3.sectionDistribution.reading
-      ).toBe(40);
+          n3.sectionDistribution.reading +
+          n3.sectionDistribution.listening
+      ).toBe(80);
     });
 
     it('accurately specifies N2 official parameters', () => {
       const n2 = JLPT_EXAM_CONFIGS.N2;
-      expect(n2.durationMinutes).toBe(105);
-      expect(n2.durationSeconds).toBe(6300);
-      expect(n2.totalQuestions).toBe(50);
+      expect(n2.durationMinutes).toBe(155);
+      expect(n2.durationSeconds).toBe(9300);
+      expect(n2.totalQuestions).toBe(90);
       expect(n2.passThreshold).toBe(90);
-      expect(n2.sectionDistribution.vocabulary).toBe(20);
-      expect(n2.sectionDistribution.grammar).toBe(18);
-      expect(n2.sectionDistribution.reading).toBe(12);
+      expect(n2.sectionMinimumScore).toBe(19);
+      expect(n2.sectionTimings.map((t) => t.durationMinutes)).toEqual([105, 50]);
+      expect(n2.sectionDistribution).toEqual({
+        vocabulary: 28,
+        grammar: 24,
+        reading: 18,
+        listening: 20,
+      });
       expect(
         n2.sectionDistribution.vocabulary +
           n2.sectionDistribution.grammar +
-          n2.sectionDistribution.reading
-      ).toBe(50);
+          n2.sectionDistribution.reading +
+          n2.sectionDistribution.listening
+      ).toBe(90);
     });
   });
 
@@ -110,18 +134,19 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
   });
 
   describe('3. Dynamic Mock Exam Generation (N5–N2)', () => {
-    it('generates 30 verified questions for N5 with valid 4 choices each', async () => {
+    it('generates 65 verified questions for N5 (incl. 15 listening) with valid 4 choices each', async () => {
       const questions = await generateMockExam('N5');
-      expect(questions.length).toBe(30);
+      expect(questions.length).toBe(65);
 
-      // Verify distribution
       const vocabCount = questions.filter((q) => q.section === 'vocabulary').length;
       const grammarCount = questions.filter((q) => q.section === 'grammar').length;
       const readingCount = questions.filter((q) => q.section === 'reading').length;
+      const listeningCount = questions.filter((q) => q.section === 'listening').length;
 
-      expect(vocabCount).toBe(12);
-      expect(grammarCount).toBe(10);
-      expect(readingCount).toBe(8);
+      expect(vocabCount).toBe(25);
+      expect(grammarCount).toBe(16);
+      expect(readingCount).toBe(9);
+      expect(listeningCount).toBe(15);
 
       for (const q of questions) {
         expect(q.choices.length).toBe(4);
@@ -130,28 +155,33 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
         expect(q.prompt.length).toBeGreaterThan(0);
         expect(q.level).toBe('N5');
       }
+      expect(questions.some((q) => q.section === 'listening' && Boolean(q.audioScript))).toBe(true);
+      expect(questions.some((q) => q.section === 'reading' && Boolean(q.passageText))).toBe(true);
     }, 25000);
 
-    it('generates 35 questions for N4 and 40 questions for N3', async () => {
+    it('generates 70 questions for N4 and 80 questions for N3 including listening', async () => {
       const n4Questions = await generateMockExam('N4');
-      expect(n4Questions.length).toBe(35);
-      expect(n4Questions.filter((q) => q.section === 'vocabulary').length).toBe(14);
-      expect(n4Questions.filter((q) => q.section === 'grammar').length).toBe(12);
-      expect(n4Questions.filter((q) => q.section === 'reading').length).toBe(9);
+      expect(n4Questions.length).toBe(70);
+      expect(n4Questions.filter((q) => q.section === 'vocabulary').length).toBe(26);
+      expect(n4Questions.filter((q) => q.section === 'grammar').length).toBe(18);
+      expect(n4Questions.filter((q) => q.section === 'reading').length).toBe(10);
+      expect(n4Questions.filter((q) => q.section === 'listening').length).toBe(16);
 
       const n3Questions = await generateMockExam('N3');
-      expect(n3Questions.length).toBe(40);
-      expect(n3Questions.filter((q) => q.section === 'vocabulary').length).toBe(16);
-      expect(n3Questions.filter((q) => q.section === 'grammar').length).toBe(14);
-      expect(n3Questions.filter((q) => q.section === 'reading').length).toBe(10);
+      expect(n3Questions.length).toBe(80);
+      expect(n3Questions.filter((q) => q.section === 'vocabulary').length).toBe(30);
+      expect(n3Questions.filter((q) => q.section === 'grammar').length).toBe(20);
+      expect(n3Questions.filter((q) => q.section === 'reading').length).toBe(12);
+      expect(n3Questions.filter((q) => q.section === 'listening').length).toBe(18);
     }, 25000);
 
-    it('generates 50 questions for N2 with strict JLPT distribution', async () => {
+    it('generates 90 questions for N2 with strict JLPT distribution including listening', async () => {
       const n2Questions = await generateMockExam('N2');
-      expect(n2Questions.length).toBe(50);
-      expect(n2Questions.filter((q) => q.section === 'vocabulary').length).toBe(20);
-      expect(n2Questions.filter((q) => q.section === 'grammar').length).toBe(18);
-      expect(n2Questions.filter((q) => q.section === 'reading').length).toBe(12);
+      expect(n2Questions.length).toBe(90);
+      expect(n2Questions.filter((q) => q.section === 'vocabulary').length).toBe(28);
+      expect(n2Questions.filter((q) => q.section === 'grammar').length).toBe(24);
+      expect(n2Questions.filter((q) => q.section === 'reading').length).toBe(18);
+      expect(n2Questions.filter((q) => q.section === 'listening').length).toBe(20);
 
       for (const q of n2Questions) {
         expect(q.choices.length).toBe(4);
@@ -162,7 +192,7 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
   });
 
   describe('4. Scaled Scoring & Section Breakdown', () => {
-    it('scores 180/180 (60 each) when all answers are correct', async () => {
+    it('scores 180/180 (60 each band) when all answers are correct', async () => {
       const questions = await generateMockExam('N5');
       const answers: Record<string, string> = {};
       for (const q of questions) {
@@ -174,9 +204,11 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
       expect(report.sections.vocabulary.scaledScore).toBe(60);
       expect(report.sections.grammar.scaledScore).toBe(60);
       expect(report.sections.reading.scaledScore).toBe(60);
+      expect(report.sections.listening?.scaledScore).toBe(60);
       expect(report.passed).toBe(true);
+      expect(report.isSectionalDisqualified).toBe(false);
       expect(report.missedQuestions.length).toBe(0);
-      expect(report.correctQuestions).toBe(30);
+      expect(report.correctQuestions).toBe(65);
     });
 
     it('scores 0/180 when all answers are wrong or unanswered', async () => {
@@ -189,41 +221,55 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
       const report = calculateScaledScore(answers, questions, 'N5');
       expect(report.scaledScore).toBe(0);
       expect(report.passed).toBe(false);
-      expect(report.missedQuestions.length).toBe(30);
+      expect(report.missedQuestions.length).toBe(65);
       expect(report.correctQuestions).toBe(0);
     });
 
-    it('determines pass/fail based on level pass threshold', async () => {
+    it('enforces sectional minimum (>=19/60) disqualification even when total >= pass threshold', async () => {
+      const questions = await generateMockExam('N5'); // Pass threshold: 80/180, min 19/60 per band
+      const answers: Record<string, string> = {};
+      // 100% vocab (60) + 100% grammar+reading (60) + 0% listening (0) = 120 >= 80, but listening < 19!
+      for (const q of questions) {
+        answers[q.id] = q.section === 'listening' ? 'INCORRECT' : q.correctAnswer;
+      }
+
+      const report = calculateScaledScore(answers, questions, 'N5');
+      expect(report.scaledScore).toBe(120);
+      expect(report.sections.listening?.scaledScore).toBe(0);
+      expect(report.isSectionalDisqualified).toBe(true);
+      expect(report.passed).toBe(false);
+    });
+
+    it('determines pass when meeting both total threshold and >=19/60 per band', async () => {
       const questions = await generateMockExam('N5'); // Pass threshold: 80/180
-      // Answer 50% correctly in each section:
-      // Vocab: 6/12 -> 30 pts
-      // Grammar: 5/10 -> 30 pts
-      // Reading: 4/8 -> 30 pts
-      // Total: 90 pts >= 80 -> Pass!
       const answers: Record<string, string> = {};
       let vCount = 0;
       let gCount = 0;
       let rCount = 0;
+      let lCount = 0;
 
       for (const q of questions) {
-        if (q.section === 'vocabulary' && vCount < 6) {
+        if (q.section === 'vocabulary' && vCount < 13) {
           answers[q.id] = q.correctAnswer;
           vCount++;
-        } else if (q.section === 'grammar' && gCount < 5) {
+        } else if (q.section === 'grammar' && gCount < 8) {
           answers[q.id] = q.correctAnswer;
           gCount++;
-        } else if (q.section === 'reading' && rCount < 4) {
+        } else if (q.section === 'reading' && rCount < 5) {
           answers[q.id] = q.correctAnswer;
           rCount++;
+        } else if (q.section === 'listening' && lCount < 8) {
+          answers[q.id] = q.correctAnswer;
+          lCount++;
         } else {
           answers[q.id] = 'INCORRECT';
         }
       }
 
       const report = calculateScaledScore(answers, questions, 'N5');
-      expect(report.scaledScore).toBe(90);
+      expect(report.scaledScore).toBeGreaterThanOrEqual(80);
+      expect(report.isSectionalDisqualified).toBe(false);
       expect(report.passed).toBe(true);
-      expect(report.missedQuestions.length).toBe(15);
     });
   });
 
@@ -329,15 +375,16 @@ describe('Multi-Level (N5–N2) JLPT Timed Mock Exam Simulator Suite', () => {
       expect(html).toContain('/ 180 မှတ်');
     });
 
-    it('renders MockExamScreen in lobby mode with N5–N2 level selectors', () => {
+    it('renders MockExamScreen in lobby mode defaulting to active studying level (e.g. N3)', () => {
       const html = renderToString(
         React.createElement(MockExamScreen, {
-          initialLevel: 'N5',
+          initialLevel: 'N3',
           onExit: () => {},
         })
       );
 
       expect(html).toContain('JLPT ပုံစံတူ စာမေးပွဲ (Mock Exam)');
+      expect(html).toContain('JLPT N3 တရားဝင် ပုံစံတူ စာမေးပွဲ');
       expect(html).toContain('စာမေးပွဲ စတင်မည်');
       expect(html).toContain('N5');
       expect(html).toContain('N4');

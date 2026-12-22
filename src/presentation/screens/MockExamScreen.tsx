@@ -173,11 +173,25 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   // Screen Mode: 'lobby' | 'exam' | 'result'
   const [examState, setExamState] = useState<'lobby' | 'exam' | 'result'>('lobby');
   const [selectedLevel, setSelectedLevel] = useState<JLPTLevel>(initialLevel);
+  const prevInitialLevelRef = useRef<JLPTLevel>(initialLevel);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  // Sync default level whenever the learner's active studying level changes while in lobby
+  useEffect(() => {
+    if (prevInitialLevelRef.current !== initialLevel) {
+      prevInitialLevelRef.current = initialLevel;
+      if (examState === 'lobby') {
+        setSelectedLevel(initialLevel);
+      }
+    }
+  }, [initialLevel, examState]);
 
   // Active Exam Data
   const [questions, setQuestions] = useState<MockExamQuestionWithAudio[]>([]);
   const [includeListening, setIncludeListening] = useState<boolean>(true);
+  const [isRetryMode, setIsRetryMode] = useState<boolean>(false);
+  const [currentSectionIdx, setCurrentSectionIdx] = useState<number>(0);
+  const [showNextSectionConfirm, setShowNextSectionConfirm] = useState<boolean>(false);
   const [listeningPlayCount, setListeningPlayCount] = useState<Record<string, number>>({});
   const [showTranscriptIds, setShowTranscriptIds] = useState<Record<string, boolean>>({});
   const [strictOnePlayListening, setStrictOnePlayListening] = useState<boolean>(false);
@@ -185,12 +199,55 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, UserExamAnswer>>({});
 
-  // Countdown Timer State (wall-clock targetEndTimeMs)
+  // Countdown Timer State (wall-clock targetEndTimeMs per timed section)
   const [secondsRemaining, setSecondsRemaining] = useState<number>(0);
   const targetEndTimeMsRef = useRef<number>(0);
+  const examStartTimeMsRef = useRef<number>(0);
+  const sectionAdvancingRef = useRef<boolean>(false);
   const timerIntervalRef = useRef<any>(null);
   const answersRef = useRef<Record<string, UserExamAnswer>>(answers);
   answersRef.current = answers;
+  const currentSectionIdxRef = useRef<number>(currentSectionIdx);
+  currentSectionIdxRef.current = currentSectionIdx;
+
+  // Build active timed sections for the current session
+  const activeTimedSections = React.useMemo(() => {
+    if (isRetryMode) {
+      return [
+        {
+          id: 'retry',
+          labelJa: '間違い復習 (Retry Missed)',
+          labelMy: 'မှားထားသော မေးခွန်းများ ပြန်ဖြေရန်',
+          sections: ['vocabulary', 'grammar', 'reading', 'listening'] as const,
+          durationMinutes: Math.max(2, Math.ceil(questions.length)),
+          durationSeconds: Math.max(120, questions.length * 60),
+          questionIndices: questions.map((_, idx) => idx),
+        },
+      ];
+    }
+    const baseSections = JLPT_EXAM_CONFIGS[selectedLevel].sectionTimings.filter(
+      (sec) => includeListening || !sec.sections.every((s) => s === 'listening')
+    );
+    return baseSections
+      .map((sec) => ({
+        ...sec,
+        questionIndices: questions
+          .map((q, idx) => (sec.sections.includes(q.section) ? idx : -1))
+          .filter((idx) => idx >= 0),
+      }))
+      .filter((sec) => sec.questionIndices.length > 0 || questions.length === 0);
+  }, [isRetryMode, selectedLevel, includeListening, questions]);
+
+  const activeTimedSectionsRef = useRef(activeTimedSections);
+  activeTimedSectionsRef.current = activeTimedSections;
+
+  const currentSection = activeTimedSections[currentSectionIdx] || activeTimedSections[0];
+  const currentSectionQuestionIndices = currentSection?.questionIndices ?? [];
+  const positionInSection = currentSectionQuestionIndices.indexOf(currentIndex);
+  const isFirstInSection = positionInSection <= 0;
+  const isLastInSection =
+    positionInSection === -1 || positionInSection >= currentSectionQuestionIndices.length - 1;
+  const isLastTimedSection = currentSectionIdx >= activeTimedSections.length - 1;
 
   // Modals & Drawers
   const [isMatrixOpen, setIsMatrixOpen] = useState<boolean>(false);
@@ -240,9 +297,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       questions,
       answers,
       currentIndex,
+      currentSectionIdx,
       targetEndTimeMs: targetEndTimeMsRef.current,
     }).catch(() => {});
-  }, [examState, selectedLevel, questions, answers, currentIndex]);
+  }, [examState, selectedLevel, questions, answers, currentIndex, currentSectionIdx]);
 
   const handleResumeRecoverableExam = () => {
     if (!recoverableExam || recoverableExam.targetEndTimeMs <= Date.now()) {
@@ -251,10 +309,14 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       return;
     }
     setSelectedLevel(recoverableExam.level);
+    setIsRetryMode(false);
     setQuestions(recoverableExam.questions);
     setAnswers(recoverableExam.answers);
+    const hasListeningQs = recoverableExam.questions.some((q) => q.section === 'listening');
+    setIncludeListening(hasListeningQs);
     const safeIdx = Math.min(recoverableExam.currentIndex, Math.max(0, recoverableExam.questions.length - 1));
     setCurrentIndex(safeIdx);
+    setCurrentSectionIdx(recoverableExam.currentSectionIdx ?? 0);
     targetEndTimeMsRef.current = recoverableExam.targetEndTimeMs;
     setSecondsRemaining(Math.max(1, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000)));
     setRecoverableExam(null);
@@ -286,26 +348,74 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       resetAnswers[q.id] = { selectedChoice: null, isFlagged: false };
     }
     const duration = Math.max(120, retryQuestions.length * 60);
+    setIsRetryMode(true);
     setQuestions(retryQuestions);
     setAnswers(resetAnswers);
     setListeningPlayCount({});
+    setShowTranscriptIds({});
+    setCurrentSectionIdx(0);
     setCurrentIndex(0);
     setSecondsRemaining(duration);
     targetEndTimeMsRef.current = Date.now() + duration * 1000;
+    examStartTimeMsRef.current = Date.now();
+    sectionAdvancingRef.current = false;
     setScoreReport(null);
     setExamState('exam');
   };
+
+  // Advance to the next timed section (called on section timeout or manual confirm)
+  const advanceToNextSection = useCallback(
+    (autoExpired: boolean) => {
+      const secs = activeTimedSectionsRef.current;
+      const nextIdx = currentSectionIdxRef.current + 1;
+      if (nextIdx >= secs.length) return;
+      const nextSec = secs[nextIdx];
+      const nextDuration = nextSec.durationSeconds;
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      sectionAdvancingRef.current = true;
+      setCurrentSectionIdx(nextIdx);
+      currentSectionIdxRef.current = nextIdx;
+      const firstQIdx = nextSec.questionIndices[0] ?? 0;
+      setCurrentIndex(firstQIdx);
+      targetEndTimeMsRef.current = Date.now() + nextDuration * 1000;
+      setSecondsRemaining(nextDuration);
+      setShowNextSectionConfirm(false);
+      setIsMatrixOpen(false);
+      if (autoExpired) {
+        feedback?.showToast(
+          `အပိုင်း ${nextIdx} အချိန်ကုန်သွားပါပြီ — ${nextSec.labelMy} (${nextSec.durationMinutes} မိနစ်) သို့ အလိုအလျောက် ကူးပြောင်းပြီးပါပြီ။`,
+          'info',
+          5000
+        );
+      } else {
+        feedback?.showToast(
+          `${nextSec.labelMy} (${nextSec.durationMinutes} မိနစ်) အပိုင်းကို စတင်နေပါပြီ။`,
+          'info',
+          3500
+        );
+      }
+      setTimeout(() => {
+        sectionAdvancingRef.current = false;
+      }, 250);
+    },
+    [feedback]
+  );
 
   // Start Exam Handler
   const handleStartExam = async () => {
     setIsLoading(true);
     try {
-      const baseQuestions: MockExamQuestionWithAudio[] = await generateMockExam(selectedLevel);
-      const generated: MockExamQuestionWithAudio[] = includeListening
-        ? [...baseQuestions, ...buildMockListeningQuestions(selectedLevel)]
-        : baseQuestions;
+      const generated: MockExamQuestionWithAudio[] = await generateMockExam(selectedLevel, {
+        includeListening,
+      });
+      setIsRetryMode(false);
       setQuestions(generated);
       setListeningPlayCount({});
+      setShowTranscriptIds({});
+      setCurrentSectionIdx(0);
+      currentSectionIdxRef.current = 0;
       setCurrentIndex(0);
 
       // Initialize answers map
@@ -319,9 +429,14 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       setAnswers(initialAnswers);
 
       const config = JLPT_EXAM_CONFIGS[selectedLevel];
-      const duration = config.durationSeconds;
+      const firstSection = config.sectionTimings.find(
+        (sec) => includeListening || !sec.sections.every((s) => s === 'listening')
+      );
+      const duration = firstSection ? firstSection.durationSeconds : config.durationSeconds;
       setSecondsRemaining(duration);
       targetEndTimeMsRef.current = Date.now() + duration * 1000;
+      examStartTimeMsRef.current = Date.now();
+      sectionAdvancingRef.current = false;
 
       setExamState('exam');
     } catch (err) {
@@ -341,6 +456,9 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       }
 
       const report = calculateScaledScore(currentAnswers, questions, selectedLevel);
+      if (examStartTimeMsRef.current > 0) {
+        report.durationSeconds = Math.max(1, Math.round((Date.now() - examStartTimeMsRef.current) / 1000));
+      }
 
       // Auto-quarantine missed questions
       let qCount = 0;
@@ -356,6 +474,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         const vocabSec = report.sections.vocabulary;
         const grammarSec = report.sections.grammar;
         const readingSec = report.sections.reading;
+        const listeningSec = report.sections.listening || { correct: 0, total: 0, scaledScore: 0 };
         await db.assessments.put({
           id: report.id,
           type: 'level',
@@ -383,14 +502,19 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               total: readingSec.total,
               accuracy: readingSec.total > 0 ? readingSec.correct / readingSec.total : 1,
             },
-            listening: { correct: 0, total: 0, accuracy: 1 },
+            listening: {
+              correct: listeningSec.correct,
+              total: listeningSec.total,
+              accuracy: listeningSec.total > 0 ? listeningSec.correct / listeningSec.total : 1,
+            },
           },
           passed: report.passed,
           weakSkills: ([
             vocabSec.total > 0 && vocabSec.correct / vocabSec.total < 0.7 ? 'vocab' : null,
             grammarSec.total > 0 && grammarSec.correct / grammarSec.total < 0.7 ? 'grammar' : null,
             readingSec.total > 0 && readingSec.correct / readingSec.total < 0.7 ? 'reading' : null,
-          ].filter(Boolean)) as Array<'vocab' | 'grammar' | 'reading'>,
+            listeningSec.total > 0 && listeningSec.correct / listeningSec.total < 0.7 ? 'listening' : null,
+          ].filter(Boolean)) as Array<'vocab' | 'grammar' | 'reading' | 'listening'>,
           failedItemIds: report.missedQuestions.map((q) => q.id),
         });
       } catch {
@@ -422,9 +546,14 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       const diff = Math.max(0, Math.ceil((targetEndTimeMsRef.current - now) / 1000));
       setSecondsRemaining(diff);
 
-      if (diff <= 0) {
-        // Time expired! Auto-submit using latest answers snapshot
-        finalizeExam(answersRef.current);
+      if (diff <= 0 && !sectionAdvancingRef.current) {
+        if (currentSectionIdxRef.current < activeTimedSectionsRef.current.length - 1) {
+          // Section timer expired -> automatically advance to next timed section
+          advanceToNextSection(true);
+        } else {
+          // Final section expired! Auto-submit using latest answers snapshot
+          finalizeExam(answersRef.current);
+        }
       }
     };
 
@@ -442,7 +571,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       if (timerIntervalRef.current) clearInterval(timerIntervalRef.current);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [examState, finalizeExam]);
+  }, [examState, finalizeExam, advanceToNextSection]);
 
   // Immediately re-sync wall-clock remaining display & stop any lingering TTS on view transition
   useEffect(() => {
@@ -476,19 +605,28 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       } else if (e.key === 'f' || e.key === 'F') {
         handleToggleFlag(currentQ.id);
       } else if (e.key === 'ArrowRight') {
-        if (currentIndex < questions.length - 1) {
-          setCurrentIndex((prev) => prev + 1);
+        if (!isLastInSection && currentSectionQuestionIndices[positionInSection + 1] !== undefined) {
+          setCurrentIndex(currentSectionQuestionIndices[positionInSection + 1]);
         }
       } else if (e.key === 'ArrowLeft') {
-        if (currentIndex > 0) {
-          setCurrentIndex((prev) => prev - 1);
+        if (!isFirstInSection && currentSectionQuestionIndices[positionInSection - 1] !== undefined) {
+          setCurrentIndex(currentSectionQuestionIndices[positionInSection - 1]);
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isViewActive, examState, questions, currentIndex]);
+  }, [
+    isViewActive,
+    examState,
+    questions,
+    currentIndex,
+    isFirstInSection,
+    isLastInSection,
+    positionInSection,
+    currentSectionQuestionIndices,
+  ]);
 
   const handleSelectChoice = (questionId: string, choice: string) => {
     setAnswers((prev) => ({
@@ -670,9 +808,9 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                     </div>
                     <div className="mt-3 text-[11px] space-y-0.5 text-muted-foreground">
                       <div>⏱️ {lvlConfig.durationMinutes} mins</div>
-                      <div>📝 {lvlConfig.totalQuestions} questions</div>
+                      <div>📝 {lvlConfig.totalQuestions} questions (incl. Listening)</div>
                       <div className="text-[var(--tone-emerald-fg)] font-mono font-medium">
-                        🎯 Pass: {lvlConfig.passThreshold}/180
+                        🎯 Pass: {lvlConfig.passThreshold}/180 (min 19/60)
                       </div>
                     </div>
                   </button>
@@ -721,10 +859,11 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 </div>
                 <div className="min-w-0">
                   <span className="text-xs font-bold text-foreground block">
-                    Include Timed Listening Section (聴解 +2 Questions)
+                    Include Timed Listening Section (聴解 {config.sectionDistribution.listening} Questions ·{' '}
+                    {config.sectionTimings.find((s) => s.id === 'listening')?.durationMinutes} min)
                   </span>
                   <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 block">
-                    ဂျပန်စာ နားထောင်စွမ်းရည် (Audio TTS) မေးခွန်းများကို Mock Exam ထဲ ထည့်သွင်းဖြေဆိုမည်။
+                    ဂျပန်စာ နားထောင်စွမ်းရည် (Audio TTS) မေးခွန်းများကို သတ်မှတ်အချိန် သီးခြားဖြင့် စုစုပေါင်းအရေအတွက်ထဲ ထည့်သွင်းဖြေဆိုမည်။
                   </span>
                 </div>
               </div>
@@ -740,37 +879,38 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               </Button>
             </div>
 
-            {/* 3 Section Breakdown Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <PaperCard variant="subtle" padding="md" radius="2xl">
-                <div className="text-foreground font-medium">ကဏ္ဍ ၁: 文字・語彙</div>
-                <div className="text-lg font-bold text-[var(--tone-emerald-fg)] font-mono mt-1">
-                  {config.sectionDistribution.vocabulary} မေးခွန်း
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5 font-myanmar">
-                  ဝေါဟာရ၊ ခန်ဂျီအသံထွက်နှင့် အဓိပ္ပာယ်
-                </div>
-              </PaperCard>
+            {/* Official Timed Section Breakdown Badges */}
+            <div className={`grid grid-cols-1 gap-4 text-xs ${config.sectionTimings.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
+              {config.sectionTimings.map((sec, idx) => {
+                const secQCount = sec.sections.reduce(
+                  (sum, s) => sum + (s === 'listening' && !includeListening ? 0 : config.sectionDistribution[s]),
+                  0
+                );
+                const toneClass =
+                  idx === 0
+                    ? 'text-[var(--tone-emerald-fg)]'
+                    : idx === 1
+                    ? 'text-[var(--tone-sky-fg)]'
+                    : 'text-[var(--tone-amber-fg)]';
+                const detailLabel = sec.sections
+                  .filter((s) => includeListening || s !== 'listening')
+                  .map((s) => `${s}: ${config.sectionDistribution[s]}`)
+                  .join(' · ');
 
-              <PaperCard variant="subtle" padding="md" radius="2xl">
-                <div className="text-foreground font-medium">ကဏ္ဍ ၂: 文法</div>
-                <div className="text-lg font-bold text-[var(--tone-sky-fg)] font-mono mt-1">
-                  {config.sectionDistribution.grammar} မေးခွန်း
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5 font-myanmar">
-                  သဒ္ဒါပုံစံ၊ ဝါကျဖွဲ့စည်းပုံနှင့် ကွက်လပ်ဖြည့်
-                </div>
-              </PaperCard>
-
-              <PaperCard variant="subtle" padding="md" radius="2xl">
-                <div className="text-foreground font-medium">ကဏ္ဍ ၃: 読解</div>
-                <div className="text-lg font-bold text-[var(--tone-amber-fg)] font-mono mt-1">
-                  {config.sectionDistribution.reading} မေးခွန်း
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5 font-myanmar">
-                  သတင်းစကား၊ အီးမေးလ်နှင့် စာပိုဒ်တိုဖတ်ရှုနားလည်မှု
-                </div>
-              </PaperCard>
+                return (
+                  <PaperCard key={sec.id} variant="subtle" padding="md" radius="2xl">
+                    <div className="text-foreground font-medium font-myanmar leading-[1.68] py-0.5">
+                      အပိုင်း {idx + 1}: {sec.labelMy} ({sec.labelJa})
+                    </div>
+                    <div className={`text-lg font-bold font-mono mt-1 ${toneClass}`}>
+                      {sec.durationMinutes} min · {secQCount} မေးခွန်း
+                    </div>
+                    <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
+                      {detailLabel || 'Excluded'}
+                    </div>
+                  </PaperCard>
+                );
+              })}
             </div>
           </PaperCard>
 
@@ -875,7 +1015,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 leftIcon={<ListOrdered className="w-3.5 h-3.5 text-muted-foreground" />}
                 title="မေးခွန်းများ စာရင်း"
               >
-                <span className="hidden sm:inline">မေးခွန်းများ</span>
+                <span className="hidden sm:inline font-myanmar leading-[1.68] py-0.5">မေးခွန်းများ</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-[var(--surface-subtle)] text-muted-foreground">
                   {answeredCount}/{questions.length}
                 </span>
@@ -885,12 +1025,41 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 variant="primary"
                 size="xs"
                 onClick={() => setShowSubmitConfirm(true)}
-                className="font-bold"
+                className="font-bold font-myanmar leading-[1.68]"
               >
-                အဖြေလွှာတင်မည်
+                <span className="py-0.5">အဖြေလွှာတင်မည်</span>
               </Button>
             </div>
           </div>
+          {/* Timed Section Stepper Indicator */}
+          {activeTimedSections.length > 1 && (
+            <div
+              data-testid="mock-exam-section-stepper"
+              className="max-w-4xl mx-auto mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+            >
+              {activeTimedSections.map((sec, idx) => {
+                const isActive = idx === currentSectionIdx;
+                const isDone = idx < currentSectionIdx;
+                return (
+                  <div
+                    key={sec.id}
+                    className={`px-2.5 py-1 rounded-full border text-[11px] font-myanmar leading-[1.68] whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                      isActive
+                        ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-bold'
+                        : isDone
+                        ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
+                        : 'bg-[var(--surface-subtle)] border-border text-muted-foreground'
+                    }`}
+                  >
+                    <span>
+                      {isDone ? '✓' : idx + 1}. {sec.labelMy}
+                    </span>
+                    <span className="font-mono text-[10px] opacity-85">{sec.durationMinutes}m</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </header>
 
         {/* Main Exam Content Container */}
@@ -1000,6 +1169,16 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               </div>
             )}
 
+            {/* Reading Passage Box (no answers revealed during exam) */}
+            {currentQ.passageText && (
+              <div
+                data-testid="mock-exam-passage-card"
+                className="p-4 rounded-2xl bg-[var(--surface-subtle)] border border-border text-sm font-japanese text-foreground leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto"
+              >
+                {currentQ.passageText}
+              </div>
+            )}
+
             {/* Prompt */}
             <div className="space-y-2">
               <div className="text-lg sm:text-2xl font-bold text-foreground font-japanese tracking-wide leading-relaxed whitespace-pre-wrap">
@@ -1068,33 +1247,54 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
             <Button
               variant="secondary"
               size="md"
-              onClick={() => setCurrentIndex((p) => Math.max(0, p - 1))}
-              disabled={currentIndex === 0}
+              onClick={() => {
+                if (!isFirstInSection && currentSectionQuestionIndices[positionInSection - 1] !== undefined) {
+                  setCurrentIndex(currentSectionQuestionIndices[positionInSection - 1]);
+                }
+              }}
+              disabled={isFirstInSection}
               leftIcon={<ArrowLeft className="w-4 h-4" />}
-              className="font-bold"
+              className="font-bold font-myanmar leading-[1.68]"
             >
-              ယခင် (Previous)
+              <span className="py-0.5">ယခင် (Previous)</span>
             </Button>
 
-            {currentIndex === questions.length - 1 ? (
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => setShowSubmitConfirm(true)}
-                rightIcon={<Check className="w-4 h-4" />}
-                className="font-extrabold"
-              >
-                အဖြေလွှာ စစ်ဆေးတင်မည် (Review &amp; Submit)
-              </Button>
+            {isLastInSection ? (
+              isLastTimedSection ? (
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => setShowSubmitConfirm(true)}
+                  rightIcon={<Check className="w-4 h-4" />}
+                  className="font-extrabold font-myanmar leading-[1.68]"
+                >
+                  <span className="py-0.5">အဖြေလွှာ စစ်ဆေးတင်မည် (Review &amp; Submit)</span>
+                </Button>
+              ) : (
+                <Button
+                  data-testid="mock-exam-next-section-btn"
+                  variant="primary"
+                  size="md"
+                  onClick={() => setShowNextSectionConfirm(true)}
+                  rightIcon={<ArrowRight className="w-4 h-4" />}
+                  className="font-extrabold font-myanmar leading-[1.68]"
+                >
+                  <span className="py-0.5">နောက်အပိုင်းသို့ (Next Section)</span>
+                </Button>
+              )
             ) : (
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => setCurrentIndex((p) => Math.min(questions.length - 1, p + 1))}
+                onClick={() => {
+                  if (currentSectionQuestionIndices[positionInSection + 1] !== undefined) {
+                    setCurrentIndex(currentSectionQuestionIndices[positionInSection + 1]);
+                  }
+                }}
                 rightIcon={<ArrowRight className="w-4 h-4" />}
-                className="font-bold"
+                className="font-bold font-myanmar leading-[1.68]"
               >
-                နောက်တစ်ခု (Next)
+                <span className="py-0.5">နောက်တစ်ခု (Next)</span>
               </Button>
             )}
           </div>
@@ -1141,6 +1341,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               const isAnswered = ans?.selectedChoice !== null;
               const isFlagged = ans?.isFlagged;
               const isCurrent = idx === currentIndex;
+              const inCurrentSection = currentSectionQuestionIndices.includes(idx);
 
               let bgClass = 'bg-[var(--surface-subtle)] border-border text-muted-foreground';
               if (isFlagged) {
@@ -1153,11 +1354,16 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 <button
                   key={q.id}
                   type="button"
+                  disabled={!inCurrentSection}
+                  title={inCurrentSection ? undefined : 'Locked outside active timed section'}
                   onClick={() => {
+                    if (!inCurrentSection) return;
                     setCurrentIndex(idx);
                     setIsMatrixOpen(false);
                   }}
-                  className={`p-3 rounded-xl border text-xs font-mono flex flex-col items-center justify-center transition cursor-pointer relative ${bgClass} ${
+                  className={`p-3 rounded-xl border text-xs font-mono flex flex-col items-center justify-center transition relative ${bgClass} ${
+                    inCurrentSection ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'
+                  } ${
                     isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2 ring-offset-card' : ''
                   }`}
                 >
@@ -1168,6 +1374,47 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 </button>
               );
             })}
+          </div>
+        </ModalShell>
+
+        {/* Next Section Confirmation Modal */}
+        <ModalShell
+          isOpen={showNextSectionConfirm}
+          onClose={() => setShowNextSectionConfirm(false)}
+          size="sm"
+          icon={<AlertCircle className="w-5 h-5 text-[var(--tone-amber-fg)]" />}
+          title="နောက်အပိုင်းသို့ ကူးပြောင်းမည်လား။"
+          subtitle="နောက်အပိုင်းသို့ ကူးပြောင်းပြီးပါက လက်ရှိအပိုင်း မေးခွန်းများကို ပြန်ပြင်၍ မရတော့ပါ (အစစ် JLPT စည်းမျဉ်းအတိုင်း)။"
+          footer={
+            <div className="flex gap-2.5">
+              <Button
+                variant="secondary"
+                size="sm"
+                fullWidth
+                onClick={() => setShowNextSectionConfirm(false)}
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">ဆက်လက်စစ်ဆေးမည်</span>
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                fullWidth
+                onClick={() => advanceToNextSection(false)}
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">နောက်အပိုင်း စတင်မည်</span>
+              </Button>
+            </div>
+          }
+        >
+          <div className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-3.5 space-y-1.5 text-xs font-myanmar leading-[1.68]">
+            <div className="flex justify-between text-muted-foreground">
+              <span>လက်ရှိအပိုင်း:</span>
+              <span className="font-bold text-foreground">{currentSection?.labelMy}</span>
+            </div>
+            <div className="flex justify-between text-muted-foreground">
+              <span>ကျန်ရှိချိန်:</span>
+              <span className="font-bold font-mono text-foreground">{formatTime(secondsRemaining)}</span>
+            </div>
           </div>
         </ModalShell>
 
