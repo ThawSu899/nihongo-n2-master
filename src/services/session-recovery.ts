@@ -22,6 +22,7 @@ export interface ExamSessionCheckpoint {
   questions: ExamQuestion[];
   answers: Record<string, UserExamAnswer>;
   currentIndex: number;
+  currentSectionIdx?: number;
   targetEndTimeMs: number;
   savedAtMs: number;
 }

@@ -36,6 +36,14 @@ export function formatMockExamReportMarkdown(report: ExamScoreReport): string {
     `- **Vocab:** ${report.sections.vocabulary.scaledScore}/60 (${report.sections.vocabulary.correct}/${report.sections.vocabulary.total})`,
     `- **Grammar:** ${report.sections.grammar.scaledScore}/60 (${report.sections.grammar.correct}/${report.sections.grammar.total})`,
     `- **Reading:** ${report.sections.reading.scaledScore}/60 (${report.sections.reading.correct}/${report.sections.reading.total})`,
+    ...(report.sections.listening && report.sections.listening.total > 0
+      ? [
+          `- **Listening:** ${report.sections.listening.scaledScore}/60 (${report.sections.listening.correct}/${report.sections.listening.total})`,
+        ]
+      : []),
+    ...(report.isSectionalDisqualified && report.failedSectionLabels?.length
+      ? [`- **Sectional Minimum (<19/60):** Failed ${report.failedSectionLabels.join(', ')}`]
+      : []),
     '',
   ];
 
@@ -73,7 +81,7 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   onExit,
 }) => {
   const [showReview, setShowReview] = useState<boolean>(false);
-  const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'flagged'>('all');
+  const [missedSectionFilter, setMissedSectionFilter] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'listening' | 'flagged'>('all');
   const [selectedKanji, setSelectedKanji] = useState<KanjiDetail | null>(null);
   const [selectedKanjiContext, setSelectedKanjiContext] = useState<string | undefined>(undefined);
   const [srsSentCount, setSrsSentCount] = useState<number | null>(null);
@@ -177,10 +185,12 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-myanmar py-0.5">
           {report.passed ? '🎉 စာမေးပွဲ အောင်မြင်ပါသည်!' : '⚠️ မအောင်မြင်သေးပါ'}
         </h2>
-        <p className="text-xs sm:text-sm mt-1 font-medium text-muted-foreground font-myanmar py-0.5">
+        <p className="text-xs sm:text-sm mt-1 font-medium text-muted-foreground font-myanmar leading-[1.68] py-0.5">
           {report.passed
-            ? `ဂုဏ်ယူပါသည်! သတ်မှတ်ရမှတ် (${report.passThreshold}) ကို ကျော်လွန်အောင်မြင်ခဲ့ပါသည်။`
-            : `အောင်မှတ် (${report.passThreshold}) ပြည့်မီရန် လိုအပ်နေပါသေးသည်။ ပြန်လည်ကြိုးစားပါ။`}
+            ? `ဂုဏ်ယူပါသည်! သတ်မှတ်ရမှတ် (${report.passThreshold}/180) နှင့် အပိုင်းတိုင်း အနည်းဆုံး (${report.sectionMinimumScore ?? 19}/60) ကို ပြည့်မီအောင်မြင်ခဲ့ပါသည်။`
+            : report.isSectionalDisqualified
+            ? `စုစုပေါင်းအမှတ် (${report.scaledScore}/180) သည် အောင်မှတ် (${report.passThreshold}) ကျော်လွန်သော်လည်း အပိုင်းတိုင်း အနည်းဆုံး (${report.sectionMinimumScore ?? 19}/60) မပြည့်သဖြင့် မအောင်မြင်ပါ (${(report.failedSectionLabels || []).join('၊ ')})။`
+            : `အောင်မှတ် (${report.passThreshold}/180) နှင့် အပိုင်းတိုင်း အနည်းဆုံး (${report.sectionMinimumScore ?? 19}/60) ပြည့်မီရန် လိုအပ်နေပါသေးသည်။`}
         </p>
 
         {/* Scaled Score Callout */}
@@ -199,50 +209,78 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           <span>ကဏ္ဍအလိုက် ရမှတ်များ (Section Breakdown)</span>
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {/* Vocab Section */}
-          <PaperCard variant="subtle" padding="sm" radius="2xl" className="flex flex-col justify-between">
-            <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-              <span className="font-semibold text-foreground font-japanese">文字・語彙</span>
-              <span className="text-[10px] font-mono text-muted-foreground">Vocab</span>
-            </div>
-            <div className="text-xl font-bold font-mono text-[var(--tone-emerald-fg)]">
-              {report.sections.vocabulary.scaledScore}{' '}
-              <span className="text-xs text-muted-foreground font-normal">/ 60</span>
-            </div>
-            <div className="text-[11px] text-muted-foreground mt-1 font-mono">
-              {report.sections.vocabulary.correct} / {report.sections.vocabulary.total} မေးခွန်းမှန်
-            </div>
-          </PaperCard>
-
-          {/* Grammar Section */}
-          <PaperCard variant="subtle" padding="sm" radius="2xl" className="flex flex-col justify-between">
-            <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-              <span className="font-semibold text-foreground font-japanese">文法</span>
-              <span className="text-[10px] font-mono text-muted-foreground">Grammar</span>
-            </div>
-            <div className="text-xl font-bold font-mono text-[var(--tone-sky-fg)]">
-              {report.sections.grammar.scaledScore}{' '}
-              <span className="text-xs text-muted-foreground font-normal">/ 60</span>
-            </div>
-            <div className="text-[11px] text-muted-foreground mt-1 font-mono">
-              {report.sections.grammar.correct} / {report.sections.grammar.total} မေးခွန်းမှန်
-            </div>
-          </PaperCard>
-
-          {/* Reading Section */}
-          <PaperCard variant="subtle" padding="sm" radius="2xl" className="flex flex-col justify-between">
-            <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-              <span className="font-semibold text-foreground font-japanese">読解</span>
-              <span className="text-[10px] font-mono text-muted-foreground">Reading</span>
-            </div>
-            <div className="text-xl font-bold font-mono text-[var(--tone-amber-fg)]">
-              {report.sections.reading.scaledScore}{' '}
-              <span className="text-xs text-muted-foreground font-normal">/ 60</span>
-            </div>
-            <div className="text-[11px] text-muted-foreground mt-1 font-mono">
-              {report.sections.reading.correct} / {report.sections.reading.total} မေးခွန်းမှန်
-            </div>
-          </PaperCard>
+          {(report.scoredSections && report.scoredSections.length > 0
+            ? report.scoredSections
+            : [
+                {
+                  id: 'vocabulary',
+                  labelJa: '文字・語彙',
+                  labelMy: 'ဝေါဟာရ',
+                  correct: report.sections.vocabulary.correct,
+                  total: report.sections.vocabulary.total,
+                  scaledScore: report.sections.vocabulary.scaledScore,
+                  passedMin: report.sections.vocabulary.total === 0 || report.sections.vocabulary.scaledScore >= 19,
+                },
+                {
+                  id: 'grammar',
+                  labelJa: '文法',
+                  labelMy: 'သဒ္ဒါ',
+                  correct: report.sections.grammar.correct,
+                  total: report.sections.grammar.total,
+                  scaledScore: report.sections.grammar.scaledScore,
+                  passedMin: report.sections.grammar.total === 0 || report.sections.grammar.scaledScore >= 19,
+                },
+                {
+                  id: 'reading',
+                  labelJa: '読解',
+                  labelMy: 'ဖတ်ရှု',
+                  correct: report.sections.reading.correct,
+                  total: report.sections.reading.total,
+                  scaledScore: report.sections.reading.scaledScore,
+                  passedMin: report.sections.reading.total === 0 || report.sections.reading.scaledScore >= 19,
+                },
+              ]
+          ).map((band) => {
+            const scoreTone = band.total === 0
+              ? 'text-muted-foreground'
+              : band.passedMin
+              ? 'text-[var(--tone-emerald-fg)]'
+              : 'text-[var(--tone-rose-fg)]';
+            return (
+              <PaperCard
+                key={band.id}
+                variant="subtle"
+                padding="sm"
+                radius="2xl"
+                className="flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground mb-1">
+                  <span className="font-semibold text-foreground font-japanese">{band.labelJa}</span>
+                  <span className="text-[10px] font-myanmar leading-[1.68] py-0.5 text-muted-foreground">
+                    {band.labelMy}
+                  </span>
+                </div>
+                <div className={`text-xl font-bold font-mono ${scoreTone}`}>
+                  {band.scaledScore}{' '}
+                  <span className="text-xs text-muted-foreground font-normal">/ 60</span>
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground mt-1">
+                  <span className="font-mono">
+                    {band.correct} / {band.total} မှန်
+                  </span>
+                  {band.total > 0 && (
+                    <StatusBadge
+                      tone={band.passedMin ? 'emerald' : 'rose'}
+                      size="xs"
+                      className="font-mono"
+                    >
+                      {band.passedMin ? '≥19 ✓' : '<19 ✗'}
+                    </StatusBadge>
+                  )}
+                </div>
+              </PaperCard>
+            );
+          })}
         </div>
       </div>
 
@@ -347,7 +385,7 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
           {showReview && (
             <div className="p-4 pt-0 space-y-3 divide-y divide-border">
               <div className="flex items-center gap-1.5 flex-wrap pb-1">
-                {(['all', 'flagged', 'vocabulary', 'grammar', 'reading'] as const).map((sec) => (
+                {(['all', 'flagged', 'vocabulary', 'grammar', 'reading', 'listening'] as const).map((sec) => (
                   <button
                     key={sec}
                     type="button"

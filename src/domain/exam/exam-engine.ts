@@ -4,75 +4,196 @@ import { quarantineCard } from '../fsrs/quarantine-engine';
 import { Vocabulary, Grammar, Question } from '../models/types';
 
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
-export type ExamSection = 'vocabulary' | 'grammar' | 'reading';
+export type ExamSection = 'vocabulary' | 'grammar' | 'reading' | 'listening';
+
+export interface ExamTimedSection {
+  id: string;
+  labelJa: string;
+  labelMy: string;
+  sections: ExamSection[];
+  durationMinutes: number;
+  durationSeconds: number;
+}
 
 export interface JLPTExamConfig {
   level: JLPTLevel;
   durationMinutes: number;
   durationSeconds: number;
   totalQuestions: number;
-  passThreshold: number; // e.g. 80, 90, 95, 90 out of 180
+  passThreshold: number; // 80, 90, 95, 90 out of 180
+  sectionMinimumScore: number; // 19 out of 60 per scored section
   sectionDistribution: Record<ExamSection, number>;
+  sectionTimings: ExamTimedSection[];
   titleBurmese: string;
   descriptionBurmese: string;
 }
 
+export const JLPT_SECTION_MINIMUM_SCORE = 19;
+
 export const JLPT_EXAM_CONFIGS: Record<JLPTLevel, JLPTExamConfig> = {
   N5: {
     level: 'N5',
-    durationMinutes: 50,
-    durationSeconds: 50 * 60,
-    totalQuestions: 30,
+    durationMinutes: 90,
+    durationSeconds: 90 * 60,
+    totalQuestions: 65,
     passThreshold: 80,
+    sectionMinimumScore: JLPT_SECTION_MINIMUM_SCORE,
     sectionDistribution: {
-      vocabulary: 12,
-      grammar: 10,
-      reading: 8,
+      vocabulary: 25,
+      grammar: 16,
+      reading: 9,
+      listening: 15,
     },
+    sectionTimings: [
+      {
+        id: 'vocab',
+        labelJa: '言語知識（文字・語彙）',
+        labelMy: 'ဝေါဟာရ',
+        sections: ['vocabulary'],
+        durationMinutes: 20,
+        durationSeconds: 20 * 60,
+      },
+      {
+        id: 'grammar_reading',
+        labelJa: '言語知識（文法）・読解',
+        labelMy: 'သဒ္ဒါ+ဖတ်ရှု',
+        sections: ['grammar', 'reading'],
+        durationMinutes: 40,
+        durationSeconds: 40 * 60,
+      },
+      {
+        id: 'listening',
+        labelJa: '聴解',
+        labelMy: 'နားထောင်',
+        sections: ['listening'],
+        durationMinutes: 30,
+        durationSeconds: 30 * 60,
+      },
+    ],
     titleBurmese: 'JLPT N5 တရားဝင် ပုံစံတူ စာမေးပွဲ',
-    descriptionBurmese: '၅၀ မိနစ်အတွင်း မေးခွန်း ၃၀ ကို ဖြေဆိုရမည်။ အောင်မှတ် ၈၀/၁၈၀ ဖြစ်ပါသည်။',
+    descriptionBurmese:
+      'ဝေါဟာရ ၂၀ မိနစ်၊ သဒ္ဒါ+ဖတ်ရှု ၄၀ မိနစ်၊ နားထောင် ၃၀ မိနစ် (စုစုပေါင်း ၉၀ မိနစ် / မေးခွန်း ၆၅ ခု)။ အောင်မှတ် 80/180 (အပိုင်းတိုင်း အနည်းဆုံး 19/60)။',
   },
   N4: {
     level: 'N4',
-    durationMinutes: 55,
-    durationSeconds: 55 * 60,
-    totalQuestions: 35,
+    durationMinutes: 115,
+    durationSeconds: 115 * 60,
+    totalQuestions: 70,
     passThreshold: 90,
+    sectionMinimumScore: JLPT_SECTION_MINIMUM_SCORE,
     sectionDistribution: {
-      vocabulary: 14,
-      grammar: 12,
-      reading: 9,
+      vocabulary: 26,
+      grammar: 18,
+      reading: 10,
+      listening: 16,
     },
+    sectionTimings: [
+      {
+        id: 'vocab',
+        labelJa: '言語知識（文字・語彙）',
+        labelMy: 'ဝေါဟာရ',
+        sections: ['vocabulary'],
+        durationMinutes: 25,
+        durationSeconds: 25 * 60,
+      },
+      {
+        id: 'grammar_reading',
+        labelJa: '言語知識（文法）・読解',
+        labelMy: 'သဒ္ဒါ+ဖတ်ရှု',
+        sections: ['grammar', 'reading'],
+        durationMinutes: 55,
+        durationSeconds: 55 * 60,
+      },
+      {
+        id: 'listening',
+        labelJa: '聴解',
+        labelMy: 'နားထောင်',
+        sections: ['listening'],
+        durationMinutes: 35,
+        durationSeconds: 35 * 60,
+      },
+    ],
     titleBurmese: 'JLPT N4 တရားဝင် ပုံစံတူ စာမေးပွဲ',
-    descriptionBurmese: '၅၅ မိနစ်အတွင်း မေးခွန်း ၃၅ ခုကို ဖြေဆိုရမည်။ အောင်မှတ် ၉၀/၁၈၀ ဖြစ်ပါသည်။',
+    descriptionBurmese:
+      'ဝေါဟာရ ၂၅ မိနစ်၊ သဒ္ဒါ+ဖတ်ရှု ၅၅ မိနစ်၊ နားထောင် ၃၅ မိနစ် (စုစုပေါင်း ၁၁၅ မိနစ် / မေးခွန်း ၇၀ ခု)။ အောင်မှတ် 90/180 (အပိုင်းတိုင်း အနည်းဆုံး 19/60)။',
   },
   N3: {
     level: 'N3',
-    durationMinutes: 65,
-    durationSeconds: 65 * 60,
-    totalQuestions: 40,
+    durationMinutes: 140,
+    durationSeconds: 140 * 60,
+    totalQuestions: 80,
     passThreshold: 95,
+    sectionMinimumScore: JLPT_SECTION_MINIMUM_SCORE,
     sectionDistribution: {
-      vocabulary: 16,
-      grammar: 14,
-      reading: 10,
+      vocabulary: 30,
+      grammar: 20,
+      reading: 12,
+      listening: 18,
     },
+    sectionTimings: [
+      {
+        id: 'vocab',
+        labelJa: '言語知識（文字・語彙）',
+        labelMy: 'ဝေါဟာရ',
+        sections: ['vocabulary'],
+        durationMinutes: 30,
+        durationSeconds: 30 * 60,
+      },
+      {
+        id: 'grammar_reading',
+        labelJa: '言語知識（文法）・読解',
+        labelMy: 'သဒ္ဒါ+ဖတ်ရှု',
+        sections: ['grammar', 'reading'],
+        durationMinutes: 70,
+        durationSeconds: 70 * 60,
+      },
+      {
+        id: 'listening',
+        labelJa: '聴解',
+        labelMy: 'နားထောင်',
+        sections: ['listening'],
+        durationMinutes: 40,
+        durationSeconds: 40 * 60,
+      },
+    ],
     titleBurmese: 'JLPT N3 တရားဝင် ပုံစံတူ စာမေးပွဲ',
-    descriptionBurmese: '၆၅ မိနစ်အတွင်း မေးခွန်း ၄၀ ကို ဖြေဆိုရမည်။ အောင်မှတ် ၉၅/၁၈၀ ဖြစ်ပါသည်။',
+    descriptionBurmese:
+      'ဝေါဟာရ ၃၀ မိနစ်၊ သဒ္ဒါ+ဖတ်ရှု ၇၀ မိနစ်၊ နားထောင် ၄၀ မိနစ် (စုစုပေါင်း ၁၄၀ မိနစ် / မေးခွန်း ၈၀ ခု)။ အောင်မှတ် 95/180 (အပိုင်းတိုင်း အနည်းဆုံး 19/60)။',
   },
   N2: {
     level: 'N2',
-    durationMinutes: 105,
-    durationSeconds: 105 * 60,
-    totalQuestions: 50,
+    durationMinutes: 155,
+    durationSeconds: 155 * 60,
+    totalQuestions: 90,
     passThreshold: 90,
+    sectionMinimumScore: JLPT_SECTION_MINIMUM_SCORE,
     sectionDistribution: {
-      vocabulary: 20,
-      grammar: 18,
-      reading: 12,
+      vocabulary: 28,
+      grammar: 24,
+      reading: 18,
+      listening: 20,
     },
+    sectionTimings: [
+      {
+        id: 'language_reading',
+        labelJa: '言語知識（文字・語彙・文法）・読解',
+        labelMy: 'ဝေါဟာရ+သဒ္ဒါ+ဖတ်ရှု',
+        sections: ['vocabulary', 'grammar', 'reading'],
+        durationMinutes: 105,
+        durationSeconds: 105 * 60,
+      },
+      {
+        id: 'listening',
+        labelJa: '聴解',
+        labelMy: 'နားထောင်',
+        sections: ['listening'],
+        durationMinutes: 50,
+        durationSeconds: 50 * 60,
+      },
+    ],
     titleBurmese: 'JLPT N2 တရားဝင် ပုံစံတူ စာမေးပွဲ',
-    descriptionBurmese: '၁၀၅ မိနစ်အတွင်း မေးခွန်း ၅၀ ကို ဖြေဆိုရမည်။ အောင်မှတ် ၉၀/၁၈၀ ဖြစ်ပါသည်။',
+    descriptionBurmese:
+      'ဝေါဟာရ+သဒ္ဒါ+ဖတ်ရှု ၁၀၅ မိနစ်၊ နားထောင် ၅၀ မိနစ် (စုစုပေါင်း ၁၅၅ မိနစ် / မေးခွန်း ၉၀ ခု)။ အောင်မှတ် 90/180 (အပိုင်းတိုင်း အနည်းဆုံး 19/60)။',
   },
 };
 
@@ -85,6 +206,8 @@ export interface ExamQuestion {
   sectionTitleMy: string;
   prompt: string;
   promptMy?: string;
+  passageText?: string;
+  audioScript?: string;
   choices: string[];
   choicesMy?: string[];
   correctAnswer: string;
@@ -102,6 +225,16 @@ export interface UserExamAnswer {
   timeSpentSeconds?: number;
 }
 
+export interface ScoredExamBand {
+  id: string;
+  labelJa: string;
+  labelMy: string;
+  correct: number;
+  total: number;
+  scaledScore: number; // 0 - 60
+  passedMin: boolean; // >= 19
+}
+
 export interface ExamScoreReport {
   id: string;
   level: JLPTLevel;
@@ -112,14 +245,16 @@ export interface ExamScoreReport {
   scaledScore: number; // 0 - 180
   passed: boolean;
   passThreshold: number;
-  sections: Record<
-    ExamSection,
-    {
-      correct: number;
-      total: number;
-      scaledScore: number; // 0 - 60
-    }
-  >;
+  sectionMinimumScore?: number;
+  isSectionalDisqualified?: boolean;
+  failedSectionLabels?: string[];
+  scoredSections?: ScoredExamBand[];
+  sections: {
+    vocabulary: { correct: number; total: number; scaledScore: number };
+    grammar: { correct: number; total: number; scaledScore: number };
+    reading: { correct: number; total: number; scaledScore: number };
+    listening?: { correct: number; total: number; scaledScore: number };
+  };
   answers: Record<
     string,
     {
@@ -182,20 +317,42 @@ export function synthesizeChoices(correctAnswer: string, distractorPool: string[
 }
 
 /**
- * Dynamically generates a balanced, official-style JLPT Mock Exam for the specified level.
+ * Dynamically generates a balanced, official-style JLPT Mock Exam for the specified level
+ * drawing from all 174 lesson packs (5,233 questions), including Reading & Listening.
  */
-export async function generateMockExam(level: JLPTLevel): Promise<ExamQuestion[]> {
+export async function generateMockExam(
+  level: JLPTLevel,
+  options?: { includeListening?: boolean }
+): Promise<ExamQuestion[]> {
+  const includeListening = options?.includeListening ?? true;
   const config = JLPT_EXAM_CONFIGS[level];
   const packs = await ContentLoader.getPacksForLevel(level);
 
   const allVocab: Vocabulary[] = [];
   const allGrammar: Grammar[] = [];
-  const allPackQuestions: Question[] = [];
+  const allPackQuestions: Array<
+    Question & { _passageText?: string; _audioScript?: string }
+  > = [];
 
   for (const pack of packs) {
     if (Array.isArray(pack.vocabularies)) allVocab.push(...pack.vocabularies);
     if (Array.isArray(pack.grammars)) allGrammar.push(...pack.grammars);
-    if (Array.isArray(pack.questions)) allPackQuestions.push(...pack.questions);
+    const passageText = pack.reading?.text || undefined;
+    const audioScript =
+      Array.isArray(pack.listening?.turns) && pack.listening.turns.length > 0
+        ? pack.listening.turns
+            .map((t) => `${t.speaker ? `${t.speaker}: ` : ''}${t.ja || ''}`)
+            .join('\n')
+        : pack.listening?.transcript || undefined;
+    if (Array.isArray(pack.questions)) {
+      for (const q of pack.questions) {
+        allPackQuestions.push({
+          ...q,
+          _passageText: q.skill === 'reading' ? passageText : undefined,
+          _audioScript: q.skill === 'listening' ? audioScript : undefined,
+        });
+      }
+    }
   }
 
   // Pools for distractor generation
@@ -412,6 +569,7 @@ export async function generateMockExam(level: JLPTLevel): Promise<ExamQuestion[]
         sectionTitleMy: 'စာဖတ်စွမ်းရည်',
         prompt: q.prompt,
         promptMy: q.promptMy || q.questionMy || 'စာပိုဒ်ကိုဖတ်ပြီး မှန်ကန်သောအဖြေကို ရွေးပါ',
+        passageText: q._passageText,
         choices,
         choicesMy: q.choicesMy,
         correctAnswer: q.answer,
@@ -525,8 +683,61 @@ export async function generateMockExam(level: JLPTLevel): Promise<ExamQuestion[]
     }
   }
 
-  // Combine into canonical JLPT order: Vocabulary -> Grammar -> Reading
-  const allQuestions = [...vocabQuestions, ...grammarQuestions, ...readingQuestions];
+  // Section 4: Listening Questions (pulled from real lesson pack listening questions)
+  const listeningQuestions: ExamQuestion[] = [];
+  const targetListeningCount = includeListening ? config.sectionDistribution.listening : 0;
+
+  if (targetListeningCount > 0) {
+    const nativeListeningQuestions = allPackQuestions.filter(
+      (q) => q.skill === 'listening' && q.answer
+    );
+    const shuffledNativeListening = shuffleArray(nativeListeningQuestions);
+
+    for (const q of shuffledNativeListening) {
+      if (listeningQuestions.length >= targetListeningCount) break;
+
+      let choices: string[];
+      if (Array.isArray(q.choices) && q.choices.length >= 4 && q.choices.includes(q.answer)) {
+        choices = shuffleArray(Array.from(new Set(q.choices)).slice(0, 4));
+        if (!choices.includes(q.answer)) {
+          choices[0] = q.answer;
+          choices = shuffleArray(choices);
+        }
+      } else {
+        choices = synthesizeChoices(q.answer, ['はい', 'いいえ', '分かりません', '違います']);
+      }
+
+      if (new Set(choices).size === 4 && choices.includes(q.answer)) {
+        listeningQuestions.push({
+          id: `mock-${level}-l-${listeningQuestions.length + 1}`,
+          originalId: q.id,
+          level,
+          section: 'listening',
+          sectionTitleJa: '聴解',
+          sectionTitleMy: 'နားထောင်စွမ်းရည်',
+          prompt: q.prompt,
+          promptMy: q.promptMy || q.questionMy || 'အသံဖိုင်ကို နားထောင်ပြီး မှန်ကန်သော အဖြေကို ရွေးပါ',
+          audioScript: q._audioScript,
+          choices,
+          choicesMy: q.choicesMy,
+          correctAnswer: q.answer,
+          explanation: q.explanation,
+          explanationMy: q.explanationMy,
+          itemType: 'vocabulary',
+          wordOrPattern: q.answer,
+          meaningBurmese: q.explanationMy || q.promptMy || 'နားထောင်စွမ်းရည် မေးခွန်း',
+        });
+      }
+    }
+  }
+
+  // Combine into canonical JLPT order: Vocabulary -> Grammar -> Reading -> Listening
+  const allQuestions = [
+    ...vocabQuestions,
+    ...grammarQuestions,
+    ...readingQuestions,
+    ...listeningQuestions,
+  ];
 
   // Re-index questions cleanly 1..N
   return allQuestions.map((q, idx) => ({
@@ -536,11 +747,9 @@ export async function generateMockExam(level: JLPTLevel): Promise<ExamQuestion[]
 }
 
 /**
- * Calculates scaled score (0–180 scale) across sections:
- * - Vocabulary: 0–60
- * - Grammar: 0–60
- * - Reading: 0–60
- * Overall Pass threshold depends on the level.
+ * Calculates official JLPT scaled scores (0–180 total) and checks both:
+ * 1) Aggregate pass threshold (N5: 80, N4: 90, N3: 95, N2: 90)
+ * 2) Official minimum sectional score (19/60 per scored section)
  */
 export function calculateScaledScore(
   answers: Record<
@@ -559,12 +768,14 @@ export function calculateScaledScore(
     vocabulary: 0,
     grammar: 0,
     reading: 0,
+    listening: 0,
   };
 
   const sectionCorrect: Record<ExamSection, number> = {
     vocabulary: 0,
     grammar: 0,
     reading: 0,
+    listening: 0,
   };
 
   const formattedAnswers: ExamScoreReport['answers'] = {};
@@ -610,24 +821,99 @@ export function calculateScaledScore(
     };
   }
 
-  // Section scaling: 0-60 points each
-  const vocabScaled =
-    sectionTotals.vocabulary > 0
-      ? Math.round((sectionCorrect.vocabulary / sectionTotals.vocabulary) * 60)
-      : 0;
+  const scale60 = (correct: number, total: number): number =>
+    total > 0 ? Math.min(60, Math.round((correct / total) * 60)) : 0;
 
-  const grammarScaled =
-    sectionTotals.grammar > 0
-      ? Math.round((sectionCorrect.grammar / sectionTotals.grammar) * 60)
-      : 0;
+  const vocabScaled = scale60(sectionCorrect.vocabulary, sectionTotals.vocabulary);
+  const grammarScaled = scale60(sectionCorrect.grammar, sectionTotals.grammar);
+  const readingScaled = scale60(sectionCorrect.reading, sectionTotals.reading);
+  const listeningScaled = scale60(sectionCorrect.listening, sectionTotals.listening);
 
-  const readingScaled =
-    sectionTotals.reading > 0
-      ? Math.round((sectionCorrect.reading / sectionTotals.reading) * 60)
-      : 0;
+  // Build official 3 scored bands (0–60 each, min 19/60 per band)
+  const rawBands: Array<{
+    id: string;
+    labelJa: string;
+    labelMy: string;
+    correct: number;
+    total: number;
+  }> =
+    level === 'N2'
+      ? [
+          {
+            id: 'language',
+            labelJa: '言語知識（文字・語彙・文法）',
+            labelMy: 'ဝေါဟာရ+သဒ္ဒါ',
+            correct: sectionCorrect.vocabulary + sectionCorrect.grammar,
+            total: sectionTotals.vocabulary + sectionTotals.grammar,
+          },
+          {
+            id: 'reading',
+            labelJa: '読解',
+            labelMy: 'ဖတ်ရှု',
+            correct: sectionCorrect.reading,
+            total: sectionTotals.reading,
+          },
+          {
+            id: 'listening',
+            labelJa: '聴解',
+            labelMy: 'နားထောင်',
+            correct: sectionCorrect.listening,
+            total: sectionTotals.listening,
+          },
+        ]
+      : [
+          {
+            id: 'vocabulary',
+            labelJa: '言語知識（文字・語彙）',
+            labelMy: 'ဝေါဟာရ',
+            correct: sectionCorrect.vocabulary,
+            total: sectionTotals.vocabulary,
+          },
+          {
+            id: 'grammar_reading',
+            labelJa: '言語知識（文法）・読解',
+            labelMy: 'သဒ္ဒါ+ဖတ်ရှု',
+            correct: sectionCorrect.grammar + sectionCorrect.reading,
+            total: sectionTotals.grammar + sectionTotals.reading,
+          },
+          {
+            id: 'listening',
+            labelJa: '聴解',
+            labelMy: 'နားထောင်',
+            correct: sectionCorrect.listening,
+            total: sectionTotals.listening,
+          },
+        ];
 
-  const totalScaledScore = Math.min(180, Math.max(0, vocabScaled + grammarScaled + readingScaled));
-  const passed = totalScaledScore >= config.passThreshold;
+  const scoredSections: ScoredExamBand[] = rawBands.map((b) => {
+    const scaled = scale60(b.correct, b.total);
+    return {
+      id: b.id,
+      labelJa: b.labelJa,
+      labelMy: b.labelMy,
+      correct: b.correct,
+      total: b.total,
+      scaledScore: scaled,
+      passedMin: b.total === 0 ? true : scaled >= config.sectionMinimumScore,
+    };
+  });
+
+  const activeBands = scoredSections.filter((b) => b.total > 0);
+  const rawTotalScaled = scoredSections.reduce((sum, b) => sum + b.scaledScore, 0);
+  // If Listening was manually excluded, scale the active sections proportionally to 180
+  const totalScaledScore =
+    activeBands.length > 0 && activeBands.length < 3
+      ? Math.min(180, Math.max(0, Math.round((rawTotalScaled / (activeBands.length * 60)) * 180)))
+      : Math.min(180, Math.max(0, rawTotalScaled));
+
+  const failedSectionLabels = activeBands
+    .filter((b) => !b.passedMin)
+    .map((b) => `${b.labelMy} (${b.scaledScore}/60)`);
+
+  const meetsTotal = totalScaledScore >= config.passThreshold;
+  const meetsAllSections = failedSectionLabels.length === 0;
+  const isSectionalDisqualified = meetsTotal && !meetsAllSections;
+  const passed = meetsTotal && meetsAllSections;
 
   return {
     id: `exam_${level.toLowerCase()}_${Date.now()}`,
@@ -639,6 +925,10 @@ export function calculateScaledScore(
     scaledScore: totalScaledScore,
     passed,
     passThreshold: config.passThreshold,
+    sectionMinimumScore: config.sectionMinimumScore,
+    isSectionalDisqualified,
+    failedSectionLabels,
+    scoredSections,
     sections: {
       vocabulary: {
         correct: sectionCorrect.vocabulary,
@@ -654,6 +944,11 @@ export function calculateScaledScore(
         correct: sectionCorrect.reading,
         total: sectionTotals.reading,
         scaledScore: readingScaled,
+      },
+      listening: {
+        correct: sectionCorrect.listening,
+        total: sectionTotals.listening,
+        scaledScore: listeningScaled,
       },
     },
     answers: formattedAnswers,
