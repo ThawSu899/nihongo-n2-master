@@ -1,13 +1,13 @@
 {
   "scannedFiles": 174,
-  "errors": 375,
+  "errors": 339,
   "warnings": 462,
   "errorsByCode": {
     "ENGLISH_IN_TRANSLATION_MY": 60,
-    "KANJI_IN_KANA": 61,
-    "KANJI_IN_READING_KANA": 33,
-    "MISSING_TITLE_MY": 78,
-    "MYANMAR_IN_EN_TRANSLATION": 143
+    "KANJI_IN_KANA": 37,
+    "KANJI_IN_READING_KANA": 29,
+    "MISSING_TITLE_MY": 74,
+    "MYANMAR_IN_EN_TRANSLATION": 139
   },
   "warningsByCode": {
     "ENGLISH_IN_EXAMPLE_MY": 311,
