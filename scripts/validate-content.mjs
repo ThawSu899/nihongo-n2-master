@@ -192,30 +192,43 @@ export function scanAllCurriculumPacks(rootDir = process.cwd()) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const strict = process.argv.includes('--strict');
+  const jsonFlag = process.argv.includes('--json');
   const result = scanAllCurriculumPacks(process.cwd());
   const byCode = {};
+  const errorsByCode = {};
+  const warningsByCode = {};
   let errorCount = 0;
   let warningCount = 0;
 
   for (const issue of result.issues) {
     byCode[issue.code] = (byCode[issue.code] || 0) + 1;
-    if (issue.severity === 'error') errorCount += 1;
-    else warningCount += 1;
+    if (issue.severity === 'error') {
+      errorCount += 1;
+      errorsByCode[issue.code] = (errorsByCode[issue.code] || 0) + 1;
+    } else {
+      warningCount += 1;
+      warningsByCode[issue.code] = (warningsByCode[issue.code] || 0) + 1;
+    }
   }
 
-  console.log(
-    JSON.stringify(
-      {
+  const output = jsonFlag
+    ? {
+        scannedFiles: result.scannedFiles,
+        totalIssues: result.issues.length,
+        errors: errorCount,
+        warnings: warningCount,
+        errorsByCode,
+        warningsByCode,
+      }
+    : {
         scannedFiles: result.scannedFiles,
         totalIssues: result.issues.length,
         errors: errorCount,
         warnings: warningCount,
         byCode,
-      },
-      null,
-      2
-    )
-  );
+      };
+
+  console.log(JSON.stringify(output, null, 2));
 
   if (strict && errorCount > 0) {
     process.exit(1);

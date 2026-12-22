@@ -13,6 +13,7 @@
     "test:e2e": "node tests/e2e/playwright-smoke.mjs",
     "check:bundle": "node scripts/check-bundle-budget.mjs",
     "validate:content": "node scripts/validate-content.mjs",
+    "validate:content:ratchet": "node scripts/content-ratchet.mjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit && oxlint src"
   },
