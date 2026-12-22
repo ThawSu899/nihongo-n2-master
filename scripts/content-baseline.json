@@ -1,12 +1,8 @@
 {
   "scannedFiles": 174,
-  "errors": 108,
+  "errors": 0,
   "warnings": 462,
-  "errorsByCode": {
-    "KANJI_IN_KANA": 13,
-    "KANJI_IN_READING_KANA": 25,
-    "MISSING_TITLE_MY": 70
-  },
+  "errorsByCode": {},
   "warningsByCode": {
     "ENGLISH_IN_EXAMPLE_MY": 311,
     "KUNYOMI_ASCII_DOT": 151
