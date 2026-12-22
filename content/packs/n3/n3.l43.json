@@ -921,8 +921,8 @@
       "id": "n3.l43.k001",
       "lessonId": "n3.l43",
       "char": "限",
-      "meaning": "ကန့်သတ်သည်၊ အတိုင်းအတာ (Limit/Restricted)",
-      "meaningMy": "ကန့်သတ်သည်၊ အတိုင်းအတာ (Limit/Restricted)",
+      "meaning": "Limit / Restrict",
+      "meaningMy": "ကန့်သတ်သည်၊ အတိုင်းအတာ",
       "meaningMyanmar": "ကန့်သတ်သည်၊ အတိုင်းအတာ (Limit/Restricted)",
       "onyomi": [
         "ゲン"
@@ -974,8 +974,8 @@
       "id": "n3.l43.k002",
       "lessonId": "n3.l43",
       "char": "専",
-      "meaning": "အထူးပြုသည်၊ သီးသန့် (Specialty/Exclusive)",
-      "meaningMy": "အထူးပြုသည်၊ သီးသန့် (Specialty/Exclusive)",
+      "meaning": "Specialty / Exclusive",
+      "meaningMy": "အထူးပြုသည်၊ သီးသန့်",
       "meaningMyanmar": "အထူးပြုသည်၊ သီးသန့် (Specialty/Exclusive)",
       "onyomi": [
         "セン"
@@ -1027,8 +1027,8 @@
       "id": "n3.l43.k003",
       "lessonId": "n3.l43",
       "char": "唯",
-      "meaning": "တစ်ခုတည်းသော၊ သာလျှင် (Sole/Only)",
-      "meaningMy": "တစ်ခုတည်းသော၊ သာလျှင် (Sole/Only)",
+      "meaning": "Sole / Only",
+      "meaningMy": "တစ်ခုတည်းသော၊ သာလျှင်",
       "meaningMyanmar": "တစ်ခုတည်းသော၊ သာလျှင် (Sole/Only)",
       "onyomi": [
         "ユイ",
@@ -1076,12 +1076,12 @@
       "id": "n3.l43.g001",
       "lessonId": "n3.l43",
       "pattern": "〜だけ",
-      "meaning": "... သာ / ... သာလျှင် (ကန့်သတ်ချက်)",
+      "meaning": "only / just / exclusively",
       "meaningMy": "... သာ / ... သာလျှင် (ကန့်သတ်ချက်)",
       "meaningMyanmar": "... သာ / ... သာလျှင် (ကန့်သတ်ချက်)",
-      "formation": "N / V(辞書形/た形) / いAdj / なAdj+な + だけ",
+      "formation": "N / V (辞書形・た形) / いAdj / なAdj + な + だけ",
       "explanation": {
-        "en": "အခြားအရာများကို ဖယ်ထုတ်ပြီး ၎င်းတစ်ခုတည်းကိုသာ သီးသန့် ကန့်သတ်ဖော်ပြသည်။",
+        "en": "Limits the focus exclusively to the stated item or action, excluding other possibilities.",
         "my": "အခြားအရာများကို ဖယ်ထုတ်ပြီး ၎င်းတစ်ခုတည်းကိုသာ သီးသန့် ကန့်သတ်ဖော်ပြသည်။"
       },
       "explanationMy": "အခြားအရာများကို ဖယ်ထုတ်ပြီး ၎င်းတစ်ခုတည်းကိုသာ သီးသန့် ကန့်သတ်ဖော်ပြသည်။",
@@ -1114,12 +1114,12 @@
       "id": "n3.l43.g002",
       "lessonId": "n3.l43",
       "pattern": "〜ばかり",
-      "meaning": "... ချည်းပဲ / ... သာလျှင် (အကြိမ်ကြိမ်/အလွန်အကျွံ)",
+      "meaning": "nothing but / constantly / keeps doing ...",
       "meaningMy": "... ချည်းပဲ / ... သာလျှင် (အကြိမ်ကြိမ်/အလွန်အကျွံ)",
       "meaningMyanmar": "... ချည်းပဲ / ... သာလျှင် (အကြိမ်ကြိမ်/အလွန်အကျွံ)",
-      "formation": "N / V(て形) + ばかり",
+      "formation": "N / V (て形) + ばかり (いる)",
       "explanation": {
-        "en": "တူညီသောအရာ သို့မဟုတ် အပြုအမူတစ်ခုတည်းကိုသာ အလွန်အမင်း ထပ်ခါတလဲလဲ ပြုလုပ်သည့်အခါ အပြစ်တင်သည့် သို့မဟုတ် မနှစ်သက်သည့် သဘောသက်ရောက်လေ့ရှိသည်။",
+        "en": "Indicates that someone repeatedly focuses on or does only one thing, often carrying a critical or exasperated nuance.",
         "my": "တူညီသောအရာ သို့မဟုတ် အပြုအမူတစ်ခုတည်းကိုသာ အလွန်အမင်း ထပ်ခါတလဲလဲ ပြုလုပ်သည့်အခါ အပြစ်တင်သည့် သို့မဟုတ် မနှစ်သက်သည့် သဘောသက်ရောက်လေ့ရှိသည်။"
       },
       "explanationMy": "တူညီသောအရာ သို့မဟုတ် အပြုအမူတစ်ခုတည်းကိုသာ အလွန်အမင်း ထပ်ခါတလဲလဲ ပြုလုပ်သည့်အခါ အပြစ်တင်သည့် သို့မဟုတ် မနှစ်သက်သည့် သဘောသက်ရောက်လေ့ရှိသည်။",
@@ -1152,12 +1152,12 @@
       "id": "n3.l43.g003",
       "lessonId": "n3.l43",
       "pattern": "〜だけでなく",
-      "meaning": "... သာမက ... လည်း",
+      "meaning": "not only ... (but also ...)",
       "meaningMy": "... သာမက ... လည်း",
       "meaningMyanmar": "... သာမက ... လည်း",
-      "formation": "N / V(普通形) / いAdj / なAdj+な + だけでなく",
+      "formation": "N / V (普通形) / いAdj / なAdj + な + だけでなく",
       "explanation": {
-        "en": "တစ်ခုတည်းတွင် ရပ်တန့်မနေဘဲ အခြားသောအရာတစ်ခုလည်း ပါဝင်ကြောင်း ထပ်လောင်းပြသသည်။",
+        "en": "Indicates that something is not limited to the first item, and adds another fact or quality in the following clause.",
         "my": "တစ်ခုတည်းတွင် ရပ်တန့်မနေဘဲ အခြားသောအရာတစ်ခုလည်း ပါဝင်ကြောင်း ထပ်လောင်းပြသသည်။"
       },
       "explanationMy": "တစ်ခုတည်းတွင် ရပ်တန့်မနေဘဲ အခြားသောအရာတစ်ခုလည်း ပါဝင်ကြောင်း ထပ်လောင်းပြသသည်။",
@@ -1192,9 +1192,9 @@
       "id": "n3.l43.s001",
       "lessonId": "n3.l43",
       "ja": "体力の限界を感じる前に、適度な休憩を取ることが不可欠です。",
-      "kana": "体力の限界を感じる前に、適度な休憩を取ることが不可欠です。",
+      "kana": "たいりょくのげんかいをかんじるまえに、てきどなきゅうけいをとることがふかけつです。",
       "translation": {
-        "en": "Tairyoku no genkai o kanjiru mae ni, tekido na kyuukei o toru koto ga fukaketsu desu.",
+        "en": "Before feeling the limit of your physical strength, taking an appropriate break is essential.",
         "my": "ခန္ဓာကိုယ်စွမ်းအား ကန့်သတ်ချက်အထိ မရောက်မီ သင့်တော်သော အနားယူမှု ပြုလုပ်ရန် မရှိမဖြစ် လိုအပ်ပါသည်။"
       },
       "translationMy": "ခန္ဓာကိုယ်စွမ်းအား ကန့်သတ်ချက်အထိ မရောက်မီ သင့်တော်သော အနားယူမှု ပြုလုပ်ရန် မရှိမဖြစ် လိုအပ်ပါသည်။",
@@ -1249,9 +1249,9 @@
       "id": "n3.l43.s002",
       "lessonId": "n3.l43",
       "ja": "レポートの提出期限を守ることは、単に規則を守る以上の意義があります。",
-      "kana": "レポートの提出期限を守ることは、単に規則を守る以上の意義があります。",
+      "kana": "レポートのていしゅつきげんをまもることは、たんにきそくをまもるいじょうのいぎがあります。",
       "translation": {
-        "en": "Repooto no teishutsukigen o mamoru koto wa, tanni kisoku o mamoru ijou no igi ga arimasu.",
+        "en": "Meeting the report submission deadline has significance beyond simply following a rule.",
         "my": "အစီရင်ခံစာ တင်သွင်းရမည့် နောက်ဆုံးရက်ကို လိုက်နာခြင်းသည် ရိုးရိုးမျှ စည်းကမ်းလိုက်နာခြင်းထက် ပိုမိုအဓိပ္ပာယ်ရှိပါသည်။"
       },
       "translationMy": "အစီရင်ခံစာ တင်သွင်းရမည့် နောက်ဆုံးရက်ကို လိုက်နာခြင်းသည် ရိုးရိုးမျှ စည်းကမ်းလိုက်နာခြင်းထက် ပိုမိုအဓိပ္ပာယ်ရှိပါသည်။",
@@ -1278,9 +1278,9 @@
       "id": "n3.l43.s003",
       "lessonId": "n3.l43",
       "ja": "彼の専門分野は情報工学であり、このチームで唯一の専門家です。",
-      "kana": "彼の専門分野は情報工学であり、このチームで唯一の専門家です。",
+      "kana": "かれのせんもんぶんやはじょうほうこうがくであり、このチームでゆいいつのせんもんかです。",
       "translation": {
-        "en": "Kare no senmon bunya wa jouhou kougaku de ari, kono chiimu de yuiitsu no senmonka desu.",
+        "en": "His area of expertise is information engineering, and he is the only specialist in this field on the team.",
         "my": "သူ့၏ ကျွမ်းကျင်နယ်ပယ်မှာ သတင်းအချက်အလက်နည်းပညာဖြစ်ပြီး ဤအသင်းတွင် တစ်ဦးတည်းသော ပညာရှင်ဖြစ်ပါသည်။"
       },
       "translationMy": "သူ့၏ ကျွမ်းကျင်နယ်ပယ်မှာ သတင်းအချက်အလက်နည်းပညာဖြစ်ပြီး ဤအသင်းတွင် တစ်ဦးတည်းသော ပညာရှင်ဖြစ်ပါသည်။",
@@ -1307,9 +1307,9 @@
       "id": "n3.l43.s004",
       "lessonId": "n3.l43",
       "ja": "専務が会議で示した予算の制限範囲内で、追加の機材を購入します。",
-      "kana": "専務が会議で示した予算の制限範囲内で、追加の機材を購入します。",
+      "kana": "せんむがかいぎでしめしたよさんのせいげんはんいないで、ついかのきざいをこうにゅうします。",
       "translation": {
-        "en": "Senmu ga kaigi de shimeshita yosan no seigen han'inai de, tsuika no kizai o kounyuu shimasu.",
+        "en": "We will purchase additional equipment within the budget limit that the managing director presented at the meeting.",
         "my": "အမှုဆောင်ဒါရိုက်တာ အစည်းအဝေးတွင် ပြသခဲ့သော ဘတ်ဂျက်ကန့်သတ်ချက် နယ်ပယ်အတွင်းမှ နောက်ထပ် စက်ပစ္စည်းများကို ထပ်လောင်းဝယ်ယူပါမည်။"
       },
       "translationMy": "အမှုဆောင်ဒါရိုက်တာ အစည်းအဝေးတွင် ပြသခဲ့သော ဘတ်ဂျက်ကန့်သတ်ချက် နယ်ပယ်အတွင်းမှ နောက်ထပ် စက်ပစ္စည်းများကို ထပ်လောင်းဝယ်ယူပါမည်။",
@@ -1338,9 +1338,9 @@
       "id": "n3.l43.s005",
       "lessonId": "n3.l43",
       "ja": "この商品は期間限定の販売であり、今月末までの限定提供となっています。",
-      "kana": "この商品は期間限定の販売であり、今月末までの限定提供となっています。",
+      "kana": "このしょうひんはきかんげんていのはんばいであり、こんげつまつまでのげんていていきょうとなっています。",
       "translation": {
-        "en": "Kono shouhin wa kikan gentei no hanbai de ari, kongetsumatsu made no gentei teikyou to natte imasu.",
+        "en": "This product is a limited-time sale and is offered exclusively until the end of this month.",
         "my": "ဤကုန်ပစ္စည်းသည် အချိန်ကာလကန့်သတ်ရောင်းချမှုဖြစ်ပြီး ယခုလကုန်အထိသာ ကန့်သတ်တင်ဆက်မှု ဖြစ်ပါသည်။"
       },
       "translationMy": "ဤကုန်ပစ္စည်းသည် အချိန်ကာလကန့်သတ်ရောင်းချမှုဖြစ်ပြီး ယခုလကုန်အထိသာ ကန့်သတ်တင်ဆက်မှု ဖြစ်ပါသည်။",
@@ -1366,9 +1366,9 @@
       "id": "n3.l43.s006",
       "lessonId": "n3.l43",
       "ja": "この地域は自然が豊かで水資源も豊富であり、農業に適しています。",
-      "kana": "この地域は自然が豊かで水資源も豊富であり、農業に適しています。",
+      "kana": "このちいきはしぜんがゆたかでみずしげんもほうふであり、のうぎょうにてきしています。",
       "translation": {
-        "en": "Kono chiiki wa shizen ga yutaka de mizu shigen mo houfu de ari, nougyou ni tekishite imasu.",
+        "en": "This region is rich in nature and water resources, making it well suited for agriculture.",
         "my": "ဤဒေသသည် သဘာဝတရား စိုပြေပြီး ရေအရင်းအမြစ်လည်း ကြွယ်ဝပေါများ၍ စိုက်ပျိုးရေးအတွက် သင့်လျော်ပါသည်။"
       },
       "translationMy": "ဤဒေသသည် သဘာဝတရား စိုပြေပြီး ရေအရင်းအမြစ်လည်း ကြွယ်ဝပေါများ၍ စိုက်ပျိုးရေးအတွက် သင့်လျော်ပါသည်။",
@@ -1389,6 +1389,136 @@
         "updatedAt": "2026-11-06T10:00:00Z",
         "rev": 2
       }
+    },
+    {
+      "id": "n3.l43.s007",
+      "lessonId": "n3.l43",
+      "ja": "非常食の期限を確認するだけでなく、中身が十分かどうかも調べます。",
+      "kana": "ひじょうしょくのきげんをかくにんするだけでなく、なかみがじゅうぶんかどうかもしらべます。",
+      "translation": {
+        "en": "Not only do we check the expiration date of the emergency food, we also inspect whether there is enough inside.",
+        "my": "အရေးပေါ်အစားအစာ၏ သက်တမ်းကုန်ဆုံးရက်ကို စစ်ဆေးရုံသာမက အတွင်းရှိ ပမာဏ လုံလောက်မှု ရှိမရှိကိုလည်း စစ်ဆေးပါသည်။"
+      },
+      "translationMy": "အရေးပေါ်အစားအစာ၏ သက်တမ်းကုန်ဆုံးရက်ကို စစ်ဆေးရုံသာမက အတွင်းရှိ ပမာဏ လုံလောက်မှု ရှိမရှိကိုလည်း စစ်ဆေးပါသည်။",
+      "vocabIds": [
+        "n3.l43.v002",
+        "n3.l43.v010"
+      ],
+      "grammarIds": [
+        "n3.l43.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      }
+    },
+    {
+      "id": "n3.l43.s008",
+      "lessonId": "n3.l43",
+      "ja": "避難訓練には学生だけでなく、近所に住む人も参加してください。",
+      "kana": "ひなんくんれんにはがくせいだけでなく、きんじょにすむひともさんかしてください。",
+      "translation": {
+        "en": "Please have not only students, but also people living in the neighborhood participate in the evacuation drill.",
+        "my": "ဘေးအန္တရာယ်မှ တိမ်းရှောင်လေ့ကျင့်ခန်းတွင် ကျောင်းသားများသာမက အနီးအနားတွင် နေထိုင်သူများလည်း ပါဝင်ပေးကြပါ။"
+      },
+      "translationMy": "ဘေးအန္တရာယ်မှ တိမ်းရှောင်လေ့ကျင့်ခန်းတွင် ကျောင်းသားများသာမက အနီးအနားတွင် နေထိုင်သူများလည်း ပါဝင်ပေးကြပါသည်။",
+      "vocabIds": [
+        "n3.l43.v008"
+      ],
+      "grammarIds": [
+        "n3.l43.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      }
+    },
+    {
+      "id": "n3.l43.s009",
+      "lessonId": "n3.l43",
+      "ja": "今回のイベントは予約した方だけが入場できる限定企画です。",
+      "kana": "こんかいのイベントはよやくしたかただけがにゅうじょうできるげんていきかくです。",
+      "translation": {
+        "en": "This event is an exclusive program that only those who made a reservation can enter.",
+        "my": "ယခုတစ်ကြိမ် အခမ်းအနားသည် ကြိုတင်စာရင်းသွင်းထားသူများသာ ဝင်ရောက်နိုင်သော သီးသန့်အစီအစဉ် ဖြစ်ပါသည်။"
+      },
+      "translationMy": "ယခုတစ်ကြိမ် အခမ်းအနားသည် ကြိုတင်စာရင်းသွင်းထားသူများသာ ဝင်ရောက်နိုင်သော သီးသန့်အစီအစဉ် ဖြစ်ပါသည်။",
+      "vocabIds": [
+        "n3.l43.v006"
+      ],
+      "grammarIds": [
+        "n3.l43.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      }
+    },
+    {
+      "id": "n3.l43.s010",
+      "lessonId": "n3.l43",
+      "ja": "最低賃金や就業規則の基本的なルールだけでも、入社前に読んでおくべきだ。",
+      "kana": "さいていちんぎんやしゅうぎょうきそくのきほんてきなルールだけでも、にゅうしゃまえによんでおくべきだ。",
+      "translation": {
+        "en": "You should read at least the basic rules on minimum wage and workplace regulations before joining the company.",
+        "my": "အလုပ်မဝင်မီ အနိမ့်ဆုံးလုပ်ခလစာနှင့် လုပ်ငန်းခွင်စည်းမျဉ်းများ၏ အခြေခံစည်းကမ်းများလောက်တော့ ကြိုတင်ဖတ်ရှုထားသင့်ပါသည်။"
+      },
+      "translationMy": "အလုပ်မဝင်မီ အနိမ့်ဆုံးလုပ်ခလစာနှင့် လုပ်ငန်းခွင်စည်းမျဉ်းများ၏ အခြေခံစည်းကမ်းများလောက်တော့ ကြိုတင်ဖတ်ရှုထားသင့်ပါသည်။",
+      "vocabIds": [
+        "n3.l43.v029",
+        "n3.l43.v030"
+      ],
+      "grammarIds": [
+        "n3.l43.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      }
+    },
+    {
+      "id": "n3.l43.s011",
+      "lessonId": "n3.l43",
+      "ja": "労働時間ばかり増やすのではなく、育児休業を取りやすい環境も整える必要がある。",
+      "kana": "ろうどうじかんばかりふやすのではなく、いくじきゅうぎょうをとりやすいかんきょうもととのえるひつようがある。",
+      "translation": {
+        "en": "Rather than only increasing working hours, we also need to build an environment where it is easy to take childcare leave.",
+        "my": "အလုပ်ချိန်ချည်းပဲ တိုးမြှင့်နေမည့်အစား ကလေးထိန်းခွင့် ယူရလွယ်ကူသော ပတ်ဝန်းကျင်ကိုလည်း ပြင်ဆင်ဖန်တီးရန် လိုအပ်ပါသည်။"
+      },
+      "translationMy": "အလုပ်ချိန်ချည်းပဲ တိုးမြှင့်နေမည့်အစား ကလေးထိန်းခွင့် ယူရလွယ်ကူသော ပတ်ဝန်းကျင်ကိုလည်း ပြင်ဆင်ဖန်တီးရန် လိုအပ်ပါသည်။",
+      "vocabIds": [
+        "n3.l43.v026",
+        "n3.l43.v027"
+      ],
+      "grammarIds": [
+        "n3.l43.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      }
+    },
+    {
+      "id": "n3.l43.s012",
+      "lessonId": "n3.l43",
+      "ja": "大雑把な説明をしてばかりいると、誠実さが伝わりにくくなってしまう。",
+      "kana": "おおざっぱなせつめいをしてばかりいると、せいじつさがつたわりにくくなってしまう。",
+      "translation": {
+        "en": "If you keep giving only rough explanations, it becomes hard to convey your sincerity.",
+        "my": "ပေါ့ပေါ့တန်တန် ခန့်မှန်းရှင်းပြချက်ချည်းပဲ ပေးနေပါက ရိုးသားဖြောင့်မတ်မှုကို ဖော်ပြရန် ခက်ခဲသွားတတ်ပါသည်။"
+      },
+      "translationMy": "ပေါ့ပေါ့တန်တန် ခန့်မှန်းရှင်းပြချက်ချည်းပဲ ပေးနေပါက ရိုးသားဖြောင့်မတ်မှုကို ဖော်ပြရန် ခက်ခဲသွားတတ်ပါသည်။",
+      "vocabIds": [
+        "n3.l43.v003",
+        "n3.l43.v005"
+      ],
+      "grammarIds": [
+        "n3.l43.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      }
     }
   ],
   "reading": {
@@ -1397,9 +1527,9 @@
     "title": "専門性の深化と学びの広がり",
     "level": "N3",
     "text": "現代のビジネス環境では、特定の分野に深い知識を持つ専門性が高く評価されます。技術の進歩が加速する中で、自分の専門分野を極めることは、他者との差別化を図るための唯一無二の強みとなり得ます。しかし、単に一つの領域だけに閉じこもり、自分の専門知識ばかりに頼っていては、予期せぬ時代の変化に対応できません。真に優れた人材は、自分の専門領域を深めるだけでなく、関連する幅広い分野の知識も積極的に吸収します。知識の範囲を広げることで、異なる分野を融合させた新しいアイデアを生み出すことが可能になるのです。学習には限界がなく、豊富な知識と柔軟な思考力を兼ね備えることこそが、これからの時代を生き抜く鍵となります。",
-    "kanaText": "現代のビジネス環境では、特定の分野に深い知識を持つ専門性が高く評価されます。技術の進歩が加速する中で、自分の専門分野を極めることは、他者との差別化を図るための唯一無二の強みとなり得ます。しかし、単に一つの領域だけに閉じこもり、自分の専門知識ばかりに頼っていては、予期せぬ時代の変化に対応できません。真に優れた人材は、自分の専門領域を深めるだけでなく、関連する幅広い分野の知識も積極的に吸収します。知識の範囲を広げることで、異なる分野を融合させた新しいアイデアを生み出すことが可能になるのです。学習には限界がなく、豊富な知識と柔軟な思考力を兼ね備えることこそが、これからの時代を生き抜く鍵となります。",
-    "translation": "専門性の深化と学びの広がり",
-    "translationMy": "専門性の深化と学びの広がり",
+    "kanaText": "げんだいのビジネスかんきょうでは、とくていのぶんやにふかいちしきをもつせんもんせいがたかくひょうかされます。ぎじゅつのしんぽがかそくするなかで、じぶんのせんもんぶんやをきわめることは、たしゃとのさべつかをはかるためのゆいいつむにのつよみとなりえます。しかし、たんにひとつのりょういきだけにとじこもり、じぶんのせんもんちしきばかりにたよっていては、よきせぬじだいのへんかにたいおうできません。しんにすぐれたじんざいは、じぶんのせんもんりょういきをふかめるだけでなく、かんれんするはばひろいぶんやのちしきもせっきょくてきにきゅうしゅうします。ちしきのはんいをひろげることで、ことなるぶんやをゆうごうさせたあたらしいアイデアをうみだすことがかのうになるのです。がくしゅうにはげんかいがなく、ほうふなちしきとじゅうなんなしこうりょくをかねそなえることこそが、これからのじだいをいきぬくかぎとなります。",
+    "translation": "In today's business environment, specialization—possessing deep knowledge in a specific field—is highly valued. As technological progress accelerates, mastering one's own specialty can become a one-of-a-kind strength that differentiates you from others. However, if you simply shut yourself inside a single domain and rely only on your specialized knowledge, you cannot adapt to unexpected shifts of the times. Truly capable people not only deepen their own area of expertise, but also actively absorb knowledge from a wide range of related fields. By broadening the scope of your knowledge, it becomes possible to generate new ideas that fuse different disciplines. There is no limit to learning, and combining abundant knowledge with flexible thinking is the key to thriving in the era ahead.",
+    "translationMy": "ခေတ်သစ်စီးပွားရေး ပတ်ဝန်းကျင်တွင် သီးခြားနယ်ပယ်တစ်ခု၌ နက်ရှိုင်းသော အသိပညာရှိသည့် အထူးကျွမ်းကျင်မှုကို အထူးတန်ဖိုးထား အကဲဖြတ်ကြပါသည်။ နည်းပညာတိုးတက်မှု မြန်ဆန်လာသည်နှင့်အမျှ မိမိ၏ ကျွမ်းကျင်နယ်ပယ်ကို ထဲထဲဝင်ဝင် တတ်မြောက်အောင် လေ့လာခြင်းသည် အခြားသူများနှင့် ကွဲပြားထူးခြားစေမည့် တစ်ခုတည်းသော အားသာချက် ဖြစ်လာနိုင်ပါသည်။ သို့သော် နယ်ပယ်တစ်ခုတည်းအတွင်းသာ ပိတ်လှောင်နေပြီး မိမိ၏ ကျွမ်းကျင်မှုအပေါ်ချည်းသာ အားကိုးနေပါက မမျှော်လင့်ထားသော ခေတ်ရေစီးကြောင်း အပြောင်းအလဲများကို တုံ့ပြန်နိုင်မည် မဟုတ်ပါ။ စစ်မှန်စွာ ထူးချွန်သော လူ့စွမ်းအားအရင်းအမြစ်များသည် မိမိ၏ ကျွမ်းကျင်နယ်ပယ်ကို နက်ရှိုင်းစေရုံသာမက ဆက်စပ်နေသော ကျယ်ပြန့်သည့် နယ်ပယ်များမှ အသိပညာများကိုလည်း တက်ကြွစွာ လေ့လာဆည်းပူးကြပါသည်။ အသိပညာ နယ်ပယ်ကို ချဲ့ထွင်ခြင်းဖြင့် မတူညီသော နယ်ပယ်များကို ပေါင်းစပ်ထားသည့် စိတ်ကူးသစ်များ ဖန်တီးထုတ်လုပ်နိုင်မည် ဖြစ်ပါသည်။ သင်ယူမှုတွင် အကန့်အသတ်မရှိဘဲ ကြွယ်ဝသော အသိပညာနှင့် ပြောင်းလွယ်ပြင်လွယ်ရှိသော တွေးခေါ်နိုင်စွမ်းတို့ကို ပေါင်းစပ်ပိုင်ဆိုင်ထားခြင်းသည်သာ လာမည့်ခေတ်ကို အောင်မြင်စွာ ဖြတ်သန်းနိုင်မည့် သော့ချက် ဖြစ်ပါသည်။",
     "questionIds": [
       "n3.l43.q025",
       "n3.l43.q026",
@@ -1458,7 +1588,7 @@
       "B"
     ],
     "transcript": "A: 専務、今回の特別モデルはオンラインショップ限定で販売してはいかがでしょうか。\nB: いい考えだね。単に数を制限するだけでなく、会員向けの特典も追加しよう。\nA: ありがとうございます。これなら既存のお客様だけでなく、新規顧客の獲得にも繋がります。\nB: ただし、宣伝ばかりに費用をかけず、品質の確保にも十分留意してくれたまえ。",
-    "translation": "A: ဒါရိုက်တာခင်ဗျာ၊ ဒီတစ်ခေါက် အထူးမော်ဒယ်ကို အွန်လိုင်းအရောင်းဆိုင် သီးသန့်အနေနဲ့ ရောင်းချရင် ဘယ်လိုနေမလဲခင်ဗျာ။\nB: အတွေးကောင်းပဲကွဲ့။ အရေအတွက်ကို ရိုးရိုးမျှ ကန့်သတ်ရုံသာမက အသင်းဝင်တွေအတွက် အထူးခံစားခွင့်တွေကိုလည်း ထပ်ဖြည့်ကြစို့။\nA: ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ ဒါဆိုရင် ရှိပြီးသား ဖောက်သည်တွေသာမက ဖောက်သည်အသစ်တွေ ရရှိရေးကိုလည်း ချိတ်ဆက်နိုင်မှာပါ။\nB: ဒါပေမဲ့ ကြော်ငြာချည်းပဲ ငွေမသုံးဘဲ အရည်အသွေးသေချာစေဖို့လည်း အထူးဂရုစိုက်ပေးပါနော်။",
+    "translation": "A: Managing Director, how about selling this special model exclusively through our online shop?\nB: That's a good idea. Rather than simply limiting the quantity, let's also add special perks for members.\nA: Thank you very much. This will help us attract new customers as well as existing ones.\nB: However, make sure not to spend money only on advertising—pay close attention to maintaining quality as well.",
     "translationMy": "A: ဒါရိုက်တာခင်ဗျာ၊ ဒီတစ်ခေါက် အထူးမော်ဒယ်ကို အွန်လိုင်းအရောင်းဆိုင် သီးသန့်အနေနဲ့ ရောင်းချရင် ဘယ်လိုနေမလဲခင်ဗျာ။\nB: အတွေးကောင်းပဲကွဲ့။ အရေအတွက်ကို ရိုးရိုးမျှ ကန့်သတ်ရုံသာမက အသင်းဝင်တွေအတွက် အထူးခံစားခွင့်တွေကိုလည်း ထပ်ဖြည့်ကြစို့။\nA: ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ ဒါဆိုရင် ရှိပြီးသား ဖောက်သည်တွေသာမက ဖောက်သည်အသစ်တွေ ရရှိရေးကိုလည်း ချိတ်ဆက်နိုင်မှာပါ။\nB: ဒါပေမဲ့ ကြော်ငြာချည်းပဲ ငွေမသုံးဘဲ အရည်အသွေးသေချာစေဖို့လည်း အထူးဂရုစိုက်ပေးပါနော်။",
     "turns": [
       {
@@ -2152,5 +2282,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 43: သီးသန့်ဖြစ်မှု၊ ကန့်သတ်ချက်နှင့် ထပ်လောင်းဖော်ပြမှု (〜だけ・〜ばかり・〜だけでなく)"
 }
