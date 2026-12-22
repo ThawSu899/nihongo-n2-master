@@ -37,3 +37,12 @@ jobs:
 
       - name: Build Production Application
         run: npm run build
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Check Bundle Budget
+        run: npm run check:bundle
+
+      - name: Content Error Ratchet
+        run: npm run validate:content:ratchet
