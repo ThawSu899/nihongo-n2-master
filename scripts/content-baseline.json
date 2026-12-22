@@ -1,10 +1,7 @@
 {
   "scannedFiles": 174,
   "errors": 0,
-  "warnings": 462,
+  "warnings": 0,
   "errorsByCode": {},
-  "warningsByCode": {
-    "ENGLISH_IN_EXAMPLE_MY": 311,
-    "KUNYOMI_ASCII_DOT": 151
-  }
+  "warningsByCode": {}
 }
