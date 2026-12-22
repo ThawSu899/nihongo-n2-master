@@ -921,8 +921,8 @@
       "id": "n3.l45.k001",
       "lessonId": "n3.l45",
       "char": "与",
-      "meaning": "ပေးအပ်သည်၊ ချီးမြှင့်သည် (Give/Bestow)",
-      "meaningMy": "ပေးအပ်သည်၊ ချီးမြှင့်သည် (Give/Bestow)",
+      "meaning": "Give / Bestow",
+      "meaningMy": "ပေးအပ်သည်၊ ချီးမြှင့်သည်",
       "meaningMyanmar": "ပေးအပ်သည်၊ ချီးမြှင့်သည် (Give/Bestow)",
       "onyomi": [
         "ヨ"
@@ -974,8 +974,8 @@
       "id": "n3.l45.k002",
       "lessonId": "n3.l45",
       "char": "贈",
-      "meaning": "လက်ဆောင်ပေးသည် (Present/Gift)",
-      "meaningMy": "လက်ဆောင်ပေးသည် (Present/Gift)",
+      "meaning": "Present / Gift",
+      "meaningMy": "လက်ဆောင်ပေးသည်",
       "meaningMyanmar": "လက်ဆောင်ပေးသည် (Present/Gift)",
       "onyomi": [
         "ゾウ",
@@ -1028,8 +1028,8 @@
       "id": "n3.l45.k003",
       "lessonId": "n3.l45",
       "char": "授",
-      "meaning": "သင်ကြားပေးသည်၊ ချီးမြှင့်သည် (Instruct/Impart/Grant)",
-      "meaningMy": "သင်ကြားပေးသည်၊ ချီးမြှင့်သည် (Instruct/Impart/Grant)",
+      "meaning": "Instruct / Impart / Grant",
+      "meaningMy": "သင်ကြားပေးသည်၊ ချီးမြှင့်သည်",
       "meaningMyanmar": "သင်ကြားပေးသည်၊ ချီးမြှင့်သည် (Instruct/Impart/Grant)",
       "onyomi": [
         "ジュ"
@@ -1084,12 +1084,12 @@
       "id": "n3.l45.g001",
       "lessonId": "n3.l45",
       "pattern": "〜てあげる / 〜てさしあげる",
-      "meaning": "... ပေးသည် (သူတစ်ပါးအတွက် တစ်ခုခု လုပ်ပေးသည်)",
+      "meaning": "to do something for someone (giving a favor)",
       "meaningMy": "... ပေးသည် (သူတစ်ပါးအတွက် တစ်ခုခု လုပ်ပေးသည်)",
       "meaningMyanmar": "... ပေးသည် (သူတစ်ပါးအတွက် တစ်ခုခု လုပ်ပေးသည်)",
-      "formation": "V(て形) + あげる / さしあげる (謙譲)",
+      "formation": "V (て形) + あげる / さしあげる (謙譲)",
       "explanation": {
-        "en": "မိမိက အခြားသူတစ်ဦးအတွက် ကောင်းကျိုးတစ်ခုခု ပြုလုပ်ပေးသည့်အခါ သုံးသည်။ သို့သော် လူကြီးများ သို့မဟုတ် တိုက်ရိုက်ပြောဆိုရာတွင် မောက်မာသည့်သဘော မသက်ရောက်စေရန် ဂရုပြုရသည်။",
+        "en": "Used when the speaker (or someone in the speaker's in-group) does something beneficial for another person. Avoid using it directly toward superiors or strangers so it does not sound patronizing.",
         "my": "မိမိက အခြားသူတစ်ဦးအတွက် ကောင်းကျိုးတစ်ခုခု ပြုလုပ်ပေးသည့်အခါ သုံးသည်။ သို့သော် လူကြီးများ သို့မဟုတ် တိုက်ရိုက်ပြောဆိုရာတွင် မောက်မာသည့်သဘော မသက်ရောက်စေရန် ဂရုပြုရသည်။"
       },
       "explanationMy": "မိမိက အခြားသူတစ်ဦးအတွက် ကောင်းကျိုးတစ်ခုခု ပြုလုပ်ပေးသည့်အခါ သုံးသည်။ သို့သော် လူကြီးများ သို့မဟုတ် တိုက်ရိုက်ပြောဆိုရာတွင် မောက်မာသည့်သဘော မသက်ရောက်စေရန် ဂရုပြုရသည်။",
@@ -1122,12 +1122,12 @@
       "id": "n3.l45.g002",
       "lessonId": "n3.l45",
       "pattern": "〜てくれる / 〜てくださる",
-      "meaning": "... ပေးသည် (သူတစ်ပါးက မိမိအတွက် လုပ်ပေးသည်)",
+      "meaning": "someone does something for me (receiving a favor, giver as subject)",
       "meaningMy": "... ပေးသည် (သူတစ်ပါးက မိမိအတွက် လုပ်ပေးသည်)",
       "meaningMyanmar": "... ပေးသည် (သူတစ်ပါးက မိမိအတွက် လုပ်ပေးသည်)",
-      "formation": "V(て形) + くれる / くださる (尊敬)",
+      "formation": "V (て形) + くれる / くださる (尊敬)",
       "explanation": {
-        "en": "အခြားသူတစ်ဦးက မိမိ (သို့မဟုတ် မိမိနှင့် နီးစပ်သူ) အား ကျေးဇူးပြု၍ ကူညီဆောင်ရွက်ပေးသည့်အခါ ကျေးဇူးတင်စိတ်ဖြင့် ဖော်ပြသည်။",
+        "en": "Used with gratitude when someone else kindly does something for the speaker or someone close to the speaker.",
         "my": "အခြားသူတစ်ဦးက မိမိ (သို့မဟုတ် မိမိနှင့် နီးစပ်သူ) အား ကျေးဇူးပြု၍ ကူညီဆောင်ရွက်ပေးသည့်အခါ ကျေးဇူးတင်စိတ်ဖြင့် ဖော်ပြသည်။"
       },
       "explanationMy": "အခြားသူတစ်ဦးက မိမိ (သို့မဟုတ် မိမိနှင့် နီးစပ်သူ) အား ကျေးဇူးပြု၍ ကူညီဆောင်ရွက်ပေးသည့်အခါ ကျေးဇူးတင်စိတ်ဖြင့် ဖော်ပြသည်။",
@@ -1160,12 +1160,12 @@
       "id": "n3.l45.g003",
       "lessonId": "n3.l45",
       "pattern": "〜てもらう / 〜ていただく",
-      "meaning": "... (လုပ်) ပေးခြင်းခံရသည် / လုပ်ခိုင်းယူသည်",
+      "meaning": "to have someone do something for me (receiver as subject)",
       "meaningMy": "... (လုပ်) ပေးခြင်းခံရသည် / လုပ်ခိုင်းယူသည်",
       "meaningMyanmar": "... (လုပ်) ပေးခြင်းခံရသည် / လုပ်ခိုင်းယူသည်",
-      "formation": "V(て形) + もらう / いただく (謙譲)",
+      "formation": "V (て形) + もらう / いただく (謙譲)",
       "explanation": {
-        "en": "မိမိဘက်က အကူအညီတောင်းခံ၍ဖြစ်စေ၊ တစ်ဖက်သား၏ ကျေးဇူးပြုမှုဖြင့်ဖြစ်စေ အကျိုးကျေးဇူးကို လက်ခံရရှိကြောင်းကို မိမိရှုထောင့်မှ ဖော်ပြသည်။",
+        "en": "Expresses receiving a favor or benefit from another person, viewed from the receiver's perspective (whether requested or offered).",
         "my": "မိမိဘက်က အကူအညီတောင်းခံ၍ဖြစ်စေ၊ တစ်ဖက်သား၏ ကျေးဇူးပြုမှုဖြင့်ဖြစ်စေ အကျိုးကျေးဇူးကို လက်ခံရရှိကြောင်းကို မိမိရှုထောင့်မှ ဖော်ပြသည်။"
       },
       "explanationMy": "မိမိဘက်က အကူအညီတောင်းခံ၍ဖြစ်စေ၊ တစ်ဖက်သား၏ ကျေးဇူးပြုမှုဖြင့်ဖြစ်စေ အကျိုးကျေးဇူးကို လက်ခံရရှိကြောင်းကို မိမိရှုထောင့်မှ ဖော်ပြသည်။",
@@ -1200,9 +1200,9 @@
       "id": "n3.l45.s001",
       "lessonId": "n3.l45",
       "ja": "子供たちに夢や希望を与えるような素晴らしい本を贈りたい。",
-      "kana": "子供たちに夢や希望を与えるような素晴らしい本を贈りたい。",
+      "kana": "こどもたちにゆめやきぼうをあたえるようなすばらしいほんをおくりたい。",
       "translation": {
-        "en": "Kodomotachi ni yume ya kibou o ataeru you na subarashii hon o okuritai.",
+        "en": "I want to give children a wonderful book that gives them dreams and hope.",
         "my": "ကလေးများအား အိပ်မက်နှင့် မျှော်လင့်ချက်များကို ပေးစွမ်းနိုင်မည့် ကောင်းမွန်သော စာအုပ်ကို လက်ဆောင်ပေးလိုပါသည်။"
       },
       "translationMy": "ကလေးများအား အိပ်မက်နှင့် မျှော်လင့်ချက်များကို ပေးစွမ်းနိုင်မည့် ကောင်းမွန်သော စာအုပ်ကို လက်ဆောင်ပေးလိုပါသည်။",
@@ -1257,9 +1257,9 @@
       "id": "n3.l45.s002",
       "lessonId": "n3.l45",
       "ja": "大学の卒業式において、優秀な研究成果を修めた学生に学位記が授与された。",
-      "kana": "大学の卒業式において、優秀な研究成果を修めた学生に学位記が授与された。",
+      "kana": "だいがくのそつぎょうしきにおいて、ゆうしゅうなけんきゅうせいかをおさめたがくせいにがくいきがじよされた。",
       "translation": {
-        "en": "Daigaku no sotsugyoushiki ni oite, yuushuu na kenkyuu seika o osameta gakusei ni gakuiki ga juyo sareta.",
+        "en": "At the university graduation ceremony, a diploma was conferred upon the student who achieved outstanding research results.",
         "my": "တက္ကသိုလ်ဘွဲ့နှင်းသဘင်အခမ်းအနားတွင် ထူးချွန်သော သုတေသနရလဒ်ကို ဆွတ်ခူးခဲ့သည့် ကျောင်းသားအား ဘွဲ့လက်မှတ်ကို ချီးမြှင့်ပေးအပ်ခဲ့သည်။"
       },
       "translationMy": "တက္ကသိုလ်ဘွဲ့နှင်းသဘင်အခမ်းအနားတွင် ထူးချွန်သော သုတေသနရလဒ်ကို ဆွတ်ခူးခဲ့သည့် ကျောင်းသားအား ဘွဲ့လက်မှတ်ကို ချီးမြှင့်ပေးအပ်ခဲ့သည်။",
@@ -1285,9 +1285,9 @@
       "id": "n3.l45.s003",
       "lessonId": "n3.l45",
       "ja": "大学の担当教授から、推薦状を親切に書いていただきました。",
-      "kana": "大学の担当教授から、推薦状を親切に書いていただきました。",
+      "kana": "だいがくのたんとうきょうじゅから、すいせんじょうをしんせつにかいていただきました。",
       "translation": {
-        "en": "Daigaku no tantou kyouju kara, suisenjou o shinsetsu ni kaite itadakimashita.",
+        "en": "My supervising professor at the university kindly wrote a letter of recommendation for me.",
         "my": "တက္ကသိုလ်တာဝန်ခံ ပါမောက္ခထံမှ ထောက်ခံစာကို ကြင်နာစွာ ရေးသားပေးသနားခြင်း ခံယူခဲ့ပါသည်။"
       },
       "translationMy": "တက္ကသိုလ်တာဝန်ခံ ပါမောက္ခထံမှ ထောက်ခံစာကို ကြင်နာစွာ ရေးသားပေးသနားခြင်း ခံယူခဲ့ပါသည်။",
@@ -1314,9 +1314,9 @@
       "id": "n3.l45.s004",
       "lessonId": "n3.l45",
       "ja": "日頃から温かく支えてくれる家族に、心からの感謝を込めてお礼の贈り物を渡しました。",
-      "kana": "日頃から温かく支えてくれる家族に、心からの感謝を込めてお礼の贈り物を渡しました。",
+      "kana": "ひごろからあたたかくささえてくれるかぞくに、こころからのかんしゃをこめておれいのおくりものをわたしました。",
       "translation": {
-        "en": "Higorokara atatakaku sasaete kureru kazoku ni, kokoro kara no kansha o komete orei no okurimono o watashimashita.",
+        "en": "I handed a thank-you gift filled with heartfelt gratitude to my family, who always warmly support me.",
         "my": "အမြဲတစေ နွေးထွေးစွာ ဖေးမထောက်ပံ့ပေးသော မိသားစုအား စိတ်ရင်းမှ ကျေးဇူးတင်ခြင်း အပြည့်ဖြင့် ကျေးဇူးတုံ့ပြန်လက်ဆောင်ကို ပေးအပ်ခဲ့ပါသည်။"
       },
       "translationMy": "အမြဲတစေ နွေးထွေးစွာ ဖေးမထောက်ပံ့ပေးသော မိသားစုအား စိတ်ရင်းမှ ကျေးဇူးတင်ခြင်း အပြည့်ဖြင့် ကျေးဇူးတုံ့ပြန်လက်ဆောင်ကို ပေးအပ်ခဲ့ပါသည်။",
@@ -1345,9 +1345,9 @@
       "id": "n3.l45.s005",
       "lessonId": "n3.l45",
       "ja": "困っている人を助ける時は、相手に遠慮させないような心遣いが大切です。",
-      "kana": "困っている人を助ける時は、相手に遠慮させないような心遣いが大切です。",
+      "kana": "こまっているひとをたすけるときは、あいてにえんりょさせないようなこころづかいがたいせつです。",
       "translation": {
-        "en": "Komatte iru hito o tasukeru toki wa, aite ni enryo sasenai you na kokorodzukai ga taisetsu desu.",
+        "en": "When helping someone in trouble, it is important to be considerate so the other person does not feel hesitant.",
         "my": "အခက်အခဲကြုံနေရသူအား ကူညီရာတွင် တစ်ဖက်သားအား အားနာမှု မဖြစ်စေမည့် စေတနာဂရုစိုက်မှုသည် အရေးကြီးပါသည်။"
       },
       "translationMy": "အခက်အခဲကြုံနေရသူအား ကူညီရာတွင် တစ်ဖက်သားအား အားနာမှု မဖြစ်စေမည့် စေတနာဂရုစိုက်မှုသည် အရေးကြီးပါသည်။",
@@ -1374,9 +1374,9 @@
       "id": "n3.l45.s006",
       "lessonId": "n3.l45",
       "ja": "自然の恩恵を受けながら生活していることに、常に感謝の気持ちを忘れてはなりません。",
-      "kana": "自然の恩恵を受けながら生活していることに、常に感謝の気持ちを忘れてはなりません。",
+      "kana": "しぜんのおんけいをうけながらせいかつしていることに、つねにかんしゃのきもちをわすれてはなりません。",
       "translation": {
-        "en": "Shizen no onkei o ukenagara seikatsu shite iru koto ni, tsuneni kansha no kimochi o wasurete wa narimasen.",
+        "en": "We must never forget to feel grateful for living while receiving the blessings of nature.",
         "my": "သဘာဝတရား၏ ကျေးဇူးခံစားခွင့်များကို ခံယူရင်း နေထိုင်နေရခြင်းအပေါ် အမြဲတစေ ကျေးဇူးသိတတ်သည့် စိတ်ကို မမေ့အပ်ပါ။"
       },
       "translationMy": "သဘာဝတရား၏ ကျေးဇူးခံစားခွင့်များကို ခံယူရင်း နေထိုင်နေရခြင်းအပေါ် အမြဲတစေ ကျေးဇူးသိတတ်သည့် စိတ်ကို မမေ့အပ်ပါ။",
@@ -1398,6 +1398,182 @@
         "updatedAt": "2026-11-06T10:00:00Z",
         "rev": 2
       }
+    },
+    {
+      "id": "n3.l45.s007",
+      "lessonId": "n3.l45",
+      "ja": "引っ越しで困っていた後輩に、市役所での転入届の書き方を教えてあげた。",
+      "kana": "ひっこしでこまっていたこうはいに、しやくしょでのてんにゅうとどけのかきかたをおしえてあげた。",
+      "translation": {
+        "en": "I taught my junior colleague, who was struggling with moving, how to fill out the move-in notification at city hall.",
+        "my": "အိမ်ပြောင်းရာတွင် အခက်အခဲရှိနေသော ဂျူနီယာအား မြို့နယ်ရုံးတွင် ပြောင်းဝင်စာရင်းလွှာ ဖြည့်သွင်းပုံကို သင်ပြပေးခဲ့ပါသည်။"
+      },
+      "translationMy": "အိမ်ပြောင်းရာတွင် အခက်အခဲရှိနေသော ဂျူနီယာအား မြို့နယ်ရုံးတွင် ပြောင်းဝင်စာရင်းလွှာ ဖြည့်သွင်းပုံကို သင်ပြပေးခဲ့ပါသည်။",
+      "vocabIds": [
+        "n3.l45.v026",
+        "n3.l45.v030"
+      ],
+      "grammarIds": [
+        "n3.l45.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.061Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l45.s008",
+      "lessonId": "n3.l45",
+      "ja": "定年退職される部長に、部署のみんなでお礼の贈り物を贈ってさしあげましょう。",
+      "kana": "ていねんたいしょくされるぶちょうに、ぶしょのみんなでおれいのおくりものをおくってさしあげましょう。",
+      "translation": {
+        "en": "Let us all in the department present a thank-you gift to the retiring department manager.",
+        "my": "အငြိမ်းစားယူမည့် ဌာနမှူးကြီးအား ဌာနမှ အားလုံးစုပေါင်း၍ ကျေးဇူးတင်လက်ဆောင် ပေးအပ်ကြပါစို့။"
+      },
+      "translationMy": "အငြိမ်းစားယူမည့် ဌာနမှူးကြီးအား ဌာနမှ အားလုံးစုပေါင်း၍ ကျေးဇူးတင်လက်ဆောင် ပေးအပ်ကြပါစို့။",
+      "vocabIds": [
+        "n3.l45.v002",
+        "n3.l45.v003",
+        "n3.l45.v008",
+        "n3.l45.v016"
+      ],
+      "grammarIds": [
+        "n3.l45.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.061Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l45.s009",
+      "lessonId": "n3.l45",
+      "ja": "先輩が給与明細や残業手当の見方を丁寧に説明してくれた。",
+      "kana": "せんぱいがきゅうよめいさいやざんぎょうてあてのみかたをていねいにせつめいしてくれた。",
+      "translation": {
+        "en": "My senior colleague kindly explained how to read the pay slip and overtime allowance.",
+        "my": "စီနီယာက လစာပြေစာနှင့် အချိန်ပိုကြေး ဖတ်ရှုပုံကို သေချာစွာ ရှင်းပြပေးခဲ့ပါသည်။"
+      },
+      "translationMy": "စီနီယာက လစာပြေစာနှင့် အချိန်ပိုကြေး ဖတ်ရှုပုံကို သေချာစွာ ရှင်းပြပေးခဲ့ပါသည်။",
+      "vocabIds": [
+        "n3.l45.v014",
+        "n3.l45.v024"
+      ],
+      "grammarIds": [
+        "n3.l45.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.061Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l45.s010",
+      "lessonId": "n3.l45",
+      "ja": "試用期間中、先生方がいつも優しく助けてくださり、本当に心強かったです。",
+      "kana": "しようきかんちゅう、せんせいがたがいつもやさしくたすけてくださり、ほんとうにこころづよかったです。",
+      "translation": {
+        "en": "During the probation period, the teachers always helped me warmly, which was truly reassuring.",
+        "my": "အစမ်းခန့်ကာလအတွင်း ဆရာဆရာမများက အမြဲကြင်နာစွာ ကူညီပေးကြသဖြင့် အလွန်အားရှိခဲ့ပါသည်။"
+      },
+      "translationMy": "အစမ်းခန့်ကာလအတွင်း ဆရာဆရာမများက အမြဲကြင်နာစွာ ကူညီပေးကြသဖြင့် အလွန်အားရှိခဲ့ပါသည်။",
+      "vocabIds": [
+        "n3.l45.v010",
+        "n3.l45.v011"
+      ],
+      "grammarIds": [
+        "n3.l45.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.061Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l45.s011",
+      "lessonId": "n3.l45",
+      "ja": "区役所の窓口で、印鑑登録と国民健康保険の手続きを案内してもらいました。",
+      "kana": "くやくしょのまどぐちで、いんかんとうろくとこくみんけんこうほけんのてつづきをあんないしてもらいました。",
+      "translation": {
+        "en": "At the ward office counter, I had the staff guide me through seal registration and national health insurance procedures.",
+        "my": "ရပ်ကွက်/မြို့နယ်ရုံး ကောင်တာတွင် တံဆိပ်တုံးမှတ်ပုံတင်ခြင်းနှင့် အမျိုးသားကျန်းမာရေးအာမခံ လုပ်ငန်းစဉ်များကို လမ်းညွှန်ပြသပေးခြင်း ခံခဲ့ရပါသည်။"
+      },
+      "translationMy": "ရပ်ကွက်/မြို့နယ်ရုံး ကောင်တာတွင် တံဆိပ်တုံးမှတ်ပုံတင်ခြင်းနှင့် အမျိုးသားကျန်းမာရေးအာမခံ လုပ်ငန်းစဉ်များကို လမ်းညွှန်ပြသပေးခြင်း ခံခဲ့ရပါသည်။",
+      "vocabIds": [
+        "n3.l45.v027",
+        "n3.l45.v028",
+        "n3.l45.v029"
+      ],
+      "grammarIds": [
+        "n3.l45.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.061Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l45.s012",
+      "lessonId": "n3.l45",
+      "ja": "年末調整の書類について、総務部の担当者に確認していただきました。",
+      "kana": "ねんまつちょうせいのしょるいについて、そうむぶのたんとうしゃにかくにんしていただきました。",
+      "translation": {
+        "en": "I had the person in charge in the general affairs department check my year-end tax adjustment documents.",
+        "my": "နှစ်ကုန်အခွန်ညှိနှိုင်းမှု စာရွက်စာတမ်းများနှင့် ပတ်သက်၍ အထွေထွေရေးရာဌာန တာဝန်ခံအား စစ်ဆေးပေးရန် အကူအညီတောင်းခံခဲ့ပါသည်။"
+      },
+      "translationMy": "နှစ်ကုန်အခွန်ညှိနှိုင်းမှု စာရွက်စာတမ်းများနှင့် ပတ်သက်၍ အထွေထွေရေးရာဌာန တာဝန်ခံအား စစ်ဆေးပေးရန် အကူအညီတောင်းခံခဲ့ပါသည်။",
+      "vocabIds": [
+        "n3.l45.v022"
+      ],
+      "grammarIds": [
+        "n3.l45.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.061Z",
+        "rev": 1
+      }
     }
   ],
   "reading": {
@@ -1406,9 +1582,9 @@
     "title": "助け合いの精神と「おかげさま」の文化",
     "level": "N3",
     "text": "日本には古くから、他者の支えや自然の恩恵に対して深く感謝する「おかげさま」という美しい文化があります。人は誰しも一人だけで生きているわけではなく、見えないところで誰かに助けられ、支え合って暮らしています。自分が誰かのために何かをしてあげる時でも、恩着せがましくならず、相手の尊厳を守る配慮が求められます。また、相手から親切にしてもらった時には、遠慮しすぎることなく素直に感謝の意を伝え、温かいお礼の言葉を贈ることが人間関係を円滑にします。現代社会は個人の自立が強調されがちですが、困難に直面した仲間を助け、互いに力を貸し合う連帯感こそが、社会全体に安心感と活力を与えるのです。日々の生活の中で小さな親切に気づき、感謝を行動に変えていくことが、より豊かな人間関係を築く土台となります。",
-    "kanaText": "日本には古くから、他者の支えや自然の恩恵に対して深く感謝する「おかげさま」という美しい文化があります。人は誰しも一人だけで生きているわけではなく、見えないところで誰かに助けられ、支え合って暮らしています。自分が誰かのために何かをしてあげる時でも、恩着せがましくならず、相手の尊厳を守る配慮が求められます。また、相手から親切にしてもらった時には、遠慮しすぎることなく素直に感謝の意を伝え、温かいお礼の言葉を贈ることが人間関係を円滑にします。現代社会は個人の自立が強調されがちですが、困難に直面した仲間を助け、互いに力を貸し合う連帯感こそが、社会全体に安心感と活力を与えるのです。日々の生活の中で小さな親切に気づき、感謝を行動に変えていくことが、より豊かな人間関係を築く土台となります。",
-    "translation": "助け合いの精神と「おかげさま」の文化",
-    "translationMy": "助け合いの精神と「おかげさま」の文化",
+    "kanaText": "にほんにはふるくから、たしゃのささえやしぜんのおんけいにたいしてふかくかんしゃする「おかげさま」といううつくしいぶんかがあります。ひとはだれしもひとりだけでいきているわけではなく、みえないところでだれかにたすけられ、ささえあってくらしています。じぶんがだれかのためになにかをしてあげるときでも、おんきせがましくならず、あいてのそんげんをまもるはいりょがもとめられます。また、あいてからしんせつにしてもらったときには、えんりょしすぎることなくすなおにかんしゃのいをつたえ、あたたかいおれいのことばをおくることがにんげんかんけいをえんかつにします。げんだいしゃかいはこじんのじりつがきょうちょうされがちですが、こんなんにちょくめんしたなかまをたすけ、たがいにちからをかしあうれんたいかんこそが、しゃかいぜんたいにあんしんかんとかつりょくをあたえるのです。ひびのせいかつのなかでちいさなしんせつにきづき、かんしゃをこうどうにかえていくことが、よりゆたかなにんげんかんけいをきずくどだいとなります。",
+    "translation": "Japan has long cherished a beautiful culture called \"okagesama,\" which expresses deep gratitude for the support of others and the blessings of nature. No one lives entirely alone; we all live supported and helped by others in unseen ways. Even when doing something for someone else, we are expected to avoid acting condescending and to show consideration that protects the other person's dignity. Likewise, when someone treats you kindly, expressing gratitude sincerely without excessive hesitation and offering warm words of thanks smooths human relationships. Modern society tends to emphasize individual independence, yet a sense of solidarity—helping companions facing hardship and lending each other strength—is what brings security and vitality to society as a whole. Noticing small kindnesses in daily life and turning gratitude into action forms the foundation for richer human relationships.",
+    "translationMy": "ဂျပန်နိုင်ငံတွင် ရှေးနှစ်ပေါင်းများစွာကတည်းက အခြားသူများ၏ ဖေးမထောက်ပံ့မှုနှင့် သဘာဝတရား၏ ကျေးဇူးတော်များကို နက်ရှိုင်းစွာ ကျေးဇူးတင်သည့် \"အိုခါဂဲဆမ (okagesama)\" ဟူသော လှပသည့် ယဉ်ကျေးမှုတစ်ရပ် ရှိပါသည်။ လူတိုင်းသည် တစ်ဦးတည်း ရပ်တည်နေထိုင်နိုင်သည် မဟုတ်ဘဲ မမြင်ရသော နေရာများတွင် အခြားသူတစ်ဦးဦး၏ ကူညီဖေးမမှုကို ရယူကာ အပြန်အလှန် အမှီသဟဲပြု နေထိုင်နေကြခြင်း ဖြစ်ပါသည်။ မိမိက အခြားသူအတွက် တစ်စုံတစ်ခု ပြုလုပ်ပေးချိန်တွင်ပင် ကျေးဇူးတင်ခံလိုစိတ်ဖြင့် မောက်မာမှု မရှိဘဲ တစ်ဖက်သား၏ ဂုဏ်သိက္ခာကို ထိန်းသိမ်းစောင့်ရှောက်ပေးသည့် စေတနာထားရှိရန် လိုအပ်ပါသည်။ ထို့အပြင် အခြားသူထံမှ ကြင်နာမှု ရရှိသည့်အခါတွင်လည်း အလွန်အကျွံ အားနာနေခြင်း မပြုဘဲ ကျေးဇူးတင်စိတ်ကို ရိုးသားစွာ ဖော်ပြ၍ နွေးထွေးသော ကျေးဇူးတင်စကား ပြောကြားခြင်းက လူမှုဆက်ဆံရေးကို ချောမွေ့စေပါသည်။ ခေတ်သစ်လူ့အဖွဲ့အစည်းသည် တစ်ဦးချင်း ကိုယ်ပိုင်ရပ်တည်မှုကို အလေးထားလေ့ရှိသော်လည်း အခက်အခဲနှင့် ရင်ဆိုင်နေရသော မိတ်ဆွေများကို ကူညီ၍ အချင်းချင်း အားပေးပံ့ပိုးသည့် စည်းလုံးညီညွတ်မှုကသာ လူ့ဘောင်တစ်ခုလုံးကို လုံခြုံအေးချမ်းမှုနှင့် အင်အားသစ်များ ပေးစွမ်းနိုင်ပါသည်။ နေ့စဉ်ဘဝထဲမှ ကြင်နာမှုအသေးအဖွဲလေးများကို သတိပြုမိပြီး ကျေးဇူးတင်စိတ်ကို လက်တွေ့လုပ်ဆောင်မှုအဖြစ် ပြောင်းလဲခြင်းသည် ပိုမိုပြည့်စုံကြွယ်ဝသော လူမှုဆက်ဆံရေးကို တည်ဆောက်ရန် အခြေခံအုတ်မြစ် ဖြစ်ပါသည်။",
     "questionIds": [
       "n3.l45.q025",
       "n3.l45.q026",
@@ -1467,7 +1643,7 @@
       "B"
     ],
     "transcript": "A: 教授、昨日は夜遅くまで論文の修正を見ていただき、本当にありがとうございました。\nB: いいえ、遠慮はいりませんよ。素晴らしい発表になって私も嬉しいです。\nA: いつも温かく支えてくださる先生方に恩返しができるよう、次の研究も全力で励みます。\nB: その意気ですよ。困ったことがあればいつでも助けてあげますから、気軽に声をかけてください。",
-    "translation": "A: ပါမောက္ခခင်ဗျာ၊ မနေ့က ညဉ့်နက်သည်အထိ ကျမ်းစာတမ်း ပြင်ဆင်မှုကို ကြည့်ရှုစစ်ဆေးပေးခဲ့တဲ့အတွက် တကယ်ပဲ ကျေးဇူးတင်ရှိပါတယ်ခင်ဗျာ။\nB: ရပါတယ်ကွယ်၊ အားနာစရာမလိုပါဘူး။ ကောင်းမွန်တဲ့ တင်ပြချက်ဖြစ်လာလို့ ငါလည်း ဝမ်းသာပါတယ်။\nA: အမြဲတစေ နွေးထွေးစွာ ထောက်ပံ့ဖေးမပေးကြတဲ့ ဆရာသမားတွေကို ကျေးဇူးဆပ်နိုင်ဖို့အတွက် နောက်သုတေသနကိုလည်း အစွမ်းကုန် ကြိုးစားပါ့မယ်ခင်ဗျာ။\nB: အဲဒီစိတ်ဓာတ်မျိုးပဲရှိရမယ်။ အခက်အခဲရှိရင် အချိန်မရွေး ကူညီပေးမှာမို့လို့ လွတ်လွတ်လပ်လပ် လာပြောပါနော်။",
+    "translation": "A: Professor, thank you very much for taking the time late into the night yesterday to look over the revisions to my thesis.\nB: Not at all, there is no need to hesitate. I am glad too that it turned into a wonderful presentation.\nA: So that I can repay the kindness of the teachers who always warmly support me, I will devote my full effort to my next research project as well.\nB: That is the spirit. Whenever you run into trouble, I will help you out, so please feel free to let me know.",
     "translationMy": "A: ပါမောက္ခခင်ဗျာ၊ မနေ့က ညဉ့်နက်သည်အထိ ကျမ်းစာတမ်း ပြင်ဆင်မှုကို ကြည့်ရှုစစ်ဆေးပေးခဲ့တဲ့အတွက် တကယ်ပဲ ကျေးဇူးတင်ရှိပါတယ်ခင်ဗျာ။\nB: ရပါတယ်ကွယ်၊ အားနာစရာမလိုပါဘူး။ ကောင်းမွန်တဲ့ တင်ပြချက်ဖြစ်လာလို့ ငါလည်း ဝမ်းသာပါတယ်။\nA: အမြဲတစေ နွေးထွေးစွာ ထောက်ပံ့ဖေးမပေးကြတဲ့ ဆရာသမားတွေကို ကျေးဇူးဆပ်နိုင်ဖို့အတွက် နောက်သုတေသနကိုလည်း အစွမ်းကုန် ကြိုးစားပါ့မယ်ခင်ဗျာ။\nB: အဲဒီစိတ်ဓာတ်မျိုးပဲရှိရမယ်။ အခက်အခဲရှိရင် အချိန်မရွေး ကူညီပေးမှာမို့လို့ လွတ်လွတ်လပ်လပ် လာပြောပါနော်။",
     "turns": [
       {
@@ -2161,5 +2337,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 45: ပေးခြင်း၊ ရယူခြင်းနှင့် ကျေးဇူးပြုပုံစံများ (〜てあげる・〜てくれる・〜てもらう)"
 }
