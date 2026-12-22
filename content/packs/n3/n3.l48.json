@@ -921,8 +921,8 @@
       "id": "n3.l48.k001",
       "lessonId": "n3.l48",
       "char": "総",
-      "meaning": "အလုံးစုံ၊ ခြုံငုံသော (General/Whole/Total)",
-      "meaningMy": "အလုံးစုံ၊ ခြုံငုံသော (General/Whole/Total)",
+      "meaning": "General / Whole / Total",
+      "meaningMy": "အလုံးစုံ၊ ခြုံငုံသော",
       "meaningMyanmar": "အလုံးစုံ၊ ခြုံငုံသော (General/Whole/Total)",
       "onyomi": [
         "ソウ"
@@ -975,8 +975,8 @@
       "id": "n3.l48.k002",
       "lessonId": "n3.l48",
       "char": "合",
-      "meaning": "ကိုက်ညီသည်၊ ပေါင်းစပ်သည် (Fit/Join/Match)",
-      "meaningMy": "ကိုက်ညီသည်၊ ပေါင်းစပ်သည် (Fit/Join/Match)",
+      "meaning": "Fit / Join / Match",
+      "meaningMy": "ကိုက်ညီသည်၊ ပေါင်းစပ်သည်",
       "meaningMyanmar": "ကိုက်ညီသည်၊ ပေါင်းစပ်သည် (Fit/Join/Match)",
       "onyomi": [
         "ゴウ",
@@ -1030,8 +1030,8 @@
       "id": "n3.l48.k003",
       "lessonId": "n3.l48",
       "char": "達",
-      "meaning": "ရောက်ရှိသည်၊ ရရှိသည် (Reach/Attain)",
-      "meaningMy": "ရောက်ရှိသည်၊ ရရှိသည် (Reach/Attain)",
+      "meaning": "Reach / Attain",
+      "meaningMy": "ရောက်ရှိသည်၊ ရရှိသည်",
       "meaningMyanmar": "ရောက်ရှိသည်၊ ရရှိသည် (Reach/Attain)",
       "onyomi": [
         "タツ",
@@ -1086,12 +1086,12 @@
       "id": "n3.l48.g001",
       "lessonId": "n3.l48",
       "pattern": "〜わけだ",
-      "meaning": "... တာပေါ့ / ... ဖြစ်ရတဲ့အကြောင်းရင်းပဲ (သဘာဝကျသောကောက်ချက်)",
+      "meaning": "so that is why ... / naturally ... (logical conclusion)",
       "meaningMy": "... တာပေါ့ / ... ဖြစ်ရတဲ့အကြောင်းရင်းပဲ (သဘာဝကျသောကောက်ချက်)",
       "meaningMyanmar": "... တာပေါ့ / ... ဖြစ်ရတဲ့အကြောင်းရင်းပဲ (သဘာဝကျသောကောက်ချက်)",
-      "formation": "V/A(普通形) / なA+な / N+である + わけだ",
+      "formation": "V / いAdj (普通形) / なAdj + な / N + である + わけだ",
       "explanation": {
-        "en": "အကြောင်းရင်းကို နားလည်သွားသည့်အခါ \"ဒါကြောင့် ဒီလိုဖြစ်ရတာကိုး\" ဟူသော သဘာဝကျသည့် သဘောပေါက်မှုကို ဖော်ပြသည်။",
+        "en": "Expresses understanding or drawing a natural conclusion once the reason or background becomes clear.",
         "my": "အကြောင်းရင်းကို နားလည်သွားသည့်အခါ \"ဒါကြောင့် ဒီလိုဖြစ်ရတာကိုး\" ဟူသော သဘာဝကျသည့် သဘောပေါက်မှုကို ဖော်ပြသည်။"
       },
       "explanationMy": "အကြောင်းရင်းကို နားလည်သွားသည့်အခါ \"ဒါကြောင့် ဒီလိုဖြစ်ရတာကိုး\" ဟူသော သဘာဝကျသည့် သဘောပေါက်မှုကို ဖော်ပြသည်။",
@@ -1124,12 +1124,12 @@
       "id": "n3.l48.g002",
       "lessonId": "n3.l48",
       "pattern": "〜に違いない",
-      "meaning": "... ဖြစ်မည်မှာ မလွဲဧကန်ပင် / သေချာပေါက် ... ဖြစ်ရမည်",
+      "meaning": "must be ... / no doubt ... (strong certainty)",
       "meaningMy": "... ဖြစ်မည်မှာ မလွဲဧကန်ပင် / သေချာပေါက် ... ဖြစ်ရမည်",
       "meaningMyanmar": "... ဖြစ်မည်မှာ မလွဲဧကန်ပင် / သေချာပေါက် ... ဖြစ်ရမည်",
-      "formation": "V/A(普通形) / なA(語幹) / N + に違いない",
+      "formation": "V / いAdj (普通形) / なAdj (語幹) / N + に違いない",
       "explanation": {
-        "en": "ပြောဆိုသူ၏ ခိုင်မာသော သက်သေ သို့မဟုတ် ယုတ္တိအပေါ် အခြေခံ၍ သေချာပေါက် မှန်ကန်မည်ဟု ယုံကြည်သည့်အခါ သုံးသည်။",
+        "en": "Expresses the speaker's strong conviction that something is definitely true based on solid evidence or logic.",
         "my": "ပြောဆိုသူ၏ ခိုင်မာသော သက်သေ သို့မဟုတ် ယုတ္တိအပေါ် အခြေခံ၍ သေချာပေါက် မှန်ကန်မည်ဟု ယုံကြည်သည့်အခါ သုံးသည်။"
       },
       "explanationMy": "ပြောဆိုသူ၏ ခိုင်မာသော သက်သေ သို့မဟုတ် ယုတ္တိအပေါ် အခြေခံ၍ သေချာပေါက် မှန်ကန်မည်ဟု ယုံကြည်သည့်အခါ သုံးသည်။",
@@ -1162,12 +1162,12 @@
       "id": "n3.l48.g003",
       "lessonId": "n3.l48",
       "pattern": "〜はずだ",
-      "meaning": "... ဖြစ်သင့်သည် / ... ဖြစ်ရမည် (ကျိုးကြောင်းဆီလျော်သော မျှော်လင့်ချက်)",
+      "meaning": "should be ... / expected to ... (logical expectation)",
       "meaningMy": "... ဖြစ်သင့်သည် / ... ဖြစ်ရမည် (ကျိုးကြောင်းဆီလျော်သော မျှော်လင့်ချက်)",
       "meaningMyanmar": "... ဖြစ်သင့်သည် / ... ဖြစ်ရမည် (ကျိုးကြောင်းဆီလျော်သော မျှော်လင့်ချက်)",
-      "formation": "V/A(普通形) / なA+な / N+の + はずだ",
+      "formation": "V / いAdj (普通形) / なAdj + な / N + の + はずだ",
       "explanation": {
-        "en": "သိရှိထားသော အချက်အလက်များအရ သဘာဝကျကျ ဤသို့ဖြစ်မည်ဟု ယုံကြည်တွက်ဆသည့်အခါ သုံးသည်။",
+        "en": "Expresses a reasonable expectation or deduction based on known facts or schedules.",
         "my": "သိရှိထားသော အချက်အလက်များအရ သဘာဝကျကျ ဤသို့ဖြစ်မည်ဟု ယုံကြည်တွက်ဆသည့်အခါ သုံးသည်။"
       },
       "explanationMy": "သိရှိထားသော အချက်အလက်များအရ သဘာဝကျကျ ဤသို့ဖြစ်မည်ဟု ယုံကြည်တွက်ဆသည့်အခါ သုံးသည်။",
@@ -1202,9 +1202,9 @@
       "id": "n3.l48.s001",
       "lessonId": "n3.l48",
       "ja": "N3の全課を総合的に復習することで、確固たる基礎力が完成します。",
-      "kana": "N3の全課を総合的に復習することで、確固たる基礎力が完成します。",
+      "kana": "N3のぜんかをそうごうてきにふくしゅうすることで、かっこたるきそりょくがかんせいします。",
       "translation": {
-        "en": "Enusan no zenka o sougouteki ni fukushuu suru koto de, kakko taru kisoryoku ga kansei shimasu.",
+        "en": "By comprehensively reviewing every lesson of N3, you will build a solid foundation.",
         "my": "N3 သင်ခန်းစာအားလုံးကို ခြုံငုံ၍ ဘက်စုံ ပြန်လှန်လေ့ကျက်ခြင်းဖြင့် ခိုင်မာသော အခြေခံစွမ်းရည် ပြည့်စုံလာမည် ဖြစ်ပါသည်။"
       },
       "translationMy": "N3 သင်ခန်းစာအားလုံးကို ခြုံငုံ၍ ဘက်စုံ ပြန်လှန်လေ့ကျက်ခြင်းဖြင့် ခိုင်မာသော အခြေခံစွမ်းရည် ပြည့်စုံလာမည် ဖြစ်ပါသည်။",
@@ -1259,9 +1259,9 @@
       "id": "n3.l48.s002",
       "lessonId": "n3.l48",
       "ja": "模擬試験の総点を確認し、弱点を克服してJLPT合格の目標を達成しましょう。",
-      "kana": "模擬試験の総点を確認し、弱点を克服してJLPT合格の目標を達成しましょう。",
+      "kana": "もぎしけんのそうてんをかくにんし、じゃくてんをこくふくしてJLPTごうかくのもくひょうをたっせいしましょう。",
       "translation": {
-        "en": "Mogishiken no souten o kakunin shi, jakuten o kokufuku shite jerupiti goukaku no mokuhyou o tassei shimashou.",
+        "en": "Let us check our total score on the mock exam, overcome our weak points, and achieve the goal of passing the JLPT.",
         "my": "စမ်းသပ်စာမေးပွဲ၏ စုစုပေါင်းရမှတ်ကို စစ်ဆေးပြီး အားနည်းချက်များကို ကျော်လွှားကာ JLPT အောင်မြင်ရေး ပန်းတိုင်ကို အရောက်လှမ်းကြပါစို့။"
       },
       "translationMy": "စမ်းသပ်စာမေးပွဲ၏ စုစုပေါင်းရမှတ်ကို စစ်ဆေးပြီး အားနည်းချက်များကို ကျော်လွှားကာ JLPT အောင်မြင်ရေး ပန်းတိုင်ကို အရောက်လှမ်းကြပါစို့။",
@@ -1289,9 +1289,9 @@
       "id": "n3.l48.s003",
       "lessonId": "n3.l48",
       "ja": "合理的かつ計画的な学習を毎日継続すれば、語学力は確実に上達します。",
-      "kana": "合理的かつ計画的な学習を毎日継続すれば、語学力は確実に上達します。",
+      "kana": "ごうりてきかつけいかくてきながくしゅうをまいにちけいぞくすれば、ごがくりょくはかくじつにじょうたつします。",
       "translation": {
-        "en": "Gouriteki katsu keikakuteki na gakushuu o mainichi keizoku sureba, gogakuryoku wa kakujitsu ni joutatsu shimasu.",
+        "en": "If you continue rational and well-planned study every day, your language ability will surely improve.",
         "my": "ကျိုးကြောင်းဆီလျော်ပြီး စနစ်တကျ အစီအစဉ်ရှိသော လေ့လာမှုကို နေ့စဉ် ဆက်လက်လုပ်ဆောင်ပါက ဘာသာစကားကျွမ်းကျင်မှုသည် မုချ တိုးတက်လာပါမည်။"
       },
       "translationMy": "ကျိုးကြောင်းဆီလျော်ပြီး စနစ်တကျ အစီအစဉ်ရှိသော လေ့လာမှုကို နေ့စဉ် ဆက်လက်လုပ်ဆောင်ပါက ဘာသာစကားကျွမ်းကျင်မှုသည် မုချ တိုးတက်လာပါမည်။",
@@ -1318,9 +1318,9 @@
       "id": "n3.l48.s004",
       "lessonId": "n3.l48",
       "ja": "教材の配達を待つ間に、これまで学んだ知識の実践的な応用練習を行います。",
-      "kana": "教材の配達を待つ間に、これまで学んだ知識の実践的な応用練習を行います。",
+      "kana": "きょうざいのはいたつをまつあいだに、これまでまなんだちしきのじっせんてきなおうようれんしゅうをおこないます。",
       "translation": {
-        "en": "Kyouzai no haitatsu o matsu aida ni, kore made mananda chishiki no jissenteki na ouyou renshuu o okonaimasu.",
+        "en": "While waiting for the study materials to be delivered, I will practice applying the knowledge I have learned so far.",
         "my": "သင်ထောက်ကူပစ္စည်းများ ပို့ဆောင်လာမှုကို စောင့်ဆိုင်းနေစဉ်အတွင်း ယခုတိုင် လေ့လာခဲ့သော အသိပညာများကို လက်တွေ့ကျကျ အသုံးချလေ့ကျင့်မှု ပြုလုပ်ပါသည်။"
       },
       "translationMy": "သင်ထောက်ကူပစ္စည်းများ ပို့ဆောင်လာမှုကို စောင့်ဆိုင်းနေစဉ်အတွင်း ယခုတိုင် လေ့လာခဲ့သော အသိပညာများကို လက်တွေ့ကျကျ အသုံးချလေ့ကျင့်မှု ပြုလုပ်ပါသည်။",
@@ -1348,9 +1348,9 @@
       "id": "n3.l48.s005",
       "lessonId": "n3.l48",
       "ja": "日々の努力が実を結び、素晴らしい学習成果が得られたに違いありません。",
-      "kana": "日々の努力が実を結び、素晴らしい学習成果が得られたに違いありません。",
+      "kana": "ひびのどりょくがみをむすび、すばらしいがくしゅうせいかがえられたにちがいありません。",
       "translation": {
-        "en": "Hibi no doryoku ga mi o musubi, subarashii gakushuu seika ga erareta ni chigai arimasen.",
+        "en": "Your daily efforts must undoubtedly have borne fruit and produced wonderful learning results.",
         "my": "နေ့စဉ် ကြိုးပမ်းမှုသည် အသီးအပွင့်ဖြစ်ထွန်းလာပြီး ကောင်းမွန်သော လေ့လာမှုရလဒ်ကို ရရှိခဲ့သည်မှာ မလွဲဧကန်ပင် ဖြစ်ပါသည်။"
       },
       "translationMy": "နေ့စဉ် ကြိုးပမ်းမှုသည် အသီးအပွင့်ဖြစ်ထွန်းလာပြီး ကောင်းမွန်သော လေ့လာမှုရလဒ်ကို ရရှိခဲ့သည်မှာ မလွဲဧကန်ပင် ဖြစ်ပါသည်။",
@@ -1376,9 +1376,9 @@
       "id": "n3.l48.s006",
       "lessonId": "n3.l48",
       "ja": "このN3学習の完成は、より高度なN2合格への確かな架け橋となります。",
-      "kana": "このN3学習の完成は、より高度なN2合格への確かな架け橋となります。",
+      "kana": "このN3がくしゅうのかんせいは、よりこうどなN2ごうかくへのたしかなかけはしとなります。",
       "translation": {
-        "en": "Kono enusan gakushuu no kansei wa, yori koudo na enuni goukaku e no tashika na kakehashi to narimasu.",
+        "en": "Completing this N3 course becomes a firm bridge toward passing the more advanced N2 exam.",
         "my": "ဤ N3 လေ့လာမှု ပြီးပြည့်စုံခြင်းသည် ပိုမိုမြင့်မားသော N2 အောင်မြင်မှုဆီသို့ ခိုင်မာသော တံတားတစ်စင်း ဖြစ်လာပါမည်။"
       },
       "translationMy": "ဤ N3 လေ့လာမှု ပြီးပြည့်စုံခြင်းသည် ပိုမိုမြင့်မားသော N2 အောင်မြင်မှုဆီသို့ ခိုင်မာသော တံတားတစ်စင်း ဖြစ်လာပါမည်။",
@@ -1400,6 +1400,181 @@
         "updatedAt": "2026-11-06T10:00:00Z",
         "rev": 2
       }
+    },
+    {
+      "id": "n3.l48.s007",
+      "lessonId": "n3.l48",
+      "ja": "毎日復習を続けていたから、模擬試験で高得点が取れたわけだ。",
+      "kana": "まいにちふくしゅうをつづけていたから、もぎしけんでこうとくてんがとれたわけだ。",
+      "translation": {
+        "en": "No wonder you got a high score on the mock exam—you had been reviewing every day.",
+        "my": "နေ့တိုင်း ပြန်လှန်လေ့ကျင့်နေခဲ့လို့ စမ်းသပ်စာမေးပွဲမှာ အမှတ်မြင့်မြင့် ရခဲ့တာကိုး။"
+      },
+      "translationMy": "နေ့တိုင်း ပြန်လှန်လေ့ကျင့်နေခဲ့လို့ စမ်းသပ်စာမေးပွဲမှာ အမှတ်မြင့်မြင့် ရခဲ့တာကိုး။",
+      "vocabIds": [
+        "n3.l48.v008"
+      ],
+      "grammarIds": [
+        "n3.l48.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.909Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l48.s008",
+      "lessonId": "n3.l48",
+      "ja": "この店は特産品や名物料理が人気だから、いつも混んでいるわけですね。",
+      "kana": "このみせはとくさんひんやめいぶつりょうりがにんきだから、いつもこんでいるわけですね。",
+      "translation": {
+        "en": "So that is why this restaurant is always crowded—its local specialties and famous dishes are popular.",
+        "my": "ဒီဆိုင်က ဒေသထွက်ပစ္စည်းတွေနဲ့ နာမည်ကြီးဟင်းလျာတွေ လူကြိုက်များတာကြောင့် အမြဲလူစည်နေတာကိုးနော်။"
+      },
+      "translationMy": "ဒီဆိုင်က ဒေသထွက်ပစ္စည်းတွေနဲ့ နာမည်ကြီးဟင်းလျာတွေ လူကြိုက်များတာကြောင့် အမြဲလူစည်နေတာကိုးနော်။",
+      "vocabIds": [
+        "n3.l48.v026",
+        "n3.l48.v027"
+      ],
+      "grammarIds": [
+        "n3.l48.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.909Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l48.s009",
+      "lessonId": "n3.l48",
+      "ja": "出国審査と保安検査場が混んでいるので、搭乗口へ急ぐ必要があるに違いない。",
+      "kana": "しゅっこくしんさとほあんけんさじょうがこんでいるので、とうじょうぐちへいそぐひつようがあるにちがいない。",
+      "translation": {
+        "en": "Since immigration and the security checkpoint are crowded, we definitely need to hurry to the boarding gate.",
+        "my": "ထွက်ခွာခွင့်စစ်ဆေးရေးနှင့် လုံခြုံရေးစစ်ဆေးရာနေရာများ လူများနေသဖြင့် လေယာဉ်တက်ဂိတ်သို့ အမြန်သွားရန် လိုအပ်သည်မှာ သေချာပေါက် ဖြစ်ပါသည်။"
+      },
+      "translationMy": "ထွက်ခွာခွင့်စစ်ဆေးရေးနှင့် လုံခြုံရေးစစ်ဆေးရာနေရာများ လူများနေသဖြင့် လေယာဉ်တက်ဂိတ်သို့ အမြန်သွားရန် လိုအပ်သည်မှာ သေချာပေါက် ဖြစ်ပါသည်။",
+      "vocabIds": [
+        "n3.l48.v007",
+        "n3.l48.v014",
+        "n3.l48.v015"
+      ],
+      "grammarIds": [
+        "n3.l48.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.909Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l48.s010",
+      "lessonId": "n3.l48",
+      "ja": "これだけ実践と応用を重ねてきたあなたなら、今回の試験に合格するに違いない。",
+      "kana": "これだけじっせんとおうようをかさねてきたあなたなら、こんかいのしけんにごうかくするにちがいない。",
+      "translation": {
+        "en": "Having practiced and applied so much, you are sure to pass this exam.",
+        "my": "ဒီလောက်ထိ လက်တွေ့လေ့ကျင့်ပြီး အသုံးချလာခဲ့တဲ့ သင့်အနေနဲ့ ဒီတစ်ကြိမ် စာမေးပွဲကို သေချာပေါက် အောင်မြင်မည်မှာ မလွဲပါ။"
+      },
+      "translationMy": "ဒီလောက်ထိ လက်တွေ့လေ့ကျင့်ပြီး အသုံးချလာခဲ့တဲ့ သင့်အနေနဲ့ ဒီတစ်ကြိမ် စာမေးပွဲကို သေချာပေါက် အောင်မြင်မည်မှာ မလွဲပါ။",
+      "vocabIds": [
+        "n3.l48.v003",
+        "n3.l48.v009",
+        "n3.l48.v011"
+      ],
+      "grammarIds": [
+        "n3.l48.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.909Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l48.s011",
+      "lessonId": "n3.l48",
+      "ja": "宿泊予約の確認メールは、もうフロントデスクに届いているはずです。",
+      "kana": "しゅくはくよやくのかくにんメールは、もうフロントデスクにとどいているはずです。",
+      "translation": {
+        "en": "The confirmation email for the hotel reservation should already have reached the front desk.",
+        "my": "တည်းခိုခန်း ကြိုတင်ဘိုကင် အတည်ပြုအီးမေးလ်သည် ဧည့်ကြိုကောင်တာသို့ ရောက်ရှိနေပြီးသား ဖြစ်သင့်ပါသည်။"
+      },
+      "translationMy": "တည်းခိုခန်း ကြိုတင်ဘိုကင် အတည်ပြုအီးမေးလ်သည် ဧည့်ကြိုကောင်တာသို့ ရောက်ရှိနေပြီးသား ဖြစ်သင့်ပါသည်။",
+      "vocabIds": [
+        "n3.l48.v020",
+        "n3.l48.v021"
+      ],
+      "grammarIds": [
+        "n3.l48.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.909Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l48.s012",
+      "lessonId": "n3.l48",
+      "ja": "航空券の予約番号を見せれば、手荷物を預ける手続きもすぐ終わるはずだ。",
+      "kana": "こうくうけんのよやくばんごうをみせれば、てにもつをあずけるてつづきもすぐおわるはずだ。",
+      "translation": {
+        "en": "If you show your airline ticket reservation number, the procedure to check your baggage should finish quickly.",
+        "my": "လေယာဉ်လက်မှတ် ဘိုကင်နံပါတ်ကို ပြသလိုက်ပါက ခရီးဆောင်အိတ် အပ်နှံသည့် လုပ်ငန်းစဉ်လည်း ချက်ချင်း ပြီးဆုံးသွားရမည် ဖြစ်ပါသည်။"
+      },
+      "translationMy": "လေယာဉ်လက်မှတ် ဘိုကင်နံပါတ်ကို ပြသလိုက်ပါက ခရီးဆောင်အိတ် အပ်နှံသည့် လုပ်ငန်းစဉ်လည်း ချက်ချင်း ပြီးဆုံးသွားရမည် ဖြစ်ပါသည်။",
+      "vocabIds": [
+        "n3.l48.v001",
+        "n3.l48.v010"
+      ],
+      "grammarIds": [
+        "n3.l48.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.909Z",
+        "rev": 1
+      }
     }
   ],
   "reading": {
@@ -1408,9 +1583,9 @@
     "title": "N3マスターの達成とN2への架け橋",
     "level": "N3",
     "text": "日本語能力試験N3の全課程を学び終えた皆さんは、基礎的なコミュニケーションから論理的で抽象的な表現へと至る大きな跳躍を成し遂げました。N3で習得した多様な文型、語彙、そして漢字は、日本語の構造を深く理解するための盤石な土台です。文脈に応じて原因や理由を分析し、「〜わけだ」「〜に違いない」「〜はずだ」といった論理的推論を自然に使いこなせるようになったことは、皆さんの語学力が飛躍的に上達した証拠にほかなりません。しかし、ここでのゴールは同時に、より高度な表現力を培うN2への出発点でもあります。N2では、新聞記事や評論、ビジネス現場での複雑な議論など、より実践的で応用力が必要とされる日本語が求められます。これまで培ってきた合理的で持続的な学習習慣を維持し、総合的な実践を重ねていけば、N2合格という輝かしい成果も確実に達成できるはずです。自信を持って自らの未来を切り拓き、日本文化や社会との真の架け橋となって羽ばたいてください。",
-    "kanaText": "日本語能力試験N3の全課程を学び終えた皆さんは、基礎的なコミュニケーションから論理的で抽象的な表現へと至る大きな跳躍を成し遂げました。N3で習得した多様な文型、語彙、そして漢字は、日本語の構造を深く理解するための盤石な土台です。文脈に応じて原因や理由を分析し、「〜わけだ」「〜に違いない」「〜はずだ」といった論理的推論を自然に使いこなせるようになったことは、皆さんの語学力が飛躍的に上達した証拠にほかなりません。しかし、ここでのゴールは同時に、より高度な表現力を培うN2への出発点でもあります。N2では、新聞記事や評論、ビジネス現場での複雑な議論など、より実践的で応用力が必要とされる日本語が求められます。これまで培ってきた合理的で持続的な学習習慣を維持し、総合的な実践を重ねていけば、N2合格という輝かしい成果も確実に達成できるはずです。自信を持って自らの未来を切り拓き、日本文化や社会との真の架け橋となって羽ばたいてください。",
-    "translation": "N3マスターの達成とN2への架け橋",
-    "translationMy": "N3マスターの達成とN2への架け橋",
+    "kanaText": "にほんごのうりょくしけんN3のぜんかていをまなびおえたみなさんは、きそてきなコミュニケーションからろんりてきでちゅうしょうてきなひょうげんへといたるおおきなちょうやくをなしとげました。N3でしゅうとくしたたようなぶんけい、ごい、そしてかんじは、にほんごのこうぞうをふかくりかいするためのばんじゃくなどだいです。ぶんみゃくにおうじてげんいんやりゆうをぶんせきし、「〜わけだ」「〜にちがいない」「〜はずだ」といったろんりてきすいろんをしぜんにつかいこなせるようになったことは、みなさんのごがくりょくがひやくてきにじょうたつしたしょうこにほかなりません。しかし、ここでのゴールはどうじに、よりこうどなひょうげんりょくをつちかうN2へのしゅっぱつてんでもあります。N2では、しんぶんきじやひょうろん、ビジネスげんばでのふくざつなぎろんなど、よりじっせんてきでおうようりょくがひつようとされるにほんごがもとめられます。これまでつちかってきたごうりてきでじぞくてきながくしゅうしゅうかんをいじし、そうごうてきなじっせんをかさねていけば、N2ごうかくというかがやかしいせいかもかくじつにたっせいできるはずです。じしんをもってみずからのみらいをきりひらき、にほんぶんかやしゃかいとのしんのかけはしとなってはばたいてください。",
+    "translation": "Everyone who has completed the entire JLPT N3 curriculum has achieved a huge leap from basic communication to logical and abstract expression. The diverse grammar patterns, vocabulary, and kanji mastered at N3 form a rock-solid foundation for deeply understanding the structure of Japanese. Becoming able to analyze causes and reasons in context and naturally use logical inferences like \"-wake da,\" \"-ni chigai nai,\" and \"-hazu da\" is unmistakable proof that your language ability has improved dramatically. However, this milestone is also the starting point toward N2, where you cultivate even higher expressive power. N2 demands more practical Japanese with stronger applied skills, such as newspaper articles, essays, and complex discussions in business settings. If you maintain the rational and sustainable study habits you have built so far and continue comprehensive practice, you should certainly achieve the shining success of passing N2 as well. Carve out your future with confidence and spread your wings as a true bridge between Japanese culture and society.",
+    "translationMy": "ဂျပန်စာ အရည်အချင်းစစ် စာမေးပွဲ N3 သင်ရိုးတစ်ခုလုံးကို လေ့လာပြီးစီးခဲ့ကြသူများသည် အခြေခံ ဆက်သွယ်ပြောဆိုမှုမှတစ်ဆင့် ယုတ္တိဗေဒဆန်ပြီး နက်နဲသည့် ဖော်ပြချက်များဆီသို့ ကြီးမားသော ခုန်ပျံတိုးတက်မှုတစ်ခုကို အောင်မြင်စွာ ရယူနိုင်ခဲ့ကြပါပြီ။ N3 တွင် တတ်မြောက်ခဲ့သော သဒ္ဒါပုံစံ အမျိုးမျိုး၊ ဝေါဟာရနှင့် ခန်းဂျီးများသည် ဂျပန်စာဖွဲ့စည်းပုံကို နက်နဲစွာ နားလည်ရန် ခိုင်မာလှသော အခြေခံအုတ်မြစ် ဖြစ်ပါသည်။ စာပိုဒ်ဆက်စပ်မှုအလိုက် အကြောင်းရင်းကို ခွဲခြမ်းစိတ်ဖြာပြီး \"〜わけだ\"၊ \"〜に違いない\"၊ \"〜はずだ\" စသည့် ယုတ္တိဆန်သော ကောက်ချက်ချမှုများကို သဘာဝကျကျ သုံးစွဲနိုင်လာခြင်းသည် သင်တို့၏ ဘာသာစကားကျွမ်းကျင်မှု အလျင်အမြန် တိုးတက်လာကြောင်း ငြင်းမရနိုင်သော သက်သေပင် ဖြစ်ပါသည်။ သို့သော် ဤပန်းတိုင်သည် တစ်ချိန်တည်းမှာပင် ပိုမိုမြင့်မားသော ဖော်ပြနိုင်စွမ်းကို ပြုစုပျိုးထောင်ရမည့် N2 သို့ စတင်ထွက်ခွာရာ နေရာလည်း ဖြစ်ပါသည်။ N2 တွင် သတင်းစာဆောင်းပါးများ၊ ဝေဖန်သုံးသပ်ချက်များနှင့် စီးပွားရေးလုပ်ငန်းခွင်မှ ရှုပ်ထွေးသော ဆွေးနွေးမှုများကဲ့သို့ ပိုမိုလက်တွေ့ကျပြီး အသုံးချနိုင်စွမ်း လိုအပ်သည့် ဂျပန်စာကို တောင်းဆိုပါသည်။ ယခုတိုင် ပြုစုပျိုးထောင်လာခဲ့သော ကျိုးကြောင်းဆီလျော်ပြီး ရေရှည်တည်တံ့သည့် လေ့လာမှုအလေ့အကျင့်ကို ဆက်လက်ထိန်းသိမ်းကာ လက်တွေ့လေ့ကျင့်မှုများကို ဆက်လက်ဆောင်ရွက်သွားပါက N2 အောင်မြင်မှုဟူသော ထွန်းတောက်သည့် ရလဒ်ကိုလည်း မုချ ရရှိနိုင်မည် ဖြစ်ပါသည်။ ယုံကြည်ချက်အပြည့်ဖြင့် မိမိ၏ အနာဂတ်ကို ဖွင့်လှစ်ကာ ဂျပန်ယဉ်ကျေးမှုနှင့် လူ့အဖွဲ့အစည်းအကြား စစ်မှန်သော တံတားတစ်စင်းအဖြစ် ပျံသန်းနိုင်ကြပါစေ။",
     "questionIds": [
       "n3.l48.q025",
       "n3.l48.q026",
@@ -1469,7 +1644,7 @@
       "B"
     ],
     "transcript": "A: 先生、ついにN3の48課をすべて修了しました！総復習の模擬テストでも高得点が取れました。\nB: 素晴らしいですね！毎日欠かさず実践してきたわけですから、語学力が大きく上達したわけですよ。\nA: 基礎がしっかり身についたので、次はJLPT N2合格という大きな目標を達成したいです。\nB: 今のあなたなら、N2の高度な読解や聴解にも十分対応できるはずです。自信を持って次のステージへ進んでください！",
-    "translation": "A: ဆရာခင်ဗျာ၊ နောက်ဆုံးတော့ N3 ရဲ့ ၄၈ ခန်းလုံးကို အကုန် ပြီးမြောက်သွားပါပြီဗျာ။ ခြုံငုံပြန်လှန် စမ်းသပ်စာမေးပွဲမှာလည်း အမှတ်ကောင်းကောင်း ရခဲ့ပါတယ်။\nB: အရမ်းတော်တာပေါ့ကွယ်။ နေ့တိုင်း မပျက်မကွက် လက်တွေ့လုပ်ဆောင်လာခဲ့တာမို့ ဘာသာစကားစွမ်းရည် သိသိသာသာ တိုးတက်လာတာ သဘာဝကျတာပေါ့။\nA: အခြေခံတွေ ခိုင်မာစွာ ရရှိသွားပြီမို့ နောက်တစ်ဆင့်မှာ JLPT N2 အောင်မြင်ခြင်းဆိုတဲ့ ကြီးမားတဲ့ ပန်းတိုင်ကို အရောက်လှမ်းချင်ပါတယ်ခင်ဗျာ။\nB: အခု မင်းရဲ့ စွမ်းရည်နဲ့ဆိုရင် N2 ရဲ့ အဆင့်မြင့် စာဖတ်၊ နားထောင်ခြင်းတွေကိုပါ ကောင်းကောင်း ရင်ဆိုင်နိုင်ရပါမယ်။ ယုံကြည်ချက်အပြည့်နဲ့ နောက်တစ်ဆင့်ကို ဆက်သွားပါတော့။",
+    "translation": "A: Teacher, I have finally completed all 48 lessons of N3! I also scored high on the comprehensive mock test.\nB: Wonderful! Since you have practiced every single day without fail, it makes total sense that your language skills improved so much.\nA: Now that I have built a solid foundation, I want to achieve the big goal of passing JLPT N2 next.\nB: With your current ability, you should be able to handle N2's advanced reading and listening well. Move on to the next stage with confidence!",
     "translationMy": "A: ဆရာခင်ဗျာ၊ နောက်ဆုံးတော့ N3 ရဲ့ ၄၈ ခန်းလုံးကို အကုန် ပြီးမြောက်သွားပါပြီဗျာ။ ခြုံငုံပြန်လှန် စမ်းသပ်စာမေးပွဲမှာလည်း အမှတ်ကောင်းကောင်း ရခဲ့ပါတယ်။\nB: အရမ်းတော်တာပေါ့ကွယ်။ နေ့တိုင်း မပျက်မကွက် လက်တွေ့လုပ်ဆောင်လာခဲ့တာမို့ ဘာသာစကားစွမ်းရည် သိသိသာသာ တိုးတက်လာတာ သဘာဝကျတာပေါ့။\nA: အခြေခံတွေ ခိုင်မာစွာ ရရှိသွားပြီမို့ နောက်တစ်ဆင့်မှာ JLPT N2 အောင်မြင်ခြင်းဆိုတဲ့ ကြီးမားတဲ့ ပန်းတိုင်ကို အရောက်လှမ်းချင်ပါတယ်ခင်ဗျာ။\nB: အခု မင်းရဲ့ စွမ်းရည်နဲ့ဆိုရင် N2 ရဲ့ အဆင့်မြင့် စာဖတ်၊ နားထောင်ခြင်းတွေကိုပါ ကောင်းကောင်း ရင်ဆိုင်နိုင်ရပါမယ်။ ယုံကြည်ချက်အပြည့်နဲ့ နောက်တစ်ဆင့်ကို ဆက်သွားပါတော့။",
     "turns": [
       {
@@ -2163,5 +2338,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 48: N3 အလုံးစုံ ပြန်လှန်လေ့လာမှုနှင့် N2 သို့ ကူးပြောင်းရေး (〜わけだ・〜に違いない・〜はずだ)"
 }
