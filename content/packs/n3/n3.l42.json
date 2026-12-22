@@ -1421,6 +1421,13 @@
       "audio": {
         "kind": "tts",
         "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T11:08:18.338Z",
+        "rev": 1
       }
     },
     {
@@ -1442,6 +1449,13 @@
       "audio": {
         "kind": "tts",
         "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T11:08:18.338Z",
+        "rev": 1
       }
     },
     {
@@ -1464,6 +1478,13 @@
       "audio": {
         "kind": "tts",
         "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T11:08:18.338Z",
+        "rev": 1
       }
     },
     {
@@ -1487,6 +1508,13 @@
       "audio": {
         "kind": "tts",
         "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T11:08:18.338Z",
+        "rev": 1
       }
     },
     {
@@ -1510,6 +1538,13 @@
       "audio": {
         "kind": "tts",
         "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T11:08:18.338Z",
+        "rev": 1
       }
     },
     {
@@ -1532,6 +1567,13 @@
       "audio": {
         "kind": "tts",
         "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T11:08:18.338Z",
+        "rev": 1
       }
     }
   ],
