@@ -76,7 +76,7 @@ describe('JLPT Star Grammar Puzzle Engine & Mode', () => {
     expect(resWrong.score).toBe(0);
   });
 
-  it('renders StarScrambleTrainer with Korean, English and Burmese headers and interactive slots', () => {
+  it('renders StarScrambleTrainer with English and Burmese headers and interactive slots', () => {
     const html = renderToString(
       React.createElement(StarScrambleTrainer, {
         onExit: vi.fn(),
@@ -86,7 +86,8 @@ describe('JLPT Star Grammar Puzzle Engine & Mode', () => {
 
     expect(html).toBeDefined();
     // Verify required bilingual title
-    expect(html).toContain('★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)');
+    expect(html).toContain('★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)');
+    expect(html).not.toContain('문장 조립');
     expect(html).toContain('3rd Blank [★] Slot');
     // Verify 4 blank slot markers [ 1 ], [ 2 ], [ 3 ], [ 4 ]
     expect(html).toContain('[ 1 ]');

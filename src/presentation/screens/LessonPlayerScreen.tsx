@@ -1320,7 +1320,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
         {/* Mobile/Tablet Active Stage Title & Overall Progress Readout */}
         <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground lg:hidden">
-          <span className="font-myanmar truncate leading-relaxed">{STAGE_NAMES[currentStage - 1]}</span>
+          <span className="font-myanmar truncate leading-[1.68] py-0.5">{STAGE_NAMES[currentStage - 1]}</span>
           <span className="font-mono font-semibold text-foreground shrink-0 tabular-nums">{progressPct}%</span>
         </div>
 
@@ -1342,7 +1342,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             <button
               type="button"
               onClick={toggleBlindListeningMode}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 blindListeningMode
                   ? 'bg-primary text-primary-foreground border-primary shadow-2xs font-semibold'
                   : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
@@ -1362,7 +1362,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             <button
               type="button"
               onClick={() => speakCurrentSpeech()}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isSpeakingTts && !isLooping3x
                   ? 'bg-primary text-primary-foreground border-primary shadow-2xs animate-pulse'
                   : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
@@ -1380,7 +1380,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             <button
               type="button"
               onClick={handleToggle3xLoop}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isLooping3x
                   ? 'bg-success text-success-foreground border-success shadow-2xs animate-pulse'
                   : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
@@ -1400,7 +1400,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 key={preset.rate}
                 type="button"
                 onClick={() => handleSelectSpeed(preset.rate)}
-                className={`px-2 py-0.5 rounded-lg text-[11px] transition cursor-pointer font-myanmar ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] transition cursor-pointer font-myanmar leading-[1.68] whitespace-nowrap ${
                   playbackRate === preset.rate
                     ? 'bg-primary text-primary-foreground font-bold shadow-2xs'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -1967,7 +1967,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   <Award className="w-10 h-10" />
                 </div>
 
-                <h2 className="text-2xl font-bold text-foreground tracking-tight leading-snug">
+                <h2 className="text-2xl font-bold text-foreground tracking-tight font-myanmar leading-[1.68] py-0.5">
                   {lastTestResult?.passed
                     ? `${pack.titleMyanmar || pack.title} အောင်မြင်ပါပြီ!`
                     : 'စာမေးပွဲ ပြီးဆုံးပါပြီ — အားနည်းချက်များကို ပြန်လည်လေ့လာပါ'}

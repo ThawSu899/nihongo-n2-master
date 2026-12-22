@@ -312,7 +312,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
           )}
           <span className="font-mono text-[var(--tone-amber-fg)] font-bold uppercase tracking-wider flex items-center gap-1.5">
             <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-            <span>★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)</span>
+            <span>★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)</span>
             <span className="sr-only">★ 文法・並べ替え (Sentence Scramble)</span>
           </span>
         </div>
@@ -359,7 +359,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
           <div className="flex items-center justify-between flex-wrap gap-2">
             <h2 className="text-base font-bold text-foreground tracking-tight flex items-center gap-2">
               <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-              <span>★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)</span>
+              <span>★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)</span>
             </h2>
             <StatusBadge tone="amber" size="xs" className="font-mono font-semibold">
               အမှတ်ပေးမည့်နေရာ: 3rd Blank [★] Slot

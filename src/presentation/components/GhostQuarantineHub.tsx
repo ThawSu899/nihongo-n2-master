@@ -219,7 +219,7 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
                       {ghost.nuanceExplanationEn}
                     </p>
                     {ghost.nuanceExplanationMy && (
-                      <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
+                      <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5">
                         {ghost.nuanceExplanationMy}
                       </p>
                     )}

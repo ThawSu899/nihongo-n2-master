@@ -950,7 +950,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     : 'No Native Japanese Voice Found — Fallback Visual Phonetics Active'}
                 </span>
               </div>
-              <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
+              <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                 {ttsDiag?.hasJaVoice
                   ? `စက်အတွင်း ဂျပန်အသံထွက် (${ttsDiag.japaneseVoices.length} ခု) အဆင်သင့်ရှိပါသည်။ Shadowing နှင့် Listening များတွင် အလိုအလျောက် သုံးစွဲမည်။`
                   : 'စက်တွင် ဂျပန်အသံထွက် မရှိသေးပါသဖြင့် Romaji ဖတ်နည်းနှင့် Pitch Accent အသံအတက်အကျ မျဉ်းကွေးများဖြင့် အထောက်အကူပြုထားပါသည်။'}
@@ -975,7 +975,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 disabled={ttsTesting}
                 leftIcon={<Volume2 className="w-3.5 h-3.5" />}
               >
-                <span className="font-myanmar">
+                <span className="font-myanmar leading-[1.68] py-0.5">
                   {ttsTesting ? 'စမ်းသပ်နေသည်...' : 'Test Voice (အသံ စမ်းသပ်မည်)'}
                 </span>
               </Button>
@@ -1377,7 +1377,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 }}
                 leftIcon={<RotateCcw className="w-3.5 h-3.5 text-muted-foreground" />}
               >
-                <span className="font-myanmar">မူလအတိုင်း ပြန်ထားမည် (Reset Defaults)</span>
+                <span className="font-myanmar leading-[1.68] py-0.5">မူလအတိုင်း ပြန်ထားမည် (Reset Defaults)</span>
               </Button>
             </div>
           }
@@ -1657,7 +1657,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   );
                 })()}
               </div>
-              <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
+              <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                 ၂၄ နာရီတစ်ကြိမ် သင်ယူမှုမှတ်တမ်းများကို Google Drive သို့ အလိုအလျောက် သီးသန့် backup ပြုလုပ်ပေးပါမည်
               </p>
             </div>

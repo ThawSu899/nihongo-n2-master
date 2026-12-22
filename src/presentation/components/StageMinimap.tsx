@@ -61,10 +61,10 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
             <MapPin className="w-3.5 h-3.5" />
           </span>
           <div className="flex flex-wrap items-center gap-1.5 font-medium min-w-0">
-            <span className="font-bold text-foreground font-myanmar leading-relaxed">
+            <span className="font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
               Stage Minimap (အဆင့် ၁ မှ ၁၅ အမြန်သွားရန်)
             </span>
-            <StatusBadge tone="indigo" size="xs" className="font-mono font-bold tabular-nums">
+            <StatusBadge tone="indigo" size="xs" className="font-myanmar font-bold tabular-nums py-0.5">
               {`${completedCount}/15 ပြီးစီး`}
             </StatusBadge>
           </div>
@@ -89,7 +89,7 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
             className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-card hover:bg-muted border border-border text-foreground transition cursor-pointer text-xs font-medium shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             title={isExpanded ? 'Collapse Stage Minimap' : 'Expand Stage Minimap'}
           >
-            <span className="font-myanmar text-[11px] hidden xs:inline leading-relaxed">
+            <span className="font-myanmar text-[11px] hidden xs:inline leading-[1.68] py-0.5">
               {isExpanded ? 'ခေါက်သိမ်းမည်' : 'အပြည့်ဖွင့်မည်'}
             </span>
             {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -175,7 +175,7 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
 
                   {/* Middle: Short Name in Burmese & English */}
                   <div className="mt-1.5 min-w-0">
-                    <div className="text-xs font-bold text-foreground truncate font-myanmar leading-relaxed">
+                    <div className="text-xs font-bold text-foreground truncate font-myanmar leading-[1.68] py-0.5">
                       {def.shortNameMm}
                     </div>
                     <div className="text-[10px] text-muted-foreground font-mono truncate">
@@ -215,7 +215,7 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
 
           {/* Quick jump navigation footer */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground pt-1">
-            <span className="font-myanmar leading-relaxed">
+            <span className="font-myanmar leading-[1.68] py-0.5">
               💡 အဆင့်ခလုတ်ကို နှိပ်၍ သက်ဆိုင်ရာ သင်ခန်းစာအပိုင်းသို့ ချက်ချင်း သွားရောက်နိုင်ပါသည်။
             </span>
             <div className="flex items-center gap-2 shrink-0">

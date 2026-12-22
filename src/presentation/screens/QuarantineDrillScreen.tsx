@@ -282,7 +282,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                   FSRS Recovery Engine
                 </span>
               </div>
-              <h1 className="text-lg sm:text-xl font-bold font-myanmar text-foreground mt-1 leading-relaxed py-0.5">
+              <h1 className="text-lg sm:text-xl font-bold font-myanmar text-foreground mt-1 leading-[1.68] py-0.5">
                 အခက်အခဲရှိသော ကတ်များ အထူးပြန်လည်ဆယ်တင် လေ့ကျင့်ခန်း
               </h1>
             </div>
@@ -323,7 +323,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
             ))}
           </div>
 
-          <span className="text-xs text-muted-foreground font-myanmar leading-relaxed py-0.5">
+          <span className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
             ဆက်တိုက် ၃ ကြိမ် မှန်ပါက ပုံမှန် SRS စနစ်သို့ ပြန်လည်ရောက်ရှိမည်ဖြစ်သည်
           </span>
         </div>
@@ -443,7 +443,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                       <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider block">
                         Burmese Translation (မြန်မာအဓိပ္ပာယ်)
                       </span>
-                      <p className="text-base sm:text-lg font-myanmar text-foreground font-semibold leading-relaxed py-0.5">
+                      <p className="text-base sm:text-lg font-myanmar text-foreground font-semibold leading-[1.68] py-0.5">
                         {currentCard.meaningBurmese}
                       </p>
                     </div>
@@ -466,9 +466,9 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                     fullWidth
                     onClick={() => setIsRevealed(true)}
                     leftIcon={<Eye className="w-4 h-4" />}
-                    className="font-myanmar"
+                    className="font-myanmar leading-[1.68]"
                   >
-                    အဖြေကြည့်မည် (Show Answer)
+                    <span className="py-0.5">အဖြေကြည့်မည် (Show Answer)</span>
                   </Button>
                 ) : (
                   <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -478,9 +478,9 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                       fullWidth
                       onClick={() => handleAnswer(false)}
                       leftIcon={<XCircle className="w-4 h-4" />}
-                      className="font-myanmar"
+                      className="font-myanmar leading-[1.68]"
                     >
-                      မမှတ်မိသေးပါ (Streak 0 ပြန်စမည်)
+                      <span className="py-0.5">မမှတ်မိသေးပါ (Streak 0 ပြန်စမည်)</span>
                     </Button>
 
                     <Button
@@ -489,9 +489,9 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                       fullWidth
                       onClick={() => handleAnswer(true)}
                       leftIcon={<CheckCircle2 className="w-4 h-4" />}
-                      className="font-myanmar"
+                      className="font-myanmar leading-[1.68]"
                     >
-                      မှတ်မိပါပြီ (+1 Recovery Streak)
+                      <span className="py-0.5">မှတ်မိပါပြီ (+1 Recovery Streak)</span>
                     </Button>
                   </div>
                 )}
@@ -510,7 +510,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                   <div className="w-16 h-16 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] flex items-center justify-center text-[var(--tone-emerald-fg)]">
                     <Award className="w-9 h-9 animate-bounce" />
                   </div>
-                  <h3 className="text-xl font-bold font-myanmar text-[var(--tone-emerald-fg)] leading-relaxed py-0.5">
+                  <h3 className="text-xl font-bold font-myanmar text-[var(--tone-emerald-fg)] leading-[1.68] py-0.5">
                     ဂုဏ်ယူပါသည်! ကတ်ကို အောင်မြင်စွာ ပြန်လည်ဆယ်တင်ပြီးပါပြီ
                   </h3>
                   <p className="text-xs font-mono text-muted-foreground max-w-sm">

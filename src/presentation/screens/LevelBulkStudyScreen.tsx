@@ -1155,7 +1155,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
               size="xs"
               onClick={() => setIsStarScrambleOpen(true)}
               leftIcon={<Star className="w-3.5 h-3.5" />}
-              title="★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
+              title="★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
             >
               <span className="font-myanmar">★ Star Puzzle (ဝါကျစီ)</span>
             </Button>
@@ -1194,7 +1194,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
               size="xs"
               onClick={() => setIsStarScrambleOpen(true)}
               leftIcon={<Star className="w-3.5 h-3.5" />}
-              title="★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
+              title="★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
             >
               <span className="font-myanmar">★ Star Puzzle (ဝါကျစီ)</span>
             </Button>

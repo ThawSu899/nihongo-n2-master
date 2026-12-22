@@ -667,11 +667,13 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
             size="md"
             onClick={handleToggleLoop}
             leftIcon={<Repeat className={`w-4 h-4 ${isShadowingLoop ? 'animate-spin' : ''}`} />}
-            className="font-myanmar"
+            className="font-myanmar leading-[1.68]"
           >
-            {isShadowingLoop
-              ? 'Shadowing Loop ရပ်တန့်မည် (Pause)'
-              : 'Continuous Shadowing Loop စတင်မည် (Start)'}
+            <span className="py-0.5">
+              {isShadowingLoop
+                ? 'Shadowing Loop ရပ်တန့်မည် (Pause)'
+                : 'Continuous Shadowing Loop စတင်မည် (Start)'}
+            </span>
           </Button>
 
           {/* Speed & Visual Toggles */}
@@ -736,13 +738,13 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
             {/* Playback Rate Pills (0.75x, 0.9x, 1.0x, 1.25x) */}
             {setPlaybackRate && (
               <div className="flex items-center space-x-1 bg-card px-2 py-1 rounded-xl border border-border shadow-xs">
-                <span className="text-[11px] text-muted-foreground font-myanmar mr-1">အမြန်နှုန်း:</span>
+                <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 mr-1 whitespace-nowrap">အမြန်နှုန်း:</span>
                 {[0.75, 0.9, 1.0, 1.25].map((rate) => (
                   <button
                     key={rate}
                     type="button"
                     onClick={() => setPlaybackRate(rate)}
-                    className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
+                    className={`px-2 py-1 rounded-lg text-xs font-mono leading-[1.68] transition cursor-pointer ${
                       playbackRate === rate
                         ? 'bg-primary text-primary-foreground font-bold shadow-xs'
                         : 'text-muted-foreground hover:text-foreground'
@@ -758,7 +760,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
 
         {/* Configurable Speaker Turn Delay Pills (1.0s, 1.5s, 2.0s, 2.5s, 3.0s) */}
         <div className="pt-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center space-x-1.5 text-muted-foreground font-myanmar">
+          <div className="flex items-center space-x-1.5 text-muted-foreground font-myanmar leading-[1.68] py-0.5">
             <Clock className="w-3.5 h-3.5 text-[var(--tone-amber-fg)] shrink-0" />
             <span>လိုက်ဆိုရန် ကြားကာလ (Turn Delay):</span>
           </div>
@@ -782,7 +784,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
 
         {/* Live Loop Status Feedback */}
         {(isShadowingLoop || isPlaying) && (
-          <div className="pt-1 text-[11px] text-[var(--tone-amber-fg)] font-myanmar flex items-center space-x-2">
+          <div className="pt-1 text-[11px] text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5 flex items-center space-x-2">
             <SoundEqualizer isPlaying={isPlaying} />
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>
@@ -801,7 +803,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
         <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-4 flex items-start space-x-3 text-xs text-[var(--tone-amber-fg)] shadow-xs">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="font-myanmar font-semibold leading-relaxed py-0.5">
+            <p className="font-myanmar font-semibold leading-[1.68] py-0.5">
               {JAPANESE_TTS_MISSING_WARNING_MY}
             </p>
             <p className="text-[11px] opacity-85 font-mono">
@@ -857,7 +859,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                   >
                     {turn.speaker}
                   </StatusBadge>
-                  <span className="text-[10px] text-muted-foreground font-myanmar">
+                  <span className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                     {isSensei ? 'အသံနိမ့်' : isKen ? 'အသံမြင့်' : 'မူရင်းအသံ'}
                   </span>
                 </div>
@@ -876,7 +878,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     }`}
                   >
                     <Volume2 className="w-3.5 h-3.5" />
-                    <span className="font-myanmar">
+                    <span className="font-myanmar leading-[1.68] py-0.5">
                       {isHighlighted ? 'ဖွင့်နေသည်...' : 'မူရင်းအသံ'}
                     </span>
                   </motion.button>
@@ -902,12 +904,12 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     {isThisTurnRecording ? (
                       <>
                         <Square className="w-3.5 h-3.5 fill-current" />
-                        <span className="font-myanmar">ရပ်မည်</span>
+                        <span className="font-myanmar leading-[1.68] py-0.5">ရပ်မည်</span>
                       </>
                     ) : (
                       <>
                         <Mic className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                        <span className="font-myanmar">အသံဖမ်းမည်</span>
+                        <span className="font-myanmar leading-[1.68] py-0.5">အသံဖမ်းမည်</span>
                       </>
                     )}
                   </motion.button>
@@ -926,7 +928,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                       title="မိမိအသံ ပြန်ဖွင့်မည်"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span className="font-myanmar">
+                      <span className="font-myanmar leading-[1.68] py-0.5">
                         {isPlayingUser ? 'ဖွင့်နေသည်...' : 'မိမိအသံ'}
                       </span>
                     </motion.button>

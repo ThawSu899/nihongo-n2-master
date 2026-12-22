@@ -1379,7 +1379,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             <div className="flex items-center flex-wrap gap-1.5">
               <h1 className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1 truncate">
                 <span>AI Japanese Tutor</span>
-                <span className="text-[11px] font-normal text-muted-foreground font-myanmar">
+                <span className="text-[11px] font-normal text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                   (AI 先生)
                 </span>
               </h1>
@@ -1460,7 +1460,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           <select
             value={selectedLessonId}
             onChange={(e) => setSelectedLessonId(e.target.value)}
-            className="text-[11px] bg-card border border-border rounded-xl px-2 py-1 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[130px] sm:max-w-[165px] truncate shrink-0"
+            className="text-[11px] bg-card border border-border rounded-xl px-2 py-1.5 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[130px] sm:max-w-[165px] truncate shrink-0 font-myanmar leading-[1.68]"
           >
             {lessonsForSelectedLevel.map((l) => (
               <option key={l.id} value={l.id}>
@@ -1479,7 +1479,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             title="ရှင်းလင်းချက်ဘာသာစကား ပြောင်းလဲမည် (Language Toggle)"
             className="shrink-0"
           >
-            {language === 'my' ? 'မြန်မာ' : 'English'}
+            {language === 'my' ? (
+              <span className="font-myanmar leading-[1.68] py-0.5">မြန်မာ</span>
+            ) : (
+              'English'
+            )}
           </Button>
 
           {/* Notes Hub Shortcut */}
@@ -1738,7 +1742,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                     label: (
                       <span className="inline-flex items-center gap-1 whitespace-nowrap">
                         <span>{m.nameEn}</span>
-                        <span className="hidden xl:inline text-[10px] opacity-85 font-myanmar">
+                        <span className="hidden xl:inline text-[10px] opacity-85 font-myanmar leading-[1.68] py-0.5">
                           ({m.nameMy})
                         </span>
                       </span>
@@ -1788,7 +1792,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           {isOffline && (
             <div className="p-2.5 bg-[var(--tone-amber-bg)] border-b border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-xs flex items-center space-x-2 shrink-0">
               <WifiOff className="w-4 h-4 shrink-0" />
-              <span className="font-myanmar leading-relaxed py-0.5">
+              <span className="font-myanmar leading-[1.68] py-0.5">
                 အင်တာနက်လိုင်း မရှိပါ (Offline)။ AI Tutor အသုံးပြုရန် အင်တာနက်ချိတ်ဆက်မှု လိုအပ်ပါသည်။
               </span>
             </div>

@@ -64,7 +64,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
     <span
       {...rest}
       title={title}
-      className={`inline-flex items-center rounded-full border font-medium leading-normal whitespace-nowrap ${
+      className={`inline-flex items-center rounded-full border font-medium leading-[1.68] whitespace-nowrap ${
         TONE_CLASSES[tone]
       } ${SIZE_CLASSES[size]} ${uppercase ? 'uppercase tracking-wider' : ''} ${className}`.trim()}
     >

@@ -748,7 +748,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                 {cramDrills.length + remediations.length} total sessions
               </span>
             </div>
-            <h3 className="text-lg font-bold text-foreground font-myanmar leading-relaxed">
+            <h3 className="text-lg font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
               Remediation History &amp; Weakness Drills (အားနည်းချက် ပြန်လည်လေ့ကျင့်မှု မှတ်တမ်းများ)
             </h3>
             <p className="text-xs text-muted-foreground">
@@ -797,7 +797,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                   <p className="text-xs text-foreground font-medium">
                     No past remediation or cram drill records found yet.
                   </p>
-                  <p className="text-[11px] text-muted-foreground font-myanmar leading-relaxed py-0.5">
+                  <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                     ယခင် ပြန်လည်လေ့ကျင့်ထားသော မှတ်တမ်း မရှိသေးပါ။ အထူးလေ့ကျင့်ခန်း ပြီးမြောက်ပါက ဤနေရာတွင် မှတ်တမ်းတင်ပါမည်။
                   </p>
                 </div>
@@ -917,7 +917,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
                           <div className="text-xs font-mono font-bold text-foreground tabular-nums">
                             {`${correctCount} / ${exercisesCount || 1}`}
                           </div>
-                          <StatusBadge tone={isCompleted ? 'emerald' : 'amber'} size="xs" className="font-mono font-semibold">
+                          <StatusBadge tone={isCompleted ? 'emerald' : 'amber'} size="xs" className="font-myanmar font-semibold py-0.5">
                             {isCompleted ? 'ပြီးစီး (Completed)' : 'လုပ်ဆောင်ဆဲ (Pending)'}
                           </StatusBadge>
                         </div>

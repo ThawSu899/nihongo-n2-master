@@ -45,7 +45,7 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
             className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition py-1.5 px-2.5 -ml-1 rounded-xl hover:bg-muted cursor-pointer pointer-events-auto relative z-20 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-            <span className="font-medium font-myanmar">ထွက်မည် (Exit)</span>
+            <span className="font-medium font-myanmar leading-[1.68] py-0.5">ထွက်မည် (Exit)</span>
           </button>
 
           {/* Desktop Inline Lesson Identity & Active Stage Summary */}
@@ -53,12 +53,12 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
             <StatusBadge tone="indigo" size="xs" className="font-mono font-bold uppercase shrink-0">
               {pack.level} • {pack.id}
             </StatusBadge>
-            <span className="font-semibold text-[var(--tone-indigo-fg)] font-mono text-xs whitespace-nowrap shrink-0">
+            <span className="font-semibold text-[var(--tone-indigo-fg)] font-myanmar leading-[1.68] py-0.5 text-xs whitespace-nowrap shrink-0">
               အဆင့် {currentStage}/၁၅
             </span>
-            <span className="text-foreground font-semibold text-sm truncate">{pack.title}</span>
+            <span className="text-foreground font-semibold text-sm truncate font-myanmar leading-[1.68] py-0.5">{pack.title}</span>
             <span className="hidden lg:inline text-muted-foreground">•</span>
-            <span className="hidden lg:inline text-muted-foreground text-xs truncate font-myanmar">
+            <span className="hidden lg:inline text-muted-foreground text-xs truncate font-myanmar leading-[1.68] py-0.5">
               {STAGE_NAMES[currentStage - 1]}
             </span>
           </div>
@@ -88,7 +88,7 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
               title="📝 ကိုယ်ပိုင်မှတ်စု (Personal Grammar & Vocab Notes)"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">📝 မှတ်စု</span>
+              <span className="hidden sm:inline leading-[1.68] py-0.5">📝 မှတ်စု</span>
             </button>
 
             <button
@@ -130,9 +130,9 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
             <StatusBadge tone="indigo" size="xs" className="font-mono font-bold uppercase shrink-0">
               {pack.level} • {pack.id}
             </StatusBadge>
-            <span className="text-foreground font-semibold text-xs truncate">{pack.title}</span>
+            <span className="text-foreground font-semibold text-xs truncate font-myanmar leading-[1.68] py-0.5">{pack.title}</span>
           </div>
-          <span className="font-semibold text-[var(--tone-indigo-fg)] font-mono text-xs whitespace-nowrap shrink-0">
+          <span className="font-semibold text-[var(--tone-indigo-fg)] font-myanmar leading-[1.68] py-0.5 text-xs whitespace-nowrap shrink-0">
             အဆင့် {currentStage}/၁၅
           </span>
         </div>

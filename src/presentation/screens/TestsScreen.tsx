@@ -744,7 +744,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             { id: 'choukai' as const, label: 'Choukai Lab (聴解)', icon: <Headphones className="w-3.5 h-3.5" /> },
             { id: 'pitch' as const, label: 'Pitch Trainer (アクセント)', icon: <Volume2 className="w-3.5 h-3.5" /> },
             { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
-            { id: 'scramble' as const, label: '★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
+            { id: 'scramble' as const, label: '★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
             { id: 'analytics' as const, label: 'Radar Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
             { id: 'quarantine' as const, label: `Leech Quarantine (${quarantineLeeches.length})`, icon: <Bug className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
           ].map((tab) => {
@@ -1602,7 +1602,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
               <div>
                 <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                   <h3 className="text-sm sm:text-base font-bold text-foreground font-japanese">
-                    ★ 문장 조립 / JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)
+                    ★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)
                   </h3>
                   <StatusBadge tone="amber" size="xs" className="font-mono font-bold">
                     配点対象 · 接続連鎖分析
@@ -2122,7 +2122,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                   </StatusBadge>
                   <Star className="w-4 h-4 text-[var(--tone-amber-fg)]" />
                 </div>
-                <h3 className="text-sm font-bold text-foreground">★ 문장 조립 / JLPT Star Grammar Puzzle</h3>
+                <h3 className="text-sm font-bold text-foreground">★ JLPT Star Grammar Puzzle</h3>
                 <p className="text-xs text-muted-foreground font-myanmar leading-relaxed">
                   ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း • JLPT sentence reordering with grammatical connection chains.
                 </p>

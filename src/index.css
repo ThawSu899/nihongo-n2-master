@@ -682,6 +682,14 @@ html.dark rt { color: rgba(228, 228, 231, 0.7); }
   cursor: not-allowed;
 }
 
+/* Keep Myanmar diacritics/descenders unclipped even when paired with Tailwind leading-* utilities */
+.font-myanmar,
+.font-burmese {
+  font-family: "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif;
+  line-height: 1.68;
+  letter-spacing: normal;
+}
+
 /* ==========================================================================
    Page & Sidebar Scrollbars (Light and Dark Mode)
    ========================================================================== */

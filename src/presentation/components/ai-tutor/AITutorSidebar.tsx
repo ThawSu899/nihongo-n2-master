@@ -51,9 +51,9 @@ export const AITutorSidebar: React.FC<AITutorSidebarProps> = React.memo(
             fullWidth
             onClick={onCreateNewSession}
             leftIcon={<Plus className="w-4 h-4" />}
-            className="font-myanmar"
+            className="font-myanmar leading-[1.68]"
           >
-            စကားပြောဆိုမှုအသစ် (+ New)
+            <span className="py-0.5">စကားပြောဆိုမှုအသစ် (+ New)</span>
           </Button>
           <Button
             type="button"
@@ -77,7 +77,7 @@ export const AITutorSidebar: React.FC<AITutorSidebarProps> = React.memo(
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="စကားပြောဆိုမှု ရှာဖွေမည်..."
-              className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500"
+              className="w-full pl-8 pr-2.5 py-2 text-xs bg-card border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-indigo-500 font-myanmar leading-[1.68]"
             />
           </div>
         </div>
@@ -85,7 +85,7 @@ export const AITutorSidebar: React.FC<AITutorSidebarProps> = React.memo(
         {/* Scrollable Session List */}
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
           {sessions.length === 0 ? (
-            <div className="p-4 text-center text-xs text-muted-foreground font-myanmar leading-relaxed py-0.5">
+            <div className="p-4 text-center text-xs text-muted-foreground font-myanmar leading-[1.68] py-1">
               စကားပြောဆိုမှု မတွေ့ရှိပါ
             </div>
           ) : (

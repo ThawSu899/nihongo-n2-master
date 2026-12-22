@@ -45,7 +45,7 @@ export function SegmentedControl<T extends string = string>({
       : 'flex-wrap';
 
   const sizeClasses =
-    size === 'sm' ? 'px-2.5 py-1 text-[11px] gap-1.5' : 'px-3 py-1.5 text-xs gap-1.5';
+    size === 'sm' ? 'px-2.5 py-1.5 text-[11px] gap-1.5' : 'px-3 py-1.5 text-xs gap-1.5';
 
   return (
     <div
@@ -73,7 +73,7 @@ export function SegmentedControl<T extends string = string>({
             disabled={opt.disabled}
             title={opt.title}
             onClick={() => onChange(opt.value)}
-            className={`relative inline-flex items-center justify-center rounded-lg transition-colors duration-150 shrink-0 leading-normal cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${sizeClasses} ${
+            className={`relative inline-flex items-center justify-center rounded-lg transition-colors duration-150 shrink-0 leading-[1.68] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${sizeClasses} ${
               fullWidth ? 'flex-1' : ''
             } ${isActive ? activeTextClass : inactiveTextClass}`.trim()}
           >
@@ -99,7 +99,7 @@ export function SegmentedControl<T extends string = string>({
                   }`}
                 />
               ))}
-            <span className="relative z-10 inline-flex items-center gap-1.5">
+            <span className="relative z-10 inline-flex items-center gap-1.5 py-0.5">
               {opt.icon && <span className="shrink-0 inline-flex items-center">{opt.icon}</span>}
               <span>{opt.label}</span>
               {opt.badge !== undefined && <span className="shrink-0">{opt.badge}</span>}
