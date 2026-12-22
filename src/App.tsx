@@ -28,6 +28,7 @@ import { get14DayRollingAccuracy, Rolling14DayMetrics } from './domain/analytics
 import { SystemClock } from './domain/common/clock';
 import { BackupManager } from './data/backup/backup-manager';
 import { useTimer } from './presentation/hooks/useTimer';
+import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
 import { initTheme, getStoredTheme, applyTheme, getAnimationsEnabled } from './services/theme';
 import {
@@ -460,9 +461,7 @@ function AppShell() {
 
     setLoading(false);
     hasBootedRef.current = true;
-    import('./services/anki-sync')
-      .then(({ ankiSyncService }) => ankiSyncService.refreshCounts())
-      .catch(() => {});
+    ankiSyncService.refreshCounts().catch(() => {});
 
     // Check IndexedDB for interrupted exam or lesson session across page refresh
     Promise.all([loadExamCheckpoint(), loadLessonCheckpoint()])
@@ -530,20 +529,12 @@ function AppShell() {
 
   useEffect(() => {
     refreshAppData();
-    let mounted = true;
-    import('./services/anki-sync')
-      .then(({ ankiSyncService }) => {
-        if (mounted && ankiSyncService.config.autoSyncEnabled) {
-          ankiSyncService.startAutoSync();
-        }
-      })
-      .catch(() => {});
+    if (ankiSyncService.config.autoSyncEnabled) {
+      ankiSyncService.startAutoSync();
+    }
     googleDriveAutoBackup.init();
     return () => {
-      mounted = false;
-      import('./services/anki-sync')
-        .then(({ ankiSyncService }) => ankiSyncService.stopAutoSync())
-        .catch(() => {});
+      ankiSyncService.stopAutoSync();
       googleDriveAutoBackup.destroy();
     };
   }, [refreshAppData]);
