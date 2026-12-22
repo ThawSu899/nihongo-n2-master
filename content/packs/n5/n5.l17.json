@@ -926,8 +926,8 @@
         "キ"
       ],
       "kunyomi": [
-        "お.きる",
-        "お.こす"
+        "お・きる",
+        "お・こす"
       ],
       "exampleVocab": [
         {
@@ -936,7 +936,7 @@
           "meaning": "To wake up",
           "preview": false,
           "meaningMyanmar": "ထားသည်",
-          "meaningMy": "To wake up"
+          "meaningMy": "အိပ်ရာထသည်"
         },
         {
           "word": "早起き (はやおき)",
@@ -944,7 +944,7 @@
           "meaning": "Early rising",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Early rising",
-          "meaningMy": "Early rising"
+          "meaningMy": "စောစောထခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -976,8 +976,8 @@
         "シン"
       ],
       "kunyomi": [
-        "ね.る",
-        "ね.かす"
+        "ね・る",
+        "ね・かす"
       ],
       "exampleVocab": [
         {
@@ -986,7 +986,7 @@
           "meaning": "To sleep",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: To sleep",
-          "meaningMy": "To sleep"
+          "meaningMy": "အိပ်သည်"
         },
         {
           "word": "寝室 (しんしつ)",
@@ -994,7 +994,7 @@
           "meaning": "Bedroom",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Bedroom",
-          "meaningMy": "Bedroom"
+          "meaningMy": "အိပ်ခန်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1026,8 +1026,8 @@
         "シ"
       ],
       "kunyomi": [
-        "はじ.める",
-        "はじ.まる"
+        "はじ・める",
+        "はじ・まる"
       ],
       "exampleVocab": [
         {
@@ -1044,7 +1044,7 @@
           "meaning": "Beginning of year",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Beginning of year",
-          "meaningMy": "Beginning of year"
+          "meaningMy": "နှစ်ဦးပိုင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1076,8 +1076,8 @@
         "シュウ"
       ],
       "kunyomi": [
-        "お.わる",
-        "お.える"
+        "お・わる",
+        "お・える"
       ],
       "exampleVocab": [
         {
@@ -1094,7 +1094,7 @@
           "meaning": "Final / Last",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Final / Last",
-          "meaningMy": "Final / Last"
+          "meaningMy": "နောက်ဆုံး"
         }
       ],
       "exampleSentenceIds": [

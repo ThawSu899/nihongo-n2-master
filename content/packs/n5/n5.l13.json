@@ -930,7 +930,7 @@
         "キン"
       ],
       "kunyomi": [
-        "ちか.い"
+        "ちか・い"
       ],
       "exampleVocab": [
         {
@@ -939,7 +939,7 @@
           "meaning": "Near / Close",
           "preview": false,
           "meaningMyanmar": "နီးသော",
-          "meaningMy": "Near / Close"
+          "meaningMy": "နီးသည်"
         },
         {
           "word": "近所 (きんじょ)",
@@ -947,7 +947,7 @@
           "meaning": "Neighborhood",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Neighborhood",
-          "meaningMy": "Neighborhood"
+          "meaningMy": "ပတ်ဝန်းကျင် / အိမ်နီးနားချင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -980,7 +980,7 @@
         "オン"
       ],
       "kunyomi": [
-        "とお.い"
+        "とお・い"
       ],
       "exampleVocab": [
         {
@@ -989,7 +989,7 @@
           "meaning": "Far / Distant",
           "preview": false,
           "meaningMyanmar": "ဝေးသော",
-          "meaningMy": "Far / Distant"
+          "meaningMy": "ဝေးသည်"
         },
         {
           "word": "遠足 (えんそく)",
@@ -997,7 +997,7 @@
           "meaning": "Excursion",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Excursion",
-          "meaningMy": "Excursion"
+          "meaningMy": "လေ့လာရေးခရီး"
         }
       ],
       "exampleSentenceIds": [
@@ -1029,8 +1029,8 @@
         "ソク"
       ],
       "kunyomi": [
-        "はや.い",
-        "すみ.やか"
+        "はや・い",
+        "すみ・やか"
       ],
       "exampleVocab": [
         {
@@ -1039,7 +1039,7 @@
           "meaning": "Fast / Rapid",
           "preview": false,
           "meaningMyanmar": "စောသော",
-          "meaningMy": "Fast / Rapid"
+          "meaningMy": "မြန်သည်"
         },
         {
           "word": "速度 (そくど)",
@@ -1047,7 +1047,7 @@
           "meaning": "Speed",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Speed",
-          "meaningMy": "Speed"
+          "meaningMy": "အမြန်နှုန်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1086,7 +1086,7 @@
           "meaning": "Number one / Most",
           "preview": false,
           "meaningMyanmar": "အ...ဆုံး / နံပါတ်တစ်",
-          "meaningMy": "Number one / Most"
+          "meaningMy": "နံပါတ်တစ် / အဆုံးစွန်ဆုံး"
         },
         {
           "word": "交番 (こうばん)",
@@ -1094,7 +1094,7 @@
           "meaning": "Police box",
           "preview": true,
           "meaningMyanmar": "ရဲကင်းစခန်း",
-          "meaningMy": "Police box"
+          "meaningMy": "ရဲကင်း"
         }
       ],
       "exampleSentenceIds": [

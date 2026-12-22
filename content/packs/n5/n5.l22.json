@@ -949,7 +949,7 @@
           "meaning": "Friend (formal)",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Friend (formal)",
-          "meaningMy": "Friend (formal)"
+          "meaningMy": "မိတ်ဆွေ (ယဉ်ကျေး)"
         }
       ],
       "exampleSentenceIds": [
@@ -982,7 +982,7 @@
         "ワ"
       ],
       "kunyomi": [
-        "はな.す",
+        "はな・す",
         "はなし"
       ],
       "exampleVocab": [
@@ -1000,7 +1000,7 @@
           "meaning": "Telephone",
           "preview": true,
           "meaningMyanmar": "တယ်လီဖုန်း",
-          "meaningMy": "Telephone"
+          "meaningMy": "တယ်လီဖုန်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1034,7 +1034,7 @@
         "モン"
       ],
       "kunyomi": [
-        "き.く"
+        "き・く"
       ],
       "exampleVocab": [
         {
@@ -1084,7 +1084,7 @@
         "ドク"
       ],
       "kunyomi": [
-        "よ.む"
+        "よ・む"
       ],
       "exampleVocab": [
         {
@@ -1101,7 +1101,7 @@
           "meaning": "Reading books",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Reading books",
-          "meaningMy": "Reading books"
+          "meaningMy": "စာဖတ်ခြင်း"
         }
       ],
       "exampleSentenceIds": [

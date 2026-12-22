@@ -942,7 +942,7 @@
           "meaning": "war",
           "preview": false,
           "meaningMyanmar": "war",
-          "meaningMy": "war"
+          "meaningMy": "စစ်ပွဲ"
         },
         {
           "word": "論争",
@@ -950,7 +950,7 @@
           "meaning": "dispute, controversy",
           "preview": false,
           "meaningMyanmar": "dispute, controversy",
-          "meaningMy": "dispute, controversy"
+          "meaningMy": "အငြင်းပွားမှု"
         },
         {
           "word": "争う",
@@ -958,7 +958,7 @@
           "meaning": "to dispute, to compete",
           "preview": false,
           "meaningMyanmar": "to dispute, to compete",
-          "meaningMy": "to dispute, to compete"
+          "meaningMy": "အငြင်းပွားသည် / ယှဉ်ပြိုင်သည်"
         }
       ],
       "exampleSentenceIds": [
@@ -1003,7 +1003,7 @@
           "meaning": "thesis, essay",
           "preview": false,
           "meaningMyanmar": "thesis, essay",
-          "meaningMy": "thesis, essay"
+          "meaningMy": "စာတမ်း"
         },
         {
           "word": "理論",
@@ -1011,7 +1011,7 @@
           "meaning": "theory",
           "preview": false,
           "meaningMyanmar": "theory",
-          "meaningMy": "theory"
+          "meaningMy": "သီအိုရီ / အယူအဆ"
         }
       ],
       "exampleSentenceIds": [
@@ -1058,7 +1058,7 @@
           "meaning": "wristwatch",
           "preview": false,
           "meaningMyanmar": "wristwatch",
-          "meaningMy": "wristwatch"
+          "meaningMy": "လက်ပတ်နာရီ"
         },
         {
           "word": "腕力",
@@ -1066,7 +1066,7 @@
           "meaning": "physical strength",
           "preview": false,
           "meaningMyanmar": "physical strength",
-          "meaningMy": "physical strength"
+          "meaningMy": "လက်ရုံးအား / ခွန်အား"
         }
       ],
       "exampleSentenceIds": [
@@ -1115,7 +1115,7 @@
           "meaning": "horse racing",
           "preview": false,
           "meaningMyanmar": "horse racing",
-          "meaningMy": "horse racing"
+          "meaningMy": "မြင်းပြိုင်ပွဲ"
         },
         {
           "word": "競う",
@@ -1123,7 +1123,7 @@
           "meaning": "to compete",
           "preview": false,
           "meaningMyanmar": "to compete",
-          "meaningMy": "to compete"
+          "meaningMy": "ယှဉ်ပြိုင်သည်"
         }
       ],
       "exampleSentenceIds": [

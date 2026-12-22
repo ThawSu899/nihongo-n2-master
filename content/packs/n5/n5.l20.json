@@ -933,7 +933,7 @@
         "ト"
       ],
       "kunyomi": [
-        "のぼ.る"
+        "のぼ・る"
       ],
       "exampleVocab": [
         {
@@ -982,7 +982,7 @@
         "ハク"
       ],
       "kunyomi": [
-        "と.まる"
+        "と・まる"
       ],
       "exampleVocab": [
         {
@@ -991,7 +991,7 @@
           "meaning": "To stay overnight",
           "preview": false,
           "meaningMyanmar": "တည်းခိုသည် (ဟိုတယ်)",
-          "meaningMy": "To stay overnight"
+          "meaningMy": "ညအိပ်တည်းခိုသည်"
         },
         {
           "word": "一泊 (いっぱく)",
@@ -999,7 +999,7 @@
           "meaning": "One night stay",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: One night stay",
-          "meaningMy": "One night stay"
+          "meaningMy": "တစ်ညအိပ် တည်းခိုခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1031,7 +1031,7 @@
         "セン"
       ],
       "kunyomi": [
-        "あら.う"
+        "あら・う"
       ],
       "exampleVocab": [
         {
@@ -1095,7 +1095,7 @@
           "meaning": "Washing machine",
           "preview": true,
           "meaningMyanmar": "အဝတ်လျှော်စက်",
-          "meaningMy": "Washing machine"
+          "meaningMy": "အဝတ်လျှော်စက်"
         }
       ],
       "exampleSentenceIds": [

@@ -944,7 +944,7 @@
           "meaning": "Body weight",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Body weight",
-          "meaningMy": "Body weight"
+          "meaningMy": "ကိုယ်အလေးချိန်"
         }
       ],
       "exampleSentenceIds": [
@@ -996,7 +996,7 @@
           "meaning": "Headache",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Headache",
-          "meaningMy": "Headache"
+          "meaningMy": "ခေါင်းကိုက်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1046,7 +1046,7 @@
           "meaning": "Pharmacy",
           "preview": true,
           "meaningMyanmar": "ဆေးဆိုင်",
-          "meaningMy": "Pharmacy"
+          "meaningMy": "ဆေးဆိုင်"
         }
       ],
       "exampleSentenceIds": [
@@ -1079,8 +1079,8 @@
         "キュウ"
       ],
       "kunyomi": [
-        "やす.む",
-        "やす.まる"
+        "やす・む",
+        "やす・まる"
       ],
       "exampleVocab": [
         {
@@ -1097,7 +1097,7 @@
           "meaning": "Holiday",
           "preview": true,
           "meaningMyanmar": "အားလပ်ရက်",
-          "meaningMy": "Holiday"
+          "meaningMy": "အားလပ်ရက်"
         }
       ],
       "exampleSentenceIds": [

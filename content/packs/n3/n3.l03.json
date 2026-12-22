@@ -959,7 +959,7 @@
           "meaning": "valid/effective",
           "preview": false,
           "meaningMyanmar": "valid/effective",
-          "meaningMy": "valid/effective"
+          "meaningMy": "အကျုံးဝင်သော / ထိရောက်သော"
         }
       ],
       "exampleSentenceIds": [
@@ -1075,7 +1075,7 @@
           "meaning": "function/feature",
           "preview": false,
           "meaningMyanmar": "function/feature",
-          "meaningMy": "function/feature"
+          "meaningMy": "လုပ်ဆောင်ချက် / စွမ်းဆောင်ရည်"
         }
       ],
       "exampleSentenceIds": [
@@ -1128,7 +1128,7 @@
           "meaning": "probability",
           "preview": false,
           "meaningMyanmar": "probability",
-          "meaningMy": "probability"
+          "meaningMy": "ဖြစ်နိုင်ခြေ"
         },
         {
           "word": "比率",
@@ -1136,7 +1136,7 @@
           "meaning": "ratio/percentage",
           "preview": false,
           "meaningMyanmar": "ratio/percentage",
-          "meaningMy": "ratio/percentage"
+          "meaningMy": "အချိုး / ရာခိုင်နှုန်း"
         }
       ],
       "exampleSentenceIds": [

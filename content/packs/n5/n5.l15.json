@@ -934,8 +934,8 @@
         "リツ"
       ],
       "kunyomi": [
-        "た.つ",
-        "た.てる"
+        "た・つ",
+        "た・てる"
       ],
       "exampleVocab": [
         {
@@ -944,7 +944,7 @@
           "meaning": "To stand",
           "preview": false,
           "meaningMyanmar": "မတ်တပ်ရပ်သည်",
-          "meaningMy": "To stand"
+          "meaningMy": "မတ်တပ်ရပ်သည်"
         },
         {
           "word": "国立 (こくりつ)",
@@ -952,7 +952,7 @@
           "meaning": "National",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: National",
-          "meaningMy": "National"
+          "meaningMy": "အမျိုးသား / နိုင်ငံပိုင်"
         }
       ],
       "exampleSentenceIds": [
@@ -984,7 +984,7 @@
         "ザ"
       ],
       "kunyomi": [
-        "すわ.る"
+        "すわ・る"
       ],
       "exampleVocab": [
         {
@@ -993,7 +993,7 @@
           "meaning": "To sit",
           "preview": false,
           "meaningMyanmar": "ထိုင်သည်",
-          "meaningMy": "To sit"
+          "meaningMy": "ထိုင်သည်"
         },
         {
           "word": "座席 (ざせき)",
@@ -1001,7 +1001,7 @@
           "meaning": "Seat",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Seat",
-          "meaningMy": "Seat"
+          "meaningMy": "ထိုင်ခုံ"
         }
       ],
       "exampleSentenceIds": [
@@ -1033,7 +1033,7 @@
         "シ"
       ],
       "kunyomi": [
-        "つか.う"
+        "つか・う"
       ],
       "exampleVocab": [
         {
@@ -1050,7 +1050,7 @@
           "meaning": "How to use",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: How to use",
-          "meaningMy": "How to use"
+          "meaningMy": "အသုံးပြုပုံ"
         }
       ],
       "exampleSentenceIds": [
@@ -1082,7 +1082,7 @@
         "キュウ"
       ],
       "kunyomi": [
-        "いそ.ぐ"
+        "いそ・ぐ"
       ],
       "exampleVocab": [
         {
@@ -1099,7 +1099,7 @@
           "meaning": "Express train",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Express train",
-          "meaningMy": "Express train"
+          "meaningMy": "အမြန်ရထား"
         }
       ],
       "exampleSentenceIds": [

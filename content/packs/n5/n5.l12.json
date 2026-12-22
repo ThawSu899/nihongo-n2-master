@@ -985,7 +985,7 @@
           "meaning": "This week",
           "preview": false,
           "meaningMyanmar": "ဒီတစ်ပတ်",
-          "meaningMy": "This week"
+          "meaningMy": "ယခုအပတ်"
         },
         {
           "word": "今年 (ことし)",
@@ -993,7 +993,7 @@
           "meaning": "This year",
           "preview": true,
           "meaningMyanmar": "ဒီနှစ်",
-          "meaningMy": "This year"
+          "meaningMy": "ယခုနှစ်"
         }
       ],
       "exampleSentenceIds": [
@@ -1042,7 +1042,7 @@
           "meaning": "One year",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: One year",
-          "meaningMy": "One year"
+          "meaningMy": "တစ်နှစ်"
         }
       ],
       "exampleSentenceIds": [

@@ -949,7 +949,7 @@
           "meaning": "consumption",
           "preview": false,
           "meaningMyanmar": "consumption",
-          "meaningMy": "consumption"
+          "meaningMy": "သုံးစွဲမှု"
         },
         {
           "word": "学費",
@@ -957,7 +957,7 @@
           "meaning": "tuition fee",
           "preview": false,
           "meaningMyanmar": "tuition fee",
-          "meaningMy": "tuition fee"
+          "meaningMy": "ကျောင်းလခ"
         },
         {
           "word": "旅費",
@@ -965,7 +965,7 @@
           "meaning": "travel expenses",
           "preview": false,
           "meaningMyanmar": "travel expenses",
-          "meaningMy": "travel expenses"
+          "meaningMy": "ခရီးစရိတ်"
         }
       ],
       "exampleSentenceIds": [
@@ -1013,7 +1013,7 @@
           "meaning": "recession; depression",
           "preview": false,
           "meaningMyanmar": "recession; depression",
-          "meaningMy": "recession; depression"
+          "meaningMy": "စီးပွားရေးကျဆင်းမှု"
         },
         {
           "word": "実況",
@@ -1021,7 +1021,7 @@
           "meaning": "live broadcast; real condition",
           "preview": false,
           "meaningMyanmar": "live broadcast; real condition",
-          "meaningMy": "live broadcast; real condition"
+          "meaningMy": "တိုက်ရိုက်ထုတ်လွှင့်မှု / လက်တွေ့အခြေအနေ"
         },
         {
           "word": "近況",
@@ -1029,7 +1029,7 @@
           "meaning": "recent status; recent news",
           "preview": false,
           "meaningMyanmar": "recent status; recent news",
-          "meaningMy": "recent status; recent news"
+          "meaningMy": "လတ်တလော အခြေအနေ"
         }
       ],
       "exampleSentenceIds": [
@@ -1071,7 +1071,7 @@
           "meaning": "plan; schedule",
           "preview": false,
           "meaningMyanmar": "plan; schedule",
-          "meaningMy": "plan; schedule"
+          "meaningMy": "အစီအစဉ်"
         },
         {
           "word": "予約",
@@ -1144,7 +1144,7 @@
           "meaning": "measurement",
           "preview": false,
           "meaningMyanmar": "measurement",
-          "meaningMy": "measurement"
+          "meaningMy": "တိုင်းတာခြင်း"
         },
         {
           "word": "推測",
@@ -1152,7 +1152,7 @@
           "meaning": "conjecture; guess",
           "preview": false,
           "meaningMyanmar": "conjecture; guess",
-          "meaningMy": "conjecture; guess"
+          "meaningMy": "ခန့်မှန်းချက်"
         },
         {
           "word": "計測",
@@ -1160,7 +1160,7 @@
           "meaning": "measurement; instrumentation",
           "preview": false,
           "meaningMyanmar": "measurement; instrumentation",
-          "meaningMy": "measurement; instrumentation"
+          "meaningMy": "တိုင်းတာစစ်ဆေးခြင်း"
         }
       ],
       "exampleSentenceIds": [

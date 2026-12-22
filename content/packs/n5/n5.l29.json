@@ -940,7 +940,7 @@
           "meaning": "Business / Task",
           "preview": false,
           "meaningMyanmar": "ကိစ္စ / အလုပ်",
-          "meaningMy": "Business / Task"
+          "meaningMy": "ကိစ္စ / အလုပ်ကိစ္စ"
         },
         {
           "word": "事故 (じこ)",
@@ -984,7 +984,7 @@
         "ヨウ"
       ],
       "kunyomi": [
-        "もち.いる"
+        "もち・いる"
       ],
       "exampleVocab": [
         {
@@ -993,7 +993,7 @@
           "meaning": "Business / Task",
           "preview": false,
           "meaningMyanmar": "ကိစ္စ / အလုပ်",
-          "meaningMy": "Business / Task"
+          "meaningMy": "ကိစ္စ / အလုပ်ကိစ္စ"
         },
         {
           "word": "利用 (りよう)",
@@ -1048,7 +1048,7 @@
           "meaning": "Telephone",
           "preview": true,
           "meaningMyanmar": "တယ်လီဖုန်း",
-          "meaningMy": "Telephone"
+          "meaningMy": "တယ်လီဖုန်း"
         }
       ],
       "exampleSentenceIds": [

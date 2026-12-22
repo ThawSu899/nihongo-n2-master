@@ -928,7 +928,7 @@
         "シ"
       ],
       "kunyomi": [
-        "おも.う"
+        "おも・う"
       ],
       "exampleVocab": [
         {
@@ -945,7 +945,7 @@
           "meaning": "To remember / recall",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: To remember / recall",
-          "meaningMy": "To remember / recall"
+          "meaningMy": "ပြန်လည်သတိရသည်"
         }
       ],
       "exampleSentenceIds": [
@@ -978,7 +978,7 @@
         "コウ"
       ],
       "kunyomi": [
-        "かんが.える"
+        "かんが・える"
       ],
       "exampleVocab": [
         {
@@ -987,7 +987,7 @@
           "meaning": "To think / ponder",
           "preview": false,
           "meaningMyanmar": "စဉ်းစားသည်",
-          "meaningMy": "To think / ponder"
+          "meaningMy": "စဉ်းစားသည်"
         },
         {
           "word": "考え (かんがえ)",
@@ -995,7 +995,7 @@
           "meaning": "Thought / Idea",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Thought / Idea",
-          "meaningMy": "Thought / Idea"
+          "meaningMy": "အတွေး / အကြံဉာဏ်"
         }
       ],
       "exampleSentenceIds": [
@@ -1028,8 +1028,8 @@
         "シン"
       ],
       "kunyomi": [
-        "あたら.しい",
-        "あら.た"
+        "あたら・しい",
+        "あら・た"
       ],
       "exampleVocab": [
         {
@@ -1080,7 +1080,7 @@
         "コ"
       ],
       "kunyomi": [
-        "ふる.い"
+        "ふる・い"
       ],
       "exampleVocab": [
         {
@@ -1089,7 +1089,7 @@
           "meaning": "Old (things)",
           "preview": false,
           "meaningMyanmar": "ဟောင်းနွမ်းသော",
-          "meaningMy": "Old (things)"
+          "meaningMy": "ဟောင်းသည် (ပစ္စည်း)"
         },
         {
           "word": "古本 (ふるほん)",
@@ -1097,7 +1097,7 @@
           "meaning": "Used book",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Used book",
-          "meaningMy": "Used book"
+          "meaningMy": "စာအုပ်ဟောင်း"
         }
       ],
       "exampleSentenceIds": [

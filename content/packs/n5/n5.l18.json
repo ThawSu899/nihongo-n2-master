@@ -948,7 +948,7 @@
           "meaning": "Physical strength",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Physical strength",
-          "meaningMy": "Physical strength"
+          "meaningMy": "ခန္ဓာကိုယ်ခွန်အား"
         }
       ],
       "exampleSentenceIds": [
@@ -999,7 +999,7 @@
           "meaning": "Headache",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Headache",
-          "meaningMy": "Headache"
+          "meaningMy": "ခေါင်းကိုက်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1031,8 +1031,8 @@
         "ツウ"
       ],
       "kunyomi": [
-        "いた.い",
-        "いた.む"
+        "いた・い",
+        "いた・む"
       ],
       "exampleVocab": [
         {
@@ -1041,7 +1041,7 @@
           "meaning": "Painful / Sore",
           "preview": false,
           "meaningMyanmar": "နာကျင်သော",
-          "meaningMy": "Painful / Sore"
+          "meaningMy": "နာကျင်သည်"
         },
         {
           "word": "頭痛 (ずつう)",
@@ -1049,7 +1049,7 @@
           "meaning": "Headache",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Headache",
-          "meaningMy": "Headache"
+          "meaningMy": "ခေါင်းကိုက်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1098,7 +1098,7 @@
           "meaning": "Eye drops",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Eye drops",
-          "meaningMy": "Eye drops"
+          "meaningMy": "မျက်စဉ်း"
         }
       ],
       "exampleSentenceIds": [

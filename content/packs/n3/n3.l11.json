@@ -950,7 +950,7 @@
           "meaning": "income, earnings",
           "preview": false,
           "meaningMyanmar": "income, earnings",
-          "meaningMy": "income, earnings"
+          "meaningMy": "ဝင်ငွေ"
         },
         {
           "word": "得意",
@@ -958,7 +958,7 @@
           "meaning": "one’s strong point",
           "preview": false,
           "meaningMyanmar": "one’s strong point",
-          "meaningMy": "one’s strong point"
+          "meaningMy": "ကျွမ်းကျင်ရာ / အားသာချက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1005,7 +1005,7 @@
           "meaning": "evasion, avoidance",
           "preview": false,
           "meaningMyanmar": "evasion, avoidance",
-          "meaningMy": "evasion, avoidance"
+          "meaningMy": "ရှောင်လွှဲခြင်း"
         },
         {
           "word": "避ける",
@@ -1060,7 +1060,7 @@
           "meaning": "to blame, to accuse",
           "preview": false,
           "meaningMyanmar": "to blame, to accuse",
-          "meaningMy": "to blame, to accuse"
+          "meaningMy": "အပြစ်တင်သည်"
         },
         {
           "word": "職責",
@@ -1068,7 +1068,7 @@
           "meaning": "official duties",
           "preview": false,
           "meaningMyanmar": "official duties",
-          "meaningMy": "official duties"
+          "meaningMy": "ရာထူးတာဝန်"
         }
       ],
       "exampleSentenceIds": [
@@ -1108,7 +1108,7 @@
           "meaning": "mission, duty",
           "preview": false,
           "meaningMyanmar": "mission, duty",
-          "meaningMy": "mission, duty"
+          "meaningMy": "တာဝန် / ဝတ္တရား"
         },
         {
           "word": "担任",
@@ -1116,7 +1116,7 @@
           "meaning": "homeroom teacher, in charge",
           "preview": false,
           "meaningMyanmar": "homeroom teacher, in charge",
-          "meaningMy": "homeroom teacher, in charge"
+          "meaningMy": "အတန်းပိုင် / တာဝန်ခံ"
         },
         {
           "word": "任せる",
@@ -1124,7 +1124,7 @@
           "meaning": "to entrust to",
           "preview": false,
           "meaningMyanmar": "to entrust to",
-          "meaningMy": "to entrust to"
+          "meaningMy": "လွှဲအပ်သည်"
         }
       ],
       "exampleSentenceIds": [

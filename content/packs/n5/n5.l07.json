@@ -994,7 +994,7 @@
           "meaning": "Origami",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Origami",
-          "meaningMy": "Origami"
+          "meaningMy": "စက္ကူခေါက်ပညာ"
         }
       ],
       "exampleSentenceIds": [
@@ -1043,7 +1043,7 @@
           "meaning": "Friend (formal)",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Friend (formal)",
-          "meaningMy": "Friend (formal)"
+          "meaningMy": "မိတ်ဆွေ (ယဉ်ကျေး)"
         }
       ],
       "exampleSentenceIds": [
@@ -1085,7 +1085,7 @@
           "meaning": "My father",
           "preview": false,
           "meaningMyanmar": "အဖေ",
-          "meaningMy": "My father"
+          "meaningMy": "အဖေ (မိမိ)"
         },
         {
           "word": "お父さん (おとうさん)",
@@ -1093,7 +1093,7 @@
           "meaning": "Father (polite)",
           "preview": true,
           "meaningMyanmar": "အဖေ (ရိုသေသော)",
-          "meaningMy": "Father (polite)"
+          "meaningMy": "အဖေ (ယဉ်ကျေး)"
         }
       ],
       "exampleSentenceIds": [

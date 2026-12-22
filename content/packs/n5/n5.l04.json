@@ -984,8 +984,8 @@
         "ブン"
       ],
       "kunyomi": [
-        "わ.ける",
-        "わ.かる"
+        "わ・ける",
+        "わ・かる"
       ],
       "exampleVocab": [
         {
@@ -994,7 +994,7 @@
           "meaning": "5 minutes",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: 5 minutes",
-          "meaningMy": "5 minutes"
+          "meaningMy": "၅ မိနစ်"
         },
         {
           "word": "半分 (はんぶん)",
@@ -1002,7 +1002,7 @@
           "meaning": "Half",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Half",
-          "meaningMy": "Half"
+          "meaningMy": "တစ်ဝက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1034,7 +1034,7 @@
         "ハン"
       ],
       "kunyomi": [
-        "なか.ば"
+        "なか・ば"
       ],
       "exampleVocab": [
         {
@@ -1051,7 +1051,7 @@
           "meaning": "Half a year",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Half a year",
-          "meaningMy": "Half a year"
+          "meaningMy": "နှစ်ဝက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1101,7 +1101,7 @@
           "meaning": "January",
           "preview": true,
           "meaningMyanmar": "ဇန်နဝါရီလ",
-          "meaningMy": "January"
+          "meaningMy": "ဇန်နဝါရီလ"
         }
       ],
       "exampleSentenceIds": [

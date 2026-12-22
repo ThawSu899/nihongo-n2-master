@@ -935,8 +935,8 @@
         "シ"
       ],
       "kunyomi": [
-        "と.まる",
-        "と.める"
+        "と・まる",
+        "と・める"
       ],
       "exampleVocab": [
         {
@@ -983,7 +983,7 @@
         "チュウ"
       ],
       "kunyomi": [
-        "そそ.ぐ"
+        "そそ・ぐ"
       ],
       "exampleVocab": [
         {
@@ -1521,7 +1521,7 @@
     "title": "日本の街で見かける安全標識とルール (Safety Signs and Rules in Japanese Streets)",
     "level": "N4",
     "text": "日本の街を歩いていると、電柱や道路、建物の壁にたくさんの標識や看板があることに気づきます。これらの標識は、人々の安全を守り、事故を防ぐために設置されています。\n\n例えば、工事中の場所には「立入禁止」と大きく書いてあります。これは「危険ですから、中に入ってはいけません」という意味です。また、駅のホームの床には黄色い線が引かれていて、「白線の内側に下がれ」というアナウンスが流れます。電車が近づいてきたときは危ないですから、黄色い線の外側に出てはいけません。\n\n道路には「止まれ」という逆三角形の赤い標識があります。車や自転車を運転する人は、この標識の場所で一度必ず止まらなければなりません。歩行者も急いで道路を渡ろうとせず、信号をしっかり守って安全に歩くことが大切です。標識の意味を正しく理解して、みんなでルールを守りましょう。",
-    "kanaText": "にほんのまちをあるいていると、でんちゅうやどうろ、たてもののかべにたくさんのひょうしきやかんばんがあることにきづきます。これらのひょうしきは、ひとびとのあんぜんをまもり、じこをふせぐためにせっちされています。\n\nたとえば、こうじちゅうのばしょには「たちいりきんし」とおおきくかいてあります。これは「きけんですから、なかにいってはいけません」といういみです。また、えきのホームのゆかにはきいろいせんがひかれていて、「はくせんのうちがわにさがれ」というアナウンスがながれます。でんしゃがちかづいてきたときはあぶないですから、きいろいせんのそとがわにでてはいけません。\n\nどうろには「とまれ」というぎゃくさんかくけいのあかいひょうしきがあります。くるまやじてんしゃをうんてんするひとは、このひょうしきのばしょでいちどかならずとまらなければなりません。ほこうしゃもいそいでどうろをわたろうとせず、しんごうをしっかりまもってあんぜんにあるくことがたいせつです。ひょうしきのいみをただしくりかいして、みんなでルールをまもりましょう。",
+    "kanaText": "にほんのまちをあるいていると、でんちゅうやどうろ、たてもののかべにたくさんのひょうしきやかんばんがあることにきづきます。これらのひょうしきは、ひとびとのあんぜんをまもり、じこをふせぐためにせっちされています。\n\nたとえば、こうじちゅうのばしょには「たちいりきんし」とおおきくかいてあります。これは「きけんですから、なかにはいってはいけません」といういみです。また、えきのホームのゆかにはきいろいせんがひかれていて、「はくせんのうちがわにさがれ」というアナウンスがながれます。でんしゃがちかづいてきたときはあぶないですから、きいろいせんのそとがわにでてはいけません。\n\nどうろには「とまれ」というぎゃくさんかくけいのあかいひょうしきがあります。くるまやじてんしゃをうんてんするひとは、このひょうしきのばしょでいちどかならずとまらなければなりません。ほこうしゃもいそいでどうろをわたろうとせず、しんごうをしっかりまもってあんぜんにあるくことがたいせつです。ひょうしきのいみをただしくりかいして、みんなでルールをまもりましょう。",
     "translation": "When walking in Japanese towns, one notices many signs and notices on utility poles, roads, and building walls. These signs are installed to protect people's safety and prevent accidents.\n\nFor example, at construction sites, \"Keep Out\" (立入禁止) is written in large characters. This means \"Because it is dangerous, you must not enter inside.\" Also, yellow lines are drawn on train station platforms, and announcements say \"Step back inside the line.\" Because it is dangerous when trains approach, you must not step outside the yellow line.\n\nOn roads, there are inverted triangular red signs saying \"STOP\" (止まれ). People driving cars or bicycles must always come to a complete stop at the spot of this sign. Pedestrians should also not rush to cross roads, but follow traffic lights and walk safely. Let us all understand sign meanings correctly and follow the rules together.",
     "questionIds": [
       "n4.l03.q021",

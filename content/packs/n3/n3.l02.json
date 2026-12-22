@@ -952,7 +952,7 @@
           "meaning": "opposition/reverse",
           "preview": false,
           "meaningMyanmar": "opposition/reverse",
-          "meaningMy": "opposition/reverse"
+          "meaningMy": "ဆန့်ကျင်ဘက် / ကန့်ကွက်ခြင်း"
         },
         {
           "word": "対話",
@@ -1002,7 +1002,7 @@
           "meaning": "response/handling",
           "preview": false,
           "meaningMyanmar": "response/handling",
-          "meaningMy": "response/handling"
+          "meaningMy": "တုံ့ပြန်ဆောင်ရွက်မှု"
         },
         {
           "word": "応援",
@@ -1010,7 +1010,7 @@
           "meaning": "cheering/support",
           "preview": false,
           "meaningMyanmar": "cheering/support",
-          "meaningMy": "cheering/support"
+          "meaningMy": "အားပေးထောက်ခံမှု"
         },
         {
           "word": "応用",
@@ -1018,7 +1018,7 @@
           "meaning": "practical application",
           "preview": false,
           "meaningMyanmar": "practical application",
-          "meaningMy": "practical application"
+          "meaningMy": "လက်တွေ့အသုံးချခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1061,7 +1061,7 @@
           "meaning": "right side",
           "preview": false,
           "meaningMyanmar": "right side",
-          "meaningMy": "right side"
+          "meaningMy": "ညာဘက်"
         },
         {
           "word": "外側",
@@ -1125,7 +1125,7 @@
           "meaning": "condition/state",
           "preview": false,
           "meaningMyanmar": "condition/state",
-          "meaningMy": "condition/state"
+          "meaningMy": "အခြေအနေ"
         },
         {
           "word": "事態",
@@ -1133,7 +1133,7 @@
           "meaning": "situation/state of affairs",
           "preview": false,
           "meaningMyanmar": "situation/state of affairs",
-          "meaningMy": "situation/state of affairs"
+          "meaningMy": "ဖြစ်ရပ်အခြေအနေ"
         }
       ],
       "exampleSentenceIds": [

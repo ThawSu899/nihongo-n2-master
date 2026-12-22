@@ -957,7 +957,7 @@
           "meaning": "marriage",
           "preview": false,
           "meaningMyanmar": "marriage",
-          "meaningMy": "marriage"
+          "meaningMy": "လက်ထပ်ခြင်း"
         },
         {
           "word": "結ぶ",
@@ -965,7 +965,7 @@
           "meaning": "to tie; to connect",
           "preview": false,
           "meaningMyanmar": "to tie; to connect",
-          "meaningMy": "to tie; to connect"
+          "meaningMy": "ချည်နှောင်သည် / ဆက်သွယ်သည်"
         }
       ],
       "exampleSentenceIds": [
@@ -1013,7 +1013,7 @@
           "meaning": "thesis; essay; paper",
           "preview": false,
           "meaningMyanmar": "thesis; essay; paper",
-          "meaningMy": "thesis; essay; paper"
+          "meaningMy": "စာတမ်း / သုတေသနဆောင်းပါး"
         },
         {
           "word": "議論",
@@ -1029,7 +1029,7 @@
           "meaning": "theory",
           "preview": false,
           "meaningMyanmar": "theory",
-          "meaningMy": "theory"
+          "meaningMy": "သီအိုရီ / အယူအဆ"
         }
       ],
       "exampleSentenceIds": [
@@ -1077,7 +1077,7 @@
           "meaning": "proof; certificate",
           "preview": true,
           "meaningMyanmar": "proof; certificate",
-          "meaningMy": "proof; certificate"
+          "meaningMy": "သက်သေပြချက် / ထောက်ခံစာ"
         },
         {
           "word": "保証",
@@ -1085,7 +1085,7 @@
           "meaning": "guarantee; warranty",
           "preview": false,
           "meaningMyanmar": "guarantee; warranty",
-          "meaningMy": "guarantee; warranty"
+          "meaningMy": "အာမခံချက်"
         },
         {
           "word": "免許証",
@@ -1152,7 +1152,7 @@
           "meaning": "base; hub; stronghold",
           "preview": false,
           "meaningMyanmar": "base; hub; stronghold",
-          "meaningMy": "base; hub; stronghold"
+          "meaningMy": "အခြေစိုက်စခန်း / ဗဟိုချက်"
         },
         {
           "word": "準拠",
@@ -1160,7 +1160,7 @@
           "meaning": "conforming to; based on",
           "preview": false,
           "meaningMyanmar": "conforming to; based on",
-          "meaningMy": "conforming to; based on"
+          "meaningMy": "အခြေခံလိုက်နာခြင်း"
         }
       ],
       "exampleSentenceIds": [

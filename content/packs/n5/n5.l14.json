@@ -928,7 +928,7 @@
         "バイ"
       ],
       "kunyomi": [
-        "か.う"
+        "か・う"
       ],
       "exampleVocab": [
         {
@@ -987,7 +987,7 @@
           "meaning": "Food",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: Food",
-          "meaningMy": "Food"
+          "meaningMy": "အစားအစာ"
         },
         {
           "word": "飲み物 (のみもの)",
@@ -995,7 +995,7 @@
           "meaning": "Drink",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Drink",
-          "meaningMy": "Drink"
+          "meaningMy": "သောက်စရာ"
         }
       ],
       "exampleSentenceIds": [
@@ -1027,7 +1027,7 @@
         "タイ"
       ],
       "kunyomi": [
-        "ま.つ"
+        "ま・つ"
       ],
       "exampleVocab": [
         {
@@ -1036,7 +1036,7 @@
           "meaning": "To wait",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: To wait",
-          "meaningMy": "To wait"
+          "meaningMy": "စောင့်သည်"
         },
         {
           "word": "招待 (しょうたい)",
@@ -1076,8 +1076,8 @@
         "シュツ"
       ],
       "kunyomi": [
-        "で.る",
-        "だ.す"
+        "で・る",
+        "だ・す"
       ],
       "exampleVocab": [
         {
@@ -1086,7 +1086,7 @@
           "meaning": "To leave / exit",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: To leave / exit",
-          "meaningMy": "To leave / exit"
+          "meaningMy": "ထွက်သည်"
         },
         {
           "word": "出口 (でぐち)",
@@ -1094,7 +1094,7 @@
           "meaning": "Exit",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Exit",
-          "meaningMy": "Exit"
+          "meaningMy": "ထွက်ပေါက်"
         }
       ],
       "exampleSentenceIds": [

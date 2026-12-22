@@ -941,7 +941,7 @@
         "ゴン"
       ],
       "kunyomi": [
-        "い.う",
+        "い・う",
         "こと"
       ],
       "exampleVocab": [
@@ -959,7 +959,7 @@
           "meaning": "Message",
           "preview": true,
           "meaningMyanmar": "နှုတ်မှာစကား / သတင်းစကား",
-          "meaningMy": "Message"
+          "meaningMy": "မှာစကား"
         }
       ],
       "exampleSentenceIds": [
@@ -992,7 +992,7 @@
         "エ"
       ],
       "kunyomi": [
-        "あ.う"
+        "あ・う"
       ],
       "exampleVocab": [
         {
@@ -1001,7 +1001,7 @@
           "meaning": "To meet",
           "preview": false,
           "meaningMyanmar": "တွေ့ဆုံသည်",
-          "meaningMy": "To meet"
+          "meaningMy": "တွေ့ဆုံသည်"
         },
         {
           "word": "会社 (かいしゃ)",
@@ -1009,7 +1009,7 @@
           "meaning": "Company",
           "preview": true,
           "meaningMyanmar": "ကုမ္ပဏီ",
-          "meaningMy": "Company"
+          "meaningMy": "ကုမ္ပဏီ"
         }
       ],
       "exampleSentenceIds": [
@@ -1051,7 +1051,7 @@
           "meaning": "Company",
           "preview": false,
           "meaningMyanmar": "ကုမ္ပဏီ",
-          "meaningMy": "Company"
+          "meaningMy": "ကုမ္ပဏီ"
         },
         {
           "word": "社長 (しゃちょう)",
@@ -1108,7 +1108,7 @@
           "meaning": "Store clerk",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Store clerk",
-          "meaningMy": "Store clerk"
+          "meaningMy": "ဆိုင်ဝန်ထမ်း"
         }
       ],
       "exampleSentenceIds": [

@@ -945,7 +945,7 @@
           "meaning": "Japan",
           "preview": true,
           "meaningMyanmar": "နှစ်ချောင်း",
-          "meaningMy": "Japan"
+          "meaningMy": "ဂျပန်နိုင်ငံ"
         }
       ],
       "exampleSentenceIds": [
@@ -988,7 +988,7 @@
           "meaning": "Sunday",
           "preview": false,
           "meaningMyanmar": "တနင်္ဂနွေနေ့",
-          "meaningMy": "Sunday"
+          "meaningMy": "တနင်္ဂနွေနေ့"
         },
         {
           "word": "今日 (きょう)",
@@ -1046,7 +1046,7 @@
           "meaning": "That person",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: That person",
-          "meaningMy": "That person"
+          "meaningMy": "ထိုသူ"
         }
       ],
       "exampleSentenceIds": [
@@ -1096,7 +1096,7 @@
           "meaning": "Business card",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Business card",
-          "meaningMy": "Business card"
+          "meaningMy": "လိပ်စာကတ်"
         }
       ],
       "exampleSentenceIds": [

@@ -935,9 +935,9 @@
         "ギョウ"
       ],
       "kunyomi": [
-        "い.く",
-        "ゆ.く",
-        "おこな.う"
+        "い・く",
+        "ゆ・く",
+        "おこな・う"
       ],
       "exampleVocab": [
         {
@@ -954,7 +954,7 @@
           "meaning": "Bank",
           "preview": true,
           "meaningMyanmar": "ဘဏ်",
-          "meaningMy": "Bank"
+          "meaningMy": "ဘဏ်"
         }
       ],
       "exampleSentenceIds": [
@@ -986,8 +986,8 @@
         "ライ"
       ],
       "kunyomi": [
-        "く.る",
-        "きた.る"
+        "く・る",
+        "きた・る"
       ],
       "exampleVocab": [
         {
@@ -1004,7 +1004,7 @@
           "meaning": "Next week",
           "preview": true,
           "meaningMyanmar": "နောက်တစ်ပတ်",
-          "meaningMy": "Next week"
+          "meaningMy": "နောက်အပတ်"
         }
       ],
       "exampleSentenceIds": [
@@ -1036,7 +1036,7 @@
         "キ"
       ],
       "kunyomi": [
-        "かえ.る"
+        "かえ・る"
       ],
       "exampleVocab": [
         {
@@ -1053,7 +1053,7 @@
           "meaning": "Return to country",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Return to country",
-          "meaningMy": "Return to country"
+          "meaningMy": "မိမိနိုင်ငံသို့ ပြန်ခြင်း"
         }
       ],
       "exampleSentenceIds": [

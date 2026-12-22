@@ -941,7 +941,7 @@
           "meaning": "as soon as; circumstance",
           "preview": false,
           "meaningMyanmar": "as soon as; circumstance",
-          "meaningMy": "as soon as; circumstance"
+          "meaningMy": "ပြီးသည်နှင့် / အခြေအနေအရ"
         },
         {
           "word": "次回",
@@ -949,7 +949,7 @@
           "meaning": "next time",
           "preview": false,
           "meaningMyanmar": "next time",
-          "meaningMy": "next time"
+          "meaningMy": "နောက်တစ်ကြိမ်"
         },
         {
           "word": "目次",
@@ -957,7 +957,7 @@
           "meaning": "table of contents",
           "preview": false,
           "meaningMyanmar": "table of contents",
-          "meaningMy": "table of contents"
+          "meaningMy": "မာတိကာ"
         }
       ],
       "exampleSentenceIds": [
@@ -994,7 +994,7 @@
           "meaning": "first, number one",
           "preview": false,
           "meaningMyanmar": "first, number one",
-          "meaningMy": "first, number one"
+          "meaningMy": "ပထမ / အဓိက"
         },
         {
           "word": "落第",
@@ -1002,7 +1002,7 @@
           "meaning": "failing an exam",
           "preview": false,
           "meaningMyanmar": "failing an exam",
-          "meaningMy": "failing an exam"
+          "meaningMy": "စာမေးပွဲကျရှုံးခြင်း"
         },
         {
           "word": "及第",
@@ -1010,7 +1010,7 @@
           "meaning": "passing an exam",
           "preview": false,
           "meaningMyanmar": "passing an exam",
-          "meaningMy": "passing an exam"
+          "meaningMy": "စာမေးပွဲအောင်မြင်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1057,7 +1057,7 @@
           "meaning": "collision, clash",
           "preview": false,
           "meaningMyanmar": "collision, clash",
-          "meaningMy": "collision, clash"
+          "meaningMy": "တိုက်မိခြင်း / ပဋိပက္ခ"
         },
         {
           "word": "突進",
@@ -1065,7 +1065,7 @@
           "meaning": "rushing forward",
           "preview": false,
           "meaningMyanmar": "rushing forward",
-          "meaningMy": "rushing forward"
+          "meaningMy": "ရှေ့သို့ ထိုးဖောက်ပြေးဝင်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1112,7 +1112,7 @@
           "meaning": "a moment, a split second",
           "preview": false,
           "meaningMyanmar": "a moment, a split second",
-          "meaningMy": "a moment, a split second"
+          "meaningMy": "ခဏတာ / မျက်စိတစ်မှိတ်"
         },
         {
           "word": "瞬時",
@@ -1120,7 +1120,7 @@
           "meaning": "instant, moment",
           "preview": false,
           "meaningMyanmar": "instant, moment",
-          "meaningMy": "instant, moment"
+          "meaningMy": "တစ်ခဏ / ချက်ချင်း"
         }
       ],
       "exampleSentenceIds": [

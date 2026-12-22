@@ -928,7 +928,7 @@
       ],
       "kunyomi": [
         "ひと-",
-        "ひと.つ"
+        "ひと・つ"
       ],
       "exampleVocab": [
         {
@@ -979,7 +979,7 @@
       ],
       "kunyomi": [
         "ふた-",
-        "ふた.つ"
+        "ふた・つ"
       ],
       "exampleVocab": [
         {
@@ -1029,7 +1029,7 @@
       ],
       "kunyomi": [
         "み-",
-        "みっ.つ"
+        "みっ・つ"
       ],
       "exampleVocab": [
         {
@@ -1046,7 +1046,7 @@
           "meaning": "Three people",
           "preview": true,
           "meaningMyanmar": "သုံးယောက်",
-          "meaningMy": "Three people"
+          "meaningMy": "လူသုံးယောက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1078,7 +1078,7 @@
         "エン"
       ],
       "kunyomi": [
-        "まる.い"
+        "まる・い"
       ],
       "exampleVocab": [
         {
@@ -1087,7 +1087,7 @@
           "meaning": "100 Yen",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: 100 Yen",
-          "meaningMy": "100 Yen"
+          "meaningMy": "ယန်း ၁၀၀"
         },
         {
           "word": "千円 (せんえん)",
@@ -1095,7 +1095,7 @@
           "meaning": "1000 Yen",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: 1000 Yen",
-          "meaningMy": "1000 Yen"
+          "meaningMy": "ယန်း ၁၀၀၀"
         }
       ],
       "exampleSentenceIds": [

@@ -951,7 +951,7 @@
           "meaning": "always; constantly",
           "preview": false,
           "meaningMyanmar": "always; constantly",
-          "meaningMy": "always; constantly"
+          "meaningMy": "အမြဲတမ်း / မပြတ်"
         },
         {
           "word": "非常",
@@ -959,7 +959,7 @@
           "meaning": "emergency; extraordinary",
           "preview": false,
           "meaningMyanmar": "emergency; extraordinary",
-          "meaningMy": "emergency; extraordinary"
+          "meaningMy": "အရေးပေါ် / သာမန်မဟုတ်သော"
         },
         {
           "word": "常識",
@@ -1019,7 +1019,7 @@
           "meaning": "to choose; to select",
           "preview": false,
           "meaningMyanmar": "to choose; to select",
-          "meaningMy": "to choose; to select"
+          "meaningMy": "ရွေးချယ်သည်"
         },
         {
           "word": "選挙",
@@ -1027,7 +1027,7 @@
           "meaning": "election",
           "preview": false,
           "meaningMyanmar": "election",
-          "meaningMy": "election"
+          "meaningMy": "ရွေးကောက်ပွဲ"
         },
         {
           "word": "選手",
@@ -1035,7 +1035,7 @@
           "meaning": "athlete; team player",
           "preview": false,
           "meaningMyanmar": "athlete; team player",
-          "meaningMy": "athlete; team player"
+          "meaningMy": "အားကစားသမား"
         }
       ],
       "exampleSentenceIds": [
@@ -1085,7 +1085,7 @@
           "meaning": "adoption; selection",
           "preview": false,
           "meaningMyanmar": "adoption; selection",
-          "meaningMy": "adoption; selection"
+          "meaningMy": "ရွေးချယ်အတည်ပြုခြင်း"
         },
         {
           "word": "二者択一",
@@ -1093,7 +1093,7 @@
           "meaning": "choosing between two alternatives",
           "preview": false,
           "meaningMyanmar": "choosing between two alternatives",
-          "meaningMy": "choosing between two alternatives"
+          "meaningMy": "နှစ်ခုအနက် တစ်ခုရွေးချယ်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1143,7 +1143,7 @@
           "meaning": "independence",
           "preview": false,
           "meaningMyanmar": "independence",
-          "meaningMy": "independence"
+          "meaningMy": "လွတ်လပ်ရေး / အမှီအခိုကင်းမှု"
         },
         {
           "word": "単独",
@@ -1151,7 +1151,7 @@
           "meaning": "sole; single; independent",
           "preview": false,
           "meaningMyanmar": "sole; single; independent",
-          "meaningMy": "sole; single; independent"
+          "meaningMy": "တစ်ဦးတည်း / သီးခြား"
         },
         {
           "word": "独身",

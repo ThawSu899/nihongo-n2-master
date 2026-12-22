@@ -948,7 +948,7 @@
           "meaning": "field of vision, outlook",
           "preview": false,
           "meaningMyanmar": "field of vision, outlook",
-          "meaningMy": "field of vision, outlook"
+          "meaningMy": "မြင်ကွင်း / အမြင်ကျယ်မှု"
         },
         {
           "word": "無視",
@@ -956,7 +956,7 @@
           "meaning": "disregarding, ignoring",
           "preview": false,
           "meaningMyanmar": "disregarding, ignoring",
-          "meaningMy": "disregarding, ignoring"
+          "meaningMy": "လျစ်လျူရှုခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1009,7 +1009,7 @@
           "meaning": "fault, defect",
           "preview": false,
           "meaningMyanmar": "fault, defect",
-          "meaningMy": "fault, defect"
+          "meaningMy": "အားနည်းချက် / ချို့ယွင်းချက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1066,7 +1066,7 @@
           "meaning": "close associate",
           "preview": false,
           "meaningMyanmar": "close associate",
-          "meaningMy": "close associate"
+          "meaningMy": "အနီးကပ်လူယုံ"
         }
       ],
       "exampleSentenceIds": [
@@ -1111,7 +1111,7 @@
           "meaning": "police",
           "preview": false,
           "meaningMyanmar": "police",
-          "meaningMy": "police"
+          "meaningMy": "ရဲတပ်ဖွဲ့"
         },
         {
           "word": "診察",
@@ -1119,7 +1119,7 @@
           "meaning": "medical examination",
           "preview": false,
           "meaningMyanmar": "medical examination",
-          "meaningMy": "medical examination"
+          "meaningMy": "ဆေးစစ်ဆေးမှု"
         }
       ],
       "exampleSentenceIds": [

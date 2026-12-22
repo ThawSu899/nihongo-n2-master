@@ -943,7 +943,7 @@
           "meaning": "Water supply",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Water supply",
-          "meaningMy": "Water supply"
+          "meaningMy": "ရေပေးဝေရေး / ပိုက်ရေ"
         }
       ],
       "exampleSentenceIds": [
@@ -985,7 +985,7 @@
           "meaning": "Town",
           "preview": false,
           "meaningMyanmar": "မြို့နယ်",
-          "meaningMy": "Town"
+          "meaningMy": "မြို့ငယ် / ရပ်ကွက်"
         },
         {
           "word": "下町 (したまち)",
@@ -993,7 +993,7 @@
           "meaning": "Downtown",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Downtown",
-          "meaningMy": "Downtown"
+          "meaningMy": "မြို့လယ် / မြို့ဟောင်းရပ်ကွက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1033,7 +1033,7 @@
           "meaning": "Station",
           "preview": false,
           "meaningMyanmar": "ဘူတာရုံ",
-          "meaningMy": "Station"
+          "meaningMy": "ဘူတာရုံ"
         },
         {
           "word": "駅前 (えきまえ)",
@@ -1041,7 +1041,7 @@
           "meaning": "In front of station",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: In front of station",
-          "meaningMy": "In front of station"
+          "meaningMy": "ဘူတာရုံရှေ့"
         }
       ],
       "exampleSentenceIds": [
@@ -1092,7 +1092,7 @@
           "meaning": "Square",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Square",
-          "meaningMy": "Square"
+          "meaningMy": "စတုရန်း / လေးထောင့်"
         }
       ],
       "exampleSentenceIds": [

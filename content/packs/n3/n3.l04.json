@@ -960,7 +960,7 @@
           "meaning": "cause of death",
           "preview": false,
           "meaningMyanmar": "cause of death",
-          "meaningMy": "cause of death"
+          "meaningMy": "သေဆုံးရသည့်အကြောင်းရင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1019,7 +1019,7 @@
           "meaning": "via/by way of",
           "preview": false,
           "meaningMyanmar": "via/by way of",
-          "meaningMy": "via/by way of"
+          "meaningMy": "ဖြတ်သန်း၍ / မှတစ်ဆင့်"
         }
       ],
       "exampleSentenceIds": [
@@ -1069,7 +1069,7 @@
           "meaning": "raw materials",
           "preview": false,
           "meaningMyanmar": "raw materials",
-          "meaningMy": "raw materials"
+          "meaningMy": "ကုန်ကြမ်း"
         },
         {
           "word": "高原",
@@ -1077,7 +1077,7 @@
           "meaning": "plateau/highland",
           "preview": false,
           "meaningMyanmar": "plateau/highland",
-          "meaningMy": "plateau/highland"
+          "meaningMy": "ကုန်းပြင်မြင့်"
         }
       ],
       "exampleSentenceIds": [
@@ -1134,7 +1134,7 @@
           "meaning": "pollution/public nuisance",
           "preview": false,
           "meaningMyanmar": "pollution/public nuisance",
-          "meaningMy": "pollution/public nuisance"
+          "meaningMy": "သဘာဝပတ်ဝန်းကျင် ညစ်ညမ်းမှု"
         }
       ],
       "exampleSentenceIds": [

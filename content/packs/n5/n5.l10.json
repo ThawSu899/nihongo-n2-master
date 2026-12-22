@@ -952,7 +952,7 @@
           "meaning": "Boy",
           "preview": true,
           "meaningMyanmar": "ယောက်ျားလေး",
-          "meaningMy": "Boy"
+          "meaningMy": "ကောင်လေး / ယောက်ျားလေး"
         }
       ],
       "exampleSentenceIds": [
@@ -1003,7 +1003,7 @@
           "meaning": "Girl",
           "preview": true,
           "meaningMyanmar": "မိန်းကလေး",
-          "meaningMy": "Girl"
+          "meaningMy": "ကောင်မလေး / မိန်းကလေး"
         }
       ],
       "exampleSentenceIds": [
@@ -1053,7 +1053,7 @@
           "meaning": "Boy",
           "preview": true,
           "meaningMyanmar": "ယောက်ျားလေး",
-          "meaningMy": "Boy"
+          "meaningMy": "ကောင်လေး / ယောက်ျားလေး"
         }
       ],
       "exampleSentenceIds": [
@@ -1096,7 +1096,7 @@
           "meaning": "Thursday",
           "preview": false,
           "meaningMyanmar": "ကြာသပတေးနေ့",
-          "meaningMy": "Thursday"
+          "meaningMy": "ကြာသပတေးနေ့"
         },
         {
           "word": "木 (き)",

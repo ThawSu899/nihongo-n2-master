@@ -932,8 +932,8 @@
         "ジュウ"
       ],
       "kunyomi": [
-        "す.む",
-        "す.まう"
+        "す・む",
+        "す・まう"
       ],
       "exampleVocab": [
         {
@@ -942,7 +942,7 @@
           "meaning": "Living in",
           "preview": false,
           "meaningMyanmar": "နေထိုင်သည်",
-          "meaningMy": "Living in"
+          "meaningMy": "နေထိုင်လျက်ရှိသည်"
         },
         {
           "word": "住所 (じゅうしょ)",
@@ -950,7 +950,7 @@
           "meaning": "Address",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Address",
-          "meaningMy": "Address"
+          "meaningMy": "လိပ်စာ"
         }
       ],
       "exampleSentenceIds": [
@@ -1031,7 +1031,7 @@
         "チ"
       ],
       "kunyomi": [
-        "し.る"
+        "し・る"
       ],
       "exampleVocab": [
         {
@@ -1040,7 +1040,7 @@
           "meaning": "To know",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: To know",
-          "meaningMy": "To know"
+          "meaningMy": "သိသည်"
         },
         {
           "word": "知りません (しりません)",
@@ -1048,7 +1048,7 @@
           "meaning": "Do not know",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Do not know",
-          "meaningMy": "Do not know"
+          "meaningMy": "မသိပါ"
         }
       ],
       "exampleSentenceIds": [
@@ -1081,7 +1081,7 @@
         "サ"
       ],
       "kunyomi": [
-        "つく.る"
+        "つく・る"
       ],
       "exampleVocab": [
         {
@@ -1090,7 +1090,7 @@
           "meaning": "To make / build",
           "preview": false,
           "meaningMyanmar": "ပြုလုပ်သည် / ဖန်တီးသည်",
-          "meaningMy": "To make / build"
+          "meaningMy": "ပြုလုပ်သည် / တည်ဆောက်သည်"
         },
         {
           "word": "作文 (さくぶん)",
@@ -1098,7 +1098,7 @@
           "meaning": "Essay",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Essay",
-          "meaningMy": "Essay"
+          "meaningMy": "စာစီစာကုံး"
         }
       ],
       "exampleSentenceIds": [

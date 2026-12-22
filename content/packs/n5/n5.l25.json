@@ -932,7 +932,7 @@
         "バイ"
       ],
       "kunyomi": [
-        "か.う"
+        "か・う"
       ],
       "exampleVocab": [
         {
@@ -982,8 +982,8 @@
         "バイ"
       ],
       "kunyomi": [
-        "う.る",
-        "う.れる"
+        "う・る",
+        "う・れる"
       ],
       "exampleVocab": [
         {
@@ -1000,7 +1000,7 @@
           "meaning": "Kiosk / Stand",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Kiosk / Stand",
-          "meaningMy": "Kiosk / Stand"
+          "meaningMy": "ဈေးဆိုင်ငယ်"
         }
       ],
       "exampleSentenceIds": [
@@ -1035,7 +1035,7 @@
         "サ"
       ],
       "kunyomi": [
-        "つく.る"
+        "つく・る"
       ],
       "exampleVocab": [
         {
@@ -1052,7 +1052,7 @@
           "meaning": "Essay / Composition",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Essay / Composition",
-          "meaningMy": "Essay / Composition"
+          "meaningMy": "စာစီစာကုံး"
         }
       ],
       "exampleSentenceIds": [
@@ -1095,7 +1095,7 @@
           "meaning": "Food",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: Food",
-          "meaningMy": "Food"
+          "meaningMy": "အစားအစာ"
         },
         {
           "word": "買い物 (かいもの)",

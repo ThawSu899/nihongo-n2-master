@@ -952,7 +952,7 @@
           "meaning": "to try, to attempt",
           "preview": false,
           "meaningMyanmar": "to try, to attempt",
-          "meaningMy": "to try, to attempt"
+          "meaningMy": "ကြိုးစားစမ်းသပ်သည်"
         },
         {
           "word": "試合",
@@ -1007,7 +1007,7 @@
           "meaning": "prayer, supplication",
           "preview": false,
           "meaningMyanmar": "prayer, supplication",
-          "meaningMy": "prayer, supplication"
+          "meaningMy": "ဆုတောင်းမေတ္တာပို့သခြင်း"
         },
         {
           "word": "祈り",
@@ -1063,7 +1063,7 @@
           "meaning": "reliance, trust",
           "preview": false,
           "meaningMyanmar": "reliance, trust",
-          "meaningMy": "reliance, trust"
+          "meaningMy": "ယုံကြည်စိတ်ချမှု"
         },
         {
           "word": "頼る",
@@ -1071,7 +1071,7 @@
           "meaning": "to depend on",
           "preview": false,
           "meaningMyanmar": "to depend on",
-          "meaningMy": "to depend on"
+          "meaningMy": "အားကိုးသည်"
         }
       ],
       "exampleSentenceIds": [
@@ -1118,7 +1118,7 @@
           "meaning": "written application",
           "preview": false,
           "meaningMyanmar": "written application",
-          "meaningMy": "written application"
+          "meaningMy": "လျှောက်လွှာ"
         },
         {
           "word": "志願",
@@ -1126,7 +1126,7 @@
           "meaning": "volunteering, desire",
           "preview": false,
           "meaningMyanmar": "volunteering, desire",
-          "meaningMy": "volunteering, desire"
+          "meaningMy": "ဆန္ဒပြုလျှောက်ထားခြင်း"
         }
       ],
       "exampleSentenceIds": [

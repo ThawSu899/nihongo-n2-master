@@ -962,7 +962,7 @@
           "meaning": "a part of, a link",
           "preview": false,
           "meaningMyanmar": "a part of, a link",
-          "meaningMy": "a part of, a link"
+          "meaningMy": "တစ်စိတ်တစ်ပိုင်း / ကွင်းဆက်"
         }
       ],
       "exampleSentenceIds": [
@@ -1011,7 +1011,7 @@
           "meaning": "national border",
           "preview": false,
           "meaningMyanmar": "national border",
-          "meaningMy": "national border"
+          "meaningMy": "နယ်စပ်"
         },
         {
           "word": "境界",
@@ -1067,7 +1067,7 @@
           "meaning": "extension, expansion",
           "preview": false,
           "meaningMyanmar": "extension, expansion",
-          "meaningMy": "extension, expansion"
+          "meaningMy": "တိုးချဲ့ခြင်း"
         },
         {
           "word": "軍拡",
@@ -1075,7 +1075,7 @@
           "meaning": "arms buildup",
           "preview": false,
           "meaningMyanmar": "arms buildup",
-          "meaningMy": "arms buildup"
+          "meaningMy": "စစ်လက်နက်တိုးချဲ့ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1132,7 +1132,7 @@
           "meaning": "reduced scale",
           "preview": false,
           "meaningMyanmar": "reduced scale",
-          "meaningMy": "reduced scale"
+          "meaningMy": "မြေပုံအချိုး / စကေးချုံ့ခြင်း"
         }
       ],
       "exampleSentenceIds": [

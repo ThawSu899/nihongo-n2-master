@@ -932,8 +932,8 @@
         "コウ"
       ],
       "kunyomi": [
-        "す.き",
-        "この.む"
+        "す・き",
+        "この・む"
       ],
       "exampleVocab": [
         {
@@ -942,7 +942,7 @@
           "meaning": "Liked / Favorite",
           "preview": false,
           "meaningMyanmar": "ကြိုက်နှစ်သက်သော",
-          "meaningMy": "Liked / Favorite"
+          "meaningMy": "နှစ်သက်သည် / အကြိုက်ဆုံး"
         },
         {
           "word": "大好き (だいすき)",
@@ -950,7 +950,7 @@
           "meaning": "Love / Greatly liked",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Love / Greatly liked",
-          "meaningMy": "Love / Greatly liked"
+          "meaningMy": "အလွန်နှစ်သက်သည်"
         }
       ],
       "exampleSentenceIds": [
@@ -983,7 +983,7 @@
       ],
       "kunyomi": [
         "うえ",
-        "あ.がる"
+        "あ・がる"
       ],
       "exampleVocab": [
         {
@@ -1000,7 +1000,7 @@
           "meaning": "On the desk",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: On the desk",
-          "meaningMy": "On the desk"
+          "meaningMy": "စားပွဲပေါ်တွင်"
         }
       ],
       "exampleSentenceIds": [
@@ -1034,7 +1034,7 @@
       ],
       "kunyomi": [
         "した",
-        "さ.がる"
+        "さ・がる"
       ],
       "exampleVocab": [
         {
@@ -1051,7 +1051,7 @@
           "meaning": "Under the tree",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Under the tree",
-          "meaningMy": "Under the tree"
+          "meaningMy": "သစ်ပင်အောက်တွင်"
         }
       ],
       "exampleSentenceIds": [
@@ -1092,7 +1092,7 @@
           "meaning": "All day long",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: All day long",
-          "meaningMy": "All day long"
+          "meaningMy": "တစ်နေ့လုံး"
         },
         {
           "word": "部屋の中 (へやのなか)",
@@ -1100,7 +1100,7 @@
           "meaning": "Inside the room",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Inside the room",
-          "meaningMy": "Inside the room"
+          "meaningMy": "အခန်းထဲတွင်"
         }
       ],
       "exampleSentenceIds": [

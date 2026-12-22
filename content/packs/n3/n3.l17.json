@@ -953,7 +953,7 @@
           "meaning": "cause of death",
           "preview": false,
           "meaningMyanmar": "cause of death",
-          "meaningMy": "cause of death"
+          "meaningMy": "သေဆုံးရသည့်အကြောင်းရင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1064,7 +1064,7 @@
           "meaning": "pollution, public nuisance",
           "preview": false,
           "meaningMyanmar": "pollution, public nuisance",
-          "meaningMy": "pollution, public nuisance"
+          "meaningMy": "သဘာဝပတ်ဝန်းကျင် ညစ်ညမ်းမှု"
         }
       ],
       "exampleSentenceIds": [
@@ -1111,7 +1111,7 @@
           "meaning": "cheering, support",
           "preview": false,
           "meaningMyanmar": "cheering, support",
-          "meaningMy": "cheering, support"
+          "meaningMy": "အားပေးထောက်ခံမှု"
         },
         {
           "word": "救援",
@@ -1119,7 +1119,7 @@
           "meaning": "relief, rescue",
           "preview": false,
           "meaningMyanmar": "relief, rescue",
-          "meaningMy": "relief, rescue"
+          "meaningMy": "ကယ်ဆယ်ရေး / အကူအညီ"
         }
       ],
       "exampleSentenceIds": [

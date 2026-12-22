@@ -934,7 +934,7 @@
         "コウ"
       ],
       "kunyomi": [
-        "たか.い",
+        "たか・い",
         "たか"
       ],
       "exampleVocab": [
@@ -944,7 +944,7 @@
           "meaning": "Expensive / Tall",
           "preview": false,
           "meaningMyanmar": "မြင့်သော / ဈေးကြီးသော",
-          "meaningMy": "Expensive / Tall"
+          "meaningMy": "ဈေးကြီးသည် / မြင့်သည်"
         },
         {
           "word": "高校 (こうこう)",
@@ -952,7 +952,7 @@
           "meaning": "High school",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: High school",
-          "meaningMy": "High school"
+          "meaningMy": "အထက်တန်းကျောင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -984,7 +984,7 @@
         "アン"
       ],
       "kunyomi": [
-        "やす.い"
+        "やす・い"
       ],
       "exampleVocab": [
         {
@@ -993,7 +993,7 @@
           "meaning": "Cheap / Inexpensive",
           "preview": false,
           "meaningMyanmar": "ဈေးချိုသော",
-          "meaningMy": "Cheap / Inexpensive"
+          "meaningMy": "ဈေးသက်သာသည်"
         },
         {
           "word": "安心 (あんしん)",
@@ -1033,8 +1033,8 @@
         "シン"
       ],
       "kunyomi": [
-        "あたら.しい",
-        "あら.た"
+        "あたら・しい",
+        "あら・た"
       ],
       "exampleVocab": [
         {
@@ -1083,7 +1083,7 @@
         "コ"
       ],
       "kunyomi": [
-        "ふる.い"
+        "ふる・い"
       ],
       "exampleVocab": [
         {
@@ -1092,7 +1092,7 @@
           "meaning": "Old",
           "preview": false,
           "meaningMyanmar": "ဟောင်းနွမ်းသော",
-          "meaningMy": "Old"
+          "meaningMy": "ဟောင်းနွမ်းသည်"
         },
         {
           "word": "中古 (ちゅうこ)",
@@ -1100,7 +1100,7 @@
           "meaning": "Secondhand",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Secondhand",
-          "meaningMy": "Secondhand"
+          "meaningMy": "တစ်ပတ်ရစ်"
         }
       ],
       "exampleSentenceIds": [

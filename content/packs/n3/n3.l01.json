@@ -942,7 +942,7 @@
           "meaning": "relationship/connection",
           "preview": false,
           "meaningMyanmar": "relationship/connection",
-          "meaningMy": "relationship/connection"
+          "meaningMy": "ဆက်နွှယ်မှု / ဆက်ဆံရေး"
         },
         {
           "word": "関心",
@@ -950,7 +950,7 @@
           "meaning": "interest/concern",
           "preview": false,
           "meaningMyanmar": "interest/concern",
-          "meaningMy": "interest/concern"
+          "meaningMy": "စိတ်ဝင်စားမှု / စိုးရိမ်ပူပန်မှု"
         },
         {
           "word": "玄関",
@@ -958,7 +958,7 @@
           "meaning": "entrance hall",
           "preview": false,
           "meaningMyanmar": "entrance hall",
-          "meaningMy": "entrance hall"
+          "meaningMy": "အိမ်ဝင်ပေါက် / ဧည့်ခန်းဝ"
         }
       ],
       "exampleSentenceIds": [
@@ -1001,7 +1001,7 @@
           "meaning": "clerk/official in charge",
           "preview": false,
           "meaningMyanmar": "clerk/official in charge",
-          "meaningMy": "clerk/official in charge"
+          "meaningMy": "တာဝန်ခံ ဝန်ထမ်း"
         },
         {
           "word": "関係",
@@ -1009,7 +1009,7 @@
           "meaning": "relation/relationship",
           "preview": false,
           "meaningMyanmar": "relation/relationship",
-          "meaningMy": "relation/relationship"
+          "meaningMy": "ဆက်ဆံရေး / ဆက်နွှယ်မှု"
         },
         {
           "word": "係長",
@@ -1017,7 +1017,7 @@
           "meaning": "chief clerk/unit head",
           "preview": false,
           "meaningMyanmar": "chief clerk/unit head",
-          "meaningMy": "chief clerk/unit head"
+          "meaningMy": "ဌာနစိတ်မှူး"
         }
       ],
       "exampleSentenceIds": [
@@ -1067,7 +1067,7 @@
           "meaning": "information/intelligence",
           "preview": false,
           "meaningMyanmar": "information/intelligence",
-          "meaningMy": "information/intelligence"
+          "meaningMy": "သတင်းအချက်အလက်"
         },
         {
           "word": "天気予報",
@@ -1125,7 +1125,7 @@
           "meaning": "advertisement",
           "preview": false,
           "meaningMyanmar": "advertisement",
-          "meaningMy": "advertisement"
+          "meaningMy": "ကြော်ငြာ"
         },
         {
           "word": "予告",
@@ -1133,7 +1133,7 @@
           "meaning": "advance notice/preview",
           "preview": false,
           "meaningMyanmar": "advance notice/preview",
-          "meaningMy": "advance notice/preview"
+          "meaningMy": "ကြိုတင်အသိပေးချက်"
         }
       ],
       "exampleSentenceIds": [

@@ -928,7 +928,7 @@
         "ワ"
       ],
       "kunyomi": [
-        "はな.す",
+        "はな・す",
         "はなし"
       ],
       "exampleVocab": [
@@ -946,7 +946,7 @@
           "meaning": "Telephone",
           "preview": true,
           "meaningMyanmar": "တယ်လီဖုန်း",
-          "meaningMy": "Telephone"
+          "meaningMy": "တယ်လီဖုန်း"
         }
       ],
       "exampleSentenceIds": [
@@ -978,7 +978,7 @@
         "ゴ"
       ],
       "kunyomi": [
-        "かた.る"
+        "かた・る"
       ],
       "exampleVocab": [
         {
@@ -987,7 +987,7 @@
           "meaning": "Japanese language",
           "preview": false,
           "meaningMyanmar": "အဓိပ္ပာယ်: Japanese language",
-          "meaningMy": "Japanese language"
+          "meaningMy": "ဂျပန်ဘာသာစကား"
         },
         {
           "word": "英語 (えいご)",
@@ -995,7 +995,7 @@
           "meaning": "English language",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: English language",
-          "meaningMy": "English language"
+          "meaningMy": "အင်္ဂလိပ်ဘာသာစကား"
         }
       ],
       "exampleSentenceIds": [
@@ -1027,7 +1027,7 @@
         "ドク"
       ],
       "kunyomi": [
-        "よ.む"
+        "よ・む"
       ],
       "exampleVocab": [
         {
@@ -1044,7 +1044,7 @@
           "meaning": "Reading books",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Reading books",
-          "meaningMy": "Reading books"
+          "meaningMy": "စာဖတ်ခြင်း"
         }
       ],
       "exampleSentenceIds": [
@@ -1093,7 +1093,7 @@
           "meaning": "Letter / Script",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Letter / Script",
-          "meaningMy": "Letter / Script"
+          "meaningMy": "စာလုံး / အက္ခရာ"
         }
       ],
       "exampleSentenceIds": [

@@ -934,8 +934,8 @@
         "ショク"
       ],
       "kunyomi": [
-        "た.べる",
-        "く.う"
+        "た・べる",
+        "く・う"
       ],
       "exampleVocab": [
         {
@@ -984,7 +984,7 @@
         "イン"
       ],
       "kunyomi": [
-        "の.む"
+        "の・む"
       ],
       "exampleVocab": [
         {
@@ -1001,7 +1001,7 @@
           "meaning": "Beverage",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: Beverage",
-          "meaningMy": "Beverage"
+          "meaningMy": "သောက်စရာ"
         }
       ],
       "exampleSentenceIds": [
@@ -1033,8 +1033,8 @@
         "ケン"
       ],
       "kunyomi": [
-        "み.る",
-        "み.せる"
+        "み・る",
+        "み・せる"
       ],
       "exampleVocab": [
         {
@@ -1051,7 +1051,7 @@
           "meaning": "To show",
           "preview": true,
           "meaningMyanmar": "အဓိပ္ပာယ်: To show",
-          "meaningMy": "To show"
+          "meaningMy": "ပြသသည်"
         }
       ],
       "exampleSentenceIds": [
@@ -1084,8 +1084,8 @@
         "モン"
       ],
       "kunyomi": [
-        "き.く",
-        "き.こえる"
+        "き・く",
+        "き・こえる"
       ],
       "exampleVocab": [
         {
