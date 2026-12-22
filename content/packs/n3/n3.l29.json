@@ -1635,7 +1635,7 @@
     },
     "titleMy": "User-Centric Universal Product Design for Inclusive Society (ဖတ်ရှုခြင်း)",
     "titleMyanmar": "User-Centric Universal Product Design for Inclusive Society (ဖတ်ရှုခြင်း)",
-    "translationMy": "In modern industrial design and architecture, \"Universal Design\" has become an essential movement. This method considers design from the outset so all people can use things easily, regardless of disability, age, gender, or nationality. Previously, product development often focused narrowly on targeted groups like \"for the disabled\" or \"for seniors,\" which risked psychological alienation. In contrast, modern universal design creates comfortable products and spaces for everyone, incorporating clever ideas like easy-open door handles and intuitive pictograms throughout daily life."
+    "translationMy": "ခေတ်သစ် စက်မှုဒီဇိုင်းနှင့် ဗိသုကာပညာတွင် \"Universal Design (လူတိုင်းသုံးနိုင်သော ဒီဇိုင်း)\" သည် မရှိမဖြစ် အရေးပါသော လှုပ်ရှားမှုတစ်ရပ် ဖြစ်လာပါသည်။ ဤနည်းလမ်းသည် မသန်စွမ်းမှု၊ အသက်အရွယ်၊ ကျား/မ သို့မဟုတ် လူမျိုးမခွဲခြားဘဲ လူအားလုံး လွယ်ကူစွာ အသုံးပြုနိုင်စေရန် အစကတည်းက ထည့်သွင်းစဉ်းစား ဒီဇိုင်းဆွဲခြင်း ဖြစ်ပါသည်။ ယခင်က ထုတ်ကုန်ဖွံ့ဖြိုးရေးတွင် \"မသန်စွမ်းသူများအတွက်\" သို့မဟုတ် \"သက်ကြီးရွယ်အိုများအတွက်\" ဟု သီးခြားအုပ်စုများကိုသာ ကျဉ်းမြောင်းစွာ ဦးတည်လေ့ရှိရာ စိတ်ပိုင်းဆိုင်ရာ ခွဲခြားဆက်ဆံခံရမှု ဖြစ်စေနိုင်သည့် အန္တရာယ် ရှိခဲ့ပါသည်။ ဆန့်ကျင်ဘက်အနေဖြင့် ခေတ်သစ် Universal Design သည် ဖွင့်ရလွယ်ကူသော တံခါးလက်ကိုင်များနှင့် အလွယ်တကူ နားလည်နိုင်သော သင်္ကေတပုံများကဲ့သို့ ထက်မြက်သည့် စိတ်ကူးများကို နေ့စဉ်ဘဝတစ်လျှောက် ထည့်သွင်းပြီး လူတိုင်းအတွက် သက်တောင့်သက်သာရှိသော ထုတ်ကုန်နှင့် နေရာများကို ဖန်တီးပေးပါသည်။"
   },
   "listening": {
     "id": "n3.l29.d001",
@@ -1714,7 +1714,7 @@
     },
     "titleMy": "Senior-Friendly App UI Design Consultation (နားထောင်ခြင်း)",
     "titleMyanmar": "Senior-Friendly App UI Design Consultation (နားထောင်ခြင်း)",
-    "translationMy": "Designer: Section Manager, regarding the UI design of the health management app scheduled for release next month, I have refined it for senior users.\nSection Manager: Let me see. The fonts are larger, contrast is distinct, and it has become very easy to read.\nDesigner: Yes. Suited for seniors unfamiliar with smartphone operations, I simplified button placements and devised one-tap recording.\nSection Manager: Excellent consideration. However, to ensure they don’t forget daily weight and blood pressure inputs, we should enable notification settings.\nDesigner: Understood. I will display gentle reminders at set morning and evening times so users can naturally make measuring a habit."
+    "translationMy": "ဒီဇိုင်နာ: ဌာနစိတ်မှူး၊ နောက်လ ထွက်မယ့် ကျန်းမာရေးစီမံခန့်ခွဲမှု အက်ပ်ရဲ့ UI ဒီဇိုင်းကို သက်ကြီးရွယ်အို အသုံးပြုသူတွေအတွက် အဆင့်မြှင့်တင်ထားပါတယ်။\nဌာနစိတ်မှူး: တစ်ချက်ကြည့်ရအောင်။ စာလုံးတွေလည်း ပိုကြီးပြီး အရောင်ကွဲပြားမှုလည်း ရှင်းလင်းတော့ ဖတ်ရတာ အရမ်းလွယ်ကူသွားပြီနော်။\nဒီဇိုင်နာ: ဟုတ်ကဲ့။ စမတ်ဖုန်းသုံးရတာ မကျင့်သားရသေးတဲ့ သက်ကြီးရွယ်အိုတွေနဲ့ လိုက်ဖက်အောင် ခလုတ်နေရာချထားမှုကို ရိုးရှင်းစေပြီး တစ်ချက်နှိပ် မှတ်တမ်းတင်နိုင်အောင် ဖန်တီးထားပါတယ်။\nဌာနစိတ်မှူး: အရမ်းကောင်းတဲ့ စဉ်းစားမှုပဲ။ ဒါပေမဲ့ နေ့စဉ် ကိုယ်အလေးချိန်နဲ့ သွေးပေါင်ချိန် ထည့်သွင်းဖို့ မမေ့အောင် အသိပေးချက် ဆက်တင်ကို ဖွင့်ထားသင့်တယ်နော်။\nဒီဇိုင်နာ: နားလည်ပါပြီ။ အသုံးပြုသူတွေ သဘာဝအတိုင်း တိုင်းတာတဲ့ အလေ့အထရလာအောင် မနက်နဲ့ ညနေ သတ်မှတ်ချိန်တွေမှာ ညင်သာတဲ့ သတိပေးချက်တွေ ပြသပေးပါ့မယ်။"
   },
   "questions": [
     {
