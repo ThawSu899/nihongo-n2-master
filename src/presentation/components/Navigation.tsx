@@ -42,6 +42,7 @@ interface NavigationProps {
   todayMinutes?: number;
   goalMinutes?: number;
   profile?: UserProfile | null;
+  activeLevel?: string;
   onOpenDiagnostics?: () => void;
   onOpenSearch?: () => void;
   onOpenNotesHub?: () => void;
@@ -68,6 +69,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   todayMinutes = 0,
   goalMinutes = 360,
   profile,
+  activeLevel,
   onOpenDiagnostics,
   onOpenSearch,
   onOpenNotesHub,
@@ -376,7 +378,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                       NIHONGO N2
                     </span>
                     <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
-                      {profile?.level || 'N2'}
+                      {activeLevel || profile?.level || 'N2'}
                     </StatusBadge>
                   </div>
                   <span className="text-[11px] text-muted-foreground font-sans block truncate">

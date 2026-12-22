@@ -96,6 +96,22 @@ describe('Google Account & Drive Backup UI', () => {
       expect(html).toContain('Google Sync');
       expect(html).toContain('Google Account Connected (Cloud Backup Active)');
     });
+
+    it('uses activeLevel over stale profile.level and prevents Google Offline label wrapping', () => {
+      const html = renderToString(
+        React.createElement(Header, {
+          profile: { ...mockProfile, level: 'N5', currentLessonId: 'n3.l01' },
+          activeLevel: 'N3',
+          todayMinutes: 30,
+          onNavigate: vi.fn(),
+        })
+      );
+
+      const plainText = html.replace(/<!-- -->/g, '');
+      expect(plainText).toContain('N3 Track');
+      expect(plainText).not.toContain('N5 Track');
+      expect(html).toContain('whitespace-nowrap');
+    });
   });
 
   describe('SettingsScreen Google Account & Backup UI', () => {

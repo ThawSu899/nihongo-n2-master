@@ -765,6 +765,7 @@ function AppShell() {
         todayMinutes={todayStudiedMinutes}
         goalMinutes={profile.dailyTargetMinutes || 90}
         profile={profile}
+        activeLevel={focusedLesson?.level}
         onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
         onOpenSearch={() => setIsCommandPaletteOpen(true)}
         onOpenNotesHub={() => setIsNotesHubOpen(true)}
@@ -779,6 +780,7 @@ function AppShell() {
               <>
                 <Header
                   profile={profile}
+                  activeLevel={focusedLesson?.level}
                   todayMinutes={todayStudiedMinutes}
                   onNavigate={navigateToView}
                   isTestActive={isActiveViewTestFocused}
