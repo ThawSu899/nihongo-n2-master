@@ -921,8 +921,8 @@
       "id": "n3.l46.k001",
       "lessonId": "n3.l46",
       "char": "敬",
-      "meaning": "ရိုသေလေးစားသည် (Respect/Honor)",
-      "meaningMy": "ရိုသေလေးစားသည် (Respect/Honor)",
+      "meaning": "Respect / Honor",
+      "meaningMy": "ရိုသေလေးစားသည်",
       "meaningMyanmar": "ရိုသေလေးစားသည် (Respect/Honor)",
       "onyomi": [
         "ケイ",
@@ -975,8 +975,8 @@
       "id": "n3.l46.k002",
       "lessonId": "n3.l46",
       "char": "尊",
-      "meaning": "မြင့်မြတ်သော၊ အဖိုးတန်သော (Precious/Noble/Revere)",
-      "meaningMy": "မြင့်မြတ်သော၊ အဖိုးတန်သော (Precious/Noble/Revere)",
+      "meaning": "Precious / Noble / Revere",
+      "meaningMy": "မြင့်မြတ်သော၊ အဖိုးတန်သော",
       "meaningMyanmar": "မြင့်မြတ်သော၊ အဖိုးတန်သော (Precious/Noble/Revere)",
       "onyomi": [
         "ソン"
@@ -1029,8 +1029,8 @@
       "id": "n3.l46.k003",
       "lessonId": "n3.l46",
       "char": "謙",
-      "meaning": "နှိမ့်ချသည်၊ ရိုးသားတည်ကြည်သည် (Humble/Modest)",
-      "meaningMy": "နှိမ့်ချသည်၊ ရိုးသားတည်ကြည်သည် (Humble/Modest)",
+      "meaning": "Humble / Modest",
+      "meaningMy": "နှိမ့်ချသည်၊ ရိုးသားတည်ကြည်သည်",
       "meaningMyanmar": "နှိမ့်ချသည်၊ ရိုးသားတည်ကြည်သည် (Humble/Modest)",
       "onyomi": [
         "ケン"
@@ -1084,12 +1084,12 @@
       "id": "n3.l46.g001",
       "lessonId": "n3.l46",
       "pattern": "お〜になる / ご〜になる (尊敬語)",
-      "meaning": "... ပြုလုပ်တော်မူသည် (တစ်ဖက်သားအား ရိုသေလေးစားသမှု ပြုခြင်း)",
+      "meaning": "to honorably do ... (Respectful / Sonkeigo)",
       "meaningMy": "... ပြုလုပ်တော်မူသည် (တစ်ဖက်သားအား ရိုသေလေးစားသမှု ပြုခြင်း)",
       "meaningMyanmar": "... ပြုလုပ်တော်မူသည် (တစ်ဖက်သားအား ရိုသေလေးစားသမှု ပြုခြင်း)",
-      "formation": "お + V(ます形 stem) + になる / ご + N(サ変) + になる",
+      "formation": "お + V (ます形 stem) + になる / ご + N (サ変) + になる",
       "explanation": {
-        "en": "အထက်လူကြီး၊ ဧည့်သည် သို့မဟုတ် ဖောက်သည်များ၏ လုပ်ဆောင်ချက်များကို ရိုသေလေးစားစွာ မြှင့်တင်ဖော်ပြသည်။",
+        "en": "Elevates the actions of superiors, guests, or customers to show respect.",
         "my": "အထက်လူကြီး၊ ဧည့်သည် သို့မဟုတ် ဖောက်သည်များ၏ လုပ်ဆောင်ချက်များကို ရိုသေလေးစားစွာ မြှင့်တင်ဖော်ပြသည်။"
       },
       "explanationMy": "အထက်လူကြီး၊ ဧည့်သည် သို့မဟုတ် ဖောက်သည်များ၏ လုပ်ဆောင်ချက်များကို ရိုသေလေးစားစွာ မြှင့်တင်ဖော်ပြသည်။",
@@ -1122,12 +1122,12 @@
       "id": "n3.l46.g002",
       "lessonId": "n3.l46",
       "pattern": "お〜する / ご〜する / いたす (謙譲語)",
-      "meaning": "... ပြုလုပ်ပါရစေ / လုပ်ဆောင်ပေးပါမည် (မိမိကိုယ်ကို နှိမ့်ချခြင်း)",
+      "meaning": "to humbly do ... (Humble / Kenjougo)",
       "meaningMy": "... ပြုလုပ်ပါရစေ / လုပ်ဆောင်ပေးပါမည် (မိမိကိုယ်ကို နှိမ့်ချခြင်း)",
       "meaningMyanmar": "... ပြုလုပ်ပါရစေ / လုပ်ဆောင်ပေးပါမည် (မိမိကိုယ်ကို နှိမ့်ချခြင်း)",
-      "formation": "お + V(ます形 stem) + する (いたす) / ご + N(サ変) + する (いたす)",
+      "formation": "お + V (ます形 stem) + する (いたす) / ご + N (サ変) + する (いたす)",
       "explanation": {
-        "en": "မိမိ (သို့မဟုတ် မိမိအဖွဲ့အစည်း) ၏ လုပ်ဆောင်ချက်ကို နှိမ့်ချဖော်ပြခြင်းဖြင့် တစ်ဖက်သားအပေါ် ရိုသေလေးစားမှုကို ပြသသည်။",
+        "en": "Lowers the actions of the speaker or the speaker's in-group to show deference toward the listener or client.",
         "my": "မိမိ (သို့မဟုတ် မိမိအဖွဲ့အစည်း) ၏ လုပ်ဆောင်ချက်ကို နှိမ့်ချဖော်ပြခြင်းဖြင့် တစ်ဖက်သားအပေါ် ရိုသေလေးစားမှုကို ပြသသည်။"
       },
       "explanationMy": "မိမိ (သို့မဟုတ် မိမိအဖွဲ့အစည်း) ၏ လုပ်ဆောင်ချက်ကို နှိမ့်ချဖော်ပြခြင်းဖြင့် တစ်ဖက်သားအပေါ် ရိုသေလေးစားမှုကို ပြသသည်။",
@@ -1160,12 +1160,12 @@
       "id": "n3.l46.g003",
       "lessonId": "n3.l46",
       "pattern": "特別な敬語動詞 (Special Keigo Verbs)",
-      "meaning": "အထူးလေးစားသမှုနှင့် နှိမ့်ချသမှု ကြိယာများ",
+      "meaning": "Special Keigo Verbs (Respectful vs Humble)",
       "meaningMy": "အထူးလေးစားသမှုနှင့် နှိမ့်ချသမှု ကြိယာများ",
       "meaningMyanmar": "အထူးလေးစားသမှုနှင့် နှိမ့်ချသမှု ကြိယာများ",
-      "formation": "尊敬語 (おっしゃる/召し上がる/ご覧になる) vs 謙譲語 (申し上げる/いただく/拝見する/参る/伺う)",
+      "formation": "尊敬語 (おっしゃる / 召し上がる / ご覧になる) vs 謙譲語 (申し上げる / いただく / 拝見する / 参る / 伺う)",
       "explanation": {
-        "en": "အခြေခံ အသုံးအများဆုံး ကြိယာများဖြစ်ပြီး စီးပွားရေးနှင့် နေ့စဉ်ဆက်ဆံရေးတွင် မဖြစ်မနေ တိကျစွာ ခွဲခြားအသုံးပြုရသည်။",
+        "en": "Core irregular honorific and humble verbs used frequently in business and everyday polite communication that must be distinguished accurately.",
         "my": "အခြေခံ အသုံးအများဆုံး ကြိယာများဖြစ်ပြီး စီးပွားရေးနှင့် နေ့စဉ်ဆက်ဆံရေးတွင် မဖြစ်မနေ တိကျစွာ ခွဲခြားအသုံးပြုရသည်။"
       },
       "explanationMy": "အခြေခံ အသုံးအများဆုံး ကြိယာများဖြစ်ပြီး စီးပွားရေးနှင့် နေ့စဉ်ဆက်ဆံရေးတွင် မဖြစ်မနေ တိကျစွာ ခွဲခြားအသုံးပြုရသည်။",
@@ -1200,9 +1200,9 @@
       "id": "n3.l46.s001",
       "lessonId": "n3.l46",
       "ja": "ビジネスの現場では、適切な敬語を使いこなすことが信頼関係の基礎となります。",
-      "kana": "ビジネスの現場では、適切な敬語を使いこなすことが信頼関係の基礎となります。",
+      "kana": "ビジネスのげんばでは、てきせつなけいごをつかいこなすことがしんらいかんけいのきそとなります。",
       "translation": {
-        "en": "Bijinesu no genba de wa, tekisetsu na keigo o tsukaikonasu koto ga shinraikankei no kiso to narimasu.",
+        "en": "In business settings, using appropriate honorific language effectively forms the foundation of trust.",
         "my": "စီးပွားရေးလုပ်ငန်းခွင်တွင် သင့်လျော်သော ယဉ်ကျေးစကားလုံးများကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်ခြင်းသည် ယုံကြည်မှုတည်ဆောက်ရေး၏ အခြေခံဖြစ်ပါသည်။"
       },
       "translationMy": "စီးပွားရေးလုပ်ငန်းခွင်တွင် သင့်လျော်သော ယဉ်ကျေးစကားလုံးများကို ကျွမ်းကျင်စွာ အသုံးပြုနိုင်ခြင်းသည် ယုံကြည်မှုတည်ဆောက်ရေး၏ အခြေခံဖြစ်ပါသည်။",
@@ -1257,9 +1257,9 @@
       "id": "n3.l46.s002",
       "lessonId": "n3.l46",
       "ja": "先輩に対する尊敬の念と、自分を振り返る謙虚な謙遜の心を併せ持つことが大切です。",
-      "kana": "先輩に対する尊敬の念と、自分を振り返る謙虚な謙遜の心を併せ持つことが大切です。",
+      "kana": "せんぱいにたいするそんけいのねんと、じぶんをふりかえるけんきょなけんそんのこころをあわせもつことがたいせつです。",
       "translation": {
-        "en": "Senpai ni taisuru sonkei no nen to, jibun o furikaeru kenkyo na kenson no kokoro o awasemotsu koto ga taisetsu desu.",
+        "en": "It is important to combine respect for seniors with a humble, modest mindset that reflects on oneself.",
         "my": "စီနီယာအပေါ် ကြည်ညိုလေးစားသော စိတ်ထားနှင့် မိမိကိုယ်ကို ပြန်လည်ဆန်းစစ်သည့် နှိမ့်ချရိုးသားသော နှလုံးသားကို ယှဉ်တွဲပိုင်ဆိုင်ရန် အရေးကြီးပါသည်။"
       },
       "translationMy": "စီနီယာအပေါ် ကြည်ညိုလေးစားသော စိတ်ထားနှင့် မိမိကိုယ်ကို ပြန်လည်ဆန်းစစ်သည့် နှိမ့်ချရိုးသားသော နှလုံးသားကို ယှဉ်တွဲပိုင်ဆိုင်ရန် အရေးကြီးပါသည်။",
@@ -1286,9 +1286,9 @@
       "id": "n3.l46.s003",
       "lessonId": "n3.l46",
       "ja": "謙譲語を使って、来週の会議日程をメールでご連絡いたします。",
-      "kana": "謙譲語を使って、来週の会議日程をメールでご連絡いたします。",
+      "kana": "けんじょうごをつかって、らいしゅうのかいぎにっていをメールでごれんらくいたします。",
       "translation": {
-        "en": "Kenjougo o tsukatte, raishuu no kaigi nittei o meeru de gorenraku itashimasu.",
+        "en": "I will use humble language to inform you of next week's meeting schedule by email.",
         "my": "နှိမ့်ချစကားလုံးကို အသုံးပြု၍ လာမည့်အပတ် အစည်းအဝေးအစီအစဉ်ကို အီးမေးလ်ဖြင့် ဆက်သွယ်အကြောင်းကြားပါမည်။"
       },
       "translationMy": "နှိမ့်ချစကားလုံးကို အသုံးပြု၍ လာမည့်အပတ် အစည်းအဝေးအစီအစဉ်ကို အီးမေးလ်ဖြင့် ဆက်သွယ်အကြောင်းကြားပါမည်။",
@@ -1315,9 +1315,9 @@
       "id": "n3.l46.s004",
       "lessonId": "n3.l46",
       "ja": "お客様を応接室にご案内し、温かいお茶を召し上がっていただきました。",
-      "kana": "お客様を応接室にご案内し、温かいお茶を召し上がっていただきました。",
+      "kana": "おきゃくさまをおうせつしつにごあんないし、あたたかいおちゃをめしあがっていただきました。",
       "translation": {
-        "en": "Okyakusama o oosetsushitsu ni goannai shi, atatakai ocha o meshiagatte itadakimashita.",
+        "en": "We guided the guest to the reception room and served them warm tea.",
         "my": "ဧည့်သည်တော်အား ဧည့်ခန်းမသို့ လမ်းညွှန်ပို့ဆောင်ပေးပြီး နွေးထွေးသော လက်ဖက်ရည်ကို သုံးဆောင်စေခဲ့ပါသည်။"
       },
       "translationMy": "ဧည့်သည်တော်အား ဧည့်ခန်းမသို့ လမ်းညွှန်ပို့ဆောင်ပေးပြီး နွေးထွေးသော လက်ဖက်ရည်ကို သုံးဆောင်စေခဲ့ပါသည်။",
@@ -1344,9 +1344,9 @@
       "id": "n3.l46.s005",
       "lessonId": "n3.l46",
       "ja": "社長がおっしゃった方針のパンフレットを、皆様でご覧になりましたか。",
-      "kana": "社長がおっしゃった方針のパンフレットを、皆様でご覧になりましたか。",
+      "kana": "しゃちょうがおっしゃったほうしんのパンフレットを、みなさまでごらんになりましたか。",
       "translation": {
-        "en": "Shachou ga osshatta houshin no panfuretto o, minasama de goran ni narimashita ka.",
+        "en": "Have you all looked at the brochure outlining the policy the president mentioned?",
         "my": "ဥက္ကဋ္ဌကြီး မိန့်ကြားတော်မူခဲ့သော မူဝါဒလက်ကမ်းစာစောင်ကို အားလုံး ကြည့်ရှုတော်မူပြီးပါပြီလားခင်ဗျာ။"
       },
       "translationMy": "ဥက္ကဋ္ဌကြီး မိန့်ကြားတော်မူခဲ့သော မူဝါဒလက်ကမ်းစာစောင်ကို အားလုံး ကြည့်ရှုတော်မူပြီးပါပြီလားခင်ဗျာ။",
@@ -1373,9 +1373,9 @@
       "id": "n3.l46.s006",
       "lessonId": "n3.l46",
       "ja": "その件につきましては私もよく存じておりますので、明日御社へ伺い参ります。",
-      "kana": "その件につきましては私もよく存じておりますので、明日御社へ伺い参ります。",
+      "kana": "そのけんにつきましてはわたくしもよくぞんじておりますので、あしたおんしゃへうかがいまいります。",
       "translation": {
-        "en": "Sono ken ni tsukimashite wa watashi mo yoku zonjite orimasu node, ashita onsha e ukagai mairimasu.",
+        "en": "I am well aware of that matter too, so I will visit your company tomorrow.",
         "my": "ထိုကိစ္စနှင့် ပတ်သက်၍ ကျွန်တော်လည်း ကောင်းစွာ သိရှိပါသဖြင့် မနက်ဖြန် လူကြီးမင်းတို့ထံသို့ လာရောက်တွေ့ဆုံပါမည်ခင်ဗျာ။"
       },
       "translationMy": "ထိုကိစ္စနှင့် ပတ်သက်၍ ကျွန်တော်လည်း ကောင်းစွာ သိရှိပါသဖြင့် မနက်ဖြန် လူကြီးမင်းတို့ထံသို့ လာရောက်တွေ့ဆုံပါမည်ခင်ဗျာ။",
@@ -1398,6 +1398,180 @@
         "updatedAt": "2026-11-06T10:00:00Z",
         "rev": 2
       }
+    },
+    {
+      "id": "n3.l46.s007",
+      "lessonId": "n3.l46",
+      "ja": "課長はもうすぐ会議室にお戻りになります。",
+      "kana": "かちょうはもうすぐかいぎしつにおもどりになります。",
+      "translation": {
+        "en": "The section manager will return to the meeting room shortly.",
+        "my": "ဌာနစိတ်မှူးသည် မကြာမီ အစည်းအဝေးခန်းမသို့ ပြန်လည်ကြွရောက်လာပါမည်။"
+      },
+      "translationMy": "ဌာနစိတ်မှူးသည် မကြာမီ အစည်းအဝေးခန်းမသို့ ပြန်လည်ကြွရောက်လာပါမည်။",
+      "vocabIds": [
+        "n3.l46.v001"
+      ],
+      "grammarIds": [
+        "n3.l46.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.339Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l46.s008",
+      "lessonId": "n3.l46",
+      "ja": "お客様は間取りと防音設備をじっくりご確認になりました。",
+      "kana": "おきゃくさまはまどりとぼうおんせつびをじっくりごかくにんになりました。",
+      "translation": {
+        "en": "The customer carefully checked the floor plan and soundproofing facilities.",
+        "my": "ဖောက်သည်သည် အခန်းဖွဲ့စည်းပုံနှင့် အသံလုံစက်ကိရိယာများကို သေချာစွာ စစ်ဆေးကြည့်ရှုတော်မူခဲ့ပါသည်။"
+      },
+      "translationMy": "ဖောက်သည်သည် အခန်းဖွဲ့စည်းပုံနှင့် အသံလုံစက်ကိရိယာများကို သေချာစွာ စစ်ဆေးကြည့်ရှုတော်မူခဲ့ပါသည်။",
+      "vocabIds": [
+        "n3.l46.v029",
+        "n3.l46.v030"
+      ],
+      "grammarIds": [
+        "n3.l46.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.339Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l46.s009",
+      "lessonId": "n3.l46",
+      "ja": "敷金と礼金の内訳について、後ほど詳しくご説明いたします。",
+      "kana": "しききんとれいきんのうちわけについて、のちほどくわしくごせつめいいたします。",
+      "translation": {
+        "en": "I will explain the breakdown of the security deposit and key money in detail shortly.",
+        "my": "အာမခံစပေါ်ငွေနှင့် ကျေးဇူးတင်ကြေး အသေးစိတ်ခွဲခြမ်းချက်ကို မကြာမီ အသေးစိတ် ရှင်းပြပေးပါမည်။"
+      },
+      "translationMy": "အာမခံစပေါ်ငွေနှင့် ကျေးဇူးတင်ကြေး အသေးစိတ်ခွဲခြမ်းချက်ကို မကြာမီ အသေးစိတ် ရှင်းပြပေးပါမည်။",
+      "vocabIds": [
+        "n3.l46.v022",
+        "n3.l46.v023"
+      ],
+      "grammarIds": [
+        "n3.l46.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.339Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l46.s010",
+      "lessonId": "n3.l46",
+      "ja": "個人情報保護のため、暗証番号は窓口でお伺いしません。",
+      "kana": "こじんじょうほうほごのため、あんしょうばんごうはまどぐちでおうかがいしません。",
+      "translation": {
+        "en": "To protect personal information, we will not ask for your PIN at the counter.",
+        "my": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေးအတွက် လျှို့ဝှက်နံပါတ်ကို ကောင်တာတွင် မေးမြန်းခြင်း မပြုပါ။"
+      },
+      "translationMy": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေးအတွက် လျှို့ဝှက်နံပါတ်ကို ကောင်တာတွင် မေးမြန်းခြင်း မပြုပါ။",
+      "vocabIds": [
+        "n3.l46.v017",
+        "n3.l46.v019"
+      ],
+      "grammarIds": [
+        "n3.l46.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.339Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l46.s011",
+      "lessonId": "n3.l46",
+      "ja": "不動産屋の担当者が「明日十時に伺います」と丁寧に連絡しました。",
+      "kana": "ふどうさんやのたんとうしゃが「あしたじゅうじにうかがいます」とていねいにれんらくしました。",
+      "translation": {
+        "en": "The real estate agent politely contacted us saying, \"I will visit at ten o'clock tomorrow.\"",
+        "my": "အိမ်ခြံမြေအကျိုးဆောင်ကုမ္ပဏီမှ တာဝန်ခံက \"မနက်ဖြန် ၁၀ နာရီတွင် လာရောက်ပါမည်\" ဟု ယဉ်ကျေးစွာ ဆက်သွယ်အကြောင်းကြားခဲ့ပါသည်။"
+      },
+      "translationMy": "အိမ်ခြံမြေအကျိုးဆောင်ကုမ္ပဏီမှ တာဝန်ခံက \"မနက်ဖြန် ၁၀ နာရီတွင် လာရောက်ပါမည်\" ဟု ယဉ်ကျေးစွာ ဆက်သွယ်အကြောင်းကြားခဲ့ပါသည်။",
+      "vocabIds": [
+        "n3.l46.v008",
+        "n3.l46.v020"
+      ],
+      "grammarIds": [
+        "n3.l46.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.339Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l46.s012",
+      "lessonId": "n3.l46",
+      "ja": "水道料金と電気料金の明細をすでにご覧になりましたでしょうか。",
+      "kana": "すいどうりょうきんとでんきりょうきんのめいさいをすでにごらんになりましたでしょうか。",
+      "translation": {
+        "en": "Have you already had a chance to look at the water and electricity bill statements?",
+        "my": "ရေမီတာခနှင့် လျှပ်စစ်မီတာခ စာရင်းရှင်းတမ်းများကို ကြည့်ရှုတော်မူပြီးပါပြီလားခင်ဗျာ။"
+      },
+      "translationMy": "ရေမီတာခနှင့် လျှပ်စစ်မီတာခ စာရင်းရှင်းတမ်းများကို ကြည့်ရှုတော်မူပြီးပါပြီလားခင်ဗျာ။",
+      "vocabIds": [
+        "n3.l46.v011",
+        "n3.l46.v013",
+        "n3.l46.v014"
+      ],
+      "grammarIds": [
+        "n3.l46.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.339Z",
+        "rev": 1
+      }
     }
   ],
   "reading": {
@@ -1406,9 +1580,9 @@
     "title": "敬語の本質とコミュニケーションの調和",
     "level": "N3",
     "text": "敬語は、単なる言葉の装飾や形式的なルールではなく、他者への敬意と思いやりの心を言語化したものです。日本社会においては、相手との心理的距離や上下関係、場面の改まり度合いに応じて適切な言葉を選ぶことが重要視されます。敬語には大きく分けて、相手を高める「尊敬語」、自分側をへりくだる「謙譲語」、そして言葉遣いを上品にする「丁寧語」があります。ビジネスの場では、自分側の行為に尊敬語を使ってしまったり、相手の行為に謙譲語を使ってしまう誤用が散見されます。例えば、お客様に向かって「私がご覧になりました」と言うのは不適切であり、「私が拝見しました」と謙譲語を用いるのが正しい表現です。しかし、形式ばかりに気を取られて過剰な敬語を使ってしまうと、かえって慇懃無礼となり相手に不快感を与えることもあります。最も大切なのは、相手の立場に配慮し、心からの尊敬と感謝を込めて誠実に言葉を届ける姿勢なのです。",
-    "kanaText": "敬語は、単なる言葉の装飾や形式的なルールではなく、他者への敬意と思いやりの心を言語化したものです。日本社会においては、相手との心理的距離や上下関係、場面の改まり度合いに応じて適切な言葉を選ぶことが重要視されます。敬語には大きく分けて、相手を高める「尊敬語」、自分側をへりくだる「謙譲語」、そして言葉遣いを上品にする「丁寧語」があります。ビジネスの場では、自分側の行為に尊敬語を使ってしまったり、相手の行為に謙譲語を使ってしまう誤用が散見されます。例えば、お客様に向かって「私がご覧になりました」と言うのは不適切であり、「私が拝見しました」と謙譲語を用いるのが正しい表現です。しかし、形式ばかりに気を取られて過剰な敬語を使ってしまうと、かえって慇懃無礼となり相手に不快感を与えることもあります。最も大切なのは、相手の立場に配慮し、心からの尊敬と感謝を込めて誠実に言葉を届ける姿勢なのです。",
-    "translation": "敬語の本質とコミュニケーションの調和",
-    "translationMy": "敬語の本質とコミュニケーションの調和",
+    "kanaText": "けいごは、たんなることばのそうしょくやけいしきてきなルールではなく、たしゃへのけいいとおもいやりのこころをげんごかしたものです。にほんしゃかいにおいては、あいてとのしんりてききょりやじょうげかんけい、ばめんのあらたまりどあいにおうじててきせつなことばをえらぶことがじゅうようしされます。けいごにはおおきくわけて、あいてをたかめる「そんけいご」、じぶんがわをへりくだる「けんじょうご」、そしてことばづかいをじょうひんにする「ていねいご」があります。ビジネスのばでは、じぶんがわのこういにそんけいごをつかってしまったり、あいてのこういにけんじょうごをつかってしまうごようがさんけんされます。たとえば、おきゃくさまにむかって「わたしがごらんになりました」というのはふてきせつであり、「わたしがはいけんしました」とけんじょうごをもちいるのがただしいひょうげんです。しかし、けいしきばかりにきをとられてかじょうなけいごをつかってしまうと、かえっていんぎんぶれいとなりあいてにふかいかんをあたえることもあります。もっともたいせつなのは、あいてのたちばにはいりょし、こころからのそんけいとかんしゃをこめてせいじつにことばをとどけるしせいなのです。",
+    "translation": "Keigo is not merely verbal decoration or a rigid set of formal rules; it is the verbal expression of respect and consideration for others. In Japanese society, choosing appropriate language according to psychological distance, social hierarchy, and formality of the situation is strongly emphasized. Broadly, keigo divides into \"sonkeigo\" (respectful language that elevates the other person), \"kenjougo\" (humble language that lowers oneself or one's side), and \"teineigo\" (polite language that refines speech). In business settings, mistakes such as using respectful language for one's own actions or humble language for the other person's actions are often seen. For example, saying \"Watashi ga goran ni narimashita\" to a client is incorrect; the proper humble expression is \"Watashi ga haiken shimashita.\" However, focusing excessively on form and overusing keigo can paradoxically sound overly polite to the point of rudeness and cause discomfort. What matters most is considering the other person's position and conveying your words sincerely with heartfelt respect and gratitude.",
+    "translationMy": "ယဉ်ကျေးစကား (Keigo) သည် စကားလုံးအလှဆင်မှု သို့မဟုတ် ပုံစံကျစည်းမျဉ်း သက်သက်မဟုတ်ဘဲ အခြားသူအပေါ် ထားရှိသော လေးစားမှုနှင့် ကိုယ်ချင်းစာစိတ်ကို စကားလုံးဖြင့် ဖော်ပြခြင်း ဖြစ်ပါသည်။ ဂျပန်လူ့အဖွဲ့အစည်းတွင် တစ်ဖက်သားနှင့် စိတ်ပိုင်းဆိုင်ရာ နီးစပ်မှု၊ အဆင့်အတန်းကွာဟမှုနှင့် အခြေအနေ၏ တရားဝင်ဖြစ်မှုအလိုက် သင့်လျော်သော စကားလုံးများ ရွေးချယ်သုံးစွဲရန် အထူးအလေးထားကြပါသည်။ ယဉ်ကျေးစကားကို အဓိကအားဖြင့် တစ်ဖက်သားကို မြှင့်တင်ပြောဆိုသည့် \"ဆွန်းခဲအိဂို (လေးစားသမှုစကား)\"၊ မိမိဘက်ကို နှိမ့်ချပြောဆိုသည့် \"ခန်းဂျောဂို (နှိမ့်ချသမှုစကား)\" နှင့် စကားအသုံးအနှုန်း ယဉ်ကျေးသိမ်မွေ့စေသည့် \"တဲအိနဲအိဂို (ယဉ်ကျေးစကား)\" ဟူ၍ သုံးမျိုး ခွဲခြားနိုင်ပါသည်။ စီးပွားရေးလုပ်ငန်းခွင်များတွင် မိမိဘက်၏ လုပ်ရပ်အတွက် လေးစားသမှုစကား မှားသုံးမိခြင်း သို့မဟုတ် တစ်ဖက်သား၏ လုပ်ရပ်အတွက် နှိမ့်ချသမှုစကား မှားသုံးမိခြင်းများကို မကြာခဏ တွေ့ရတတ်ပါသည်။ ဥပမာအားဖြင့် ဖောက်သည်အား \"ကျွန်တော်က ကြည့်ရှုတော်မူခဲ့ပါသည် (私がご覧になりました)\" ဟု ပြောဆိုခြင်းသည် မသင့်လျော်ဘဲ \"ကျွန်တော်က ကြည့်ရှုလေ့လာခဲ့ပါသည် (私が拝見しました)\" ဟု နှိမ့်ချသမှုစကားဖြင့် သုံးခြင်းကသာ မှန်ကန်ပါသည်။ သို့သော် ပုံစံအပေါ်ချည်းသာ အာရုံစိုက်ပြီး ယဉ်ကျေးစကား အလွန်အကျွံ သုံးစွဲမိပါက အပြင်ပန်းယဉ်ကျေးသော်လည်း အနှစ်သာရကင်းမဲ့သကဲ့သို့ ဖြစ်ကာ တစ်ဖက်သားကို စိတ်မသက်မသာ ဖြစ်စေနိုင်ပါသည်။ အရေးကြီးဆုံးမှာ တစ်ဖက်သား၏ အနေအထားကို ထည့်သွင်းစဉ်းစားပြီး စိတ်ရင်းမှ လေးစားမှုနှင့် ကျေးဇူးတင်စိတ်အပြည့်ဖြင့် ရိုးသားစွာ ပြောဆိုတတ်သည့် သဘောထား ဖြစ်ပါသည်။",
     "questionIds": [
       "n3.l46.q025",
       "n3.l46.q026",
@@ -1467,7 +1641,7 @@
       "B"
     ],
     "transcript": "A: いつも大変お世話になっております。本日は１４時に伺うとお約束しておりました佐藤と申します。\nB: お待ちしておりました。どうぞ応接室へお入りください。お茶をどうぞ召し上がってください。\nA: 恐れ入ります。先日メールでお送りいたしました新製品の資料を、すでにご覧になりましたでしょうか。\nB: ええ、拝見しました。非常に興味深い内容ですね。詳しい条件をご案内いただけますか。",
-    "translation": "A: အမြဲတစေ များစွာ ကူညီစောင့်ရှောက်ပေးမှုအတွက် ကျေးဇူးတင်ရှိပါသည်။ ဒီနေ့ ၁၄ နာရီမှာ လာရောက်တွေ့ဆုံဖို့ ချိန်းဆိုထားတဲ့ ဆာတိုး လို့ ခေါ်ပါတယ်ခင်ဗျာ။\nB: စောင့်မျှော်နေပါ တယ်ခင်ဗျာ။ ကြွပါ၊ ဧည့်ခန်းမထဲ ဝင်တော်မူပါ။ လက်ဖက်ရည် သုံးဆောင်ပါဦးခင်ဗျာ။\nA: အားနာရပါတယ်ခင်ဗျာ။ ပြီးခဲ့တဲ့ရက်က အီးမေးလ်နဲ့ ပေးပို့ခဲ့တဲ့ ထုတ်ကုန်သစ် စာရွက်စာတမ်းကို ကြည့်ရှုတော်မူပြီးပြီလား မသိပါဘူးခင်ဗျာ။\nB: ဟုတ်ကဲ့၊ ကြည့်ရှုပြီးပါပြီခင်ဗျာ။ အရမ်းစိတ်ဝင်စားစရာကောင်းတဲ့ အကြောင်းအရာပါပဲ။ အသေးစိတ် စည်းကမ်းချက်တွေကို ရှင်းပြပေးနိုင်မလားခင်ဗျာ။",
+    "translation": "A: Thank you always for your kind support. My name is Sato, and we had an appointment to visit at 2:00 PM today.\nB: We have been expecting you. Please come into the reception room. Please have some tea.\nA: Thank you very much. Have you already had a chance to review the new product materials I sent by email the other day?\nB: Yes, I looked over them. The content is very interesting. Could you walk me through the detailed terms?",
     "translationMy": "A: အမြဲတစေ များစွာ ကူညီစောင့်ရှောက်ပေးမှုအတွက် ကျေးဇူးတင်ရှိပါသည်။ ဒီနေ့ ၁၄ နာရီမှာ လာရောက်တွေ့ဆုံဖို့ ချိန်းဆိုထားတဲ့ ဆာတိုး လို့ ခေါ်ပါတယ်ခင်ဗျာ။\nB: စောင့်မျှော်နေပါ တယ်ခင်ဗျာ။ ကြွပါ၊ ဧည့်ခန်းမထဲ ဝင်တော်မူပါ။ လက်ဖက်ရည် သုံးဆောင်ပါဦးခင်ဗျာ။\nA: အားနာရပါတယ်ခင်ဗျာ။ ပြီးခဲ့တဲ့ရက်က အီးမေးလ်နဲ့ ပေးပို့ခဲ့တဲ့ ထုတ်ကုန်သစ် စာရွက်စာတမ်းကို ကြည့်ရှုတော်မူပြီးပြီလား မသိပါဘူးခင်ဗျာ။\nB: ဟုတ်ကဲ့၊ ကြည့်ရှုပြီးပါပြီခင်ဗျာ။ အရမ်းစိတ်ဝင်စားစရာကောင်းတဲ့ အကြောင်းအရာပါပဲ။ အသေးစိတ် စည်းကမ်းချက်တွေကို ရှင်းပြပေးနိုင်မလားခင်ဗျာ။",
     "turns": [
       {
@@ -2161,5 +2335,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 46: နေ့စဉ်သုံး ယဉ်ကျေးစကားများ (お〜になる・お〜する・特別敬語)"
 }
