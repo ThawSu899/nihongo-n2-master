@@ -921,8 +921,8 @@
       "id": "n3.l47.k001",
       "lessonId": "n3.l47",
       "char": "話",
-      "meaning": "စကားပြောသည်၊ စကား (Speak/Talk)",
-      "meaningMy": "စကားပြောသည်၊ စကား (Speak/Talk)",
+      "meaning": "Speak / Talk",
+      "meaningMy": "စကားပြောသည်၊ စကား",
       "meaningMyanmar": "စကားပြောသည်၊ စကား (Speak/Talk)",
       "onyomi": [
         "ワ"
@@ -975,8 +975,8 @@
       "id": "n3.l47.k002",
       "lessonId": "n3.l47",
       "char": "語",
-      "meaning": "ဘာသာစကား၊ ပြောကြားသည် (Language/Narrate)",
-      "meaningMy": "ဘာသာစကား၊ ပြောကြားသည် (Language/Narrate)",
+      "meaning": "Language / Narrate",
+      "meaningMy": "ဘာသာစကား၊ ပြောကြားသည်",
       "meaningMyanmar": "ဘာသာစကား၊ ပြောကြားသည် (Language/Narrate)",
       "onyomi": [
         "ゴ"
@@ -1029,8 +1029,8 @@
       "id": "n3.l47.k003",
       "lessonId": "n3.l47",
       "char": "略",
-      "meaning": "အတိုကောက်၊ ချန်လှပ်သည် (Abbreviation/Omit)",
-      "meaningMy": "အတိုကောက်၊ ချန်လှပ်သည် (Abbreviation/Omit)",
+      "meaning": "Abbreviation / Omit",
+      "meaningMy": "အတိုကောက်၊ ချန်လှပ်သည်",
       "meaningMyanmar": "အတိုကောက်၊ ချန်လှပ်သည် (Abbreviation/Omit)",
       "onyomi": [
         "リャク"
@@ -1084,12 +1084,12 @@
       "id": "n3.l47.g001",
       "lessonId": "n3.l47",
       "pattern": "〜ちゃう / 〜じゃう (〜てしまう / 〜でしまう)",
-      "meaning": "... ပစ်လိုက်သည် / ... မိသွားသည် (စကားပြောတို)",
+      "meaning": "completely did / accidentally did (contraction of 〜てしまう / 〜でしまう)",
       "meaningMy": "... ပစ်လိုက်သည် / ... မိသွားသည် (စကားပြောတို)",
       "meaningMyanmar": "... ပစ်လိုက်သည် / ... မိသွားသည် (စကားပြောတို)",
-      "formation": "V(て形 去て) + ちゃう / V(で形 去で) + じゃう",
+      "formation": "V (て形から「て」を除いた形) + ちゃう / V (で形から「で」を除いた形) + じゃう",
       "explanation": {
-        "en": "လုပ်ရပ်တစ်ခု လုံးဝပြီးဆုံးသွားခြင်း သို့မဟုတ် မတော်တဆ မှားယွင်းလုပ်မိ၍ နောင်တရခြင်းကို ဖော်ပြသည့် စကားပြောအသုံးဖြစ်သည်။",
+        "en": "A casual spoken contraction expressing either completion of an action or regret over doing something unintentionally.",
         "my": "လုပ်ရပ်တစ်ခု လုံးဝပြီးဆုံးသွားခြင်း သို့မဟုတ် မတော်တဆ မှားယွင်းလုပ်မိ၍ နောင်တရခြင်းကို ဖော်ပြသည့် စကားပြောအသုံးဖြစ်သည်။"
       },
       "explanationMy": "လုပ်ရပ်တစ်ခု လုံးဝပြီးဆုံးသွားခြင်း သို့မဟုတ် မတော်တဆ မှားယွင်းလုပ်မိ၍ နောင်တရခြင်းကို ဖော်ပြသည့် စကားပြောအသုံးဖြစ်သည်။",
@@ -1122,12 +1122,12 @@
       "id": "n3.l47.g002",
       "lessonId": "n3.l47",
       "pattern": "〜とく / 〜どく (〜ておく / 〜でおく)",
-      "meaning": "... ထားမည် / ... ထားသည် (စကားပြောတို)",
+      "meaning": "do something in advance / leave as is (contraction of 〜ておく / 〜でおく)",
       "meaningMy": "... ထားမည် / ... ထားသည် (စကားပြောတို)",
       "meaningMyanmar": "... ထားမည် / ... ထားသည် (စကားပြောတို)",
-      "formation": "V(て形 去て) + とく / V(で形 去で) + どく",
+      "formation": "V (て形から「て」を除いた形) + とく / V (で形から「で」を除いた形) + どく",
       "explanation": {
-        "en": "အနာဂတ်အတွက် ကြိုတင်ပြင်ဆင်ခြင်း သို့မဟုတ် လက်ရှိအခြေအနေအတိုင်း ထားရှိခြင်းကို ဖော်ပြသော အတိုကောက်စကားဖြစ်သည်။",
+        "en": "A casual spoken contraction expressing doing something ahead of time as preparation or leaving something in a particular state.",
         "my": "အနာဂတ်အတွက် ကြိုတင်ပြင်ဆင်ခြင်း သို့မဟုတ် လက်ရှိအခြေအနေအတိုင်း ထားရှိခြင်းကို ဖော်ပြသော အတိုကောက်စကားဖြစ်သည်။"
       },
       "explanationMy": "အနာဂတ်အတွက် ကြိုတင်ပြင်ဆင်ခြင်း သို့မဟုတ် လက်ရှိအခြေအနေအတိုင်း ထားရှိခြင်းကို ဖော်ပြသော အတိုကောက်စကားဖြစ်သည်။",
@@ -1160,12 +1160,12 @@
       "id": "n3.l47.g003",
       "lessonId": "n3.l47",
       "pattern": "〜なきゃ / 〜なくちゃ (〜なければならない)",
-      "meaning": "... ရမည် / မ... မဖြစ်တော့ဘူး (စကားပြောတို)",
+      "meaning": "have to / must (contraction of 〜なければならない)",
       "meaningMy": "... ရမည် / မ... မဖြစ်တော့ဘူး (စကားပြောတို)",
       "meaningMyanmar": "... ရမည် / မ... မဖြစ်တော့ဘူး (စကားပြောတို)",
-      "formation": "V(ない形 去い) + なきゃ / なくちゃ",
+      "formation": "V (ない形から「い」を除いた形) + なきゃ / なくちゃ",
       "explanation": {
-        "en": "မဖြစ်မနေ လုပ်ဆောင်ရမည့် တာဝန် သို့မဟုတ် အရေးတကြီး လိုအပ်ချက်ကို ဖော်ပြသည့် စကားပြော အတိုကောက်ပုံစံဖြစ်သည်။",
+        "en": "A casual spoken contraction expressing an obligation or urgent necessity to do something.",
         "my": "မဖြစ်မနေ လုပ်ဆောင်ရမည့် တာဝန် သို့မဟုတ် အရေးတကြီး လိုအပ်ချက်ကို ဖော်ပြသည့် စကားပြော အတိုကောက်ပုံစံဖြစ်သည်။"
       },
       "explanationMy": "မဖြစ်မနေ လုပ်ဆောင်ရမည့် တာဝန် သို့မဟုတ် အရေးတကြီး လိုအပ်ချက်ကို ဖော်ပြသည့် စကားပြော အတိုကောက်ပုံစံဖြစ်သည်။",
@@ -1200,9 +1200,9 @@
       "id": "n3.l47.s001",
       "lessonId": "n3.l47",
       "ja": "最近の若い世代の会話では、多くの略語や言葉の省略が話題になっています。",
-      "kana": "最近の若い世代の会話では、多くの略語や言葉の省略が話題になっています。",
+      "kana": "さいきんのわかいせだいのかいわでは、おおくのりゃくごやことばのしょうりゃくがわだいになっています。",
       "translation": {
-        "en": "Saikin no wakai sedai no kaiwa de wa, ooku no ryakugo ya kotoba no shouryaku ga wadai ni natte imasu.",
+        "en": "In conversations among the younger generation lately, many abbreviations and word contractions have become a hot topic.",
         "my": "မကြာသေးမီက လူငယ်မျိုးဆက်များ၏ စကားပြောတွင် အတိုကောက်စကားလုံးများနှင့် ချန်လှပ်ပြောဆိုမှုများစွာသည် လူပြောများသော ခေါင်းစဉ်ဖြစ်နေပါသည်။"
       },
       "translationMy": "မကြာသေးမီက လူငယ်မျိုးဆက်များ၏ စကားပြောတွင် အတိုကောက်စကားလုံးများနှင့် ချန်လှပ်ပြောဆိုမှုများစွာသည် လူပြောများသော ခေါင်းစဉ်ဖြစ်နေပါသည်။",
@@ -1257,9 +1257,9 @@
       "id": "n3.l47.s002",
       "lessonId": "n3.l47",
       "ja": "言語の歴史を学ぶと、美しい物語のように時代とともに変化してきたことが分かります。",
-      "kana": "言語の歴史を学ぶと、美しい物語のように時代とともに変化してきたことが分かります。",
+      "kana": "げんごのれきしをまなぶと、うつくしいものがたりのようにじだいとともにへんかしてきたことがわかります。",
       "translation": {
-        "en": "Gengo no rekishi o manabu to, utsukushii monogatari no you ni jidai to tomo ni henka shite kita koto ga wakarimasu.",
+        "en": "When you study the history of language, you see that it has evolved over time like a beautiful story.",
         "my": "ဘာသာစကား၏ သမိုင်းကြောင်းကို လေ့လာကြည့်လျှင် လှပသော ပုံပြင်ဇာတ်လမ်းတစ်ပုဒ်ကဲ့သို့ ခေတ်ကာလနှင့်အမျှ ပြောင်းလဲလာခဲ့သည်ကို တွေ့မြင်နိုင်ပါသည်။"
       },
       "translationMy": "ဘာသာစကား၏ သမိုင်းကြောင်းကို လေ့လာကြည့်လျှင် လှပသော ပုံပြင်ဇာတ်လမ်းတစ်ပုဒ်ကဲ့သို့ ခေတ်ကာလနှင့်အမျှ ပြောင်းလဲလာခဲ့သည်ကို တွေ့မြင်နိုင်ပါသည်။",
@@ -1286,9 +1286,9 @@
       "id": "n3.l47.s003",
       "lessonId": "n3.l47",
       "ja": "普段からしっかり準備しとかないと、本番で大きな失敗をしちゃいますよ。",
-      "kana": "普段からしっかり準備しとかないと、本番で大きな失敗をしちゃいますよ。",
+      "kana": "ふだんからしっかりじゅんびしとかないと、ほんばんでおおきなしっぱいをしちゃいますよ。",
       "translation": {
-        "en": "Fudan kara shikkari junbi shitokanai to, honban de ookina shippai o shichaimasu yo.",
+        "en": "If you don't prepare properly on a regular basis, you'll end up making a big mistake when it really counts.",
         "my": "ပုံမှန်ကတည်းက သေချာ ပြင်ဆင်မထားဘူးဆိုရင် တကယ့်လက်တွေ့မှာ အမှားကြီး မှားမိသွားလိမ့်မယ်နော်။"
       },
       "translationMy": "ပုံမှန်ကတည်းက သေချာ ပြင်ဆင်မထားဘူးဆိုရင် တကယ့်လက်တွေ့မှာ အမှားကြီး မှားမိသွားလိမ့်မယ်နော်။",
@@ -1316,9 +1316,9 @@
       "id": "n3.l47.s004",
       "lessonId": "n3.l47",
       "ja": "大事な約束の時間をうっかり忘れてしまい、急いで走ってなんとか間に合いました。",
-      "kana": "大事な約束の時間をうっかり忘れてしまい、急いで走ってなんとか間に合いました。",
+      "kana": "だいじなやくそくのじかんをうっかりわすれてしまい、いそいではしってなんとかまにあいました。",
       "translation": {
-        "en": "Daiji na yakusoku no jikan o ukkari wasurete shimai, isoide hashitte nantoka maniaimashita.",
+        "en": "I accidentally forgot the time of an important appointment, so I ran in a hurry and barely made it on time.",
         "my": "အရေးကြီးသော ချိန်းဆိုချိန်ကို သတိမမူဘဲ မေ့သွားခဲ့မိပြီး အလျင်စလို ပြေးသွားကာ မနည်း အချိန်မီခဲ့ပါသည်။"
       },
       "translationMy": "အရေးကြီးသော ချိန်းဆိုချိန်ကို သတိမမူဘဲ မေ့သွားခဲ့မိပြီး အလျင်စလို ပြေးသွားကာ မနည်း အချိန်မီခဲ့ပါသည်။",
@@ -1346,9 +1346,9 @@
       "id": "n3.l47.s005",
       "lessonId": "n3.l47",
       "ja": "電車に乗り遅れちゃうから、急いで駅まで行かなきゃ！",
-      "kana": "電車に乗り遅れちゃうから、急いで駅まで行かなきゃ！",
+      "kana": "でんしゃにのりおくれちゃうから、いそいでえきまでいかなきゃ！",
       "translation": {
-        "en": "Densha ni noriokurechau kara, isoide eki made ikanakya!",
+        "en": "I'm going to miss the train, so I have to hurry to the station!",
         "my": "ရထားလွတ်သွားမိတော့မှာမို့လို့ မြန်မြန် ဘူတာကို သွားရတော့မယ်။"
       },
       "translationMy": "ရထားလွတ်သွားမိတော့မှာမို့လို့ မြန်မြန် ဘူတာကို သွားရတော့မယ်။",
@@ -1374,9 +1374,9 @@
       "id": "n3.l47.s006",
       "lessonId": "n3.l47",
       "ja": "会議で使う資料のコピーを、前もって１０部作っときました。",
-      "kana": "会議で使う資料のコピーを、前もって１０部作っときました。",
+      "kana": "かいぎでつかうしりょうのコピーを、まえもってじゅうぶつくっときました。",
       "translation": {
-        "en": "Kaigi de tsukau shiryou no kopii o, maemotte juubu tsukuttokimashita.",
+        "en": "I made ten copies of the meeting materials in advance.",
         "my": "အစည်းအဝေးတွင် အသုံးပြုမည့် စာရွက်စာတမ်းမိတ္တူကို ကြိုတင်၍ ၁၀ စုံ ပြုလုပ်ထားနှင့်ခဲ့ပါသည်။"
       },
       "translationMy": "အစည်းအဝေးတွင် အသုံးပြုမည့် စာရွက်စာတမ်းမိတ္တူကို ကြိုတင်၍ ၁၀ စုံ ပြုလုပ်ထားနှင့်ခဲ့ပါသည်။",
@@ -1397,6 +1397,180 @@
         "updatedAt": "2026-11-06T10:00:00Z",
         "rev": 2
       }
+    },
+    {
+      "id": "n3.l47.s007",
+      "lessonId": "n3.l47",
+      "ja": "急いでいたから、処方箋を家に忘れちゃった。",
+      "kana": "いそいでいたから、しょほうせんをいえにわすれちゃった。",
+      "translation": {
+        "en": "Because I was in a hurry, I accidentally left my prescription at home.",
+        "my": "အလျင်လိုနေခဲ့လို့ ဆေးစာရွက်ကို အိမ်မှာ မေ့ကျန်ခဲ့မိပြီ။"
+      },
+      "translationMy": "အလျင်လိုနေခဲ့လို့ ဆေးစာရွက်ကို အိမ်မှာ မေ့ကျန်ခဲ့မိပြီ။",
+      "vocabIds": [
+        "n3.l47.v007",
+        "n3.l47.v010",
+        "n3.l47.v025"
+      ],
+      "grammarIds": [
+        "n3.l47.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.623Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l47.s008",
+      "lessonId": "n3.l47",
+      "ja": "疲れてたから、電車で最寄り駅を通り過ぎちゃうところだった。",
+      "kana": "つかれてたから、でんしゃでもよりえきをとおりすぎちゃうところだった。",
+      "translation": {
+        "en": "I was so tired that I almost rode past my nearest station on the train.",
+        "my": "ပင်ပန်းနေခဲ့လို့ ရထားပေါ်မှာ အနီးဆုံးဘူတာကို ကျော်သွားမိတော့မလို ဖြစ်သွားတယ်။"
+      },
+      "translationMy": "ပင်ပန်းနေခဲ့လို့ ရထားပေါ်မှာ အနီးဆုံးဘူတာကို ကျော်သွားမိတော့မလို ဖြစ်သွားတယ်။",
+      "vocabIds": [
+        "n3.l47.v013"
+      ],
+      "grammarIds": [
+        "n3.l47.g001"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.623Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l47.s009",
+      "lessonId": "n3.l47",
+      "ja": "問診票は受付に着く前に、あらかじめ記入しとくよ。",
+      "kana": "もんしんひょうはうけつけにつくまえに、あらかじめきにゅうしとくよ。",
+      "translation": {
+        "en": "I'll fill out the medical questionnaire ahead of time before reaching the reception desk.",
+        "my": "ကျန်းမာရေးမေးခွန်းလွှာကို ဧည့်ကြိုကောင်တာ မရောက်ခင် ကြိုတင်ဖြည့်ထားလိုက်မယ်နော်။"
+      },
+      "translationMy": "ကျန်းမာရေးမေးခွန်းလွှာကို ဧည့်ကြိုကောင်တာ မရောက်ခင် ကြိုတင်ဖြည့်ထားလိုက်မယ်နော်။",
+      "vocabIds": [
+        "n3.l47.v027"
+      ],
+      "grammarIds": [
+        "n3.l47.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.623Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l47.s010",
+      "lessonId": "n3.l47",
+      "ja": "資源ゴミと粗大ゴミの分別収集のルールをメモしといた。",
+      "kana": "しげんゴミとそだいゴミのぶんべつしゅうしゅうのルールをメモしといた。",
+      "translation": {
+        "en": "I jotted down the sorting rules for recyclables and oversized trash in advance.",
+        "my": "ပြန်လည်အသုံးပြုနိုင်သောအမှိုက်နှင့် အမှိုက်ကြီးများ ခွဲခြားစွန့်ပစ်ရမည့် စည်းကမ်းတွေကို ကြိုတင်မှတ်ထားလိုက်ပြီးပြီ။"
+      },
+      "translationMy": "ပြန်လည်အသုံးပြုနိုင်သောအမှိုက်နှင့် အမှိုက်ကြီးများ ခွဲခြားစွန့်ပစ်ရမည့် စည်းကမ်းတွေကို ကြိုတင်မှတ်ထားလိုက်ပြီးပြီ။",
+      "vocabIds": [
+        "n3.l47.v014",
+        "n3.l47.v015",
+        "n3.l47.v016"
+      ],
+      "grammarIds": [
+        "n3.l47.g002"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.623Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l47.s011",
+      "lessonId": "n3.l47",
+      "ja": "調剤薬局が閉まる前に、薬を受け取りに行かなきゃ。",
+      "kana": "ちょうざいやっきょくがしまるまえに、くすりをうけとりにいかなきゃ。",
+      "translation": {
+        "en": "I have to go pick up my medicine before the dispensing pharmacy closes.",
+        "my": "ဆေးစပ်ရောင်းဆိုင် မပိတ်ခင် ဆေးသွားယူရတော့မယ်။"
+      },
+      "translationMy": "ဆေးစပ်ရောင်းဆိုင် မပိတ်ခင် ဆေးသွားယူရတော့မယ်။",
+      "vocabIds": [
+        "n3.l47.v026"
+      ],
+      "grammarIds": [
+        "n3.l47.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.623Z",
+        "rev": 1
+      }
+    },
+    {
+      "id": "n3.l47.s012",
+      "lessonId": "n3.l47",
+      "ja": "血液検査の診断結果を聞きに、今週中に内科へ行かなくちゃ。",
+      "kana": "けつえきけんさのしんだんけっかをききに、こんしゅうちゅうにないかへいかなくちゃ。",
+      "translation": {
+        "en": "I have to go to the internal medicine clinic sometime this week to hear the results of my blood test.",
+        "my": "သွေးစစ်ချက် အဖြေနားထောင်ဖို့ ဒီအပတ်အတွင်း အထွေထွေရောဂါကုဆေးခန်းကို မဖြစ်မနေ သွားရတော့မယ်။"
+      },
+      "translationMy": "သွေးစစ်ချက် အဖြေနားထောင်ဖို့ ဒီအပတ်အတွင်း အထွေထွေရောဂါကုဆေးခန်းကို မဖြစ်မနေ သွားရတော့မယ်။",
+      "vocabIds": [
+        "n3.l47.v017",
+        "n3.l47.v028",
+        "n3.l47.v030"
+      ],
+      "grammarIds": [
+        "n3.l47.g003"
+      ],
+      "audio": {
+        "kind": "tts",
+        "lang": "ja-JP"
+      },
+      "prov": {
+        "source": "Nihongo N2 Master Editorial Team",
+        "license": "CC-BY-4.0",
+        "status": "draft",
+        "updatedAt": "2026-12-22T12:53:23.623Z",
+        "rev": 1
+      }
     }
   ],
   "reading": {
@@ -1405,9 +1579,9 @@
     "title": "生きた日本語と口語のダイナミズム",
     "level": "N3",
     "text": "日本語を学ぶ学習者にとって、教科書で習う丁寧な文法と、日常の会話で耳にする表現との違いに戸惑うことは珍しくありません。特に親しい友人や家族の間では、「〜てしまう」が「〜ちゃう」、「〜ておく」が「〜とく」、「〜なければならない」が「〜なきゃ」のように省略され、テンポよくスピーディーな会話が交わされます。このような縮約表現は、単なる手抜きや崩れた言葉遣いではなく、コミュニケーションを円滑にし、親密さや感情のニュアンスを生き生きと伝える重要な役割を果たしています。普段の会話では堅苦しい敬語を崩すことで心理的な距離を縮め、物語を語り合うような共感を生み出すことができます。もちろん、ビジネスや公式な場では適切な丁寧語や敬語を用いる必要がありますが、状況に応じて生きた口語表現を使いこなせるようになることこそが、自然な日本語運用の醍醐味と言えるでしょう。",
-    "kanaText": "日本語を学ぶ学習者にとって、教科書で習う丁寧な文法と、日常の会話で耳にする表現との違いに戸惑うことは珍しくありません。特に親しい友人や家族の間では、「〜てしまう」が「〜ちゃう」、「〜ておく」が「〜とく」、「〜なければならない」が「〜なきゃ」のように省略され、テンポよくスピーディーな会話が交わされます。このような縮約表現は、単なる手抜きや崩れた言葉遣いではなく、コミュニケーションを円滑にし、親密さや感情のニュアンスを生き生きと伝える重要な役割を果たしています。普段の会話では堅苦しい敬語を崩すことで心理的な距離を縮め、物語を語り合うような共感を生み出すことができます。もちろん、ビジネスや公式な場では適切な丁寧語や敬語を用いる必要がありますが、状況に応じて生きた口語表現を使いこなせるようになることこそが、自然な日本語運用の醍醐味と言えるでしょう。",
-    "translation": "生きた日本語と口語のダイナミズム",
-    "translationMy": "生きた日本語と口語のダイナミズム",
+    "kanaText": "にほんごをまなぶがくしゅうしゃにとって、きょうかしょでならうていねいなぶんぽうと、にちじょうのかいわでみみにするひょうげんとのちがいにとまどうことはめずらしくありません。とくにしたしいゆうじんやかぞくのあいだでは、「〜てしまう」が「〜ちゃう」、「〜ておく」が「〜とく」、「〜なければならない」が「〜なきゃ」のようにしょうりゃくされ、テンポよくスピーディーなかいわがかわされます。このようなしゅくやくひょうげんは、たんなるてぬきやくずれたことばづかいではなく、コミュニケーションをえんかつにし、しんみつさやかんじょうのニュアンスをいきいきとつたえるじゅうようなやくわりをはたしています。ふだんのかいわではかたくるしいけいごをくずすことでしんりてきなきょりをちぢめ、ものがたりをかたりあうようなきょうかんをうみだすことができます。もちろん、ビジネスやこうしきなばではてきせつなていねいごやけいごをもちいるひつようがありますが、じょうきょうにおうじていきたこうごひょうげんをつかいこなせるようになることこそが、しぜんなにほんごうんようのだいごみといえるでしょう。",
+    "translation": "For learners studying Japanese, it is not uncommon to feel puzzled by the gap between the polite grammar taught in textbooks and the expressions heard in everyday conversation. Especially among close friends and family, forms are contracted—such as \"-te shimau\" to \"-chau,\" \"-te oku\" to \"-toku,\" and \"-nakereba naranai\" to \"-nakya\"—creating brisk, fast-paced conversations. These contracted forms are not simply laziness or sloppy speech; they play an important role in smoothing communication and vividly conveying closeness and emotional nuance. In daily conversation, relaxing stiff honorifics shortens psychological distance and fosters empathy like sharing stories together. Of course, appropriate polite and honorific speech is necessary in business and formal settings, but becoming able to use living colloquial expressions according to the situation is the true charm of mastering natural Japanese.",
+    "translationMy": "ဂျပန်စာ လေ့လာနေသူများအတွက် ဖတ်စာအုပ်တွင် သင်ကြားရသည့် ယဉ်ကျေးသော သဒ္ဒါပုံစံနှင့် နေ့စဉ်စကားပြောတွင် ကြားရသည့် အသုံးအနှုန်းများအကြား ကွာဟချက်ကြောင့် အံ့အားသင့်တွေဝေရခြင်းမှာ မထူးဆန်းပါ။ အထူးသဖြင့် ရင်းနှီးသော မိတ်ဆွေများနှင့် မိသားစုများအကြားတွင် \"〜てしまう\" ကို \"〜ちゃう\"၊ \"〜ておく\" ကို \"〜とく\"၊ \"〜なければならない\" ကို \"〜なきゃ\" ဟူ၍ အတိုကောက်ချန်လှပ်ကာ သွက်လက်မြန်ဆန်စွာ စကားပြောဆိုလေ့ရှိကြပါသည်။ ဤကဲ့သို့သော အတိုကောက်အသုံးအနှုန်းများသည် ပေါ့လျော့ခြင်း သို့မဟုတ် ပျက်စီးသော စကားလုံးများ သက်သက်မဟုတ်ဘဲ ဆက်သွယ်ပြောဆိုမှုကို ချောမွေ့စေပြီး ရင်းနှီးမှုနှင့် စိတ်ခံစားချက် အနုစိတ်များကို သက်ဝင်စွာ ဖော်ပြပေးသည့် အရေးကြီးသော အခန်းကဏ္ဍမှ ပါဝင်ပါသည်။ နေ့စဉ်စကားပြောတွင် တင်းကျပ်သော ယဉ်ကျေးစကားကို လျှော့ချပြောဆိုခြင်းဖြင့် စိတ်ပိုင်းဆိုင်ရာ ကွာဟမှုကို လျော့နည်းစေပြီး ပုံပြင်ပြောပြသကဲ့သို့ နားလည်မှုနှင့် စာနာစိတ်ကို ဖြစ်ပေါ်စေပါသည်။ မှန်ပါသည် — စီးပွားရေးနှင့် တရားဝင်နေရာများတွင် သင့်လျော်သော ယဉ်ကျေးစကားကို အသုံးပြုရန် လိုအပ်သော်လည်း အခြေအနေအလိုက် သက်ဝင်နေသော စကားပြောအသုံးအနှုန်းများကို ကျွမ်းကျင်စွာ သုံးနိုင်ခြင်းသည် သဘာဝကျသော ဂျပန်စာအသုံးချမှု၏ စစ်မှန်သော အရသာ ဖြစ်ပါသည်။",
     "questionIds": [
       "n3.l47.q025",
       "n3.l47.q026",
@@ -1466,7 +1640,7 @@
       "B"
     ],
     "transcript": "A: 大変だ！単語帳を部屋に忘れてきちゃった。取りに戻らなきゃ。\nB: もうすぐ図書館閉まっちゃうよ。私のノートをコピーしといたから、これ使いなよ。\nA: 本当に助かった、ありがとう！普段からちゃんと準備しとかないと駄目だね。\nB: 明日の朝は早いから、今夜は要点だけ確認して早く寝なくちゃね。",
-    "translation": "A: ဒုက္ခပါပဲ။ စကားလုံးမှတ်စုစာအုပ်ကို အခန်းထဲမှာ မေ့ကျန်ခဲ့မိပြီ။ ပြန်သွားယူရတော့မယ်။\nB: ခဏနေရင် စာကြည့်တိုက် ပိတ်တော့မှာလေ။ ငါ့မှတ်စုစာအုပ်ကို မိတ္တူကူးထားပြီးသားမို့လို့ ဒါကိုပဲ သုံးလိုက်ပါလား။\nA: တကယ်ပဲ အသက်ရှင်သွားတယ်၊ ကျေးဇူးတင်ပါတယ်ကွယ်။ ပုံမှန်ကတည်းက သေချာ ကြိုမပြင်ဆင်ထားရင် မဖြစ်ဘူးနော်။\nB: မနက်ဖြန်မနက်က စောစောထရမှာမို့လို့ ဒီညတော့ အဓိကအချက်လောက်ပဲ စစ်ဆေးပြီး စောစော အိပ်ရတော့မယ်နော်။",
+    "translation": "A: Oh no! I accidentally left my vocabulary notebook in my room. I have to go back and get it.\nB: The library is going to close soon! I already copied my notes, so go ahead and use these.\nA: You really saved me, thank you! I really need to prepare properly ahead of time.\nB: We have an early morning tomorrow, so tonight let's just check the key points and get to bed early.",
     "translationMy": "A: ဒုက္ခပါပဲ။ စကားလုံးမှတ်စုစာအုပ်ကို အခန်းထဲမှာ မေ့ကျန်ခဲ့မိပြီ။ ပြန်သွားယူရတော့မယ်။\nB: ခဏနေရင် စာကြည့်တိုက် ပိတ်တော့မှာလေ။ ငါ့မှတ်စုစာအုပ်ကို မိတ္တူကူးထားပြီးသားမို့လို့ ဒါကိုပဲ သုံးလိုက်ပါလား။\nA: တကယ်ပဲ အသက်ရှင်သွားတယ်၊ ကျေးဇူးတင်ပါတယ်ကွယ်။ ပုံမှန်ကတည်းက သေချာ ကြိုမပြင်ဆင်ထားရင် မဖြစ်ဘူးနော်။\nB: မနက်ဖြန်မနက်က စောစောထရမှာမို့လို့ ဒီညတော့ အဓိကအချက်လောက်ပဲ စစ်ဆေးပြီး စောစော အိပ်ရတော့မယ်နော်။",
     "turns": [
       {
@@ -2160,5 +2334,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 47: စကားပြော အတိုကောက်ပုံစံများ (〜ちゃう/じゃう・〜とく・〜なきゃ/なくちゃ)"
 }
