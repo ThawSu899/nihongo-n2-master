@@ -1315,7 +1315,7 @@
       "id": "n3.l35.s002",
       "lessonId": "n3.l35",
       "ja": "十分に対策を講じたのに、予想外のトラブルが発生してしまった。",
-      "kana": "じゅうぶんに対策をこうじたのに、よそうがいのとらぶるがはっせいしてしまった。",
+      "kana": "じゅうぶんにたいさくをこうじたのに、よそうがいのとらぶるがはっせいしてしまった。",
       "translation": {
         "en": "Even though we took sufficient countermeasures, unexpected trouble occurred.",
         "my": "ကြိုတင်ကာကွယ်ဖြေရှင်းနည်းများကို လုံလောက်စွာချမှတ်ခဲ့ပါလျက်နှင့် မထင်မှတ်ထားသော ပြဿနာများ ဖြစ်ပွားခဲ့သည်။"
@@ -2387,5 +2387,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 35: ဆန့်ကျင်ဘက်နှင့် မမျှော်လင့်သော ရလဒ်များ (〜のに・〜けれども・〜わりには)"
 }

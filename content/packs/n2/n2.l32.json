@@ -1652,7 +1652,7 @@
     "title": "産業構造の転換と労働市場の相関的推移",
     "level": "N2",
     "text": "近年の急速なデジタル化の進展にしたがって、企業が求める人材像は大きく変貌を遂げている。自動化技術の導入が進むにつれて、定型的な事務作業の需要は減少傾向にある。これに伴って、高度なデータ分析力や戦略的思考を有する専門職への依存度が高まりを見せている。しかしながら、労働市場における人材育成が産業需要に追いつかず、技術的ミスマッチは依然として解消されていない。教育機関と産業界が密接に連携し、時代の推移を見据えた持続可能なリスキリング体制を確立することが急務である。",
-    "kanaText": "きんねんのきゅうそくなデジタルかのしんてんにしたがって、きぎょうがもとめるじんざいぞうはおおきくへんぼうをとげている。じどうかぎじゅつのどうにゅうがすすむにつれて、ていけいてきなじむさぎょうのじゅようはげんしょうけいこうにある。これにともなって、こうどなデータぶんせきりょくやせんりゃくてきしこうをゆうするせんもんしょくへのいぞんどがたかまりをみせている。しかしながら、ろうどうしじょうにおけるじんざいいくせいがさんぎょうじゅように追いつかず、ぎじゅつてきミスマッチはいぜんとしてかいしょうされていない。きょういくきかんとさんぎょうかいがみっせつにれんけいし、じだいのすいいをみすえたじぞくかのうなリスキリングたいせいをかくりつすることがきゅうむである。",
+    "kanaText": "きんねんのきゅうそくなデジタルかのしんてんにしたがって、きぎょうがもとめるじんざいぞうはおおきくへんぼうをとげている。じどうかぎじゅつのどうにゅうがすすむにつれて、ていけいてきなじむさぎょうのじゅようはげんしょうけいこうにある。これにともなって、こうどなデータぶんせきりょくやせんりゃくてきしこうをゆうするせんもんしょくへのいぞんどがたかまりをみせている。しかしながら、ろうどうしじょうにおけるじんざいいくせいがさんぎょうじゅようにおいつかず、ぎじゅつてきミスマッチはいぜんとしてかいしょうされていない。きょういくきかんとさんぎょうかいがみっせつにれんけいし、じだいのすいいをみすえたじぞくかのうなリスキリングたいせいをかくりつすることがきゅうむである。",
     "translation": "In line with the rapid advance of digitalization in recent years, the kind of talent companies seek is undergoing dramatic transformation. As automation technology spreads further, demand for routine clerical work is trending downward. Alongside this, reliance on specialists possessing advanced data analysis and strategic thinking skills is increasing. Nevertheless, talent development in the labor market has not kept pace with industrial demand, and the skills mismatch remains unresolved. Establishing a sustainable reskilling framework through close collaboration between educational institutions and industry, keeping an eye on shifts in the era, is an urgent task.",
     "translationMy": "မကြာသေးမီနှစ်များအတွင်း ဒီဂျစ်တယ်စနစ် လျင်မြန်စွာ ထွန်းကားလာသည်နှင့်အညီ လုပ်ငန်းရှင်များ ရှာဖွေသော ဝန်ထမ်းအရည်အချင်း ပုံသဏ္ဌာန်မှာ ကြီးမားစွာ ပြောင်းလဲလာခဲ့သည်။ အလိုအလျောက် စက်မှုနည်းပညာများ ထည့်သွင်းလာသည်နှင့်အမျှ ပုံမှန်ရုံးလုပ်ငန်းများ၏ ဝယ်လိုအားမှာ လျော့ကျလာသည့် လားရာရှိသည်။ ဤပြောင်းလဲမှုများနှင့်အတူ အဆင့်မြင့် အချက်အလက် ခွဲခြမ်းစိတ်ဖြာနိုင်စွမ်းနှင့် မဟာဗျူဟာမြောက် စဉ်းစားတွေးခေါ်နိုင်သော ကျွမ်းကျင်ပညာရှင်များအပေါ် မှီခိုမှုမှာ မြင့်တက်လာသည်။",
     "questionIds": [
@@ -2400,5 +2400,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N2 Lesson 32: အချိုးကျ ပြောင်းလဲမှုနှင့် အပြန်အလှန် ဆက်စပ်မှုများ (〜にしたがって・〜につれて・〜に伴って)"
 }

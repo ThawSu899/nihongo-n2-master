@@ -1511,7 +1511,7 @@
       "id": "n3.l34.s009",
       "lessonId": "n3.l34",
       "ja": "仮に今回の挑戦が失敗に終わったとしても、貴重な経験になるだろう。",
-      "kana": "かりにこんかいのちょうせんがしっぱいに終わったとしても、きちょうなけいけんになるだろう。",
+      "kana": "かりにこんかいのちょうせんがしっぱいにおわったとしても、きちょうなけいけんになるだろう。",
       "translation": {
         "en": "Even supposing that this challenge ends in failure, it will surely become valuable experience.",
         "my": "အကယ်၍ ယခုတစ်ကြိမ် စိန်ခေါ်မှုသည် ကျရှုံးမှုဖြင့် အဆုံးသတ်သွားသည့်တိုင်အောင် အဖိုးတန်သောအတွေ့အကြုံ ဖြစ်လာပေလိမ့်မည်။"
@@ -2385,5 +2385,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N3 Lesson 34: ဖြစ်လင့်ကစားနှင့် လိုက်လျောသဘောထား အခြေအနေများ (〜ても・〜たって・〜としても)"
 }

@@ -1619,7 +1619,7 @@
     "title": "技術進歩の二面性と現代社会の選択",
     "level": "N2",
     "text": "人工知能や情報ネットワークの飛躍的な進化は、日々の生活に前例のない利便性をもたらした。個人の意思決定を支援し、生産性を劇的に向上させる反面、人間の自律的な思考力を奪い去りかねないという深刻な懸念も高まっている。事前の楽観的な予想に反して、格差の是正どころか新たな社会的断絶が顕在化しつつある。効率性を最大化する一方で、倫理的規範の確立を怠れば、技術は人間性を蝕む刃となり得る。我々はいま、利便性と人間性の調和という相反する命題に直面しているのだ。",
-    "kanaText": "じんこうちのうやじょうほうねっとわーくのひやくてきなしんかは、ひびのせいかつにぜんれいのないりべんせいをもたらした。こじんのいしけっていをしえんし、せいさんせいをげきてきにこうじょうさせるはんめん、にんげんのじりつてきなしこうりょくをうばいさりかねないというしんこくなけねんもたかまっている。じぜんのらっかんてきなよそくにはんして、かくさのぜせいどころかあらたなしゃかいてきだんぜつがけんざい化しつつある。こうりつせいをさいだいかするいっぽうで、りんりてききはんのかくりつをおこたれば、ぎじゅつはにんげんせいをむしばむやいばとなりえる。われわれはいま、りべんせいとにんげんせいのちょうわというあいはんするめいだいにちょくめんしているのだ。",
+    "kanaText": "じんこうちのうやじょうほうねっとわーくのひやくてきなしんかは、ひびのせいかつにぜんれいのないりべんせいをもたらした。こじんのいしけっていをしえんし、せいさんせいをげきてきにこうじょうさせるはんめん、にんげんのじりつてきなしこうりょくをうばいさりかねないというしんこくなけねんもたかまっている。じぜんのらっかんてきなよそくにはんして、かくさのぜせいどころかあらたなしゃかいてきだんぜつがけんざいかしつつある。こうりつせいをさいだいかするいっぽうで、りんりてききはんのかくりつをおこたれば、ぎじゅつはにんげんせいをむしばむやいばとなりえる。われわれはいま、りべんせいとにんげんせいのちょうわというあいはんするめいだいにちょくめんしているのだ。",
     "translation": "The dramatic evolution of artificial intelligence and information networks has brought unprecedented convenience to daily life. While it supports personal decision-making and dramatically boosts productivity, serious concern is growing that it could rob humans of their ability to think autonomously. Contrary to optimistic prior expectations, far from narrowing inequality, new social divides are becoming increasingly visible. While maximizing efficiency, if we neglect to establish ethical norms, technology can become a blade that erodes humanity. We now face the conflicting proposition of harmonizing convenience with humanity.",
     "questionIds": [
       "n2.l11.q025",
@@ -2348,5 +2348,6 @@
       ],
       "generated": false
     }
-  ]
+  ],
+  "titleMy": "N2 Lesson 11: ဆန့်ကျင်ဘက်နှင့် ကွဲလွဲချက်များ (〜に反して・〜反面・〜一方)"
 }

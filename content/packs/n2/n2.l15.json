@@ -1408,7 +1408,7 @@
       "id": "n2.l15.s005",
       "lessonId": "n2.l15",
       "ja": "古い擁壁に亀裂が生じており、大地震の際に倒壊するおそれがある。",
-      "kana": "ふるいようへきにきれつが生じており、だいじしんのさいにとうかいするおそれがある。",
+      "kana": "ふるいようへきにきれつがしょうじており、だいじしんのさいにとうかいするおそれがある。",
       "translation": {
         "en": "Cracks have formed in the old retaining wall, and there is an apprehension of collapse in a major earthquake.",
         "my": "နံရံဟောင်းတွင် အက်ကွဲကြောင်းများ ပေါ်ပေါက်နေသဖြင့် ငလျင်ကြီးလှုပ်ပါက ပြိုကျနိုင်သည့် စိုးရိမ်ဖွယ်ရာ ရှိသည်။"
@@ -2393,5 +2393,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N2 Lesson 15: အန္တရာယ်၊ စိုးရိမ်မှုနှင့် အလားအလာများ (〜かねない・〜おそれがある・〜気味)"
 }

@@ -1497,7 +1497,7 @@
       "id": "n2.l05.s011",
       "lessonId": "n2.l05",
       "ja": "契約を締結した以上は、いかなる困難が生じようとも約束の期日を守らねばならない。",
-      "kana": "けいやくをていけつしたいじょうは、いかなるこんなんが生じようともやくそくのきじつをまもらねばならない。",
+      "kana": "けいやくをていけつしたいじょうは、いかなるこんなんがしょうじようともやくそくのきじつをまもらねばならない。",
       "translation": {
         "en": "Now that the contract has been executed, the promised deadline must be observed no matter what difficulties arise.",
         "my": "စာချုပ်ကို ချုပ်ဆိုခဲ့ပြီးသည့်အလျောက် မည်သို့ပင် အခက်အခဲများ ကြုံတွေ့ရစေကာမူ သတ်မှတ်ထားသော ရက်စွဲကို မဖြစ်မနေ လိုက်နာရမည် ဖြစ်သည်။"
@@ -2324,5 +2324,6 @@
     "rev": 2,
     "authoringOrigin": "unknown",
     "verificationStatus": "automated-structure-checked"
-  }
+  },
+  "titleMy": "N2 Lesson 5: အကြောင်းရင်းနှင့် အကျိုးဆက်များ (～あまり / ～以上は / ～からには)"
 }
