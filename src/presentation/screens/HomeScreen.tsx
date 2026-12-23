@@ -30,6 +30,7 @@ import { ContentLoader } from '../../data/content/content-loader';
 import { db } from '../../data/db/dexie-db';
 import { detectLeechCards } from '../../domain/srs/srs-scheduler';
 import { ReminderBanner } from '../components/ReminderBanner';
+import { DailyLoopCard } from '../components/DailyLoopCard';
 import { LevelMasteryWidget } from '../components/LevelMasteryWidget';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
 import { PageContainer } from '../components/ui/PageContainer';
@@ -54,6 +55,7 @@ interface HomeScreenProps {
   onStartStudy: (lessonId?: string) => void;
   onOpenSrs: () => void;
   onOpenTests: () => void;
+  onOpenTestsTab?: (tab: 'dictation' | 'compare' | 'recall' | 'quarantine') => void;
   onStartWeakSpotFix?: () => void;
   onNavigate: (view: string) => void;
   onSelectLevel?: (level: 'N5' | 'N4' | 'N3' | 'N2') => void;
@@ -79,6 +81,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onStartStudy,
   onOpenSrs,
   onOpenTests,
+  onOpenTestsTab,
   onStartWeakSpotFix,
   onNavigate,
   onSelectLevel,
@@ -456,6 +459,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Compact Offline Schedule Reminder Bar (below Hero so START STUDY stays at top) */}
       <ReminderBanner blocks={dailyPlan.blocks} dateIso={dailyPlan.date} />
+
+      {/* Daily Learning Loop: 1 clear next step + 5 checkable tasks */}
+      <DailyLoopCard
+        dueSrsCount={dueSrsCount}
+        activeLessonId={activeLesson.id}
+        activeLessonLabel={`${activeLesson.level} · D${activeLesson.number} ${activeLesson.title}`}
+        onStartStudy={onStartStudy}
+        onOpenSrs={onOpenSrs}
+        onNavigate={onNavigate}
+        onOpenTestsTab={onOpenTestsTab}
+      />
 
       {/* First-Time Learner Onboarding Checklist Card */}
       {showOnboardingCard && (

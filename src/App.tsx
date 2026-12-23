@@ -1075,6 +1075,13 @@ function AppShell() {
                       onStartStudy={handleStartStudy}
                       onOpenSrs={() => navigateToView('srs')}
                       onOpenTests={() => navigateToView('tests')}
+                      onOpenTestsTab={(tab) => {
+                        appSession?.setTestsFilter((prev) => ({
+                          ...prev,
+                          activeTab: tab,
+                        }));
+                        navigateToView('tests');
+                      }}
                       onStartWeakSpotFix={() => {
                         appSession?.setTestsFilter((prev) => ({
                           ...prev,

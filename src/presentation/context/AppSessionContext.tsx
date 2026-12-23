@@ -62,7 +62,8 @@ export interface TestsFilterState {
     | 'pitch'
     | 'conjugation'
     | 'compare'
-    | 'dictation';
+    | 'dictation'
+    | 'recall';
 }
 
 export interface AITutorSessionState {

@@ -82,6 +82,9 @@ const GrammarCompareLab = lazy(() =>
 const DictationLab = lazy(() =>
   import('../components/DictationLab').then((m) => ({ default: m.DictationLab }))
 );
+const ActiveRecallLab = lazy(() =>
+  import('../components/ActiveRecallLab').then((m) => ({ default: m.ActiveRecallLab }))
+);
 
 const TestsTabFallback: React.FC = () => (
   <LoadingState
@@ -125,7 +128,8 @@ export type TestsScreenTab =
   | 'pitch'
   | 'conjugation'
   | 'compare'
-  | 'dictation';
+  | 'dictation'
+  | 'recall';
 
 interface TestsScreenProps {
   profile: UserProfile;
@@ -271,7 +275,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       activeTestType !== null ||
       activeDrill !== null ||
       isMockExamActive ||
-      ['cram', 'quarantine', 'dokkai', 'choukai', 'scramble', 'pitch', 'compare', 'dictation'].includes(activeTab);
+      ['cram', 'quarantine', 'dokkai', 'choukai', 'scramble', 'pitch', 'compare', 'dictation', 'recall'].includes(activeTab);
 
     if (onDrillActiveChange && prevDrillKeepAliveRef.current !== hasActiveDrillOrTool) {
       prevDrillKeepAliveRef.current = hasActiveDrillOrTool;
@@ -756,6 +760,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
             { id: 'compare' as const, label: 'သဒ္ဒါ နှိုင်းယှဉ် (Compare)', icon: <GitCompare className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
             { id: 'dictation' as const, label: 'နားထောင်ပြီး ရိုက် (Dictation)', icon: <Keyboard className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" /> },
+            { id: 'recall' as const, label: 'တက်ကြွ လေ့ကျင့် (Active Recall)', icon: <Zap className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
             { id: 'scramble' as const, label: '★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
             { id: 'analytics' as const, label: 'Radar Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
             { id: 'quarantine' as const, label: `Leech Quarantine (${quarantineLeeches.length})`, icon: <Bug className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
@@ -1240,6 +1245,19 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             <DictationLab
               initialLevel={profile.level}
               isViewActive={isViewActive && activeTab === 'dictation'}
+              onExit={() => setActiveTab('tests')}
+            />
+          </Suspense>
+        </div>
+      )}
+
+      {/* TAB CONTENT: Active Recall, Context Cloze, Interleaving & Weakness Practice */}
+      {activeTab === 'recall' && (
+        <div className="space-y-4">
+          <Suspense fallback={<TestsTabFallback />}>
+            <ActiveRecallLab
+              initialLevel={profile.level}
+              isViewActive={isViewActive && activeTab === 'recall'}
               onExit={() => setActiveTab('tests')}
             />
           </Suspense>
