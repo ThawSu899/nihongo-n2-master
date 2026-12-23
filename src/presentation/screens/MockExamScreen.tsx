@@ -12,6 +12,7 @@ import {
   Layers,
   ListOrdered,
   Volume2,
+  LogOut,
 } from 'lucide-react';
 import {
   JLPTLevel,
@@ -252,6 +253,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   // Modals & Drawers
   const [isMatrixOpen, setIsMatrixOpen] = useState<boolean>(false);
   const [showSubmitConfirm, setShowSubmitConfirm] = useState<boolean>(false);
+  const [showQuitConfirm, setShowQuitConfirm] = useState<boolean>(false);
   const [scoreReport, setScoreReport] = useState<ExamScoreReport | null>(null);
   const [quarantinedCount, setQuarantinedCount] = useState<number>(0);
 
@@ -302,8 +304,21 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     }).catch(() => {});
   }, [examState, selectedLevel, questions, answers, currentIndex, currentSectionIdx]);
 
+  const stopTimerAndAudio = useCallback(() => {
+    if (timerIntervalRef.current) {
+      clearInterval(timerIntervalRef.current);
+      timerIntervalRef.current = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    sectionAdvancingRef.current = false;
+  }, []);
+
   const handleResumeRecoverableExam = () => {
-    if (!recoverableExam || recoverableExam.targetEndTimeMs <= Date.now()) {
+    const pausedSec = recoverableExam?.pausedRemainingSeconds;
+    const hasPausedTime = typeof pausedSec === 'number' && pausedSec > 0;
+    if (!recoverableExam || (!hasPausedTime && recoverableExam.targetEndTimeMs <= Date.now())) {
       clearExamCheckpoint().catch(() => {});
       setRecoverableExam(null);
       return;
@@ -317,8 +332,12 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     const safeIdx = Math.min(recoverableExam.currentIndex, Math.max(0, recoverableExam.questions.length - 1));
     setCurrentIndex(safeIdx);
     setCurrentSectionIdx(recoverableExam.currentSectionIdx ?? 0);
-    targetEndTimeMsRef.current = recoverableExam.targetEndTimeMs;
-    setSecondsRemaining(Math.max(1, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000)));
+    const remainingSec = hasPausedTime
+      ? pausedSec
+      : Math.max(1, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000));
+    targetEndTimeMsRef.current = Date.now() + remainingSec * 1000;
+    setSecondsRemaining(remainingSec);
+    sectionAdvancingRef.current = false;
     setRecoverableExam(null);
     setExamState('exam');
     feedback?.showToast(`${recoverableExam.level} Mock Exam ပြန်လည်ဆက်လက်ဖြေဆိုနေပါသည်။`, 'info');
@@ -328,6 +347,62 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     await clearExamCheckpoint();
     setRecoverableExam(null);
     feedback?.showToast('ယခင် Mock Exam မှတ်တမ်းကို ရှင်းလင်းပြီးပါပြီ။', 'info');
+  };
+
+  const handleLeaveAndResumeLater = async () => {
+    const liveRemaining =
+      targetEndTimeMsRef.current > Date.now()
+        ? Math.ceil((targetEndTimeMsRef.current - Date.now()) / 1000)
+        : secondsRemaining;
+    const pausedSec = Math.max(1, liveRemaining);
+    stopTimerAndAudio();
+    targetEndTimeMsRef.current = 0;
+    setSecondsRemaining(pausedSec);
+    setShowQuitConfirm(false);
+    setIsMatrixOpen(false);
+    setShowNextSectionConfirm(false);
+    setShowSubmitConfirm(false);
+
+    const checkpointPayload = {
+      level: selectedLevel,
+      questions,
+      answers: answersRef.current,
+      currentIndex,
+      currentSectionIdx: currentSectionIdxRef.current,
+      targetEndTimeMs: Date.now() + pausedSec * 1000,
+      pausedRemainingSeconds: pausedSec,
+    };
+    await saveExamCheckpoint(checkpointPayload).catch(() => {});
+    setRecoverableExam({
+      ...checkpointPayload,
+      kind: 'exam',
+      savedAtMs: Date.now(),
+    });
+    setExamState('lobby');
+    feedback?.showToast(
+      `အချိန် (${formatTime(pausedSec)}) ကို ရပ်နားသိမ်းဆည်းထားပါသည်။ နောက်မှ ပြန်လည်ဆက်ဖြေနိုင်ပါသည်။`,
+      'info'
+    );
+  };
+
+  const handleDiscardAndQuit = async () => {
+    stopTimerAndAudio();
+    targetEndTimeMsRef.current = 0;
+    await clearExamCheckpoint().catch(() => {});
+    setRecoverableExam(null);
+    setShowQuitConfirm(false);
+    setIsMatrixOpen(false);
+    setShowNextSectionConfirm(false);
+    setShowSubmitConfirm(false);
+    setIsRetryMode(false);
+    setQuestions([]);
+    setAnswers({});
+    setCurrentIndex(0);
+    setCurrentSectionIdx(0);
+    setSecondsRemaining(0);
+    setScoreReport(null);
+    setExamState('lobby');
+    feedback?.showToast('စာမေးပွဲကို အမှတ်မတွက်ဘဲ ဖျက်သိမ်းထွက်လိုက်ပါပြီ။', 'info');
   };
 
   // Notify parent if test is active (to hide nav bars)
@@ -747,8 +822,11 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
-                  စာမေးပွဲဖြေဆိုနေစဉ် Page Refresh ဖြစ်သွားသည်ကို IndexedDB မှ ပြန်တွေ့ရှိပါသည်။ ကျန်ရှိချိန်{' '}
-                  {formatTime(Math.max(0, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000)))} မှ ဆက်ဖြေနိုင်ပါသည်။
+                  စာမေးပွဲဖြေဆိုနေစဉ်{' '}
+                  {typeof recoverableExam.pausedRemainingSeconds === 'number' &&
+                  recoverableExam.pausedRemainingSeconds > 0
+                    ? `ရပ်နားသိမ်းဆည်းထားသည်ကို တွေ့ရှိပါသည်။ ရပ်နားထားချိန် ${formatTime(recoverableExam.pausedRemainingSeconds)} မှ ဆက်ဖြေနိုင်ပါသည်။`
+                    : `Page Refresh ဖြစ်သွားသည်ကို IndexedDB မှ ပြန်တွေ့ရှိပါသည်။ ကျန်ရှိချိန် ${formatTime(Math.max(0, Math.ceil((recoverableExam.targetEndTimeMs - Date.now()) / 1000)))} မှ ဆက်ဖြေနိုင်ပါသည်။`}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -979,10 +1057,23 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     return (
       <div className="min-h-screen bg-background text-foreground flex flex-col pb-16">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-xl border-b border-border px-4 py-3 shadow-xs">
-          <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
-            {/* Left: Exam tag + Progress */}
-            <div className="flex items-center space-x-3">
+        <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-xl border-b border-border px-3 sm:px-4 py-3 shadow-xs">
+          <div className="max-w-4xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+            {/* Left: Quit button + Exam tag + Progress */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <Button
+                data-testid="mock-exam-quit-btn"
+                type="button"
+                variant="secondary"
+                size="xs"
+                onClick={() => setShowQuitConfirm(true)}
+                leftIcon={<LogOut className="w-3.5 h-3.5" />}
+                className="font-myanmar leading-[1.68] shrink-0"
+                title="စာမေးပွဲမှ ထွက်မည်"
+                aria-label="ထွက်မည်"
+              >
+                <span className="py-0.5 whitespace-nowrap">ထွက်မည်</span>
+              </Button>
               <StatusBadge tone="indigo" size="sm" className="font-mono font-bold">
                 {selectedLevel} Mock
               </StatusBadge>
@@ -1470,6 +1561,68 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               <span>ကျန်ရှိချိန်:</span>
               <span className="font-bold text-foreground">{formatTime(secondsRemaining)}</span>
             </div>
+          </div>
+        </ModalShell>
+        {/* Quit Exam Confirmation Modal */}
+        <ModalShell
+          isOpen={showQuitConfirm}
+          onClose={() => setShowQuitConfirm(false)}
+          size="sm"
+          icon={<LogOut className="w-5 h-5 text-[var(--tone-amber-fg)]" />}
+          title="စာမေးပွဲမှ ထွက်မည်လား။"
+          subtitle="အဖြေလွှာကို အမှတ်မတွက်ဘဲ ထွက်နိုင်ပါသည်။ အချိန်ရပ်နားပြီး နောက်မှ ပြန်ဆက်ဖြေမလား သို့မဟုတ် စာမေးပွဲကို ဖျက်သိမ်းမလား ရွေးချယ်ပါ။"
+          footer={
+            <div className="flex flex-col gap-2 w-full">
+              <Button
+                data-testid="mock-exam-quit-save-btn"
+                type="button"
+                variant="primary"
+                size="sm"
+                fullWidth
+                onClick={handleLeaveAndResumeLater}
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">နောက်မှ ဆက်ဖြေရန် ထွက်မည်</span>
+              </Button>
+              <Button
+                data-testid="mock-exam-quit-discard-btn"
+                type="button"
+                variant="tint-rose"
+                size="sm"
+                fullWidth
+                onClick={handleDiscardAndQuit}
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">စာမေးပွဲ ဖျက်သိမ်းပြီး ထွက်မည်</span>
+              </Button>
+              <Button
+                data-testid="mock-exam-quit-cancel-btn"
+                type="button"
+                variant="secondary"
+                size="sm"
+                fullWidth
+                onClick={() => setShowQuitConfirm(false)}
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">ဆက်လက်ဖြေဆိုမည်</span>
+              </Button>
+            </div>
+          }
+        >
+          <div
+            data-testid="mock-exam-quit-modal"
+            className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-3.5 space-y-1.5 text-xs font-myanmar leading-[1.68]"
+          >
+            <div className="flex justify-between text-muted-foreground">
+              <span>ဖြေဆိုပြီး မေးခွန်း:</span>
+              <span className="font-bold font-mono text-foreground">
+                {answeredCount} / {questions.length}
+              </span>
+            </div>
+            <div className="flex justify-between text-muted-foreground">
+              <span>ကျန်ရှိချိန်:</span>
+              <span className="font-bold font-mono text-foreground">{formatTime(secondsRemaining)}</span>
+            </div>
+            <p className="text-[11px] text-muted-foreground pt-1 border-t border-border py-0.5">
+              နောက်မှ ဆက်ဖြေရန် ထွက်ပါက အချိန်ကို ရပ်နားသိမ်းဆည်းထားပြီး Lobby တွင် Resume / Discard ပြန်ပေါ်ပါမည်။
+            </p>
           </div>
         </ModalShell>
       </div>

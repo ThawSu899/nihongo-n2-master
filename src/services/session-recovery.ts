@@ -24,6 +24,7 @@ export interface ExamSessionCheckpoint {
   currentIndex: number;
   currentSectionIdx?: number;
   targetEndTimeMs: number;
+  pausedRemainingSeconds?: number;
   savedAtMs: number;
 }
 
@@ -179,7 +180,10 @@ export async function clearLessonCheckpoint(): Promise<void> {
 export async function saveExamCheckpoint(
   checkpoint: Omit<ExamSessionCheckpoint, 'kind' | 'savedAtMs'>
 ): Promise<void> {
-  if (!checkpoint.questions.length || checkpoint.targetEndTimeMs <= Date.now()) {
+  const hasPausedTime =
+    typeof checkpoint.pausedRemainingSeconds === 'number' &&
+    checkpoint.pausedRemainingSeconds > 0;
+  if (!checkpoint.questions.length || (!hasPausedTime && checkpoint.targetEndTimeMs <= Date.now())) {
     return;
   }
   await putCheckpoint<ExamSessionCheckpoint>('active_exam', {
@@ -192,7 +196,11 @@ export async function saveExamCheckpoint(
 export async function loadExamCheckpoint(): Promise<ExamSessionCheckpoint | null> {
   const checkpoint = await getCheckpoint<ExamSessionCheckpoint>('active_exam');
   if (!checkpoint) return null;
-  if (!checkpoint.questions?.length || checkpoint.targetEndTimeMs <= Date.now()) {
+  const hasPausedField = typeof checkpoint.pausedRemainingSeconds === 'number';
+  const isExpired = hasPausedField
+    ? checkpoint.pausedRemainingSeconds! <= 0
+    : checkpoint.targetEndTimeMs <= Date.now();
+  if (!checkpoint.questions?.length || isExpired) {
     await clearExamCheckpoint();
     return null;
   }

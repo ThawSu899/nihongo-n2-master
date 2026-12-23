@@ -171,6 +171,58 @@ describe('Phase 4 Recovery & Polish: IndexedDB Refresh Recovery, Onboarding & Vo
       expect(appSrc).toContain('loadExamCheckpoint');
       expect(appSrc).toContain('loadLessonCheckpoint');
     });
+
+    it('preserves paused mock exam checkpoints across elapsed wall-clock time and exposes quit dialog without grading', async () => {
+      // Save paused checkpoint whose old targetEndTimeMs is already in the past
+      await saveExamCheckpoint({
+        level: 'N3',
+        questions: [{ id: 'q1', section: 'vocabulary', prompt: '本', choices: ['ほん', 'みず', 'き', 'ひ'], correctAnswer: 'ほん' } as any],
+        answers: { q1: { selectedChoice: 'ほん', isFlagged: false } },
+        currentIndex: 0,
+        currentSectionIdx: 1,
+        targetEndTimeMs: Date.now() - 60_000,
+        pausedRemainingSeconds: 745,
+      });
+
+      const paused = await loadExamCheckpoint();
+      expect(paused).not.toBeNull();
+      expect(paused!.pausedRemainingSeconds).toBe(745);
+      expect(paused!.currentSectionIdx).toBe(1);
+
+      // Paused checkpoint with 0 seconds remaining is treated as expired and cleared
+      await saveExamCheckpoint({
+        level: 'N3',
+        questions: [{ id: 'q1' } as any],
+        answers: {},
+        currentIndex: 0,
+        targetEndTimeMs: Date.now() - 60_000,
+        pausedRemainingSeconds: 0,
+      });
+      // Still returns previous valid paused checkpoint because save skipped 0s
+      expect((await loadExamCheckpoint())?.pausedRemainingSeconds).toBe(745);
+
+      const mockExamSrc = readFileSync(
+        resolve(ROOT, 'src/presentation/screens/MockExamScreen.tsx'),
+        'utf8'
+      );
+      expect(mockExamSrc).toContain('data-testid="mock-exam-quit-btn"');
+      expect(mockExamSrc).toContain('ထွက်မည်');
+      expect(mockExamSrc).toContain('data-testid="mock-exam-quit-modal"');
+      expect(mockExamSrc).toContain('data-testid="mock-exam-quit-save-btn"');
+      expect(mockExamSrc).toContain('data-testid="mock-exam-quit-discard-btn"');
+      expect(mockExamSrc).toContain('data-testid="mock-exam-quit-cancel-btn"');
+      expect(mockExamSrc).toContain('pausedRemainingSeconds: pausedSec');
+
+      // Quit handlers must stop timer/audio and never call finalizeExam
+      const leaveIdx = mockExamSrc.indexOf('const handleLeaveAndResumeLater');
+      const startIdx = mockExamSrc.indexOf('// Start Exam Handler');
+      const quitHandlersBlock = mockExamSrc.slice(leaveIdx, startIdx);
+      expect(quitHandlersBlock).toContain('stopTimerAndAudio()');
+      expect(quitHandlersBlock).toContain('saveExamCheckpoint');
+      expect(quitHandlersBlock).toContain('clearExamCheckpoint');
+      expect(quitHandlersBlock).not.toContain('finalizeExam');
+      expect(quitHandlersBlock).not.toContain('persistExamResult');
+    });
   });
 
   describe('2. First-Time Learner Onboarding Card on HomeScreen', () => {
