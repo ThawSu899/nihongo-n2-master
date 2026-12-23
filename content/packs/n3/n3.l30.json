@@ -1660,45 +1660,45 @@
         "ja": "危機管理部長、大型台風の接近によって、市内の河川の水位が急激に上昇しています。現在の状況を報告してください。",
         "kana": "ききかんりぶちょう、おおがたたいふうのせっきんによって、しないのかせんのすいいがきゅうげきにじょうしょうしています。げんざいのじょうきょうをほうこくしてください。",
         "en": "Crisis Management Director, due to the large typhoon’s approach, river levels are rising rapidly. Report the situation.",
-        "my": "Crisis Management Director, due to the large typhoon’s approach, river levels are rising rapidly. Report the situation.",
-        "translationMy": "Crisis Management Director, due to the large typhoon’s approach, river levels are rising rapidly. Report the situation.",
-        "myanmar": "Crisis Management Director, due to the large typhoon’s approach, river levels are rising rapidly. Report the situation."
+        "my": "အကျပ်အတည်းစီမံခန့်ခွဲရေး ဒါရိုက်တာခင်ဗျာ၊ တိုင်ဖွန်းမုန်တိုင်းကြီး နီးကပ်လာလို့ မြို့တွင်း မြစ်ရေမျက်နှာပြင် လျင်မြန်စွာ မြင့်တက်နေတယ်၊ လက်ရှိအခြေအနေကို တင်ပြပေးပါ။",
+        "translationMy": "အကျပ်အတည်းစီမံခန့်ခွဲရေး ဒါရိုက်တာခင်ဗျာ၊ တိုင်ဖွန်းမုန်တိုင်းကြီး နီးကပ်လာလို့ မြို့တွင်း မြစ်ရေမျက်နှာပြင် လျင်မြန်စွာ မြင့်တက်နေတယ်၊ လက်ရှိအခြေအနေကို တင်ပြပေးပါ။",
+        "myanmar": "အကျပ်အတည်းစီမံခန့်ခွဲရေး ဒါရိုက်တာခင်ဗျာ၊ တိုင်ဖွန်းမုန်တိုင်းကြီး နီးကပ်လာလို့ မြို့တွင်း မြစ်ရေမျက်နှာပြင် လျင်မြန်စွာ မြင့်တက်နေတယ်၊ လက်ရှိအခြေအနေကို တင်ပြပေးပါ။"
       },
       {
         "speaker": "部長",
         "ja": "はい。気象庁の雨量予測データによると、今夜半から未明にかけて時間雨量80ミリを超える猛烈な雨が降る見込みです。",
         "kana": "はい。きしょうちょうのうりょうよそくデータによると、こんやはんからみめいにかけてじかんうりょう80ミリをこえるもうれつなあめがふるみこみです。",
         "en": "Yes. Meteorological Agency data expects torrential rains exceeding 80mm/hour from late tonight to dawn.",
-        "my": "Yes. Meteorological Agency data expects torrential rains exceeding 80mm/hour from late tonight to dawn.",
-        "translationMy": "Yes. Meteorological Agency data expects torrential rains exceeding 80mm/hour from late tonight to dawn.",
-        "myanmar": "Yes. Meteorological Agency data expects torrential rains exceeding 80mm/hour from late tonight to dawn."
+        "my": "ဟုတ်ကဲ့။ မိုးလေဝသဌာနရဲ့ မိုးရေချိန် ခန့်မှန်းဒေတာအရ ဒီညနက်ပိုင်းကနေ မနက်အစောပိုင်းအထိ တစ်နာရီ ၈၀ မီလီမီတာကျော် မိုးသည်းထန်စွာ ရွာသွန်းဖို့ ရှိပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့။ မိုးလေဝသဌာနရဲ့ မိုးရေချိန် ခန့်မှန်းဒေတာအရ ဒီညနက်ပိုင်းကနေ မနက်အစောပိုင်းအထိ တစ်နာရီ ၈၀ မီလီမီတာကျော် မိုးသည်းထန်စွာ ရွာသွန်းဖို့ ရှိပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့။ မိုးလေဝသဌာနရဲ့ မိုးရေချိန် ခန့်မှန်းဒေတာအရ ဒီညနက်ပိုင်းကနေ မနက်အစောပိုင်းအထိ တစ်နာရီ ၈၀ မီလီမီတာကျော် မိုးသည်းထန်စွာ ရွာသွန်းဖို့ ရှိပါတယ်။"
       },
       {
         "speaker": "市長",
         "ja": "過去の水害データから見ても、これ以上の降雨によって堤防が決壊する恐れが極めて高いですね。",
         "kana": "かこのすいがいデータからみても、これいじょうのこううによってていぼうがけっかいするおそれがきわめてたかいですね。",
         "en": "Past flood data shows an extremely high risk that levees will breach due to further rainfall.",
-        "my": "Past flood data shows an extremely high risk that levees will breach due to further rainfall.",
-        "translationMy": "Past flood data shows an extremely high risk that levees will breach due to further rainfall.",
-        "myanmar": "Past flood data shows an extremely high risk that levees will breach due to further rainfall."
+        "my": "အတိတ် ရေကြီးဒေတာတွေအရ မိုးထပ်ရွာရင် မြစ်ကမ်းပါး ကျိုးပေါက်နိုင်ခြေ အလွန်မြင့်နေပါပြီ။",
+        "translationMy": "အတိတ် ရေကြီးဒေတာတွေအရ မိုးထပ်ရွာရင် မြစ်ကမ်းပါး ကျိုးပေါက်နိုင်ခြေ အလွန်မြင့်နေပါပြီ။",
+        "myanmar": "အတိတ် ရေကြီးဒေတာတွေအရ မိုးထပ်ရွာရင် မြစ်ကမ်းပါး ကျိုးပေါက်နိုင်ခြေ အလွန်မြင့်နေပါပြီ။"
       },
       {
         "speaker": "部長",
         "ja": "その通りです。暗くなってからの移動は困難を極めることから、明るいうちに高齢者や要介護者から順次避難を開始していただくべきだと判断いたします。",
         "kana": "そのとおりです。くらくなってからのいどうはこんなんをきわめることから、あかるいうちにこうれいしゃやようかいごしゃからじゅんじひなんをかいししていただくべきだとはんだんいたします。",
         "en": "Exactly. From the fact that moving after dark is extremely difficult, vulnerable residents should evacuate while it is light.",
-        "my": "Exactly. From the fact that moving after dark is extremely difficult, vulnerable residents should evacuate while it is light.",
-        "translationMy": "Exactly. From the fact that moving after dark is extremely difficult, vulnerable residents should evacuate while it is light.",
-        "myanmar": "Exactly. From the fact that moving after dark is extremely difficult, vulnerable residents should evacuate while it is light."
+        "my": "မှန်ပါတယ်။ မှောင်သွားပြီးမှ ရွှေ့ပြောင်းရတာ အလွန်ခက်ခဲတာကြောင့် သက်ကြီးရွယ်အိုတွေနဲ့ ထိခိုက်လွယ်သူတွေကို လင်းနေတုန်း စတင်ရွှေ့ပြောင်းစေသင့်တယ်လို့ သုံးသပ်ပါတယ်။",
+        "translationMy": "မှန်ပါတယ်။ မှောင်သွားပြီးမှ ရွှေ့ပြောင်းရတာ အလွန်ခက်ခဲတာကြောင့် သက်ကြီးရွယ်အိုတွေနဲ့ ထိခိုက်လွယ်သူတွေကို လင်းနေတုန်း စတင်ရွှေ့ပြောင်းစေသင့်တယ်လို့ သုံးသပ်ပါတယ်။",
+        "myanmar": "မှန်ပါတယ်။ မှောင်သွားပြီးမှ ရွှေ့ပြောင်းရတာ အလွန်ခက်ခဲတာကြောင့် သက်ကြီးရွယ်အိုတွေနဲ့ ထိခိုက်လွယ်သူတွေကို လင်းနေတုန်း စတင်ရွှေ့ပြောင်းစေသင့်တယ်လို့ သုံးသပ်ပါတယ်။"
       },
       {
         "speaker": "市長",
         "ja": "分かりました。直ちに市内全域の危険区域に対して「避難指示」を発令し、防災行政無線とスマートフォンの緊急速報によって住民へ迅速に周知徹底を図ってください。",
         "kana": "わかりました。ただちにしないぜんいきのきけんくいきにたいして「ひなんしじ」をはつれいし、ぼうさいぎょうせいむせんとスマートフォンのきんきゅうそくほうによってじゅうみんへじんそくにしゅうちてっていをはかってください。",
         "en": "Understood. Immediately issue an \"Evacuation Order\" for risk zones and notify residents via disaster radio and emergency phone alerts.",
-        "my": "Understood. Immediately issue an \"Evacuation Order\" for risk zones and notify residents via disaster radio and emergency phone alerts.",
-        "translationMy": "Understood. Immediately issue an \"Evacuation Order\" for risk zones and notify residents via disaster radio and emergency phone alerts.",
-        "myanmar": "Understood. Immediately issue an \"Evacuation Order\" for risk zones and notify residents via disaster radio and emergency phone alerts."
+        "my": "နားလည်ပြီ။ မြို့တစ်ခုလုံးရှိ အန္တရာယ်ဇုန်များအတွက် ချက်ချင်း \"ရွှေ့ပြောင်းရေးအမိန့်\" ထုတ်ပြန်ပြီး ဘေးအန္တရာယ် ရေဒီယိုနဲ့ စမတ်ဖုန်း အရေးပေါ်သတိပေးစနစ်တွေကနေ လျင်မြန်စွာ အသိပေးပါ။",
+        "translationMy": "နားလည်ပြီ။ မြို့တစ်ခုလုံးရှိ အန္တရာယ်ဇုန်များအတွက် ချက်ချင်း \"ရွှေ့ပြောင်းရေးအမိန့်\" ထုတ်ပြန်ပြီး ဘေးအန္တရာယ် ရေဒီယိုနဲ့ စမတ်ဖုန်း အရေးပေါ်သတိပေးစနစ်တွေကနေ လျင်မြန်စွာ အသိပေးပါ။",
+        "myanmar": "နားလည်ပြီ။ မြို့တစ်ခုလုံးရှိ အန္တရာယ်ဇုန်များအတွက် ချက်ချင်း \"ရွှေ့ပြောင်းရေးအမိန့်\" ထုတ်ပြန်ပြီး ဘေးအန္တရာယ် ရေဒီယိုနဲ့ စမတ်ဖုန်း အရေးပေါ်သတိပေးစနစ်တွေကနေ လျင်မြန်စွာ အသိပေးပါ။"
       }
     ],
     "questionIds": [

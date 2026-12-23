@@ -1645,7 +1645,62 @@
     ],
     "transcript": "松本：高橋さん、大変なことになりました。大型台風の接近で、今夜私たちが乗る予定だった福岡行きの飛行機が全便欠航になってしまいました。\n高橋：本当ですか！ 明日の朝十時から大事なクライアントとの新支店開設ミーティングがあるのに。\n松本：新幹線も今夜の便は全席満席ですし、明日の朝一番の列車も運行が不透明だそうです。\n高橋：うーん、飛行機が飛ばない以上、明日の早朝の新幹線の自由席に並ぶか、今すぐオンラインでの開催に切り替えてもらうようお願いするしかないですね。\n松本：そうですね。先方の担当者に限らず、相手の役員の方々も交通機関の乱れは十分ご存知のはずです。\n高橋：ええ。無理をして移動でトラブルに巻き込まれるくらいなら、誠心誠意事情を説明してオンライン面談を打診するほかないでしょう。今すぐ電話をかけてみます。",
     "translation": "Matsumoto: Takahashi-san, we have a serious situation. Due to the approaching massive typhoon, all flights to Fukuoka that we were scheduled to take tonight have been canceled.\nTakahashi: Are you serious! Even though we have a crucial meeting with a client tomorrow morning at 10 AM regarding the new branch opening.\nMatsumoto: The Shinkansen is completely booked for tonight as well, and whether tomorrow's first morning train will operate is uncertain.\nTakahashi: Hmm, since airplanes aren't flying, we have no choice but to either line up for unreserved seats on the early morning Shinkansen tomorrow or ask them right now to switch to an online meeting.\nMatsumoto: That's right. Not only our contact person, but the executives on their side must be well aware of the transit disruption.\nTakahashi: Indeed. Rather than pushing ourselves and getting entangled in transit trouble, we have no choice but to explain the circumstances in all sincerity and propose an online interview. I will place a call right now.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "松本",
+        "ja": "高橋さん、大変なことになりました。大型台風の接近で、今夜私たちが乗る予定だった福岡行きの飛行機が全便欠航になってしまいました。",
+        "kana": "たかはしさん、たいへんなことになりました。おおがたたいふうのせっきんで、こんやわたしたちがのるよていだったふくおかゆきのひこうきがぜんびんけっこうになってしまいました。",
+        "en": "Takahashi-san, we have a serious situation. Due to the approaching massive typhoon, all flights to Fukuoka that we were scheduled to take tonight have been canceled.",
+        "my": "တာကာဟာရှီစံ၊ ဒုက္ခကြီးပြီ။ တိုင်ဖွန်းမုန်တိုင်းကြီး နီးကပ်လာလို့ ဒီည ဖူကူအိုကာသွားဖို့ စီစဉ်ထားတဲ့ လေယာဉ်တွေ အကုန် ဖျက်သိမ်းလိုက်ပြီတဲ့။",
+        "translationMy": "တာကာဟာရှီစံ၊ ဒုက္ခကြီးပြီ။ တိုင်ဖွန်းမုန်တိုင်းကြီး နီးကပ်လာလို့ ဒီည ဖူကူအိုကာသွားဖို့ စီစဉ်ထားတဲ့ လေယာဉ်တွေ အကုန် ဖျက်သိမ်းလိုက်ပြီတဲ့။",
+        "myanmar": "တာကာဟာရှီစံ၊ ဒုက္ခကြီးပြီ။ တိုင်ဖွန်းမုန်တိုင်းကြီး နီးကပ်လာလို့ ဒီည ဖူကူအိုကာသွားဖို့ စီစဉ်ထားတဲ့ လေယာဉ်တွေ အကုန် ဖျက်သိမ်းလိုက်ပြီတဲ့။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "本当ですか！ 明日の朝十時から大事なクライアントとの新支店開設ミーティングがあるのに。",
+        "kana": "ほんとうですか！ あしたのあさじゅうじからだいじなクライアントとのしんしてんかいせつミーティングがあるのに。",
+        "en": "Are you serious! Even though we have a crucial meeting with a client tomorrow morning at 10 AM regarding the new branch opening.",
+        "my": "တကယ်ကြီးလား။ မနက်ဖြန် မနက် ၁၀ နာရီမှာ ရုံးခွဲအသစ် ဖွင့်ပွဲအတွက် ဖောက်သည်နဲ့ အရေးကြီးတဲ့ အစည်းအဝေး ရှိနေတာကို။",
+        "translationMy": "တကယ်ကြီးလား။ မနက်ဖြန် မနက် ၁၀ နာရီမှာ ရုံးခွဲအသစ် ဖွင့်ပွဲအတွက် ဖောက်သည်နဲ့ အရေးကြီးတဲ့ အစည်းအဝေး ရှိနေတာကို။",
+        "myanmar": "တကယ်ကြီးလား။ မနက်ဖြန် မနက် ၁၀ နာရီမှာ ရုံးခွဲအသစ် ဖွင့်ပွဲအတွက် ဖောက်သည်နဲ့ အရေးကြီးတဲ့ အစည်းအဝေး ရှိနေတာကို။"
+      },
+      {
+        "speaker": "松本",
+        "ja": "新幹線も今夜の便は全席満席ですし、明日の朝一番の列車も運行が不透明だそうです。",
+        "kana": "しんかんせんもこんやのびんはぜんせきまんせきですし、あしたのあさいちばんのれっしゃもうんこうがふとうめいだそうです。",
+        "en": "The Shinkansen is completely booked for tonight as well, and whether tomorrow's first morning train will operate is uncertain.",
+        "my": "ဒီညအတွက် ရှင်ကန်ဆန်တွေလည်း ခုံအကုန် ပြည့်နေပြီး မနက်ဖြန် မနက်အစောဆုံး ရထား ပြေးမပြေးလည်း မသေချာဘူး။",
+        "translationMy": "ဒီညအတွက် ရှင်ကန်ဆန်တွေလည်း ခုံအကုန် ပြည့်နေပြီး မနက်ဖြန် မနက်အစောဆုံး ရထား ပြေးမပြေးလည်း မသေချာဘူး။",
+        "myanmar": "ဒီညအတွက် ရှင်ကန်ဆန်တွေလည်း ခုံအကုန် ပြည့်နေပြီး မနက်ဖြန် မနက်အစောဆုံး ရထား ပြေးမပြေးလည်း မသေချာဘူး။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "うーん、飛行機が飛ばない以上、明日の早朝の新幹線の自由席に並ぶか、今すぐオンラインでの開催に切り替えてもらうようお願いするしかないですね。",
+        "kana": "うーん、ひこうきがとばないいじょう、あしたのそうちょうのしんかんせんのじゆうせきにならぶか、いますぐオンラインでのかいさいにきりかえてもらうようおねがいするしかないですね。",
+        "en": "Hmm, since airplanes aren't flying, we have no choice but to either line up for unreserved seats on the early morning Shinkansen tomorrow or ask them right now to switch to an online meeting.",
+        "my": "အင်း၊ လေယာဉ် မပျံတော့ မနက်ဖြန် မနက်အစောဆုံး ရှင်ကန်ဆန် လွတ်လပ်ခုံအတွက် တန်းစီမလား၊ အခုချက်ချင်း အွန်လိုင်းအစည်းအဝေး ပြောင်းပေးဖို့ တောင်းဆိုမလား ဆိုတာပဲ ရွေးစရာရှိတော့တယ်။",
+        "translationMy": "အင်း၊ လေယာဉ် မပျံတော့ မနက်ဖြန် မနက်အစောဆုံး ရှင်ကန်ဆန် လွတ်လပ်ခုံအတွက် တန်းစီမလား၊ အခုချက်ချင်း အွန်လိုင်းအစည်းအဝေး ပြောင်းပေးဖို့ တောင်းဆိုမလား ဆိုတာပဲ ရွေးစရာရှိတော့တယ်။",
+        "myanmar": "အင်း၊ လေယာဉ် မပျံတော့ မနက်ဖြန် မနက်အစောဆုံး ရှင်ကန်ဆန် လွတ်လပ်ခုံအတွက် တန်းစီမလား၊ အခုချက်ချင်း အွန်လိုင်းအစည်းအဝေး ပြောင်းပေးဖို့ တောင်းဆိုမလား ဆိုတာပဲ ရွေးစရာရှိတော့တယ်။"
+      },
+      {
+        "speaker": "松本",
+        "ja": "そうですね。先方の担当者に限らず、相手の役員の方々も交通機関の乱れは十分ご存知のはずです。",
+        "kana": "そうですね。せんぽうのたんとうしゃにかぎらず、あいてのやくいんのかたがたもこうつうきかんのみだれはじゅうぶんごぞんじのはずです。",
+        "en": "That's right. Not only our contact person, but the executives on their side must be well aware of the transit disruption.",
+        "my": "ဟုတ်ပါတယ်။ ကိုယ့်ဆက်သွယ်သူတင်မကဘဲ ဟိုဘက်က အမှုဆောင်တွေလည်း ခရီးသွားလာရေး ပြတ်တောက်နေတာကို သိထားမှာပါ။",
+        "translationMy": "ဟုတ်ပါတယ်။ ကိုယ့်ဆက်သွယ်သူတင်မကဘဲ ဟိုဘက်က အမှုဆောင်တွေလည်း ခရီးသွားလာရေး ပြတ်တောက်နေတာကို သိထားမှာပါ။",
+        "myanmar": "ဟုတ်ပါတယ်။ ကိုယ့်ဆက်သွယ်သူတင်မကဘဲ ဟိုဘက်က အမှုဆောင်တွေလည်း ခရီးသွားလာရေး ပြတ်တောက်နေတာကို သိထားမှာပါ။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "ええ。無理をして移動でトラブルに巻き込まれるくらいなら、誠心誠意事情を説明してオンライン面談を打診するほかないでしょう。今すぐ電話をかけてみます。",
+        "kana": "ええ。むりをしていどうでトラブルにまきこまれるくらいなら、せいしんせいいじじょうをせつめいしてオンラインめんだんをだしんするほかないでしょう。いますぐでんわをかけてみます。",
+        "en": "Indeed. Rather than pushing ourselves and getting entangled in transit trouble, we have no choice but to explain the circumstances in all sincerity and propose an online interview. I will place a call right now.",
+        "my": "ဟုတ်တယ်။ အတင်းသွားပြီး ခရီးလမ်းပြဿနာတွေထဲ ညပ်နေမယ့်အစား အခြေအနေကို ရိုးရိုးသားသား ရှင်းပြပြီး အွန်လိုင်းအစည်းအဝေး အဆိုပြုရုံမှတစ်ပါး မရှိတော့ဘူး။ အခုချက်ချင်း ဖုန်းဆက်လိုက်ပါ့မယ်။",
+        "translationMy": "ဟုတ်တယ်။ အတင်းသွားပြီး ခရီးလမ်းပြဿနာတွေထဲ ညပ်နေမယ့်အစား အခြေအနေကို ရိုးရိုးသားသား ရှင်းပြပြီး အွန်လိုင်းအစည်းအဝေး အဆိုပြုရုံမှတစ်ပါး မရှိတော့ဘူး။ အခုချက်ချင်း ဖုန်းဆက်လိုက်ပါ့မယ်။",
+        "myanmar": "ဟုတ်တယ်။ အတင်းသွားပြီး ခရီးလမ်းပြဿနာတွေထဲ ညပ်နေမယ့်အစား အခြေအနေကို ရိုးရိုးသားသား ရှင်းပြပြီး အွန်လိုင်းအစည်းအဝေး အဆိုပြုရုံမှတစ်ပါး မရှိတော့ဘူး။ အခုချက်ချင်း ဖုန်းဆက်လိုက်ပါ့မယ်။"
+      }
+    ],
     "questionIds": [
       "n3.l19.q028",
       "n3.l19.q029",

@@ -1651,7 +1651,71 @@
     ],
     "transcript": "中村：小林さん、来月の連休の旅行、どこに行くか決めましたか。\n小林：北海道の大自然を満喫しに行こうと考えています。ただ、移動手段を飛行機にするか新幹線にするかで悩んでいるんです。\n中村：新幹線だと東京から函館まで4時間以上かかりますよ。\n小林：そうなんですよね。狭い座席で4時間以上も退屈を我慢するくらいなら、多少高くても飛行機で一気に飛んで現地での滞在時間を増やしたほうがずっと有意義ですよね。\n中村：同感です。空港からのアクセスも便利ですしね。ところで、北海道のどこが一番楽しみですか。\n小林：富良野のラベンダー畑です。一面に咲き誇る紫の花景色ほど、日頃のストレスを一瞬で忘れさせてくれる素晴らしい景色はないですからね。\n中村：いいですね！ ぜひ楽しんできてください。",
     "translation": "Nakamura: Kobayashi-san, have you decided where to go for next month's consecutive holidays?\nKobayashi: I'm thinking of going to Hokkaido to fully enjoy vast nature. However, I'm agonizing over whether to take an airplane or the Shinkansen for transit.\nNakamura: By Shinkansen, it takes over four hours from Tokyo to Hakodate, you know.\nKobayashi: Exactly. Rather than enduring boredom in a narrow seat for over four hours, even if it costs a bit more, flying all at once to increase my stay at the destination is far more meaningful, right?\nNakamura: I completely agree. Access from the airport is convenient too. By the way, what are you looking forward to most in Hokkaido?\nKobayashi: The lavender fields in Furano. There is no wonderful view that lets one forget daily stress in an instant as much as the scenery of purple flowers in full bloom across the landscape.\nNakamura: That sounds wonderful! Please have a great time.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "中村",
+        "ja": "小林さん、来月の連休の旅行、どこに行くか決めましたか。",
+        "kana": "こばやしさん、らいげつのれんきゅうのりょこう、どこにいくかきめましたか。",
+        "en": "Kobayashi-san, have you decided where to go for next month's consecutive holidays?",
+        "my": "ကိုဘာယာရှီစံ၊ နောက်လ ပိတ်ရက်ဆက်တိုက်မှာ ဘယ်သွားမလဲ ဆုံးဖြတ်ပြီးပြီလား။",
+        "translationMy": "ကိုဘာယာရှီစံ၊ နောက်လ ပိတ်ရက်ဆက်တိုက်မှာ ဘယ်သွားမလဲ ဆုံးဖြတ်ပြီးပြီလား။",
+        "myanmar": "ကိုဘာယာရှီစံ၊ နောက်လ ပိတ်ရက်ဆက်တိုက်မှာ ဘယ်သွားမလဲ ဆုံးဖြတ်ပြီးပြီလား။"
+      },
+      {
+        "speaker": "小林",
+        "ja": "北海道の大自然を満喫しに行こうと考えています。ただ、移動手段を飛行機にするか新幹線にするかで悩んでいるんです。",
+        "kana": "ほっかいどうのだいしぜんをまんきつしにいこうとかんがえています。ただ、いどうしゅだんをひこうきにするかしんかんせんにするかでなやんでいるんです。",
+        "en": "I'm thinking of going to Hokkaido to fully enjoy vast nature. However, I'm agonizing over whether to take an airplane or the Shinkansen for transit.",
+        "my": "သဘာဝပတ်ဝန်းကျင် ကျယ်ပြန့်တဲ့ ဟော့ကိုင်းဒိုးကို သွားချင်နေတယ်။ ဒါပေမဲ့ လေယာဉ်စီးမလား၊ ရှင်ကန်ဆန်စီးမလား ဆိုတာ စဉ်းစားရခက်နေလို့။",
+        "translationMy": "သဘာဝပတ်ဝန်းကျင် ကျယ်ပြန့်တဲ့ ဟော့ကိုင်းဒိုးကို သွားချင်နေတယ်။ ဒါပေမဲ့ လေယာဉ်စီးမလား၊ ရှင်ကန်ဆန်စီးမလား ဆိုတာ စဉ်းစားရခက်နေလို့။",
+        "myanmar": "သဘာဝပတ်ဝန်းကျင် ကျယ်ပြန့်တဲ့ ဟော့ကိုင်းဒိုးကို သွားချင်နေတယ်။ ဒါပေမဲ့ လေယာဉ်စီးမလား၊ ရှင်ကန်ဆန်စီးမလား ဆိုတာ စဉ်းစားရခက်နေလို့။"
+      },
+      {
+        "speaker": "中村",
+        "ja": "新幹線だと東京から函館まで4時間以上かかりますよ。",
+        "kana": "しんかんせんだととうきょうからはこだてまでよじかんいじょうかかりますよ。",
+        "en": "By Shinkansen, it takes over four hours from Tokyo to Hakodate, you know.",
+        "my": "ရှင်ကန်ဆန်နဲ့ဆိုရင် တိုကျိုကနေ ဟာကိုဒါတဲအထိ ၄ နာရီကျော် ကြာတယ်နော်။",
+        "translationMy": "ရှင်ကန်ဆန်နဲ့ဆိုရင် တိုကျိုကနေ ဟာကိုဒါတဲအထိ ၄ နာရီကျော် ကြာတယ်နော်။",
+        "myanmar": "ရှင်ကန်ဆန်နဲ့ဆိုရင် တိုကျိုကနေ ဟာကိုဒါတဲအထိ ၄ နာရီကျော် ကြာတယ်နော်။"
+      },
+      {
+        "speaker": "小林",
+        "ja": "そうなんですよね。狭い座席で4時間以上も退屈を我慢するくらいなら、多少高くても飛行機で一気に飛んで現地での滞在時間を増やしたほうがずっと有意義ですよね。",
+        "kana": "そうなんですよね。せまいざせきでよじかんいじょうもたいくつをがまんするくらいなら、たしょうたかくてもひこうきでいっきにとんでげんちでのたいざいじかんをふやしたほうがずっとゆういぎですよね。",
+        "en": "Exactly. Rather than enduring boredom in a narrow seat for over four hours, even if it costs a bit more, flying all at once to increase my stay at the destination is far more meaningful, right?",
+        "my": "ဟုတ်တယ်။ ကျဉ်းတဲ့ခုံပေါ် ၄ နာရီကျော် ငြီးငွေ့စွာ သည်းခံထိုင်နေမယ့်အစား နည်းနည်းပိုကုန်ရင်တောင် လေယာဉ်နဲ့ တစ်ခါတည်းသွားပြီး ရောက်ရာနေရာမှာ နေချိန်ပိုရတာ ပိုအဓိပ္ပာယ်ရှိတယ် မဟုတ်လား။",
+        "translationMy": "ဟုတ်တယ်။ ကျဉ်းတဲ့ခုံပေါ် ၄ နာရီကျော် ငြီးငွေ့စွာ သည်းခံထိုင်နေမယ့်အစား နည်းနည်းပိုကုန်ရင်တောင် လေယာဉ်နဲ့ တစ်ခါတည်းသွားပြီး ရောက်ရာနေရာမှာ နေချိန်ပိုရတာ ပိုအဓိပ္ပာယ်ရှိတယ် မဟုတ်လား။",
+        "myanmar": "ဟုတ်တယ်။ ကျဉ်းတဲ့ခုံပေါ် ၄ နာရီကျော် ငြီးငွေ့စွာ သည်းခံထိုင်နေမယ့်အစား နည်းနည်းပိုကုန်ရင်တောင် လေယာဉ်နဲ့ တစ်ခါတည်းသွားပြီး ရောက်ရာနေရာမှာ နေချိန်ပိုရတာ ပိုအဓိပ္ပာယ်ရှိတယ် မဟုတ်လား။"
+      },
+      {
+        "speaker": "中村",
+        "ja": "同感です。空港からのアクセスも便利ですしね。ところで、北海道のどこが一番楽しみですか。",
+        "kana": "どうかんです。くうこうからのアクセスもべんりですしね。ところで、ほっかいどうのどこがいちばんたのしみですか。",
+        "en": "I completely agree. Access from the airport is convenient too. By the way, what are you looking forward to most in Hokkaido?",
+        "my": "လုံးဝ သဘောတူပါတယ်။ လေဆိပ်ကနေ သွားလာရတာလည်း အဆင်ပြေတယ်လေ။ စကားမစပ် ဟော့ကိုင်းဒိုးမှာ အမျှော်လင့်ဆုံးက ဘာလဲ။",
+        "translationMy": "လုံးဝ သဘောတူပါတယ်။ လေဆိပ်ကနေ သွားလာရတာလည်း အဆင်ပြေတယ်လေ။ စကားမစပ် ဟော့ကိုင်းဒိုးမှာ အမျှော်လင့်ဆုံးက ဘာလဲ။",
+        "myanmar": "လုံးဝ သဘောတူပါတယ်။ လေဆိပ်ကနေ သွားလာရတာလည်း အဆင်ပြေတယ်လေ။ စကားမစပ် ဟော့ကိုင်းဒိုးမှာ အမျှော်လင့်ဆုံးက ဘာလဲ။"
+      },
+      {
+        "speaker": "小林",
+        "ja": "富良野のラベンダー畑です。一面に咲き誇る紫の花景色ほど、日頃のストレスを一瞬で忘れさせてくれる素晴らしい景色はないですからね。",
+        "kana": "ふらののラベンダーばたけです。いちめんにさきほこるむらさきのはなげしきほど、ひごろのストレスをいっしゅんでわすれさせてくれるすばらしいけしきはないですからね。",
+        "en": "The lavender fields in Furano. There is no wonderful view that lets one forget daily stress in an instant as much as the scenery of purple flowers in full bloom across the landscape.",
+        "my": "ဖူရာနိုက လာဗင်ဒါပန်းခင်းတွေပါ။ ရှုခင်းတစ်ခုလုံး ခရမ်းရောင်ပန်းတွေ ပွင့်နေတာကို ကြည့်ရတာလောက် နေ့စဉ်စိတ်ဖိစီးမှုကို တစ်ခဏအတွင်း မေ့ပျောက်စေတဲ့ မြင်ကွင်း မရှိပါဘူး။",
+        "translationMy": "ဖူရာနိုက လာဗင်ဒါပန်းခင်းတွေပါ။ ရှုခင်းတစ်ခုလုံး ခရမ်းရောင်ပန်းတွေ ပွင့်နေတာကို ကြည့်ရတာလောက် နေ့စဉ်စိတ်ဖိစီးမှုကို တစ်ခဏအတွင်း မေ့ပျောက်စေတဲ့ မြင်ကွင်း မရှိပါဘူး။",
+        "myanmar": "ဖူရာနိုက လာဗင်ဒါပန်းခင်းတွေပါ။ ရှုခင်းတစ်ခုလုံး ခရမ်းရောင်ပန်းတွေ ပွင့်နေတာကို ကြည့်ရတာလောက် နေ့စဉ်စိတ်ဖိစီးမှုကို တစ်ခဏအတွင်း မေ့ပျောက်စေတဲ့ မြင်ကွင်း မရှိပါဘူး။"
+      },
+      {
+        "speaker": "中村",
+        "ja": "いいですね！ ぜひ楽しんできてください。",
+        "kana": "いいですね！ ぜひたのしんできてください。",
+        "en": "That sounds wonderful! Please have a great time.",
+        "my": "အရမ်းကောင်းမှာပဲနော်။ ပျော်ရွှင်စွာ သွားခဲ့ပါ။",
+        "translationMy": "အရမ်းကောင်းမှာပဲနော်။ ပျော်ရွှင်စွာ သွားခဲ့ပါ။",
+        "myanmar": "အရမ်းကောင်းမှာပဲနော်။ ပျော်ရွှင်စွာ သွားခဲ့ပါ။"
+      }
+    ],
     "questionIds": [
       "n3.l18.q028",
       "n3.l18.q029",

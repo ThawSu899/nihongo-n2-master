@@ -1638,7 +1638,53 @@
     ],
     "transcript": "佐藤：高橋さん、海外の取引先から特急便で送られた精密部品のサンプルは届きましたか。\n高橋：先ほど税関の手続きを終えたと配送業者から連絡がありました。一時間以内にオフィスへ届く予定です。\n佐藤：そうですか。荷物が到着し次第、すぐに開封して中身の外観と動作を確認してください。\n高橋：承知しました。動作確認が完了したとたんに、クライアントの松本社長へお電話を差し上げればよろしいでしょうか。\n佐藤：ええ。松本社長は試作品の完成を心待ちにしていらっしゃいますから、確認でき次第すぐにお知らせしてください。よろしくお願いします。",
     "translation": "Sato: Takahashi-san, has the precision component sample sent via express delivery from our overseas partner arrived yet?\nTakahashi: We just received a call from the carrier stating that customs clearance has finished. It is scheduled to arrive at the office within one hour.\nSato: I see. As soon as the package arrives, please open it immediately and verify the exterior and operation.\nTakahashi: Understood. The moment the operational check is completed, should I place a phone call to Client President Matsumoto?\nSato: Yes. President Matsumoto is eagerly awaiting the completion of the prototype, so as soon as you verify it, please notify him immediately. Thank you.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "佐藤",
+        "ja": "高橋さん、海外の取引先から特急便で送られた精密部品のサンプルは届きましたか。",
+        "kana": "たかはしさん、かいがいのとりひきさきからとっきゅうびんでおくられたせいみつぶひんのサンプルはとどきましたか。",
+        "en": "Takahashi-san, has the precision component sample sent via express delivery from our overseas partner arrived yet?",
+        "my": "တာကာဟာရှီစံ၊ ပြည်ပမိတ်ဖက်ကနေ အမြန်ချောပို့နဲ့ ပို့လိုက်တဲ့ တိကျမှုမြင့် အစိတ်အပိုင်းနမူနာ ရောက်ပြီလား။",
+        "translationMy": "တာကာဟာရှီစံ၊ ပြည်ပမိတ်ဖက်ကနေ အမြန်ချောပို့နဲ့ ပို့လိုက်တဲ့ တိကျမှုမြင့် အစိတ်အပိုင်းနမူနာ ရောက်ပြီလား။",
+        "myanmar": "တာကာဟာရှီစံ၊ ပြည်ပမိတ်ဖက်ကနေ အမြန်ချောပို့နဲ့ ပို့လိုက်တဲ့ တိကျမှုမြင့် အစိတ်အပိုင်းနမူနာ ရောက်ပြီလား။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "先ほど税関の手続きを終えたと配送業者から連絡がありました。一時間以内にオフィスへ届く予定です。",
+        "kana": "さきほどぜいかんのてつづきをおえたとはいそうぎょうしゃかられんらくがありました。いちじかんいないにオフィスへとどくよていです。",
+        "en": "We just received a call from the carrier stating that customs clearance has finished. It is scheduled to arrive at the office within one hour.",
+        "my": "ခုနကပဲ အကောက်ခွန်လုပ်ငန်းစဉ် ပြီးသွားပြီလို့ ပို့ဆောင်ရေးကုမ္ပဏီက ဖုန်းဆက်လာပါတယ်။ တစ်နာရီအတွင်း ရုံးကို ရောက်ဖို့ စီစဉ်ထားပါတယ်။",
+        "translationMy": "ခုနကပဲ အကောက်ခွန်လုပ်ငန်းစဉ် ပြီးသွားပြီလို့ ပို့ဆောင်ရေးကုမ္ပဏီက ဖုန်းဆက်လာပါတယ်။ တစ်နာရီအတွင်း ရုံးကို ရောက်ဖို့ စီစဉ်ထားပါတယ်။",
+        "myanmar": "ခုနကပဲ အကောက်ခွန်လုပ်ငန်းစဉ် ပြီးသွားပြီလို့ ပို့ဆောင်ရေးကုမ္ပဏီက ဖုန်းဆက်လာပါတယ်။ တစ်နာရီအတွင်း ရုံးကို ရောက်ဖို့ စီစဉ်ထားပါတယ်။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "そうですか。荷物が到着し次第、すぐに開封して中身の外観と動作を確認してください。",
+        "kana": "そうですか。にもつがとうちゃくししだい、すぐにかいふうしてなかみのがいかんとどうさをかくにんしてください。",
+        "en": "I see. As soon as the package arrives, please open it immediately and verify the exterior and operation.",
+        "my": "အော် ဟုတ်လား။ ပစ္စည်းရောက်လာတာနဲ့ ချက်ချင်းဖွင့်ပြီး အပြင်ပန်းနဲ့ လုပ်ဆောင်ချက်တွေကို စစ်ဆေးပေးပါ။",
+        "translationMy": "အော် ဟုတ်လား။ ပစ္စည်းရောက်လာတာနဲ့ ချက်ချင်းဖွင့်ပြီး အပြင်ပန်းနဲ့ လုပ်ဆောင်ချက်တွေကို စစ်ဆေးပေးပါ။",
+        "myanmar": "အော် ဟုတ်လား။ ပစ္စည်းရောက်လာတာနဲ့ ချက်ချင်းဖွင့်ပြီး အပြင်ပန်းနဲ့ လုပ်ဆောင်ချက်တွေကို စစ်ဆေးပေးပါ။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "承知しました。動作確認が完了したとたんに、クライアントの松本社長へお電話を差し上げればよろしいでしょうか。",
+        "kana": "しょうちしました。どうさかくにんがかんりょうしたとたんに、クライアントのまつもとしゃちょうへおでんわをさしあげればよろしいでしょうか。",
+        "en": "Understood. The moment the operational check is completed, should I place a phone call to Client President Matsumoto?",
+        "my": "နားလည်ပါပြီ။ လုပ်ဆောင်ချက် စစ်ဆေးမှု ပြီးသွားတာနဲ့ ဖောက်သည်ကုမ္ပဏီ ဥက္ကဋ္ဌ မတ်ဆူမိုတိုဆီ ဖုန်းဆက်အကြောင်းကြားရမလားခင်ဗျာ။",
+        "translationMy": "နားလည်ပါပြီ။ လုပ်ဆောင်ချက် စစ်ဆေးမှု ပြီးသွားတာနဲ့ ဖောက်သည်ကုမ္ပဏီ ဥက္ကဋ္ဌ မတ်ဆူမိုတိုဆီ ဖုန်းဆက်အကြောင်းကြားရမလားခင်ဗျာ။",
+        "myanmar": "နားလည်ပါပြီ။ လုပ်ဆောင်ချက် စစ်ဆေးမှု ပြီးသွားတာနဲ့ ဖောက်သည်ကုမ္ပဏီ ဥက္ကဋ္ဌ မတ်ဆူမိုတိုဆီ ဖုန်းဆက်အကြောင်းကြားရမလားခင်ဗျာ။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "ええ。松本社長は試作品の完成を心待ちにしていらっしゃいますから、確認でき次第すぐにお知らせしてください。よろしくお願いします。",
+        "kana": "ええ。まつもとしゃちょうはしさくひんのかんせいをこころまちにしていらっしゃいますから、かくにんできしだいすぐにおしらせしてください。よろしくおねがいします。",
+        "en": "Yes. President Matsumoto is eagerly awaiting the completion of the prototype, so as soon as you verify it, please notify him immediately. Thank you.",
+        "my": "ဟုတ်ကဲ့။ ဥက္ကဋ္ဌ မတ်ဆူမိုတိုက နမူနာပစ္စည်း ပြီးစီးမှုကို အရမ်းမျှော်လင့်နေတာမို့ အတည်ပြုနိုင်တာနဲ့ ချက်ချင်း အကြောင်းကြားပေးပါနော်။ ကျေးဇူးပါ။",
+        "translationMy": "ဟုတ်ကဲ့။ ဥက္ကဋ္ဌ မတ်ဆူမိုတိုက နမူနာပစ္စည်း ပြီးစီးမှုကို အရမ်းမျှော်လင့်နေတာမို့ အတည်ပြုနိုင်တာနဲ့ ချက်ချင်း အကြောင်းကြားပေးပါနော်။ ကျေးဇူးပါ။",
+        "myanmar": "ဟုတ်ကဲ့။ ဥက္ကဋ္ဌ မတ်ဆူမိုတိုက နမူနာပစ္စည်း ပြီးစီးမှုကို အရမ်းမျှော်လင့်နေတာမို့ အတည်ပြုနိုင်တာနဲ့ ချက်ချင်း အကြောင်းကြားပေးပါနော်။ ကျေးဇူးပါ။"
+      }
+    ],
     "questionIds": [
       "n3.l12.q028",
       "n3.l12.q029",

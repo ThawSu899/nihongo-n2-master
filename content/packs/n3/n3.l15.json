@@ -1637,7 +1637,62 @@
     ],
     "transcript": "木村：田中さん、新しくチームリーダーに就任した小林さんの様子はどうですか。\n田中：真面目に取り組んでいますが、少し一人で仕事を抱え込みすぎているように見えます。\n木村：そうですね。先輩である私たちの視点から見ると、もっとメンバーに仕事を任せてもよいと思えますね。\n田中：ええ。ただ、入社三年目で急にリーダーを任された小林さんにしてみれば、失敗できないという強い重圧を感じているのでしょう。\n木村：確かに彼の立場にしたら、責任感の強さゆえに全部自分で確認しないと不安なのかもしれませんね。\n田中：はい。彼の気持ちに配慮しながら、頼りやすいサポート体制を整えてあげましょう。",
     "translation": "Kimura: Tanaka-san, how does Kobayashi-san seem since becoming the new team leader?\nTanaka: He is working very diligently, but it looks like he is shouldering a bit too much work all by himself.\nKimura: I agree. From the perspective of us seniors, we feel he could entrust tasks more to team members.\nTanaka: Yes. However, for Kobayashi-san, who was abruptly assigned leadership in just his third year at the company, he is probably feeling immense pressure that he cannot fail.\nKimura: Indeed, in his shoes, out of a strong sense of responsibility, he might feel anxious unless he checks everything himself.\nTanaka: Right. While showing consideration for his feelings, let's set up a supportive environment where it is easy for him to ask for help.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "木村",
+        "ja": "田中さん、新しくチームリーダーに就任した小林さんの様子はどうですか。",
+        "kana": "たなかさん、あたらしくチームリーダーにしゅうにんしたこばやしさんのようすはどうですか。",
+        "en": "Tanaka-san, how does Kobayashi-san seem since becoming the new team leader?",
+        "my": "တာနာကာစံ၊ အသင်းခေါင်းဆောင်အသစ် ဖြစ်လာတဲ့ ကိုဘာယာရှီစံ အခြေအနေ ဘယ်လိုလဲ။",
+        "translationMy": "တာနာကာစံ၊ အသင်းခေါင်းဆောင်အသစ် ဖြစ်လာတဲ့ ကိုဘာယာရှီစံ အခြေအနေ ဘယ်လိုလဲ။",
+        "myanmar": "တာနာကာစံ၊ အသင်းခေါင်းဆောင်အသစ် ဖြစ်လာတဲ့ ကိုဘာယာရှီစံ အခြေအနေ ဘယ်လိုလဲ။"
+      },
+      {
+        "speaker": "田中",
+        "ja": "真面目に取り組んでいますが、少し一人で仕事を抱え込みすぎているように見えます。",
+        "kana": "まじめにとりくんでいますが、すこしひとりでしごとをかかえこみすぎているようにみえます。",
+        "en": "He is working very diligently, but it looks like he is shouldering a bit too much work all by himself.",
+        "my": "အလေးအနက် ကြိုးစားနေပေမယ့် အလုပ်တွေကို တစ်ယောက်တည်း အများကြီး ထမ်းထားသလို မြင်ရတယ်။",
+        "translationMy": "အလေးအနက် ကြိုးစားနေပေမယ့် အလုပ်တွေကို တစ်ယောက်တည်း အများကြီး ထမ်းထားသလို မြင်ရတယ်။",
+        "myanmar": "အလေးအနက် ကြိုးစားနေပေမယ့် အလုပ်တွေကို တစ်ယောက်တည်း အများကြီး ထမ်းထားသလို မြင်ရတယ်။"
+      },
+      {
+        "speaker": "木村",
+        "ja": "そうですね。先輩である私たちの視点から見ると、もっとメンバーに仕事を任せてもよいと思えますね。",
+        "kana": "そうですね。せんぱいであるわたしたちのしてんからみると、もっとメンバーにしごとをまかせてもよいとおもえますね。",
+        "en": "I agree. From the perspective of us seniors, we feel he could entrust tasks more to team members.",
+        "my": "ဟုတ်တယ်။ စီနီယာဖြစ်တဲ့ ကျွန်တော်တို့ ရှုထောင့်က ကြည့်ရင်တော့ အသင်းဝင်တွေကို အလုပ်ပိုလွှဲပေးသင့်တယ်လို့ ထင်တယ်နော်။",
+        "translationMy": "ဟုတ်တယ်။ စီနီယာဖြစ်တဲ့ ကျွန်တော်တို့ ရှုထောင့်က ကြည့်ရင်တော့ အသင်းဝင်တွေကို အလုပ်ပိုလွှဲပေးသင့်တယ်လို့ ထင်တယ်နော်။",
+        "myanmar": "ဟုတ်တယ်။ စီနီယာဖြစ်တဲ့ ကျွန်တော်တို့ ရှုထောင့်က ကြည့်ရင်တော့ အသင်းဝင်တွေကို အလုပ်ပိုလွှဲပေးသင့်တယ်လို့ ထင်တယ်နော်။"
+      },
+      {
+        "speaker": "田中",
+        "ja": "ええ。ただ、入社三年目で急にリーダーを任された小林さんにしてみれば、失敗できないという強い重圧を感じているのでしょう。",
+        "kana": "ええ。ただ、にゅうしゃさんねんめできゅうにリーダーをまかされたこばやしさんにしてみれば、しっぱいできないというつよいじゅうあつをかんじているのでしょう。",
+        "en": "Yes. However, for Kobayashi-san, who was abruptly assigned leadership in just his third year at the company, he is probably feeling immense pressure that he cannot fail.",
+        "my": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ အလုပ်ဝင်တာ ၃ နှစ်မြောက်မှာ ရုတ်တရက် ခေါင်းဆောင်တာဝန် ပေးခံရတဲ့ ကိုဘာယာရှီစံအတွက်တော့ ကျရှုံးလို့မရဘူးဆိုတဲ့ ဖိအားကြီးကို ခံစားနေရမှာပါ။",
+        "translationMy": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ အလုပ်ဝင်တာ ၃ နှစ်မြောက်မှာ ရုတ်တရက် ခေါင်းဆောင်တာဝန် ပေးခံရတဲ့ ကိုဘာယာရှီစံအတွက်တော့ ကျရှုံးလို့မရဘူးဆိုတဲ့ ဖိအားကြီးကို ခံစားနေရမှာပါ။",
+        "myanmar": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ အလုပ်ဝင်တာ ၃ နှစ်မြောက်မှာ ရုတ်တရက် ခေါင်းဆောင်တာဝန် ပေးခံရတဲ့ ကိုဘာယာရှီစံအတွက်တော့ ကျရှုံးလို့မရဘူးဆိုတဲ့ ဖိအားကြီးကို ခံစားနေရမှာပါ။"
+      },
+      {
+        "speaker": "木村",
+        "ja": "確かに彼の立場にしたら、責任感の強さゆえに全部自分で確認しないと不安なのかもしれませんね。",
+        "kana": "たしかにかれのたちばにしたら、せきにんかんのつよさゆえにぜんぶじぶんでかくにんしないとふあんなのかもしれませんね。",
+        "en": "Indeed, in his shoes, out of a strong sense of responsibility, he might feel anxious unless he checks everything himself.",
+        "my": "တကယ်တော့ သူ့နေရာက တွေးကြည့်ရင် တာဝန်သိစိတ်ကြီးလို့ အကုန်ကိုယ်တိုင် မစစ်ရရင် စိတ်မချဖြစ်နေတာ နေမှာပေါ့။",
+        "translationMy": "တကယ်တော့ သူ့နေရာက တွေးကြည့်ရင် တာဝန်သိစိတ်ကြီးလို့ အကုန်ကိုယ်တိုင် မစစ်ရရင် စိတ်မချဖြစ်နေတာ နေမှာပေါ့။",
+        "myanmar": "တကယ်တော့ သူ့နေရာက တွေးကြည့်ရင် တာဝန်သိစိတ်ကြီးလို့ အကုန်ကိုယ်တိုင် မစစ်ရရင် စိတ်မချဖြစ်နေတာ နေမှာပေါ့။"
+      },
+      {
+        "speaker": "田中",
+        "ja": "はい。彼の気持ちに配慮しながら、頼りやすいサポート体制を整えてあげましょう。",
+        "kana": "はい。かれのきもちにはいりょしながら、たよりやすいサポートたいせいをととのえてあげましょう。",
+        "en": "Right. While showing consideration for his feelings, let's set up a supportive environment where it is easy for him to ask for help.",
+        "my": "ဟုတ်ကဲ့။ သူ့ခံစားချက်ကို နားလည်ပေးရင်း အကူအညီတောင်းရ လွယ်ကူတဲ့ ပံ့ပိုးမှုပုံစံကို စီစဉ်ပေးကြရအောင်။",
+        "translationMy": "ဟုတ်ကဲ့။ သူ့ခံစားချက်ကို နားလည်ပေးရင်း အကူအညီတောင်းရ လွယ်ကူတဲ့ ပံ့ပိုးမှုပုံစံကို စီစဉ်ပေးကြရအောင်။",
+        "myanmar": "ဟုတ်ကဲ့။ သူ့ခံစားချက်ကို နားလည်ပေးရင်း အကူအညီတောင်းရ လွယ်ကူတဲ့ ပံ့ပိုးမှုပုံစံကို စီစဉ်ပေးကြရအောင်။"
+      }
+    ],
     "questionIds": [
       "n3.l15.q028",
       "n3.l15.q029",

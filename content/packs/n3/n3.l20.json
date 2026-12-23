@@ -1646,7 +1646,62 @@
     ],
     "transcript": "加藤：鈴木さん、来月から我が社も完全リモートワークから週三日のオフィス出社に切り替わるそうですね。\n鈴木：ええ。在宅勤務は通勤ラッシュのストレスから解放されて効率的な反面、同僚との何気ない雑談や相談が減って少し孤独を感じていましたから、出社も悪くないと思っています。\n加藤：確かにそうですね。自宅だと集中して作業が進む一方で、チーム全体の方向性や微妙なニュアンスを共有するのが難しい場面もありました。\n鈴木：はい。ただ、育児中の社員にとっては、通勤時間がなくなるメリットは非常に大きかったはずです。\n加藤：その通りですね。柔軟な働き方の利点を生かす一方で、出社による対面の絆も深められるよう、両者のバランスをうまく取っていきたいですね。\n鈴木：まったく同感です。来月からの新しい体制を前向きに捉えて頑張りましょう。",
     "translation": "Kato: Suzuki-san, I heard that starting next month our company is switching from complete remote work to coming into the office three days a week.\nSuzuki: Yes. While working from home frees one from commuter rush stress and is efficient, on the other hand casual chats and consultations with colleagues decreased and I felt a bit lonely, so I think coming to the office isn't bad either.\nKato: That's very true. While at home tasks proceed with deep concentration, on the other hand there were situations where sharing the whole team's direction or subtle nuances proved difficult.\nSuzuki: Right. However, for employees raising children, the merit of eliminating commute times must have been immense.\nKato: Exactly. While taking advantage of the merits of flexible working styles, on the other hand we want to balance both well so that we can also deepen face-to-face bonds through office attendance.\nSuzuki: I completely agree. Let's view next month's new system positively and do our best.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "加藤",
+        "ja": "鈴木さん、来月から我が社も完全リモートワークから週三日のオフィス出社に切り替わるそうですね。",
+        "kana": "すずきさん、らいげつからわがしゃもかんぜんリモートワークからしゅうみっかのオフィスしゅっしゃにきりかわるそうですね。",
+        "en": "Suzuki-san, I heard that starting next month our company is switching from complete remote work to coming into the office three days a week.",
+        "my": "ဆူဇူကီးစံ၊ နောက်လကစပြီး တို့ကုမ္ပဏီက အိမ်ကနေ အပြည့်အဝ အလုပ်လုပ်တာကနေ တစ်ပတ် ၃ ရက် ရုံးတက်တဲ့စနစ်ကို ပြောင်းမယ်လို့ ကြားတယ်။",
+        "translationMy": "ဆူဇူကီးစံ၊ နောက်လကစပြီး တို့ကုမ္ပဏီက အိမ်ကနေ အပြည့်အဝ အလုပ်လုပ်တာကနေ တစ်ပတ် ၃ ရက် ရုံးတက်တဲ့စနစ်ကို ပြောင်းမယ်လို့ ကြားတယ်။",
+        "myanmar": "ဆူဇူကီးစံ၊ နောက်လကစပြီး တို့ကုမ္ပဏီက အိမ်ကနေ အပြည့်အဝ အလုပ်လုပ်တာကနေ တစ်ပတ် ၃ ရက် ရုံးတက်တဲ့စနစ်ကို ပြောင်းမယ်လို့ ကြားတယ်။"
+      },
+      {
+        "speaker": "鈴木",
+        "ja": "ええ。在宅勤務は通勤ラッシュのストレスから解放されて効率的な反面、同僚との何気ない雑談や相談が減って少し孤独を感じていましたから、出社も悪くないと思っています。",
+        "kana": "ええ。ざいたくきんむはつうきんラッシュのストレスからかいほうされてこうりつてきなはんめん、どうりょうとのなにげないざつだんやそうだんがへってすこしこどくをかんじていましたから、しゅっしゃもわるくないとおもっています。",
+        "en": "Yes. While working from home frees one from commuter rush stress and is efficient, on the other hand casual chats and consultations with colleagues decreased and I felt a bit lonely, so I think coming to the office isn't bad either.",
+        "my": "ဟုတ်တယ်။ အိမ်ကနေ လုပ်တာက ရထားကျပ်တဲ့ စိတ်ဖိစီးမှုကင်းပြီး ထိရောက်ပေမယ့် တစ်ဖက်မှာတော့ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ စကားပြောတိုင်ပင်တာ နည်းသွားပြီး နည်းနည်း အထီးကျန်သလို ခံစားရတော့ ရုံးတက်တာလည်း မဆိုးပါဘူးလို့ ထင်တယ်။",
+        "translationMy": "ဟုတ်တယ်။ အိမ်ကနေ လုပ်တာက ရထားကျပ်တဲ့ စိတ်ဖိစီးမှုကင်းပြီး ထိရောက်ပေမယ့် တစ်ဖက်မှာတော့ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ စကားပြောတိုင်ပင်တာ နည်းသွားပြီး နည်းနည်း အထီးကျန်သလို ခံစားရတော့ ရုံးတက်တာလည်း မဆိုးပါဘူးလို့ ထင်တယ်။",
+        "myanmar": "ဟုတ်တယ်။ အိမ်ကနေ လုပ်တာက ရထားကျပ်တဲ့ စိတ်ဖိစီးမှုကင်းပြီး ထိရောက်ပေမယ့် တစ်ဖက်မှာတော့ လုပ်ဖော်ကိုင်ဖက်တွေနဲ့ စကားပြောတိုင်ပင်တာ နည်းသွားပြီး နည်းနည်း အထီးကျန်သလို ခံစားရတော့ ရုံးတက်တာလည်း မဆိုးပါဘူးလို့ ထင်တယ်။"
+      },
+      {
+        "speaker": "加藤",
+        "ja": "確かにそうですね。自宅だと集中して作業が進む一方で、チーム全体の方向性や微妙なニュアンスを共有するのが難しい場面もありました。",
+        "kana": "たしかにそうですね。じたくだとしゅうちゅうしてさぎょうがすすむいっぽうで、チームぜんたいのほうこうせいやびみょうなニュアンスをきょうゆうするのがむずかしいばめんもありました。",
+        "en": "That's very true. While at home tasks proceed with deep concentration, on the other hand there were situations where sharing the whole team's direction or subtle nuances proved difficult.",
+        "my": "တကယ်မှန်တယ်။ အိမ်မှာဆိုရင် အာရုံစူးစိုက်မှု အပြည့်နဲ့ အလုပ်လုပ်နိုင်ပေမယ့် တစ်ဖက်မှာတော့ အသင်းတစ်ခုလုံးရဲ့ လားရာနဲ့ အနုစိတ်အချက်လေးတွေကို မျှဝေရတာ ခက်ခဲတဲ့ အခြေအနေတွေ ရှိခဲ့တယ်နော်။",
+        "translationMy": "တကယ်မှန်တယ်။ အိမ်မှာဆိုရင် အာရုံစူးစိုက်မှု အပြည့်နဲ့ အလုပ်လုပ်နိုင်ပေမယ့် တစ်ဖက်မှာတော့ အသင်းတစ်ခုလုံးရဲ့ လားရာနဲ့ အနုစိတ်အချက်လေးတွေကို မျှဝေရတာ ခက်ခဲတဲ့ အခြေအနေတွေ ရှိခဲ့တယ်နော်။",
+        "myanmar": "တကယ်မှန်တယ်။ အိမ်မှာဆိုရင် အာရုံစူးစိုက်မှု အပြည့်နဲ့ အလုပ်လုပ်နိုင်ပေမယ့် တစ်ဖက်မှာတော့ အသင်းတစ်ခုလုံးရဲ့ လားရာနဲ့ အနုစိတ်အချက်လေးတွေကို မျှဝေရတာ ခက်ခဲတဲ့ အခြေအနေတွေ ရှိခဲ့တယ်နော်။"
+      },
+      {
+        "speaker": "鈴木",
+        "ja": "はい。ただ、育児中の社員にとっては、通勤時間がなくなるメリットは非常に大きかったはずです。",
+        "kana": "はい。ただ、いくじちゅうのしゃいんにとっては、つうきんじかんがなくなるメリットはひじょうにおおきかったはずです。",
+        "en": "Right. However, for employees raising children, the merit of eliminating commute times must have been immense.",
+        "my": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ ကလေးထိန်းနေတဲ့ ဝန်ထမ်းတွေအတွက်တော့ သွားလာချိန် သက်သာတဲ့ အကျိုးကျေးဇူးက တကယ်ကြီးမားခဲ့မှာပါ။",
+        "translationMy": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ ကလေးထိန်းနေတဲ့ ဝန်ထမ်းတွေအတွက်တော့ သွားလာချိန် သက်သာတဲ့ အကျိုးကျေးဇူးက တကယ်ကြီးမားခဲ့မှာပါ။",
+        "myanmar": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ ကလေးထိန်းနေတဲ့ ဝန်ထမ်းတွေအတွက်တော့ သွားလာချိန် သက်သာတဲ့ အကျိုးကျေးဇူးက တကယ်ကြီးမားခဲ့မှာပါ။"
+      },
+      {
+        "speaker": "加藤",
+        "ja": "その通りですね。柔軟な働き方の利点を生かす一方で、出社による対面の絆も深められるよう、両者のバランスをうまく取っていきたいですね。",
+        "kana": "そのとおりですね。じゅうなんなはたらきかたのりてんをいかすいっぽうで、しゅっしゃによるたいめんのきずなもふかめられるよう、りょうしゃのバランスをうまくとっていきたいですね。",
+        "en": "Exactly. While taking advantage of the merits of flexible working styles, on the other hand we want to balance both well so that we can also deepen face-to-face bonds through office attendance.",
+        "my": "မှန်တာပေါ့။ ပြောင်းလွယ်ပြင်လွယ် အလုပ်လုပ်ပုံရဲ့ အားသာချက်တွေကို အသုံးချရင်း တစ်ဖက်မှာလည်း ရုံးတက်မှုကနေတစ်ဆင့် မျက်နှာချင်းဆိုင် ရင်းနှီးမှုတွေ တိုးမြှင့်နိုင်အောင် နှစ်ဖက်မျှတအောင် လုပ်ချင်ပါတယ်။",
+        "translationMy": "မှန်တာပေါ့။ ပြောင်းလွယ်ပြင်လွယ် အလုပ်လုပ်ပုံရဲ့ အားသာချက်တွေကို အသုံးချရင်း တစ်ဖက်မှာလည်း ရုံးတက်မှုကနေတစ်ဆင့် မျက်နှာချင်းဆိုင် ရင်းနှီးမှုတွေ တိုးမြှင့်နိုင်အောင် နှစ်ဖက်မျှတအောင် လုပ်ချင်ပါတယ်။",
+        "myanmar": "မှန်တာပေါ့။ ပြောင်းလွယ်ပြင်လွယ် အလုပ်လုပ်ပုံရဲ့ အားသာချက်တွေကို အသုံးချရင်း တစ်ဖက်မှာလည်း ရုံးတက်မှုကနေတစ်ဆင့် မျက်နှာချင်းဆိုင် ရင်းနှီးမှုတွေ တိုးမြှင့်နိုင်အောင် နှစ်ဖက်မျှတအောင် လုပ်ချင်ပါတယ်။"
+      },
+      {
+        "speaker": "鈴木",
+        "ja": "まったく同感です。来月からの新しい体制を前向きに捉えて頑張りましょう。",
+        "kana": "まったくどうかんです。らいげつからのあたらしいたいせいをまえむきにとらえてがんばりましょう。",
+        "en": "I completely agree. Let's view next month's new system positively and do our best.",
+        "my": "လုံးဝ သဘောတူပါတယ်။ နောက်လ စနစ်အသစ်ကို အပြုသဘောနဲ့ ရှုမြင်ပြီး အကောင်းဆုံး ကြိုးစားကြတာပေါ့။",
+        "translationMy": "လုံးဝ သဘောတူပါတယ်။ နောက်လ စနစ်အသစ်ကို အပြုသဘောနဲ့ ရှုမြင်ပြီး အကောင်းဆုံး ကြိုးစားကြတာပေါ့။",
+        "myanmar": "လုံးဝ သဘောတူပါတယ်။ နောက်လ စနစ်အသစ်ကို အပြုသဘောနဲ့ ရှုမြင်ပြီး အကောင်းဆုံး ကြိုးစားကြတာပေါ့။"
+      }
+    ],
     "questionIds": [
       "n3.l20.q028",
       "n3.l20.q029",

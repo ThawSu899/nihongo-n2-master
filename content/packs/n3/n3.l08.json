@@ -1697,7 +1697,62 @@
     ],
     "transcript": "森田：野村さん、今日の午前中のオンライン事業説明会、大変だったね。\n野村：本当に焦ったよ。画面を共有してスライドの説明をしている最中に、突然Wi-Fiの接続が切れてしまったんだから。\n森田：ちょうど海外のクライアントが質問を投げかけている最中だったから、一瞬空気が凍りついたよね。\n野村：うん。でも森田さんがすぐにスマートフォンからチャットでトラブルを伝えつつ、臨機応変に間をつないでくれたから助かったよ。\n森田：予備のネットワーク回線を用意しておいて本当に良かったよ。復旧を待ちつつ、質問の意図を整理できたしね。\n野村：今回のトラブルを反省しつつ、次回からは有線LANケーブルを必ず接続して本番に臨むことにするよ。",
     "translation": "Morita: Nomura-san, the online business briefing this morning was quite an ordeal, wasn't it?\nNomura: I panicked truly! Because right in the middle of sharing the screen and explaining slides, the Wi-Fi connection suddenly cut out.\nMorita: It was right in the middle of an overseas client asking a question, so the atmosphere froze for an instant.\nNomura: Yeah. But you saved me, Morita-san, by swiftly informing them of the trouble via chat from your smartphone while flexibly filling the gap.\nMorita: I'm really glad we had prepared a backup network connection. While awaiting restoration, we were able to organize the intent of the questions too.\nNomura: While reflecting upon this trouble, I will make sure to connect a wired LAN cable and face the real session next time.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "森田",
+        "ja": "野村さん、今日の午前中のオンライン事業説明会、大変だったね。",
+        "kana": "のむらさん、きょうのごぜんちゅうのオンラインじぎょうせつめいかい、たいへんだったね。",
+        "en": "Nomura-san, the online business briefing this morning was quite an ordeal, wasn't it?",
+        "my": "နိုမူရာစံ၊ ဒီမနက် အွန်လိုင်းစီးပွားရေး ရှင်းလင်းပွဲက တော်တော်လေး ခက်ခဲခဲ့တယ်နော်။",
+        "translationMy": "နိုမူရာစံ၊ ဒီမနက် အွန်လိုင်းစီးပွားရေး ရှင်းလင်းပွဲက တော်တော်လေး ခက်ခဲခဲ့တယ်နော်။",
+        "myanmar": "နိုမူရာစံ၊ ဒီမနက် အွန်လိုင်းစီးပွားရေး ရှင်းလင်းပွဲက တော်တော်လေး ခက်ခဲခဲ့တယ်နော်။"
+      },
+      {
+        "speaker": "野村",
+        "ja": "本当に焦ったよ。画面を共有してスライドの説明をしている最中に、突然Wi-Fiの接続が切れてしまったんだから。",
+        "kana": "ほんとうにあせったよ。がめんをきょうゆうしてスライドのせつめいをしているさいちゅうに、とつぜんワイファイのせつぞくがきれてしまったんだから。",
+        "en": "I panicked truly! Because right in the middle of sharing the screen and explaining slides, the Wi-Fi connection suddenly cut out.",
+        "my": "တကယ်လန့်သွားတာပဲ။ စခရင်မျှဝေပြီး ဆလိုက်တွေ ရှင်းပြနေတုန်း Wi-Fi လိုင်းက ရုတ်တရက် ပြတ်သွားလို့လေ။",
+        "translationMy": "တကယ်လန့်သွားတာပဲ။ စခရင်မျှဝေပြီး ဆလိုက်တွေ ရှင်းပြနေတုန်း Wi-Fi လိုင်းက ရုတ်တရက် ပြတ်သွားလို့လေ။",
+        "myanmar": "တကယ်လန့်သွားတာပဲ။ စခရင်မျှဝေပြီး ဆလိုက်တွေ ရှင်းပြနေတုန်း Wi-Fi လိုင်းက ရုတ်တရက် ပြတ်သွားလို့လေ။"
+      },
+      {
+        "speaker": "森田",
+        "ja": "ちょうど海外のクライアントが質問を投げかけている最中だったから、一瞬空気が凍りついたよね。",
+        "kana": "ちょうどかいがいのクライアントがしつもんをなげかけているさいちゅうだったから、いっしゅんくうきがこおりついたよね。",
+        "en": "It was right in the middle of an overseas client asking a question, so the atmosphere froze for an instant.",
+        "my": "နိုင်ငံခြားဖောက်သည်က မေးခွန်းမေးနေတုန်း ဖြစ်သွားတော့ ခဏတာ အားလုံး ငြိမ်ကျသွားတာပေါ့။",
+        "translationMy": "နိုင်ငံခြားဖောက်သည်က မေးခွန်းမေးနေတုန်း ဖြစ်သွားတော့ ခဏတာ အားလုံး ငြိမ်ကျသွားတာပေါ့။",
+        "myanmar": "နိုင်ငံခြားဖောက်သည်က မေးခွန်းမေးနေတုန်း ဖြစ်သွားတော့ ခဏတာ အားလုံး ငြိမ်ကျသွားတာပေါ့။"
+      },
+      {
+        "speaker": "野村",
+        "ja": "うん。でも森田さんがすぐにスマートフォンからチャットでトラブルを伝えつつ、臨機応変に間をつないでくれたから助かったよ。",
+        "kana": "うん。でももりたさんがすぐにスマートフォンからチャットでトラブルをつたえつつ、りんきおうへんにまをつないでくれたからたすかったよ。",
+        "en": "Yeah. But you saved me, Morita-san, by swiftly informing them of the trouble via chat from your smartphone while flexibly filling the gap.",
+        "my": "ဟုတ်တယ်။ ဒါပေမဲ့ မိုရီတာစံက စမတ်ဖုန်းကနေ ချက်ချင်း ချက်ထဲ ပြဿနာအကြောင်း အသိပေးရင်း ဟာကွက်ကို လိမ္မာပါးနပ်စွာ ဖြည့်ပေးခဲ့လို့ ကယ်တင်ခံလိုက်ရတယ်။",
+        "translationMy": "ဟုတ်တယ်။ ဒါပေမဲ့ မိုရီတာစံက စမတ်ဖုန်းကနေ ချက်ချင်း ချက်ထဲ ပြဿနာအကြောင်း အသိပေးရင်း ဟာကွက်ကို လိမ္မာပါးနပ်စွာ ဖြည့်ပေးခဲ့လို့ ကယ်တင်ခံလိုက်ရတယ်။",
+        "myanmar": "ဟုတ်တယ်။ ဒါပေမဲ့ မိုရီတာစံက စမတ်ဖုန်းကနေ ချက်ချင်း ချက်ထဲ ပြဿနာအကြောင်း အသိပေးရင်း ဟာကွက်ကို လိမ္မာပါးနပ်စွာ ဖြည့်ပေးခဲ့လို့ ကယ်တင်ခံလိုက်ရတယ်။"
+      },
+      {
+        "speaker": "森田",
+        "ja": "予備のネットワーク回線を用意しておいて本当に良かったよ。復旧を待ちつつ、質問の意図を整理できたしね。",
+        "kana": "よびのネットワークかいせんをよういしておいてほんとうによかったよ。ふっきゅうをまちつつ、しつもんのいとをせいりできたしね。",
+        "en": "I'm really glad we had prepared a backup network connection. While awaiting restoration, we were able to organize the intent of the questions too.",
+        "my": "အရန်အင်တာနက်လိုင်း ကြိုတင်ပြင်ဆင်ထားတာ တကယ်ကောင်းသွားတယ်။ လိုင်းပြန်ချိတ်နေတုန်း မေးခွန်းတွေရဲ့ ရည်ရွယ်ချက်ကိုလည်း စုစည်းနိုင်ခဲ့တယ်လေ။",
+        "translationMy": "အရန်အင်တာနက်လိုင်း ကြိုတင်ပြင်ဆင်ထားတာ တကယ်ကောင်းသွားတယ်။ လိုင်းပြန်ချိတ်နေတုန်း မေးခွန်းတွေရဲ့ ရည်ရွယ်ချက်ကိုလည်း စုစည်းနိုင်ခဲ့တယ်လေ။",
+        "myanmar": "အရန်အင်တာနက်လိုင်း ကြိုတင်ပြင်ဆင်ထားတာ တကယ်ကောင်းသွားတယ်။ လိုင်းပြန်ချိတ်နေတုန်း မေးခွန်းတွေရဲ့ ရည်ရွယ်ချက်ကိုလည်း စုစည်းနိုင်ခဲ့တယ်လေ။"
+      },
+      {
+        "speaker": "野村",
+        "ja": "今回のトラブルを反省しつつ、次回からは有線LANケーブルを必ず接続して本番に臨むことにするよ。",
+        "kana": "こんかいのトラブルをはんせいしつつ、じかいからはゆうせんランケーブルをかならずせつぞくしてほんばんにのぞむことにするよ。",
+        "en": "While reflecting upon this trouble, I will make sure to connect a wired LAN cable and face the real session next time.",
+        "my": "ဒီပြဿနာကို ပြန်သုံးသပ်ပြီး နောက်တစ်ခါကျရင် ကြိုးတပ် LAN ကေဘယ်လ် သေချာချိတ်ပြီးမှ လုပ်ဆောင်ပါ့မယ်။",
+        "translationMy": "ဒီပြဿနာကို ပြန်သုံးသပ်ပြီး နောက်တစ်ခါကျရင် ကြိုးတပ် LAN ကေဘယ်လ် သေချာချိတ်ပြီးမှ လုပ်ဆောင်ပါ့မယ်။",
+        "myanmar": "ဒီပြဿနာကို ပြန်သုံးသပ်ပြီး နောက်တစ်ခါကျရင် ကြိုးတပ် LAN ကေဘယ်လ် သေချာချိတ်ပြီးမှ လုပ်ဆောင်ပါ့မယ်။"
+      }
+    ],
     "questionIds": [
       "n3.l08.q028",
       "n3.l08.q029",

@@ -1693,7 +1693,62 @@
     ],
     "transcript": "松本：川口くん、お疲れ様。さっきの会議のとき、なんだか声がかすれていて少し風邪気味のように見えたけど、大丈夫？\n川口：松本先輩、気づいてくださってありがとうございます。実は昨夜から喉が痛くて、少し熱っぽい気味なんです。\n松本：やっぱりそうか。最近はずっと残業続きで、睡眠不足になりがちだったものね。今日の夕方のプレゼン資料の作成、僕が代わりに引き受けようか？\n川口：いえ、先輩にお願いするのは心苦しいです。無理をすればなんとか終わらせられると思います。\n松本：体調を崩しているときに無理をするのが一番良くないよ。風邪を悪化させて会社を何日も休むことになるより、今日早退して病院に行くべきだよ。\n川口：お気遣いありがとうございます。ではお言葉に甘えて、今日の作業は先輩にお願いして早めに休ませていただきます。",
     "translation": "Matsumoto: Kawaguchi-kun, good work today. During the meeting earlier, your voice was somewhat raspy and you looked like you had a touch of a cold; are you all right?\nKawaguchi: Matsumoto-senpai, thank you very much for noticing. Actually my throat has been hurting since last night, and I feel a touch feverish.\nMatsumoto: As I suspected. Lately overtime has continued constantly, and you were apt to become sleep-deprived. Shall I take over preparing the presentation materials for this evening on your behalf?\nKawaguchi: No, it troubles my conscience to ask you, senpai. If I push myself, I think I can somehow finish it.\nMatsumoto: Pushing yourself when in poor health is the worst thing to do. Rather than worsening the cold and being absent from work for days, you should leave early today and visit a clinic.\nKawaguchi: Thank you very much for your care. Then I will accept your kind offer, leave today's work to you, senpai, and rest early.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "松本",
+        "ja": "川口くん、お疲れ様。さっきの会議のとき、なんだか声がかすれていて少し風邪気味のように見えたけど、大丈夫？",
+        "kana": "かわぐちくん、おつかれさま。さっきのかいぎのとき、なんだかこえがかすれていてすこしかぜぎみのようにみえたけど、だいじょうぶ？",
+        "en": "Kawaguchi-kun, good work today. During the meeting earlier, your voice was somewhat raspy and you looked like you had a touch of a cold; are you all right?",
+        "my": "ကာဝါဂူချီကွန်း၊ ဒီနေ့ အလုပ်ပင်ပန်းသွားပြီနော်။ စောစောက အစည်းအဝေးမှာ အသံနည်းနည်း ဝင်နေပြီး အအေးမိသလို ဖြစ်နေတယ်၊ အဆင်ပြေရဲ့လား။",
+        "translationMy": "ကာဝါဂူချီကွန်း၊ ဒီနေ့ အလုပ်ပင်ပန်းသွားပြီနော်။ စောစောက အစည်းအဝေးမှာ အသံနည်းနည်း ဝင်နေပြီး အအေးမိသလို ဖြစ်နေတယ်၊ အဆင်ပြေရဲ့လား။",
+        "myanmar": "ကာဝါဂူချီကွန်း၊ ဒီနေ့ အလုပ်ပင်ပန်းသွားပြီနော်။ စောစောက အစည်းအဝေးမှာ အသံနည်းနည်း ဝင်နေပြီး အအေးမိသလို ဖြစ်နေတယ်၊ အဆင်ပြေရဲ့လား။"
+      },
+      {
+        "speaker": "川口",
+        "ja": "松本先輩、気づいてくださってありがとうございます。実は昨夜から喉が痛くて、少し熱っぽい気味なんです。",
+        "kana": "まつもとせんぱい、きづいてくださってありがとうございます。じつはさくやからのどがいたくて、すこしねつっぽいぎみなんです。",
+        "en": "Matsumoto-senpai, thank you very much for noticing. Actually my throat has been hurting since last night, and I feel a touch feverish.",
+        "my": "စီနီယာမတ်ဆူမိုတို၊ သတိပြုမိပေးလို့ ကျေးဇူးတင်ပါတယ်။ တကယ်တော့ မနေ့ညကတည်းက လည်ချောင်းနာပြီး ကိုယ်နည်းနည်း ပူချင်သလို ဖြစ်နေတာပါ။",
+        "translationMy": "စီနီယာမတ်ဆူမိုတို၊ သတိပြုမိပေးလို့ ကျေးဇူးတင်ပါတယ်။ တကယ်တော့ မနေ့ညကတည်းက လည်ချောင်းနာပြီး ကိုယ်နည်းနည်း ပူချင်သလို ဖြစ်နေတာပါ။",
+        "myanmar": "စီနီယာမတ်ဆူမိုတို၊ သတိပြုမိပေးလို့ ကျေးဇူးတင်ပါတယ်။ တကယ်တော့ မနေ့ညကတည်းက လည်ချောင်းနာပြီး ကိုယ်နည်းနည်း ပူချင်သလို ဖြစ်နေတာပါ။"
+      },
+      {
+        "speaker": "松本",
+        "ja": "やっぱりそうか。最近はずっと残業続きで、睡眠不足になりがちだったものね。今日の夕方のプレゼン資料の作成、僕が代わりに引き受けようか？",
+        "kana": "やっぱりそうか。さいきんはずっとざんぎょうつづきで、すいみんぶそくになりがちだったものね。きょうのゆうがたのプレゼンしりょうのさくせい、ぼくがかわりにひきうけようか？",
+        "en": "As I suspected. Lately overtime has continued constantly, and you were apt to become sleep-deprived. Shall I take over preparing the presentation materials for this evening on your behalf?",
+        "my": "ငါထင်တဲ့အတိုင်းပဲ။ ဒီရက်ပိုင်း အချိန်ပိုတွေ ဆက်တိုက်ဆင်းနေရတော့ အိပ်ရေးမဝဖြစ်နေတာပေါ့။ ဒီညနေ တင်ပြမယ့် စာရွက်စာတမ်းတွေကို ငါ့ဘက်က လွှဲပြောင်းလုပ်ပေးရမလား။",
+        "translationMy": "ငါထင်တဲ့အတိုင်းပဲ။ ဒီရက်ပိုင်း အချိန်ပိုတွေ ဆက်တိုက်ဆင်းနေရတော့ အိပ်ရေးမဝဖြစ်နေတာပေါ့။ ဒီညနေ တင်ပြမယ့် စာရွက်စာတမ်းတွေကို ငါ့ဘက်က လွှဲပြောင်းလုပ်ပေးရမလား။",
+        "myanmar": "ငါထင်တဲ့အတိုင်းပဲ။ ဒီရက်ပိုင်း အချိန်ပိုတွေ ဆက်တိုက်ဆင်းနေရတော့ အိပ်ရေးမဝဖြစ်နေတာပေါ့။ ဒီညနေ တင်ပြမယ့် စာရွက်စာတမ်းတွေကို ငါ့ဘက်က လွှဲပြောင်းလုပ်ပေးရမလား။"
+      },
+      {
+        "speaker": "川口",
+        "ja": "いえ、先輩にお願いするのは心苦しいです。無理をすればなんとか終わらせられると思います。",
+        "kana": "いえ、せんぱいにおねがいするのはこころぐるしいです。むりをすればなんとかおわらせられるとおもいます。",
+        "en": "No, it troubles my conscience to ask you, senpai. If I push myself, I think I can somehow finish it.",
+        "my": "မဟုတ်တာ စီနီယာ၊ အားနာစရာကြီး။ ကျွန်တော် နည်းနည်း အားတင်းလုပ်ရင် ပြီးအောင် လုပ်နိုင်မယ်ထင်ပါတယ်။",
+        "translationMy": "မဟုတ်တာ စီနီယာ၊ အားနာစရာကြီး။ ကျွန်တော် နည်းနည်း အားတင်းလုပ်ရင် ပြီးအောင် လုပ်နိုင်မယ်ထင်ပါတယ်။",
+        "myanmar": "မဟုတ်တာ စီနီယာ၊ အားနာစရာကြီး။ ကျွန်တော် နည်းနည်း အားတင်းလုပ်ရင် ပြီးအောင် လုပ်နိုင်မယ်ထင်ပါတယ်။"
+      },
+      {
+        "speaker": "松本",
+        "ja": "体調を崩しているときに無理をするのが一番良くないよ。風邪を悪化させて会社を何日も休むことになるより、今日早退して病院に行くべきだよ。",
+        "kana": "たいちょうをくずしているときにむりをするのがいちばんよくないよ。かぜをあっかさせてかいしゃをなんにちもやすむことになるより、きょうそうたいしてびょういんにいくべきだよ。",
+        "en": "Pushing yourself when in poor health is the worst thing to do. Rather than worsening the cold and being absent from work for days, you should leave early today and visit a clinic.",
+        "my": "ကျန်းမာရေး မကောင်းတုန်း အတင်းအားစိုက်တာ အဆိုးဆုံးပဲ။ အအေးမိပိုဆိုးပြီး ရက်အတော်ကြာ အလုပ်ပျက်မယ့်အစား ဒီနေ့ စောစောပြန်ပြီး ဆေးခန်းသွားပြသင့်တယ်။",
+        "translationMy": "ကျန်းမာရေး မကောင်းတုန်း အတင်းအားစိုက်တာ အဆိုးဆုံးပဲ။ အအေးမိပိုဆိုးပြီး ရက်အတော်ကြာ အလုပ်ပျက်မယ့်အစား ဒီနေ့ စောစောပြန်ပြီး ဆေးခန်းသွားပြသင့်တယ်။",
+        "myanmar": "ကျန်းမာရေး မကောင်းတုန်း အတင်းအားစိုက်တာ အဆိုးဆုံးပဲ။ အအေးမိပိုဆိုးပြီး ရက်အတော်ကြာ အလုပ်ပျက်မယ့်အစား ဒီနေ့ စောစောပြန်ပြီး ဆေးခန်းသွားပြသင့်တယ်။"
+      },
+      {
+        "speaker": "川口",
+        "ja": "お気遣いありがとうございます。ではお言葉に甘えて、今日の作業は先輩にお願いして早めに休ませていただきます。",
+        "kana": "おきづかいありがとうございます。ではおことばにあまえて、きょうのさぎょうはせんぱいにおねがいしてはやめにやすませていただきます。",
+        "en": "Thank you very much for your care. Then I will accept your kind offer, leave today's work to you, senpai, and rest early.",
+        "my": "ဂရုစိုက်ပေးလို့ ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ ဒါဆို စေတနာကို လက်ခံပြီး ဒီနေ့အလုပ်ကို စီနီယာ့ဆီ အပ်ကာ စောစော အနားယူလိုက်ပါ့မယ်။",
+        "translationMy": "ဂရုစိုက်ပေးလို့ ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ ဒါဆို စေတနာကို လက်ခံပြီး ဒီနေ့အလုပ်ကို စီနီယာ့ဆီ အပ်ကာ စောစော အနားယူလိုက်ပါ့မယ်။",
+        "myanmar": "ဂရုစိုက်ပေးလို့ ကျေးဇူးတင်ပါတယ်ခင်ဗျာ။ ဒါဆို စေတနာကို လက်ခံပြီး ဒီနေ့အလုပ်ကို စီနီယာ့ဆီ အပ်ကာ စောစော အနားယူလိုက်ပါ့မယ်။"
+      }
+    ],
     "questionIds": [
       "n3.l09.q028",
       "n3.l09.q029",

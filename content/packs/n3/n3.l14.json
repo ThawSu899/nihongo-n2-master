@@ -1641,7 +1641,62 @@
     ],
     "transcript": "中村：来月の社内ハッカソンのチーム編成をめぐって、開発部内でいろいろな意見が出ているようですね。\n鈴木：ええ。優勝を目指すなら、バックエンド開発にかけては右に出る者がいない小林さんをぜひチームに誘いたいと思っています。\n中村：小林さんですか！確かにデータベース設計やセキュリティの技術にかけては、誰もが認める第一人者ですからね。\n鈴木：はい。ただ、フロントエンドのデザインをめぐっても議論が分かれていて、UI専門のデザイナーを入れるかどうかで迷っています。\n中村：ユーザー体験の良し悪しが審査の大きな焦点になりますから、デザインに強いメンバーも不可欠ですよ。\n鈴木：おっしゃる通りです。小林さんに参加を打診したうえで、デザイナーの推薦も受けてみます。",
     "translation": "Nakamura: It seems various opinions are emerging within the development department surrounding team formation for next month's internal hackathon.\nSuzuki: Yes. If we aim for victory, I definitely want to invite Kobayashi-san, who is second to none when it comes to backend development.\nNakamura: Kobayashi-san! Indeed, when it comes to database design and security technology, he is recognized by everyone as the top expert.\nSuzuki: Right. However, opinions are also divided surrounding frontend design, and we are debating whether to include a UI specialist designer.\nNakamura: User experience quality will be a major focal point in the evaluation, so members strong in design are also indispensable.\nSuzuki: You are completely right. After inquiring with Kobayashi-san, I will ask for designer recommendations.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "中村",
+        "ja": "来月の社内ハッカソンのチーム編成をめぐって、開発部内でいろいろな意見が出ているようですね。",
+        "kana": "らいげつのしゃないハッカソンのチームへんせいをめぐって、かいはつぶないでいろいろないけんがでているようですね。",
+        "en": "It seems various opinions are emerging within the development department surrounding team formation for next month's internal hackathon.",
+        "my": "လာမယ့်လ ကုမ္ပဏီတွင်း ဟက်ကာသွန်ပြိုင်ပွဲ အသင်းဖွဲ့စည်းမှုနဲ့ ပတ်သက်ပြီး ဖွံ့ဖြိုးရေးဌာနထဲမှာ အမြင်အမျိုးမျိုး ထွက်နေတယ်နော်။",
+        "translationMy": "လာမယ့်လ ကုမ္ပဏီတွင်း ဟက်ကာသွန်ပြိုင်ပွဲ အသင်းဖွဲ့စည်းမှုနဲ့ ပတ်သက်ပြီး ဖွံ့ဖြိုးရေးဌာနထဲမှာ အမြင်အမျိုးမျိုး ထွက်နေတယ်နော်။",
+        "myanmar": "လာမယ့်လ ကုမ္ပဏီတွင်း ဟက်ကာသွန်ပြိုင်ပွဲ အသင်းဖွဲ့စည်းမှုနဲ့ ပတ်သက်ပြီး ဖွံ့ဖြိုးရေးဌာနထဲမှာ အမြင်အမျိုးမျိုး ထွက်နေတယ်နော်။"
+      },
+      {
+        "speaker": "鈴木",
+        "ja": "ええ。優勝を目指すなら、バックエンド開発にかけては右に出る者がいない小林さんをぜひチームに誘いたいと思っています。",
+        "kana": "ええ。ゆうしょうをめざすなら、バックエンドかいはつにかけてはみぎにでるものがいないこばやしさんをぜひチームにさそいたいとおもっています。",
+        "en": "Yes. If we aim for victory, I definitely want to invite Kobayashi-san, who is second to none when it comes to backend development.",
+        "my": "ဟုတ်ကဲ့။ အနိုင်ရဖို့ ရည်မှန်းရင် ဘက်ခ်အန်း (backend) ဖွံ့ဖြိုးရေးမှာ ဘယ်သူမျှ မယှဉ်နိုင်တဲ့ ကိုဘာယာရှီစံကို မဖြစ်မနေ အသင်းထဲ ဖိတ်ချင်ပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့။ အနိုင်ရဖို့ ရည်မှန်းရင် ဘက်ခ်အန်း (backend) ဖွံ့ဖြိုးရေးမှာ ဘယ်သူမျှ မယှဉ်နိုင်တဲ့ ကိုဘာယာရှီစံကို မဖြစ်မနေ အသင်းထဲ ဖိတ်ချင်ပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့။ အနိုင်ရဖို့ ရည်မှန်းရင် ဘက်ခ်အန်း (backend) ဖွံ့ဖြိုးရေးမှာ ဘယ်သူမျှ မယှဉ်နိုင်တဲ့ ကိုဘာယာရှီစံကို မဖြစ်မနေ အသင်းထဲ ဖိတ်ချင်ပါတယ်။"
+      },
+      {
+        "speaker": "中村",
+        "ja": "小林さんですか！確かにデータベース設計やセキュリティの技術にかけては、誰もが認める第一人者ですからね。",
+        "kana": "こばやしさんですか！たしかにデータベースせっけいやセキュリティのぎじゅつにかけては、だれもがみとめるだいいちにんしゃですからね。",
+        "en": "Kobayashi-san! Indeed, when it comes to database design and security technology, he is recognized by everyone as the top expert.",
+        "my": "ကိုဘာယာရှီစံလား။ ဒေတာဘေ့စ်ဒီဇိုင်းနဲ့ လုံခြုံရေးနည်းပညာမှာဆိုရင် လူတိုင်း အသိအမှတ်ပြုထားတဲ့ ထိပ်တန်းပညာရှင်ပါပဲ။",
+        "translationMy": "ကိုဘာယာရှီစံလား။ ဒေတာဘေ့စ်ဒီဇိုင်းနဲ့ လုံခြုံရေးနည်းပညာမှာဆိုရင် လူတိုင်း အသိအမှတ်ပြုထားတဲ့ ထိပ်တန်းပညာရှင်ပါပဲ။",
+        "myanmar": "ကိုဘာယာရှီစံလား။ ဒေတာဘေ့စ်ဒီဇိုင်းနဲ့ လုံခြုံရေးနည်းပညာမှာဆိုရင် လူတိုင်း အသိအမှတ်ပြုထားတဲ့ ထိပ်တန်းပညာရှင်ပါပဲ။"
+      },
+      {
+        "speaker": "鈴木",
+        "ja": "はい。ただ、フロントエンドのデザインをめぐっても議論が分かれていて、UI専門のデザイナーを入れるかどうかで迷っています。",
+        "kana": "はい。ただ、フロントエンドのデザインをめぐってもぎろんがわかれていて、ユーアイせんもんのデザイナーをいれるかどうかでまよっています。",
+        "en": "Right. However, opinions are also divided surrounding frontend design, and we are debating whether to include a UI specialist designer.",
+        "my": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ ဖရန့်အန်း (frontend) ဒီဇိုင်းနဲ့ ပတ်သက်ပြီးလည်း အမြင်ကွဲနေလို့ UI အထူးပြု ဒီဇိုင်နာ ထည့်သင့်မထည့်သင့် စဉ်းစားနေပါတယ်။",
+        "translationMy": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ ဖရန့်အန်း (frontend) ဒီဇိုင်းနဲ့ ပတ်သက်ပြီးလည်း အမြင်ကွဲနေလို့ UI အထူးပြု ဒီဇိုင်နာ ထည့်သင့်မထည့်သင့် စဉ်းစားနေပါတယ်။",
+        "myanmar": "ဟုတ်ပါတယ်။ ဒါပေမဲ့ ဖရန့်အန်း (frontend) ဒီဇိုင်းနဲ့ ပတ်သက်ပြီးလည်း အမြင်ကွဲနေလို့ UI အထူးပြု ဒီဇိုင်နာ ထည့်သင့်မထည့်သင့် စဉ်းစားနေပါတယ်။"
+      },
+      {
+        "speaker": "中村",
+        "ja": "ユーザー体験の良し悪しが審査の大きな焦点になりますから、デザインに強いメンバーも不可欠ですよ。",
+        "kana": "ユーザーたいけんのよしあしがしんさのおおきなしょうてんになりますから、デザインにつよいメンバーもふかけつですよ。",
+        "en": "User experience quality will be a major focal point in the evaluation, so members strong in design are also indispensable.",
+        "my": "အသုံးပြုသူ အတွေ့အကြုံ (UX) ကောင်းမကောင်းက အကဲဖြတ်ရာမှာ အဓိကအချက်ဖြစ်တော့ ဒီဇိုင်းကျွမ်းကျင်တဲ့ အသင်းဝင်လည်း မရှိမဖြစ် လိုအပ်တယ်နော်။",
+        "translationMy": "အသုံးပြုသူ အတွေ့အကြုံ (UX) ကောင်းမကောင်းက အကဲဖြတ်ရာမှာ အဓိကအချက်ဖြစ်တော့ ဒီဇိုင်းကျွမ်းကျင်တဲ့ အသင်းဝင်လည်း မရှိမဖြစ် လိုအပ်တယ်နော်။",
+        "myanmar": "အသုံးပြုသူ အတွေ့အကြုံ (UX) ကောင်းမကောင်းက အကဲဖြတ်ရာမှာ အဓိကအချက်ဖြစ်တော့ ဒီဇိုင်းကျွမ်းကျင်တဲ့ အသင်းဝင်လည်း မရှိမဖြစ် လိုအပ်တယ်နော်။"
+      },
+      {
+        "speaker": "鈴木",
+        "ja": "おっしゃる通りです。小林さんに参加を打診したうえで、デザイナーの推薦も受けてみます。",
+        "kana": "おっしゃるとおりです。こばやしさんにさんかをだしんしたうえで、デザイナーのすいせんもうけてみます。",
+        "en": "You are completely right. After inquiring with Kobayashi-san, I will ask for designer recommendations.",
+        "my": "ပြောတာ မှန်ပါတယ်။ ကိုဘာယာရှီစံကို အရင်ဆုံး ပါဝင်ဖို့ မေးမြန်းပြီးမှ ဒီဇိုင်နာ အကြံပြုချက်တွေ တောင်းကြည့်လိုက်ပါ့မယ်။",
+        "translationMy": "ပြောတာ မှန်ပါတယ်။ ကိုဘာယာရှီစံကို အရင်ဆုံး ပါဝင်ဖို့ မေးမြန်းပြီးမှ ဒီဇိုင်နာ အကြံပြုချက်တွေ တောင်းကြည့်လိုက်ပါ့မယ်။",
+        "myanmar": "ပြောတာ မှန်ပါတယ်။ ကိုဘာယာရှီစံကို အရင်ဆုံး ပါဝင်ဖို့ မေးမြန်းပြီးမှ ဒီဇိုင်နာ အကြံပြုချက်တွေ တောင်းကြည့်လိုက်ပါ့မယ်။"
+      }
+    ],
     "questionIds": [
       "n3.l14.q028",
       "n3.l14.q029",

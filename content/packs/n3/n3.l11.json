@@ -1642,7 +1642,62 @@
     ],
     "transcript": "山田：課長、来週月曜日に納品予定のシステムですが、サーバー移行テストでエラーが発生しました。\n課長：えっ、本当かい？原因は特定できているのか？\n山田：はい、設定ファイルの不整合が原因だと判明しました。修正には丸一日かかります。\n課長：月曜日の朝九時にはクライアントに引き渡さなければならない。納期を遅らせるわけにはいかないね。\n山田：はい。そのため、大変恐縮ですが、週末に休日出勤をして対応せざるを得ない状況です。\n課長：分かった。チームのみんなには苦労をかけるが、私も土曜日に立ち会おう。万全の体制で乗り切ろう。",
     "translation": "Yamada: Section Manager, regarding the system scheduled for delivery next Monday, an error occurred during the server migration test.\nManager: What, really? Has the cause been identified?\nYamada: Yes, it was determined to be caused by a configuration file inconsistency. Fixing it will take a full day.\nManager: We have to hand it over to the client by 9:00 AM on Monday. We cannot afford to delay the deadline.\nYamada: Right. Therefore, I am terribly sorry, but we are in a situation where we have no choice but to come in on the weekend to address it.\nManager: Understood. It is tough on the team, but I will be there on Saturday too. Let's overcome this with full preparation.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "山田",
+        "ja": "課長、来週月曜日に納品予定のシステムですが、サーバー移行テストでエラーが発生しました。",
+        "kana": "かちょう、らいしゅうげつようびにのうひんよていのシステムですが、サーバーいこうテストでエラーがはっせいしました。",
+        "en": "Section Manager, regarding the system scheduled for delivery next Monday, an error occurred during the server migration test.",
+        "my": "ဌာနစိတ်မှူး၊ နောက်အပတ် တနင်္လာနေ့ ပို့ဆောင်ပေးရမယ့် စနစ်မှာ ဆာဗာပြောင်းရွှေ့စမ်းသပ်စဉ် အမှား (error) ဖြစ်ပွားခဲ့ပါတယ်။",
+        "translationMy": "ဌာနစိတ်မှူး၊ နောက်အပတ် တနင်္လာနေ့ ပို့ဆောင်ပေးရမယ့် စနစ်မှာ ဆာဗာပြောင်းရွှေ့စမ်းသပ်စဉ် အမှား (error) ဖြစ်ပွားခဲ့ပါတယ်။",
+        "myanmar": "ဌာနစိတ်မှူး၊ နောက်အပတ် တနင်္လာနေ့ ပို့ဆောင်ပေးရမယ့် စနစ်မှာ ဆာဗာပြောင်းရွှေ့စမ်းသပ်စဉ် အမှား (error) ဖြစ်ပွားခဲ့ပါတယ်။"
+      },
+      {
+        "speaker": "課長",
+        "ja": "えっ、本当かい？原因は特定できているのか？",
+        "kana": "えっ、ほんとうかい？げんいんはとくていできているのか？",
+        "en": "What, really? Has the cause been identified?",
+        "my": "ဟင်၊ တကယ်လား။ အကြောင်းရင်းကို ရှာတွေ့ပြီးပြီလား။",
+        "translationMy": "ဟင်၊ တကယ်လား။ အကြောင်းရင်းကို ရှာတွေ့ပြီးပြီလား။",
+        "myanmar": "ဟင်၊ တကယ်လား။ အကြောင်းရင်းကို ရှာတွေ့ပြီးပြီလား။"
+      },
+      {
+        "speaker": "山田",
+        "ja": "はい、設定ファイルの不整合が原因だと判明しました。修正には丸一日かかります。",
+        "kana": "はい、せっていファイルのふせいごうがげんいんだとはんめいしました。しゅうせいにはまるいちにちかかります。",
+        "en": "Yes, it was determined to be caused by a configuration file inconsistency. Fixing it will take a full day.",
+        "my": "ဟုတ်ကဲ့၊ ဆက်တင်ဖိုင် မကိုက်ညီမှုကြောင့် ဖြစ်တယ်လို့ သိရပါတယ်။ ပြင်ဆင်ဖို့ တစ်ရက်အပြည့် ကြာပါလိမ့်မယ်။",
+        "translationMy": "ဟုတ်ကဲ့၊ ဆက်တင်ဖိုင် မကိုက်ညီမှုကြောင့် ဖြစ်တယ်လို့ သိရပါတယ်။ ပြင်ဆင်ဖို့ တစ်ရက်အပြည့် ကြာပါလိမ့်မယ်။",
+        "myanmar": "ဟုတ်ကဲ့၊ ဆက်တင်ဖိုင် မကိုက်ညီမှုကြောင့် ဖြစ်တယ်လို့ သိရပါတယ်။ ပြင်ဆင်ဖို့ တစ်ရက်အပြည့် ကြာပါလိမ့်မယ်။"
+      },
+      {
+        "speaker": "課長",
+        "ja": "月曜日の朝九時にはクライアントに引き渡さなければならない。納期を遅らせるわけにはいかないね。",
+        "kana": "げつようびのあさくじにはクライアントにひきわたさなければならない。のうきをおくらせるわけにはいかないね。",
+        "en": "We have to hand it over to the client by 9:00 AM on Monday. We cannot afford to delay the deadline.",
+        "my": "တနင်္လာနေ့ မနက် ၉ နာရီအမီ ဖောက်သည်ဆီ လွှဲပြောင်းပေးရမှာလေ။ ပို့ဆောင်ရက်ကို နောက်ကျလို့ မရဘူး။",
+        "translationMy": "တနင်္လာနေ့ မနက် ၉ နာရီအမီ ဖောက်သည်ဆီ လွှဲပြောင်းပေးရမှာလေ။ ပို့ဆောင်ရက်ကို နောက်ကျလို့ မရဘူး။",
+        "myanmar": "တနင်္လာနေ့ မနက် ၉ နာရီအမီ ဖောက်သည်ဆီ လွှဲပြောင်းပေးရမှာလေ။ ပို့ဆောင်ရက်ကို နောက်ကျလို့ မရဘူး။"
+      },
+      {
+        "speaker": "山田",
+        "ja": "はい。そのため、大変恐縮ですが、週末に休日出勤をして対応せざるを得ない状況です。",
+        "kana": "はい。そのため、たいへんきょうしゅくですが、しゅうまつにきゅうじつしゅっきんをしてたいおうせざるをえないじょうきょうです。",
+        "en": "Right. Therefore, I am terribly sorry, but we are in a situation where we have no choice but to come in on the weekend to address it.",
+        "my": "ဟုတ်ပါတယ်။ ဒါကြောင့် အလွန်အားနာပေမယ့် ပိတ်ရက်မှာ အချိန်ပိုဆင်းပြီး ပြင်ဆင်ရုံမှတစ်ပါး ရွေးချယ်စရာ မရှိတဲ့ အခြေအနေ ဖြစ်နေပါတယ်။",
+        "translationMy": "ဟုတ်ပါတယ်။ ဒါကြောင့် အလွန်အားနာပေမယ့် ပိတ်ရက်မှာ အချိန်ပိုဆင်းပြီး ပြင်ဆင်ရုံမှတစ်ပါး ရွေးချယ်စရာ မရှိတဲ့ အခြေအနေ ဖြစ်နေပါတယ်။",
+        "myanmar": "ဟုတ်ပါတယ်။ ဒါကြောင့် အလွန်အားနာပေမယ့် ပိတ်ရက်မှာ အချိန်ပိုဆင်းပြီး ပြင်ဆင်ရုံမှတစ်ပါး ရွေးချယ်စရာ မရှိတဲ့ အခြေအနေ ဖြစ်နေပါတယ်။"
+      },
+      {
+        "speaker": "課長",
+        "ja": "分かった。チームのみんなには苦労をかけるが、私も土曜日に立ち会おう。万全の体制で乗り切ろう。",
+        "kana": "わかった。チームのみんなにはくろうをかけるが、わたしもどようびにたちあおう。ばんぜんのたいせいでのりきろう。",
+        "en": "Understood. It is tough on the team, but I will be there on Saturday too. Let's overcome this with full preparation.",
+        "my": "နားလည်ပြီ။ အသင်းသားတွေအတွက် ပင်ပန်းပေမယ့် ကျွန်တော်လည်း စနေနေ့မှာ အတူလာစောင့်ပေးမယ်။ အပြည့်အဝ ပြင်ဆင်ပြီး ကျော်ဖြတ်ကြတာပေါ့။",
+        "translationMy": "နားလည်ပြီ။ အသင်းသားတွေအတွက် ပင်ပန်းပေမယ့် ကျွန်တော်လည်း စနေနေ့မှာ အတူလာစောင့်ပေးမယ်။ အပြည့်အဝ ပြင်ဆင်ပြီး ကျော်ဖြတ်ကြတာပေါ့။",
+        "myanmar": "နားလည်ပြီ။ အသင်းသားတွေအတွက် ပင်ပန်းပေမယ့် ကျွန်တော်လည်း စနေနေ့မှာ အတူလာစောင့်ပေးမယ်။ အပြည့်အဝ ပြင်ဆင်ပြီး ကျော်ဖြတ်ကြတာပေါ့။"
+      }
+    ],
     "questionIds": [
       "n3.l11.q028",
       "n3.l11.q029",

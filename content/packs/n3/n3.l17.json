@@ -1641,7 +1641,62 @@
     ],
     "transcript": "山田：佐藤さん、午後の新商品プレゼンテーション、大成功でしたね！\n佐藤：ありがとうございます。実は今朝、信号トラブルによる電車の遅延のせいで、会場への到着が開始十分前になってしまって、本当に焦ったんですよ。\n山田：それは大変でしたね。あの雨のせいで他の路線も乱れていたみたいですしね。\n佐藤：ええ。でも、前日のうちに山田先輩が資料をクラウドに共有してくださっていたおかげで、移動中にスマートフォンで最終確認ができました。\n山田：事前の準備が役立って良かったです。クライアントからの質問にも的確に答えていましたよ。\n佐藤：山田先輩に模擬練習で厳しく指導していただいたおかげです。本当に感謝しています。",
     "translation": "Yamada: Sato-san, this afternoon's new product presentation was a huge success!\nSato: Thank you very much! Actually, this morning, because of a train delay due to signal trouble, I arrived at the venue just 10 minutes before the start, so I was really panicking.\nYamada: That must have been tough. It seems other train lines were also disrupted because of that rain.\nSato: Yes. But thanks to you, Yamada-senpai, sharing the handouts on the cloud the day before, I was able to do the final check on my smartphone while on the move.\nYamada: I'm glad advance preparation proved useful. You also answered the client's questions very accurately.\nSato: That is all thanks to your strict mentoring during our mock rehearsals, Yamada-senpai. I am truly grateful.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "山田",
+        "ja": "佐藤さん、午後の新商品プレゼンテーション、大成功でしたね！",
+        "kana": "さとうさん、ごごのしんしょうひんプレゼンテーション、だいせいこうでしたね！",
+        "en": "Sato-san, this afternoon's new product presentation was a huge success!",
+        "my": "ဆာတိုးစံ၊ ဒီနေ့မွန်းလွဲပိုင်း ထုတ်ကုန်သစ် တင်ပြချက်က အရမ်းအောင်မြင်ခဲ့တယ်နော်။",
+        "translationMy": "ဆာတိုးစံ၊ ဒီနေ့မွန်းလွဲပိုင်း ထုတ်ကုန်သစ် တင်ပြချက်က အရမ်းအောင်မြင်ခဲ့တယ်နော်။",
+        "myanmar": "ဆာတိုးစံ၊ ဒီနေ့မွန်းလွဲပိုင်း ထုတ်ကုန်သစ် တင်ပြချက်က အရမ်းအောင်မြင်ခဲ့တယ်နော်။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "ありがとうございます。実は今朝、信号トラブルによる電車の遅延のせいで、会場への到着が開始十分前になってしまって、本当に焦ったんですよ。",
+        "kana": "ありがとうございます。じつはけさ、しんごうトラブルによるでんしゃのちえんのせいで、かいじょうへのとうちゃくがかいしじゅっぷんまえになってしまって、ほんとうにあせったんですよ。",
+        "en": "Thank you very much! Actually, this morning, because of a train delay due to signal trouble, I arrived at the venue just 10 minutes before the start, so I was really panicking.",
+        "my": "ကျေးဇူးတင်ပါတယ်။ တကယ်တော့ ဒီနေ့မနက်က အချက်ပြစနစ် ချွတ်ယွင်းလို့ ရထားနောက်ကျတဲ့အတွက် ခန်းမကို စမယ့်အချိန် ၁၀ မိနစ်အလိုမှ ရောက်လာပြီး တော်တော်လန့်သွားခဲ့တာ။",
+        "translationMy": "ကျေးဇူးတင်ပါတယ်။ တကယ်တော့ ဒီနေ့မနက်က အချက်ပြစနစ် ချွတ်ယွင်းလို့ ရထားနောက်ကျတဲ့အတွက် ခန်းမကို စမယ့်အချိန် ၁၀ မိနစ်အလိုမှ ရောက်လာပြီး တော်တော်လန့်သွားခဲ့တာ။",
+        "myanmar": "ကျေးဇူးတင်ပါတယ်။ တကယ်တော့ ဒီနေ့မနက်က အချက်ပြစနစ် ချွတ်ယွင်းလို့ ရထားနောက်ကျတဲ့အတွက် ခန်းမကို စမယ့်အချိန် ၁၀ မိနစ်အလိုမှ ရောက်လာပြီး တော်တော်လန့်သွားခဲ့တာ။"
+      },
+      {
+        "speaker": "山田",
+        "ja": "それは大変でしたね。あの雨のせいで他の路線も乱れていたみたいですしね。",
+        "kana": "それはたいへんでしたね。あのあめのせいでほかのろせんもみだれていたみたいですしね。",
+        "en": "That must have been tough. It seems other train lines were also disrupted because of that rain.",
+        "my": "အရမ်းပင်ပန်းသွားမှာပဲနော်။ အဲဒီမိုးကြောင့် တခြားလိုင်းတွေလည်း ရှုပ်ထွေးနေသလိုပဲလေ။",
+        "translationMy": "အရမ်းပင်ပန်းသွားမှာပဲနော်။ အဲဒီမိုးကြောင့် တခြားလိုင်းတွေလည်း ရှုပ်ထွေးနေသလိုပဲလေ။",
+        "myanmar": "အရမ်းပင်ပန်းသွားမှာပဲနော်။ အဲဒီမိုးကြောင့် တခြားလိုင်းတွေလည်း ရှုပ်ထွေးနေသလိုပဲလေ။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "ええ。でも、前日のうちに山田先輩が資料をクラウドに共有してくださっていたおかげで、移動中にスマートフォンで最終確認ができました。",
+        "kana": "ええ。でも、ぜんじつのうちにやまだせんぱいがしりょうをクラウドにきょうゆうしてくださっていたおかげで、いどうちゅうにスマートフォンでさいしゅうかくにんができました。",
+        "en": "Yes. But thanks to you, Yamada-senpai, sharing the handouts on the cloud the day before, I was able to do the final check on my smartphone while on the move.",
+        "my": "ဟုတ်ကဲ့။ ဒါပေမဲ့ မနေ့ကတည်းက စီနီယာယာမာဒါက စာရွက်စာတမ်းတွေကို cloud ပေါ် မျှဝေပေးထားတဲ့ ကျေးဇူးကြောင့် လမ်းပေါ်မှာတင် စမတ်ဖုန်းနဲ့ နောက်ဆုံးအကြိမ် စစ်နိုင်ခဲ့ပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့။ ဒါပေမဲ့ မနေ့ကတည်းက စီနီယာယာမာဒါက စာရွက်စာတမ်းတွေကို cloud ပေါ် မျှဝေပေးထားတဲ့ ကျေးဇူးကြောင့် လမ်းပေါ်မှာတင် စမတ်ဖုန်းနဲ့ နောက်ဆုံးအကြိမ် စစ်နိုင်ခဲ့ပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့။ ဒါပေမဲ့ မနေ့ကတည်းက စီနီယာယာမာဒါက စာရွက်စာတမ်းတွေကို cloud ပေါ် မျှဝေပေးထားတဲ့ ကျေးဇူးကြောင့် လမ်းပေါ်မှာတင် စမတ်ဖုန်းနဲ့ နောက်ဆုံးအကြိမ် စစ်နိုင်ခဲ့ပါတယ်။"
+      },
+      {
+        "speaker": "山田",
+        "ja": "事前の準備が役立って良かったです。クライアントからの質問にも的確に答えていましたよ。",
+        "kana": "じぜんのじゅんびがやくだってよかったです。クライアントからのしつもんにもてきかくにこたえていましたよ。",
+        "en": "I'm glad advance preparation proved useful. You also answered the client's questions very accurately.",
+        "my": "ကြိုတင်ပြင်ဆင်မှုက အသုံးဝင်သွားလို့ တော်သေးတယ်။ ဖောက်သည်ရဲ့ မေးခွန်းတွေကိုလည်း တိတိကျကျ ဖြေနိုင်ခဲ့တယ်နော်။",
+        "translationMy": "ကြိုတင်ပြင်ဆင်မှုက အသုံးဝင်သွားလို့ တော်သေးတယ်။ ဖောက်သည်ရဲ့ မေးခွန်းတွေကိုလည်း တိတိကျကျ ဖြေနိုင်ခဲ့တယ်နော်။",
+        "myanmar": "ကြိုတင်ပြင်ဆင်မှုက အသုံးဝင်သွားလို့ တော်သေးတယ်။ ဖောက်သည်ရဲ့ မေးခွန်းတွေကိုလည်း တိတိကျကျ ဖြေနိုင်ခဲ့တယ်နော်။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "山田先輩に模擬練習で厳しく指導していただいたおかげです。本当に感謝しています。",
+        "kana": "やまだせんぱいにもぎれんしゅうできびしくしどうしていただいたおかげです。ほんとうにかんしゃしています。",
+        "en": "That is all thanks to your strict mentoring during our mock rehearsals, Yamada-senpai. I am truly grateful.",
+        "my": "အစမ်းလေ့ကျင့်တုန်းက စီနီယာယာမာဒါ သေချာတင်းကျပ်စွာ လမ်းညွှန်ပေးခဲ့တဲ့ ကျေးဇူးကြောင့်ပါ။ တကယ် ကျေးဇူးတင်ပါတယ်။",
+        "translationMy": "အစမ်းလေ့ကျင့်တုန်းက စီနီယာယာမာဒါ သေချာတင်းကျပ်စွာ လမ်းညွှန်ပေးခဲ့တဲ့ ကျေးဇူးကြောင့်ပါ။ တကယ် ကျေးဇူးတင်ပါတယ်။",
+        "myanmar": "အစမ်းလေ့ကျင့်တုန်းက စီနီယာယာမာဒါ သေချာတင်းကျပ်စွာ လမ်းညွှန်ပေးခဲ့တဲ့ ကျေးဇူးကြောင့်ပါ။ တကယ် ကျေးဇူးတင်ပါတယ်။"
+      }
+    ],
     "questionIds": [
       "n3.l17.q028",
       "n3.l17.q029",

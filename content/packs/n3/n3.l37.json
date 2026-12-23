@@ -1774,7 +1774,8 @@
       "linkedItemIds": [
         "n3.l37.v001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q002",
@@ -1795,7 +1796,8 @@
       "linkedItemIds": [
         "n3.l37.v002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q003",
@@ -1816,7 +1818,8 @@
       "linkedItemIds": [
         "n3.l37.v003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q004",
@@ -1837,7 +1840,8 @@
       "linkedItemIds": [
         "n3.l37.v004"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q005",
@@ -1858,7 +1862,8 @@
       "linkedItemIds": [
         "n3.l37.v005"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q006",
@@ -1879,7 +1884,8 @@
       "linkedItemIds": [
         "n3.l37.v009"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q007",
@@ -1900,7 +1906,8 @@
       "linkedItemIds": [
         "n3.l37.v010"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q008",
@@ -1921,7 +1928,8 @@
       "linkedItemIds": [
         "n3.l37.v012"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဖော်ပြချက်နှင့် ကိုက်ညီသော မှန်ကန်သည့် ဝေါဟာရစကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q009",
@@ -1942,7 +1950,8 @@
       "linkedItemIds": [
         "n3.l37.k001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ခန်းဂျီး「的」၏ မှန်ကန်သော အွန်ယိုမိ (音読み) အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q010",
@@ -1963,7 +1972,8 @@
       "linkedItemIds": [
         "n3.l37.k001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "「的確」၏ မှန်ကန်သော အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q011",
@@ -1984,7 +1994,8 @@
       "linkedItemIds": [
         "n3.l37.k002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ခန်းဂျီး「志」၏ မှန်ကန်သော အွန်ယိုမိ (音読み) အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q012",
@@ -2005,7 +2016,8 @@
       "linkedItemIds": [
         "n3.l37.k002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "「志す」၏ မှန်ကန်သော အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q013",
@@ -2026,7 +2038,8 @@
       "linkedItemIds": [
         "n3.l37.k003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ခန်းဂျီး「望」၏ မှန်ကန်သော ခုန်ယိုမိ (訓読み) အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q014",
@@ -2047,7 +2060,8 @@
       "linkedItemIds": [
         "n3.l37.k003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "「希望」၏ မှန်ကန်သော အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q015",
@@ -2068,7 +2082,8 @@
       "linkedItemIds": [
         "n3.l37.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q016",
@@ -2089,7 +2104,8 @@
       "linkedItemIds": [
         "n3.l37.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q017",
@@ -2110,7 +2126,8 @@
       "linkedItemIds": [
         "n3.l37.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q018",
@@ -2131,7 +2148,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q019",
@@ -2152,7 +2170,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q020",
@@ -2173,7 +2192,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q021",
@@ -2194,7 +2214,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q022",
@@ -2215,7 +2236,8 @@
       "linkedItemIds": [
         "n3.l37.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q023",
@@ -2236,7 +2258,8 @@
       "linkedItemIds": [
         "n3.l37.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မေးခွန်းနှင့် ကိုက်ညီသော မှန်ကန်သည့် သဒ္ဒါအဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q024",
@@ -2257,7 +2280,8 @@
       "linkedItemIds": [
         "n3.l37.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "「自分では上手に歌ったつもりだったが、周りの反応は冷たかった」၏ အသင့်တော်ဆုံး အဓိပ္ပာယ်ကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q025",
@@ -2278,7 +2302,8 @@
       "linkedItemIds": [
         "n3.l37.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စာပိုဒ်ကို ဖတ်ရှု၍ မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q026",
@@ -2299,7 +2324,8 @@
       "linkedItemIds": [
         "n3.l37.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စာပိုဒ်ကို ဖတ်ရှု၍ မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q027",
@@ -2320,7 +2346,8 @@
       "linkedItemIds": [
         "n3.l37.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စာပိုဒ်ကို ဖတ်ရှု၍ မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q028",
@@ -2341,7 +2368,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စကားဝိုင်းကို နားထောင်ပြီး မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q029",
@@ -2362,7 +2390,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စကားဝိုင်းကို နားထောင်ပြီး မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n3.l37.q030",
@@ -2383,7 +2412,8 @@
       "linkedItemIds": [
         "n3.l37.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စကားဝိုင်းကို နားထောင်ပြီး မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     }
   ],
   "prov": {

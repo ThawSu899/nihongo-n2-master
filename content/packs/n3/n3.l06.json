@@ -1693,7 +1693,62 @@
     ],
     "transcript": "高橋：佐藤さん、最近なんだか疲れた顔をしているね。週末はゆっくり休めた？\n佐藤：それがね、休みの日も家でベッドに寝転がって、スマートフォンで動画を見てばかりいたんだ。結局、月曜日になっても疲れが全然取れなくて。\n高橋：動画を見続けていると、目が冴えてしまって睡眠の質も落ちるからね。疲れているときこそ、思い切って外の空気を吸いに行くに限るよ。\n佐藤：高橋さんは休みの日はどうやって過ごしているの？\n高橋：僕は近所の銭湯に行って、熱いお風呂に入ってからサウナで汗を流すんだ。疲れを一気に吹き飛ばすには、やっぱり大きなお風呂に入るに限るよ！\n佐藤：なるほどね。部屋に閉じこもって文句ばかり言っていないで、今週末は銭湯に行ってみるよ。",
     "translation": "Takahashi: Sato-san, you look somewhat tired lately. Were you able to rest comfortably over the weekend?\nSato: Well, even on days off, I did nothing but lie down in bed at home watching videos on my smartphone. In the end, even when Monday arrived, my fatigue hadn't lifted at all.\nTakahashi: If you keep watching videos, your eyes get stimulated and sleep quality drops. It is precisely when you are tired that nothing beats venturing outside to breathe fresh air.\nSato: How do you spend your days off, Takahashi-san?\nTakahashi: I go to a local public bathhouse, soak in a hot bath, and then sweat in the sauna. To blow away fatigue in one go, nothing beats entering a spacious bath!\nSato: I see. Instead of shutting myself in my room and doing nothing but complaining, I'll try visiting a public bathhouse this weekend.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "高橋",
+        "ja": "佐藤さん、最近なんだか疲れた顔をしているね。週末はゆっくり休めた？",
+        "kana": "さとうさん、さいきんなんだかつかれたかおをしているね。しゅうまつはゆっくりやすめた？",
+        "en": "Sato-san, you look somewhat tired lately. Were you able to rest comfortably over the weekend?",
+        "my": "ဆာတိုးစံ၊ ဒီရက်ပိုင်း နည်းနည်း ပင်ပန်းနေတဲ့ ပုံပေါ်တယ်နော်။ စနေတနင်္ဂနွေတုန်းက ကောင်းကောင်း နားရရဲ့လား။",
+        "translationMy": "ဆာတိုးစံ၊ ဒီရက်ပိုင်း နည်းနည်း ပင်ပန်းနေတဲ့ ပုံပေါ်တယ်နော်။ စနေတနင်္ဂနွေတုန်းက ကောင်းကောင်း နားရရဲ့လား။",
+        "myanmar": "ဆာတိုးစံ၊ ဒီရက်ပိုင်း နည်းနည်း ပင်ပန်းနေတဲ့ ပုံပေါ်တယ်နော်။ စနေတနင်္ဂနွေတုန်းက ကောင်းကောင်း နားရရဲ့လား။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "それがね、休みの日も家でベッドに寝転がって、スマートフォンで動画を見てばかりいたんだ。結局、月曜日になっても疲れが全然取れなくて。",
+        "kana": "それがね、やすみのひもいえでベッドにねころがって、スマートフォンでどうがをみてばかりいたんだ。けっきょく、げつようびになってもつかれがぜんぜんとれなくて。",
+        "en": "Well, even on days off, I did nothing but lie down in bed at home watching videos on my smartphone. In the end, even when Monday arrived, my fatigue hadn't lifted at all.",
+        "my": "အဲဒါပါပဲ၊ ပိတ်ရက်မှာတောင် အိမ်က ကုတင်ပေါ် လှဲပြီး စမတ်ဖုန်းနဲ့ ဗီဒီယိုတွေချည်းပဲ ကြည့်နေမိတယ်။ နောက်ဆုံး တနင်္လာနေ့ ရောက်တာတောင် ပင်ပန်းမှုက လုံးဝ မပြေဘူး။",
+        "translationMy": "အဲဒါပါပဲ၊ ပိတ်ရက်မှာတောင် အိမ်က ကုတင်ပေါ် လှဲပြီး စမတ်ဖုန်းနဲ့ ဗီဒီယိုတွေချည်းပဲ ကြည့်နေမိတယ်။ နောက်ဆုံး တနင်္လာနေ့ ရောက်တာတောင် ပင်ပန်းမှုက လုံးဝ မပြေဘူး။",
+        "myanmar": "အဲဒါပါပဲ၊ ပိတ်ရက်မှာတောင် အိမ်က ကုတင်ပေါ် လှဲပြီး စမတ်ဖုန်းနဲ့ ဗီဒီယိုတွေချည်းပဲ ကြည့်နေမိတယ်။ နောက်ဆုံး တနင်္လာနေ့ ရောက်တာတောင် ပင်ပန်းမှုက လုံးဝ မပြေဘူး။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "動画を見続けていると、目が冴えてしまって睡眠の質も落ちるからね。疲れているときこそ、思い切って外の空気を吸いに行くに限るよ。",
+        "kana": "どうがをみつづけていると、めがさえてしまってすいみんのしつもおちるからね。つかれているときこそ、おもいきってそとのくうきをすいにいくにかぎるよ。",
+        "en": "If you keep watching videos, your eyes get stimulated and sleep quality drops. It is precisely when you are tired that nothing beats venturing outside to breathe fresh air.",
+        "my": "ဗီဒီယို ဆက်တိုက်ကြည့်နေရင် မျက်လုံးကြောင်ပြီး အိပ်စက်မှု အရည်အသွေးပါ ကျသွားတတ်တယ်လေ။ ပင်ပန်းနေတဲ့ အချိန်မှာမှ အပြင်ထွက်ပြီး လေကောင်းလေသန့် ရှူလိုက်တာက အကောင်းဆုံးပဲ။",
+        "translationMy": "ဗီဒီယို ဆက်တိုက်ကြည့်နေရင် မျက်လုံးကြောင်ပြီး အိပ်စက်မှု အရည်အသွေးပါ ကျသွားတတ်တယ်လေ။ ပင်ပန်းနေတဲ့ အချိန်မှာမှ အပြင်ထွက်ပြီး လေကောင်းလေသန့် ရှူလိုက်တာက အကောင်းဆုံးပဲ။",
+        "myanmar": "ဗီဒီယို ဆက်တိုက်ကြည့်နေရင် မျက်လုံးကြောင်ပြီး အိပ်စက်မှု အရည်အသွေးပါ ကျသွားတတ်တယ်လေ။ ပင်ပန်းနေတဲ့ အချိန်မှာမှ အပြင်ထွက်ပြီး လေကောင်းလေသန့် ရှူလိုက်တာက အကောင်းဆုံးပဲ။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "高橋さんは休みの日はどうやって過ごしているの？",
+        "kana": "たかはしさんはやすみのひはどうやってすごしているの？",
+        "en": "How do you spend your days off, Takahashi-san?",
+        "my": "တာကာဟာရှီစံကရော ပိတ်ရက်တွေကို ဘယ်လို ဖြတ်သန်းလဲ။",
+        "translationMy": "တာကာဟာရှီစံကရော ပိတ်ရက်တွေကို ဘယ်လို ဖြတ်သန်းလဲ။",
+        "myanmar": "တာကာဟာရှီစံကရော ပိတ်ရက်တွေကို ဘယ်လို ဖြတ်သန်းလဲ။"
+      },
+      {
+        "speaker": "高橋",
+        "ja": "僕は近所の銭湯に行って、熱いお風呂に入ってからサウナで汗を流すんだ。疲れを一気に吹き飛ばすには、やっぱり大きなお風呂に入るに限るよ！",
+        "kana": "ぼくはきんじょのせんとうにいって、あついおふろにはいってからサウナであせをながすんだ。つかれをいっきにふきとばすには、やっぱりおおきなおふろにはいるにかぎるよ！",
+        "en": "I go to a local public bathhouse, soak in a hot bath, and then sweat in the sauna. To blow away fatigue in one go, nothing beats entering a spacious bath!",
+        "my": "ကျွန်တော်ကတော့ အိမ်နားက အများသုံး ရေပူစမ်းရေချိုးခန်းကို သွားပြီး ရေပူစိမ်တယ်၊ ပြီးမှ ဆော်နာထဲ ချွေးထုတ်တယ်။ ပင်ပန်းမှုတွေ တစ်ခါတည်း ပျောက်သွားအောင် ရေကန်ကြီးကြီးထဲ စိမ်လိုက်တာက အကောင်းဆုံးပဲ။",
+        "translationMy": "ကျွန်တော်ကတော့ အိမ်နားက အများသုံး ရေပူစမ်းရေချိုးခန်းကို သွားပြီး ရေပူစိမ်တယ်၊ ပြီးမှ ဆော်နာထဲ ချွေးထုတ်တယ်။ ပင်ပန်းမှုတွေ တစ်ခါတည်း ပျောက်သွားအောင် ရေကန်ကြီးကြီးထဲ စိမ်လိုက်တာက အကောင်းဆုံးပဲ။",
+        "myanmar": "ကျွန်တော်ကတော့ အိမ်နားက အများသုံး ရေပူစမ်းရေချိုးခန်းကို သွားပြီး ရေပူစိမ်တယ်၊ ပြီးမှ ဆော်နာထဲ ချွေးထုတ်တယ်။ ပင်ပန်းမှုတွေ တစ်ခါတည်း ပျောက်သွားအောင် ရေကန်ကြီးကြီးထဲ စိမ်လိုက်တာက အကောင်းဆုံးပဲ။"
+      },
+      {
+        "speaker": "佐藤",
+        "ja": "なるほどね。部屋に閉じこもって文句ばかり言っていないで、今週末は銭湯に行ってみるよ。",
+        "kana": "なるほどね。へやにとじこもってもんくばかりいっていないで、こんしゅうまつはせんとうにいってみるよ。",
+        "en": "I see. Instead of shutting myself in my room and doing nothing but complaining, I'll try visiting a public bathhouse this weekend.",
+        "my": "ဟုတ်သားပဲ။ အခန်းထဲ ပိတ်နေပြီး မကျေမနပ် ပြောနေမယ့်အစား ဒီတစ်ပတ် ပိတ်ရက်မှာ ရေပူစမ်းရေချိုးခန်းကို သွားကြည့်ဦးမယ်။",
+        "translationMy": "ဟုတ်သားပဲ။ အခန်းထဲ ပိတ်နေပြီး မကျေမနပ် ပြောနေမယ့်အစား ဒီတစ်ပတ် ပိတ်ရက်မှာ ရေပူစမ်းရေချိုးခန်းကို သွားကြည့်ဦးမယ်။",
+        "myanmar": "ဟုတ်သားပဲ။ အခန်းထဲ ပိတ်နေပြီး မကျေမနပ် ပြောနေမယ့်အစား ဒီတစ်ပတ် ပိတ်ရက်မှာ ရေပူစမ်းရေချိုးခန်းကို သွားကြည့်ဦးမယ်။"
+      }
+    ],
     "questionIds": [
       "n3.l06.q028",
       "n3.l06.q029",

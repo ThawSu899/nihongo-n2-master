@@ -1636,7 +1636,53 @@
     ],
     "transcript": "館長：ボランティアの皆様、本日は新市民美術館の研修会にご参加いただきありがとうございます。\n案内係：館長、来週の一般開館に際して、館内の案内ルートで特に注意すべき点はございますか。\n館長：はい。リニューアルオープンを契機に、スマートフォン用の音声ガイドアプリを導入しました。来館者の多くがアプリを利用される見込みです。\n案内係：なるほど。操作方法が分からない方からご質問を受ける機会が増えそうですね。\n館長：その通りです。受付での手続き方法や注意事項を丁寧に案内し、皆様が安心して展示を楽しめるようサポートをお願いします。",
     "translation": "Director: Dear volunteers, thank you very much for participating in today's training session for the new civic art museum.\nDocent: Director, on the occasion of the public opening next week, are there any particular points we should pay attention to along the tour route?\nDirector: Yes. Taking the renewal opening as an impetus, we introduced an audio guide smartphone app. We anticipate that many visitors will use this app.\nDocent: I see. It seems there will be more opportunities to receive questions from visitors who do not know how to operate it.\nDirector: Exactly. Please kindly guide visitors on reception procedures and precautions, and support them so everyone can enjoy the exhibits with peace of mind.",
-    "turns": [],
+    "turns": [
+      {
+        "speaker": "館長",
+        "ja": "ボランティアの皆様、本日は新市民美術館の研修会にご参加いただきありがとうございます。",
+        "kana": "ボランティアのみなさま、ほんじつはしんしみんびじゅつかんのけんしゅうかいにごさんかいただきありがとうございます。",
+        "en": "Dear volunteers, thank you very much for participating in today's training session for the new civic art museum.",
+        "my": "စေတနာ့ဝန်ထမ်းများ ခင်ဗျာ၊ ဒီနေ့ မြို့နယ်အနုပညာပြတိုက်အသစ် သင်တန်းကို တက်ရောက်ပေးကြတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။",
+        "translationMy": "စေတနာ့ဝန်ထမ်းများ ခင်ဗျာ၊ ဒီနေ့ မြို့နယ်အနုပညာပြတိုက်အသစ် သင်တန်းကို တက်ရောက်ပေးကြတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။",
+        "myanmar": "စေတနာ့ဝန်ထမ်းများ ခင်ဗျာ၊ ဒီနေ့ မြို့နယ်အနုပညာပြတိုက်အသစ် သင်တန်းကို တက်ရောက်ပေးကြတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။"
+      },
+      {
+        "speaker": "案内係",
+        "ja": "館長、来週の一般開館に際して、館内の案内ルートで特に注意すべき点はございますか。",
+        "kana": "かんちょう、らいしゅうのいっぱんかいかんにさいして、かんないのあんないルートでとくにちゅういすべきてんはございますか。",
+        "en": "Director, on the occasion of the public opening next week, are there any particular points we should pay attention to along the tour route?",
+        "my": "ဒါရိုက်တာခင်ဗျာ၊ လာမယ့်အပတ် အများပြည်သူ ဖွင့်ပွဲနဲ့ ပတ်သက်ပြီး ပြတိုက်လမ်းညွှန်လမ်းကြောင်းမှာ အထူးဂရုစိုက်ရမယ့် အချက်များ ရှိပါသလား။",
+        "translationMy": "ဒါရိုက်တာခင်ဗျာ၊ လာမယ့်အပတ် အများပြည်သူ ဖွင့်ပွဲနဲ့ ပတ်သက်ပြီး ပြတိုက်လမ်းညွှန်လမ်းကြောင်းမှာ အထူးဂရုစိုက်ရမယ့် အချက်များ ရှိပါသလား။",
+        "myanmar": "ဒါရိုက်တာခင်ဗျာ၊ လာမယ့်အပတ် အများပြည်သူ ဖွင့်ပွဲနဲ့ ပတ်သက်ပြီး ပြတိုက်လမ်းညွှန်လမ်းကြောင်းမှာ အထူးဂရုစိုက်ရမယ့် အချက်များ ရှိပါသလား။"
+      },
+      {
+        "speaker": "館長",
+        "ja": "はい。リニューアルオープンを契機に、スマートフォン用の音声ガイドアプリを導入しました。来館者の多くがアプリを利用される見込みです。",
+        "kana": "はい。リニューアルオープンをけいきに、スマートフォンようのおんせいガイドアプリをどうにゅうしました。らいかんしゃのおおくがアプリをりようされるみこみです。",
+        "en": "Yes. Taking the renewal opening as an impetus, we introduced an audio guide smartphone app. We anticipate that many visitors will use this app.",
+        "my": "ဟုတ်ကဲ့။ ပြန်လည်ဖွင့်လှစ်မှုကို အကြောင်းပြုပြီး စမတ်ဖုန်းသုံး အသံလမ်းညွှန်အက်ပ်ကို မိတ်ဆက်ထားပါတယ်။ လာရောက်သူ အများစု အဲဒီအက်ပ်ကို သုံးကြမယ်လို့ ခန့်မှန်းရပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့။ ပြန်လည်ဖွင့်လှစ်မှုကို အကြောင်းပြုပြီး စမတ်ဖုန်းသုံး အသံလမ်းညွှန်အက်ပ်ကို မိတ်ဆက်ထားပါတယ်။ လာရောက်သူ အများစု အဲဒီအက်ပ်ကို သုံးကြမယ်လို့ ခန့်မှန်းရပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့။ ပြန်လည်ဖွင့်လှစ်မှုကို အကြောင်းပြုပြီး စမတ်ဖုန်းသုံး အသံလမ်းညွှန်အက်ပ်ကို မိတ်ဆက်ထားပါတယ်။ လာရောက်သူ အများစု အဲဒီအက်ပ်ကို သုံးကြမယ်လို့ ခန့်မှန်းရပါတယ်။"
+      },
+      {
+        "speaker": "案内係",
+        "ja": "なるほど。操作方法が分からない方からご質問を受ける機会が増えそうですね。",
+        "kana": "なるほど。そうさほうほうがわからないかたからごしつもんをうけるきかいがふえそうですね。",
+        "en": "I see. It seems there will be more opportunities to receive questions from visitors who do not know how to operate it.",
+        "my": "သဘောပေါက်ပါပြီ။ အသုံးပြုပုံ မသိသူတွေဆီက မေးခွန်းတွေ ပိုများလာမယ့်ပုံပဲနော်။",
+        "translationMy": "သဘောပေါက်ပါပြီ။ အသုံးပြုပုံ မသိသူတွေဆီက မေးခွန်းတွေ ပိုများလာမယ့်ပုံပဲနော်။",
+        "myanmar": "သဘောပေါက်ပါပြီ။ အသုံးပြုပုံ မသိသူတွေဆီက မေးခွန်းတွေ ပိုများလာမယ့်ပုံပဲနော်။"
+      },
+      {
+        "speaker": "館長",
+        "ja": "その通りです。受付での手続き方法や注意事項を丁寧に案内し、皆様が安心して展示を楽しめるようサポートをお願いします。",
+        "kana": "そのとおりです。うけつけでのてつづきほうほうやちゅういじこうをていねいにあんないし、みなさまがあんしんしててんじをたのしめるようサポートをおねがいします。",
+        "en": "Exactly. Please kindly guide visitors on reception procedures and precautions, and support them so everyone can enjoy the exhibits with peace of mind.",
+        "my": "မှန်ပါတယ်။ ဧည့်ကြိုကောင်တာ လုပ်ငန်းစဉ်နဲ့ သတိပြုရမယ့် အချက်တွေကို သေချာလမ်းညွှန်ပေးပြီး လူတိုင်း စိတ်အေးချမ်းသာစွာ ပြခန်းတွေကို ကြည့်ရှုနိုင်အောင် ကူညီပေးကြပါနော်။",
+        "translationMy": "မှန်ပါတယ်။ ဧည့်ကြိုကောင်တာ လုပ်ငန်းစဉ်နဲ့ သတိပြုရမယ့် အချက်တွေကို သေချာလမ်းညွှန်ပေးပြီး လူတိုင်း စိတ်အေးချမ်းသာစွာ ပြခန်းတွေကို ကြည့်ရှုနိုင်အောင် ကူညီပေးကြပါနော်။",
+        "myanmar": "မှန်ပါတယ်။ ဧည့်ကြိုကောင်တာ လုပ်ငန်းစဉ်နဲ့ သတိပြုရမယ့် အချက်တွေကို သေချာလမ်းညွှန်ပေးပြီး လူတိုင်း စိတ်အေးချမ်းသာစွာ ပြခန်းတွေကို ကြည့်ရှုနိုင်အောင် ကူညီပေးကြပါနော်။"
+      }
+    ],
     "questionIds": [
       "n3.l13.q028",
       "n3.l13.q029",

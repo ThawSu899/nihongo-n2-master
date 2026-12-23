@@ -1,11 +1,7 @@
 {
   "scannedFiles": 174,
-  "errors": 2439,
+  "errors": 0,
   "warnings": 0,
-  "errorsByCode": {
-    "MISSING_LISTENING_TURNS": 15,
-    "MISSING_QUESTION_PROMPT_MY": 2340,
-    "TURNS_MY_NO_MYANMAR": 84
-  },
+  "errorsByCode": {},
   "warningsByCode": {}
 }

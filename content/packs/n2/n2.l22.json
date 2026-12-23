@@ -1773,7 +1773,8 @@
       "linkedItemIds": [
         "n2.l22.v001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q002",
@@ -1794,7 +1795,8 @@
       "linkedItemIds": [
         "n2.l22.v002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q003",
@@ -1815,7 +1817,8 @@
       "linkedItemIds": [
         "n2.l22.v003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q004",
@@ -1836,7 +1839,8 @@
       "linkedItemIds": [
         "n2.l22.v004"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q005",
@@ -1857,7 +1861,8 @@
       "linkedItemIds": [
         "n2.l22.v006"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q006",
@@ -1878,7 +1883,8 @@
       "linkedItemIds": [
         "n2.l22.v007"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q007",
@@ -1899,7 +1905,8 @@
       "linkedItemIds": [
         "n2.l22.v009"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q008",
@@ -1920,7 +1927,8 @@
       "linkedItemIds": [
         "n2.l22.v011"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး စကားလုံးကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q009",
@@ -1941,7 +1949,8 @@
       "linkedItemIds": [
         "n2.l22.k001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မျဉ်းသားထားသော ခန်းဂျီး/စကားလုံး၏ မှန်ကန်သော အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q010",
@@ -1962,7 +1971,8 @@
       "linkedItemIds": [
         "n2.l22.k002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မျဉ်းသားထားသော ခန်းဂျီး/စကားလုံး၏ မှန်ကန်သော အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q011",
@@ -1983,7 +1993,8 @@
       "linkedItemIds": [
         "n2.l22.k003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မျဉ်းသားထားသော ခန်းဂျီး/စကားလုံး၏ မှန်ကန်သော အသံထွက်ကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q012",
@@ -2004,7 +2015,8 @@
       "linkedItemIds": [
         "n2.l22.k001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ခန်းဂျီး「伴」၏ မှန်ကန်သော အခြေခံအစိတ်အပိုင်း (部首) ကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q013",
@@ -2025,7 +2037,8 @@
       "linkedItemIds": [
         "n2.l22.k002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ခန်းဂျီး「従」၏ မှန်ကန်သော အခြေခံအစိတ်အပိုင်း (部首) ကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q014",
@@ -2046,7 +2059,8 @@
       "linkedItemIds": [
         "n2.l22.k003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "မျဉ်းသားထားသော စကားလုံး၏ မှန်ကန်သော ခန်းဂျီးရေးပုံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q015",
@@ -2067,7 +2081,8 @@
       "linkedItemIds": [
         "n2.l22.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q016",
@@ -2088,7 +2103,8 @@
       "linkedItemIds": [
         "n2.l22.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q017",
@@ -2109,7 +2125,8 @@
       "linkedItemIds": [
         "n2.l22.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q018",
@@ -2130,7 +2147,8 @@
       "linkedItemIds": [
         "n2.l22.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q019",
@@ -2151,7 +2169,8 @@
       "linkedItemIds": [
         "n2.l22.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q020",
@@ -2172,7 +2191,8 @@
       "linkedItemIds": [
         "n2.l22.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q021",
@@ -2193,7 +2213,8 @@
       "linkedItemIds": [
         "n2.l22.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q022",
@@ -2214,7 +2235,8 @@
       "linkedItemIds": [
         "n2.l22.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q023",
@@ -2235,7 +2257,8 @@
       "linkedItemIds": [
         "n2.l22.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "ဝါကျထဲရှိ ကွက်လပ် ( ) တွင် ထည့်ရန် အသင့်တော်ဆုံး သဒ္ဒါပုံစံကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q024",
@@ -2256,7 +2279,8 @@
       "linkedItemIds": [
         "n2.l22.g003"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "「〜につれて」ကို အသဘာဝအကျဆုံး အသုံးပြုထားသော ဝါကျကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q025",
@@ -2277,7 +2301,8 @@
       "linkedItemIds": [
         "n2.l22.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စာပိုဒ်ကို ဖတ်ရှု၍ မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q026",
@@ -2298,7 +2323,8 @@
       "linkedItemIds": [
         "n2.l22.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စာပိုဒ်ကို ဖတ်ရှု၍ မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q027",
@@ -2319,7 +2345,8 @@
       "linkedItemIds": [
         "n2.l22.g001"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စာရေးသူ၏ အယူအဆ/ထောက်ပြချက်နှင့် ကိုက်ညီသော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q028",
@@ -2340,7 +2367,8 @@
       "linkedItemIds": [
         "n2.l22.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စကားဝိုင်းကို နားထောင်ပြီး ညွှန်ကြားချက်/အစီအစဉ်ကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q029",
@@ -2361,7 +2389,8 @@
       "linkedItemIds": [
         "n2.l22.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စကားဝိုင်းကို နားထောင်ပြီး မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     },
     {
       "id": "n2.l22.q030",
@@ -2382,7 +2411,8 @@
       "linkedItemIds": [
         "n2.l22.g002"
       ],
-      "generated": false
+      "generated": false,
+      "promptMy": "စကားဝိုင်းကို နားထောင်ပြီး မေးခွန်းအတွက် မှန်ကန်သော အဖြေကို ရွေးပါ။"
     }
   ],
   "prov": {
