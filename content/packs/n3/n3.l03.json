@@ -1652,8 +1652,10 @@
     "title": "日本語学習の学習習慣と成長実感 (Japanese Study Habits & Feeling Growth)",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l03.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "先輩（田中）",

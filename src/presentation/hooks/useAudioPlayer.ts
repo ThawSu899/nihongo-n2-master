@@ -467,12 +467,31 @@ export function useAudioPlayer() {
         window.speechSynthesis.cancel();
       }
       if (audioElemRef.current) {
+        audioElemRef.current.onerror = null;
+        audioElemRef.current.onended = null;
         audioElemRef.current.pause();
         audioElemRef.current.currentTime = 0;
       }
 
-      // If audio file is provided and valid, try playing HTML5 Audio
+      // If audio file is provided and valid, prefer HTML5 Audio and fall back cleanly to browser TTS
       if (audioRef?.kind === 'file' && audioRef.fileId) {
+        const isMultiLineDialogue =
+          text.includes('\n') && (text.includes('：') || text.includes(':'));
+        let fellBack = false;
+        const fallbackToTts = () => {
+          if (fellBack) return;
+          fellBack = true;
+          if (audioElemRef.current) {
+            audioElemRef.current.onerror = null;
+            audioElemRef.current.onended = null;
+          }
+          if (isMultiLineDialogue) {
+            playDialogue(text, onComplete);
+          } else {
+            speakTts(spokenText, speaker || audioRef.speaker, phoneticReading, onComplete);
+          }
+        };
+
         try {
           if (!audioElemRef.current) {
             audioElemRef.current = new Audio();
@@ -491,7 +510,7 @@ export function useAudioPlayer() {
 
           elem.onerror = () => {
             // Smoothly degrade to Japanese TTS on file missing / 404 / format error
-            speakTts(spokenText, speaker || audioRef.speaker, phoneticReading, onComplete);
+            fallbackToTts();
           };
 
           setIsPlaying(true);
@@ -500,12 +519,12 @@ export function useAudioPlayer() {
 
           elem.play().catch(() => {
             // Audio element play failed (e.g. autoplay policy or unreachable URL) -> degrade to TTS
-            speakTts(spokenText, speaker || audioRef.speaker, phoneticReading, onComplete);
+            fallbackToTts();
           });
           return;
         } catch {
           // Degradation path
-          speakTts(spokenText, speaker || audioRef.speaker, phoneticReading, onComplete);
+          fallbackToTts();
           return;
         }
       }
@@ -570,6 +589,8 @@ export function useAudioPlayer() {
       window.speechSynthesis.cancel();
     }
     if (audioElemRef.current) {
+      audioElemRef.current.onerror = null;
+      audioElemRef.current.onended = null;
       audioElemRef.current.pause();
       audioElemRef.current.currentTime = 0;
     }

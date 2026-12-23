@@ -1650,8 +1650,10 @@
     "title": "新入社員への接客マナー指導 (Customer Service Guidance for New Hires)",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l02.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "指導員（山下）",

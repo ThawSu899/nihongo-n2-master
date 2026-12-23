@@ -1654,8 +1654,10 @@
     "title": "企画書の進捗と改善提案 (Proposal Progress & Improvement Suggestions)",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l01.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "課長 (Section Manager)",
