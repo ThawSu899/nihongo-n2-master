@@ -1460,7 +1460,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           <select
             value={selectedLessonId}
             onChange={(e) => setSelectedLessonId(e.target.value)}
-            className="text-[11px] bg-card border border-border rounded-xl px-2 py-1.5 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[130px] sm:max-w-[165px] truncate shrink-0 font-myanmar leading-[1.68]"
+            className="text-[11px] bg-card border border-border rounded-xl px-2 py-2 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[130px] sm:max-w-[165px] shrink-0 font-myanmar leading-[1.68]"
           >
             {lessonsForSelectedLevel.map((l) => (
               <option key={l.id} value={l.id}>

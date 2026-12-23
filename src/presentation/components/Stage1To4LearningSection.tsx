@@ -237,10 +237,20 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                   )}
 
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => {
                       if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
                       if (maskState.hideKanji) toggleRevealItem(v.id, 'kanji');
                       if (maskState.hideFurigana) toggleRevealItem(v.id, 'furigana');
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
+                        if (maskState.hideKanji) toggleRevealItem(v.id, 'kanji');
+                        if (maskState.hideFurigana) toggleRevealItem(v.id, 'furigana');
+                      }
                     }}
                     className={`flex flex-col items-center justify-center py-2 space-y-2 transition duration-300 ${
                       (blindListeningMode && !blindRevealed) || (maskState.hideKanji && !revealedItems[v.id]?.kanji)
@@ -258,8 +268,17 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                     />
                     {v.ja !== v.kana && (
                       <span
+                        role="button"
+                        tabIndex={0}
                         onClick={(e) => {
                           if (maskState.hideFurigana) {
+                            e.stopPropagation();
+                            toggleRevealItem(v.id, 'furigana');
+                          }
+                        }}
+                        onKeyDown={(e) => {
+                          if (maskState.hideFurigana && (e.key === 'Enter' || e.key === ' ')) {
+                            e.preventDefault();
                             e.stopPropagation();
                             toggleRevealItem(v.id, 'furigana');
                           }
@@ -277,8 +296,16 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                   </div>
 
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => {
                       if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (blindListeningMode && !blindRevealed && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setBlindRevealed(true);
+                      }
                     }}
                     className={`flex justify-center py-1 transition duration-300 ${
                       blindListeningMode && !blindRevealed ? 'filter blur-md select-none cursor-pointer' : ''
@@ -352,9 +379,18 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                   </div>
 
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => {
                       if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
                       if (maskState.hideBurmese) toggleRevealItem(v.id, 'burmese');
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (blindListeningMode && !blindRevealed) setBlindRevealed(true);
+                        if (maskState.hideBurmese) toggleRevealItem(v.id, 'burmese');
+                      }
                     }}
                     className={`pt-4 border-t border-border space-y-2 transition duration-300 ${
                       (blindListeningMode && !blindRevealed) || (maskState.hideBurmese && !revealedItems[v.id]?.burmese)

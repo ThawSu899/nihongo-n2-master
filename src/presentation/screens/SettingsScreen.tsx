@@ -375,7 +375,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       const res = await warmLevelPacks(lvl);
       setBackupStatus({
         type: 'success',
-        message: `Offline cache ready for ${lvl}: ${res.cachedCount}/${res.totalCount} packs cached.`,
+        message: `Offline cache ready for ${lvl}: ${res.cachedCount}/${res.totalCount} packs and ${res.cachedAudioCount}/${res.totalAudioCount} MP3 audio files cached.`,
       });
       await refreshLevelCacheStats();
     } finally {
@@ -1215,7 +1215,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   )}
                 </div>
                 <div className="text-xs font-bold text-foreground truncate">{pMeta.label}</div>
-                <div className="text-[10px] text-muted-foreground font-myanmar truncate">
+                <div className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
                   {pMeta.labelMy}
                 </div>
               </button>
@@ -1583,7 +1583,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center space-x-2">
-                      <span className="text-xs font-semibold text-foreground truncate font-myanmar leading-relaxed">
+                      <span className="text-xs font-semibold text-foreground font-myanmar leading-[1.68] py-0.5 break-words">
                         {s.nameMy}
                       </span>
                       {isCustomized && (
@@ -2181,6 +2181,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     {st.cachedPacks}/{st.totalPacks} ({st.percentage}%)
                   </span>
                 </div>
+                <div className="text-[10px] font-mono text-muted-foreground flex items-center justify-between">
+                  <span>MP3: {st.cachedAudio}/{st.totalAudio}</span>
+                  <span>~{st.estimatedAudioMiB.toFixed(1)} MB</span>
+                </div>
                 <div className="flex items-center gap-1">
                   <Button
                     type="button"
@@ -2192,7 +2196,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   >
                     {activeLevelCacheOp === st.level ? '...' : 'Cache'}
                   </Button>
-                  {st.cachedPacks > 0 && (
+                  {(st.cachedPacks > 0 || st.cachedAudio > 0) && (
                     <Button
                       type="button"
                       variant="ghost"

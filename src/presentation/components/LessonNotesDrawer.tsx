@@ -120,7 +120,7 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center space-x-2">
                   <FileText className="w-4 h-4 text-[var(--tone-indigo-fg)] shrink-0" />
-                  <h3 className="text-sm font-bold text-foreground font-myanmar py-0.5 truncate">
+                  <h3 className="text-sm font-bold text-foreground font-myanmar leading-[1.68] py-0.5 break-words">
                     📝 ကိုယ်ပိုင်မှတ်စု (Personal Notes)
                   </h3>
                 </div>

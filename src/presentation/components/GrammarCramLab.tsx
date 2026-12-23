@@ -1118,6 +1118,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
             {onExit && (
               <div className="self-start sm:self-auto">
                 <button
+                  type="button"
                   onClick={onExit}
                   className="px-4 py-2 rounded-xl bg-card hover:bg-muted/50 border border-border text-foreground text-xs font-medium transition cursor-pointer flex items-center space-x-2 shadow-2xs"
                 >
@@ -1361,6 +1362,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card border border-border rounded-2xl p-4 shadow-sm">
           <div className="flex items-center space-x-3">
             <button
+              type="button"
               onClick={() => setViewState('setup')}
               className="p-1.5 rounded-lg bg-card hover:bg-muted/50 text-muted-foreground hover:text-foreground border border-border transition cursor-pointer"
               title="Cancel drill"

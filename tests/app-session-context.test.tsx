@@ -181,7 +181,7 @@ describe('Phase 2 AppSessionContext & Full-Screen AI Tutor Panel', () => {
     );
     expect(testsHtml).toContain('bg-primary rounded-xl shadow-xs');
     expect(testsHtml).toContain(
-      'class="absolute inset-0 bg-primary rounded-xl shadow-xs"></div><span class="relative z-10 flex items-center space-x-1.5 font-myanmar leading-relaxed"><svg'
+      'class="absolute inset-0 bg-primary rounded-xl shadow-xs"></div><span class="relative z-10 flex items-center space-x-1.5 font-myanmar leading-[1.68] py-0.5"><svg'
     );
     expect(testsHtml).toContain('Radar Analytics');
     expect(testsHtml).toContain('tests-tab-fallback');

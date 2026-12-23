@@ -175,7 +175,7 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
 
                   {/* Middle: Short Name in Burmese & English */}
                   <div className="mt-1.5 min-w-0">
-                    <div className="text-xs font-bold text-foreground truncate font-myanmar leading-[1.68] py-0.5">
+                    <div className="text-xs font-bold text-foreground font-myanmar leading-[1.68] py-0.5 break-words">
                       {def.shortNameMm}
                     </div>
                     <div className="text-[10px] text-muted-foreground font-mono truncate">

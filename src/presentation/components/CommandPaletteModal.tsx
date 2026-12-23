@@ -607,7 +607,15 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           return (
             <div
               key={item.id}
+              role="button"
+              tabIndex={0}
               onClick={() => handleSelectResult(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleSelectResult(item);
+                }
+              }}
               onMouseEnter={() => setSelectedIndex(combinedIndex)}
               className={`p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
                 isSelected
@@ -640,7 +648,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
                   <p className="text-xs text-muted-foreground truncate">{item.meaningEn}</p>
                   {item.meaningMy && (
-                    <p className="text-[11px] text-[var(--tone-amber-fg)] font-myanmar py-0.5 truncate">
+                    <p className="text-[11px] text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5 break-words">
                       {item.meaningMy}
                     </p>
                   )}

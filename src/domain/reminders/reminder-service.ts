@@ -61,10 +61,42 @@ export class BrowserNotificationChannel implements ReminderChannel {
     if (!this.isSupported() || Notification.permission !== 'granted') {
       return false;
     }
+
+    // Prefer ServiceWorkerRegistration.showNotification for installed Android Chrome PWAs
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      let timeoutId: ReturnType<typeof setTimeout> | undefined;
+      try {
+        const existing = await navigator.serviceWorker.getRegistration?.();
+        const reg =
+          existing && typeof existing.showNotification === 'function'
+            ? existing
+            : await Promise.race<ServiceWorkerRegistration | null>([
+                navigator.serviceWorker.ready,
+                new Promise<null>((resolve) => {
+                  timeoutId = setTimeout(() => resolve(null), 1500);
+                }),
+              ]);
+        if (reg && typeof reg.showNotification === 'function') {
+          await reg.showNotification(notification.title, {
+            body: notification.message,
+            icon: '/pwa-192x192.png',
+            badge: '/pwa-192x192.png',
+            tag: notification.id,
+          });
+          return true;
+        }
+      } catch {
+        // Fall through to window Notification constructor for desktop environments
+      } finally {
+        if (timeoutId !== undefined) clearTimeout(timeoutId);
+      }
+    }
+
     try {
       new Notification(notification.title, {
         body: notification.message,
-        icon: '/favicon.ico',
+        icon: '/pwa-192x192.png',
+        tag: notification.id,
       });
       return true;
     } catch {

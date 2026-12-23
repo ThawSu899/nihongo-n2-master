@@ -1320,7 +1320,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
         {/* Mobile/Tablet Active Stage Title & Overall Progress Readout */}
         <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground lg:hidden">
-          <span className="font-myanmar truncate leading-[1.68] py-0.5">{STAGE_NAMES[currentStage - 1]}</span>
+          <span className="font-myanmar leading-[1.68] py-0.5 break-words">{STAGE_NAMES[currentStage - 1]}</span>
           <span className="font-mono font-semibold text-foreground shrink-0 tabular-nums">{progressPct}%</span>
         </div>
 
@@ -1511,6 +1511,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               />
               <div className="flex justify-between items-center px-1">
                 <button
+                  type="button"
                   onClick={() => {
                     setCurrentStage(7);
                     setExerciseIndex(0);
@@ -1522,6 +1523,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => {
                     setCurrentStage(9);
                     setExerciseIndex(0);

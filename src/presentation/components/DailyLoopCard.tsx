@@ -242,7 +242,7 @@ export const DailyLoopCard: React.FC<DailyLoopCardProps> = ({
                   >
                     {meta.titleMy}
                   </span>
-                  <span className="block text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 truncate">
+                  <span className="block text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
                     {getTaskSubtitle(taskId)}
                   </span>
                 </span>

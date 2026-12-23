@@ -292,7 +292,7 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
 
             <ProgressBar value={percent} tone="indigo" size="xs" />
 
-            <p className="text-[10px] font-myanmar text-muted-foreground truncate leading-relaxed py-0.5">
+            <p className="text-[10px] font-myanmar text-muted-foreground leading-[1.68] py-0.5 break-words">
               {isGoalAchieved
                 ? '🎉 ယနေ့ ပန်းတိုင် ပြည့်မီပါပြီ!'
                 : `ပန်းတိုင်ရောက်ရန် ${Math.max(0, target - effectiveCompleted)} လိုပါသည်`}
@@ -365,7 +365,7 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
 
           {/* Footer Action */}
           <div className="pt-2 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
-            <span className="font-myanmar text-[10px] truncate leading-relaxed py-0.5">၇ ရက်တာ လေ့လာမှုမှတ်တမ်း</span>
+            <span className="font-myanmar text-[10px] leading-[1.68] py-0.5">၇ ရက်တာ လေ့လာမှုမှတ်တမ်း</span>
             {onStartStudy && (
               <Button
                 variant="ghost"

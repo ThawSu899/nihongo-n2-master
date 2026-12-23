@@ -104,6 +104,40 @@ export function validateLessonPack(pack) {
           message: `${sectionName}.translationMy contains English instead of Burmese.`,
         });
       }
+    } else if (sectionName === 'listening') {
+      issues.push({
+        lessonId,
+        severity: 'error',
+        code: 'MISSING_LISTENING_TRANSLATION_MY',
+        field: 'listening.translationMy',
+        message: 'listening.translationMy is missing.',
+      });
+    }
+
+    if (sectionName === 'listening') {
+      if (!Array.isArray(sec.turns) || sec.turns.length === 0) {
+        issues.push({
+          lessonId,
+          severity: 'error',
+          code: 'MISSING_LISTENING_TURNS',
+          field: 'listening.turns',
+          message: 'listening.turns is missing or empty.',
+        });
+      } else {
+        for (let tIdx = 0; tIdx < sec.turns.length; tIdx++) {
+          const turn = sec.turns[tIdx];
+          const turnMy = turn?.my || turn?.translationMy || turn?.myanmar || '';
+          if (typeof turnMy !== 'string' || !MYANMAR_RE.test(turnMy)) {
+            issues.push({
+              lessonId,
+              severity: 'error',
+              code: 'TURNS_MY_NO_MYANMAR',
+              field: `listening.turns[${tIdx}].my`,
+              message: `Listening turn #${tIdx + 1} is missing Burmese translation.`,
+            });
+          }
+        }
+      }
     }
   }
 
@@ -144,10 +178,20 @@ export function validateLessonPack(pack) {
     }
   }
 
-  // 5. Simplified Chinese leak scan on questions & reading text
+  // 5. Simplified Chinese leak scan & Burmese prompt parity on questions
   if (Array.isArray(pack?.questions)) {
     for (const q of pack.questions) {
       const qid = q?.id || '?';
+      const promptMy = q?.promptMy || q?.questionMy || '';
+      if (typeof promptMy !== 'string' || !MYANMAR_RE.test(promptMy)) {
+        issues.push({
+          lessonId,
+          severity: 'error',
+          code: 'MISSING_QUESTION_PROMPT_MY',
+          field: `questions.${qid}.promptMy`,
+          message: `Question ${qid} is missing Burmese promptMy.`,
+        });
+      }
       if (typeof q?.explanation === 'string' && SIMPLIFIED_LEAK_RE.test(q.explanation)) {
         // Ignore legitimate decomposition parentheses such as 关（6画）
         if (!/[（(]\d+画[）)]/.test(q.explanation)) {

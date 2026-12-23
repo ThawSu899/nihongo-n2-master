@@ -1345,7 +1345,20 @@ const InteractiveKanjiSpan: React.FC<InteractiveKanjiSpanProps> = ({
 
   return (
     <span
+      role={allowClick ? 'button' : undefined}
+      tabIndex={allowClick ? 0 : undefined}
       onClick={handleClick}
+      onKeyDown={
+        allowClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                onInspect(char, sentenceText);
+              }
+            }
+          : undefined
+      }
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -1414,7 +1427,15 @@ function renderSentenceWithGlossary(
       return (
         <span
           key={index}
+          role="button"
+          tabIndex={0}
           onClick={(e) => onWordClick(e, matchedItem)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onWordClick(e as unknown as React.MouseEvent, matchedItem);
+            }
+          }}
           className={`cursor-pointer inline-flex flex-col items-center mx-0.5 px-1 py-0.5 rounded transition ${
             isMined
               ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] underline decoration-success/60'

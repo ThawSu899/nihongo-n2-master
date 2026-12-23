@@ -473,7 +473,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                             {act.estimatedMinutes}m
                           </StatusBadge>
                         </div>
-                        <p className="text-[11px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
+                        <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
                           {act.titleMy}
                         </p>
                       </div>

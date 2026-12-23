@@ -749,46 +749,80 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
           </div>
         </div>
 
-        {/* Multi-Tab Pill Navigation */}
-        <div className="flex items-center bg-[var(--surface-subtle)] border border-border rounded-2xl p-1.5 flex-wrap gap-1 shadow-2xs relative">
+        {/* Multi-Tab Grouped Navigation (Practice / Skills / Review) */}
+        <div
+          data-testid="tests-tab-groups"
+          className="bg-[var(--surface-subtle)] border border-border rounded-2xl p-2 space-y-2 shadow-2xs"
+        >
           {[
-            { id: 'tests' as const, label: 'Tests & Blueprints', icon: <CheckSquare className="w-3.5 h-3.5" /> },
-            { id: 'cram' as const, label: 'သဒ္ဒါ Cram Lab', icon: <Flame className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
-            { id: 'dokkai' as const, label: 'Dokkai Workbench (読解)', icon: <BookOpen className="w-3.5 h-3.5" /> },
-            { id: 'choukai' as const, label: 'Choukai Lab (聴解)', icon: <Headphones className="w-3.5 h-3.5" /> },
-            { id: 'pitch' as const, label: 'Pitch Trainer (アクセント)', icon: <Volume2 className="w-3.5 h-3.5" /> },
-            { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
-            { id: 'compare' as const, label: 'သဒ္ဒါ နှိုင်းယှဉ် (Compare)', icon: <GitCompare className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
-            { id: 'dictation' as const, label: 'နားထောင်ပြီး ရိုက် (Dictation)', icon: <Keyboard className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" /> },
-            { id: 'recall' as const, label: 'တက်ကြွ လေ့ကျင့် (Active Recall)', icon: <Zap className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
-            { id: 'scramble' as const, label: '★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
-            { id: 'analytics' as const, label: 'Radar Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
-            { id: 'quarantine' as const, label: `Leech Quarantine (${quarantineLeeches.length})`, icon: <Bug className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
-          ].map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  isActive ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeTestTab"
-                    className="absolute inset-0 bg-primary rounded-xl shadow-xs"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center space-x-1.5 font-myanmar leading-relaxed">
-                  {tab.icon}
-                  <span>{tab.label}</span>
-                </span>
-              </button>
-            );
-          })}
+            {
+              groupId: 'practice',
+              groupLabel: 'Practice · လေ့ကျင့်',
+              tabs: [
+                { id: 'tests' as const, label: 'Tests & Blueprints', icon: <CheckSquare className="w-3.5 h-3.5" /> },
+                { id: 'cram' as const, label: 'သဒ္ဒါ Cram Lab', icon: <Flame className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
+                { id: 'recall' as const, label: 'တက်ကြွ လေ့ကျင့် (Active Recall)', icon: <Zap className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
+                { id: 'scramble' as const, label: '★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
+              ],
+            },
+            {
+              groupId: 'skills',
+              groupLabel: 'Skills · ကျွမ်းကျင်မှု',
+              tabs: [
+                { id: 'dokkai' as const, label: 'Dokkai Workbench (読解)', icon: <BookOpen className="w-3.5 h-3.5" /> },
+                { id: 'choukai' as const, label: 'Choukai Lab (聴解)', icon: <Headphones className="w-3.5 h-3.5" /> },
+                { id: 'dictation' as const, label: 'နားထောင်ပြီး ရိုက် (Dictation)', icon: <Keyboard className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" /> },
+                { id: 'pitch' as const, label: 'Pitch Trainer (アクセント)', icon: <Volume2 className="w-3.5 h-3.5" /> },
+                { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
+                { id: 'compare' as const, label: 'သဒ္ဒါ နှိုင်းယှဉ် (Compare)', icon: <GitCompare className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
+              ],
+            },
+            {
+              groupId: 'review',
+              groupLabel: 'Review · သုံးသပ်',
+              tabs: [
+                { id: 'analytics' as const, label: 'Radar Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
+                { id: 'quarantine' as const, label: `Leech Quarantine (${quarantineLeeches.length})`, icon: <Bug className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
+              ],
+            },
+          ].map((group) => (
+            <div
+              key={group.groupId}
+              data-testid={`tests-tab-group-${group.groupId}`}
+              className="flex flex-col sm:flex-row sm:items-center gap-1.5"
+            >
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground font-myanmar leading-[1.68] py-0.5 px-2 sm:w-36 shrink-0">
+                {group.groupLabel}
+              </span>
+              <div className="flex items-center flex-wrap gap-1 relative flex-1 min-w-0">
+                {group.tabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors duration-200 cursor-pointer flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                        isActive ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeTestTab"
+                          className="absolute inset-0 bg-primary rounded-xl shadow-xs"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                      <span className="relative z-10 flex items-center space-x-1.5 font-myanmar leading-[1.68] py-0.5">
+                        {tab.icon}
+                        <span>{tab.label}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

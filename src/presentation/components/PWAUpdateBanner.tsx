@@ -65,7 +65,7 @@ export const PWAUpdateBanner: React.FC<PWAUpdateBannerProps> = ({
             </div>
 
             <div className="flex-1 min-w-0 pr-6">
-              <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight font-myanmar py-0.5">
+              <h3 className="text-xs sm:text-sm font-bold text-foreground leading-[1.68] font-myanmar py-0.5">
                 Update Available • ဗားရှင်းအသစ် ရရှိနေပါပြီ
               </h3>
               <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 leading-normal">

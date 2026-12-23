@@ -50,7 +50,7 @@ export const ShortcutsHelpModal: React.FC<ShortcutsHelpModalProps> = ({ isOpen, 
               <span className="text-xs font-semibold text-foreground block truncate">
                 {item.nameEn}
               </span>
-              <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 block truncate">
+              <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 block break-words">
                 {item.nameMy}
               </span>
             </div>

@@ -1068,9 +1068,18 @@ function renderLineWithTokens(
       return (
         <span
           key={index}
+          role="button"
+          tabIndex={0}
           onClick={(e) => {
             e.stopPropagation();
             onVocabClick(matched);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              onVocabClick(matched);
+            }
           }}
           className={`cursor-pointer inline-block mx-0.5 px-1 py-0.5 rounded transition ${
             isMined

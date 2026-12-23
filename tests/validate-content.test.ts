@@ -26,6 +26,7 @@ describe('Content Integrity Validator', () => {
         title: 'Listening',
         translation: 'Listening passage',
         translationMy: 'နားထောင်မှု လေ့ကျင့်ခန်း ဘာသာပြန်။',
+        turns: [{ speaker: 'A', ja: 'こんにちは。', my: 'မင်္ဂလာပါ။' }],
       },
       kanjis: [
         {
@@ -34,7 +35,13 @@ describe('Content Integrity Validator', () => {
           exampleVocab: [{ word: '今日', reading: 'きょう', meaningMy: 'ယနေ့' }],
         },
       ],
-      questions: [{ id: 'n3.l01.q001', explanation: '正しい使い方を学びましょう。' }],
+      questions: [
+        {
+          id: 'n3.l01.q001',
+          promptMy: 'မှန်ကန်သော အဖြေကို ရွေးပါ။',
+          explanation: '正しい使い方を学びましょう。',
+        },
+      ],
     };
 
     const issues = validateLessonPack(validPack);
@@ -62,6 +69,7 @@ describe('Content Integrity Validator', () => {
       listening: {
         translation: 'Listening',
         translationMy: '   ',
+        turns: [{ speaker: 'A', ja: 'こんにちは。', my: 'Hello there' }],
       },
       kanjis: [
         {
@@ -70,7 +78,7 @@ describe('Content Integrity Validator', () => {
           exampleVocab: [{ word: '銀行', reading: 'ぎんこう', meaningMy: 'Bank' }],
         },
       ],
-      questions: [],
+      questions: [{ id: 'n2.l99.q001', explanation: 'Test' }],
     };
 
     const issues = validateLessonPack(brokenPack);
@@ -84,5 +92,18 @@ describe('Content Integrity Validator', () => {
     expect(codes).toContain('EMPTY_TRANSLATION_MY');
     expect(codes).toContain('KUNYOMI_ASCII_DOT');
     expect(codes).toContain('ENGLISH_IN_EXAMPLE_MY');
+    expect(codes).toContain('TURNS_MY_NO_MYANMAR');
+    expect(codes).toContain('MISSING_QUESTION_PROMPT_MY');
+
+    const missingListeningPack = {
+      id: 'n2.l98',
+      level: 'N2',
+      title: 'Missing Listening',
+      titleMy: 'နားထောင် မရှိ',
+      listening: { title: 'Listening', translation: 'Hello' },
+    };
+    const missingCodes = validateLessonPack(missingListeningPack).map((i: { code: string }) => i.code);
+    expect(missingCodes).toContain('MISSING_LISTENING_TRANSLATION_MY');
+    expect(missingCodes).toContain('MISSING_LISTENING_TURNS');
   });
 });

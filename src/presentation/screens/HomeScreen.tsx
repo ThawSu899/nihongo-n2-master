@@ -732,7 +732,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </div>
           <div className="space-y-1.5">
             <ProgressBar value={progressPercent} tone="indigo" size="xs" />
-            <p className="text-[10px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
+            <p className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
               {todayMinutes >= goalMinutes
                 ? '🎉 နေ့စဉ် ရည်မှန်းချက် ပြည့်မီပါပြီ!'
                 : `နေ့စဉ် ${goalLabel} လေ့လာရေး ပန်းတိုင်`}
@@ -834,7 +834,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               tone="sky"
               size="xs"
             />
-            <p className="text-[10px] text-muted-foreground font-myanmar truncate leading-relaxed py-0.5">
+            <p className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
               {effectiveRetention !== null
                 ? 'FSRS ရေရှည်မှတ်မိနှုန်း • ၃၀ ရက် ပျမ်းမျှ'
                 : 'No valid review history (N/A) • မှတ်တမ်းမရှိသေးပါ'}

@@ -96,7 +96,15 @@ export const AITutorSidebar: React.FC<AITutorSidebarProps> = React.memo(
               return (
                 <div
                   key={session.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => !isEditing && onSelectSession(session)}
+                  onKeyDown={(e) => {
+                    if (!isEditing && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      onSelectSession(session);
+                    }
+                  }}
                   className={`group relative flex items-center justify-between p-2.5 rounded-xl text-xs transition cursor-pointer ${
                     isActive
                       ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)] font-medium shadow-2xs'

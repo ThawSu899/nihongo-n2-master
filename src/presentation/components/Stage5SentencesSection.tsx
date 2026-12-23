@@ -153,8 +153,16 @@ export const Stage5SentencesSection: React.FC<Stage5SentencesSectionProps> = ({
                 }`}
               >
                 <div
+                  role="button"
+                  tabIndex={0}
                   onClick={() => {
                     if (blindListeningMode && !blindRevealed) onRevealBlind();
+                  }}
+                  onKeyDown={(e) => {
+                    if (blindListeningMode && !blindRevealed && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      onRevealBlind();
+                    }
                   }}
                   className="space-y-1.5 min-w-0 flex-1"
                 >
@@ -168,8 +176,17 @@ export const Stage5SentencesSection: React.FC<Stage5SentencesSectionProps> = ({
                     </StatusBadge>
                   </div>
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={(e) => {
                       if (maskState.hideKanji) {
+                        e.stopPropagation();
+                        onToggleRevealItem(s.id, 'kanji');
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (maskState.hideKanji && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
                         e.stopPropagation();
                         onToggleRevealItem(s.id, 'kanji');
                       }
@@ -193,8 +210,17 @@ export const Stage5SentencesSection: React.FC<Stage5SentencesSectionProps> = ({
                     )}
                   </div>
                   <div
+                    role="button"
+                    tabIndex={0}
                     onClick={(e) => {
                       if (maskState.hideBurmese) {
+                        e.stopPropagation();
+                        onToggleRevealItem(s.id, 'burmese');
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (maskState.hideBurmese && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
                         e.stopPropagation();
                         onToggleRevealItem(s.id, 'burmese');
                       }

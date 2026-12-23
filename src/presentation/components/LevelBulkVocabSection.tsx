@@ -338,7 +338,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                       <span className="w-6 h-6 rounded-lg bg-[var(--surface-subtle)] border border-border flex items-center justify-center font-mono text-xs text-muted-foreground shrink-0">
                         {String.fromCharCode(65 + optIdx)}
                       </span>
-                      <p className="font-myanmar text-sm sm:text-base font-medium truncate leading-relaxed py-0.5">
+                      <p className="font-myanmar text-sm sm:text-base font-medium leading-[1.68] py-0.5 break-words">
                         {option}
                       </p>
                     </div>
@@ -542,8 +542,17 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                     </h2>
                     <div>
                       <span
+                        role="button"
+                        tabIndex={0}
                         onClick={(e) => {
                           if (maskState.hideFurigana) {
+                            e.stopPropagation();
+                            onToggleRevealItem(currentDrillWord.id, 'furigana');
+                          }
+                        }}
+                        onKeyDown={(e) => {
+                          if (maskState.hideFurigana && (e.key === 'Enter' || e.key === ' ')) {
+                            e.preventDefault();
                             e.stopPropagation();
                             onToggleRevealItem(currentDrillWord.id, 'furigana');
                           }
@@ -708,8 +717,17 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                 <div className="space-y-1">
                   <div className="flex items-baseline space-x-2 flex-wrap">
                     <span
+                      role="button"
+                      tabIndex={0}
                       onClick={(e) => {
                         if (maskState.hideKanji) {
+                          e.stopPropagation();
+                          onToggleRevealItem(v.id, 'kanji');
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (maskState.hideKanji && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
                           e.stopPropagation();
                           onToggleRevealItem(v.id, 'kanji');
                         }
@@ -724,8 +742,17 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                       {v.ja}
                     </span>
                     <span
+                      role="button"
+                      tabIndex={0}
                       onClick={(e) => {
                         if (maskState.hideFurigana) {
+                          e.stopPropagation();
+                          onToggleRevealItem(v.id, 'furigana');
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (maskState.hideFurigana && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
                           e.stopPropagation();
                           onToggleRevealItem(v.id, 'furigana');
                         }

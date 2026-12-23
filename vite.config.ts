@@ -45,15 +45,23 @@ export default defineConfig(() => {
         registerType: 'prompt',
         injectRegister: 'script',
         manifest: false,
-        includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg', 'manifest.webmanifest'],
+        includeAssets: [
+          'favicon.ico',
+          'apple-touch-icon.png',
+          'icon.svg',
+          'manifest.webmanifest',
+          'sw-notifications.js',
+        ],
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          importScripts: ['/sw-notifications.js'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           globIgnores: [
             '**/content/**',
             '**/assets/kanji-catalog-*.js',
             '**/assets/kanji-gap-*.js',
             '**/assets/shard-*.js',
             '**/assets/n[2345].l*.js',
+            '**/assets/noto-serif-jp-*.woff2',
           ],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB cap; large packs & kanji shards cache at runtime
           cleanupOutdatedCaches: true,
@@ -85,6 +93,21 @@ export default defineConfig(() => {
                 cacheName: 'gstatic-fonts-webfonts',
                 expiration: {
                   maxEntries: 50,
+                  maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            // 2. Local self-hosted fonts including Noto Serif JP CJK subsets (Cache-First)
+            {
+              urlPattern: /\.(?:woff2|woff)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'nihongo-local-fonts-cache',
+                expiration: {
+                  maxEntries: 300,
                   maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
                 },
                 cacheableResponse: {

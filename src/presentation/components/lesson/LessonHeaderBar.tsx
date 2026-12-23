@@ -56,9 +56,9 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
             <span className="font-semibold text-[var(--tone-indigo-fg)] font-myanmar leading-[1.68] py-0.5 text-xs whitespace-nowrap shrink-0">
               အဆင့် {currentStage}/၁၅
             </span>
-            <span className="text-foreground font-semibold text-sm truncate font-myanmar leading-[1.68] py-0.5">{pack.title}</span>
+            <span className="text-foreground font-semibold text-sm font-myanmar leading-[1.68] py-0.5 line-clamp-1">{pack.title}</span>
             <span className="hidden lg:inline text-muted-foreground">•</span>
-            <span className="hidden lg:inline text-muted-foreground text-xs truncate font-myanmar leading-[1.68] py-0.5">
+            <span className="hidden lg:inline text-muted-foreground text-xs font-myanmar leading-[1.68] py-0.5 line-clamp-1">
               {STAGE_NAMES[currentStage - 1]}
             </span>
           </div>
@@ -130,7 +130,7 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
             <StatusBadge tone="indigo" size="xs" className="font-mono font-bold uppercase shrink-0">
               {pack.level} • {pack.id}
             </StatusBadge>
-            <span className="text-foreground font-semibold text-xs truncate font-myanmar leading-[1.68] py-0.5">{pack.title}</span>
+            <span className="text-foreground font-semibold text-xs font-myanmar leading-[1.68] py-0.5 line-clamp-1">{pack.title}</span>
           </div>
           <span className="font-semibold text-[var(--tone-indigo-fg)] font-myanmar leading-[1.68] py-0.5 text-xs whitespace-nowrap shrink-0">
             အဆင့် {currentStage}/၁၅

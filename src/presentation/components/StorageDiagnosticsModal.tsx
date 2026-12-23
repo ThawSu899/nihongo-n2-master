@@ -354,7 +354,9 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                 <span>{notification.message}</span>
               </div>
               <button
+                type="button"
                 onClick={() => setNotification(null)}
+                aria-label="Dismiss notification"
                 className="text-muted-foreground hover:text-foreground ml-2"
               >
                 &times;
@@ -423,6 +425,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   <span>{diag?.storage.usagePercentage || 0}% used</span>
                   {!diag?.storage.isPersisted && diag?.storage.persistenceSupported && (
                     <button
+                      type="button"
                       onClick={handleRequestPersistence}
                       disabled={!!actionLoading}
                       className="text-indigo-600 hover:text-indigo-700 underline cursor-pointer"
@@ -475,6 +478,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   </span>
                   {diag?.cacheAndSync.syncStatus !== 'synced' && (
                     <button
+                      type="button"
                       onClick={handlePrecacheAllPacks}
                       disabled={!!actionLoading}
                       className="text-indigo-600 hover:text-indigo-700 underline cursor-pointer"
@@ -520,6 +524,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   </span>
                   {(diag?.pendingQueue.count || 0) > 0 && (
                     <button
+                      type="button"
                       onClick={handleFlushQueue}
                       disabled={!!actionLoading}
                       className="text-amber-700 hover:text-amber-800 underline cursor-pointer"
@@ -693,6 +698,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {/* Action 1: Export JSON Backup */}
               <button
+                type="button"
                 onClick={handleExportBackup}
                 disabled={!!actionLoading}
                 className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-sm disabled:opacity-50"
@@ -711,6 +717,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   className="hidden"
                 />
                 <button
+                  type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={!!actionLoading}
                   className="w-full flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-muted/50 text-foreground border border-border rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 shadow-2xs disabled:opacity-50"
@@ -722,6 +729,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
 
               {/* Action 3: Clear Cache & Re-sync */}
               <button
+                type="button"
                 onClick={handleClearCacheAndResync}
                 disabled={!!actionLoading}
                 className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-card hover:bg-[var(--tone-rose-bg)] hover:border-[var(--tone-rose-border)] hover:text-[var(--tone-rose-fg)] text-foreground border border-border rounded-xl text-xs font-medium transition cursor-pointer active:scale-95 disabled:opacity-50"
