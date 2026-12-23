@@ -40,6 +40,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
   const [isEvaluated, setIsEvaluated] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const focusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Target grammar pattern to formulate
   const targetPattern = (card.reading || card.prompt).trim();
@@ -65,7 +66,17 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
     setNuanceWarning(null);
     setIsEvaluated(false);
     setIsCorrect(false);
-    setTimeout(() => inputRef.current?.focus(), 80);
+    if (focusTimerRef.current) clearTimeout(focusTimerRef.current);
+    focusTimerRef.current = setTimeout(() => {
+      inputRef.current?.focus();
+      focusTimerRef.current = null;
+    }, 80);
+    return () => {
+      if (focusTimerRef.current) {
+        clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = null;
+      }
+    };
   }, [card.id]);
 
   // Handle typing with Wanakana auto-conversion

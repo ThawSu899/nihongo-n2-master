@@ -1565,7 +1565,50 @@
       "n5.l14.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "日本語学校",
+        "reading": "にほんごがっこう",
+        "meaning": "Japanese language school",
+        "meaningMy": "ဂျပန်ဘာသာစကားကျောင်း"
+      },
+      {
+        "term": "勉強",
+        "reading": "べんきょう",
+        "meaning": "study",
+        "meaningMy": "စာလေ့လာခြင်း"
+      },
+      {
+        "term": "将来",
+        "reading": "しょうらい",
+        "meaning": "future",
+        "meaningMy": "အနာဂတ်"
+      },
+      {
+        "term": "一生懸命",
+        "reading": "いっしょうけんめい",
+        "meaning": "earnestly / with utmost effort",
+        "meaningMy": "အားသွန်ခွန်စိုက်"
+      },
+      {
+        "term": "週末",
+        "reading": "しゅうまつ",
+        "meaning": "weekend",
+        "meaningMy": "သီတင်းပတ်ကုန်"
+      },
+      {
+        "term": "電子辞書",
+        "reading": "でんしじしょ",
+        "meaning": "electronic dictionary",
+        "meaningMy": "အီလက်ထရွန်နစ် အဘိဓာန်"
+      },
+      {
+        "term": "温泉",
+        "reading": "おんせん",
+        "meaning": "hot spring",
+        "meaningMy": "ရေပူစမ်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

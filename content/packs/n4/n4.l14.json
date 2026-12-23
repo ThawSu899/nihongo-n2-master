@@ -1613,7 +1613,50 @@
       "n4.l14.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "言葉遣い",
+        "reading": "ことばづかい",
+        "meaning": "choice of words / manner of speaking",
+        "meaningMy": "စကားအသုံးအနှုန်း"
+      },
+      {
+        "term": "敬意",
+        "reading": "けいい",
+        "meaning": "respect / esteem",
+        "meaningMy": "ရိုသေလေးစားမှု"
+      },
+      {
+        "term": "尊敬語",
+        "reading": "そんけいご",
+        "meaning": "honorific language",
+        "meaningMy": "ရိုသေမှုပြ စကား (尊敬語)"
+      },
+      {
+        "term": "応接室",
+        "reading": "おうせつしつ",
+        "meaning": "reception room",
+        "meaningMy": "ဧည့်ခန်း"
+      },
+      {
+        "term": "上座",
+        "reading": "かみざ",
+        "meaning": "seat of honor",
+        "meaningMy": "ဂုဏ်ထူးဆောင်နေရာ"
+      },
+      {
+        "term": "新製品",
+        "reading": "しんせいひん",
+        "meaning": "new product",
+        "meaningMy": "ထုတ်ကုန်သစ်"
+      },
+      {
+        "term": "信頼",
+        "reading": "しんらい",
+        "meaning": "trust / reliability",
+        "meaningMy": "ယုံကြည်မှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

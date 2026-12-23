@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Smartphone,
   Copy,
@@ -29,6 +29,16 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
 }) => {
   const [copied, setCopied] = useState<boolean>(false);
   const [activePlatform, setActivePlatform] = useState<'ios' | 'android' | 'desktop'>('android');
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const handleCopyLink = async () => {
     try {
@@ -43,7 +53,11 @@ export const PWAInstallGuideCard: React.FC<PWAInstallGuideCardProps> = ({
         document.body.removeChild(textarea);
       }
       setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 3000);
     } catch {
       // ignore
     }

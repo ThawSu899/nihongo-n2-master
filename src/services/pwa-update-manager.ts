@@ -16,6 +16,7 @@ export class PWAUpdateManager {
   private listeners: Set<PWAUpdateListener> = new Set();
   private refreshing = false;
   private periodicIntervalId: any = null;
+  private fallbackReloadTimerId: ReturnType<typeof setTimeout> | null = null;
   private boundVisibilityHandler: (() => void) | null = null;
   private initialized = false;
 
@@ -233,7 +234,11 @@ export class PWAUpdateManager {
     }
 
     // Fallback: If controllerchange does not fire within 500ms, force reload
-    setTimeout(() => {
+    if (this.fallbackReloadTimerId) {
+      clearTimeout(this.fallbackReloadTimerId);
+    }
+    this.fallbackReloadTimerId = setTimeout(() => {
+      this.fallbackReloadTimerId = null;
       if (!this.refreshing && typeof window !== 'undefined') {
         this.refreshing = true;
         window.location.reload();
@@ -302,6 +307,10 @@ export class PWAUpdateManager {
     if (this.periodicIntervalId) {
       clearInterval(this.periodicIntervalId);
       this.periodicIntervalId = null;
+    }
+    if (this.fallbackReloadTimerId) {
+      clearTimeout(this.fallbackReloadTimerId);
+      this.fallbackReloadTimerId = null;
     }
     if (this.boundVisibilityHandler && typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this.boundVisibilityHandler);

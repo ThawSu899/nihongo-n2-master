@@ -1533,7 +1533,50 @@
       "n4.l06.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "防犯",
+        "reading": "ぼうはん",
+        "meaning": "crime prevention / security",
+        "meaningMy": "ရာဇဝတ်မှုကာကွယ်ရေး / လုံခြုံရေး"
+      },
+      {
+        "term": "省エネ",
+        "reading": "しょうエネ",
+        "meaning": "energy saving",
+        "meaningMy": "စွမ်းအင်ချွေတာခြင်း"
+      },
+      {
+        "term": "確認",
+        "reading": "かくにん",
+        "meaning": "confirmation / check",
+        "meaningMy": "အတည်ပြုစစ်ဆေးခြင်း"
+      },
+      {
+        "term": "書類",
+        "reading": "しょるい",
+        "meaning": "documents / paperwork",
+        "meaningMy": "စာရွက်စာတမ်းများ"
+      },
+      {
+        "term": "電源",
+        "reading": "でんげん",
+        "meaning": "power supply / power switch",
+        "meaningMy": "ပါဝါခလုတ် / လျှပ်စစ်အရင်းအမြစ်"
+      },
+      {
+        "term": "蛇口",
+        "reading": "じゃぐち",
+        "meaning": "faucet / tap",
+        "meaningMy": "ရေဘုံဘိုင်ခေါင်း"
+      },
+      {
+        "term": "施錠",
+        "reading": "せじょう",
+        "meaning": "locking up",
+        "meaningMy": "သော့ခတ်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

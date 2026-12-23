@@ -25,6 +25,8 @@ export interface BackupData {
   aiSessions?: any[];
   aiMessages?: any[];
   userNotes?: Record<string, any>;
+  dailyLoopState?: Record<string, any>;
+  weaknessTracker?: Record<string, any>;
   _storageTier?: string;
   _pointer?: boolean;
 }
@@ -56,11 +58,29 @@ export class BackupManager {
     const aiMessages = await db.ai_messages.toArray();
 
     let userNotes: Record<string, any> = {};
+    let dailyLoopState: Record<string, any> | undefined;
+    let weaknessTracker: Record<string, any> | undefined;
     if (typeof localStorage !== 'undefined') {
       try {
         const rawNotes = localStorage.getItem('nihongo_user_notes_v1');
         if (rawNotes) {
           userNotes = JSON.parse(rawNotes);
+        }
+      } catch {
+        // ignore
+      }
+      try {
+        const rawDailyLoop = localStorage.getItem('nihongo_daily_loop_v1');
+        if (rawDailyLoop) {
+          dailyLoopState = JSON.parse(rawDailyLoop);
+        }
+      } catch {
+        // ignore
+      }
+      try {
+        const rawWeakness = localStorage.getItem('nihongo_weakness_tracker_v1');
+        if (rawWeakness) {
+          weaknessTracker = JSON.parse(rawWeakness);
         }
       } catch {
         // ignore
@@ -90,6 +110,8 @@ export class BackupManager {
       aiSessions,
       aiMessages,
       userNotes,
+      ...(dailyLoopState !== undefined ? { dailyLoopState } : {}),
+      ...(weaknessTracker !== undefined ? { weaknessTracker } : {}),
     };
   }
 
@@ -329,6 +351,20 @@ export class BackupManager {
           localStorage.setItem('nihongo_user_notes_v1', JSON.stringify(backup.userNotes));
         } catch (noteErr) {
           console.warn('[BackupManager] Failed to restore user notes to localStorage:', noteErr);
+        }
+      }
+      if (backup.dailyLoopState && typeof localStorage !== 'undefined') {
+        try {
+          localStorage.setItem('nihongo_daily_loop_v1', JSON.stringify(backup.dailyLoopState));
+        } catch (loopErr) {
+          console.warn('[BackupManager] Failed to restore daily loop state to localStorage:', loopErr);
+        }
+      }
+      if (backup.weaknessTracker && typeof localStorage !== 'undefined') {
+        try {
+          localStorage.setItem('nihongo_weakness_tracker_v1', JSON.stringify(backup.weaknessTracker));
+        } catch (weakErr) {
+          console.warn('[BackupManager] Failed to restore weakness tracker to localStorage:', weakErr);
         }
       }
 
