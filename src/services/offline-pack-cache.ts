@@ -1,4 +1,5 @@
 import { ContentLoader } from '../data/content/content-loader';
+import { db } from '../data/db/dexie-db';
 
 export type CacheableLevel = 'N5' | 'N4' | 'N3' | 'N2';
 
@@ -23,8 +24,12 @@ export const ESTIMATED_LEVEL_AUDIO_MIB: Record<CacheableLevel, number> = {
   N2: 14.65,
 };
 
-function buildPackUrl(level: CacheableLevel, lessonId: string): string {
-  return `/content/packs/${level.toLowerCase()}/${lessonId}.json`;
+function extractLessonIdFromCacheUrl(pathname: string): string | null {
+  const chunkMatch = pathname.match(/^\/assets\/(n[2345]\.l\d{2})-[^/]+\.js$/);
+  if (chunkMatch) return chunkMatch[1];
+  const legacyMatch = pathname.match(/^\/content\/packs\/n[2345]\/(n[2345]\.l\d{2})\.json$/);
+  if (legacyMatch) return legacyMatch[1];
+  return null;
 }
 
 function buildAudioUrl(level: CacheableLevel, lessonId: string): string | null {
@@ -35,19 +40,22 @@ function buildAudioUrl(level: CacheableLevel, lessonId: string): string | null {
 
 /**
  * Inspects browser CacheStorage (`nihongo-curriculum-cache` & `nihongo-audio-cache`)
- * to report per-level offline readiness including Listening MP3 audio files.
+ * and IndexedDB (`lesson_packs`) to report per-level offline readiness including Listening MP3 audio files.
  */
 export async function getLevelOfflineCacheStats(): Promise<LevelOfflineCacheStat[]> {
   const levels: CacheableLevel[] = ['N5', 'N4', 'N3', 'N2'];
   const curriculum = ContentLoader.getCurriculumMap();
 
-  const cachedPackUrls = new Set<string>();
+  const cachedPackIds = new Set<string>();
   const cachedAudioUrls = new Set<string>();
   if (typeof caches !== 'undefined') {
     try {
       const packCache = await caches.open(CURRICULUM_RUNTIME_CACHE_NAME);
       const packKeys = await packCache.keys();
-      packKeys.forEach((req) => cachedPackUrls.add(new URL(req.url).pathname));
+      packKeys.forEach((req) => {
+        const lessonId = extractLessonIdFromCacheUrl(new URL(req.url).pathname);
+        if (lessonId) cachedPackIds.add(lessonId);
+      });
     } catch {
       // CacheStorage may be blocked in restricted browser modes
     }
@@ -60,9 +68,18 @@ export async function getLevelOfflineCacheStats(): Promise<LevelOfflineCacheStat
     }
   }
 
+  try {
+    const dbKeys = await db.lesson_packs.toCollection().primaryKeys();
+    for (const key of dbKeys) {
+      if (typeof key === 'string') cachedPackIds.add(key);
+    }
+  } catch {
+    // IndexedDB may be unavailable in Node/test or restricted browser contexts
+  }
+
   return levels.map((lvl) => {
     const levelItems = curriculum.filter((item) => item.level === lvl && item.status === 'published');
-    const cachedPacks = levelItems.filter((item) => cachedPackUrls.has(buildPackUrl(lvl, item.id))).length;
+    const cachedPacks = levelItems.filter((item) => cachedPackIds.has(item.id)).length;
     const totalPacks = levelItems.length;
     const percentage = totalPacks > 0 ? Math.round((cachedPacks / totalPacks) * 100) : 0;
     const audioUrls = levelItems
@@ -82,8 +99,8 @@ export async function getLevelOfflineCacheStats(): Promise<LevelOfflineCacheStat
 }
 
 /**
- * Fetches and stores all published lesson packs AND Listening MP3 audio files
- * for a single JLPT level in CacheStorage.
+ * Loads and caches all published lesson pack JS chunks (IndexedDB + Service Worker CacheStorage)
+ * and Listening MP3 audio files for a single JLPT level.
  */
 export async function warmLevelPacks(
   level: CacheableLevel,
@@ -108,19 +125,13 @@ export async function warmLevelPacks(
   let cachedAudioCount = 0;
   let completed = 0;
 
-  const packCache =
-    typeof caches !== 'undefined' ? await caches.open(CURRICULUM_RUNTIME_CACHE_NAME) : null;
   const audioCache =
     typeof caches !== 'undefined' ? await caches.open(AUDIO_RUNTIME_CACHE_NAME) : null;
 
   for (let i = 0; i < curriculum.length; i++) {
-    const url = buildPackUrl(level, curriculum[i].id);
     try {
-      const resp = await fetch(url);
-      if (resp.ok) {
-        if (packCache) {
-          await packCache.put(url, resp.clone());
-        }
+      const pack = await ContentLoader.getLessonPack(curriculum[i].id);
+      if (pack) {
         cachedCount += 1;
       }
     } catch {
@@ -151,39 +162,62 @@ export async function warmLevelPacks(
 }
 
 /**
- * Removes cached lesson pack and Listening MP3 entries for a single JLPT level from CacheStorage.
+ * Removes cached lesson pack entries (CacheStorage + IndexedDB `lesson_packs`) and Listening MP3
+ * entries for a single JLPT level without touching learner records.
  */
 export async function clearLevelPackCache(level: CacheableLevel): Promise<number> {
-  if (typeof caches === 'undefined') return 0;
   let removed = 0;
   const lvl = level.toLowerCase();
+  const clearedPackIds = new Set<string>();
 
-  try {
-    const packCache = await caches.open(CURRICULUM_RUNTIME_CACHE_NAME);
-    const keys = await packCache.keys();
-    const prefix = `/content/packs/${lvl}/`;
-    for (const req of keys) {
-      if (new URL(req.url).pathname.startsWith(prefix)) {
-        const ok = await packCache.delete(req);
-        if (ok) removed += 1;
+  if (typeof caches !== 'undefined') {
+    try {
+      const packCache = await caches.open(CURRICULUM_RUNTIME_CACHE_NAME);
+      const keys = await packCache.keys();
+      for (const req of keys) {
+        const pathname = new URL(req.url).pathname;
+        const lessonId = extractLessonIdFromCacheUrl(pathname);
+        if (lessonId && lessonId.startsWith(`${lvl}.`)) {
+          const ok = await packCache.delete(req);
+          if (ok) {
+            clearedPackIds.add(lessonId);
+            removed += 1;
+          }
+        }
       }
+    } catch {
+      // Ignore pack cache delete error
     }
-  } catch {
-    // Ignore pack cache delete error
+
+    try {
+      const audioCache = await caches.open(AUDIO_RUNTIME_CACHE_NAME);
+      const audioKeys = await audioCache.keys();
+      const audioPrefix = `/audio/${lvl}/`;
+      for (const req of audioKeys) {
+        if (new URL(req.url).pathname.startsWith(audioPrefix)) {
+          const ok = await audioCache.delete(req);
+          if (ok) removed += 1;
+        }
+      }
+    } catch {
+      // Ignore audio cache delete error
+    }
   }
 
   try {
-    const audioCache = await caches.open(AUDIO_RUNTIME_CACHE_NAME);
-    const audioKeys = await audioCache.keys();
-    const audioPrefix = `/audio/${lvl}/`;
-    for (const req of audioKeys) {
-      if (new URL(req.url).pathname.startsWith(audioPrefix)) {
-        const ok = await audioCache.delete(req);
-        if (ok) removed += 1;
+    const dbKeys = await db.lesson_packs.toCollection().primaryKeys();
+    const levelDbIds = dbKeys.filter(
+      (k): k is string => typeof k === 'string' && k.startsWith(`${lvl}.`)
+    );
+    if (levelDbIds.length > 0) {
+      await db.lesson_packs.bulkDelete(levelDbIds);
+      for (const id of levelDbIds) {
+        if (!clearedPackIds.has(id)) removed += 1;
       }
     }
+    ContentLoader.clearCache();
   } catch {
-    // Ignore audio cache delete error
+    // Ignore IndexedDB delete errors in restricted/test contexts
   }
 
   return removed;

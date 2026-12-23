@@ -4,43 +4,11 @@ import path from 'path';
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 
-import fs from 'fs';
-
-function copyCurriculumContentPlugin(): import('vite').Plugin {
-  return {
-    name: 'copy-curriculum-content',
-    generateBundle() {
-      const contentDir = path.resolve(import.meta.dirname, 'content');
-      const addFiles = (dir: string, baseDir: string) => {
-        const entries = fs.readdirSync(dir, { withFileTypes: true });
-        for (const entry of entries) {
-          const fullPath = path.join(dir, entry.name);
-          const relPath = path.relative(baseDir, fullPath).replace(/\\/g, '/');
-          if (entry.isDirectory()) {
-            addFiles(fullPath, baseDir);
-          } else if (entry.isFile() && entry.name.endsWith('.json')) {
-            const content = fs.readFileSync(fullPath, 'utf-8');
-            this.emitFile({
-              type: 'asset',
-              fileName: `content/${relPath}`,
-              source: content,
-            });
-          }
-        }
-      };
-      if (fs.existsSync(contentDir)) {
-        addFiles(contentDir, contentDir);
-      }
-    },
-  };
-}
-
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
-      copyCurriculumContentPlugin(),
       VitePWA({
         registerType: 'prompt',
         injectRegister: 'script',
