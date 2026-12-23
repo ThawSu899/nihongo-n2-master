@@ -264,6 +264,7 @@ export const DailyLoopCard: React.FC<DailyLoopCardProps> = ({
                   type="button"
                   variant={isRecommended ? 'tint-indigo' : 'secondary'}
                   size="xs"
+                  aria-label={`${meta.titleMy} — ${meta.ctaMy}`}
                   onClick={() => launchTask(taskId)}
                 >
                   <span className="font-myanmar leading-[1.68] py-0.5 hidden sm:inline">
