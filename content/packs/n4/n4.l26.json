@@ -1590,7 +1590,50 @@
       "n4.l26.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "学生寮",
+        "reading": "がくせいりょう",
+        "meaning": "student dormitory",
+        "meaningMy": "ကျောင်းသားအဆောင်"
+      },
+      {
+        "term": "規則",
+        "reading": "きそく",
+        "meaning": "rules / regulations",
+        "meaningMy": "စည်းမျဉ်းစည်းကမ်း"
+      },
+      {
+        "term": "複製",
+        "reading": "ふくせい",
+        "meaning": "copy / duplicate",
+        "meaningMy": "မိတ္တူပွားခြင်း"
+      },
+      {
+        "term": "紛失",
+        "reading": "ふんしつ",
+        "meaning": "loss (of an item)",
+        "meaningMy": "ပျောက်ဆုံးခြင်း"
+      },
+      {
+        "term": "共有スペース",
+        "reading": "きょうゆうスペース",
+        "meaning": "shared space",
+        "meaningMy": "ဘုံသုံးနေရာ"
+      },
+      {
+        "term": "分別",
+        "reading": "ぶんべつ",
+        "meaning": "sorting / separation (trash)",
+        "meaningMy": "အမျိုးအစားခွဲခြားခြင်း"
+      },
+      {
+        "term": "宿泊",
+        "reading": "しゅくはく",
+        "meaning": "lodging / overnight stay",
+        "meaningMy": "ညအိပ်တည်းခိုခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

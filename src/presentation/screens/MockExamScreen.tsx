@@ -205,6 +205,16 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const targetEndTimeMsRef = useRef<number>(0);
   const examStartTimeMsRef = useRef<number>(0);
   const sectionAdvancingRef = useRef<boolean>(false);
+  const sectionAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (sectionAdvanceTimerRef.current) {
+        clearTimeout(sectionAdvanceTimerRef.current);
+        sectionAdvanceTimerRef.current = null;
+      }
+    };
+  }, []);
   const timerIntervalRef = useRef<any>(null);
   const listeningAudioRef = useRef<HTMLAudioElement | null>(null);
   const answersRef = useRef<Record<string, UserExamAnswer>>(answers);
@@ -480,8 +490,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
           3500
         );
       }
-      setTimeout(() => {
+      if (sectionAdvanceTimerRef.current) clearTimeout(sectionAdvanceTimerRef.current);
+      sectionAdvanceTimerRef.current = setTimeout(() => {
         sectionAdvancingRef.current = false;
+        sectionAdvanceTimerRef.current = null;
       }, 250);
     },
     [feedback, stopListeningAudio]

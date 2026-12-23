@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Smartphone, Share, PlusSquare, Sparkles } from 'lucide-react';
 import { StatusBadge } from './ui/StatusBadge';
@@ -19,6 +19,16 @@ export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({ isHidden = f
   const [showIOSGuide, setShowIOSGuide] = useState<boolean>(false);
   const [isDismissed, setIsDismissed] = useState<boolean>(false);
   const [installSuccess, setInstallSuccess] = useState<boolean>(false);
+  const installSuccessTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (installSuccessTimerRef.current) {
+        clearTimeout(installSuccessTimerRef.current);
+        installSuccessTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     // 1. Check if already running in standalone mode
@@ -51,7 +61,11 @@ export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({ isHidden = f
       setIsInstalled(true);
       setInstallSuccess(true);
       setDeferredPrompt(null);
-      setTimeout(() => setInstallSuccess(false), 4000);
+      if (installSuccessTimerRef.current) clearTimeout(installSuccessTimerRef.current);
+      installSuccessTimerRef.current = setTimeout(() => {
+        setInstallSuccess(false);
+        installSuccessTimerRef.current = null;
+      }, 4000);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
@@ -77,7 +91,11 @@ export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({ isHidden = f
       if (choice.outcome === 'accepted') {
         setIsInstalled(true);
         setInstallSuccess(true);
-        setTimeout(() => setInstallSuccess(false), 4000);
+        if (installSuccessTimerRef.current) clearTimeout(installSuccessTimerRef.current);
+        installSuccessTimerRef.current = setTimeout(() => {
+          setInstallSuccess(false);
+          installSuccessTimerRef.current = null;
+        }, 4000);
       }
       setDeferredPrompt(null);
     } catch (err) {

@@ -126,6 +126,15 @@ export function validateLessonPack(pack) {
       } else {
         for (let tIdx = 0; tIdx < sec.turns.length; tIdx++) {
           const turn = sec.turns[tIdx];
+          if (typeof turn?.kana === 'string' && KANJI_RE.test(turn.kana)) {
+            issues.push({
+              lessonId,
+              severity: 'error',
+              code: 'KANJI_IN_TURN_KANA',
+              field: `listening.turns[${tIdx}].kana`,
+              message: `Listening turn #${tIdx + 1} kana field still contains Kanji characters.`,
+            });
+          }
           const turnMy = turn?.my || turn?.translationMy || turn?.myanmar || '';
           if (typeof turnMy !== 'string' || !MYANMAR_RE.test(turnMy)) {
             issues.push({

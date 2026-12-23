@@ -1,6 +1,5 @@
 import { db } from '../data/db/dexie-db';
 import { SRSCard } from '../domain/models/types';
-import { getOrDecomposeKanji } from '../domain/dictionary/kanji-catalog';
 
 export interface AnkiConnectRequest<T = any> {
   action: string;
@@ -415,18 +414,37 @@ export class AnkiSyncService {
     }
   }
 
+  private kanjiDecomposer:
+    | ((char: string, context?: string) => any)
+    | null = null;
+
+  private async loadKanjiDecomposer(): Promise<((char: string, context?: string) => any) | null> {
+    if (this.kanjiDecomposer) return this.kanjiDecomposer;
+    try {
+      const mod = await import('../domain/dictionary/kanji-catalog');
+      this.kanjiDecomposer = mod.getOrDecomposeKanji;
+      return this.kanjiDecomposer;
+    } catch {
+      return null;
+    }
+  }
+
   /**
    * Formats an SRSCard into an Anki note payload with rich Obsidian Glass aesthetic HTML
    */
-  public formatCardToNote(card: SRSCard): AnkiNotePayload {
+  public formatCardToNote(
+    card: SRSCard,
+    kanjiDetailOverride?: any
+  ): AnkiNotePayload {
     const reading = card.reading || '';
     const meaningMyanmar = card.meaningMyanmar || card.meaningMy || '';
     const nuance = card.nuanceExplanationMy || '';
 
-    // Enrich Kanji details if kanji item
+    // Enrich Kanji details if kanji item (loaded dynamically on demand to keep entry bundle light)
     let kanjiExtra = '';
     if (card.itemType === 'kanji') {
-      const kanjiDetail = getOrDecomposeKanji(card.prompt);
+      const kanjiDetail =
+        kanjiDetailOverride ?? (this.kanjiDecomposer ? this.kanjiDecomposer(card.prompt) : null);
       if (kanjiDetail) {
         if (kanjiDetail.onyomi?.length || kanjiDetail.kunyomi?.length) {
           kanjiExtra += `<div style="font-size: 14px; color: #a1a1aa; margin-top: 4px;">音: ${kanjiDetail.onyomi?.join('、') || '—'} / 訓: ${kanjiDetail.kunyomi?.join('、') || '—'}</div>`;
@@ -583,7 +601,10 @@ export class AnkiSyncService {
           };
         }
 
-        // Step 4: Convert to notes
+        // Step 4: Lazily load kanji catalog only if kanji cards are queued, then convert to notes
+        if (cardsToSync.some((c) => c.itemType === 'kanji')) {
+          await this.loadKanjiDecomposer();
+        }
         const notes = cardsToSync.map((c) => this.formatCardToNote(c));
 
         // Step 5: Push notes in batches of 50 to avoid payload overflow
@@ -750,6 +771,9 @@ export class AnkiSyncService {
         ? sampleCards.slice(0, 3)
         : await db.srs_cards.limit(3).toArray().catch(() => []);
 
+    if (previewSource.some((c) => c.itemType === 'kanji')) {
+      await this.loadKanjiDecomposer();
+    }
     const previewPayloads = previewSource.map((card) => {
       const note = this.formatCardToNote(card);
       return {

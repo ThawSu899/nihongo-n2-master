@@ -19,6 +19,8 @@ export interface ErrorBoundaryState {
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  private copyTimerId: ReturnType<typeof setTimeout> | null = null;
+
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = {
@@ -40,6 +42,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       error,
       errorInfo.componentStack
     );
+  }
+
+  componentWillUnmount() {
+    if (this.copyTimerId) {
+      clearTimeout(this.copyTimerId);
+      this.copyTimerId = null;
+    }
   }
 
   handleReset = () => {
@@ -71,7 +80,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     try {
       await navigator.clipboard?.writeText(JSON.stringify(diagnostic, null, 2));
       this.setState({ copiedReport: true });
-      setTimeout(() => this.setState({ copiedReport: false }), 2000);
+      if (this.copyTimerId) clearTimeout(this.copyTimerId);
+      this.copyTimerId = setTimeout(() => {
+        this.setState({ copiedReport: false });
+        this.copyTimerId = null;
+      }, 2000);
     } catch {
       // Ignore clipboard failures
     }

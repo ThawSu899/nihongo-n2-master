@@ -34,6 +34,16 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
   const [saved, setSaved] = useState<boolean>(false);
   const [internalBookmarked, setInternalBookmarked] = useState<boolean>(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // Sync state when drawer opens or lesson changes
   useEffect(() => {
@@ -70,7 +80,11 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
     setLessonNoteText(lessonId, notes);
     onNotesUpdated?.(notes);
     setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      setSaved(false);
+      saveTimerRef.current = null;
+    }, 2000);
   };
 
   const handleClear = async () => {

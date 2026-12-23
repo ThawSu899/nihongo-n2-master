@@ -89,6 +89,16 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
     lineContext: string;
   } | null>(null);
   const [miningStatus, setMiningStatus] = useState<string | null>(null);
+  const miningTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (miningTimerRef.current) {
+        clearTimeout(miningTimerRef.current);
+        miningTimerRef.current = null;
+      }
+    };
+  }, []);
   const [selectedKanji, setSelectedKanji] = useState<KanjiDetail | null>(null);
   const [selectedKanjiContext, setSelectedKanjiContext] = useState<string | undefined>(undefined);
 
@@ -254,7 +264,11 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
       setMinedCardTerms((prev) => new Set([...prev, vocab.term]));
       setMiningStatus(`「${vocab.term}」ကို SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ`);
-      setTimeout(() => setMiningStatus(null), 3000);
+      if (miningTimerRef.current) clearTimeout(miningTimerRef.current);
+      miningTimerRef.current = setTimeout(() => {
+        setMiningStatus(null);
+        miningTimerRef.current = null;
+      }, 3000);
     } catch (err) {
       console.error('Failed to mine choukai vocab:', err);
     }
@@ -1034,7 +1048,11 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
         sentenceContext={selectedKanjiContext}
         onMined={(char) => {
           setMiningStatus(`「${char}」ကို SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ`);
-          setTimeout(() => setMiningStatus(null), 3000);
+          if (miningTimerRef.current) clearTimeout(miningTimerRef.current);
+          miningTimerRef.current = setTimeout(() => {
+            setMiningStatus(null);
+            miningTimerRef.current = null;
+          }, 3000);
         }}
       />
     </div>

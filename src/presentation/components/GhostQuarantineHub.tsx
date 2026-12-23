@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Flame,
@@ -30,6 +30,16 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
   const [conqueredCount, setConqueredCount] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const actionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (actionTimerRef.current) {
+        clearTimeout(actionTimerRef.current);
+        actionTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const loadGhostData = async () => {
     setLoading(true);
@@ -55,7 +65,11 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
     e.stopPropagation();
     await GhostScheduler.exorciseGhost(ghostId);
     setActionMessage('Ghost exorcised and conquered!');
-    setTimeout(() => setActionMessage(null), 3000);
+    if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
+    actionTimerRef.current = setTimeout(() => {
+      setActionMessage(null);
+      actionTimerRef.current = null;
+    }, 3000);
     await loadGhostData();
     if (onRefreshParentQueue) onRefreshParentQueue();
   };
@@ -64,7 +78,11 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
     e.stopPropagation();
     await GhostScheduler.deleteGhost(ghostId);
     setActionMessage('Ghost dismissed from quarantine.');
-    setTimeout(() => setActionMessage(null), 3000);
+    if (actionTimerRef.current) clearTimeout(actionTimerRef.current);
+    actionTimerRef.current = setTimeout(() => {
+      setActionMessage(null);
+      actionTimerRef.current = null;
+    }, 3000);
     await loadGhostData();
     if (onRefreshParentQueue) onRefreshParentQueue();
   };

@@ -1622,7 +1622,50 @@
       "n3.l18.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "満員電車",
+        "reading": "まんいんでんしゃ",
+        "meaning": "packed train",
+        "meaningMy": "လူပြည့်ကျပ်နေသော ရထား"
+      },
+      {
+        "term": "高水準",
+        "reading": "こうすいじゅん",
+        "meaning": "high level / high standard",
+        "meaningMy": "မြင့်မားသောအဆင့်"
+      },
+      {
+        "term": "疲労回復",
+        "reading": "ひろうかいふく",
+        "meaning": "recovery from fatigue",
+        "meaningMy": "ပင်ပန်းနွမ်းနယ်မှု ပြေပျောက်ခြင်း"
+      },
+      {
+        "term": "点滴",
+        "reading": "てんてき",
+        "meaning": "IV drip",
+        "meaningMy": "ဆေးရည်ချိတ်ခြင်း"
+      },
+      {
+        "term": "移住",
+        "reading": "いじゅう",
+        "meaning": "relocation / moving to live",
+        "meaningMy": "ပြောင်းရွှေ့အခြေချခြင်း"
+      },
+      {
+        "term": "自給自足",
+        "reading": "じきゅうじそく",
+        "meaning": "self-sufficiency",
+        "meaningMy": "ကိုယ်တိုင်စိုက်ပျိုးသုံးစွဲခြင်း"
+      },
+      {
+        "term": "静寂",
+        "reading": "せいじゃく",
+        "meaning": "stillness / tranquility",
+        "meaningMy": "တိတ်ဆိတ်ငြိမ်သက်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

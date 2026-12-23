@@ -1594,7 +1594,50 @@
       "n4.l25.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "連休",
+        "reading": "れんきゅう",
+        "meaning": "consecutive holidays",
+        "meaningMy": "ရုံးပိတ်ရက်ရှည်"
+      },
+      {
+        "term": "一泊二日",
+        "reading": "いっぱくふつか",
+        "meaning": "one night, two days",
+        "meaningMy": "တစ်ညအိပ်နှစ်ရက်"
+      },
+      {
+        "term": "郷土料理",
+        "reading": "きょうどりょうり",
+        "meaning": "local cuisine",
+        "meaningMy": "ဒေသခံအစားအစာ"
+      },
+      {
+        "term": "旅館",
+        "reading": "りょかん",
+        "meaning": "traditional Japanese inn",
+        "meaningMy": "ဂျပန်ရိုးရာတည်းခိုခန်း"
+      },
+      {
+        "term": "紅葉",
+        "reading": "こうよう",
+        "meaning": "autumn leaves",
+        "meaningMy": "ဆောင်းဦးရွက်ကြွေအလှ"
+      },
+      {
+        "term": "混雑",
+        "reading": "こんざつ",
+        "meaning": "crowding / congestion",
+        "meaningMy": "လူစည်ကားရှုပ်ထွေးခြင်း"
+      },
+      {
+        "term": "予約",
+        "reading": "よやく",
+        "meaning": "reservation / booking",
+        "meaningMy": "ကြိုတင်ဘွတ်ကင်လုပ်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",
