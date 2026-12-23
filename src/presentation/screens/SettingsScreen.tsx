@@ -56,6 +56,16 @@ import {
   exportUiPreferencesJson,
   importUiPreferencesJson,
 } from '../../services/storage';
+import {
+  BrowserNotificationPermission,
+  NotificationPrefs,
+  getNotificationPermission,
+  getPermissionStatusMessageMy,
+  loadNotificationPrefs,
+  requestBrowserNotificationPermission,
+  saveNotificationPrefs,
+  sendBrowserNotification,
+} from '../../services/notifications';
 import { SettingsBackupPreviewCard } from '../components/settings/SettingsBackupPreviewCard';
 import { SettingsDangerResetSection } from '../components/settings/SettingsDangerResetSection';
 import {
@@ -259,33 +269,90 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     await googleDriveAutoBackup.triggerBackup();
   };
 
-  // Item 9: Browser Notification Permission Diagnostics
-  const [notifPermission, setNotifPermission] = useState<'granted' | 'denied' | 'default' | 'unsupported'>(() => {
-    if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
-    return Notification.permission;
-  });
+  // Browser Notification Permission & Local Reminder Preferences (PC Chrome + Android PWA)
+  const [notifPermission, setNotifPermission] = useState<BrowserNotificationPermission>(() =>
+    getNotificationPermission()
+  );
+  const [notifPrefs, setNotifPrefs] = useState<NotificationPrefs>(() => loadNotificationPrefs());
   const [notifTestStatus, setNotifTestStatus] = useState<string | null>(null);
 
-  const handleTestReminderNotification = async () => {
-    if (typeof window === 'undefined' || !('Notification' in window)) {
-      setNotifPermission('unsupported');
-      setNotifTestStatus('Browser Notification API unavailable here (In-App banners remain active).');
+  // Sync permission badge if changed externally in browser/Android settings (never prompts)
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const syncPerm = () => setNotifPermission(getNotificationPermission());
+    document.addEventListener('visibilitychange', syncPerm);
+    return () => document.removeEventListener('visibilitychange', syncPerm);
+  }, []);
+
+  const updateNotifPrefs = (patch: Partial<NotificationPrefs>) => {
+    const next = saveNotificationPrefs(patch);
+    setNotifPrefs(next);
+  };
+
+  const handleToggleBrowserNotifications = async () => {
+    const currentlyEnabled = Boolean(profile.notificationSettings.browser);
+    if (currentlyEnabled) {
+      handleChange('notificationSettings', {
+        ...profile.notificationSettings,
+        browser: false,
+      });
+      setNotifTestStatus('Browser Notification များကို ပိတ်ထားလိုက်ပါပြီ။');
       return;
     }
-    let perm = Notification.permission;
-    if (perm === 'default') {
-      perm = await Notification.requestPermission().catch(() => 'default' as NotificationPermission);
-    }
-    setNotifPermission(perm);
-    if (perm === 'granted') {
-      new Notification('Nihongo N2 Master Reminder', {
-        body: 'Test reminder works! Ready for daily JLPT study blocks.',
+
+    const currentPerm = getNotificationPermission();
+    setNotifPermission(currentPerm);
+
+    if (currentPerm === 'unsupported' || currentPerm === 'denied') {
+      handleChange('notificationSettings', {
+        ...profile.notificationSettings,
+        browser: false,
       });
-      setNotifTestStatus('Test browser notification sent successfully.');
-    } else if (perm === 'denied') {
-      setNotifTestStatus('Notifications are blocked by browser site settings. Click the lock icon in your address bar to allow.');
+      setNotifTestStatus(getPermissionStatusMessageMy(currentPerm));
+      return;
+    }
+
+    if (currentPerm === 'granted') {
+      handleChange('notificationSettings', {
+        ...profile.notificationSettings,
+        browser: true,
+      });
+      setNotifTestStatus(getPermissionStatusMessageMy('granted'));
+      return;
+    }
+
+    // Only request permission in direct response to the user tapping enable
+    const res = await requestBrowserNotificationPermission();
+    setNotifPermission(res.permission);
+    setNotifTestStatus(res.messageMy);
+    handleChange('notificationSettings', {
+      ...profile.notificationSettings,
+      browser: res.permission === 'granted',
+    });
+  };
+
+  const handleTestReminderNotification = async () => {
+    const res = await requestBrowserNotificationPermission();
+    setNotifPermission(res.permission);
+    if (res.permission !== 'granted') {
+      setNotifTestStatus(res.messageMy);
+      return;
+    }
+    const sendRes = await sendBrowserNotification({
+      title: 'Nihongo N2 Master — စမ်းသပ် သတိပေးချက်',
+      body: 'စမ်းသပ် Notification အောင်မြင်ပါသည်။ နေ့စဉ်လေ့လာချိန်နှင့် SRS သတိပေးချက်များ အဆင်သင့်ဖြစ်ပါပြီ။',
+      tag: 'nihongo-test-reminder',
+    });
+    if (sendRes.sent) {
+      setNotifTestStatus(
+        sendRes.via === 'service-worker'
+          ? 'စမ်းသပ် Notification ပေးပို့ပြီးပါပြီ (PWA Service Worker မှ)။'
+          : 'စမ်းသပ် Notification ပေးပို့ပြီးပါပြီ။'
+      );
     } else {
-      setNotifTestStatus('Notification permission dismissed.');
+      setNotifTestStatus(
+        'Notification ပေးပို့၍ မရပါ။ Android Chrome တွင် PWA အဖြစ် Install လုပ်ပြီး App Settings → Notifications ကို ဖွင့်ထားကြောင်း စစ်ဆေးပါ။'
+      );
     }
   };
 
@@ -1253,22 +1320,87 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               </Button>
             </div>
             <SettingSwitch
-              checked={profile.notificationSettings.browser}
+              checked={Boolean(profile.notificationSettings.browser) && notifPermission === 'granted'}
               label="Toggle Browser Notifications"
+              onToggle={() => {
+                void handleToggleBrowserNotifications();
+              }}
+            />
+          </div>
+
+          {(notifTestStatus || notifPermission === 'unsupported' || notifPermission === 'denied') && (
+            <div
+              data-testid="settings-notif-status-message"
+              className={`sm:col-span-2 p-3 rounded-xl border text-xs font-myanmar leading-[1.68] py-2 ${
+                notifPermission === 'denied'
+                  ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
+                  : notifPermission === 'unsupported'
+                  ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
+                  : 'bg-[var(--surface-subtle)] border-border text-foreground'
+              }`}
+            >
+              {notifTestStatus || getPermissionStatusMessageMy(notifPermission)}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
+            <div className="space-y-1.5 min-w-0 flex-1">
+              <span className="text-xs font-semibold text-foreground font-myanmar leading-[1.68] py-0.5 block">
+                နေ့စဉ် လေ့လာချိန် သတိပေးချက် (Daily Study Reminder)
+              </span>
+              <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 block">
+                ရွေးချယ်ထားသော အချိန်တွင် တစ်နေ့တစ်ကြိမ် သတိပေးပါမည် (Server Push မလို၊ Account မလို)။
+              </span>
+              <div className="flex items-center gap-2 pt-0.5">
+                <label
+                  htmlFor="daily-reminder-time"
+                  className="text-[11px] font-medium text-foreground font-myanmar py-0.5 shrink-0"
+                >
+                  သတိပေးချိန်:
+                </label>
+                <input
+                  id="daily-reminder-time"
+                  data-testid="settings-daily-reminder-time"
+                  type="time"
+                  value={notifPrefs.dailyReminderTime}
+                  disabled={!notifPrefs.dailyReminderEnabled}
+                  onChange={(e) =>
+                    updateNotifPrefs({ dailyReminderTime: e.target.value })
+                  }
+                  className="bg-card border border-border rounded-lg px-2.5 py-1 text-xs font-mono text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 disabled:opacity-50"
+                />
+              </div>
+            </div>
+            <SettingSwitch
+              checked={notifPrefs.dailyReminderEnabled}
+              label="Toggle Daily Study Reminder"
               onToggle={() =>
-                handleChange('notificationSettings', {
-                  ...profile.notificationSettings,
-                  browser: !profile.notificationSettings.browser,
-                })
+                updateNotifPrefs({ dailyReminderEnabled: !notifPrefs.dailyReminderEnabled })
               }
             />
           </div>
 
-          {notifTestStatus && (
-            <div className="sm:col-span-2 p-2.5 rounded-xl bg-[var(--surface-subtle)] border border-border text-[11px] font-mono text-foreground">
-              {notifTestStatus}
+          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
+            <div className="space-y-1 min-w-0">
+              <span className="text-xs font-semibold text-foreground font-myanmar leading-[1.68] py-0.5 block">
+                SRS ပြန်လည်လေ့ကျင့်ရန် သတိပေးချက် (SRS-Due Reminder)
+              </span>
+              <span className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 block">
+                ပြန်ဖြေရန် SRS ကတ် ကျန်ရှိနေပါက တစ်နေ့တစ်ကြိမ် သတိပေးပါမည်။
+              </span>
             </div>
-          )}
+            <SettingSwitch
+              checked={notifPrefs.srsReminderEnabled}
+              label="Toggle SRS Due Reminder"
+              onToggle={() =>
+                updateNotifPrefs({ srsReminderEnabled: !notifPrefs.srsReminderEnabled })
+              }
+            />
+          </div>
+
+          <div className="sm:col-span-2 text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+            မှတ်ချက် — PC Chrome နှင့် Install လုပ်ထားသော Android PWA တွင် App/Tab ဖွင့်ထားချိန် သို့မဟုတ် ပြန်ဖွင့်ချိန်တွင် သတိပေးချက် အလုပ်လုပ်ပါမည်။ Server Push နှင့် Account မသုံးထားပါ။
+          </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground block">Quiet Hours Start</label>

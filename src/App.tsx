@@ -39,6 +39,10 @@ import {
   clearLessonCheckpoint,
   clearExamCheckpoint,
 } from './services/session-recovery';
+import {
+  NOTIFICATION_PREFS_EVENT,
+  checkAndSendScheduledReminders,
+} from './services/notifications';
 
 import { Header } from './presentation/components/Header';
 import { Navigation } from './presentation/components/Navigation';
@@ -557,6 +561,40 @@ function AppShell() {
       clock
     );
   }, [profile, dueSrsCount, rollingMetrics, clock]);
+
+  // Local client-side daily study & SRS-due browser/PWA reminders (never requests permission automatically)
+  useEffect(() => {
+    if (!profile?.notificationSettings?.browser) return;
+    if (typeof window === 'undefined') return;
+
+    const runCheck = () => {
+      void checkAndSendScheduledReminders({
+        browserEnabled: Boolean(profile.notificationSettings.browser),
+        quietHoursStart: profile.notificationSettings.quietHoursStart,
+        quietHoursEnd: profile.notificationSettings.quietHoursEnd,
+        dueSrsCount,
+      });
+    };
+
+    runCheck();
+    const intervalId = window.setInterval(runCheck, 30_000);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') runCheck();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener(NOTIFICATION_PREFS_EVENT, runCheck);
+
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener(NOTIFICATION_PREFS_EVENT, runCheck);
+    };
+  }, [
+    profile?.notificationSettings?.browser,
+    profile?.notificationSettings?.quietHoursStart,
+    profile?.notificationSettings?.quietHoursEnd,
+    dueSrsCount,
+  ]);
 
   const curriculumMap = useMemo(() => ContentLoader.getCurriculumMap(), []);
   const activeLessonId = profile?.currentLessonId || 'n5.l01';
