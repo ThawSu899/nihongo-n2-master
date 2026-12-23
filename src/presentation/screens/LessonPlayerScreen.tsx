@@ -56,6 +56,7 @@ import { SystemClock } from '../../domain/common/clock';
 import { EventRepository } from '../../data/repositories/event-repository';
 import { db } from '../../data/db/dexie-db';
 import { DokkaiReaderWorkbench } from '../components/DokkaiReaderWorkbench';
+import { buildGlossaryFromReadingPack } from '../../services/reader-mining';
 import { StageMinimap } from '../components/StageMinimap';
 import { Stage1To4LearningSection } from '../components/Stage1To4LearningSection';
 import { Stage5SentencesSection } from '../components/Stage5SentencesSection';
@@ -368,6 +369,11 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
   const dokkaiPassage = useMemo(
     () => convertLessonReadingToDokkai(pack),
+    [pack]
+  );
+
+  const dokkaiExtraGlossary = useMemo(
+    () => buildGlossaryFromReadingPack(pack),
     [pack]
   );
 
@@ -1504,6 +1510,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             <div className="space-y-4">
               <DokkaiReaderWorkbench
                 passage={dokkaiPassage}
+                extraGlossary={dokkaiExtraGlossary}
                 availablePassages={dokkaiAvailablePassages}
                 embeddedMode={true}
                 isViewActive={isViewActive && currentStage === 8}

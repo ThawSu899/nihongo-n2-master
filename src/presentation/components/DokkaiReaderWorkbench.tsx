@@ -27,10 +27,16 @@ import {
   DokkaiGlossaryItem,
   CURATED_DOKKAI_CATALOG,
 } from '../../domain/assessment/dokkai-catalog';
-import { db } from '../../data/db/dexie-db';
 import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcutContext';
-import { SRSCard } from '../../domain/models/types';
 import { KanjiDetail, getOrDecomposeKanji, isKanjiChar } from '../../domain/dictionary/kanji-catalog';
+import {
+  filterGlossaryForPassage,
+  loadCachedCrossLessonGlossary,
+  loadMinedWordTerms,
+  mergeGlossaryItems,
+  saveWordToSrs,
+  tokenizeSentenceWithGlossary,
+} from '../../services/reader-mining';
 import { KanjiDrawer } from './KanjiDrawer';
 import { PaperCard } from './ui/PaperCard';
 import { getDefaultShowFurigana } from '../../services/storage';
@@ -65,6 +71,7 @@ interface DokkaiReaderWorkbenchProps {
   embeddedMode?: boolean; // When rendered inside Stage 8 of LessonPlayer
   availablePassages?: DokkaiPassageModel[];
   isViewActive?: boolean;
+  extraGlossary?: DokkaiGlossaryItem[];
 }
 
 export type DokkaiLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
@@ -86,6 +93,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   embeddedMode = false,
   availablePassages = CURATED_DOKKAI_CATALOG,
   isViewActive = true,
+  extraGlossary = [],
 }) => {
   const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>('ALL');
 
@@ -149,6 +157,70 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   } | null>(null);
   const [minedCardIds, setMinedCardIds] = useState<Set<string>>(new Set());
   const [miningStatus, setMiningStatus] = useState<string | null>(null);
+  const [miningError, setMiningError] = useState<string | null>(null);
+  const [isSavingWord, setIsSavingWord] = useState<boolean>(false);
+  const miningTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [cachedCrossLessonGlossary, setCachedCrossLessonGlossary] = useState<DokkaiGlossaryItem[]>([]);
+
+  const showMiningToast = useCallback((msg: string) => {
+    setMiningError(null);
+    setMiningStatus(msg);
+    if (miningTimerRef.current) clearTimeout(miningTimerRef.current);
+    miningTimerRef.current = setTimeout(() => {
+      setMiningStatus(null);
+      miningTimerRef.current = null;
+    }, 3000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (miningTimerRef.current) {
+        clearTimeout(miningTimerRef.current);
+        miningTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  // Load previously cached cross-lesson vocabulary locally (zero network)
+  useEffect(() => {
+    let cancelled = false;
+    loadCachedCrossLessonGlossary()
+      .then((items) => {
+        if (!cancelled) setCachedCrossLessonGlossary(items);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activePassage.id]);
+
+  // Merge current lesson vocab + pack.reading.glossary + cached cross-lesson vocab,
+  // filtered to entries appearing in this passage so tokenization stays fast on mobile.
+  const matchedPassageGlossary = useMemo<DokkaiGlossaryItem[]>(() => {
+    const combined = mergeGlossaryItems(activePassage.glossary, [
+      ...extraGlossary,
+      ...cachedCrossLessonGlossary,
+    ]);
+    return filterGlossaryForPassage(activePassage.fullText, combined);
+  }, [activePassage.fullText, activePassage.glossary, extraGlossary, cachedCrossLessonGlossary]);
+
+  // Hydrate saved SRS badges from IndexedDB across reloads and passage switches
+  useEffect(() => {
+    let cancelled = false;
+    const terms = matchedPassageGlossary.map((g) => g.term);
+    if (terms.length === 0) {
+      setMinedCardIds(new Set());
+      return;
+    }
+    loadMinedWordTerms(terms)
+      .then((savedSet) => {
+        if (!cancelled) setMinedCardIds(savedSet);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activePassage.id, matchedPassageGlossary]);
 
   // Kanji Slide-Over Drawer State
   const [selectedKanji, setSelectedKanji] = useState<KanjiDetail | null>(null);
@@ -278,49 +350,24 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     });
   };
 
-  // 1-Click Mine to SRS
+  // 1-Click Mine to SRS (deduplicated local IndexedDB write)
   const handleMineToSRS = async (item: DokkaiGlossaryItem, sentenceContext: string) => {
-    const cardId = `mine_${item.term}_${Date.now()}`;
-    const newCard: SRSCard = {
-      id: cardId,
-      itemId: `vocab_dokkai_${item.term}`,
-      lessonId: activePassage.id,
-      itemType: 'vocab',
-      facet: 'meaning',
-      prompt: item.term,
-      reading: item.reading,
-      meaning: item.meaningMy || item.meaningEn,
-      meaningMyanmar: item.meaningMy,
-      exampleSentence: sentenceContext,
-      state: 'new',
-      intervalDays: 1,
-      repetition: 0,
-      stability: 1.0,
-      difficulty: 3,
-      lapses: 0,
-      isLeech: false,
-      due: new Date().toISOString(),
-    };
-
+    if (isSavingWord) return;
+    setIsSavingWord(true);
+    setMiningError(null);
     try {
-      await db.srs_cards.put(newCard);
-      await db.study_events.add({
-        id: `evt_mine_${Date.now()}`,
-        timestamp: new Date().toISOString(),
-        type: 'exercise_attempted',
-        lessonId: activePassage.id,
-        data: {
-          term: item.term,
-          source: 'dokkai_reader_miner',
-          passageId: activePassage.id,
-        },
-      });
-
+      const { alreadyExisted } = await saveWordToSrs(item, activePassage.id, sentenceContext);
       setMinedCardIds((prev) => new Set([...prev, item.term]));
-      setMiningStatus(`「${item.term}」ကို SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ`);
-      setTimeout(() => setMiningStatus(null), 3000);
+      showMiningToast(
+        alreadyExisted
+          ? `「${item.term}」သည် SRS ထဲတွင် ရှိပြီးဖြစ်ပါသည်`
+          : `「${item.term}」ကို SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ`
+      );
     } catch (err) {
       console.error('Failed to mine vocab card to SRS:', err);
+      setMiningError(`「${item.term}」ကို သိမ်းဆည်းမရပါ။ ထပ်မံကြိုးစားပါ။`);
+    } finally {
+      setIsSavingWord(false);
     }
   };
 
@@ -785,7 +832,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                           {/* Render sentence content with interactive glossary tokens & kanji inspector */}
                           {renderSentenceWithGlossary(
                             sentence.text,
-                            activePassage.glossary,
+                            matchedPassageGlossary,
                             showFurigana,
                             (e, item) => handleWordClick(e, item, sentence.text),
                             minedCardIds,
@@ -800,17 +847,69 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
             </div>
 
             {/* Passage Footer & Instructions */}
-            <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between text-xs text-muted-foreground gap-2 font-myanmar">
-              <div className="flex items-center gap-3 font-mono">
-                <span>စာလုံးရေ: {totalCharacters} လုံး</span>
-                <span>·</span>
-                <span>စာပိုဒ်ရေ: {activePassage.paragraphs.length}</span>
-                <span>·</span>
-                <span>အဓိကဝေါဟာရ: {activePassage.glossary.length} လုံး</span>
+            <div className="pt-6 border-t border-border space-y-3 font-myanmar">
+              <div className="flex flex-wrap items-center justify-between text-xs text-muted-foreground gap-2">
+                <div className="flex items-center gap-3 font-mono">
+                  <span>စာလုံးရေ: {totalCharacters} လုံး</span>
+                  <span>·</span>
+                  <span>စာပိုဒ်ရေ: {activePassage.paragraphs.length}</span>
+                  <span>·</span>
+                  <span>အဓိကဝေါဟာရ: {matchedPassageGlossary.length} လုံး</span>
+                </div>
+                <div className="text-[11px] text-muted-foreground leading-[1.68] py-0.5">
+                  💡 ဝေါဟာရကို နှိပ်၍ SRS ထဲသို့ ထည့်သွင်းနိုင်သည် • ခန်ဂျီကို နှိပ်၍ အသေးစိတ်ကြည့်နိုင်ပါသည်
+                </div>
               </div>
-              <div className="text-[11px] text-muted-foreground">
-                💡 ဝေါဟာရကို နှိပ်၍ SRS ထဲသို့ ထည့်သွင်းနိုင်သည် • ခန်ဂျီကို ဖိထားခြင်း/နှစ်ချက်နှိပ်ခြင်းဖြင့် အသေးစိတ်ကြည့်နိုင်ပါသည်
-              </div>
+
+              {matchedPassageGlossary.length > 0 && (
+                <div
+                  data-testid="reader-matched-words"
+                  className="rounded-xl bg-[var(--surface-subtle)] border border-border p-3 space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-foreground leading-[1.68] py-0.5">
+                      စာပိုဒ်ပါ ဝေါဟာရများ (Tap to save)
+                    </span>
+                    <StatusBadge tone="emerald" size="xs" className="font-mono">
+                      Saved {matchedPassageGlossary.filter((g) => minedCardIds.has(g.term)).length}/
+                      {matchedPassageGlossary.length}
+                    </StatusBadge>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {matchedPassageGlossary.map((g) => {
+                      const isSaved = minedCardIds.has(g.term);
+                      const fallbackSentence =
+                        activePassage.paragraphs
+                          .flatMap((p) => p.sentences)
+                          .find(
+                            (s) =>
+                              s.text.includes(g.term) ||
+                              (g.term.endsWith('ます') &&
+                                g.term.length >= 4 &&
+                                s.text.includes(g.term.slice(0, -2))) ||
+                              (/[うくぐすつぬぶむる]$/.test(g.term) &&
+                                g.term.length >= 3 &&
+                                s.text.includes(g.term.slice(0, -1)))
+                          )?.text || activePassage.fullText.slice(0, 80);
+                      return (
+                        <button
+                          key={g.term}
+                          type="button"
+                          onClick={(e) => handleWordClick(e, g, fallbackSentence)}
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs border transition cursor-pointer font-japanese ${
+                            isSaved
+                              ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border-[var(--tone-emerald-border)]'
+                              : 'bg-card text-foreground border-border hover:border-primary/60'
+                          }`}
+                        >
+                          {isSaved && <BookmarkCheck className="w-3 h-3 shrink-0" />}
+                          <span>{g.term}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1207,19 +1306,32 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
         {minerPopover && (
           <>
             <div className="space-y-1.5 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
-              <div>
-                <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
-                <p className="text-[var(--tone-amber-fg)] font-medium text-sm leading-relaxed py-0.5">
-                  {minerPopover.item.meaningMy || minerPopover.item.meaningEn}
-                </p>
-              </div>
-              {minerPopover.item.meaningEn && minerPopover.item.meaningMy && (
-                <div className="pt-1.5 border-t border-border">
-                  <span className="text-[10px] text-muted-foreground font-mono block">English Definition</span>
-                  <p className="text-muted-foreground font-sans">{minerPopover.item.meaningEn}</p>
+              {minerPopover.item.meaningMy && (
+                <div>
+                  <span className="text-[10px] text-muted-foreground font-mono block">မြန်မာ အဓိပ္ပာယ်</span>
+                  <p className="text-[var(--tone-amber-fg)] font-medium text-sm leading-[1.68] py-0.5">
+                    {minerPopover.item.meaningMy}
+                  </p>
                 </div>
               )}
+              {minerPopover.item.meaningEn && (
+                <div className={minerPopover.item.meaningMy ? 'pt-1.5 border-t border-border' : ''}>
+                  <span className="text-[10px] text-muted-foreground font-mono block">English Definition</span>
+                  <p className="text-foreground font-sans">{minerPopover.item.meaningEn}</p>
+                </div>
+              )}
+              {!minerPopover.item.meaningMy && !minerPopover.item.meaningEn && (
+                <p className="text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                  အဓိပ္ပာယ် မပါဝင်သေးပါ။
+                </p>
+              )}
             </div>
+
+            {miningError && (
+              <div className="rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] text-xs px-3 py-2 font-myanmar leading-[1.68]">
+                {miningError}
+              </div>
+            )}
 
             <div className="space-y-1 bg-[var(--surface-subtle)] border border-border rounded-xl p-3 text-xs font-myanmar">
               <span className="text-[10px] text-muted-foreground font-mono block">
@@ -1232,21 +1344,28 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
 
             <div className="font-myanmar">
               {minedCardIds.has(minerPopover.item.term) ? (
-                <div className="w-full py-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center gap-2">
+                <div
+                  data-testid="reader-saved-srs-badge"
+                  className="w-full py-2.5 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center justify-center gap-2 leading-[1.68]"
+                >
                   <BookmarkCheck className="w-4 h-4 shrink-0" />
                   <span>✓ SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ (In SRS)</span>
                 </div>
               ) : (
                 <Button
+                  data-testid="reader-save-srs-btn"
                   variant="urgent"
                   size="sm"
                   fullWidth
+                  disabled={isSavingWord}
                   onClick={() => {
                     handleMineToSRS(minerPopover.item, minerPopover.sentenceContext);
                   }}
                   leftIcon={<Plus className="w-4 h-4" />}
                 >
-                  SRS ထဲသို့ ထည့်မည် (Add to SRS)
+                  <span className="leading-[1.68] py-0.5">
+                    {isSavingWord ? 'သိမ်းဆည်းနေသည်...' : 'SRS ထဲသို့ ထည့်မည် (Add to SRS)'}
+                  </span>
                 </Button>
               )}
             </div>
@@ -1261,8 +1380,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
         onClose={() => setSelectedKanji(null)}
         sentenceContext={selectedKanjiContext}
         onMined={(char) => {
-          setMiningStatus(`「${char}」ကို SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ`);
-          setTimeout(() => setMiningStatus(null), 3000);
+          showMiningToast(`「${char}」ကို SRS ထဲသို့ ထည့်သွင်းပြီးပါပြီ`);
         }}
       />
     </div>
@@ -1409,21 +1527,14 @@ function renderSentenceWithGlossary(
     return renderTextWithKanji(sentenceText, sentenceText, onInspectKanji);
   }
 
-  // Sort glossary items by length descending so longer compound words match first
-  const sorted = [...glossary].sort((a, b) => b.term.length - a.term.length);
+  const tokens = tokenizeSentenceWithGlossary(sentenceText, glossary);
 
-  // Build a regex matching any of the glossary terms
-  const escapedTerms = sorted.map((g) => g.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const regex = new RegExp(`(${escapedTerms.join('|')})`, 'g');
-
-  const parts = sentenceText.split(regex);
-
-  return parts.map((part, index) => {
-    const matchedItem = sorted.find((g) => g.term === part);
+  return tokens.map((token, index) => {
+    const matchedItem = token.item;
 
     if (matchedItem) {
       const isMined = minedSet.has(matchedItem.term);
-      const termChars = Array.from(matchedItem.term);
+      const termChars = Array.from(token.text);
       return (
         <span
           key={index}
@@ -1441,9 +1552,9 @@ function renderSentenceWithGlossary(
               ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] underline decoration-success/60'
               : 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] hover:brightness-95 underline decoration-destructive/50'
           }`}
-          title={`Click to view definition: ${matchedItem.reading}`}
+          title={`Click to view definition: ${matchedItem.term} (${matchedItem.reading})`}
         >
-          {showFurigana && matchedItem.reading ? (
+          {showFurigana && matchedItem.reading && token.text === matchedItem.term ? (
             <ruby className="leading-tight">
               {termChars.map((ch, chIdx) =>
                 isKanjiChar(ch) ? (
@@ -1489,7 +1600,7 @@ function renderSentenceWithGlossary(
 
     return (
       <span key={index}>
-        {renderTextWithKanji(part, sentenceText, onInspectKanji)}
+        {renderTextWithKanji(token.text, sentenceText, onInspectKanji)}
       </span>
     );
   });
