@@ -60,7 +60,9 @@ export interface TestsFilterState {
     | 'choukai'
     | 'scramble'
     | 'pitch'
-    | 'conjugation';
+    | 'conjugation'
+    | 'compare'
+    | 'dictation';
 }
 
 export interface AITutorSessionState {

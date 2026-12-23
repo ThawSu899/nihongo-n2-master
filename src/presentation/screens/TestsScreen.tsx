@@ -20,6 +20,8 @@ import {
   Headphones,
   Star,
   Volume2,
+  GitCompare,
+  Keyboard,
 } from 'lucide-react';
 import {
   MasteryRecord,
@@ -74,6 +76,12 @@ const PitchContrastTrainer = lazy(() =>
 const ConjugationKeigoLab = lazy(() =>
   import('../components/ConjugationKeigoLab').then((m) => ({ default: m.ConjugationKeigoLab }))
 );
+const GrammarCompareLab = lazy(() =>
+  import('../components/GrammarCompareLab').then((m) => ({ default: m.GrammarCompareLab }))
+);
+const DictationLab = lazy(() =>
+  import('../components/DictationLab').then((m) => ({ default: m.DictationLab }))
+);
 
 const TestsTabFallback: React.FC = () => (
   <LoadingState
@@ -115,7 +123,9 @@ export type TestsScreenTab =
   | 'choukai'
   | 'scramble'
   | 'pitch'
-  | 'conjugation';
+  | 'conjugation'
+  | 'compare'
+  | 'dictation';
 
 interface TestsScreenProps {
   profile: UserProfile;
@@ -261,7 +271,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
       activeTestType !== null ||
       activeDrill !== null ||
       isMockExamActive ||
-      ['cram', 'quarantine', 'dokkai', 'choukai', 'scramble', 'pitch'].includes(activeTab);
+      ['cram', 'quarantine', 'dokkai', 'choukai', 'scramble', 'pitch', 'compare', 'dictation'].includes(activeTab);
 
     if (onDrillActiveChange && prevDrillKeepAliveRef.current !== hasActiveDrillOrTool) {
       prevDrillKeepAliveRef.current = hasActiveDrillOrTool;
@@ -744,6 +754,8 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             { id: 'choukai' as const, label: 'Choukai Lab (聴解)', icon: <Headphones className="w-3.5 h-3.5" /> },
             { id: 'pitch' as const, label: 'Pitch Trainer (アクセント)', icon: <Volume2 className="w-3.5 h-3.5" /> },
             { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
+            { id: 'compare' as const, label: 'သဒ္ဒါ နှိုင်းယှဉ် (Compare)', icon: <GitCompare className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
+            { id: 'dictation' as const, label: 'နားထောင်ပြီး ရိုက် (Dictation)', icon: <Keyboard className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" /> },
             { id: 'scramble' as const, label: '★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
             { id: 'analytics' as const, label: 'Radar Analytics', icon: <BarChart3 className="w-3.5 h-3.5" /> },
             { id: 'quarantine' as const, label: `Leech Quarantine (${quarantineLeeches.length})`, icon: <Bug className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
@@ -1203,6 +1215,31 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
           <Suspense fallback={<TestsTabFallback />}>
             <ConjugationKeigoLab
               isViewActive={isViewActive && activeTab === 'conjugation'}
+              onExit={() => setActiveTab('tests')}
+            />
+          </Suspense>
+        </div>
+      )}
+
+      {/* TAB CONTENT: Grammar Compare (Side-by-side) */}
+      {activeTab === 'compare' && (
+        <div className="space-y-4">
+          <Suspense fallback={<TestsTabFallback />}>
+            <GrammarCompareLab
+              initialLevel={profile.level}
+              onExit={() => setActiveTab('tests')}
+            />
+          </Suspense>
+        </div>
+      )}
+
+      {/* TAB CONTENT: Listen & Write Dictation */}
+      {activeTab === 'dictation' && (
+        <div className="space-y-4">
+          <Suspense fallback={<TestsTabFallback />}>
+            <DictationLab
+              initialLevel={profile.level}
+              isViewActive={isViewActive && activeTab === 'dictation'}
               onExit={() => setActiveTab('tests')}
             />
           </Suspense>
