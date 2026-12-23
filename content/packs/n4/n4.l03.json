@@ -1549,8 +1549,10 @@
     "title": "駅のホームでの注意喚起 (Warning and Inquiries on the Station Platform)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l03.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "アナウンス",

@@ -1686,8 +1686,10 @@
     "title": "国際交流フェスティバルの企画運営会議 (Planning Meeting for International Exchange Festival)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l30.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "西山実行委員長",

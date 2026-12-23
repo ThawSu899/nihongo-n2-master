@@ -1604,8 +1604,10 @@
     "title": "Ability and Possibility (ことができます) - 聴解",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l19.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "宿泊客",

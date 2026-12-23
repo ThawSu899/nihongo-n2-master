@@ -1680,8 +1680,10 @@
     "title": "新サービスの広報計画と締切の通達",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l51.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "広報担当",

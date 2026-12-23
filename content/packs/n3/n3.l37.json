@@ -1681,8 +1681,10 @@
     "title": "来年度のキャリア目標についての面談",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l37.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "課長",

@@ -1599,8 +1599,10 @@
     "title": "昼休みの同僚との雑談と相談",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l30.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "同僚（渡辺）",

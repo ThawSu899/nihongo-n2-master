@@ -1693,8 +1693,10 @@
     "title": "役員人事の噂と真偽確認 (Rumors on Executive Reshuffle and Fact-Checking)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l27.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "村上部長",

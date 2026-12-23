@@ -1650,8 +1650,10 @@
     "title": "新規事業プレゼンテーション後の評価検討会",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l08.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "中村役員",

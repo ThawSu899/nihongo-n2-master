@@ -1558,8 +1558,10 @@
     "title": "東京の交通についての会話 (Conversation on Tokyo Transport)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l23.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "ケン",

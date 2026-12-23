@@ -1643,8 +1643,10 @@
     "title": "Senior-Friendly App UI Design Consultation",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l29.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "A",

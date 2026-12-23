@@ -1592,8 +1592,10 @@
     "title": "教室での挨拶 (Greeting in the Classroom)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l01.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "ケン",

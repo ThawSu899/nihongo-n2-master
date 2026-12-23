@@ -1694,8 +1694,10 @@
     "title": "緊急事態シミュレーションと避難計画の策定",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l43.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "有馬防災課長",

@@ -1564,8 +1564,10 @@
     "title": "N5修了とこれからの目標 (N5 Completion and Future Goals)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l30.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "先生",

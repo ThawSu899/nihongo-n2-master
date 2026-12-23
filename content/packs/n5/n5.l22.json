@@ -1561,8 +1561,10 @@
     "title": "今週末の映画 (Weekend Movie Chat)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l22.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "ユウト",

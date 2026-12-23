@@ -1646,8 +1646,10 @@
     "title": "オフィスでの進捗確認 (Confirming Progress in the Office)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l35.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "課長",

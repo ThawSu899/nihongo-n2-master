@@ -1682,8 +1682,10 @@
     "title": "同僚の体調の気遣いとスケジュールの調整 (Caring for Colleague’s Health & Adjusting Schedule)",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l09.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "先輩（松本）",

@@ -1550,8 +1550,10 @@
     "title": "人気のラーメン店でのメニュー選び (Choosing Menu at a Popular Ramen Shop)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l09.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "アンナ",

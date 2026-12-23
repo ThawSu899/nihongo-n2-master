@@ -1612,8 +1612,10 @@
     "title": "教授への推薦状の依頼",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l29.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "留学生（リン）",

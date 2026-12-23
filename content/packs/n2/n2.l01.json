@@ -1689,8 +1689,10 @@
     "title": "国際共同事業の調印式準備会議 (Preparation Meeting for International Joint Venture Signing Ceremony)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l01.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "中村本部長",

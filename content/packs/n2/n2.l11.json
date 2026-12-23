@@ -1659,8 +1659,10 @@
     "title": "リモートワーク制度改定をめぐる社内対話",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l11.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "人事部長・佐々木",

@@ -1544,8 +1544,10 @@
     "title": "プレゼン前のUSB忘れと準備 (Forgetting USB Drive Before Presentation)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l08.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "先輩",

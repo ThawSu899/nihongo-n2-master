@@ -1556,8 +1556,10 @@
     "title": "歓迎パーティー前の準備確認 (Checking Preparations Before the Welcome Party)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l07.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "木村",

@@ -208,6 +208,7 @@ export interface ExamQuestion {
   promptMy?: string;
   passageText?: string;
   audioScript?: string;
+  audioUrl?: string;
   choices: string[];
   choicesMy?: string[];
   correctAnswer: string;
@@ -331,7 +332,7 @@ export async function generateMockExam(
   const allVocab: Vocabulary[] = [];
   const allGrammar: Grammar[] = [];
   const allPackQuestions: Array<
-    Question & { _passageText?: string; _audioScript?: string }
+    Question & { _passageText?: string; _audioScript?: string; _audioUrl?: string }
   > = [];
 
   for (const pack of packs) {
@@ -344,12 +345,17 @@ export async function generateMockExam(
             .map((t) => `${t.speaker ? `${t.speaker}: ` : ''}${t.ja || ''}`)
             .join('\n')
         : pack.listening?.transcript || undefined;
+    const audioUrl =
+      pack.listening?.audio?.kind === 'file' && pack.listening.audio.fileId
+        ? pack.listening.audio.fileId
+        : undefined;
     if (Array.isArray(pack.questions)) {
       for (const q of pack.questions) {
         allPackQuestions.push({
           ...q,
           _passageText: q.skill === 'reading' ? passageText : undefined,
           _audioScript: q.skill === 'listening' ? audioScript : undefined,
+          _audioUrl: q.skill === 'listening' ? audioUrl : undefined,
         });
       }
     }
@@ -718,6 +724,7 @@ export async function generateMockExam(
           prompt: q.prompt,
           promptMy: q.promptMy || q.questionMy || 'အသံဖိုင်ကို နားထောင်ပြီး မှန်ကန်သော အဖြေကို ရွေးပါ',
           audioScript: q._audioScript,
+          audioUrl: q._audioUrl,
           choices,
           choicesMy: q.choicesMy,
           correctAnswer: q.answer,

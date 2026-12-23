@@ -1551,8 +1551,10 @@
     "title": "電車内での落とし物の注意 (Noticing a Dropped Item on the Train)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l06.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "乗客A",

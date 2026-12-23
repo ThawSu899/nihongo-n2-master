@@ -1547,8 +1547,10 @@
     "title": "ノートパソコン選びの相談 (Consulting on Choosing a Laptop)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l04.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "店員",

@@ -1608,8 +1608,10 @@
     "title": "新規事業コンペの準備と業務配分の見直し",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l05.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "企画リーダー・森",

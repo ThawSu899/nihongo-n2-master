@@ -1695,8 +1695,10 @@
     "title": "Ｎ２カリキュラム全課程の修了と本番への決意",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l60.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "総括指導員",

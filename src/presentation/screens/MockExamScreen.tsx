@@ -206,6 +206,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
   const examStartTimeMsRef = useRef<number>(0);
   const sectionAdvancingRef = useRef<boolean>(false);
   const timerIntervalRef = useRef<any>(null);
+  const listeningAudioRef = useRef<HTMLAudioElement | null>(null);
   const answersRef = useRef<Record<string, UserExamAnswer>>(answers);
   answersRef.current = answers;
   const currentSectionIdxRef = useRef<number>(currentSectionIdx);
@@ -304,16 +305,26 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     }).catch(() => {});
   }, [examState, selectedLevel, questions, answers, currentIndex, currentSectionIdx]);
 
+  const stopListeningAudio = useCallback(() => {
+    if (listeningAudioRef.current) {
+      listeningAudioRef.current.onerror = null;
+      listeningAudioRef.current.onended = null;
+      listeningAudioRef.current.pause();
+      listeningAudioRef.current.currentTime = 0;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, []);
+
   const stopTimerAndAudio = useCallback(() => {
     if (timerIntervalRef.current) {
       clearInterval(timerIntervalRef.current);
       timerIntervalRef.current = null;
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopListeningAudio();
     sectionAdvancingRef.current = false;
-  }, []);
+  }, [stopListeningAudio]);
 
   const handleResumeRecoverableExam = () => {
     const pausedSec = recoverableExam?.pausedRemainingSeconds;
@@ -446,9 +457,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
       if (nextIdx >= secs.length) return;
       const nextSec = secs[nextIdx];
       const nextDuration = nextSec.durationSeconds;
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopListeningAudio();
       sectionAdvancingRef.current = true;
       setCurrentSectionIdx(nextIdx);
       currentSectionIdxRef.current = nextIdx;
@@ -475,7 +484,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         sectionAdvancingRef.current = false;
       }, 250);
     },
-    [feedback]
+    [feedback, stopListeningAudio]
   );
 
   // Start Exam Handler
@@ -655,10 +664,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         const diff = Math.max(0, Math.ceil((targetEndTimeMsRef.current - Date.now()) / 1000));
         setSecondsRemaining(diff);
       }
-    } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    } else {
+      stopListeningAudio();
     }
-  }, [isViewActive, examState]);
+  }, [isViewActive, examState, stopListeningAudio]);
 
   // Hotkeys: 1-4 for choices, F for flag, Arrows for navigation (only when view is active)
   useEffect(() => {
@@ -723,29 +732,65 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     }));
   };
 
-  // Stop TTS listening playback when switching questions or unmounting
+  // Stop listening audio/TTS playback when switching questions or unmounting
   useEffect(() => {
     return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopListeningAudio();
     };
-  }, [currentIndex, examState]);
+  }, [currentIndex, examState, stopListeningAudio]);
 
-  const handlePlayListeningPrompt = (questionId: string, script: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      feedback?.showToast('Web Speech TTS unavailable in this browser.', 'warning');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(script);
-    u.lang = 'ja-JP';
-    u.rate = 0.92;
-    window.speechSynthesis.speak(u);
+  const handlePlayListeningPrompt = (questionId: string, script: string, audioUrl?: string) => {
+    stopListeningAudio();
     setListeningPlayCount((prev) => ({
       ...prev,
       [questionId]: (prev[questionId] || 0) + 1,
     }));
+
+    let fellBack = false;
+    const playTtsFallback = () => {
+      if (fellBack) return;
+      fellBack = true;
+      if (listeningAudioRef.current) {
+        listeningAudioRef.current.onerror = null;
+        listeningAudioRef.current.onended = null;
+      }
+      if (!script) {
+        feedback?.showToast('No listening audio or transcript available.', 'warning');
+        return;
+      }
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        feedback?.showToast('Web Speech TTS unavailable in this browser.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(script);
+      u.lang = 'ja-JP';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    };
+
+    if (audioUrl && typeof Audio !== 'undefined') {
+      try {
+        if (!listeningAudioRef.current) {
+          listeningAudioRef.current = new Audio();
+        }
+        const elem = listeningAudioRef.current;
+        elem.src = audioUrl;
+        elem.playbackRate = 1.0;
+        elem.onerror = () => playTtsFallback();
+        elem.onended = () => {
+          elem.onerror = null;
+          elem.onended = null;
+        };
+        elem.play().catch(() => playTtsFallback());
+        return;
+      } catch {
+        playTtsFallback();
+        return;
+      }
+    }
+
+    playTtsFallback();
   };
 
   // Format MM:SS
@@ -1183,7 +1228,8 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
           {/* Question Card */}
           <PaperCard variant="default" padding="lg" radius="3xl" className="space-y-6">
             {/* Optional Audio Prompt Player for Mock Listening Questions */}
-            {(currentQ as MockExamQuestionWithAudio).audioScript && (
+            {((currentQ as MockExamQuestionWithAudio).audioScript ||
+              (currentQ as MockExamQuestionWithAudio).audioUrl) && (
               <div
                 data-testid="mock-exam-listening-card"
                 className="p-4 rounded-2xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] space-y-2.5"
@@ -1232,7 +1278,8 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                         setHasJapaneseVoice(checkJapaneseVoiceAvailable());
                         handlePlayListeningPrompt(
                           currentQ.id,
-                          (currentQ as MockExamQuestionWithAudio).audioScript!
+                          (currentQ as MockExamQuestionWithAudio).audioScript || '',
+                          (currentQ as MockExamQuestionWithAudio).audioUrl
                         );
                       }}
                       leftIcon={<Volume2 className="w-4 h-4" />}

@@ -1634,8 +1634,10 @@
     "title": "Selecting Personalized Training Programs Matching Employee Needs and Skills",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l28.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "A",

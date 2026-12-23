@@ -1690,8 +1690,10 @@
     "title": "新製品ローンチの複合戦略会議 (Compound Strategy Meeting for New Product Launch)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l24.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "松本部長",

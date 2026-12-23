@@ -1690,8 +1690,10 @@
     "title": "工場ライン緊急停止インシデントの分析 (Analysis of Factory Assembly Line Emergency Halt Incident)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l02.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "松田保安部長",

@@ -1681,8 +1681,10 @@
     "title": "プロジェクトの成果分析と売上急増の理由 (Project Outcome Analysis & Reasons for Rapid Sales Surge)",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l10.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "課長（渡辺）",

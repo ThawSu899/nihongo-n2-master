@@ -1547,8 +1547,10 @@
     "title": "卒業後の進路相談 (Discussing Post-Graduation Career Plans)",
     "level": "N4",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n4/l02.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "佐藤",

@@ -1692,8 +1692,10 @@
     "title": "大型競合案件の勝敗予測会議 (Bid Win/Loss Prediction Meeting on Major Deal)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l29.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "神田部長",

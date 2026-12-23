@@ -1690,8 +1690,10 @@
     "title": "救急救命センターの緊迫したトリアージ対応 (Triage Operations at Emergency Medical Center)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l03.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "院長",

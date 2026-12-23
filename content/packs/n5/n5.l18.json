@@ -1617,8 +1617,10 @@
     "title": "The Nai-form: Obligations (ないでください・なければなりません) - 聴解",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l18.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "薬剤師",

@@ -1559,8 +1559,10 @@
     "title": "週末の予定と寒さ (Weekend Plans and Cold Weather)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l21.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "田中",

@@ -1569,8 +1569,10 @@
     "title": "明日のサッカーの試合 (Tomorrow's Soccer Match)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l24.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "山田",

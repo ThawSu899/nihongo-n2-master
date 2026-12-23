@@ -1566,8 +1566,10 @@
     "title": "Daily Routine & Motion Verbs (行きます・来ます) - 聴解",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l05.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "ケン",

@@ -1686,8 +1686,10 @@
     "title": "オンラインプレゼンテーション中のハプニング (Happenings During an Online Presentation)",
     "level": "N3",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n3/l08.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "同僚A（森田）",

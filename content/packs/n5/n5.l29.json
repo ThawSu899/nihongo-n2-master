@@ -1557,8 +1557,10 @@
     "title": "遅刻の電話連絡 (Calling In Late Due to Train Delay)",
     "level": "N5",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n5/l29.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "スミス",

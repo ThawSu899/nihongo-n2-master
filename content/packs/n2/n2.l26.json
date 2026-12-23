@@ -1694,8 +1694,10 @@
     "title": "プロジェクトの事後反省会 (Project Post-Mortem & Lessons Learned Meeting)",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l26.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "岡田室長",

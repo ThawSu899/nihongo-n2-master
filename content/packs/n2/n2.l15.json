@@ -1691,8 +1691,10 @@
     "title": "大雨警戒レベル引き上げに伴う対策会議",
     "level": "N2",
     "audio": {
-      "kind": "tts",
-      "lang": "ja-JP"
+      "kind": "file",
+      "fileId": "/audio/n2/l15.mp3",
+      "lang": "ja-JP",
+      "speaker": "四国めたん (ノーマル)"
     },
     "speakers": [
       "防災対策室長・加藤",
