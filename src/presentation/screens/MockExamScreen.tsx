@@ -34,6 +34,11 @@ import { ModalShell } from '../components/ui/ModalShell';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
+import {
+  emitAudioWarning,
+  formatAudioFileErrorMessage,
+  formatTtsErrorMessage,
+} from '../../services/audio-warning';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import {
   ExamSessionCheckpoint,
@@ -759,25 +764,33 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     }));
 
     let fellBack = false;
-    const playTtsFallback = () => {
+    const playTtsFallback = (reason?: 'missing' | 'autoplay') => {
       if (fellBack) return;
       fellBack = true;
       if (listeningAudioRef.current) {
         listeningAudioRef.current.onerror = null;
         listeningAudioRef.current.onended = null;
       }
+      if (reason) {
+        emitAudioWarning(formatAudioFileErrorMessage(reason));
+      }
       if (!script) {
-        feedback?.showToast('No listening audio or transcript available.', 'warning');
+        emitAudioWarning('နားထောင်စာသား သို့မဟုတ် အသံဖိုင် မရှိပါ။');
         return;
       }
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        feedback?.showToast('Web Speech TTS unavailable in this browser.', 'warning');
+        emitAudioWarning(formatTtsErrorMessage('unsupported'));
         return;
       }
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(script);
       u.lang = 'ja-JP';
       u.rate = 0.92;
+      u.onerror = (e) => {
+        if (e.error !== 'canceled' && e.error !== 'interrupted') {
+          emitAudioWarning(formatTtsErrorMessage(e.error));
+        }
+      };
       window.speechSynthesis.speak(u);
     };
 
@@ -789,15 +802,17 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         const elem = listeningAudioRef.current;
         elem.src = audioUrl;
         elem.playbackRate = 1.0;
-        elem.onerror = () => playTtsFallback();
+        elem.onerror = () => playTtsFallback('missing');
         elem.onended = () => {
           elem.onerror = null;
           elem.onended = null;
         };
-        elem.play().catch(() => playTtsFallback());
+        elem.play().catch((err: any) =>
+          playTtsFallback(err?.name === 'NotAllowedError' ? 'autoplay' : 'missing')
+        );
         return;
       } catch {
-        playTtsFallback();
+        playTtsFallback('missing');
         return;
       }
     }

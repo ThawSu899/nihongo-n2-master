@@ -28,6 +28,7 @@ import { EmptyStateCard } from './ui/EmptyStateCard';
 import { LoadingState } from './ui/LoadingState';
 import { PaperCard } from './ui/PaperCard';
 import { SectionHeader } from './ui/SectionHeader';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { StatusBadge } from './ui/StatusBadge';
 
 type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
@@ -244,11 +245,19 @@ export const ActiveRecallLab: React.FC<ActiveRecallLabProps> = ({
   };
 
   const handlePlayExampleTts = (text: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP';
     u.rate = 0.95;
+    u.onerror = (e) => {
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(e.error));
+      }
+    };
     window.speechSynthesis.speak(u);
   };
 

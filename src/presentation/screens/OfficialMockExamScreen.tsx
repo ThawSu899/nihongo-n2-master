@@ -509,22 +509,23 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
       {/* =========================================================================
           TOP FORMAL EXAM HEADER
          ========================================================================= */}
-      <header className="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border px-4 py-2.5 shadow-sm flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border px-3 sm:px-4 py-2.5 shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
         {/* Left: Exam branding & Active Section Badge */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 sm:flex-initial">
           <Button
             variant="ghost"
             size="xs"
             onClick={() => setShowExitConfirmModal(true)}
             title="Quit Mock Exam"
             aria-label="Quit Mock Exam"
+            className="shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
           </Button>
 
-          <div>
-            <div className="flex items-center space-x-2 flex-wrap">
-              <span className="text-xs font-bold text-[var(--tone-indigo-fg)] uppercase tracking-wider font-mono">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <span className="text-[11px] sm:text-xs font-bold text-[var(--tone-indigo-fg)] uppercase tracking-wider font-mono whitespace-nowrap">
                 JLPT N2 HONBAN MOCK
               </span>
               <StatusBadge tone="neutral" size="xs" className="font-japanese font-semibold">
@@ -540,10 +541,10 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
         </div>
 
         {/* Center: Live Timers */}
-        <div className="flex items-center space-x-3 sm:space-x-6">
+        <div className="flex items-center gap-2 sm:gap-6 shrink-0">
           {/* Section Countdown */}
           <div
-            className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl border font-mono ${
+            className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border font-mono ${
               sectionTimeRemaining <= 300
                 ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] animate-pulse'
                 : sectionTimeRemaining <= 900
@@ -551,12 +552,12 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                 : 'bg-[var(--surface-subtle)] border-border text-foreground'
             }`}
           >
-            <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+            <Clock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <div className="text-right">
-              <div className="text-[9px] uppercase tracking-wider text-muted-foreground">
+              <div className="text-[9px] uppercase tracking-wider text-muted-foreground leading-tight">
                 Section Left
               </div>
-              <div className="text-sm font-bold leading-none">
+              <div className="text-xs sm:text-sm font-bold leading-none">
                 {formatTime(sectionTimeRemaining)}
               </div>
             </div>
@@ -570,7 +571,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
         </div>
 
         {/* Right: Actions (Navigator Drawer, Flag, Submit) */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center justify-end gap-2 w-full sm:w-auto pt-1 sm:pt-0 border-t border-border/60 sm:border-t-0">
           {/* Question Navigator Drawer Button */}
           <Button
             variant={isNavigatorOpen ? 'tint-indigo' : 'secondary'}

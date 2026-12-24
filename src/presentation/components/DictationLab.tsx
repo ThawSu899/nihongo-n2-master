@@ -13,6 +13,11 @@ import { LoadingState } from './ui/LoadingState';
 import { PaperCard } from './ui/PaperCard';
 import { SectionHeader } from './ui/SectionHeader';
 import { StatusBadge } from './ui/StatusBadge';
+import {
+  emitAudioWarning,
+  formatAudioFileErrorMessage,
+  formatTtsErrorMessage,
+} from '../../services/audio-warning';
 
 type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2';
 
@@ -150,7 +155,9 @@ export const DictationLab: React.FC<DictationLabProps> = ({
     (text: string, fallbackNotice?: string) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
         setIsPlaying(false);
-        setAudioStatus('ဤ Browser တွင် အသံဖွင့်စနစ် (TTS) မရရှိနိုင်ပါ။');
+        const msg = formatTtsErrorMessage('unsupported');
+        setAudioStatus(msg);
+        emitAudioWarning(msg);
         return;
       }
       window.speechSynthesis.cancel();
@@ -162,7 +169,14 @@ export const DictationLab: React.FC<DictationLabProps> = ({
         if (fallbackNotice) setAudioStatus(fallbackNotice);
       };
       u.onend = () => setIsPlaying(false);
-      u.onerror = () => setIsPlaying(false);
+      u.onerror = (e) => {
+        setIsPlaying(false);
+        if (e.error !== 'canceled' && e.error !== 'interrupted') {
+          const msg = formatTtsErrorMessage(e.error);
+          setAudioStatus(msg);
+          emitAudioWarning(msg);
+        }
+      };
       window.speechSynthesis.speak(u);
     },
     [speed]
@@ -174,15 +188,22 @@ export const DictationLab: React.FC<DictationLabProps> = ({
 
     const fallbackText = fullTargetText || targetText;
     if (!mp3Url || typeof Audio === 'undefined') {
+      emitAudioWarning(formatAudioFileErrorMessage('missing'));
       speakTts(fallbackText, 'MP3 ဖိုင် မတွေ့သဖြင့် Browser TTS ဖြင့် ဖွင့်နေပါသည်။');
       return;
     }
 
     let fellBack = false;
-    const fallback = () => {
+    const fallback = (reason: 'missing' | 'autoplay' = 'missing') => {
       if (fellBack) return;
       fellBack = true;
-      speakTts(fallbackText, 'MP3 ဖွင့်မရသဖြင့် Browser TTS ဖြင့် ပြောင်းဖွင့်နေပါသည်။');
+      emitAudioWarning(formatAudioFileErrorMessage(reason));
+      speakTts(
+        fallbackText,
+        reason === 'autoplay'
+          ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့် ပိတ်ထားသဖြင့် Browser TTS ဖြင့် ပြောင်းဖွင့်နေပါသည်။'
+          : 'MP3 ဖွင့်မရသဖြင့် Browser TTS ဖြင့် ပြောင်းဖွင့်နေပါသည်။'
+      );
     };
 
     try {
@@ -197,12 +218,16 @@ export const DictationLab: React.FC<DictationLabProps> = ({
         elem.onended = null;
         setIsPlaying(false);
       };
-      elem.onerror = () => fallback();
+      elem.onerror = () => fallback('missing');
       setIsPlaying(true);
       setAudioStatus(`MP3 ဖိုင် ဖွင့်နေပါသည် (${mp3Url}) · ${speed}x`);
-      elem.play().catch(() => fallback());
+      elem.play().catch((err: unknown) => {
+        const isNotAllowed =
+          err && typeof err === 'object' && 'name' in err && (err as { name?: string }).name === 'NotAllowedError';
+        fallback(isNotAllowed ? 'autoplay' : 'missing');
+      });
     } catch {
-      fallback();
+      fallback('missing');
     }
   }, [fullTargetText, mp3Url, speakTts, speed, stopPlayback, targetText]);
 

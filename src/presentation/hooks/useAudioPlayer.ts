@@ -421,6 +421,7 @@ export function useAudioPlayer() {
         currentTurnIdx++;
 
         if (!('speechSynthesis' in window)) {
+          emitAudioWarning('ဤဘရောက်ဇာတွင် အသံဖတ်စနစ် (TTS) မပံ့ပိုးပါ။');
           setIsPlaying(false);
           return;
         }
@@ -458,6 +459,11 @@ export function useAudioPlayer() {
           utterance.onerror = (e) => {
             if (e.error !== 'canceled' && e.error !== 'interrupted') {
               console.warn('SpeechSynthesis turn error:', e.error);
+              emitAudioWarning(
+                e.error === 'not-allowed'
+                  ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့်ကို ပိတ်ထားပါသည်။ ထပ်မံနှိပ်၍ ဖွင့်ပါ။'
+                  : 'အသံဖွင့်ရာတွင် အခက်အခဲရှိနေပါသည်။ ဂျပန်အသံ (Japanese Voice) ကို စစ်ဆေးပါ။'
+              );
             }
             setIsPlaying(false);
             setCurrentPlayingText(null);
@@ -466,13 +472,14 @@ export function useAudioPlayer() {
 
           window.speechSynthesis.speak(utterance);
         } catch {
+          emitAudioWarning('အသံဖွင့်မရပါ။ ဘရောက်ဇာ အသံဆက်တင်ကို စစ်ဆေးပါ။');
           setIsPlaying(false);
         }
       };
 
       playNextTurn();
     },
-    [playbackRate, selectBestVoice]
+    [playbackRate, selectBestVoice, emitAudioWarning]
   );
 
   const play = useCallback(
@@ -817,6 +824,11 @@ export function useAudioPlayer() {
           utterance.onerror = (e) => {
             if (e.error !== 'canceled' && e.error !== 'interrupted') {
               console.warn('SpeechSynthesis turn error in shadowing loop:', e.error);
+              emitAudioWarning(
+                e.error === 'not-allowed'
+                  ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့်ကို ပိတ်ထားပါသည်။ ထပ်မံနှိပ်၍ ဖွင့်ပါ။'
+                  : 'အသံဖွင့်ရာတွင် အခက်အခဲရှိနေပါသည်။ ဂျပန်အသံ (Japanese Voice) ကို စစ်ဆေးပါ။'
+              );
             }
             if (isShadowingLoopRef.current) {
               loopTimeoutRef.current = setTimeout(() => {
@@ -832,6 +844,7 @@ export function useAudioPlayer() {
 
           window.speechSynthesis.speak(utterance);
         } catch {
+          emitAudioWarning('အသံဖွင့်မရပါ။ ဘရောက်ဇာ အသံဆက်တင်ကို စစ်ဆေးပါ။');
           setIsPlaying(false);
           setIsShadowingLoop(false);
         }
@@ -839,7 +852,7 @@ export function useAudioPlayer() {
 
       playCurrentTurn();
     },
-    [playbackRate, selectBestVoice, shadowingTurnDelay, stop]
+    [playbackRate, selectBestVoice, shadowingTurnDelay, stop, emitAudioWarning]
   );
 
   return {

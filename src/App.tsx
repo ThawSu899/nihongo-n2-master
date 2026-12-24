@@ -405,6 +405,20 @@ function AppShell() {
 
   // Load database state & integrity check
   const refreshAppData = useCallback(async () => {
+    // Bust stale IndexedDB lesson_packs cache (ONLY lesson_packs, never learner records)
+    // when bundled pack content (e.g. N3 L41 listening kana/en/questions or N5 L14 glossary) is updated.
+    const CURRICULUM_CACHE_REV = '2026-12-24-qa2';
+    if (typeof localStorage !== 'undefined') {
+      try {
+        if (localStorage.getItem('nihongo_curriculum_cache_rev') !== CURRICULUM_CACHE_REV) {
+          await db.lesson_packs.clear().catch(() => {});
+          ContentLoader.clearCache();
+          localStorage.setItem('nihongo_curriculum_cache_rev', CURRICULUM_CACHE_REV);
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
     await ContentLoader.autoUpgradeStaleIndexedDB();
     await BackupManager.checkIntegrityAndAutoRecover();
     const prof = await ensureInitialProfile();

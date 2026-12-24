@@ -463,7 +463,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     if (res.success) {
       setTtsTestResult(`အသံထွက် စမ်းသပ်မှု အောင်မြင်ပါသည် (${res.voiceName})`);
     } else {
-      setTtsTestResult(`အသံထွက် ချို့ယွင်းချက်: ${res.error}`);
+      const msg = `အသံထွက် ချို့ယွင်းချက်: ${res.error}`;
+      setTtsTestResult(msg);
+      feedback?.showToast(msg, 'warning', 4500);
     }
   };
 

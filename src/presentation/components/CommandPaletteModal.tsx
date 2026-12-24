@@ -29,6 +29,7 @@ import {
 import { ContentLoader } from '../../data/content/content-loader';
 import { KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import { db } from '../../data/db/dexie-db';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { LessonPack, SRSCard } from '../../domain/models/types';
 
 export interface DeepPaletteResult extends QuickSearchResult {
@@ -437,11 +438,19 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   // Native Speech
   const handleSpeak = (text: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ja-JP';
     utterance.rate = 0.9;
+    utterance.onerror = (ev) => {
+      if (ev.error !== 'canceled' && ev.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(ev.error));
+      }
+    };
     window.speechSynthesis.speak(utterance);
   };
 

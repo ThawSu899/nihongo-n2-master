@@ -21,6 +21,7 @@ import { SRSCard } from '../../domain/models/types';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { KanjiHandwritingPad } from './KanjiHandwritingPad';
 
 export interface KanjiDrawerProps {
@@ -106,7 +107,10 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
 
   // Web Speech API Native Japanese Speech Synthesis
   const handleSpeak = (text: string, audioId: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
@@ -115,7 +119,12 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
 
     setActiveAudioTarget(audioId);
     utterance.onend = () => setActiveAudioTarget(null);
-    utterance.onerror = () => setActiveAudioTarget(null);
+    utterance.onerror = (e) => {
+      setActiveAudioTarget(null);
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(e.error));
+      }
+    };
 
     window.speechSynthesis.speak(utterance);
   };

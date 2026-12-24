@@ -31,6 +31,7 @@ import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcu
 import { Button } from './ui/Button';
 import { ProgressBar } from './ui/ProgressBar';
 import { SegmentedControl } from './ui/SegmentedControl';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { StatusBadge } from './ui/StatusBadge';
 import grammarDrillsSupplementJson from '../../../content/supplements/grammar-contrast-drills.json';
 import { addDrillItemToSrs } from '../../services/drill-srs-miner';
@@ -834,13 +835,20 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
 
   // Speech TTS handler
   const playSentenceAudio = (sentence: string) => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(sentence);
-      utterance.lang = 'ja-JP';
-      utterance.rate = 0.95;
-      window.speechSynthesis.speak(utterance);
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
     }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(sentence);
+    utterance.lang = 'ja-JP';
+    utterance.rate = 0.95;
+    utterance.onerror = (e) => {
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(e.error));
+      }
+    };
+    window.speechSynthesis.speak(utterance);
   };
 
   // Launch Drill Session

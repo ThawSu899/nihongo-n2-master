@@ -28,6 +28,7 @@ import { ModalShell } from './ui/ModalShell';
 import { SegmentedControl } from './ui/SegmentedControl';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { Button } from './ui/Button';
 import { EmptyStateCard } from './ui/EmptyStateCard';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
@@ -266,12 +267,20 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
   };
 
   const handleSpeak = (text: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
     const cleaned = text.replace(/[*#`_>]/g, ' ').slice(0, 300);
     const utterance = new SpeechSynthesisUtterance(cleaned);
     utterance.lang = 'ja-JP';
     utterance.rate = 0.92;
+    utterance.onerror = (e) => {
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(e.error));
+      }
+    };
     window.speechSynthesis.speak(utterance);
   };
 
