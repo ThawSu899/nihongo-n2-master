@@ -59,11 +59,20 @@ import {
 import {
   DEFAULT_NOTEBOOKLM_LABEL,
   DEFAULT_NOTEBOOKLM_URL,
+  NOTEBOOKLM_MODES,
+  NotebookLmAudioMode,
+  NotebookLmSyncConfig,
+  buildNotebookLmAudioPrompt,
+  formatRollingHubMarkdown,
   getNotebookLmDisplayLabel,
   getNotebookLmUrl,
   isValidNotebookLmUrl,
+  isValidWebhookUrl,
+  loadNotebookLmSyncConfig,
   resetNotebookLmUrl,
+  saveNotebookLmSyncConfig,
   saveNotebookLmUrl,
+  syncLessonToOneNotebookHub,
 } from '../../services/notebooklm-bridge';
 import {
   BrowserNotificationPermission,
@@ -251,6 +260,104 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   });
   const [notebookLmUrlInput, setNotebookLmUrlInput] = useState<string>(() => getNotebookLmUrl());
   const [notebookLmError, setNotebookLmError] = useState<string | null>(null);
+  const [notebookLmSync, setNotebookLmSync] = useState<NotebookLmSyncConfig>(() =>
+    loadNotebookLmSyncConfig()
+  );
+  const [webhookInput, setWebhookInput] = useState<string>(
+    () => loadNotebookLmSyncConfig().syncWebhookUrl
+  );
+  const [webhookError, setWebhookError] = useState<string | null>(null);
+  const [tokenInput, setTokenInput] = useState<string>(
+    () => loadNotebookLmSyncConfig().syncToken || ''
+  );
+  const [isSyncingNotebookLm, setIsSyncingNotebookLm] = useState<boolean>(false);
+
+  const handleSaveNotebookLmSync = () => {
+    const trimmedUrl = webhookInput.trim();
+    if (trimmedUrl && !isValidWebhookUrl(trimmedUrl)) {
+      const msg =
+        'HTTPS https://script.google.com/... သို့မဟုတ် https://*.n8n.cloud/... Webhook URL သာ လက်ခံပါသည်။';
+      setWebhookError(msg);
+      feedback?.showToast(msg, 'warning', 5000);
+      return;
+    }
+    const saved = saveNotebookLmSyncConfig({
+      enabled: notebookLmSync.enabled,
+      syncWebhookUrl: trimmedUrl,
+      syncToken: tokenInput.trim(),
+      defaultMode: notebookLmSync.defaultMode,
+    });
+    setNotebookLmSync(saved);
+    setWebhookInput(saved.syncWebhookUrl);
+    setWebhookError(null);
+    feedback?.showToast('NotebookLM Auto-Sync ဆက်တင်ကို သိမ်းဆည်းပြီးပါပြီ။', 'success');
+  };
+
+  const handleSyncLatestNotebookLm = async () => {
+    const trimmedUrl = webhookInput.trim();
+    if (!trimmedUrl || !isValidWebhookUrl(trimmedUrl)) {
+      const msg = 'အရင်ဆုံး မှန်ကန်သော HTTPS Webhook URL (script.google.com သို့မဟုတ် *.n8n.cloud) ကို ဖြည့်သွင်းပါ။';
+      setWebhookError(msg);
+      feedback?.showToast(msg, 'warning', 5000);
+      return;
+    }
+    const cfg = saveNotebookLmSyncConfig({
+      enabled: notebookLmSync.enabled,
+      syncWebhookUrl: trimmedUrl,
+      syncToken: tokenInput.trim(),
+      defaultMode: notebookLmSync.defaultMode,
+    });
+    setNotebookLmSync(cfg);
+    setWebhookError(null);
+    setIsSyncingNotebookLm(true);
+    try {
+      let payload = cfg.pendingSnapshot || null;
+      if (!payload) {
+        if (cfg.rollingHistory.length > 0) {
+          const latest = cfg.rollingHistory[0];
+          payload = {
+            ...(cfg.syncToken ? { secretToken: cfg.syncToken } : {}),
+            title: latest.title,
+            notebookMode: cfg.defaultMode,
+            lessonMarkdown: formatRollingHubMarkdown(cfg.rollingHistory),
+            audioPrompt: buildNotebookLmAudioPrompt(latest.title, latest.level, cfg.defaultMode),
+            updatedAt: new Date().toISOString(),
+          };
+        } else {
+          feedback?.showToast(
+            'Sync လုပ်ရန် lesson မရှိသေးပါ — အရင်ဆုံး သင်ခန်းစာတစ်ခု ဖွင့်ပြီး Sync Now နှိပ်ပါ။',
+            'info'
+          );
+          return;
+        }
+      }
+      await syncLessonToOneNotebookHub(payload, cfg, {
+        onNotify: (msg, tone) => feedback?.showToast(msg, tone),
+      });
+      setNotebookLmSync(loadNotebookLmSyncConfig());
+    } finally {
+      setIsSyncingNotebookLm(false);
+    }
+  };
+
+  const handleCopySettingsNotebookLmPrompt = async () => {
+    const latest = notebookLmSync.rollingHistory[0];
+    const prompt = buildNotebookLmAudioPrompt(
+      latest?.title || profile.currentLessonId || `${profile.level} Lesson`,
+      latest?.level || profile.level,
+      notebookLmSync.defaultMode
+    );
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(prompt);
+        feedback?.showToast('6-Control Audio Prompt ကို ကူးယူပြီးပါပြီ။', 'success');
+        return;
+      }
+    } catch {
+      // Fallback toast below
+    }
+    feedback?.showToast('Clipboard အလိုအလျောက် ကူးမရပါ — Lesson ထဲက NotebookLM Modal မှ Manual ကူးယူပါ။', 'warning');
+  };
 
   const handleSaveNotebookLmUrl = () => {
     const trimmed = notebookLmUrlInput.trim();
@@ -1542,6 +1649,152 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               onClick={handleResetNotebookLmUrl}
             >
               Reset Default
+            </Button>
+          </div>
+        </div>
+
+        <div className="pt-4 border-t border-border space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-foreground font-myanmar leading-[1.68] py-0.5">
+                Auto-Sync to Single Google Doc Hub
+              </div>
+              <div className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                Stage 9 သို့မဟုတ် Stage 15 ပြီးတိုင်း နောက်ဆုံး သင်ခန်းစာ ၅ ခုကို Background Sync လုပ်ပေးမည်
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              data-testid="notebooklm-autosync-toggle"
+              aria-checked={notebookLmSync.enabled}
+              aria-label="Toggle NotebookLM Auto-Sync"
+              onClick={() =>
+                setNotebookLmSync((prev) => {
+                  const next = { ...prev, enabled: !prev.enabled };
+                  saveNotebookLmSyncConfig({ enabled: next.enabled });
+                  return next;
+                })
+              }
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                notebookLmSync.enabled ? 'bg-primary' : 'bg-muted'
+              }`}
+            >
+              <span
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                  notebookLmSync.enabled ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="settings-notebooklm-webhook"
+              className="text-xs font-medium text-foreground block"
+            >
+              Sync Webhook URL (Apps Script / n8n)
+            </label>
+            <input
+              id="settings-notebooklm-webhook"
+              data-testid="notebooklm-webhook-input"
+              type="url"
+              value={webhookInput}
+              onChange={(e) => {
+                setWebhookInput(e.target.value);
+                if (webhookError) setWebhookError(null);
+              }}
+              placeholder="https://script.google.com/macros/s/.../exec"
+              className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
+            />
+            {webhookError && (
+              <p className="text-[11px] text-[var(--tone-rose-fg)] font-myanmar leading-[1.68] py-0.5 break-words">
+                {webhookError}
+              </p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1.5 min-w-0">
+              <label
+                htmlFor="settings-notebooklm-token"
+                className="text-xs font-medium text-foreground block"
+              >
+                Optional Secret Token
+              </label>
+              <input
+                id="settings-notebooklm-token"
+                data-testid="notebooklm-token-input"
+                type="password"
+                value={tokenInput}
+                onChange={(e) => setTokenInput(e.target.value)}
+                placeholder="Optional webhook passphrase"
+                className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
+              />
+              <p className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                မှတ်ချက် — ဤ token ကို browser <span className="font-mono">localStorage</span> တွင်သာ သိမ်းသဖြင့် ကိုယ်ပိုင် low-stakes webhook အတွက်သာ သုံးပါ။
+              </p>
+            </div>
+
+            <div className="space-y-1.5 min-w-0">
+              <label
+                htmlFor="settings-notebooklm-mode"
+                className="text-xs font-medium text-foreground block"
+              >
+                Default Audio Mode
+              </label>
+              <select
+                id="settings-notebooklm-mode"
+                data-testid="notebooklm-default-mode-select"
+                value={notebookLmSync.defaultMode}
+                onChange={(e) => {
+                  const nextMode = e.target.value as NotebookLmAudioMode;
+                  setNotebookLmSync((prev) => ({ ...prev, defaultMode: nextMode }));
+                  saveNotebookLmSyncConfig({ defaultMode: nextMode });
+                }}
+                className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
+              >
+                {NOTEBOOKLM_MODES.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label} ({m.duration})
+                  </option>
+                ))}
+              </select>
+              <p className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                Rolling History: {notebookLmSync.rollingHistory.length}/5 lessons
+                {notebookLmSync.lastSyncedAt ? ` • Last: ${notebookLmSync.lastSyncedAt.slice(0, 10)}` : ''}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              data-testid="notebooklm-sync-save-btn"
+              onClick={handleSaveNotebookLmSync}
+            >
+              Save Sync
+            </Button>
+            <Button
+              type="button"
+              variant="tint-indigo"
+              size="sm"
+              data-testid="notebooklm-settings-sync-btn"
+              loading={isSyncingNotebookLm}
+              onClick={handleSyncLatestNotebookLm}
+            >
+              Sync Latest Now
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              data-testid="notebooklm-settings-copy-prompt-btn"
+              onClick={handleCopySettingsNotebookLmPrompt}
+            >
+              Copy Prompt
             </Button>
           </div>
         </div>

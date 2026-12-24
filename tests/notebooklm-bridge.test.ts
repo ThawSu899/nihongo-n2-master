@@ -1,21 +1,31 @@
 import { describe, it, expect } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
   DEFAULT_NOTEBOOKLM_URL,
+  MAX_ROLLING_HISTORY,
   NOTEBOOKLM_MODES,
   NotebookLmAudioMode,
+  NotebookLmRollingEntry,
   buildNotebookLmAudioPrompt,
   buildNotebookLmSourceMarkdown,
+  formatRollingHubMarkdown,
   getNotebookLmDisplayLabel,
   getNotebookLmFilename,
   isValidNotebookLmUrl,
+  isValidWebhookUrl,
   sanitizeNotebookLmUrl,
+  sanitizeWebhookUrl,
+  upsertRollingHistory,
 } from '../src/services/notebooklm-bridge';
 import { LessonPack } from '../src/domain/models/types';
 
 const n3l41 = JSON.parse(
   fs.readFileSync(path.resolve(process.cwd(), 'content/packs/n3/n3.l41.json'), 'utf8')
+) as LessonPack;
+const n3l08 = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'content/packs/n3/n3.l08.json'), 'utf8')
 ) as LessonPack;
 
 describe('NotebookLM One-Click Bridge Service', () => {
@@ -138,5 +148,89 @@ describe('NotebookLM One-Click Bridge Service', () => {
     expect(buildNotebookLmAudioPrompt(n3l41.title, 'N3', 'shadow')).toContain('1 Solo Clear Coach');
     expect(buildNotebookLmAudioPrompt(n3l41.title, 'N3', 'exam')).toContain('0.95x JP / 1.0x MM');
     expect(buildNotebookLmAudioPrompt(n3l41.title, 'N3', 'walk')).toContain('30-40 min');
+  });
+
+  it('fixes n3.l08 live markdown formatter bugs (no repeated prefix, no placeholder suffix, no duplicate Burmese/EN)', () => {
+    const md = buildNotebookLmSourceMarkdown(n3l08);
+    expect(md).toContain('# N3 Lesson 8: Simultaneity & Time Flow');
+    expect(md).not.toContain('# N3 Lesson 8: N3 Lesson 8:');
+    expect(md).not.toContain('(မြန်မာဘာသာပြန်)');
+    // Grammar g[0] has identical meaningMy and explanationMy — only print Burmese once
+    const g0Section = md.split('### 〜つつ / 〜つつも')[1]?.split('\n### ')[0] || '';
+    expect(g0Section).toContain('**Burmese:**');
+    expect(g0Section).not.toContain('**Explanation (MY):**');
+    // Kanji example 進歩 has English duplicate in meaningMyanmar and real Burmese in meaningMy
+    expect(md).toContain('進歩 (しんぽ) — EN: progress; development | MY: တိုးတက်မှု');
+    expect(md).not.toContain('| MY: progress; development');
+  });
+
+  it('sanitizeWebhookUrl allows HTTPS script.google.com and *.n8n.cloud only', () => {
+    const appsScriptUrl = 'https://script.google.com/macros/s/abc123/exec';
+    const n8nUrl = 'https://my-workspace.n8n.cloud/webhook/notebooklm-sync';
+    expect(isValidWebhookUrl(appsScriptUrl)).toBe(true);
+    expect(sanitizeWebhookUrl(appsScriptUrl)).toBe(appsScriptUrl);
+    expect(isValidWebhookUrl(n8nUrl)).toBe(true);
+    expect(sanitizeWebhookUrl(n8nUrl)).toBe(n8nUrl);
+
+    expect(sanitizeWebhookUrl('http://script.google.com/macros/s/abc/exec')).toBe('');
+    expect(sanitizeWebhookUrl('javascript:alert(1)')).toBe('');
+    expect(sanitizeWebhookUrl('https://evil.example.com/webhook')).toBe('');
+    expect(sanitizeWebhookUrl('https://n8n.cloud/webhook')).toBe('');
+    expect(sanitizeWebhookUrl('https://eviln8n.cloud/webhook')).toBe('');
+    expect(sanitizeWebhookUrl('https://user:pass@script.google.com/macros/s/abc/exec')).toBe('');
+    expect(sanitizeWebhookUrl('')).toBe('');
+  });
+
+  it('caps rolling history to 5 deduplicated lessons and formats combined hub markdown', () => {
+    let history: NotebookLmRollingEntry[] = [];
+    for (let i = 1; i <= 7; i++) {
+      history = upsertRollingHistory(history, {
+        lessonKey: `N3-L${i}`,
+        level: 'N3',
+        number: i,
+        title: `N3 Lesson ${i}`,
+        markdown: `# N3 Lesson ${i}\nContent ${i}`,
+        updatedAt: `2026-12-24T0${i}:00:00.000Z`,
+      });
+    }
+    expect(history).toHaveLength(MAX_ROLLING_HISTORY);
+    expect(history.map((e) => e.lessonKey)).toEqual(['N3-L7', 'N3-L6', 'N3-L5', 'N3-L4', 'N3-L3']);
+
+    // Re-inserting N3-L4 deduplicates and moves it to front
+    history = upsertRollingHistory(history, {
+      lessonKey: 'N3-L4',
+      level: 'N3',
+      number: 4,
+      title: 'N3 Lesson 4 (Updated)',
+      markdown: '# N3 Lesson 4\nUpdated content',
+      updatedAt: '2026-12-24T09:00:00.000Z',
+    });
+    expect(history).toHaveLength(5);
+    expect(history[0].lessonKey).toBe('N3-L4');
+    expect(history.filter((e) => e.lessonKey === 'N3-L4')).toHaveLength(1);
+
+    const hub = formatRollingHubMarkdown(history);
+    expect(hub).toContain('# Nihongo-N2-Master Active Lesson Hub');
+    expect(hub).toContain('Rolling Lessons Included:** 5 / 5');
+    expect(hub).toContain('TAK PDF OCR');
+    expect(hub).toContain('Updated content');
+  });
+
+  it('scripts/build-notebooklm-hub.mjs generates non-empty jlpt-n3-master-lessons.md without raw JSON dumps', () => {
+    execFileSync(process.execPath, ['scripts/build-notebooklm-hub.mjs'], {
+      cwd: process.cwd(),
+      stdio: 'pipe',
+    });
+    const n3Path = path.resolve(process.cwd(), 'dist-notebooklm', 'jlpt-n3-master-lessons.md');
+    expect(fs.existsSync(n3Path)).toBe(true);
+    const n3Text = fs.readFileSync(n3Path, 'utf8');
+    expect(n3Text.length).toBeGreaterThan(50000);
+    expect(n3Text).toContain('# JLPT N3 Master Lessons');
+    expect(n3Text).toContain('TAK PDF OCR');
+    expect(n3Text).toContain('#### Listening Questions');
+    expect(n3Text).not.toContain('(မြန်မာဘာသာပြန်)');
+    expect(n3Text).not.toContain('"lessonId"');
+    expect(n3Text).not.toContain('"prov"');
+    expect(n3Text).not.toMatch(/^\s*\{/m);
   });
 });

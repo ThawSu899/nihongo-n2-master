@@ -45,6 +45,12 @@ import {
 import { LessonNotesDrawer } from '../components/LessonNotesDrawer';
 import { NotebookLmBridgeModal } from '../components/NotebookLmBridgeModal';
 import {
+  buildLessonSyncPayload,
+  isValidWebhookUrl,
+  loadNotebookLmSyncConfig,
+  syncLessonToOneNotebookHub,
+} from '../../services/notebooklm-bridge';
+import {
   getLessonNote,
   toggleLessonBookmark,
 } from '../../domain/notes/lesson-notes';
@@ -149,6 +155,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   // Personal Notes Drawer & Bookmark State
   const [isNotesDrawerOpen, setIsNotesDrawerOpen] = useState<boolean>(false);
   const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
+  const notebookLmSyncedKeysRef = useRef<Set<string>>(new Set());
   const [isBookmarked, setIsBookmarked] = useState<boolean>(() => {
     return Boolean(getLessonNote(pack.id).bookmarked);
   });
@@ -211,8 +218,19 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     if (currentStage === 15 && onLessonCompleted && !hasCompletedRef.current[pack.id]) {
       hasCompletedRef.current[pack.id] = true;
       onLessonCompleted(pack.id);
+      const cfg = loadNotebookLmSyncConfig();
+      if (cfg.enabled && isValidWebhookUrl(cfg.syncWebhookUrl)) {
+        const syncKey = `${pack.id}:stage15`;
+        if (!notebookLmSyncedKeysRef.current.has(syncKey)) {
+          notebookLmSyncedKeysRef.current.add(syncKey);
+          const { payload, updatedHistory } = buildLessonSyncPayload(pack, cfg, {
+            missedItems: testIncorrectRef.current,
+          });
+          void syncLessonToOneNotebookHub(payload, cfg, { updatedHistory });
+        }
+      }
     }
-  }, [currentStage, pack.id, onLessonCompleted]);
+  }, [currentStage, pack, onLessonCompleted]);
 
   // Reset scroll to top whenever lesson stage transitions (only when view is active)
   useEffect(() => {
@@ -243,6 +261,26 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     Array<{ prompt: string; answer: string; explanation?: string; promptMy?: string; questionMy?: string; explanationMy?: string }>
   >([]);
   const [lastTestResult, setLastTestResult] = useState<any>(null);
+  const testIncorrectRef = useRef(testIncorrectQuestions);
+  useEffect(() => {
+    testIncorrectRef.current = testIncorrectQuestions;
+  }, [testIncorrectQuestions]);
+
+  const triggerNotebookLmAutoSync = useCallback(
+    (triggerStage: 9 | 15) => {
+      const cfg = loadNotebookLmSyncConfig();
+      if (!cfg.enabled || !isValidWebhookUrl(cfg.syncWebhookUrl)) return;
+      const syncKey = `${pack.id}:stage${triggerStage}`;
+      if (notebookLmSyncedKeysRef.current.has(syncKey)) return;
+      notebookLmSyncedKeysRef.current.add(syncKey);
+
+      const { payload, updatedHistory } = buildLessonSyncPayload(pack, cfg, {
+        missedItems: testIncorrectRef.current,
+      });
+      void syncLessonToOneNotebookHub(payload, cfg, { updatedHistory });
+    },
+    [pack]
+  );
 
   // Listening state: transcript hidden until answered
   const [hasAnsweredListening, setHasAnsweredListening] = useState(false);
@@ -1026,6 +1064,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       const step = resolveStage9NextStep(exerciseIndex, listeningQuestions.length);
       if (step.completeStage && step.nextStage !== null) {
         markStageComplete(9);
+        triggerNotebookLmAutoSync(9);
         setCurrentStage(step.nextStage);
       } else {
         setExerciseIndex(step.nextExerciseIndex);
