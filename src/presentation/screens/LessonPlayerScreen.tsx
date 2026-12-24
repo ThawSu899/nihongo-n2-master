@@ -85,6 +85,37 @@ import {
   clearLessonCheckpoint,
 } from '../../services/session-recovery';
 
+export function getListeningQuestions(pack: LessonPack): Question[] {
+  const qIds = pack.listening?.questionIds || [];
+  return qIds
+    .map((id) => pack.questions.find((q) => q.id === id))
+    .filter((q): q is Question => Boolean(q));
+}
+
+export function resolveStage9NextStep(
+  exerciseIndex: number,
+  totalListeningQuestions: number
+): { completeStage: boolean; nextStage: number | null; nextExerciseIndex: number } {
+  if (totalListeningQuestions <= 0 || exerciseIndex >= totalListeningQuestions - 1) {
+    return { completeStage: true, nextStage: 10, nextExerciseIndex: 0 };
+  }
+  return {
+    completeStage: false,
+    nextStage: null,
+    nextExerciseIndex: exerciseIndex + 1,
+  };
+}
+
+export function getStage9NextButtonLabel(
+  exerciseIndex: number,
+  totalListeningQuestions: number
+): string {
+  if (totalListeningQuestions > 0 && exerciseIndex >= totalListeningQuestions - 1) {
+    return 'အဆင့် ၁၀: လိုက်ဆိုလေ့ကျင့်ရန် →';
+  }
+  return 'နောက်မေးခွန်းသို့ (Next) →';
+}
+
 interface LessonPlayerScreenProps {
   pack: LessonPack;
   profile: UserProfile;
@@ -418,6 +449,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     EventRepository.record('stage_completed', { stage: currentStage }, pack.id, currentStage);
   }, [currentStage, pack.id]);
 
+  const listeningQuestions = useMemo(() => getListeningQuestions(pack), [pack]);
+
   const getCurrentQuestion = (): Question | null => {
     if (currentStage === 6) {
       // Guided practice (first 6 questions)
@@ -439,9 +472,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       return readingQs[exerciseIndex % readingQs.length] || null;
     }
     if (currentStage === 9) {
-      // Listening questions
-      const listeningQs = pack.questions.filter((q) => pack.listening.questionIds.includes(q.id));
-      return listeningQs[exerciseIndex % listeningQs.length] || null;
+      // Listening questions in exact declared listening.questionIds order (no wrap-around)
+      return listeningQuestions[exerciseIndex] || null;
     }
     if (currentStage === 11) {
       // Mastery questions
@@ -988,9 +1020,14 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     } else if (currentStage === 8 && exerciseIndex >= 4) {
       markStageComplete(8);
       setCurrentStage(9);
-    } else if (currentStage === 9 && exerciseIndex >= 4) {
-      markStageComplete(9);
-      setCurrentStage(10);
+    } else if (currentStage === 9) {
+      const step = resolveStage9NextStep(exerciseIndex, listeningQuestions.length);
+      if (step.completeStage && step.nextStage !== null) {
+        markStageComplete(9);
+        setCurrentStage(step.nextStage);
+      } else {
+        setExerciseIndex(step.nextExerciseIndex);
+      }
     } else if (currentStage === 11 && exerciseIndex >= 9) {
       markStageComplete(11);
       setCurrentStage(12);
@@ -1586,8 +1623,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     {currentStage === 11 && 'အဆင့် ၁၁ • ကျွမ်းကျင်မှု စစ်ဆေးမေးခွန်းများ (Mastery Questions)'}
                     {currentStage === 13 && 'အဆင့် ၁၃ • တရားဝင် သင်ခန်းစာ စာမေးပွဲ (Mastery Test • အချိန်ကန့်သတ်)'}
                   </StatusBadge>
-                  <h2 className="text-base sm:text-lg font-bold text-foreground font-myanmar">
-                    မေးခွန်း {exerciseIndex + 1}
+                  <h2
+                    data-testid="lesson-question-counter"
+                    className="text-base sm:text-lg font-bold text-foreground font-myanmar"
+                  >
+                    {currentStage === 9 && listeningQuestions.length > 0
+                      ? `မေးခွန်း ${Math.min(exerciseIndex + 1, listeningQuestions.length)} / ${listeningQuestions.length}`
+                      : `မေးခွန်း ${exerciseIndex + 1}`}
                   </h2>
                 </div>
                 {currentStage === 13 && (
@@ -1986,12 +2028,17 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
                           <Button
                             type="button"
+                            data-testid="exercise-next-btn"
                             variant={feedback.isCorrect ? 'primary' : 'urgent'}
                             size="md"
                             onClick={handleNextQuestion}
                             className="shrink-0 w-full sm:w-auto font-myanmar"
                           >
-                            <span>နောက်မေးခွန်းသို့ (Next) →</span>
+                            <span>
+                              {currentStage === 9
+                                ? getStage9NextButtonLabel(exerciseIndex, listeningQuestions.length)
+                                : 'နောက်မေးခွန်းသို့ (Next) →'}
+                            </span>
                             <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
                               {getDisplayBadge('NEXT_ITEM')}
                             </kbd>
