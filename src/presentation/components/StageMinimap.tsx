@@ -48,8 +48,8 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
-  const completedCount = STAGE_MINIMAP_DEFINITIONS.filter(
-    (item) => completedStages.has(item.stage) || item.stage < currentStage
+  const completedCount = STAGE_MINIMAP_DEFINITIONS.filter((item) =>
+    completedStages.has(item.stage)
   ).length;
 
   return (
@@ -100,7 +100,7 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
       {/* Mini Progress Micro-Bar (Always Visible) */}
       <div className="grid grid-cols-15 gap-1.5 w-full pt-0.5" role="group" aria-label="15 Lesson Stages">
         {STAGE_MINIMAP_DEFINITIONS.map((def) => {
-          const isDone = completedStages.has(def.stage) || def.stage < currentStage;
+          const isDone = completedStages.has(def.stage);
           const isCurrent = def.stage === currentStage;
           const accuracy = stageAccuracies[def.stage];
 
@@ -133,7 +133,7 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
         <div className="pt-3 border-t border-border space-y-2.5">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
             {STAGE_MINIMAP_DEFINITIONS.map((def) => {
-              const isDone = completedStages.has(def.stage) || def.stage < currentStage;
+              const isDone = completedStages.has(def.stage);
               const isCurrent = def.stage === currentStage;
               const accuracy = stageAccuracies[def.stage];
 

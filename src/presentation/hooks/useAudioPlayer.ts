@@ -203,6 +203,32 @@ export function useAudioPlayer() {
   const isPlayingRef = useRef(false);
   const isShadowingLoopRef = useRef(false);
   const loopTimeoutRef = useRef<any>(null);
+  const [audioError, setAudioError] = useState<string | null>(null);
+  const audioErrorTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearAudioError = useCallback(() => {
+    setAudioError(null);
+    if (audioErrorTimerRef.current) {
+      clearTimeout(audioErrorTimerRef.current);
+      audioErrorTimerRef.current = null;
+    }
+  }, []);
+
+  const emitAudioWarning = useCallback((message: string) => {
+    setAudioError(message);
+    if (audioErrorTimerRef.current) clearTimeout(audioErrorTimerRef.current);
+    audioErrorTimerRef.current = setTimeout(() => {
+      setAudioError(null);
+      audioErrorTimerRef.current = null;
+    }, 5000);
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      try {
+        window.dispatchEvent(new CustomEvent('nihongo-audio-warning', { detail: { message } }));
+      } catch {
+        // Ignore CustomEvent failures in constrained environments
+      }
+    }
+  }, []);
 
   // Sync ref with state for event callbacks
   useEffect(() => {
@@ -283,6 +309,7 @@ export function useAudioPlayer() {
         setIsPlaying(false);
         setCurrentPlayingText(null);
         setActiveSpeaker(null);
+        emitAudioWarning('ဤဘရောက်ဇာတွင် အသံဖတ်စနစ် (TTS) မပံ့ပိုးပါ။');
         onComplete?.();
         return;
       }
@@ -331,6 +358,11 @@ export function useAudioPlayer() {
           const wasCanceled = e.error === 'canceled' || e.error === 'interrupted';
           if (!wasCanceled) {
             console.warn('SpeechSynthesis error:', e.error);
+            emitAudioWarning(
+              e.error === 'not-allowed'
+                ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့်ကို ပိတ်ထားပါသည်။ ထပ်မံနှိပ်၍ ဖွင့်ပါ။'
+                : 'အသံဖွင့်ရာတွင် အခက်အခဲရှိနေပါသည်။ ဂျပန်အသံ (Japanese Voice) ကို စစ်ဆေးပါ။'
+            );
           }
           setIsPlaying(false);
           setCurrentPlayingText(null);
@@ -343,13 +375,14 @@ export function useAudioPlayer() {
         window.speechSynthesis.speak(utterance);
       } catch (err) {
         console.warn('SpeechSynthesis invocation failed:', err);
+        emitAudioWarning('အသံဖွင့်မရပါ။ ဘရောက်ဇာ အသံဆက်တင်ကို စစ်ဆေးပါ။');
         setIsPlaying(false);
         setCurrentPlayingText(null);
         setActiveSpeaker(null);
         onComplete?.();
       }
     },
-    [playbackRate, selectBestVoice]
+    [playbackRate, selectBestVoice, emitAudioWarning]
   );
 
   const playDialogue = useCallback(
@@ -478,13 +511,18 @@ export function useAudioPlayer() {
         const isMultiLineDialogue =
           text.includes('\n') && (text.includes('：') || text.includes(':'));
         let fellBack = false;
-        const fallbackToTts = () => {
+        const fallbackToTts = (reason?: 'missing' | 'autoplay') => {
           if (fellBack) return;
           fellBack = true;
           if (audioElemRef.current) {
             audioElemRef.current.onerror = null;
             audioElemRef.current.onended = null;
           }
+          emitAudioWarning(
+            reason === 'autoplay'
+              ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့်ကို ပိတ်ထားပါသည်။ TTS ဖြင့် ပြောင်းဖွင့်နေပါသည်။'
+              : 'အသံဖိုင် ဖွင့်မရပါ (မရှိသေးခြင်း သို့မဟုတ် ကွန်ရက်ချို့ယွင်းမှု) — TTS ဖြင့် ပြောင်းဖွင့်နေပါသည်။'
+          );
           if (isMultiLineDialogue) {
             playDialogue(text, onComplete);
           } else {
@@ -510,21 +548,22 @@ export function useAudioPlayer() {
 
           elem.onerror = () => {
             // Smoothly degrade to Japanese TTS on file missing / 404 / format error
-            fallbackToTts();
+            fallbackToTts('missing');
           };
 
           setIsPlaying(true);
           setCurrentPlayingText(text);
           setActiveSpeaker(speaker || audioRef.speaker || null);
 
-          elem.play().catch(() => {
+          elem.play().catch((err: any) => {
             // Audio element play failed (e.g. autoplay policy or unreachable URL) -> degrade to TTS
-            fallbackToTts();
+            const isAutoplayBlocked = err?.name === 'NotAllowedError';
+            fallbackToTts(isAutoplayBlocked ? 'autoplay' : 'missing');
           });
           return;
         } catch {
           // Degradation path
-          fallbackToTts();
+          fallbackToTts('missing');
           return;
         }
       }
@@ -539,7 +578,7 @@ export function useAudioPlayer() {
       // Default or TTS kind - pass verified phonetic reading if provided
       speakTts(spokenText, speaker || audioRef?.speaker, phoneticReading, onComplete);
     },
-    [playbackRate, speakTts, playDialogue]
+    [playbackRate, speakTts, playDialogue, emitAudioWarning]
   );
 
   const playVocabulary = useCallback(
@@ -566,6 +605,10 @@ export function useAudioPlayer() {
     if (loopTimeoutRef.current) {
       clearTimeout(loopTimeoutRef.current);
       loopTimeoutRef.current = null;
+    }
+    if (audioErrorTimerRef.current) {
+      clearTimeout(audioErrorTimerRef.current);
+      audioErrorTimerRef.current = null;
     }
   }, []);
 
@@ -824,5 +867,7 @@ export function useAudioPlayer() {
     activeTurnIndex,
     startShadowingLoop,
     stopShadowingLoop,
+    audioError,
+    clearAudioError,
   };
 }

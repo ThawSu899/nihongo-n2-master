@@ -254,20 +254,20 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     return false;
   });
 
-  // 15-Stage Minimap Completion & Accuracies
-  const [completedStages, setCompletedStages] = useState<Set<number>>(() => new Set([1]));
+  // 15-Stage Minimap Completion & Accuracies (strictly tracks actually completed stages, never skipped ones)
+  const [completedStages, setCompletedStages] = useState<Set<number>>(() => new Set<number>());
   const [stageAccuracies, setStageAccuracies] = useState<Record<number, number | undefined>>({});
   const stageCorrectCount = useRef<Record<number, { correct: number; total: number }>>({});
+  const [showListeningKana, setShowListeningKana] = useState<boolean>(true);
 
-  useEffect(() => {
+  const markStageComplete = useCallback((stage: number) => {
     setCompletedStages((prev) => {
+      if (prev.has(stage)) return prev;
       const next = new Set(prev);
-      for (let s = 1; s < currentStage; s++) {
-        next.add(s);
-      }
+      next.add(stage);
       return next;
     });
-  }, [currentStage]);
+  }, []);
 
   const [blindRevealed, setBlindRevealed] = useState<boolean>(false);
 
@@ -979,14 +979,19 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
     const testTotal = pack.questions.length <= 32 ? pack.questions.length : 32;
     if (currentStage === 6 && exerciseIndex >= 5) {
+      markStageComplete(6);
       setCurrentStage(7);
     } else if (currentStage === 7 && exerciseIndex >= 4) {
+      markStageComplete(7);
       setCurrentStage(8);
     } else if (currentStage === 8 && exerciseIndex >= 4) {
+      markStageComplete(8);
       setCurrentStage(9);
     } else if (currentStage === 9 && exerciseIndex >= 4) {
+      markStageComplete(9);
       setCurrentStage(10);
     } else if (currentStage === 11 && exerciseIndex >= 9) {
+      markStageComplete(11);
       setCurrentStage(12);
     } else if (currentStage === 13 && exerciseIndex >= testTotal - 1) {
       evaluateCompletedTest();
@@ -1030,6 +1035,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       await db.remediations.add(plan);
     }
 
+    markStageComplete(13);
     setCurrentStage(14);
   };
 
@@ -1104,6 +1110,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       });
     }
 
+    markStageComplete(12);
     setCurrentStage(13);
   };
 
@@ -1113,6 +1120,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
   const handleNextCard = useCallback(() => {
     if (currentStage === 1) {
+      markStageComplete(1);
       setCurrentStage(2);
     } else if (currentStage === 2) {
       if (vocabIndex < pack.vocabularies.length - 1) {
@@ -1120,13 +1128,17 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         setVocabIndex(nextIdx);
         setActivePartIndex(Math.floor(nextIdx / 15));
       } else {
+        markStageComplete(2);
         setCurrentStage(3);
       }
     } else if (currentStage === 3) {
+      markStageComplete(3);
       setCurrentStage(4);
     } else if (currentStage === 4) {
+      markStageComplete(4);
       setCurrentStage(5);
     } else if (currentStage === 5) {
+      markStageComplete(5);
       setCurrentStage(6);
     } else if ([6, 7, 9, 11, 13].includes(currentStage)) {
       if (feedback) {
@@ -1138,12 +1150,15 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       setCurrentStage(9);
       setExerciseIndex(0);
     } else if (currentStage === 10) {
+      markStageComplete(10);
       setCurrentStage(11);
     } else if (currentStage === 12) {
       generateLessonCards();
     } else if (currentStage === 14) {
+      markStageComplete(14);
       setCurrentStage(15);
     } else if (currentStage === 15) {
+      markStageComplete(15);
       if (onLessonCompleted && !hasCompletedRef.current[pack.id]) {
         hasCompletedRef.current[pack.id] = true;
         onLessonCompleted(pack.id);
@@ -1443,7 +1458,17 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         >
           <Stage1To4LearningSection
             currentStage={currentStage}
-            setCurrentStage={setCurrentStage}
+            setCurrentStage={(nextStage) => {
+              if (
+                typeof nextStage === 'number' &&
+                nextStage === currentStage + 1 &&
+                currentStage >= 1 &&
+                currentStage <= 4
+              ) {
+                markStageComplete(currentStage);
+              }
+              setCurrentStage(nextStage);
+            }}
             pack={pack}
             profile={profile}
             vocabContainerRef={vocabContainerRef}
@@ -1499,7 +1524,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               onPlay={(text, audioUrl) => play(text, audioUrl)}
               onPlay3xLoop={(text, audioUrl) => play3xShadowingLoop(text, audioUrl)}
               onStopAudio={stop}
-              onAdvanceStage={() => setCurrentStage(6)}
+              onAdvanceStage={() => {
+                markStageComplete(5);
+                setCurrentStage(6);
+              }}
               sentenceRowRefs={sentenceRowRefs}
               onInspectKanji={handleInspectKanji}
             />
@@ -1630,12 +1658,70 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      className="mt-4 pt-3 border-t border-border text-left text-xs font-japanese text-foreground whitespace-pre-line bg-card p-4 rounded-xl border shadow-2xs leading-relaxed"
+                      className="mt-4 pt-3 border-t border-border text-left text-xs bg-card p-4 rounded-xl border shadow-2xs space-y-3"
                     >
-                      <span className="text-[10px] text-muted-foreground uppercase font-mono block mb-1 font-sans">
-                        စကားပြောစာသား (ဖွင့်ပြထားသည်):
-                      </span>
-                      {pack.listening.transcript}
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[10px] text-muted-foreground uppercase font-mono font-sans">
+                          စကားပြောစာသား (ဖွင့်ပြထားသည်):
+                        </span>
+                        {Array.isArray(pack.listening.turns) && pack.listening.turns.length > 0 && (
+                          <button
+                            type="button"
+                            data-testid="listening-kana-toggle"
+                            onClick={() => setShowListeningKana((prev) => !prev)}
+                            className="px-2 py-0.5 rounded-lg border border-border bg-[var(--surface-subtle)] hover:bg-muted text-[10px] font-mono text-foreground cursor-pointer transition"
+                          >
+                            {showListeningKana ? 'Kana: ON' : 'Kana: OFF'}
+                          </button>
+                        )}
+                      </div>
+
+                      {Array.isArray(pack.listening.turns) && pack.listening.turns.length > 0 ? (
+                        <div className="space-y-2.5">
+                          {pack.listening.turns.map((turn, tIdx) => {
+                            const turnMy = turn.myanmar || turn.translationMy || turn.my;
+                            return (
+                              <div
+                                key={tIdx}
+                                data-testid={`listening-turn-${tIdx}`}
+                                className="rounded-lg bg-[var(--surface-subtle)] border border-border p-2.5 space-y-1"
+                              >
+                                <div className="font-mono text-[10px] font-bold text-primary">
+                                  {turn.speaker}
+                                </div>
+                                <div className="font-japanese text-xs sm:text-sm text-foreground leading-relaxed">
+                                  {turn.ja}
+                                </div>
+                                {showListeningKana && turn.kana && turn.kana !== turn.ja && (
+                                  <div
+                                    data-testid={`listening-turn-kana-${tIdx}`}
+                                    className="font-japanese text-[11px] text-[var(--tone-indigo-fg)] leading-relaxed"
+                                  >
+                                    {turn.kana}
+                                  </div>
+                                )}
+                                {turn.en && (
+                                  <div
+                                    data-testid={`listening-turn-en-${tIdx}`}
+                                    className="font-sans text-[11px] text-muted-foreground leading-relaxed"
+                                  >
+                                    {turn.en}
+                                  </div>
+                                )}
+                                {turnMy && (
+                                  <div className="font-myanmar text-[11px] text-muted-foreground leading-[1.68] py-0.5">
+                                    {turnMy}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="font-japanese text-foreground whitespace-pre-line leading-relaxed">
+                          {pack.listening.transcript}
+                        </div>
+                      )}
                     </motion.div>
                   )}
                 </PaperCard>
@@ -1925,7 +2011,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               isRamping={isRamping}
               rampPhase={rampPhase}
               isViewActive={isViewActive && currentStage === 10}
-              onProceed={() => setCurrentStage(11)}
+              onProceed={() => {
+                markStageComplete(10);
+                setCurrentStage(11);
+              }}
             />
           )}
 
@@ -2076,7 +2165,10 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                 )}
                 <button
                   type="button"
-                  onClick={() => setCurrentStage(15)}
+                  onClick={() => {
+                    markStageComplete(14);
+                    setCurrentStage(15);
+                  }}
                   className="flex-1 py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer"
                 >
                   အဆင့် ၁၅ တိုးတက်မှုရလဒ် ကြည့်မည် →

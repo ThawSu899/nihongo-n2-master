@@ -38,6 +38,7 @@ import { buildLevelCheatSheetMarkdown } from '../../services/cheat-sheet-export'
 import { extractKanjiForLevel } from '../../domain/curriculum/kanji-extractor';
 import { getJlptLevelStyle } from '../../services/level-styles';
 import { useAppSessionOptional } from '../context/AppSessionContext';
+import { matchesLessonQuery } from '../../domain/search/quick-search-engine';
 
 export function getAuthoringOriginBadge(origin?: AuthoringOrigin) {
   switch (origin) {
@@ -283,12 +284,12 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   };
 
   const filteredItems = allItems.filter((item) => {
-    const matchesLevel = item.level === selectedLevel;
-    const matchesSearch =
-      searchQuery.trim() === '' ||
-      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.grammarTopics.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+    const trimmedSearch = searchQuery.trim();
+    const explicitLevelInQuery = trimmedSearch.toLowerCase().match(/\b(n[2345])(?:[\s._-]|$)/)?.[1]?.toUpperCase();
+    const matchesLevel = explicitLevelInQuery
+      ? item.level === explicitLevelInQuery
+      : item.level === selectedLevel;
+    const matchesSearch = trimmedSearch === '' || matchesLessonQuery(item, trimmedSearch);
 
     const matchesNotesFilter =
       notesFilter === 'all' ||
