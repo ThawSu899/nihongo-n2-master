@@ -43,6 +43,7 @@ import {
   cycleActiveRecallMask,
 } from '../components/ActiveRecallMaskingBar';
 import { LessonNotesDrawer } from '../components/LessonNotesDrawer';
+import { NotebookLmBridgeModal } from '../components/NotebookLmBridgeModal';
 import {
   getLessonNote,
   toggleLessonBookmark,
@@ -147,6 +148,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
   // Personal Notes Drawer & Bookmark State
   const [isNotesDrawerOpen, setIsNotesDrawerOpen] = useState<boolean>(false);
+  const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
   const [isBookmarked, setIsBookmarked] = useState<boolean>(() => {
     return Boolean(getLessonNote(pack.id).bookmarked);
   });
@@ -1324,7 +1326,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     },
     priority: 10,
     allowInInputs: false,
-    enabled: isViewActive && currentStage !== 8 && currentStage !== 10 && !isKanjiDrawerOpen && !isNotesDrawerOpen,
+    enabled: isViewActive && currentStage !== 8 && currentStage !== 10 && !isKanjiDrawerOpen && !isNotesDrawerOpen && !isNotebookLmOpen,
   });
 
   const progressPct = Math.round(((currentStage - 1) / (STAGE_NAMES.length - 1)) * 100);
@@ -1448,6 +1450,18 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             >
               <span className={isLooping3x ? 'animate-spin' : ''} aria-hidden="true">🔁</span>
               <span>{isLooping3x ? '3x Looping...' : '3x Loop'}</span>
+            </button>
+
+            {/* NotebookLM One-Click Bridge Button */}
+            <button
+              type="button"
+              data-testid="open-notebooklm-bridge"
+              onClick={() => setIsNotebookLmOpen(true)}
+              className="px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer bg-[var(--tone-indigo-bg)] hover:brightness-95 text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              title="Open NotebookLM Audio Overview Bridge"
+            >
+              <Headphones className="w-3.5 h-3.5 shrink-0" />
+              <span>NotebookLM</span>
             </button>
           </div>
 
@@ -2347,6 +2361,13 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         isOpen={isKanjiDrawerOpen}
         onClose={() => setSelectedKanji(null)}
         sentenceContext={selectedKanjiContext}
+      />
+
+      <NotebookLmBridgeModal
+        isOpen={isNotebookLmOpen}
+        onClose={() => setIsNotebookLmOpen(false)}
+        pack={pack}
+        missedItems={testIncorrectQuestions}
       />
     </PageContainer>
   );

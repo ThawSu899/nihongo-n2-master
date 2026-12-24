@@ -57,6 +57,15 @@ import {
   importUiPreferencesJson,
 } from '../../services/storage';
 import {
+  DEFAULT_NOTEBOOKLM_LABEL,
+  DEFAULT_NOTEBOOKLM_URL,
+  getNotebookLmDisplayLabel,
+  getNotebookLmUrl,
+  isValidNotebookLmUrl,
+  resetNotebookLmUrl,
+  saveNotebookLmUrl,
+} from '../../services/notebooklm-bridge';
+import {
   BrowserNotificationPermission,
   NotificationPrefs,
   getNotificationPermission,
@@ -240,6 +249,38 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     type: null,
     message: '',
   });
+  const [notebookLmUrlInput, setNotebookLmUrlInput] = useState<string>(() => getNotebookLmUrl());
+  const [notebookLmError, setNotebookLmError] = useState<string | null>(null);
+
+  const handleSaveNotebookLmUrl = () => {
+    const trimmed = notebookLmUrlInput.trim();
+    if (!trimmed) {
+      const def = resetNotebookLmUrl();
+      setNotebookLmUrlInput(def);
+      setNotebookLmError(null);
+      feedback?.showToast(`Default NotebookLM (${DEFAULT_NOTEBOOKLM_LABEL}) သို့ ပြန်သတ်မှတ်ပြီးပါပြီ။`, 'success');
+      return;
+    }
+    if (!isValidNotebookLmUrl(trimmed)) {
+      const msg =
+        'HTTPS https://notebooklm.google.com/... သို့မဟုတ် https://gemini.google.com/notebook/... URL သာ လက်ခံပါသည်။';
+      setNotebookLmError(msg);
+      feedback?.showToast(msg, 'warning', 5000);
+      return;
+    }
+    const saved = saveNotebookLmUrl(trimmed);
+    setNotebookLmUrlInput(saved);
+    setNotebookLmError(null);
+    feedback?.showToast(`NotebookLM URL ကို သိမ်းဆည်းပြီးပါပြီ (${getNotebookLmDisplayLabel(saved)})။`, 'success');
+  };
+
+  const handleResetNotebookLmUrl = () => {
+    const def = resetNotebookLmUrl();
+    setNotebookLmUrlInput(def);
+    setNotebookLmError(null);
+    feedback?.showToast(`Default NotebookLM (${DEFAULT_NOTEBOOKLM_LABEL}) သို့ ပြန်သတ်မှတ်ပြီးပါပြီ။`, 'success');
+  };
+
   const [lastDriveBackupTime, setLastDriveBackupTime] = useState<string | null>(() => {
     try {
       if (typeof localStorage !== 'undefined') {
@@ -1432,6 +1473,76 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               }
               className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             />
+          </div>
+        </div>
+      </PaperCard>
+
+      {/* NotebookLM One-Click Bridge Settings */}
+      <PaperCard className="space-y-4">
+        <SectionHeader
+          title="NotebookLM Bridge"
+          titleAs="h2"
+          subtitle="Lesson Source (.md) နှင့် 6-Control Audio Prompt ကို ဖွင့်မည့် Google NotebookLM Link ကို သတ်မှတ်ပါ"
+          icon={<BookOpen className="w-5 h-5 text-primary" />}
+        />
+
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="settings-notebooklm-url"
+              className="text-xs font-medium text-foreground"
+            >
+              Target Notebook URL
+            </label>
+            <span className="text-[11px] font-mono text-[var(--tone-indigo-fg)] bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] px-2 py-0.5 rounded-full">
+              {getNotebookLmDisplayLabel(notebookLmUrlInput)}
+            </span>
+          </div>
+
+          <input
+            id="settings-notebooklm-url"
+            data-testid="notebooklm-url-input"
+            type="url"
+            value={notebookLmUrlInput}
+            onChange={(e) => {
+              setNotebookLmUrlInput(e.target.value);
+              if (notebookLmError) setNotebookLmError(null);
+            }}
+            placeholder={DEFAULT_NOTEBOOKLM_URL}
+            className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
+          />
+
+          {notebookLmError && (
+            <p className="text-[11px] text-[var(--tone-rose-fg)] font-myanmar leading-[1.68] py-0.5">
+              {notebookLmError}
+            </p>
+          )}
+
+          <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+            Default: <span className="font-mono text-foreground">{DEFAULT_NOTEBOOKLM_LABEL}</span> •
+            ခွင့်ပြုသော URL မှာ <span className="font-mono">https://notebooklm.google.com/...</span> သို့မဟုတ်{' '}
+            <span className="font-mono">https://gemini.google.com/notebook/...</span> ဖြစ်ရပါမည်။
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              data-testid="notebooklm-url-save-btn"
+              onClick={handleSaveNotebookLmUrl}
+            >
+              Save URL
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              data-testid="notebooklm-url-reset-btn"
+              onClick={handleResetNotebookLmUrl}
+            >
+              Reset Default
+            </Button>
           </div>
         </div>
       </PaperCard>

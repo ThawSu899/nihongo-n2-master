@@ -1,0 +1,337 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  Headphones,
+  AlertTriangle,
+} from 'lucide-react';
+import { LessonPack } from '../../domain/models/types';
+import {
+  NOTEBOOKLM_MODES,
+  NOTEBOOKLM_OCR_GUARDRAIL_MY,
+  NotebookLmAudioMode,
+  NotebookLmMissedItem,
+  buildNotebookLmAudioPrompt,
+  buildNotebookLmSourceMarkdown,
+  getNotebookLmDisplayLabel,
+  getNotebookLmFilename,
+  getNotebookLmUrl,
+} from '../../services/notebooklm-bridge';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
+import { ModalShell } from './ui/ModalShell';
+import { Button } from './ui/Button';
+import { StatusBadge } from './ui/StatusBadge';
+
+export interface NotebookLmBridgeModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  pack: LessonPack;
+  missedItems?: NotebookLmMissedItem[];
+}
+
+export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
+  isOpen,
+  onClose,
+  pack,
+  missedItems = [],
+}) => {
+  const feedback = useUIFeedbackOptional();
+  const [mode, setMode] = useState<NotebookLmAudioMode>('deep');
+  const [focusNote, setFocusNote] = useState<string>('');
+  const [targetUrl, setTargetUrl] = useState<string>(() => getNotebookLmUrl());
+  const [copiedAction, setCopiedAction] = useState<'source' | 'prompt' | null>(null);
+  const [manualCopyKind, setManualCopyKind] = useState<'source' | 'prompt' | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTargetUrl(getNotebookLmUrl());
+      setCopiedAction(null);
+      setManualCopyKind(null);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!copiedAction) return;
+    const timer = window.setTimeout(() => setCopiedAction(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [copiedAction]);
+
+  const notebookLabel = useMemo(() => getNotebookLmDisplayLabel(targetUrl), [targetUrl]);
+
+  const sourceMarkdown = useMemo(
+    () => buildNotebookLmSourceMarkdown(pack, missedItems),
+    [pack, missedItems]
+  );
+
+  const audioPrompt = useMemo(
+    () => buildNotebookLmAudioPrompt(pack.title, pack.level, mode, focusNote),
+    [pack.title, pack.level, mode, focusNote]
+  );
+
+  const copyWithFallback = async (
+    text: string,
+    kind: 'source' | 'prompt',
+    successMessage: string
+  ) => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        setCopiedAction(kind);
+        setManualCopyKind(null);
+        feedback?.showToast(successMessage, 'success');
+        return;
+      }
+      throw new Error('Clipboard API unavailable');
+    } catch {
+      setManualCopyKind(kind);
+      feedback?.showToast(
+        'Clipboard အလိုအလျောက် ကူးမရပါ — အောက်က စာကွက်ထဲမှ Manual ကူးယူနိုင်ပါသည်။',
+        'warning',
+        5000
+      );
+    }
+  };
+
+  const handleCopySource = () => {
+    void copyWithFallback(
+      sourceMarkdown,
+      'source',
+      'Source Markdown ကို ကူးယူပြီးပါပြီ — NotebookLM တွင် Paste သို့မဟုတ် Source ထည့်နိုင်ပါသည်။'
+    );
+  };
+
+  const handleCopyPrompt = () => {
+    void copyWithFallback(
+      audioPrompt,
+      'prompt',
+      '6-Control Audio Prompt ကို ကူးယူပြီးပါပြီ — Audio Overview Custom Prompt တွင် Paste လုပ်ပါ။'
+    );
+  };
+
+  const handleDownloadMarkdown = () => {
+    try {
+      const filename = getNotebookLmFilename(pack);
+      const blob = new Blob([sourceMarkdown], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      feedback?.showToast(`${filename} ကို ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ။`, 'success');
+    } catch {
+      setManualCopyKind('source');
+      feedback?.showToast('ဖိုင်ဒေါင်းလုဒ် မအောင်မြင်ပါ — Source ကို Copy ကူးယူသုံးနိုင်ပါသည်။', 'warning');
+    }
+  };
+
+  const handleOpenNotebookLm = () => {
+    if (typeof window !== 'undefined') {
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  return (
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      size="lg"
+      placement="bottom-sheet"
+      icon={<Headphones className="w-5 h-5 text-[var(--tone-indigo-fg)]" />}
+      title="NotebookLM Audio Bridge"
+      subtitle={
+        <span className="font-myanmar leading-[1.68] py-0.5 block">
+          {pack.level} • {pack.title}
+        </span>
+      }
+      bodyClassName="p-4 sm:p-5 space-y-4 overflow-y-auto"
+    >
+      <div
+        data-testid="notebooklm-bridge-modal"
+        className="space-y-4 w-full min-w-0"
+      >
+        {/* Target Notebook Info & OCR Reminder */}
+        <div className="rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] p-3 space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--tone-amber-fg)] min-w-0">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+              <span className="font-myanmar leading-[1.68] py-0.5">
+                Physical Textbook Cross-Check
+              </span>
+            </div>
+            <StatusBadge tone="indigo" size="xs" className="font-mono shrink-0">
+              {notebookLabel}
+            </StatusBadge>
+          </div>
+          <p className="text-[11px] text-foreground font-myanmar leading-[1.68] py-0.5 break-words">
+            {NOTEBOOKLM_OCR_GUARDRAIL_MY}
+          </p>
+        </div>
+
+        {/* 6 Mode Pills */}
+        <div className="space-y-2">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground font-mono">
+            Audio Overview Mode
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {NOTEBOOKLM_MODES.map((m) => {
+              const active = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  data-testid={`notebooklm-mode-${m.id}`}
+                  aria-pressed={active}
+                  onClick={() => setMode(m.id)}
+                  className={`rounded-xl border px-2.5 py-2 text-left transition cursor-pointer min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active
+                      ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500/25 shadow-2xs'
+                      : 'bg-card border-border text-foreground hover:bg-[var(--surface-subtle)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-bold font-mono">{m.label}</span>
+                    <span className="text-[10px] text-muted-foreground font-mono shrink-0">
+                      {m.duration}
+                    </span>
+                  </div>
+                  <div className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
+                    {m.labelMy}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Optional Focus Note */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="notebooklm-focus-note"
+            className="text-xs font-medium text-foreground font-myanmar leading-[1.68] py-0.5 block"
+          >
+            ဦးစားပေး မှတ်ချက် (Optional Focus Note)
+          </label>
+          <input
+            id="notebooklm-focus-note"
+            type="text"
+            value={focusNote}
+            onChange={(e) => setFocusNote(e.target.value)}
+            placeholder="ဥပမာ — 〜ほど နဲ့ 〜くらい ကွာခြားချက်ကို အဓိကထားရှင်းပေးပါ"
+            className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground font-myanmar leading-[1.68] focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20"
+          />
+        </div>
+
+        {/* One-Click Actions */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            fullWidth
+            data-testid="notebooklm-copy-source-btn"
+            onClick={handleCopySource}
+            leftIcon={
+              copiedAction === 'source' ? (
+                <Check className="w-4 h-4 text-[var(--tone-emerald-fg)]" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )
+            }
+          >
+            {copiedAction === 'source' ? 'Copied Source (.md)' : 'Copy Source (.md)'}
+          </Button>
+
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            fullWidth
+            data-testid="notebooklm-download-md-btn"
+            onClick={handleDownloadMarkdown}
+            leftIcon={<Download className="w-4 h-4" />}
+          >
+            Download .md
+          </Button>
+
+          <Button
+            type="button"
+            variant="tint-indigo"
+            size="md"
+            fullWidth
+            data-testid="notebooklm-copy-prompt-btn"
+            onClick={handleCopyPrompt}
+            leftIcon={
+              copiedAction === 'prompt' ? (
+                <Check className="w-4 h-4 text-[var(--tone-emerald-fg)]" />
+              ) : (
+                <Headphones className="w-4 h-4" />
+              )
+            }
+          >
+            {copiedAction === 'prompt' ? 'Copied Audio Prompt' : 'Copy Audio Prompt'}
+          </Button>
+
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            fullWidth
+            data-testid="notebooklm-open-link-btn"
+            onClick={handleOpenNotebookLm}
+            rightIcon={<ExternalLink className="w-4 h-4 shrink-0" />}
+            className="min-w-0"
+          >
+            <span className="truncate">Open {notebookLabel}</span>
+          </Button>
+        </div>
+
+        {/* Graceful Manual Copy Fallback / Preview */}
+        {manualCopyKind && (
+          <div className="space-y-1.5 rounded-2xl border border-[var(--tone-amber-border)] bg-[var(--tone-amber-bg)] p-3">
+            <div className="text-[11px] font-semibold text-[var(--tone-amber-fg)] font-myanmar leading-[1.68] py-0.5">
+              {manualCopyKind === 'source'
+                ? 'Source Markdown (Manual Copy)'
+                : 'Audio Prompt (Manual Copy)'}
+            </div>
+            <textarea
+              readOnly
+              rows={6}
+              value={manualCopyKind === 'source' ? sourceMarkdown : audioPrompt}
+              onFocus={(e) => e.currentTarget.select()}
+              className="w-full bg-card border border-border rounded-xl p-2.5 text-[11px] font-mono text-foreground resize-y"
+            />
+          </div>
+        )}
+
+        <details className="rounded-2xl border border-border bg-[var(--surface-subtle)] p-3">
+          <summary className="text-xs font-semibold text-foreground cursor-pointer font-myanmar leading-[1.68] py-0.5">
+            Generated Audio Prompt &amp; Source Preview
+          </summary>
+          <div className="mt-2.5 space-y-2.5">
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono uppercase text-muted-foreground">
+                Custom Prompt ({mode})
+              </div>
+              <pre className="whitespace-pre-wrap break-words text-[11px] leading-[1.68] font-myanmar bg-card border border-border rounded-xl p-2.5 text-foreground max-h-40 overflow-y-auto">
+                {audioPrompt}
+              </pre>
+            </div>
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono uppercase text-muted-foreground">
+                Source Markdown ({getNotebookLmFilename(pack)})
+              </div>
+              <pre className="whitespace-pre-wrap break-words text-[11px] leading-relaxed font-mono bg-card border border-border rounded-xl p-2.5 text-foreground max-h-40 overflow-y-auto">
+                {sourceMarkdown}
+              </pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </ModalShell>
+  );
+};
