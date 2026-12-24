@@ -233,4 +233,20 @@ describe('NotebookLM One-Click Bridge Service', () => {
     expect(n3Text).not.toContain('"prov"');
     expect(n3Text).not.toMatch(/^\s*\{/m);
   });
+
+  it('vercel.json CSP connect-src allows Apps Script, its 302 redirect host, and *.n8n.cloud', () => {
+    const vercelConfig = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8')
+    ) as { headers?: Array<{ headers?: Array<{ key: string; value: string }> }> };
+    const cspHeader = (vercelConfig.headers || [])
+      .flatMap((block) => block.headers || [])
+      .find((h) => h.key.toLowerCase() === 'content-security-policy');
+    expect(cspHeader).toBeDefined();
+    const connectSrcMatch = (cspHeader?.value || '').match(/connect-src\s+([^;]+)/i);
+    expect(connectSrcMatch).not.toBeNull();
+    const connectSrc = connectSrcMatch?.[1] || '';
+    expect(connectSrc).toContain('https://script.google.com');
+    expect(connectSrc).toContain('https://script.googleusercontent.com');
+    expect(connectSrc).toContain('https://*.n8n.cloud');
+  });
 });
