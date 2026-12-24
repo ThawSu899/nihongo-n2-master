@@ -259,6 +259,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   const [stageAccuracies, setStageAccuracies] = useState<Record<number, number | undefined>>({});
   const stageCorrectCount = useRef<Record<number, { correct: number; total: number }>>({});
   const [showListeningKana, setShowListeningKana] = useState<boolean>(true);
+  const [showListeningTranscript, setShowListeningTranscript] = useState<boolean>(false);
 
   const markStageComplete = useCallback((stage: number) => {
     setCompletedStages((prev) => {
@@ -1653,8 +1654,21 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                           : '🔁 3x Shadowing Loop'}
                       </span>
                     </button>
+                    <button
+                      type="button"
+                      data-testid="listening-transcript-toggle"
+                      onClick={() => setShowListeningTranscript((prev) => !prev)}
+                      className="px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer border bg-card hover:bg-muted text-foreground border-border font-myanmar"
+                      title="စကားပြောစာသား၊ Kana နှင့် English ဘာသာပြန် ကြည့်မည်"
+                    >
+                      <span>
+                        {showListeningTranscript || hasAnsweredListening
+                          ? 'စာသား/Kana/EN ပိတ်မည်'
+                          : 'စာသား/Kana/EN ပြရန်'}
+                      </span>
+                    </button>
                   </div>
-                  {hasAnsweredListening && (
+                  {(hasAnsweredListening || showListeningTranscript) && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}

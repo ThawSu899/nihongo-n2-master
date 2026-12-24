@@ -21,6 +21,7 @@ import {
 import { db } from '../../data/db/dexie-db';
 import { ContentLoader } from '../../data/content/content-loader';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
@@ -287,11 +288,19 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
 
   // Native Speech
   const handleSpeak = (text: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ja-JP';
     utterance.rate = 0.9;
+    utterance.onerror = (e) => {
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(e.error));
+      }
+    };
     window.speechSynthesis.speak(utterance);
   };
 

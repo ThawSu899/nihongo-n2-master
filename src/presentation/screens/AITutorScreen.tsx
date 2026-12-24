@@ -74,6 +74,7 @@ import {
   buildLearnerDiagnosticDigest,
   getPersonalizationConsent,
 } from '../../domain/ai-learning/learner-context';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { Button } from '../components/ui/Button';
 import { PaperCard } from '../components/ui/PaperCard';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
@@ -898,7 +899,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       utterance.lang = 'ja-JP';
       utterance.rate = 0.92;
       utterance.onend = () => setSpeakingMessageId((cur) => (cur === messageId ? null : cur));
-      utterance.onerror = () => setSpeakingMessageId((cur) => (cur === messageId ? null : cur));
+      utterance.onerror = (e) => {
+        setSpeakingMessageId((cur) => (cur === messageId ? null : cur));
+        if (e.error !== 'canceled' && e.error !== 'interrupted') {
+          emitAudioWarning(formatTtsErrorMessage(e.error));
+        }
+      };
 
       setSpeakingMessageId(messageId);
       window.speechSynthesis.speak(utterance);

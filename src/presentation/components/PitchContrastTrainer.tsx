@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Volume2, Play, Sparkles, CheckCircle2, XCircle, Info, RefreshCw } from 'lucide-react';
 import { PitchPattern } from '../../domain/audio/pitch-accent';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { filterJapaneseVoices } from '../../services/audio-resiliency';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
@@ -304,9 +305,15 @@ export const PitchContrastTrainer: React.FC<PitchContrastTrainerProps> = ({
         }
 
         utterance.onend = () => resolve();
-        utterance.onerror = () => resolve();
+        utterance.onerror = (e) => {
+          if (e.error !== 'canceled' && e.error !== 'interrupted') {
+            emitAudioWarning(formatTtsErrorMessage(e.error));
+          }
+          resolve();
+        };
         window.speechSynthesis.speak(utterance);
       } catch {
+        emitAudioWarning(formatTtsErrorMessage());
         resolve();
       }
     });

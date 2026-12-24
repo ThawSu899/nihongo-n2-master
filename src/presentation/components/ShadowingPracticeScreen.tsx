@@ -33,6 +33,7 @@ import { SoundEqualizer } from './ui/SoundEqualizer';
 import kaiwaSupplementJson from '../../../content/supplements/kaiwa-scenarios.json';
 import { getDefaultShowFurigana } from '../../services/storage';
 import { VoiceMissingBanner } from './VoiceMissingBanner';
+import { emitAudioWarning, formatAudioFileErrorMessage } from '../../services/audio-warning';
 
 export interface KaiwaSpokenExpression {
   phraseJa: string;
@@ -496,8 +497,16 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
     userAudioPlayerRef.current = audio;
     setPlayingRecordedTurn(turnIndex);
     audio.onended = () => setPlayingRecordedTurn(null);
-    audio.onerror = () => setPlayingRecordedTurn(null);
-    audio.play().catch(() => setPlayingRecordedTurn(null));
+    audio.onerror = () => {
+      setPlayingRecordedTurn(null);
+      emitAudioWarning(formatAudioFileErrorMessage('recording'));
+    };
+    audio.play().catch((err: any) => {
+      setPlayingRecordedTurn(null);
+      emitAudioWarning(
+        formatAudioFileErrorMessage(err?.name === 'NotAllowedError' ? 'autoplay' : 'recording')
+      );
+    });
   };
 
   const handleCycleSpeed = () => {

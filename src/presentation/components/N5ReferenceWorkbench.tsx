@@ -25,6 +25,7 @@ import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
 import { SegmentedControl } from './ui/SegmentedControl';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { StatusBadge } from './ui/StatusBadge';
 
 export interface N5ReferenceWorkbenchProps {
@@ -77,11 +78,19 @@ export const N5ReferenceWorkbench: React.FC<N5ReferenceWorkbenchProps> = ({
   // Native Speech Synthesis
   const handleSpeak = (text: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ja-JP';
     utterance.rate = 0.9;
+    utterance.onerror = (ev) => {
+      if (ev.error !== 'canceled' && ev.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(ev.error));
+      }
+    };
     window.speechSynthesis.speak(utterance);
   };
 

@@ -22,6 +22,7 @@ import {
   DrillLifetimeStats,
 } from '../../services/drill-stats';
 import { addDrillItemToSrs } from '../../services/drill-srs-miner';
+import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 
 export type ConjugationDrillCategory = 'all' | 'conjugation' | 'keigo';
 export type ConjugationQuizMode = 'choice' | 'typing';
@@ -296,11 +297,19 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
   const currentItem = items[currentIdx];
 
   const handleSpeak = (text: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      emitAudioWarning(formatTtsErrorMessage('unsupported'));
+      return;
+    }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP';
     u.rate = 0.9;
+    u.onerror = (e) => {
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        emitAudioWarning(formatTtsErrorMessage(e.error));
+      }
+    };
     window.speechSynthesis.speak(u);
   };
 
