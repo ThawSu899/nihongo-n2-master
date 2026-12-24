@@ -1,0 +1,34 @@
+name: Export NotebookLM Master Bundles
+
+on:
+  push:
+    paths:
+      - 'content/packs/**'
+      - 'scripts/build-notebooklm-hub.mjs'
+  workflow_dispatch:
+
+jobs:
+  export-notebooklm:
+    name: Build dist-notebooklm Markdown Bundles
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compile Consolidated Lesson Markdown
+        run: npm run export:notebooklm
+
+      - name: Upload NotebookLM Master Bundles Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-notebooklm
+          path: dist-notebooklm/*.md
+          if-no-files-found: error
+          retention-days: 30

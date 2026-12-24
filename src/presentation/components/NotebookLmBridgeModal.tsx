@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Headphones,
   AlertTriangle,
+  RefreshCw,
 } from 'lucide-react';
 import { LessonPack } from '../../domain/models/types';
 import {
@@ -13,11 +14,15 @@ import {
   NOTEBOOKLM_OCR_GUARDRAIL_MY,
   NotebookLmAudioMode,
   NotebookLmMissedItem,
+  buildLessonSyncPayload,
   buildNotebookLmAudioPrompt,
   buildNotebookLmSourceMarkdown,
   getNotebookLmDisplayLabel,
   getNotebookLmFilename,
   getNotebookLmUrl,
+  isValidWebhookUrl,
+  loadNotebookLmSyncConfig,
+  syncLessonToOneNotebookHub,
 } from '../../services/notebooklm-bridge';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import { ModalShell } from './ui/ModalShell';
@@ -43,10 +48,17 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
   const [targetUrl, setTargetUrl] = useState<string>(() => getNotebookLmUrl());
   const [copiedAction, setCopiedAction] = useState<'source' | 'prompt' | null>(null);
   const [manualCopyKind, setManualCopyKind] = useState<'source' | 'prompt' | null>(null);
+  const [syncWebhookConfigured, setSyncWebhookConfigured] = useState<boolean>(() =>
+    isValidWebhookUrl(loadNotebookLmSyncConfig().syncWebhookUrl)
+  );
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
   useEffect(() => {
     if (isOpen) {
       setTargetUrl(getNotebookLmUrl());
+      const cfg = loadNotebookLmSyncConfig();
+      setMode(cfg.defaultMode);
+      setSyncWebhookConfigured(isValidWebhookUrl(cfg.syncWebhookUrl));
       setCopiedAction(null);
       setManualCopyKind(null);
     }
@@ -132,6 +144,31 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
   const handleOpenNotebookLm = () => {
     if (typeof window !== 'undefined') {
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const handleSyncNow = async () => {
+    const cfg = loadNotebookLmSyncConfig();
+    if (!isValidWebhookUrl(cfg.syncWebhookUrl)) {
+      feedback?.showToast(
+        'Settings → NotebookLM Bridge တွင် HTTPS Webhook URL အရင်သတ်မှတ်ပါ။',
+        'info'
+      );
+      return;
+    }
+    setIsSyncing(true);
+    try {
+      const { payload, updatedHistory } = buildLessonSyncPayload(pack, cfg, {
+        mode,
+        focusNote,
+        missedItems,
+      });
+      await syncLessonToOneNotebookHub(payload, cfg, {
+        updatedHistory,
+        onNotify: (msg, tone) => feedback?.showToast(msg, tone),
+      });
+    } finally {
+      setIsSyncing(false);
     }
   };
 
@@ -287,6 +324,28 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
             className="min-w-0"
           >
             <span className="truncate">Open {notebookLabel}</span>
+          </Button>
+        </div>
+
+        {/* Optional One-Click Auto-Sync to Rolling Google Doc Hub */}
+        <div className="rounded-2xl border border-border bg-[var(--surface-subtle)] p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 min-w-0">
+            {syncWebhookConfigured
+              ? 'Google Doc Hub သို့ နောက်ဆုံး သင်ခန်းစာ ၅ ခု Rolling Sync ပို့နိုင်ပါသည်။'
+              : 'Auto-Sync သုံးရန် Settings → NotebookLM Bridge တွင် Webhook URL ထည့်ပါ။'}
+          </p>
+          <Button
+            type="button"
+            variant="tint-indigo"
+            size="sm"
+            data-testid="notebooklm-sync-now-btn"
+            disabled={!syncWebhookConfigured}
+            loading={isSyncing}
+            onClick={handleSyncNow}
+            leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
+            className="shrink-0 w-full sm:w-auto"
+          >
+            Sync Now
           </Button>
         </div>
 

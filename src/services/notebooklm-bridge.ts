@@ -27,6 +27,47 @@ export const DEFAULT_NOTEBOOKLM_URL =
   'https://notebooklm.google.com/notebook/95ff88f3-9350-4657-9e5b-eb80b3747058';
 export const DEFAULT_NOTEBOOKLM_LABEL = 'TAK book Only';
 export const NOTEBOOKLM_URL_STORAGE_KEY = 'nihongo_notebooklm_url_v1';
+export const NOTEBOOKLM_SYNC_STORAGE_KEY = 'nihongo_notebooklm_sync_v1';
+export const MAX_ROLLING_HISTORY = 5;
+export const DEFAULT_NOTEBOOKLM_MODE: NotebookLmAudioMode = 'deep';
+
+export interface NotebookLmRollingEntry {
+  lessonKey: string;
+  level: string;
+  number: number;
+  title: string;
+  markdown: string;
+  updatedAt: string;
+}
+
+export interface NotebookLmSyncPayload {
+  secretToken?: string;
+  title: string;
+  notebookMode: NotebookLmAudioMode;
+  lessonMarkdown: string;
+  audioPrompt: string;
+  updatedAt: string;
+}
+
+export interface NotebookLmSyncConfig {
+  enabled: boolean;
+  syncWebhookUrl: string;
+  syncToken?: string;
+  defaultMode: NotebookLmAudioMode;
+  rollingHistory: NotebookLmRollingEntry[];
+  pendingSnapshot?: NotebookLmSyncPayload | null;
+  lastSyncedAt?: string | null;
+  lastDocUrl?: string | null;
+}
+
+export interface NotebookLmSyncResult {
+  ok: boolean;
+  docUrl?: string;
+  updatedAt?: string;
+  queued?: boolean;
+  skipped?: boolean;
+  reason?: string;
+}
 
 export const NOTEBOOKLM_MODES: readonly NotebookLmModeMeta[] = [
   { id: 'deep', label: 'Deep', labelMy: 'အသေးစိတ် နားလည်ရန်', duration: '15-20 min' },
@@ -137,8 +178,154 @@ function cleanText(value?: string): string {
   return (value || '').replace(/\s+/g, ' ').trim();
 }
 
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function stripBurmesePlaceholder(value?: string): string {
+  return cleanText(value)
+    .replace(/\s*\(\s*မြန်မာဘာသာပြန်\s*\)\s*$/g, '')
+    .trim();
+}
+
+function stripRepeatedLessonPrefix(level: string, number: number, rawTitle?: string): string {
+  let out = cleanText(rawTitle);
+  const re = new RegExp(`^${escapeRegExp(String(level))}\\s+Lesson\\s+${number}\\s*:\\s*`, 'i');
+  while (re.test(out)) {
+    out = out.replace(re, '').trim();
+  }
+  return out;
+}
+
+function pickDistinctBurmese(englishValue: string, ...candidates: Array<string | undefined>): string {
+  const enNorm = cleanText(englishValue).toLowerCase();
+  const cleaned = candidates.map((c) => stripBurmesePlaceholder(c)).filter(Boolean);
+  for (const c of cleaned) {
+    if (/[\u1000-\u104F]/.test(c) && c.toLowerCase() !== enNorm) return c;
+  }
+  for (const c of cleaned) {
+    if (c.toLowerCase() !== enNorm) return c;
+  }
+  return '';
+}
+
 function normalizeDedupKey(...parts: Array<string | undefined>): string {
   return parts.map((p) => cleanText(p).toLowerCase()).join('|');
+}
+
+/**
+ * Validates an auto-sync webhook URL (HTTPS only; script.google.com or *.n8n.cloud).
+ */
+export function isValidWebhookUrl(rawUrl: string): boolean {
+  if (typeof rawUrl !== 'string') return false;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return false;
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'script.google.com') return true;
+    if (host.endsWith('.n8n.cloud') && host.length > '.n8n.cloud'.length) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Sanitizes a webhook URL; returns normalized HTTPS URL for script.google.com or *.n8n.cloud,
+ * or empty string for invalid/non-HTTPS/credentials/untrusted origins.
+ */
+export function sanitizeWebhookUrl(rawUrl: string): string {
+  if (!isValidWebhookUrl(rawUrl)) return '';
+  return new URL(rawUrl.trim()).toString();
+}
+
+export function getDefaultSyncConfig(): NotebookLmSyncConfig {
+  return {
+    enabled: false,
+    syncWebhookUrl: '',
+    syncToken: '',
+    defaultMode: DEFAULT_NOTEBOOKLM_MODE,
+    rollingHistory: [],
+    pendingSnapshot: null,
+    lastSyncedAt: null,
+    lastDocUrl: null,
+  };
+}
+
+function isValidMode(mode: unknown): mode is NotebookLmAudioMode {
+  return typeof mode === 'string' && mode in MODE_PROFILES;
+}
+
+export function loadNotebookLmSyncConfig(): NotebookLmSyncConfig {
+  const defaults = getDefaultSyncConfig();
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
+    return defaults;
+  }
+  try {
+    const raw = localStorage.getItem(NOTEBOOKLM_SYNC_STORAGE_KEY);
+    if (!raw) return defaults;
+    const parsed = JSON.parse(raw) as Partial<NotebookLmSyncConfig>;
+    return {
+      enabled: Boolean(parsed.enabled),
+      syncWebhookUrl: sanitizeWebhookUrl(parsed.syncWebhookUrl || ''),
+      syncToken: typeof parsed.syncToken === 'string' ? parsed.syncToken : '',
+      defaultMode: isValidMode(parsed.defaultMode) ? parsed.defaultMode : DEFAULT_NOTEBOOKLM_MODE,
+      rollingHistory: Array.isArray(parsed.rollingHistory)
+        ? parsed.rollingHistory
+            .filter(
+              (e): e is NotebookLmRollingEntry =>
+                Boolean(e && typeof e.lessonKey === 'string' && typeof e.markdown === 'string')
+            )
+            .slice(0, MAX_ROLLING_HISTORY)
+        : [],
+      pendingSnapshot: parsed.pendingSnapshot || null,
+      lastSyncedAt: typeof parsed.lastSyncedAt === 'string' ? parsed.lastSyncedAt : null,
+      lastDocUrl: typeof parsed.lastDocUrl === 'string' ? parsed.lastDocUrl : null,
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+export function saveNotebookLmSyncConfig(
+  patch: Partial<NotebookLmSyncConfig>
+): NotebookLmSyncConfig {
+  const current = loadNotebookLmSyncConfig();
+  const next: NotebookLmSyncConfig = {
+    ...current,
+    ...patch,
+    syncWebhookUrl:
+      patch.syncWebhookUrl !== undefined
+        ? sanitizeWebhookUrl(patch.syncWebhookUrl)
+        : current.syncWebhookUrl,
+    defaultMode:
+      patch.defaultMode !== undefined && isValidMode(patch.defaultMode)
+        ? patch.defaultMode
+        : current.defaultMode,
+    rollingHistory: (patch.rollingHistory ?? current.rollingHistory).slice(0, MAX_ROLLING_HISTORY),
+  };
+  if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(NOTEBOOKLM_SYNC_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+  return next;
+}
+
+export function upsertRollingHistory(
+  existing: NotebookLmRollingEntry[],
+  entry: NotebookLmRollingEntry,
+  maxItems = MAX_ROLLING_HISTORY
+): NotebookLmRollingEntry[] {
+  const filtered = existing.filter((item) => item.lessonKey !== entry.lessonKey);
+  return [entry, ...filtered].slice(0, Math.max(1, maxItems));
 }
 
 /**
@@ -151,12 +338,20 @@ export function buildNotebookLmSourceMarkdown(
   missedItems: NotebookLmMissedItem[] = []
 ): string {
   const lines: string[] = [];
-  const lessonHeading = `${pack.level} Lesson ${pack.number}: ${cleanText(pack.title)}`;
-  const titleMy = cleanText(pack.titleMyanmar || pack.titleMy);
+  const coreTitle = stripRepeatedLessonPrefix(pack.level, pack.number, pack.title);
+  const lessonHeading = coreTitle
+    ? `${pack.level} Lesson ${pack.number}: ${coreTitle}`
+    : `${pack.level} Lesson ${pack.number}`;
+  const rawTitleMy = stripBurmesePlaceholder(pack.titleMyanmar || pack.titleMy);
+  const cleanedTitleMy = stripRepeatedLessonPrefix(pack.level, pack.number, rawTitleMy);
+  const showTitleMy =
+    cleanedTitleMy &&
+    cleanedTitleMy.toLowerCase() !== coreTitle.toLowerCase() &&
+    cleanedTitleMy.toLowerCase() !== lessonHeading.toLowerCase();
 
   lines.push(`# ${lessonHeading}`);
-  if (titleMy) {
-    lines.push(`- **Burmese Title:** ${titleMy}`);
+  if (showTitleMy) {
+    lines.push(`- **Burmese Title:** ${cleanedTitleMy}`);
   }
   lines.push(`- **Level:** ${pack.level}`);
   lines.push('');
@@ -172,17 +367,21 @@ export function buildNotebookLmSourceMarkdown(
     seenGrammar.add(key);
 
     const meaningEn = cleanText(g.meaning);
-    const meaningMy = cleanText(g.meaningMyanmar || g.meaningMy);
+    const meaningMy = pickDistinctBurmese(meaningEn, g.meaningMyanmar, g.meaningMy);
     const formation = cleanText(g.formation);
     const expEn = cleanText(g.explanation?.en);
-    const expMy = cleanText(g.explanationMy || g.explanation?.my);
+    const expMy = pickDistinctBurmese(expEn, g.explanationMy, g.explanation?.my);
 
     grammarRows.push(`### ${cleanText(g.pattern)}`);
     if (formation) grammarRows.push(`- **Formation:** ${formation}`);
     if (meaningEn) grammarRows.push(`- **English:** ${meaningEn}`);
     if (meaningMy) grammarRows.push(`- **Burmese:** ${meaningMy}`);
-    if (expEn) grammarRows.push(`- **Explanation (EN):** ${expEn}`);
-    if (expMy) grammarRows.push(`- **Explanation (MY):** ${expMy}`);
+    if (expEn && expEn.toLowerCase() !== meaningEn.toLowerCase()) {
+      grammarRows.push(`- **Explanation (EN):** ${expEn}`);
+    }
+    if (expMy && expMy.toLowerCase() !== meaningMy.toLowerCase()) {
+      grammarRows.push(`- **Explanation (MY):** ${expMy}`);
+    }
     grammarRows.push('');
   }
   if (grammarRows.length > 0) {
@@ -199,10 +398,11 @@ export function buildNotebookLmSourceMarkdown(
     if (!key || seenVocab.has(key)) continue;
     seenVocab.add(key);
 
-    const meaningMy = cleanText(v.meaningMyanmar || v.myanmar || v.meaningMy || v.my);
+    const en = cleanText(v.en);
+    const meaningMy = pickDistinctBurmese(en, v.meaningMyanmar, v.myanmar, v.meaningMy, v.my);
     vocabRows.push(`- **Japanese:** ${cleanText(v.ja)}`);
     if (cleanText(v.kana)) vocabRows.push(`  - **Reading:** ${cleanText(v.kana)}`);
-    if (cleanText(v.en)) vocabRows.push(`  - **English:** ${cleanText(v.en)}`);
+    if (en) vocabRows.push(`  - **English:** ${en}`);
     if (meaningMy) vocabRows.push(`  - **Burmese:** ${meaningMy}`);
   }
   if (vocabRows.length > 0) {
@@ -220,14 +420,15 @@ export function buildNotebookLmSourceMarkdown(
     if (!key || seenKanji.has(key)) continue;
     seenKanji.add(key);
 
-    const meaningMy = cleanText(k.meaningMyanmar || k.myanmar || k.meaningMy);
+    const en = cleanText(k.meaning);
+    const meaningMy = pickDistinctBurmese(en, k.meaningMyanmar, k.myanmar, k.meaningMy);
     const onyomi = (k.onyomi || []).map(cleanText).filter(Boolean).join('、');
     const kunyomi = (k.kunyomi || []).map(cleanText).filter(Boolean).join('、');
 
     kanjiRows.push(`### ${cleanText(k.char)}`);
     if (onyomi) kanjiRows.push(`- **Onyomi:** ${onyomi}`);
     if (kunyomi) kanjiRows.push(`- **Kunyomi:** ${kunyomi}`);
-    if (cleanText(k.meaning)) kanjiRows.push(`- **English:** ${cleanText(k.meaning)}`);
+    if (en) kanjiRows.push(`- **English:** ${en}`);
     if (meaningMy) kanjiRows.push(`- **Burmese:** ${meaningMy}`);
 
     const seenEx = new Set<string>();
@@ -236,10 +437,11 @@ export function buildNotebookLmSourceMarkdown(
       const exKey = normalizeDedupKey(ex.word, ex.reading);
       if (!exKey || seenEx.has(exKey)) continue;
       seenEx.add(exKey);
-      const exMy = cleanText(ex.meaningMyanmar || ex.meaningMy);
+      const exEn = cleanText(ex.meaning);
+      const exMy = pickDistinctBurmese(exEn, ex.meaningMy, ex.meaningMyanmar);
       const parts = [cleanText(ex.word)];
       if (cleanText(ex.reading)) parts.push(`(${cleanText(ex.reading)})`);
-      if (cleanText(ex.meaning)) parts.push(`— EN: ${cleanText(ex.meaning)}`);
+      if (exEn) parts.push(`— EN: ${exEn}`);
       if (exMy) parts.push(`| MY: ${exMy}`);
       exLines.push(`  - ${parts.join(' ')}`);
     }
@@ -263,10 +465,11 @@ export function buildNotebookLmSourceMarkdown(
     if (!key || seenSent.has(key)) continue;
     seenSent.add(key);
 
-    const my = cleanText(s.translationMy || s.meaningMy || s.translation?.my);
+    const en = cleanText(s.translation?.en);
+    const my = pickDistinctBurmese(en, s.translationMy, s.meaningMy, s.translation?.my);
     sentRows.push(`- **Japanese:** ${cleanText(s.ja)}`);
     if (cleanText(s.kana)) sentRows.push(`  - **Reading:** ${cleanText(s.kana)}`);
-    if (cleanText(s.translation?.en)) sentRows.push(`  - **English:** ${cleanText(s.translation.en)}`);
+    if (en) sentRows.push(`  - **English:** ${en}`);
     if (my) sentRows.push(`  - **Burmese:** ${my}`);
   }
   if (sentRows.length > 0) {
@@ -284,21 +487,20 @@ export function buildNotebookLmSourceMarkdown(
     if (cleanText(pack.reading.kanaText)) {
       lines.push(`- **Reading:** ${cleanText(pack.reading.kanaText)}`);
     }
-    if (cleanText(pack.reading.translation)) {
-      lines.push(`- **English:** ${cleanText(pack.reading.translation)}`);
-    }
-    if (cleanText(pack.reading.translationMy)) {
-      lines.push(`- **Burmese:** ${cleanText(pack.reading.translationMy)}`);
-    }
+    const rEn = cleanText(pack.reading.translation);
+    const rMy = pickDistinctBurmese(rEn, pack.reading.translationMy);
+    if (rEn) lines.push(`- **English:** ${rEn}`);
+    if (rMy) lines.push(`- **Burmese:** ${rMy}`);
     const seenGloss = new Set<string>();
     const glossRows: string[] = [];
     for (const item of pack.reading.glossary || []) {
       const gKey = normalizeDedupKey(item.term, item.reading);
       if (!gKey || seenGloss.has(gKey)) continue;
       seenGloss.add(gKey);
-      const gMy = cleanText(item.meaningMyanmar || item.meaningMy);
+      const gEn = cleanText(item.meaning);
+      const gMy = pickDistinctBurmese(gEn, item.meaningMy, item.meaningMyanmar);
       glossRows.push(
-        `  - **${cleanText(item.term)}** (${cleanText(item.reading)}) — EN: ${cleanText(item.meaning)}${gMy ? ` | MY: ${gMy}` : ''}`
+        `  - **${cleanText(item.term)}** (${cleanText(item.reading)}) — EN: ${gEn}${gMy ? ` | MY: ${gMy}` : ''}`
       );
     }
     if (glossRows.length > 0) {
@@ -460,4 +662,193 @@ export function buildNotebookLmAudioPrompt(
   }
 
   return lines.join('\n');
+}
+
+/**
+ * Formats up to the latest 5 deduplicated lessons into one rolling hub Markdown document.
+ * Reuses buildNotebookLmSourceMarkdown when latestPack is provided (no duplicate formatter logic).
+ */
+export function formatRollingHubMarkdown(
+  entries: NotebookLmRollingEntry[],
+  latestPack?: LessonPack
+): string {
+  let merged = [...entries];
+  if (latestPack) {
+    const coreTitle = stripRepeatedLessonPrefix(
+      latestPack.level,
+      latestPack.number,
+      latestPack.title
+    );
+    const key = `${latestPack.level}-L${latestPack.number}`;
+    merged = upsertRollingHistory(merged, {
+      lessonKey: key,
+      level: latestPack.level,
+      number: latestPack.number,
+      title: coreTitle ? `${latestPack.level} Lesson ${latestPack.number}: ${coreTitle}` : `${latestPack.level} Lesson ${latestPack.number}`,
+      markdown: buildNotebookLmSourceMarkdown(latestPack),
+      updatedAt: new Date().toISOString(),
+    });
+  } else {
+    // Deduplicate existing list & cap to 5
+    const seen = new Set<string>();
+    const deduped: NotebookLmRollingEntry[] = [];
+    for (const e of merged) {
+      if (!e.lessonKey || seen.has(e.lessonKey)) continue;
+      seen.add(e.lessonKey);
+      deduped.push(e);
+      if (deduped.length >= MAX_ROLLING_HISTORY) break;
+    }
+    merged = deduped;
+  }
+
+  const lines: string[] = [
+    '# Nihongo-N2-Master Active Lesson Hub',
+    `- **Rolling Lessons Included:** ${merged.length} / ${MAX_ROLLING_HISTORY}`,
+    '',
+    `> ⚠️ ${NOTEBOOKLM_OCR_GUARDRAIL_MY}`,
+    '',
+    '---',
+    '',
+  ];
+
+  for (const entry of merged) {
+    lines.push(entry.markdown.trim());
+    lines.push('');
+    lines.push('---');
+    lines.push('');
+  }
+
+  return lines.join('\n').trim() + '\n';
+}
+
+export function buildLessonSyncPayload(
+  pack: LessonPack,
+  config: NotebookLmSyncConfig,
+  options?: {
+    mode?: NotebookLmAudioMode;
+    focusNote?: string;
+    missedItems?: NotebookLmMissedItem[];
+  }
+): { payload: NotebookLmSyncPayload; updatedHistory: NotebookLmRollingEntry[] } {
+  const mode = options?.mode ?? config.defaultMode ?? DEFAULT_NOTEBOOKLM_MODE;
+  const nowIso = new Date().toISOString();
+  const coreTitle = stripRepeatedLessonPrefix(pack.level, pack.number, pack.title);
+  const displayTitle = coreTitle
+    ? `${pack.level} Lesson ${pack.number}: ${coreTitle}`
+    : `${pack.level} Lesson ${pack.number}`;
+  const lessonKey = `${pack.level}-L${pack.number}`;
+
+  const entry: NotebookLmRollingEntry = {
+    lessonKey,
+    level: pack.level,
+    number: pack.number,
+    title: displayTitle,
+    markdown: buildNotebookLmSourceMarkdown(pack, options?.missedItems || []),
+    updatedAt: nowIso,
+  };
+
+  const updatedHistory = upsertRollingHistory(config.rollingHistory, entry, MAX_ROLLING_HISTORY);
+  const payload: NotebookLmSyncPayload = {
+    ...(config.syncToken ? { secretToken: config.syncToken } : {}),
+    title: displayTitle,
+    notebookMode: mode,
+    lessonMarkdown: formatRollingHubMarkdown(updatedHistory),
+    audioPrompt: buildNotebookLmAudioPrompt(displayTitle, pack.level, mode, options?.focusNote),
+    updatedAt: nowIso,
+  };
+
+  return { payload, updatedHistory };
+}
+
+/**
+ * Sends a rolling hub payload to the configured Apps Script / n8n HTTPS webhook using
+ * Content-Type: text/plain;charset=utf-8 to avoid Apps Script CORS preflight.
+ * Never throws or blocks lesson completion; queues pendingSnapshot on failure/offline.
+ */
+export async function syncLessonToOneNotebookHub(
+  payload: NotebookLmSyncPayload,
+  config: NotebookLmSyncConfig,
+  options?: {
+    fetchImpl?: typeof fetch;
+    onNotify?: (message: string, tone: 'success' | 'warning' | 'info') => void;
+    updatedHistory?: NotebookLmRollingEntry[];
+  }
+): Promise<NotebookLmSyncResult> {
+  const safeUrl = sanitizeWebhookUrl(config.syncWebhookUrl);
+  if (!safeUrl) {
+    return {
+      ok: false,
+      skipped: true,
+      reason: 'Webhook URL မသတ်မှတ်ရသေးပါ (သို့မဟုတ် HTTPS URL မမှန်ကန်ပါ)။',
+    };
+  }
+
+  const nextHistory = options?.updatedHistory ?? config.rollingHistory;
+
+  // Offline handling: queue pending snapshot silently
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    saveNotebookLmSyncConfig({
+      rollingHistory: nextHistory,
+      pendingSnapshot: payload,
+    });
+    const reason = 'Offline ဖြစ်နေသဖြင့် NotebookLM Hub sync ကို စောင့်ဆိုင်းစာရင်းတွင် သိမ်းဆည်းထားပါသည်။';
+    options?.onNotify?.(reason, 'info');
+    return { ok: false, queued: true, reason };
+  }
+
+  const fetchFn = options?.fetchImpl ?? (typeof fetch === 'function' ? fetch : undefined);
+  if (!fetchFn) {
+    saveNotebookLmSyncConfig({
+      rollingHistory: nextHistory,
+      pendingSnapshot: payload,
+    });
+    return { ok: false, queued: true, reason: 'Fetch API unavailable' };
+  }
+
+  try {
+    const res = await fetchFn(safeUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    let data: { ok?: boolean; docUrl?: string; updatedAt?: string; error?: string } = {};
+    try {
+      data = (await res.json()) as typeof data;
+    } catch {
+      // Allow plain 200 OK responses without JSON body
+      data = { ok: true, updatedAt: payload.updatedAt };
+    }
+
+    if (data.ok === false) {
+      throw new Error(data.error || 'Webhook returned ok=false');
+    }
+
+    const syncedAt = data.updatedAt || payload.updatedAt;
+    saveNotebookLmSyncConfig({
+      rollingHistory: nextHistory,
+      pendingSnapshot: null,
+      lastSyncedAt: syncedAt,
+      lastDocUrl: data.docUrl || config.lastDocUrl || null,
+    });
+    options?.onNotify?.('NotebookLM Hub Google Doc သို့ Sync ပြီးပါပြီ။', 'success');
+    return {
+      ok: true,
+      docUrl: data.docUrl,
+      updatedAt: syncedAt,
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Network error';
+    saveNotebookLmSyncConfig({
+      rollingHistory: nextHistory,
+      pendingSnapshot: payload,
+    });
+    const reason = `NotebookLM Sync မအောင်မြင်ပါ (${msg}) — နောက်တစ်ကြိမ်အတွက် သိမ်းထားပါသည်။`;
+    options?.onNotify?.(reason, 'warning');
+    return { ok: false, queued: true, reason };
+  }
 }
