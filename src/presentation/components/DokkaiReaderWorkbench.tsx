@@ -30,6 +30,7 @@ import {
 import { useGlobalShortcuts, useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { KanjiDetail, getOrDecomposeKanji, isKanjiChar } from '../../domain/dictionary/kanji-catalog';
 import {
+  dedupePassageGlossaryChips,
   filterGlossaryForPassage,
   loadCachedCrossLessonGlossary,
   loadMinedWordTerms,
@@ -194,14 +195,18 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     };
   }, [activePassage.id]);
 
-  // Merge current lesson vocab + pack.reading.glossary + cached cross-lesson vocab,
-  // filtered to entries appearing in this passage so tokenization stays fast on mobile.
+  // Merge curated reading.glossary + lesson vocab + cached cross-lesson vocab,
+  // filtered to this passage and deduplicated so overlapping chips never repeat.
   const matchedPassageGlossary = useMemo<DokkaiGlossaryItem[]>(() => {
-    const combined = mergeGlossaryItems(activePassage.glossary, [
-      ...extraGlossary,
-      ...cachedCrossLessonGlossary,
-    ]);
-    return filterGlossaryForPassage(activePassage.fullText, combined);
+    const combined = mergeGlossaryItems(
+      extraGlossary,
+      mergeGlossaryItems(activePassage.glossary, cachedCrossLessonGlossary)
+    );
+    const matched = filterGlossaryForPassage(activePassage.fullText, combined);
+    const priorityTerms = new Set(
+      [...extraGlossary, ...activePassage.glossary].map((g) => g.term.normalize('NFKC').trim())
+    );
+    return dedupePassageGlossaryChips(matched, priorityTerms);
   }, [activePassage.fullText, activePassage.glossary, extraGlossary, cachedCrossLessonGlossary]);
 
   // Hydrate saved SRS badges from IndexedDB across reloads and passage switches
@@ -339,9 +344,15 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     sentenceText: string
   ) => {
     e.stopPropagation();
+    const normalizedItem: DokkaiGlossaryItem = {
+      ...item,
+      meaningEn: item.meaningEn || (item as unknown as { meaning?: string }).meaning || '',
+      meaningMy:
+        item.meaningMy || (item as unknown as { meaningMyanmar?: string }).meaningMyanmar || '',
+    };
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
     setMinerPopover({
-      item,
+      item: normalizedItem,
       sentenceContext: sentenceText,
       position: {
         x: Math.min(window.innerWidth - 320, Math.max(16, rect.left)),

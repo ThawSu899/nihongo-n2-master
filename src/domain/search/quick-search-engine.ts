@@ -15,19 +15,95 @@ import {
 import { N5_COMMON_MISTAKES_CATALOG } from '../curriculum/n5-common-mistakes-catalog';
 import { db } from '../../data/db/dexie-db';
 import { SRSCard } from '../models/types';
+import curriculumMapJson from '../../../content/curriculum-map.json';
 
 export interface QuickSearchResult {
   id: string;
-  category: 'kanji' | 'vocab' | 'grammar' | 'srs_card' | 'counter' | 'expression' | 'trap';
+  category: 'lesson' | 'kanji' | 'vocab' | 'grammar' | 'srs_card' | 'counter' | 'expression' | 'trap';
   title: string;
   reading?: string;
   meaningEn: string;
   meaningMy?: string;
   badge: string;
   detail?: string;
+  lessonId?: string;
   kanjiData?: KanjiDetail;
   srsCardData?: SRSCard;
   referenceTab?: 'counters' | 'expressions' | 'mistakes';
+}
+
+const BURMESE_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
+
+function normalizeBurmeseDigits(input: string): string {
+  return input.replace(/[၀-၉]/g, (ch) => String(BURMESE_DIGITS.indexOf(ch)));
+}
+
+/**
+ * Matches a curriculum lesson item against common search patterns including:
+ * `"Lesson 14"`, `"lesson14"`, `"L14"`, `"l 14"`, `"14"`, `"day 14"`,
+ * `"n5.l14"`, `"n5 l14"`, `"n5-14"`, `"အခန်း 14"`, Burmese digits (`၁၄`),
+ * plus title, Burmese title, ID, and grammar topics.
+ */
+export function matchesLessonQuery(
+  item: {
+    id: string;
+    level?: string;
+    number?: number;
+    title: string;
+    titleMy?: string;
+    grammarTopics?: string[];
+  },
+  rawQuery: string
+): boolean {
+  const q = normalizeBurmeseDigits(rawQuery).trim().toLowerCase();
+  if (!q) return true;
+
+  const idLower = item.id.toLowerCase();
+  const levelLower = (item.level || idLower.split('.')[0] || '').toLowerCase();
+  const numFromId = idLower.match(/\.l0*(\d+)/)?.[1];
+  const lessonNum = item.number !== undefined ? String(item.number) : numFromId || '';
+  const paddedNum = lessonNum ? lessonNum.padStart(2, '0') : '';
+
+  if (
+    item.title.toLowerCase().includes(q) ||
+    (item.titleMy || '').toLowerCase().includes(q) ||
+    idLower.includes(q) ||
+    (item.grammarTopics || []).some((t) => t.toLowerCase().includes(q))
+  ) {
+    return true;
+  }
+
+  // Exact/normalized pattern match: "lesson 14", "l14", "14", "n5.l14", "n5 lesson 14", "day 14", "အခန်း 14"
+  const compact = q.replace(/[\s._-]+/g, '');
+  if (
+    lessonNum &&
+    (compact === lessonNum ||
+      compact === paddedNum ||
+      compact === `l${lessonNum}` ||
+      compact === `l${paddedNum}` ||
+      compact === `lesson${lessonNum}` ||
+      compact === `lesson${paddedNum}` ||
+      compact === `day${lessonNum}` ||
+      compact === `d${lessonNum}` ||
+      compact === `${levelLower}l${lessonNum}` ||
+      compact === `${levelLower}l${paddedNum}` ||
+      compact === `${levelLower}lesson${lessonNum}` ||
+      compact === `${levelLower}${lessonNum}` ||
+      compact === `${levelLower}${paddedNum}`)
+  ) {
+    return true;
+  }
+
+  const patternMatch = q.match(
+    /^(?:(n[2345])[\s._-]*)?(?:lesson|les|day|အခန်း|သင်ခန်းစာ|l|d)?[\s._-]*0*(\d+)$/
+  );
+  if (patternMatch && lessonNum) {
+    const [, qLevel, qNum] = patternMatch;
+    if (qLevel && qLevel !== levelLower) return false;
+    return qNum === lessonNum;
+  }
+
+  return false;
 }
 
 // Curated high-frequency JLPT N2 grammar patterns for instant lookup
@@ -125,6 +201,36 @@ export class QuickSearchEngine {
 
     const results: QuickSearchResult[] = [];
     const seenIds = new Set<string>();
+
+    // 0. Search Curriculum Lessons (all 174 N5-N2 lessons: "Lesson 14", "L14", "14", "n5.l14")
+    const lessonItems = curriculumMapJson as Array<{
+      id: string;
+      level: string;
+      number?: number;
+      title: string;
+      titleMy?: string;
+      grammarTopics?: string[];
+    }>;
+    for (const lesson of lessonItems) {
+      if (matchesLessonQuery(lesson, cleanQuery)) {
+        const resId = `lesson_${lesson.id}`;
+        if (!seenIds.has(resId)) {
+          seenIds.add(resId);
+          const num = lesson.number ?? Number(lesson.id.match(/\.l0*(\d+)/)?.[1] || 0);
+          results.push({
+            id: resId,
+            category: 'lesson',
+            title: `Lesson ${num}: ${lesson.title}`,
+            reading: lesson.id.toUpperCase(),
+            meaningEn: (lesson.grammarTopics || []).join(' · ') || lesson.title,
+            meaningMy: lesson.titleMy,
+            badge: `${lesson.level} L${num}`,
+            detail: lesson.id,
+            lessonId: lesson.id,
+          });
+        }
+      }
+    }
 
     // 1. Search Curated Kanji Catalog
     for (const [char, k] of Object.entries(CURATED_KANJI_CATALOG)) {
@@ -440,6 +546,17 @@ export class QuickSearchEngine {
         const aExact = a.title.toLowerCase() === cleanQuery ? 1 : 0;
         const bExact = b.title.toLowerCase() === cleanQuery ? 1 : 0;
         if (aExact !== bExact) return bExact - aExact;
+
+        const aLessonExact = a.category === 'lesson' ? 1 : 0;
+        const bLessonExact = b.category === 'lesson' ? 1 : 0;
+        if (
+          aLessonExact !== bLessonExact &&
+          /^(?:n[2345][\s._-]*)?(?:lesson|les|day|အခန်း|သင်ခန်းစာ|l|d)?[\s._-]*\d+$/i.test(
+            normalizeBurmeseDigits(cleanQuery)
+          )
+        ) {
+          return bLessonExact - aLessonExact;
+        }
 
         const aStarts = a.title.toLowerCase().startsWith(cleanQuery) ? 1 : 0;
         const bStarts = b.title.toLowerCase().startsWith(cleanQuery) ? 1 : 0;

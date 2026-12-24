@@ -831,9 +831,11 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
             spkLower.includes('tanaka') ||
             spkLower.includes('sensei');
 
-          // Prioritize Burmese translation over English
+          // Prioritize Burmese translation, and also show English subtitle when available
           const burmeseText = turn.myanmar || turn.translationMy || turn.my;
-          const displayTranslation = burmeseText || turn.english || turn.en;
+          const englishText = turn.english || turn.en;
+          const displayTranslation = burmeseText || englishText;
+          const showSecondaryEnglish = Boolean(burmeseText && englishText && englishText !== burmeseText);
 
           return (
             <PaperCard
@@ -969,17 +971,16 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 </div>
               )}
 
-              {/* Japanese dialogue line with Furigana Toggle */}
-              <div className="text-base sm:text-lg font-japanese font-medium text-foreground leading-relaxed">
-                {showFurigana && turn.kana && turn.kana !== turn.ja ? (
-                  <ruby>
-                    {turn.ja || turn.text}
-                    <rt className="text-xs text-[var(--tone-indigo-fg)] font-mono font-normal opacity-85 select-none">
-                      {turn.kana}
-                    </rt>
-                  </ruby>
-                ) : (
-                  turn.ja || turn.text
+              {/* Japanese dialogue line with Furigana/Kana Toggle */}
+              <div className="text-base sm:text-lg font-japanese font-medium text-foreground leading-relaxed space-y-1">
+                <div>{turn.ja || turn.text}</div>
+                {showFurigana && turn.kana && turn.kana !== turn.ja && (
+                  <div
+                    data-testid={`shadowing-turn-kana-${i}`}
+                    className="text-xs sm:text-sm text-[var(--tone-indigo-fg)] font-japanese font-normal opacity-90 leading-relaxed"
+                  >
+                    {turn.kana}
+                  </div>
                 )}
               </div>
 
@@ -1085,9 +1086,19 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 </div>
               )}
 
-              {/* Translation: Burmese prioritized, fallback to English */}
-              <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-[1.68] py-0.5">
-                {displayTranslation}
+              {/* Translation: Burmese prioritized + English subtitle */}
+              <div className="space-y-1">
+                <div className="text-xs sm:text-sm text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                  {displayTranslation}
+                </div>
+                {showSecondaryEnglish && (
+                  <div
+                    data-testid={`shadowing-turn-en-${i}`}
+                    className="text-[11px] sm:text-xs text-muted-foreground/85 font-sans leading-relaxed"
+                  >
+                    {englishText}
+                  </div>
+                )}
               </div>
             </PaperCard>
           );

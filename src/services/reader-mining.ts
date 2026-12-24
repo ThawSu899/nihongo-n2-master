@@ -19,7 +19,7 @@ export function buildGlossaryFromReadingPack(pack: LessonPack): DokkaiGlossaryIt
   return raw
     .filter((g) => g && typeof g.term === 'string' && g.term.trim().length > 0)
     .map((g) => ({
-      term: g.term.trim(),
+      term: g.term.normalize('NFKC').trim(),
       reading: g.reading || '',
       meaningEn: g.meaning || '',
       meaningMy: g.meaningMy || g.meaningMyanmar || '',
@@ -28,7 +28,7 @@ export function buildGlossaryFromReadingPack(pack: LessonPack): DokkaiGlossaryIt
 }
 
 /**
- * Merges base and extra glossary entries by `term`, filling missing Burmese/English fields.
+ * Merges base and extra glossary entries by normalized `term`, filling missing Burmese/English fields.
  */
 export function mergeGlossaryItems(
   base: DokkaiGlossaryItem[],
@@ -36,23 +36,79 @@ export function mergeGlossaryItems(
 ): DokkaiGlossaryItem[] {
   const byTerm = new Map<string, DokkaiGlossaryItem>();
   for (const raw of [...base, ...extra]) {
-    const term = raw?.term?.trim();
+    const term = raw?.term?.normalize('NFKC').trim();
     if (!term) continue;
+    const rawMeaningEn = raw.meaningEn || (raw as unknown as { meaning?: string }).meaning || '';
+    const rawMeaningMy =
+      raw.meaningMy || (raw as unknown as { meaningMyanmar?: string }).meaningMyanmar || '';
     const prev = byTerm.get(term);
     if (!prev) {
-      byTerm.set(term, { ...raw, term });
+      byTerm.set(term, {
+        ...raw,
+        term,
+        meaningEn: rawMeaningEn,
+        meaningMy: rawMeaningMy,
+      });
     } else {
       byTerm.set(term, {
         ...prev,
         reading: prev.reading || raw.reading,
         pos: prev.pos || raw.pos,
-        meaningEn: prev.meaningEn || raw.meaningEn,
-        meaningMy: prev.meaningMy || raw.meaningMy,
+        meaningEn: prev.meaningEn || rawMeaningEn,
+        meaningMy: prev.meaningMy || rawMeaningMy,
         level: prev.level || raw.level,
       });
     }
   }
   return Array.from(byTerm.values());
+}
+
+/**
+ * Deduplicates passage glossary chips so curated `reading.glossary` terms take priority
+ * and overlapping cross-lesson sub-terms (e.g. `学校` inside `日本語学校`, `辞書` inside
+ * `電子辞書`, or short kana-only particles like `から`/`います`) do not create duplicate chips.
+ */
+export function dedupePassageGlossaryChips(
+  matched: DokkaiGlossaryItem[],
+  priorityTerms: Set<string>
+): DokkaiGlossaryItem[] {
+  const seen = new Set<string>();
+  const kept: DokkaiGlossaryItem[] = [];
+  const priorityList: string[] = [];
+
+  for (const item of matched) {
+    const norm = item.term.normalize('NFKC').trim();
+    if (!norm || seen.has(norm)) continue;
+    if (priorityTerms.has(norm)) {
+      seen.add(norm);
+      priorityList.push(norm);
+      kept.push({ ...item, term: norm });
+    }
+  }
+
+  for (const item of matched) {
+    const norm = item.term.normalize('NFKC').trim();
+    if (!norm || seen.has(norm)) continue;
+    // Skip short kana-only particles/auxiliaries from cross-lesson fallback
+    if (!KANJI_RE.test(norm) && norm.length <= 3) continue;
+    // Skip cross-lesson terms subsumed by a curated glossary compound (e.g. 辞書 inside 電子辞書)
+    if (priorityList.some((p) => p !== norm && p.includes(norm))) continue;
+    // Skip duplicate non-priority sub-term if a longer kept term already shares the same reading/meaning
+    if (
+      kept.some(
+        (k) =>
+          k.term !== norm &&
+          (k.term.includes(norm) || norm.includes(k.term)) &&
+          Boolean(k.meaningMy && item.meaningMy && k.meaningMy === item.meaningMy)
+      )
+    ) {
+      continue;
+    }
+    seen.add(norm);
+    kept.push({ ...item, term: norm });
+  }
+
+  return kept;
 }
 
 /**

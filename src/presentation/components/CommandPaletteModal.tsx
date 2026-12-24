@@ -598,6 +598,8 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           let badgeTone: StatusTone = 'sky';
           if (item.category === 'kanji' || item.category === 'counter') {
             badgeTone = 'rose';
+          } else if (item.category === 'lesson') {
+            badgeTone = 'emerald';
           } else if (item.category === 'grammar' || item.category === 'expression') {
             badgeTone = 'indigo';
           } else if (item.category === 'srs_card' || item.category === 'trap') {

@@ -117,6 +117,21 @@ export const UIFeedbackProvider: React.FC<{ children: ReactNode }> = ({ children
     });
   }, []);
 
+  // Global non-intrusive audio playback warning toast listener
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleAudioWarning = (event: Event) => {
+      const detail = (event as CustomEvent<{ message?: string }>).detail;
+      if (detail?.message) {
+        showToast(detail.message, 'warning', 4500);
+      }
+    };
+    window.addEventListener('nihongo-audio-warning', handleAudioWarning);
+    return () => {
+      window.removeEventListener('nihongo-audio-warning', handleAudioWarning);
+    };
+  }, [showToast]);
+
   const handleConfirmDecision = (accepted: boolean) => {
     setPendingConfirm((current) => {
       if (current) {
