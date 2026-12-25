@@ -1089,9 +1089,18 @@
         {
           "sentenceId": "n3.l41.s001",
           "note": "〜ほど usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l41.s002"
+        },
+        {
+          "sentenceId": "n3.l41.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l41.g002",
+        "n3.l41.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜ほど."
       ],
@@ -1127,9 +1136,18 @@
         {
           "sentenceId": "n3.l41.s001",
           "note": "〜くらい / 〜ぐらい usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l41.s009"
+        },
+        {
+          "sentenceId": "n3.l41.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l41.g001",
+        "n3.l41.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜くらい / 〜ぐらい."
       ],
@@ -1165,9 +1183,18 @@
         {
           "sentenceId": "n3.l41.s001",
           "note": "〜より〜のほうが usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l41.s011"
+        },
+        {
+          "sentenceId": "n3.l41.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l41.g001",
+        "n3.l41.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜より〜のほうが."
       ],

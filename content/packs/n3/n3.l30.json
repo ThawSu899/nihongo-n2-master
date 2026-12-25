@@ -1172,7 +1172,9 @@
           "note": "Discovering cause by means of detailed data analysis"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l30.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with 〜によると (which cites hearsay sources: \"according to the weather forecast...\")."
       ],

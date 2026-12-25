@@ -1162,7 +1162,9 @@
           "note": "Judging from an objective observer's standpoint, both sides had faults."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l15.g002"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,
@@ -1198,7 +1200,9 @@
           "note": "To the person themselves, it was a deeply serious problem."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l15.g001"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,

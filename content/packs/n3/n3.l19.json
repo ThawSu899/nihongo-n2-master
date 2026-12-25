@@ -1166,7 +1166,9 @@
           "note": "This volunteer organization involves diverse nationalities, not limited to Japanese people."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l19.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with 〜に限る (which expresses that X is the supreme best choice). 〜に限らず explicitly denies the limitation."
       ],
@@ -1204,7 +1206,9 @@
           "note": "With the climbing route blocked by bad weather, there is no choice but to abandon reaching the summit."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l19.g001"
+      ],
       "commonMistakes": [
         "Do not use the past tense before しかない (e.g. ❌ 諦めたしかない → ⭕️ 諦めるしかない)."
       ],

@@ -1179,7 +1179,9 @@
           "note": "Evaluating how strict conditions are for beginners."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l02.g002"
+      ],
       "commonMistakes": [
         "Do not use にとって for directed interactive actions (❌ お客様にとって頭を下げる → ⭕️ お客様に対して頭を下げる).",
         "Do not confuse にとって (subjective evaluation) with として (social role or formal capacity)."
@@ -1218,7 +1220,9 @@
           "note": "Handling inquiries directed from users."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l02.g001"
+      ],
       "commonMistakes": [
         "Do not say に対答する or に対しての (use に対する when modifying a noun: ❌ お客様に対しての態度 → ⭕️ お客様に対する態度).",
         "Do not use にとって when describing manners directed at someone (❌ 先輩にとって失礼な態度 → ⭕️ 先輩に対して失礼な態度)."

@@ -1176,7 +1176,9 @@
           "note": "Extending battery life as the biggest challenge at the current development stage"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l27.g002"
+      ],
       "commonMistakes": [
         "Do not use in colloquial daily casual conversation (e.g. ❌ 家においてご飯を食べた → ⭕️ 家でご飯を食べた)."
       ],

@@ -1179,7 +1179,9 @@
           "note": "Exchanging opinions about new internal company rules."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l01.g002"
+      ],
       "commonMistakes": [
         "Do not use について to mark direct physical interaction or impact (❌ ドアについて押す → ⭕️ ドアを押す).",
         "When modifying a noun, do not drop の (❌ 環境問題についてレポート → ⭕️ 環境問題についてのレポート)."
@@ -1218,7 +1220,9 @@
           "note": "Survey results concerning energy consumption."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l01.g001"
+      ],
       "commonMistakes": [
         "Do not say に関しての when modifying a noun (❌ 事件に関しての報告 → ⭕️ 事件に関する報告).",
         "Avoid using に関して in very casual, intimate conversations between close friends where について is natural."

@@ -1162,7 +1162,9 @@
           "note": "Policy formulation grounded in statistical data"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l28.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with 〜をもとに（して） (which often refers to raw materials or artistic inspiration, e.g. 事実をもとに映画を作る, whereas に基づいて refers to authoritative rules, laws, or data)."
       ],

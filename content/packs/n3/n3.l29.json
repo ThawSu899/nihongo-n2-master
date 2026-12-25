@@ -1173,7 +1173,9 @@
           "note": "User manual naturally suitable for absolute beginners"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l29.g002"
+      ],
       "commonMistakes": [
         "Do not use 〜向け when describing innate natural suitability (e.g. この仕事は彼向きだ: this job suits his personality [not 彼向け])."
       ],

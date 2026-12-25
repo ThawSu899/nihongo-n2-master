@@ -1166,7 +1166,9 @@
           "note": "Confrontation surrounding inheritance rights of the estate."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l14.g002"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,
@@ -1202,7 +1204,9 @@
           "note": "When it comes to cooking skills, no one in the family can beat grandmother."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l14.g001"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,

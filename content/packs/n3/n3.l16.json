@@ -1169,7 +1169,9 @@
           "note": "He makes no effort to listen to advice."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l16.g002"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,
@@ -1205,7 +1207,9 @@
           "note": "Requesting the business partner to review meeting materials by tomorrow."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l16.g001"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,

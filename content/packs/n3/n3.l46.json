@@ -1097,9 +1097,18 @@
         {
           "sentenceId": "n3.l46.s001",
           "note": "お〜になる / ご〜になる (尊敬語) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l46.s002"
+        },
+        {
+          "sentenceId": "n3.l46.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l46.g002",
+        "n3.l46.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of お〜になる / ご〜になる (尊敬語)."
       ],
@@ -1135,9 +1144,18 @@
         {
           "sentenceId": "n3.l46.s001",
           "note": "お〜する / ご〜する / いたす (謙譲語) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l46.s009"
+        },
+        {
+          "sentenceId": "n3.l46.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l46.g001",
+        "n3.l46.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of お〜する / ご〜する / いたす (謙譲語)."
       ],
@@ -1173,9 +1191,18 @@
         {
           "sentenceId": "n3.l46.s001",
           "note": "特別な敬語動詞 (Special Keigo Verbs) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l46.s011"
+        },
+        {
+          "sentenceId": "n3.l46.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l46.g001",
+        "n3.l46.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 特別な敬語動詞 (Special Keigo Verbs)."
       ],

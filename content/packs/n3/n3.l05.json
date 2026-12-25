@@ -1166,7 +1166,9 @@
           "note": "Nothing is as valuable as deep mutual trust."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l05.g002"
+      ],
       "commonMistakes": [
         "Do not confuse ほど with だけ when expressing limitation (ほど implies an upper degree, not absolute exclusion).",
         "When using ほど〜ない for negative comparison, the target of comparison must take ほど (❌ 私より彼が忙しくない → ⭕️ 彼は私ほど忙しくない)."
@@ -1205,7 +1207,9 @@
           "note": "So funny to the extent of bursting out laughing."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l05.g001"
+      ],
       "commonMistakes": [
         "Do not use くらい for deep proportional correlations like 〜ば〜ほど (❌ 読めば読むくらい → ⭕️ 読めば読むほど).",
         "Remember that くらい carries a dismissive or minimal nuance when applied to people or actions (e.g. 挨拶くらいしなさい)."

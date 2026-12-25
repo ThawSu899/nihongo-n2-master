@@ -1089,9 +1089,18 @@
         {
           "sentenceId": "n3.l43.s001",
           "note": "〜だけ usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l43.s002"
+        },
+        {
+          "sentenceId": "n3.l43.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l43.g002",
+        "n3.l43.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜だけ."
       ],
@@ -1127,9 +1136,18 @@
         {
           "sentenceId": "n3.l43.s001",
           "note": "〜ばかり usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l43.s011"
+        },
+        {
+          "sentenceId": "n3.l43.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l43.g001",
+        "n3.l43.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜ばかり."
       ],
@@ -1165,9 +1183,18 @@
         {
           "sentenceId": "n3.l43.s001",
           "note": "〜だけでなく usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l43.s007"
+        },
+        {
+          "sentenceId": "n3.l43.s008"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l43.g001",
+        "n3.l43.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜だけでなく."
       ],

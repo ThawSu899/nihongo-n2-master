@@ -3,12 +3,38 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
+
+/**
+ * Strips legacy `.woff` font fallback files from production builds while keeping
+ * all modern `.woff2` subsets intact (~9.5 MB smaller deploy/CDN footprint).
+ */
+function trimLegacyWoffFonts(): Plugin {
+  return {
+    name: 'trim-legacy-woff-fonts',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      for (const [fileName, asset] of Object.entries(bundle)) {
+        if (asset.type === 'asset' && fileName.endsWith('.woff')) {
+          delete bundle[fileName];
+          continue;
+        }
+        if (asset.type === 'asset' && fileName.endsWith('.css') && typeof asset.source === 'string') {
+          asset.source = asset.source
+            .replace(/,\s*url\([^)]*\.woff(?:\?[^)]*)?\)\s*format\(["']?woff["']?\)/gi, '')
+            .replace(/url\([^)]*\.woff(?:\?[^)]*)?\)\s*format\(["']?woff["']?\)\s*,/gi, '');
+        }
+      }
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      trimLegacyWoffFonts(),
       VitePWA({
         registerType: 'prompt',
         injectRegister: 'script',

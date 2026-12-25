@@ -1084,6 +1084,12 @@
         {
           "sentenceId": "n2.l04.s001",
           "note": "消費者の視点から見ると、今回の価格改定は受け入れ難い"
+        },
+        {
+          "sentenceId": "n2.l04.s006"
+        },
+        {
+          "sentenceId": "n2.l04.s007"
         }
       ],
       "similarGrammarIds": [
@@ -1120,6 +1126,12 @@
         {
           "sentenceId": "n2.l04.s002",
           "note": "コスト面から言えば厳しいが、利用者の立場に配慮すべきだ"
+        },
+        {
+          "sentenceId": "n2.l04.s005"
+        },
+        {
+          "sentenceId": "n2.l04.s008"
         }
       ],
       "similarGrammarIds": [
@@ -1156,9 +1168,18 @@
         {
           "sentenceId": "n2.l04.s003",
           "note": "現場の従業員にしてみれば、突然の方針転換は困惑に違いない"
+        },
+        {
+          "sentenceId": "n2.l04.s004"
+        },
+        {
+          "sentenceId": "n2.l04.s009"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n2.l04.g001",
+        "n2.l04.g002"
+      ],
       "commonMistakes": [
         "Typically takes human beings or groups with feelings/interests, not abstract physical objects.",
         "Almost always evaluates the internal sentiment or burden of that person."

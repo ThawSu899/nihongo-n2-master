@@ -1179,7 +1179,9 @@
           "note": "Business corporations must strictly comply with regulations"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l24.g002"
+      ],
       "commonMistakes": [
         "Do not use 〜べきだ to give direct orders to superiors (e.g. ❌ 部長は早く帰るべきです → ⭕️ 部長、お疲れ様です。お早くお休みください).",
         "For する, both すべきだ and するべきだ are accepted, but すべきだ is standard in formal writing."

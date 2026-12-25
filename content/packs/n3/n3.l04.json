@@ -1181,7 +1181,9 @@
           "note": "Solving a problem by means of modern technology."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l04.g002"
+      ],
       "commonMistakes": [
         "Do not use によって for personal, emotional subjective reasons (❌ 悲しかったことによって泣いた → ⭕️ 悲しくて泣いた).",
         "When modifying a noun directly, use による (NOT によっての)."
@@ -1220,7 +1222,9 @@
           "note": "Traffic delays caused by an accident."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l04.g001"
+      ],
       "commonMistakes": [
         "Do not write によっての (❌ 台風によっての被害 → ⭕️ 台風による被害).",
         "Ensure the word directly following による is a noun, not a predicate verb."
