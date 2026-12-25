@@ -1785,7 +1785,46 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-xs font-semibold text-foreground font-myanmar leading-[1.68] py-0.5">
-                Auto-Sync to Single Google Doc Hub
+                Auto-Update Drive Doc on Lesson Complete
+              </div>
+              <div className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+                Google Sign In ဝင်ထားပါက သင်ခန်းစာ ပြီးဆုံးတိုင်း Active Lesson Hub Google Doc ကို အလိုအလျောက် Update လုပ်ပေးမည် (Apps Script မလို)
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              data-testid="notebooklm-drive-autosync-toggle"
+              aria-checked={Boolean(notebookLmSync.autoDriveSyncOnComplete)}
+              aria-label="Toggle Direct Google Drive Doc Auto-Update"
+              onClick={() =>
+                setNotebookLmSync((prev) => {
+                  const next = {
+                    ...prev,
+                    autoDriveSyncOnComplete: !prev.autoDriveSyncOnComplete,
+                  };
+                  saveNotebookLmSyncConfig({
+                    autoDriveSyncOnComplete: next.autoDriveSyncOnComplete,
+                  });
+                  return next;
+                })
+              }
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                notebookLmSync.autoDriveSyncOnComplete ? 'bg-primary' : 'bg-muted'
+              }`}
+            >
+              <span
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                  notebookLmSync.autoDriveSyncOnComplete ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/60">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-foreground font-myanmar leading-[1.68] py-0.5">
+                Auto-Sync to Single Google Doc Hub (Webhook)
               </div>
               <div className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
                 Stage 9 သို့မဟုတ် Stage 15 ပြီးတိုင်း နောက်ဆုံး သင်ခန်းစာ ၅ ခုကို Background Sync လုပ်ပေးမည်

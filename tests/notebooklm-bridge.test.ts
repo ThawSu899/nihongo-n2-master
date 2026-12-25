@@ -22,7 +22,9 @@ import {
   isValidNotebookLmUrl,
   isValidWebhookUrl,
   loadNotebookLmSlots,
+  loadNotebookLmSyncConfig,
   removeNotebookLmSlot,
+  saveNotebookLmSyncConfig,
   sanitizeNotebookLmUrl,
   sanitizeWebhookUrl,
   upsertRollingHistory,
@@ -398,6 +400,28 @@ describe('NotebookLM One-Click Bridge Service', () => {
       expect(store.get(GoogleDriveService.NOTEBOOKLM_HUB_DOC_ID_KEY)).toBe('doc-2');
     } finally {
       globalThis.fetch = origFetch;
+      (globalThis as any).localStorage = origLocalStorage;
+    }
+  });
+
+  it('autoDriveSyncOnComplete defaults to false and persists cleanly', () => {
+    const store = new Map<string, string>();
+    const origWindow = (globalThis as any).window;
+    const origLocalStorage = (globalThis as any).localStorage;
+    (globalThis as any).window = {};
+    (globalThis as any).localStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v); },
+      removeItem: (k: string) => { store.delete(k); },
+    };
+    try {
+      expect(loadNotebookLmSyncConfig().autoDriveSyncOnComplete).toBe(false);
+      saveNotebookLmSyncConfig({ autoDriveSyncOnComplete: true });
+      expect(loadNotebookLmSyncConfig().autoDriveSyncOnComplete).toBe(true);
+      saveNotebookLmSyncConfig({ autoDriveSyncOnComplete: false });
+      expect(loadNotebookLmSyncConfig().autoDriveSyncOnComplete).toBe(false);
+    } finally {
+      (globalThis as any).window = origWindow;
       (globalThis as any).localStorage = origLocalStorage;
     }
   });

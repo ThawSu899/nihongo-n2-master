@@ -9,7 +9,7 @@ import {
 
 describe('Kanji Confusion Pairs Drill', () => {
   it('contains unique well-formed look-alike pairs with pure Unicode Burmese clues', () => {
-    expect(KANJI_CONFUSION_PAIRS.length).toBeGreaterThanOrEqual(14);
+    expect(KANJI_CONFUSION_PAIRS.length).toBe(42);
     const ids = new Set<string>();
     for (const pair of KANJI_CONFUSION_PAIRS) {
       expect(ids.has(pair.id)).toBe(false);

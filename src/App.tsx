@@ -783,6 +783,45 @@ function AppShell() {
       }
     }
     await refreshAppData();
+
+    // Opt-in 4A: Direct Google Drive Active Lesson Hub Doc auto-update on lesson complete
+    void (async () => {
+      try {
+        const [{ loadNotebookLmSyncConfig, saveNotebookLmSyncConfig, buildLessonSyncPayload }, { isGoogleConnected }] =
+          await Promise.all([
+            import('./services/notebooklm-bridge'),
+            import('./integrations/auth/firebase-auth'),
+          ]);
+        const syncCfg = loadNotebookLmSyncConfig();
+        if (!syncCfg.autoDriveSyncOnComplete || !isGoogleConnected()) return;
+        const completedPack = await ContentLoader.getLessonPack(lessonId);
+        if (!completedPack) return;
+        const { GoogleDriveService } = await import('./integrations/drive/google-drive-service');
+        const built = buildLessonSyncPayload(completedPack, syncCfg, { mode: syncCfg.defaultMode });
+        const hubText = `${built.payload.lessonMarkdown}\n\n---\n\n## Audio Overview Prompt (${syncCfg.defaultMode})\n\n${built.payload.audioPrompt}`;
+        const result = await GoogleDriveService.upsertNotebookLmHubDoc(hubText);
+        saveNotebookLmSyncConfig({
+          rollingHistory: built.updatedHistory,
+          lastSyncedAt: new Date().toISOString(),
+          lastDocUrl: result.webViewLink,
+        });
+        if (typeof localStorage !== 'undefined') {
+          try {
+            localStorage.setItem('google_drive_notebooklm_hub_doc_url', result.webViewLink);
+          } catch {
+            // ignore storage errors
+          }
+        }
+        feedback?.showToast(
+          'Active Lesson Hub Google Doc ကို အလိုအလျောက် Update လုပ်ပြီးပါပြီ။',
+          'success',
+          4500
+        );
+      } catch (err) {
+        logger.warn('App', 'Auto Drive Doc sync failed on lesson complete:', err);
+      }
+    })();
+
     if (shouldShowBackupNudge()) {
       markBackupNudgeShown();
       feedback?.showToast(
