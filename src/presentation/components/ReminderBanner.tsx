@@ -31,8 +31,8 @@ export const ReminderBanner: React.FC<ReminderBannerProps> = ({ blocks, dateIso 
 
   return (
     <PaperCard variant="subtle" radius="2xl" padding="sm" className="py-2 px-3">
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
           <div className="p-1.5 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shrink-0">
             <Bell className="w-4 h-4" />
           </div>
@@ -47,15 +47,15 @@ export const ReminderBanner: React.FC<ReminderBannerProps> = ({ blocks, dateIso 
               variant="ghost"
               size="xs"
               onClick={() => setShowDetails(!showDetails)}
-              leftIcon={<Info className="w-3 h-3 text-[var(--tone-indigo-fg)]" />}
-              className="text-[var(--tone-indigo-fg)] px-1.5 py-0.5 h-auto"
+              leftIcon={<Info className="w-3 h-3 text-[var(--tone-indigo-fg)] shrink-0" />}
+              className="text-[var(--tone-indigo-fg)] px-1.5 py-0.5 h-auto whitespace-nowrap shrink-0"
             >
               {showDetails ? 'Hide details' : 'How it works'}
             </Button>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center justify-end gap-1.5 shrink-0 pl-9 sm:pl-0">
           <Button
             variant="secondary"
             size="xs"

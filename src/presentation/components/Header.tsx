@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
               日
             </div>
             <div className="flex items-center space-x-1.5 min-w-0">
-              <span className="font-bold text-xs text-foreground tracking-tight font-sans truncate">
+              <span className="hidden sm:inline font-bold text-xs text-foreground tracking-tight font-sans whitespace-nowrap">
                 NIHONGO N2
               </span>
               <StatusBadge tone="indigo" size="xs" className="font-mono font-bold shrink-0 whitespace-nowrap">
