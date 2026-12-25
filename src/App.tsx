@@ -35,6 +35,13 @@ import {
 } from './presentation/utils/mission-control-planner';
 import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
+import { isGoogleConnected } from './integrations/auth/firebase-auth';
+import { GoogleDriveService } from './integrations/drive/google-drive-service';
+import {
+  buildLessonSyncPayload,
+  loadNotebookLmSyncConfig,
+  saveNotebookLmSyncConfig,
+} from './services/notebooklm-bridge';
 import { initTheme, getStoredTheme, applyTheme, getAnimationsEnabled } from './services/theme';
 import {
   LessonSessionCheckpoint,
@@ -787,16 +794,10 @@ function AppShell() {
     // Opt-in 4A: Direct Google Drive Active Lesson Hub Doc auto-update on lesson complete
     void (async () => {
       try {
-        const [{ loadNotebookLmSyncConfig, saveNotebookLmSyncConfig, buildLessonSyncPayload }, { isGoogleConnected }] =
-          await Promise.all([
-            import('./services/notebooklm-bridge'),
-            import('./integrations/auth/firebase-auth'),
-          ]);
         const syncCfg = loadNotebookLmSyncConfig();
         if (!syncCfg.autoDriveSyncOnComplete || !isGoogleConnected()) return;
         const completedPack = await ContentLoader.getLessonPack(lessonId);
         if (!completedPack) return;
-        const { GoogleDriveService } = await import('./integrations/drive/google-drive-service');
         const built = buildLessonSyncPayload(completedPack, syncCfg, { mode: syncCfg.defaultMode });
         const hubText = `${built.payload.lessonMarkdown}\n\n---\n\n## Audio Overview Prompt (${syncCfg.defaultMode})\n\n${built.payload.audioPrompt}`;
         const result = await GoogleDriveService.upsertNotebookLmHubDoc(hubText);
