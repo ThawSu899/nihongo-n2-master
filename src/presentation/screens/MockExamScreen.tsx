@@ -987,7 +987,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 size="lg"
                 onClick={handleStartExam}
                 disabled={isLoading}
-                className="font-extrabold"
+                className="font-extrabold whitespace-nowrap shrink-0"
               >
                 {isLoading ? (
                   <span>မေးခွန်းများ ပြင်ဆင်နေသည်...</span>
