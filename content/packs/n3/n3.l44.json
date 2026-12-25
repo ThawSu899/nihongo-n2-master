@@ -1095,9 +1095,18 @@
         {
           "sentenceId": "n3.l44.s001",
           "note": "〜れる / 〜られる (受身) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l44.s002"
+        },
+        {
+          "sentenceId": "n3.l44.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l44.g002",
+        "n3.l44.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜れる / 〜られる (受身)."
       ],
@@ -1133,9 +1142,18 @@
         {
           "sentenceId": "n3.l44.s001",
           "note": "〜せる / 〜させる (使役) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l44.s009"
+        },
+        {
+          "sentenceId": "n3.l44.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l44.g001",
+        "n3.l44.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜せる / 〜させる (使役)."
       ],
@@ -1171,9 +1189,18 @@
         {
           "sentenceId": "n3.l44.s001",
           "note": "〜せられる / 〜させられる (使役受身) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l44.s011"
+        },
+        {
+          "sentenceId": "n3.l44.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l44.g001",
+        "n3.l44.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜せられる / 〜させられる (使役受身)."
       ],

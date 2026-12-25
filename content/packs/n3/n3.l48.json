@@ -1099,9 +1099,18 @@
         {
           "sentenceId": "n3.l48.s001",
           "note": "〜わけだ usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l48.s002"
+        },
+        {
+          "sentenceId": "n3.l48.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l48.g002",
+        "n3.l48.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜わけだ."
       ],
@@ -1137,9 +1146,18 @@
         {
           "sentenceId": "n3.l48.s001",
           "note": "〜に違いない usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l48.s009"
+        },
+        {
+          "sentenceId": "n3.l48.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l48.g001",
+        "n3.l48.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜に違いない."
       ],
@@ -1175,9 +1193,18 @@
         {
           "sentenceId": "n3.l48.s001",
           "note": "〜はずだ usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l48.s011"
+        },
+        {
+          "sentenceId": "n3.l48.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l48.g001",
+        "n3.l48.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜はずだ."
       ],

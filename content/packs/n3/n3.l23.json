@@ -1162,7 +1162,9 @@
           "note": "Not hating the job, but seeking higher challenges"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l23.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with 〜わけがない (which is an emphatic 100% denial of possibility: \"there is no way...\"). 〜わけではない is gentle partial negation (\"not necessarily...\")."
       ],

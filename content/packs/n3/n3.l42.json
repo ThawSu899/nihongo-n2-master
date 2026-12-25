@@ -1096,9 +1096,18 @@
         {
           "sentenceId": "n3.l42.s001",
           "note": "〜とか〜とか usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l42.s002"
+        },
+        {
+          "sentenceId": "n3.l42.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l42.g002",
+        "n3.l42.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜とか〜とか."
       ],
@@ -1134,9 +1143,18 @@
         {
           "sentenceId": "n3.l42.s001",
           "note": "〜といった usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l42.s009"
+        },
+        {
+          "sentenceId": "n3.l42.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l42.g001",
+        "n3.l42.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜といった."
       ],
@@ -1172,9 +1190,18 @@
         {
           "sentenceId": "n3.l42.s001",
           "note": "〜など usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l42.s011"
+        },
+        {
+          "sentenceId": "n3.l42.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l42.g001",
+        "n3.l42.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜など."
       ],

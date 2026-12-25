@@ -1091,9 +1091,18 @@
         {
           "sentenceId": "n2.l05.s001",
           "note": "過剰な成果を急ぐあまり、深刻な疲労を招いてしまった"
+        },
+        {
+          "sentenceId": "n2.l05.s004"
+        },
+        {
+          "sentenceId": "n2.l05.s007"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n2.l05.g002",
+        "n2.l05.g003"
+      ],
       "commonMistakes": [
         "Typically takes emotional or mental intensity nouns (緊張, 喜び, 悲しみ, 心配, 焦り).",
         "The resulting clause is usually non-volitional and often negative."
@@ -1125,6 +1134,12 @@
         {
           "sentenceId": "n2.l05.s002",
           "note": "リーダーを引き受けた以上は、相応の覚悟を持って義務を果たす"
+        },
+        {
+          "sentenceId": "n2.l05.s005"
+        },
+        {
+          "sentenceId": "n2.l05.s008"
         }
       ],
       "similarGrammarIds": [
@@ -1161,6 +1176,12 @@
         {
           "sentenceId": "n2.l05.s003",
           "note": "このプロジェクトに参画したからには、高い成果と意欲を示したい"
+        },
+        {
+          "sentenceId": "n2.l05.s006"
+        },
+        {
+          "sentenceId": "n2.l05.s009"
         }
       ],
       "similarGrammarIds": [

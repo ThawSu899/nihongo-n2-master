@@ -1172,7 +1172,9 @@
           "note": "Rather than enduring unreasonable overtime every single day, I would rather quit the company."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l18.g002"
+      ],
       "commonMistakes": [
         "Do not use the past tense before くらいなら (e.g. ❌ 妥協したくらいなら → ⭕️ 妥協するくらいなら)."
       ],
@@ -1210,7 +1212,9 @@
           "note": "There is no mountain scenery as breathtaking as the view from the summit at dawn."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l18.g001"
+      ],
       "commonMistakes": [
         "Do not use ほど…はない for objective mathematical or geographical statistics (e.g. for Mount Everest being the highest mountain, use 一番 or 最も instead of エベレストほど高い山はない, unless conveying personal awe)."
       ],

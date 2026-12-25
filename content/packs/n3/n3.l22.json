@@ -1183,7 +1183,9 @@
           "note": "Material that appears flimsy and cheap-looking"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l22.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with 〜らしい (which indicates typical, well-suited authentic qualities in a positive sense, whereas 〜っぽい often has an informal or critical nuance)."
       ],

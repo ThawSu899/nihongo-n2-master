@@ -1172,7 +1172,9 @@
           "note": "Reflecting on growth at every life milestone"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l25.g002"
+      ],
       "commonMistakes": [
         "Do not use たびに for everyday constant natural occurrences that are always true without exception (e.g. ❌ 朝が来るたびに日が昇る → ⭕️ と / ば is natural for invariant laws of nature)."
       ],

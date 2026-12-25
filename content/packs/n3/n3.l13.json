@@ -1161,7 +1161,9 @@
           "note": "Notice of cautions on the occasion of facility usage."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l13.g002"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,
@@ -1197,7 +1199,9 @@
           "note": "Taking the introduction of the automated checkout system as a turning point to speed up book loans."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l13.g001"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,

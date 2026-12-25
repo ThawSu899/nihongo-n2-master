@@ -1182,7 +1182,9 @@
           "note": "Making an effort to build a morning habit of drinking warm water."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l03.g002"
+      ],
       "commonMistakes": [
         "Do not use potential verbs before ようにする (❌ 話せるようにする → ⭕️ 話せるように努力する or 話すようにする).",
         "Do not confuse ようにする (volitional conscious effort) with ようになる (non-volitional change of state)."
@@ -1221,7 +1223,9 @@
           "note": "Realizing that one has become able to express complex ideas."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l03.g001"
+      ],
       "commonMistakes": [
         "Do not use direct volitional action verbs without potential form (❌ 日本語を話すようになった → ⭕️ 日本語を話せるようになった).",
         "Do not confuse with 〜ことになる (which indicates a collective or external decision)."

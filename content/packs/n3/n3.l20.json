@@ -1164,7 +1164,9 @@
           "note": "Living alone offers unrestrained freedom, but on the other hand one often feels solitude."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l20.g002"
+      ],
       "commonMistakes": [
         "Do not use 反面 to compare two completely unrelated things or people (e.g. ❌ 田中さんは親切な反面、山田さんは冷たい → ⭕️ 田中さんは親切な一方(で)、山田さんは冷たい)."
       ],
@@ -1202,7 +1204,9 @@
           "note": "While economic growth increases the wealthy, on the other hand income disparities are widening year by year."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l20.g001"
+      ],
       "commonMistakes": [
         "Do not confuse with 〜一方だ (which indicates that a continuous change is progressing steadily in one direction without stopping)."
       ],

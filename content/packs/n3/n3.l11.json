@@ -1167,7 +1167,9 @@
           "note": "Due to severe typhoons, the tournament had to be postponed."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l11.g002"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,
@@ -1203,7 +1205,9 @@
           "note": "In this serious negotiation, we cannot compromise on core safety standards."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l11.g001"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,

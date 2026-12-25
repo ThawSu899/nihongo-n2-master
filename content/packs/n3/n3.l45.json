@@ -1097,9 +1097,18 @@
         {
           "sentenceId": "n3.l45.s001",
           "note": "〜てあげる / 〜てさしあげる usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l45.s002"
+        },
+        {
+          "sentenceId": "n3.l45.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l45.g002",
+        "n3.l45.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜てあげる / 〜てさしあげる."
       ],
@@ -1135,9 +1144,18 @@
         {
           "sentenceId": "n3.l45.s001",
           "note": "〜てくれる / 〜てくださる usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l45.s009"
+        },
+        {
+          "sentenceId": "n3.l45.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l45.g001",
+        "n3.l45.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜てくれる / 〜てくださる."
       ],
@@ -1173,9 +1191,18 @@
         {
           "sentenceId": "n3.l45.s001",
           "note": "〜てもらう / 〜ていただく usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l45.s011"
+        },
+        {
+          "sentenceId": "n3.l45.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l45.g001",
+        "n3.l45.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜てもらう / 〜ていただく."
       ],

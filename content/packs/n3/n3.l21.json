@@ -1170,7 +1170,9 @@
           "note": "Psychological contrast: aware of flaws while striving forward"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l21.g002"
+      ],
       "commonMistakes": [
         "Do not attach 〜つつ to past tense (❌ 行ったつつ → ⭕️ 行きつつ).",
         "For momentary non-continuous single actions, use 〜た上で or 〜てから rather than 〜つつ."

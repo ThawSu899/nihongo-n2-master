@@ -1163,7 +1163,9 @@
           "note": "As soon as the details are confirmed, results will be notified."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l12.g002"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,
@@ -1199,7 +1201,9 @@
           "note": "The moment the speaker stood up, dizziness suddenly occurred."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l12.g001"
+      ],
       "commonMistakes": [],
       "level": "N3",
       "difficulty": 2,

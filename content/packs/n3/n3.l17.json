@@ -1162,7 +1162,9 @@
           "note": "Perhaps because of working late last night, I have a headache today."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l17.g002"
+      ],
       "commonMistakes": [
         "Do not use 〜せいで for positive or successful outcomes; use 〜おかげで instead (e.g. ❌ 教えてくれたせいで合格した → ⭕️ 教えてくれたおかげで合格した)."
       ],
@@ -1200,7 +1202,9 @@
           "note": "Thanks to the teacher's enthusiastic guidance, I was able to overcome difficult Japanese grammar."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l17.g001"
+      ],
       "commonMistakes": [
         "Do not use 〜おかげで for genuine disasters or annoying troubles; use 〜せいで instead (e.g. ❌ 大雨のおかげで電車が止まった → ⭕️ 大雨のせいで電車が止まった)."
       ],

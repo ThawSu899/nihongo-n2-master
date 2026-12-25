@@ -1097,9 +1097,18 @@
         {
           "sentenceId": "n3.l47.s001",
           "note": "〜ちゃう / 〜じゃう (〜てしまう / 〜でしまう) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l47.s002"
+        },
+        {
+          "sentenceId": "n3.l47.s003"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l47.g002",
+        "n3.l47.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜ちゃう / 〜じゃう (〜てしまう / 〜でしまう)."
       ],
@@ -1135,9 +1144,18 @@
         {
           "sentenceId": "n3.l47.s001",
           "note": "〜とく / 〜どく (〜ておく / 〜でおく) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l47.s009"
+        },
+        {
+          "sentenceId": "n3.l47.s010"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l47.g001",
+        "n3.l47.g003"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜とく / 〜どく (〜ておく / 〜でおく)."
       ],
@@ -1173,9 +1191,18 @@
         {
           "sentenceId": "n3.l47.s001",
           "note": "〜なきゃ / 〜なくちゃ (〜なければならない) usage in authentic context"
+        },
+        {
+          "sentenceId": "n3.l47.s011"
+        },
+        {
+          "sentenceId": "n3.l47.s012"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n3.l47.g001",
+        "n3.l47.g002"
+      ],
       "commonMistakes": [
         "Pay careful attention to the nuance and formation of 〜なきゃ / 〜なくちゃ (〜なければならない)."
       ],
