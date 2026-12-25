@@ -1598,7 +1598,50 @@
       "n4.l33.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "留学生",
+        "reading": "りゅうがくせい",
+        "meaning": "international student",
+        "meaningMy": "နိုင်ငံတကာကျောင်းသား"
+      },
+      {
+        "term": "習慣",
+        "reading": "しゅうかん",
+        "meaning": "custom / habit",
+        "meaningMy": "ဓလေ့ထုံးစံ / အကျင့်"
+      },
+      {
+        "term": "戸惑い",
+        "reading": "とまどい",
+        "meaning": "bewilderment / confusion",
+        "meaningMy": "ဇဝေဇဝါဖြစ်ခြင်း / အခက်တွေ့ခြင်း"
+      },
+      {
+        "term": "住民登録",
+        "reading": "じゅうみんとうろく",
+        "meaning": "resident registration",
+        "meaningMy": "နေထိုင်သူမှတ်ပုံတင်ခြင်း"
+      },
+      {
+        "term": "分別方法",
+        "reading": "ぶんべつほうほう",
+        "meaning": "waste sorting method",
+        "meaningMy": "အမှိုက်ခွဲခြားစွန့်ပစ်နည်း"
+      },
+      {
+        "term": "恩返し",
+        "reading": "おんがえし",
+        "meaning": "returning a favor / repaying kindness",
+        "meaningMy": "ကျေးဇူးဆပ်ခြင်း"
+      },
+      {
+        "term": "手伝ってあげたい",
+        "reading": "てつだってあげたい",
+        "meaning": "want to help out",
+        "meaningMy": "ကူညီပေးချင်သည်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

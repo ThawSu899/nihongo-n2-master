@@ -1619,7 +1619,50 @@
       "n4.l15.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "電話対応",
+        "reading": "でんわたいおう",
+        "meaning": "handling phone calls",
+        "meaningMy": "ဖုန်းဖြေဆိုဆက်ဆံခြင်း"
+      },
+      {
+        "term": "敬語",
+        "reading": "けいご",
+        "meaning": "honorific language",
+        "meaningMy": "ရိုသေလေးစားသုံးစကား (Keigo)"
+      },
+      {
+        "term": "取引先",
+        "reading": "とりひきさき",
+        "meaning": "client / business partner",
+        "meaningMy": "ဖောက်သည် / စီးပွားဖက်ကုမ္ပဏီ"
+      },
+      {
+        "term": "上司",
+        "reading": "じょうし",
+        "meaning": "boss / superior",
+        "meaningMy": "အထက်လူကြီး"
+      },
+      {
+        "term": "謙譲語",
+        "reading": "けんじょうご",
+        "meaning": "humble language",
+        "meaningMy": "မိမိဘက်ကို နှိမ့်ချပြောဆိုစကား"
+      },
+      {
+        "term": "尊敬語",
+        "reading": "そんけいご",
+        "meaning": "respectful language",
+        "meaningMy": "တစ်ဖက်သားကို ချီးမြှောက်ပြောဆိုစကား"
+      },
+      {
+        "term": "席を外して",
+        "reading": "せきをはずして",
+        "meaning": "away from one's desk",
+        "meaningMy": "ခုံမှ ခေတ္တထွက်သွားနေခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

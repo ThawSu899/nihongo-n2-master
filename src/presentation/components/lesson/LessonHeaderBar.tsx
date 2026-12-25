@@ -77,7 +77,7 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
             >
               <Star className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
               <span className="hidden sm:inline font-mono">
-                {isBookmarked ? '★ Saved' : '☆ Save'}
+                {isBookmarked ? 'Saved' : 'Save'}
               </span>
             </button>
 
@@ -88,7 +88,7 @@ export const LessonHeaderBar: React.FC<LessonHeaderBarProps> = React.memo(
               title="📝 ကိုယ်ပိုင်မှတ်စု (Personal Grammar & Vocab Notes)"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline leading-[1.68] py-0.5">📝 မှတ်စု</span>
+              <span className="hidden sm:inline leading-[1.68] py-0.5">မှတ်စု</span>
             </button>
 
             <button

@@ -293,7 +293,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
             <ShieldAlert className="w-4 h-4 shrink-0 text-[var(--tone-rose-fg)]" />
             <span className="text-muted-foreground">Active Quarantined:</span>
             <span className="text-[var(--tone-rose-fg)] font-bold">{stats.activeCount}</span>
-            <span className="text-muted-foreground/40">|</span>
+            <span className="hidden sm:inline text-muted-foreground/40">|</span>
             <span className="text-[var(--tone-emerald-fg)] font-bold">
               {stats.graduatedCount} Graduated
             </span>
