@@ -463,12 +463,12 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       size="lg"
       closeOnEscape={false}
       ariaLabel="JLPT N2 Command Palette"
-      containerClassName="items-start pt-16 sm:pt-24 select-none"
-      panelClassName="max-h-[80vh]"
+      containerClassName="items-start pt-10 sm:pt-14 select-none"
+      panelClassName="max-h-[78vh]"
       bodyClassName="p-0 flex flex-col overflow-hidden"
       footer={
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono w-full">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-end sm:justify-between text-[11px] text-muted-foreground font-mono w-full">
+          <div className="hidden sm:flex items-center gap-3">
             <span>Navigate: <kbd className="text-foreground font-semibold">↑</kbd> <kbd className="text-foreground font-semibold">↓</kbd></span>
             <span>Select: <kbd className="text-foreground font-semibold">↵</kbd></span>
             <span>Close: <kbd className="text-foreground font-semibold">ESC</kbd></span>
@@ -479,7 +479,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               data-testid="cmd-deep-search-toggle"
               aria-pressed={deepSearchEnabled}
               onClick={() => setDeepSearchEnabled((prev) => !prev)}
-              className="hover:text-foreground underline decoration-dotted cursor-pointer"
+              className="hover:text-foreground underline decoration-dotted cursor-pointer whitespace-nowrap"
             >
               {deepSearchEnabled ? 'All 174 Lessons: ON' : 'All 174 Lessons: OFF'}
             </button>

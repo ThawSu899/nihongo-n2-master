@@ -1547,7 +1547,50 @@
       "n5.l22.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "土曜日",
+        "reading": "どようび",
+        "meaning": "Saturday",
+        "meaningMy": "စနေနေ့"
+      },
+      {
+        "term": "朝ごはん",
+        "reading": "あさごはん",
+        "meaning": "breakfast",
+        "meaningMy": "မနက်စာ"
+      },
+      {
+        "term": "天気",
+        "reading": "てんき",
+        "meaning": "weather",
+        "meaningMy": "ရာသီဥတု"
+      },
+      {
+        "term": "友達",
+        "reading": "ともだち",
+        "meaning": "friend",
+        "meaningMy": "သူငယ်ချင်း"
+      },
+      {
+        "term": "将来",
+        "reading": "しょうらい",
+        "meaning": "future",
+        "meaningMy": "အနာဂတ်"
+      },
+      {
+        "term": "漫画",
+        "reading": "まんが",
+        "meaning": "comic book / manga",
+        "meaningMy": "ကာတွန်းစာအုပ် (မန်ဂါ)"
+      },
+      {
+        "term": "ゆっくり",
+        "reading": "ゆっくり",
+        "meaning": "slowly / leisurely",
+        "meaningMy": "ဖြည်းဖြည်း / အေးအေးဆေးဆေး"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

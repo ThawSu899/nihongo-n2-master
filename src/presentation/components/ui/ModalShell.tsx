@@ -75,7 +75,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
     ? 'items-end sm:items-center justify-center p-0 sm:p-4'
     : 'items-center justify-center p-4';
   const panelShape = isBottomSheet
-    ? 'w-full rounded-t-3xl sm:rounded-2xl max-h-[88vh] pb-[env(safe-area-inset-bottom)] sm:pb-0'
+    ? `w-full ${SIZE_CLASSES[size]} rounded-t-3xl sm:rounded-2xl max-h-[88vh] pb-[env(safe-area-inset-bottom)] sm:pb-0`
     : `w-full ${SIZE_CLASSES[size]} rounded-2xl max-h-[90vh]`;
 
   return (

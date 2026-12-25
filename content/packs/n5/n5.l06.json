@@ -1524,7 +1524,50 @@
       "n5.l06.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "日曜日",
+        "reading": "にちようび",
+        "meaning": "Sunday",
+        "meaningMy": "တနင်္ဂနွေနေ့"
+      },
+      {
+        "term": "午後",
+        "reading": "ごご",
+        "meaning": "afternoon / p.m.",
+        "meaningMy": "မွန်းလွဲပိုင်း"
+      },
+      {
+        "term": "本屋",
+        "reading": "ほんや",
+        "meaning": "bookstore",
+        "meaningMy": "စာအုပ်ဆိုင်"
+      },
+      {
+        "term": "雑誌",
+        "reading": "ざっし",
+        "meaning": "magazine",
+        "meaningMy": "မဂ္ဂဇင်း"
+      },
+      {
+        "term": "辞書",
+        "reading": "じしょ",
+        "meaning": "dictionary",
+        "meaningMy": "အဘိဓာန်"
+      },
+      {
+        "term": "喫茶店",
+        "reading": "きっさてん",
+        "meaning": "coffee shop / cafe",
+        "meaningMy": "ကော်ဖီဆိုင် / လက်ဖက်ရည်ဆိုင်"
+      },
+      {
+        "term": "音楽",
+        "reading": "おんがく",
+        "meaning": "music",
+        "meaningMy": "ဂီတ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

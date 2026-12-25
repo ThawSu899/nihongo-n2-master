@@ -419,7 +419,7 @@ function AppShell() {
   const refreshAppData = useCallback(async () => {
     // Bust stale IndexedDB lesson_packs cache (ONLY lesson_packs, never learner records)
     // when bundled pack content (e.g. N3 L41 listening kana/en/questions or N5 L14 glossary) is updated.
-    const CURRICULUM_CACHE_REV = '2026-12-25-all-glossaries-v6';
+    const CURRICULUM_CACHE_REV = '2026-12-25-glossary-174-v7';
     if (typeof localStorage !== 'undefined') {
       try {
         if (localStorage.getItem('nihongo_curriculum_cache_rev') !== CURRICULUM_CACHE_REV) {

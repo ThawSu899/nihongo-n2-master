@@ -1180,7 +1180,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                   startNewQuiz(filteredWords.length > 0 ? filteredWords : words);
                 }
               }}
-              className="font-myanmar"
+              className="font-myanmar w-full sm:w-auto justify-center sm:justify-start"
               options={[
                 { value: 'list', label: '📜 စာရင်းကြည့် (List View)' },
                 { value: 'drill', label: '🎴 Flashcard လေ့ကျင့်ရန် (Drill Mode)' },

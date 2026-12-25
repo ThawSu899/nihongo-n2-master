@@ -1631,7 +1631,50 @@
       "n5.l15.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "強い雨",
+        "reading": "つよいあめ",
+        "meaning": "heavy rain",
+        "meaningMy": "မိုးသည်းထန်စွာရွာခြင်း"
+      },
+      {
+        "term": "教室",
+        "reading": "きょうしつ",
+        "meaning": "classroom",
+        "meaningMy": "စာသင်ခန်း"
+      },
+      {
+        "term": "窓",
+        "reading": "まど",
+        "meaning": "window",
+        "meaningMy": "ပြတင်းပေါက်"
+      },
+      {
+        "term": "閉めて",
+        "reading": "しめて",
+        "meaning": "close (te-form)",
+        "meaningMy": "ပိတ်ပေးပါ (閉める)"
+      },
+      {
+        "term": "電気",
+        "reading": "でんき",
+        "meaning": "light / electricity",
+        "meaningMy": "မီး / လျှပ်စစ်မီး"
+      },
+      {
+        "term": "明るく",
+        "reading": "あかるく",
+        "meaning": "bright (adverbial form)",
+        "meaningMy": "လင်းလင်း / အလင်းရောင်ရှိစွာ"
+      },
+      {
+        "term": "授業",
+        "reading": "じゅぎょう",
+        "meaning": "class / lesson",
+        "meaningMy": "အတန်း / သင်ခန်းစာ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",
