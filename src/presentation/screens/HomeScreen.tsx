@@ -365,7 +365,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <span className="font-mono tabular-nums">{effectiveStreak}d</span>
             </div>
             <div
-              className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-2xl bg-card border border-border shadow-2xs"
+              className="inline-flex items-center justify-center gap-2 px-1.5 sm:pl-1.5 sm:pr-3 py-1 rounded-2xl bg-card border border-border shadow-2xs"
               title={`Daily goal: ${todayMinutes}/${goalMinutes} min`}
               data-testid="home-top-goal-ring"
             >
@@ -455,8 +455,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               </p>
             </div>
 
-            {/* Competency Chips: clean horizontal strip without awkward multi-line sprawl */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs pt-0.5">
+            {/* Competency Chips: wrap cleanly on narrow mobile with zero clipped text */}
+            <div className="flex items-center flex-wrap gap-2 text-xs pt-0.5">
               <StatusBadge tone="neutral" size="xs" className="font-mono whitespace-nowrap shrink-0">
                 {activeLesson.targetVocabCount} Vocabulary
               </StatusBadge>

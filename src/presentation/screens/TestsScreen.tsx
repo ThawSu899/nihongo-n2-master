@@ -765,8 +765,8 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
               tabs: [
                 { id: 'tests' as const, label: 'Tests & Blueprints', icon: <CheckSquare className="w-3.5 h-3.5" /> },
                 { id: 'cram' as const, label: 'သဒ္ဒါ Cram Lab', icon: <Flame className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
-                { id: 'recall' as const, label: 'တက်ကြွ လေ့ကျင့် (Active Recall)', icon: <Zap className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
-                { id: 'scramble' as const, label: '★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
+                { id: 'recall' as const, label: 'Active Recall (တက်ကြွ)', icon: <Zap className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
+                { id: 'scramble' as const, label: '★ Star Puzzle (ကြယ်ပွင့်)', icon: <Star className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" /> },
               ],
             },
             {

@@ -479,15 +479,15 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
       <div className="absolute -top-12 -right-12 w-48 h-48 bg-indigo-500/5 rounded-full blur-2xl pointer-events-none" />
 
       {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border pb-5 relative z-10">
+      <div className="flex flex-col gap-3.5 border-b border-border pb-4 relative z-10">
         <div className="space-y-1">
-          <div className="flex items-center space-x-2">
-            <span className="p-1.5 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shadow-2xs">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="p-1.5 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shadow-2xs shrink-0">
               <Compass className="w-5 h-5" />
             </span>
-            <h2 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
-              <span>JLPT Mission Control</span>
-              <span className="text-xs font-normal text-muted-foreground hidden sm:inline font-sans">
+            <h2 className="text-lg font-bold text-foreground tracking-tight flex items-baseline gap-2 flex-wrap">
+              <span className="whitespace-nowrap">JLPT Mission Control</span>
+              <span className="text-xs font-normal text-muted-foreground hidden sm:inline font-sans whitespace-nowrap">
                 (Predictive Burn-Down &amp; Velocity Planner)
               </span>
             </h2>
@@ -730,8 +730,8 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
             </span>
             <span className="text-xs text-muted-foreground whitespace-nowrap">lessons / day</span>
           </div>
-          <p className="text-xs text-muted-foreground truncate">
-            {remainingLessons} uncompleted lessons remaining
+          <p className="text-xs text-muted-foreground leading-snug">
+            {remainingLessons} lessons remaining
           </p>
         </PaperCard>
 
@@ -762,14 +762,14 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
           </div>
           <p
             data-testid="realistic-completion-date"
-            className="text-xs text-muted-foreground truncate"
+            className="text-xs text-muted-foreground leading-snug"
             title={`Target goal: ${dailyTargetPreset}m/day (${presetLessonsPerDay.toFixed(1)} lessons/day)`}
           >
             {isPaceCapped
               ? `Capped at 360m/d max · realistic finish ${realisticCompletionDate} (Target: ${dailyTargetPreset}m)`
               : estimatedDailyStudyMinutes >= 60
-              ? `~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h required pace (Target: ${dailyTargetPreset}m · ${presetLessonsPerDay.toFixed(1)}/d)`
-              : `Required pace: ~${estimatedDailyStudyMinutes}m/d (Target: ${dailyTargetPreset}m)`}
+              ? `Target: ${dailyTargetPreset}m/d · ~${(estimatedDailyStudyMinutes / 60).toFixed(1)}h pace (${presetLessonsPerDay.toFixed(1)}/d)`
+              : `Target: ${dailyTargetPreset}m/d · ~${estimatedDailyStudyMinutes}m pace`}
           </p>
         </PaperCard>
 
