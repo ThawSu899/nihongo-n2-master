@@ -70,7 +70,7 @@
   --input: #e7e5e4;
   --ring: #4f46e5;
 
-  --success: #059669;    /* Emerald 600 */
+  --success: #047857;    /* Emerald 700 — WCAG AA 5.48:1 against #ffffff */
   --success-foreground: #ffffff;
   --warning: #b45309;    /* Amber 700 — WCAG AA 5.02:1 against #ffffff */
   --warning-foreground: #ffffff;
@@ -304,9 +304,9 @@ html.dark {
   --popover: #18181b;
   --popover-foreground: #fafafa;
 
-  --primary: #6366f1;    /* Indigo 500 */
+  --primary: #4f46e5;    /* Indigo 600 — WCAG AA 6.29:1 against #ffffff */
   --primary-foreground: #ffffff;
-  --secondary: #f43f5e;  /* Rose 500 (Japanese Crimson Dark) */
+  --secondary: #e11d48;  /* Rose 600 — WCAG AA 4.70:1 against #ffffff */
   --secondary-foreground: #ffffff;
   --accent: #fb7185;     /* Rose 400 */
   --accent-foreground: #ffffff;
@@ -318,11 +318,11 @@ html.dark {
   --input: #27272a;
   --ring: #818cf8;
 
-  --success: #10b981;    /* Emerald 500 */
+  --success: #047857;    /* Emerald 700 — WCAG AA 5.48:1 against #ffffff */
   --success-foreground: #ffffff;
   --warning: #f59e0b;    /* Amber 500 */
   --warning-foreground: #09090b;
-  --destructive: #f43f5e;/* Rose 500 */
+  --destructive: #e11d48;/* Rose 600 — WCAG AA 4.70:1 against #ffffff */
   --destructive-foreground: #ffffff;
   --info: #38bdf8;       /* Sky 400 */
   --info-foreground: #09090b;
