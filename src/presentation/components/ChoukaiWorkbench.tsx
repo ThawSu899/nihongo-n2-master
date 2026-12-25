@@ -11,6 +11,7 @@ import {
   Check,
   X,
   ChevronRight,
+  Bookmark,
   BookmarkCheck,
   Plus,
   Repeat,
@@ -41,6 +42,32 @@ import { StatusBadge } from './ui/StatusBadge';
 import { SoundEqualizer } from './ui/SoundEqualizer';
 
 export type VisibilityMode = 'blind' | 'script' | 'clue';
+
+export const CHOUKAI_BOOKMARKS_STORAGE_KEY = 'nihongo_choukai_bookmarks_v1';
+
+export function loadChoukaiBookmarks(): string[] {
+  if (typeof globalThis.localStorage === 'undefined') return [];
+  try {
+    const raw = globalThis.localStorage.getItem(CHOUKAI_BOOKMARKS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveChoukaiBookmarks(ids: string[]): void {
+  if (typeof globalThis.localStorage === 'undefined') return;
+  try {
+    globalThis.localStorage.setItem(
+      CHOUKAI_BOOKMARKS_STORAGE_KEY,
+      JSON.stringify(Array.from(new Set(ids)))
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
 
 interface ChoukaiWorkbenchProps {
   initialScenarioId?: string;
@@ -73,6 +100,21 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
   // 3-Stage Visibility Toggle: 'blind' | 'script' | 'clue'
   const [visibilityMode, setVisibilityMode] = useState<VisibilityMode>('blind');
+  const [bookmarkedLineIds, setBookmarkedLineIds] = useState<string[]>(() => loadChoukaiBookmarks());
+  const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(false);
+
+  const scenarioBookmarkedCount = scenario.dialogue.filter((l) =>
+    bookmarkedLineIds.includes(`${scenario.id}:${l.id}`)
+  ).length;
+
+  const toggleLineBookmark = (lineId: string) => {
+    const key = `${scenario.id}:${lineId}`;
+    setBookmarkedLineIds((prev) => {
+      const next = prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key];
+      saveChoukaiBookmarks(next);
+      return next;
+    });
+  };
 
   // Question answering state
   const [selectedChoiceIndex, setSelectedChoiceIndex] = useState<number | null>(null);
@@ -556,6 +598,25 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                 <Target className="w-3.5 h-3.5 text-[var(--tone-emerald-fg)]" />
                 <span>၃။ အထောက်အထားနှင့် ရှင်းလင်းချက် (Clue)</span>
               </button>
+
+              {/* Hard-Line Bookmark Filter */}
+              <button
+                type="button"
+                data-testid="choukai-bookmarks-filter-btn"
+                onClick={() => {
+                  if (visibilityMode === 'blind') setVisibilityMode('script');
+                  setShowBookmarkedOnly((prev) => !prev);
+                }}
+                className={`px-2.5 py-1 rounded-lg font-medium flex items-center gap-1 transition cursor-pointer ${
+                  showBookmarkedOnly
+                    ? 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border border-[var(--tone-amber-border)] shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+                title="ခက်သည့် စကားပြောစာကြောင်း Bookmark များသာ ပြရန်"
+              >
+                <Bookmark className="w-3.5 h-3.5" />
+                <span className="font-mono text-[11px]">★ {scenarioBookmarkedCount}</span>
+              </button>
             </div>
           </div>
 
@@ -600,7 +661,24 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
             {/* 2 & 3. SCRIPT & CLUE BREAKDOWN LIST */}
             <div className="space-y-4">
+              {showBookmarkedOnly && scenarioBookmarkedCount === 0 && (
+                <div className="rounded-2xl border border-border bg-[var(--surface-subtle)] p-4 text-center space-y-2 font-myanmar">
+                  <p className="text-xs text-muted-foreground leading-[1.68] py-0.5">
+                    ဤစကားဝိုင်းတွင် Bookmark မှတ်ထားသော ခက်သည့်စာကြောင်း မရှိသေးပါ။
+                  </p>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="xs"
+                    onClick={() => setShowBookmarkedOnly(false)}
+                  >
+                    Show All Lines
+                  </Button>
+                </div>
+              )}
               {scenario.dialogue.map((line, idx) => {
+                const isBookmarked = bookmarkedLineIds.includes(`${scenario.id}:${line.id}`);
+                if (showBookmarkedOnly && !isBookmarked) return null;
                 const speaker = scenario.speakers.find((s) => s.id === line.speakerId);
                 const isCurrentActive = currentLineIndex === idx && isPlaying;
                 const isClue = line.isAnswerClue && visibilityMode === 'clue';
@@ -653,6 +731,21 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                             အဖြေမှန်၏ အထောက်အထား (Answer Clue)
                           </StatusBadge>
                         )}
+                        <button
+                          type="button"
+                          data-testid={`choukai-bookmark-${line.id}`}
+                          aria-pressed={isBookmarked}
+                          aria-label={isBookmarked ? 'Remove hard-line bookmark' : 'Bookmark hard line'}
+                          onClick={() => toggleLineBookmark(line.id)}
+                          className={`p-1.5 rounded-lg border transition cursor-pointer ${
+                            isBookmarked
+                              ? 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'
+                              : 'bg-card border-border text-muted-foreground hover:text-foreground'
+                          }`}
+                          title={isBookmarked ? 'Bookmark ဖယ်ရှားရန်' : 'ခက်သည့် စာကြောင်းအဖြစ် Bookmark မှတ်ရန်'}
+                        >
+                          <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`} />
+                        </button>
                         <Button
                           variant="secondary"
                           size="xs"

@@ -13,6 +13,11 @@ import {
   buildGrammarCompareMarkdown,
   buildGrammarCompareQuizItems,
 } from '../src/presentation/components/GrammarCompareLab';
+import {
+  CHOUKAI_BOOKMARKS_STORAGE_KEY,
+  loadChoukaiBookmarks,
+  saveChoukaiBookmarks,
+} from '../src/presentation/components/ChoukaiWorkbench';
 
 describe('Kanji Confusion Pairs Drill', () => {
   it('contains unique well-formed look-alike pairs with pure Unicode Burmese clues', () => {
@@ -58,6 +63,10 @@ describe('Kanji Confusion Pairs Drill', () => {
       saveWrongPairIds(['wait-hold', 'wait-hold', 'cow-noon']);
       expect(JSON.parse(store.get(KANJI_CONFUSION_WRONG_KEY) || '[]')).toEqual(['wait-hold', 'cow-noon']);
       expect(loadWrongPairIds()).toEqual(['wait-hold', 'cow-noon']);
+
+      saveChoukaiBookmarks(['s1:l1', 's1:l1', 's1:l2']);
+      expect(JSON.parse(store.get(CHOUKAI_BOOKMARKS_STORAGE_KEY) || '[]')).toEqual(['s1:l1', 's1:l2']);
+      expect(loadChoukaiBookmarks()).toEqual(['s1:l1', 's1:l2']);
     } finally {
       (globalThis as any).localStorage = origLS;
     }
