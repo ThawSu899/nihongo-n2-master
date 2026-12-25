@@ -1536,7 +1536,26 @@
       "n4.l10.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "引っ越し",
+        "reading": "ひっこし",
+        "meaning": "moving residence",
+        "meaningMy": "အိမ်ပြောင်းရွှေ့ခြင်း"
+      },
+      {
+        "term": "お礼",
+        "reading": "おれい",
+        "meaning": "thanks; gratitude; thank-you gift",
+        "meaningMy": "ကျေးဇူးတင်စကား/ကျေးဇူးတုံ့ပြန်လက်ဆောင်"
+      },
+      {
+        "term": "親切",
+        "reading": "しんせつ",
+        "meaning": "kind; helpful",
+        "meaningMy": "ကြင်နာသော/ကူညီတတ်သော"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

@@ -1616,7 +1616,26 @@
       "n4.l17.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "健康",
+        "reading": "けんこう",
+        "meaning": "health; healthy",
+        "meaningMy": "ကျန်းမာရေး/ကျန်းမာသော"
+      },
+      {
+        "term": "転勤",
+        "reading": "てんきん",
+        "meaning": "job transfer; relocation to another branch",
+        "meaningMy": "အလုပ်ပြောင်းရွှေ့ခြင်း/ရုံးခွဲပြောင်းခြင်း"
+      },
+      {
+        "term": "習慣",
+        "reading": "しゅうかん",
+        "meaning": "habit; custom",
+        "meaningMy": "အလေ့အထ/ဓလေ့ထုံးတမ်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

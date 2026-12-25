@@ -1540,7 +1540,20 @@
       "n5.l17.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "それから",
+        "reading": "それから",
+        "meaning": "And then / After that",
+        "meaningMy": "ပြီးနောက် / ထို့နောက်"
+      },
+      {
+        "term": "まず",
+        "reading": "まず",
+        "meaning": "First of all",
+        "meaningMy": "ပထမဦးစွာ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

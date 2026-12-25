@@ -1541,7 +1541,14 @@
       "n5.l20.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "一度も",
+        "reading": "いちども",
+        "meaning": "Never / Not even once (with neg)",
+        "meaningMy": "တစ်ကြိမ်မှ (မ...)"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

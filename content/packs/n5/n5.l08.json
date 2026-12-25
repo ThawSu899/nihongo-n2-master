@@ -1575,7 +1575,32 @@
       "n5.l08.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "新しい",
+        "reading": "あたらしい",
+        "meaning": "New",
+        "meaningMy": "သစ်လွင်သော"
+      },
+      {
+        "term": "いい",
+        "reading": "いい",
+        "meaning": "Good / Nice",
+        "meaningMy": "ကောင်းသော"
+      },
+      {
+        "term": "高い",
+        "reading": "たかい",
+        "meaning": "High / Expensive",
+        "meaningMy": "မြင့်သော / ဈေးကြီးသော"
+      },
+      {
+        "term": "静か",
+        "reading": "しずか",
+        "meaning": "Quiet",
+        "meaningMy": "တိတ်ဆိတ်သော"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

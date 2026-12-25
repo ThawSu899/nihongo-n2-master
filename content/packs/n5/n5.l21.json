@@ -1545,7 +1545,14 @@
       "n5.l21.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "散歩",
+        "reading": "さんぽ",
+        "meaning": "Stroll / Walk",
+        "meaningMy": "လမ်းလျှောက်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

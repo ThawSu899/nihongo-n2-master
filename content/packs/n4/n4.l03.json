@@ -1535,7 +1535,14 @@
       "n4.l03.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "意味",
+        "reading": "いみ",
+        "meaning": "meaning; significance",
+        "meaningMy": "အဓိပ္ပာယ်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

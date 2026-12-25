@@ -1638,7 +1638,20 @@
       "n4.l20.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "電子書籍",
+        "reading": "でんししょせき",
+        "meaning": "e-book; electronic book",
+        "meaningMy": "အီလက်ထရွန်းနစ်စာအုပ် (e-book)"
+      },
+      {
+        "term": "紙の本",
+        "reading": "かみのほん",
+        "meaning": "paper book; physical print book",
+        "meaningMy": "စက္ကူပုံနှိပ်စာအုပ်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

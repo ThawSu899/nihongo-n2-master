@@ -1542,7 +1542,38 @@
       "n5.l26.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "まっすぐ",
+        "reading": "まっすぐ",
+        "meaning": "Straight ahead",
+        "meaningMy": "တည့်တည့်"
+      },
+      {
+        "term": "信号",
+        "reading": "しんごう",
+        "meaning": "Traffic light / Signal",
+        "meaningMy": "ယာဉ်ထိန်းမီးရောင်"
+      },
+      {
+        "term": "渡る",
+        "reading": "わたる",
+        "meaning": "To cross (a street, bridge)",
+        "meaningMy": "ဖြတ်ကူးသည်"
+      },
+      {
+        "term": "目印",
+        "reading": "めじるし",
+        "meaning": "Landmark / Signpost",
+        "meaningMy": "မှတ်တိုင် / အမှတ်အသား"
+      },
+      {
+        "term": "出る",
+        "reading": "でる",
+        "meaning": "To exit / depart",
+        "meaningMy": "ထွက်သည်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

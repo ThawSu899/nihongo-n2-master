@@ -1595,7 +1595,26 @@
       "n5.l07.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "プレゼント",
+        "reading": "ぷれぜんと",
+        "meaning": "Present / Gift",
+        "meaningMy": "လက်ဆောင်"
+      },
+      {
+        "term": "二十歳",
+        "reading": "はたち",
+        "meaning": "Twenty years old",
+        "meaningMy": "အသက်နှစ်ဆယ်"
+      },
+      {
+        "term": "一日",
+        "reading": "ついたち",
+        "meaning": "1st of month",
+        "meaningMy": "လဆန်းတစ်ရက်နေ့"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

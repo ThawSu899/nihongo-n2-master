@@ -1598,7 +1598,20 @@
       "n4.l27.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "無料",
+        "reading": "むりょう",
+        "meaning": "free of charge; gratis",
+        "meaningMy": "အခမဲ့"
+      },
+      {
+        "term": "貸出",
+        "reading": "かしだし",
+        "meaning": "lending; loaning; checkout",
+        "meaningMy": "ငှားရမ်းထုတ်ပေးခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

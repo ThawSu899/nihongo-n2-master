@@ -1542,7 +1542,20 @@
       "n5.l13.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "一番",
+        "reading": "いちばん",
+        "meaning": "The most / Number one",
+        "meaningMy": "အ...ဆုံး / နံပါတ်တစ်"
+      },
+      {
+        "term": "季節",
+        "reading": "きせつ",
+        "meaning": "Season",
+        "meaningMy": "ရာသီ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

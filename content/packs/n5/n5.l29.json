@@ -1543,7 +1543,20 @@
       "n5.l29.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "故障",
+        "reading": "こしょう",
+        "meaning": "Breakdown / Malfunction",
+        "meaningMy": "စက်ချွတ်ယွင်းမှု / ပျက်စီးမှု"
+      },
+      {
+        "term": "大変",
+        "reading": "たいへん",
+        "meaning": "Difficult / tough",
+        "meaningMy": "ခက်ခဲပင်ပန်းသော"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

@@ -1555,7 +1555,26 @@
       "n5.l24.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "遅れる",
+        "reading": "おくれる",
+        "meaning": "To be late",
+        "meaningMy": "နောက်ကျသည်"
+      },
+      {
+        "term": "会議",
+        "reading": "かいぎ",
+        "meaning": "Meeting / Conference",
+        "meaningMy": "အစည်းအဝေး"
+      },
+      {
+        "term": "約束",
+        "reading": "やくそく",
+        "meaning": "Promise / Appointment",
+        "meaningMy": "ကတိ / ချိန်းဆိုချက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

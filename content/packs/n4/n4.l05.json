@@ -1532,7 +1532,38 @@
       "n4.l05.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "おすすめ",
+        "reading": "おすすめ",
+        "meaning": "recommendation",
+        "meaningMy": "အကြံပြုထောက်ခံချက်"
+      },
+      {
+        "term": "温泉",
+        "reading": "おんせん",
+        "meaning": "hot spring",
+        "meaningMy": "ရေပူစမ်း"
+      },
+      {
+        "term": "観光",
+        "reading": "かんこう",
+        "meaning": "sightseeing; tourism",
+        "meaningMy": "လည်ပတ်ကြည့်ရှုခြင်း/ခရီးသွားလာခြင်း"
+      },
+      {
+        "term": "旅館",
+        "reading": "りょかん",
+        "meaning": "traditional Japanese inn",
+        "meaningMy": "ဂျပန်ရိုးရာတည်းခိုခန်း"
+      },
+      {
+        "term": "安心",
+        "reading": "あんしん",
+        "meaning": "relief; peace of mind",
+        "meaningMy": "စိတ်အေးချမ်းမှု/စိတ်သက်သာရာရခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

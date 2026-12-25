@@ -1542,7 +1542,38 @@
       "n4.l01.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "はっきり",
+        "reading": "はっきり",
+        "meaning": "clearly; distinctly",
+        "meaningMy": "ရှင်းလင်းစွာ"
+      },
+      {
+        "term": "自由に",
+        "reading": "じゆうに",
+        "meaning": "freely",
+        "meaningMy": "လွတ်လပ်စွာ"
+      },
+      {
+        "term": "開ける",
+        "reading": "あける",
+        "meaning": "To open (transitive)",
+        "meaningMy": "ဖွင့်သည်"
+      },
+      {
+        "term": "景色",
+        "reading": "けしき",
+        "meaning": "scenery; view",
+        "meaningMy": "ရှုခင်း"
+      },
+      {
+        "term": "道具",
+        "reading": "どうぐ",
+        "meaning": "tool; instrument",
+        "meaningMy": "ကိရိယာ/တန်ဆာပလာ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

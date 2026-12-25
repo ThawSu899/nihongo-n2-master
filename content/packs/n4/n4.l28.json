@@ -1606,7 +1606,32 @@
       "n4.l28.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "一度も",
+        "reading": "いちども",
+        "meaning": "not even once (with negative verb)",
+        "meaningMy": "တစ်ခါမျှ (မ...)"
+      },
+      {
+        "term": "登山",
+        "reading": "とざん",
+        "meaning": "mountain climbing; mountaineering",
+        "meaningMy": "တောင်တက်ခြင်း"
+      },
+      {
+        "term": "登る",
+        "reading": "のぼる",
+        "meaning": "to climb; to ascend",
+        "meaningMy": "တက်ရောက်သည်"
+      },
+      {
+        "term": "体験",
+        "reading": "たいけん",
+        "meaning": "personal experience; hands-on experience",
+        "meaningMy": "ကိုယ်တွေ့လက်တွေ့အတွေ့အကြုံ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

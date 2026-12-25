@@ -1530,7 +1530,26 @@
       "n4.l08.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "お土産",
+        "reading": "おみやげ",
+        "meaning": "Souvenir / gift",
+        "meaningMy": "လက်ဆောင်ပစ္စည်း"
+      },
+      {
+        "term": "確認",
+        "reading": "かくにん",
+        "meaning": "confirmation; checking",
+        "meaningMy": "အတည်ပြုစစ်ဆေးခြင်း"
+      },
+      {
+        "term": "資料",
+        "reading": "しりょう",
+        "meaning": "documents; data; materials",
+        "meaningMy": "စာရွက်စာတမ်း/အချက်အလက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

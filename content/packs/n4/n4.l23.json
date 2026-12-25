@@ -1631,7 +1631,14 @@
       "n4.l23.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "俳優",
+        "reading": "はいゆう",
+        "meaning": "actor; actress",
+        "meaningMy": "သရုပ်ဆောင်/ရုပ်ရှင်မင်းသား/မင်းသမီး"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

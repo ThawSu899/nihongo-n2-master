@@ -1622,7 +1622,26 @@
       "n4.l19.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "さらに",
+        "reading": "さらに",
+        "meaning": "Furthermore / still more",
+        "meaningMy": "ထို့အပြင် ပိုမို၍"
+      },
+      {
+        "term": "以前",
+        "reading": "いぜん",
+        "meaning": "before; previously; formerly",
+        "meaningMy": "ယခင်က/အရင်တုန်းက"
+      },
+      {
+        "term": "生活",
+        "reading": "せいかつ",
+        "meaning": "daily life; living",
+        "meaningMy": "လူနေမှုဘဝ/နေ့စဉ်ဘဝ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

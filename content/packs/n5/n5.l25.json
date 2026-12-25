@@ -1554,7 +1554,14 @@
       "n5.l25.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "ケーキ",
+        "reading": "けーき",
+        "meaning": "Cake",
+        "meaningMy": "ကိတ်မုန့်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",
