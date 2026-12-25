@@ -1538,7 +1538,56 @@
       "n5.l03.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "事務所",
+        "reading": "じむしょ",
+        "meaning": "Office",
+        "meaningMy": "ရုံးခန်း"
+      },
+      {
+        "term": "ロビー",
+        "reading": "ろびー",
+        "meaning": "Lobby",
+        "meaningMy": "ဧည့်ခန်းမဆောင်"
+      },
+      {
+        "term": "トイレ",
+        "reading": "といれ",
+        "meaning": "Restroom / Toilet",
+        "meaningMy": "အိမ်သာ"
+      },
+      {
+        "term": "ここ",
+        "reading": "ここ",
+        "meaning": "Here (near speaker)",
+        "meaningMy": "ဒီနေရာ"
+      },
+      {
+        "term": "教室",
+        "reading": "きょうしつ",
+        "meaning": "Classroom",
+        "meaningMy": "စာသင်ခန်း"
+      },
+      {
+        "term": "食堂",
+        "reading": "しょくどう",
+        "meaning": "Cafeteria / Dining hall",
+        "meaningMy": "ထမင်းစားခန်း"
+      },
+      {
+        "term": "受付",
+        "reading": "うけつけ",
+        "meaning": "Reception desk",
+        "meaningMy": "ဧည့်ကြိုကောင်တာ"
+      },
+      {
+        "term": "学校",
+        "reading": "がっこう",
+        "meaning": "School",
+        "meaningMy": "ကျောင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

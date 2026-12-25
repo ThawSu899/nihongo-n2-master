@@ -1552,7 +1552,38 @@
       "n5.l05.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "行きます",
+        "reading": "いきます",
+        "meaning": "To go",
+        "meaningMy": "သွားသည်"
+      },
+      {
+        "term": "地下鉄",
+        "reading": "ちかてつ",
+        "meaning": "Subway",
+        "meaningMy": "မြေအောက်ရထား"
+      },
+      {
+        "term": "自転車",
+        "reading": "じてんしゃ",
+        "meaning": "Bicycle",
+        "meaningMy": "စက်ဘီး"
+      },
+      {
+        "term": "歩いて",
+        "reading": "あるいて",
+        "meaning": "On foot / Walking",
+        "meaningMy": "ခြေလျင်ဖြင့်"
+      },
+      {
+        "term": "友達",
+        "reading": "ともだち",
+        "meaning": "Friend",
+        "meaningMy": "သူငယ်ချင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

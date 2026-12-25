@@ -1610,7 +1610,14 @@
       "n4.l22.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "本物",
+        "reading": "ほんもの",
+        "meaning": "real thing; genuine article",
+        "meaningMy": "စစ်မှန်သောပစ္စည်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

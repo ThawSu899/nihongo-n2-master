@@ -1615,7 +1615,26 @@
       "n4.l32.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "感じる",
+        "reading": "かんじる",
+        "meaning": "to feel; to sense; to perceive",
+        "meaningMy": "ခံစားရသည်/သတိထားမိသည်"
+      },
+      {
+        "term": "趣味",
+        "reading": "しゅみ",
+        "meaning": "hobby; pastime; interest",
+        "meaningMy": "ဝါသနာ/စိတ်ဝင်စားမှု"
+      },
+      {
+        "term": "描く",
+        "reading": "えがく",
+        "meaning": "to draw; to paint; to depict",
+        "meaningMy": "ပုံဆွဲသည်/သရုပ်ဖော်သည်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

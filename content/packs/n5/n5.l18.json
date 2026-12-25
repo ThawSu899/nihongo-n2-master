@@ -1603,7 +1603,20 @@
       "n5.l18.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "保険証",
+        "reading": "ほけんしょう",
+        "meaning": "Health insurance card",
+        "meaningMy": "ကျန်းမာရေးအာမခံကတ်"
+      },
+      {
+        "term": "病院",
+        "reading": "びょういん",
+        "meaning": "Hospital / Clinic",
+        "meaningMy": "ဆေးရုံ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

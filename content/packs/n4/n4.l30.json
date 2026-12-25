@@ -1585,7 +1585,38 @@
       "n4.l30.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "ところで",
+        "reading": "ところで",
+        "meaning": "by the way; incidentally (topic change)",
+        "meaningMy": "ဒါနဲ့စကားမစပ်/ဒါထက်"
+      },
+      {
+        "term": "それに",
+        "reading": "それに",
+        "meaning": "besides; moreover; in addition",
+        "meaningMy": "ဒါ့အပြင်/ထို့အပြင်"
+      },
+      {
+        "term": "伝える",
+        "reading": "つたえる",
+        "meaning": "to convey; to report; to transmit",
+        "meaningMy": "ပြောပြသည်/လက်ဆင့်ကမ်းဖော်ပြသည်"
+      },
+      {
+        "term": "実は",
+        "reading": "じつは",
+        "meaning": "as a matter of fact; actually; to tell the truth",
+        "meaningMy": "တကယ်တော့/အမှန်အတိုင်းပြောရလျှင်"
+      },
+      {
+        "term": "話題",
+        "reading": "わだい",
+        "meaning": "topic of conversation; subject of talk",
+        "meaningMy": "စကားပြောအကြောင်းအရာ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

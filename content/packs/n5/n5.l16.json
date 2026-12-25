@@ -1630,7 +1630,20 @@
       "n5.l16.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "いけません",
+        "reading": "いけません",
+        "meaning": "Must not / Not allowed",
+        "meaningMy": "မပြုလုပ်ရ / မရပါ"
+      },
+      {
+        "term": "カタログ",
+        "reading": "かたろぐ",
+        "meaning": "Catalogue",
+        "meaningMy": "ကတ်တလောက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

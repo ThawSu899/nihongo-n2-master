@@ -1501,7 +1501,26 @@
       "n5.l10.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "あります",
+        "reading": "あります",
+        "meaning": "To exist / be (inanimate)",
+        "meaningMy": "ရှိသည် (သက်မဲ့)"
+      },
+      {
+        "term": "います",
+        "reading": "います",
+        "meaning": "To exist / be (living beings)",
+        "meaningMy": "ရှိသည် (သက်ရှိ)"
+      },
+      {
+        "term": "男の人",
+        "reading": "おとこのひと",
+        "meaning": "Man",
+        "meaningMy": "ယောက်ျား"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

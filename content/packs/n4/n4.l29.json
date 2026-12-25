@@ -1598,7 +1598,26 @@
       "n4.l29.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "お願い",
+        "reading": "おねがい",
+        "meaning": "request; favor; wish",
+        "meaningMy": "မေတ္တာရပ်ခံချက်/အကူအညီတောင်းခံမှု"
+      },
+      {
+        "term": "手伝い",
+        "reading": "てつだい",
+        "meaning": "help; assistance; helper",
+        "meaningMy": "အကူအညီ/လက်ကူလက်သန်း"
+      },
+      {
+        "term": "丁寧に",
+        "reading": "ていねいに",
+        "meaning": "politely; courteously; carefully",
+        "meaningMy": "ယဉ်ကျေးသိုက်မြိုက်စွာ/သေချာဂရုတစိုက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

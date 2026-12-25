@@ -1544,7 +1544,26 @@
       "n5.l27.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "曇り",
+        "reading": "くもり",
+        "meaning": "Cloudy weather / Cloudiness",
+        "meaningMy": "တိမ်ထူသော ရာသီဥတု"
+      },
+      {
+        "term": "晴れ",
+        "reading": "はれ",
+        "meaning": "Sunny weather / Clear skies",
+        "meaningMy": "သာယာသော ရာသီဥတု"
+      },
+      {
+        "term": "もし",
+        "reading": "もし",
+        "meaning": "If / In case",
+        "meaningMy": "အကယ်၍"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

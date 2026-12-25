@@ -1545,7 +1545,38 @@
       "n5.l28.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "お大事に",
+        "reading": "おだいじに",
+        "meaning": "Take care of yourself / Get well soon",
+        "meaningMy": "ဂရုစိုက်ပါ / ကျန်းမာပါစေ"
+      },
+      {
+        "term": "温かい",
+        "reading": "あたたかい",
+        "meaning": "Warm temperature",
+        "meaningMy": "နွေးထွေးသော"
+      },
+      {
+        "term": "近い",
+        "reading": "ちかい",
+        "meaning": "Near / close",
+        "meaningMy": "နီးသော"
+      },
+      {
+        "term": "医者",
+        "reading": "いしゃ",
+        "meaning": "Doctor / Physician",
+        "meaningMy": "ဆရာဝန်"
+      },
+      {
+        "term": "早く",
+        "reading": "はやく",
+        "meaning": "Early / Quickly",
+        "meaningMy": "စောစော / မြန်မြန်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

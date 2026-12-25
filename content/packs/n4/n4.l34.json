@@ -1609,7 +1609,14 @@
       "n4.l34.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "伝統",
+        "reading": "でんとう",
+        "meaning": "tradition; convention; heritage",
+        "meaningMy": "ရိုးရာဓလေ့/အမွေအနှစ်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

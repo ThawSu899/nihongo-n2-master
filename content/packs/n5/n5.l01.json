@@ -1580,7 +1580,44 @@
       "n5.l01.q031"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "はじめまして",
+        "reading": "はじめまして",
+        "meaning": "Nice to meet you (first meeting)",
+        "meaningMy": "တွေ့ရတာ ဝမ်းသာပါတယ် (ပထမဆုံးတွေ့ဆုံခြင်း)"
+      },
+      {
+        "term": "にほんじん",
+        "reading": "にほんじん",
+        "meaning": "Japanese person",
+        "meaningMy": "ဂျပန်လူမျိုး"
+      },
+      {
+        "term": "がくせい",
+        "reading": "がくせい",
+        "meaning": "Student",
+        "meaningMy": "ကျောင်းသား / ကျောင်းသူ"
+      },
+      {
+        "term": "せんせい",
+        "reading": "せんせい",
+        "meaning": "Teacher / Professor",
+        "meaningMy": "ဆရာ / ဆရာမ"
+      },
+      {
+        "term": "わたし",
+        "reading": "わたし",
+        "meaning": "I / me",
+        "meaningMy": "ကျွန်တော် / ကျွန်မ"
+      },
+      {
+        "term": "なまえ",
+        "reading": "なまえ",
+        "meaning": "Name",
+        "meaningMy": "နာမည်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team",
       "license": "CC-BY-4.0",

@@ -1609,7 +1609,14 @@
       "n4.l11.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "満員電車",
+        "reading": "まんいんでんしゃ",
+        "meaning": "crowded/packed train",
+        "meaningMy": "လူပြည့်ကျပ်နေသောရထား"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

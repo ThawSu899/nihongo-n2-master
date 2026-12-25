@@ -1536,7 +1536,32 @@
       "n4.l09.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "天気予報",
+        "reading": "てんきよほう",
+        "meaning": "weather forecast",
+        "meaningMy": "မိုးလေဝသခန့်မှန်းချက်"
+      },
+      {
+        "term": "大雨",
+        "reading": "おおあめ",
+        "meaning": "heavy rain",
+        "meaningMy": "မိုးသည်းထန်စွာရွာခြင်း"
+      },
+      {
+        "term": "台風",
+        "reading": "たいふう",
+        "meaning": "typhoon",
+        "meaningMy": "တိုင်ဖွန်းမုန်တိုင်း"
+      },
+      {
+        "term": "危険",
+        "reading": "きけん",
+        "meaning": "danger; hazardous",
+        "meaningMy": "အန္တရာယ်ရှိသော"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

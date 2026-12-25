@@ -1533,7 +1533,38 @@
       "n4.l02.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "将来",
+        "reading": "しょうらい",
+        "meaning": "future (usually near or personal future)",
+        "meaningMy": "အနာဂတ်"
+      },
+      {
+        "term": "留学",
+        "reading": "りゅうがく",
+        "meaning": "study abroad",
+        "meaningMy": "နိုင်ငံခြားပညာသင်သွားခြင်း"
+      },
+      {
+        "term": "経験",
+        "reading": "けいけん",
+        "meaning": "experience",
+        "meaningMy": "အတွေ့အကြုံ"
+      },
+      {
+        "term": "専門",
+        "reading": "せんもん",
+        "meaning": "specialty; field of study",
+        "meaningMy": "အထူးပြုဘာသာရပ်"
+      },
+      {
+        "term": "研究",
+        "reading": "けんきゅう",
+        "meaning": "research; study",
+        "meaningMy": "သုတေသန"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

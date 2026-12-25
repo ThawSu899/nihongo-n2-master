@@ -1544,7 +1544,26 @@
       "n5.l23.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "物価",
+        "reading": "ぶっか",
+        "meaning": "Commodity prices / Cost of living",
+        "meaningMy": "ကုန်ဈေးနှုန်း"
+      },
+      {
+        "term": "便利",
+        "reading": "べんり",
+        "meaning": "Convenient",
+        "meaningMy": "အဆင်ပြေသော"
+      },
+      {
+        "term": "安全",
+        "reading": "あんぜん",
+        "meaning": "Safe",
+        "meaningMy": "လုံခြုံစိတ်ချရသော"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

@@ -1535,7 +1535,26 @@
       "n5.l11.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "りんご",
+        "reading": "りんご",
+        "meaning": "Apple",
+        "meaningMy": "ပန်းသီး"
+      },
+      {
+        "term": "みかん",
+        "reading": "みかん",
+        "meaning": "Mandarin orange",
+        "meaningMy": "လိမ္မော်သီး"
+      },
+      {
+        "term": "全部で",
+        "reading": "ぜんぶで",
+        "meaning": "In total / All together",
+        "meaningMy": "အားလုံးပေါင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

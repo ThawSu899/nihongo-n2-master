@@ -1457,7 +1457,32 @@
       "n5.l02.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "ノート",
+        "reading": "のーと",
+        "meaning": "Notebook",
+        "meaningMy": "ဗလာစာအုပ်"
+      },
+      {
+        "term": "これ",
+        "reading": "これ",
+        "meaning": "This (near speaker)",
+        "meaningMy": "ဒါ (ပြောသူအနီး)"
+      },
+      {
+        "term": "それ",
+        "reading": "それ",
+        "meaning": "That (near listener)",
+        "meaningMy": "အဲဒါ (နားထောင်သူအနီး)"
+      },
+      {
+        "term": "辞書",
+        "reading": "じしょ",
+        "meaning": "Dictionary",
+        "meaningMy": "အဘိဓာန်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

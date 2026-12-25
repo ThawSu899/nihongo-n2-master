@@ -1619,7 +1619,32 @@
       "n4.l18.q025"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "説明書",
+        "reading": "せつめいしょ",
+        "meaning": "instruction manual; user guide",
+        "meaningMy": "လမ်းညွှန်ရှင်းလင်းချက်စာအုပ်"
+      },
+      {
+        "term": "複雑",
+        "reading": "ふくざつ",
+        "meaning": "complex; complicated",
+        "meaningMy": "ရှုပ်ထွေးသော"
+      },
+      {
+        "term": "単純",
+        "reading": "たんじゅん",
+        "meaning": "simple; straightforward",
+        "meaningMy": "ရိုးရှင်းသော"
+      },
+      {
+        "term": "操作",
+        "reading": "そうさ",
+        "meaning": "operation; handling (devices)",
+        "meaningMy": "အသုံးပြုကိုင်တွယ်မောင်းနှင်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

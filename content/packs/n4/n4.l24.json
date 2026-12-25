@@ -1608,7 +1608,44 @@
       "n4.l24.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "留学生",
+        "reading": "りゅうがくせい",
+        "meaning": "international student; study abroad student",
+        "meaningMy": "နိုင်ငံခြားပညာသင်ကျောင်းသား"
+      },
+      {
+        "term": "達する",
+        "reading": "たっする",
+        "meaning": "to reach; to attain; to get to",
+        "meaningMy": "ရောက်ရှိသည်/ပြည့်မီသည်"
+      },
+      {
+        "term": "目標",
+        "reading": "もくひょう",
+        "meaning": "target; goal; objective",
+        "meaningMy": "ပန်းတိုင်/ရည်မှန်းချက်"
+      },
+      {
+        "term": "努力",
+        "reading": "どりょく",
+        "meaning": "great effort; endeavor; hard work",
+        "meaningMy": "ကြိုးစားအားထုတ်မှု"
+      },
+      {
+        "term": "単語",
+        "reading": "たんご",
+        "meaning": "Vocabulary / word",
+        "meaningMy": "ဝေါဟာရ"
+      },
+      {
+        "term": "発音",
+        "reading": "はつおん",
+        "meaning": "Pronunciation",
+        "meaningMy": "အသံထွက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

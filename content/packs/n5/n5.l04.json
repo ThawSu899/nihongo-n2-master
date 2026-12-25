@@ -1489,7 +1489,32 @@
       "n5.l04.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "月曜日",
+        "reading": "げつようび",
+        "meaning": "Monday",
+        "meaningMy": "တနင်္လာနေ့"
+      },
+      {
+        "term": "午前",
+        "reading": "ごぜん",
+        "meaning": "A.M. / Morning",
+        "meaningMy": "မနက်ပိုင်း (AM)"
+      },
+      {
+        "term": "午後",
+        "reading": "ごご",
+        "meaning": "P.M. / Afternoon",
+        "meaningMy": "ညနေပိုင်း (PM)"
+      },
+      {
+        "term": "休み",
+        "reading": "やすみ",
+        "meaning": "Rest / Day off",
+        "meaningMy": "နားရက် / ပိတ်ရက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

@@ -1632,7 +1632,20 @@
       "n4.l35.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "たった今",
+        "reading": "たったいま",
+        "meaning": "just now; a few seconds/minutes ago",
+        "meaningMy": "ယခုလေးတင်/စောစောလေးကတင်"
+      },
+      {
+        "term": "直前",
+        "reading": "ちょくぜん",
+        "meaning": "just before; on the verge of",
+        "meaningMy": "မတိုင်မီလေးတင်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

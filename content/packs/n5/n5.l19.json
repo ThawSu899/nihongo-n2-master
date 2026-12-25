@@ -1590,7 +1590,20 @@
       "n5.l19.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "ピアノ",
+        "reading": "ぴあの",
+        "meaning": "Piano",
+        "meaningMy": "စန္ဒရား"
+      },
+      {
+        "term": "漢字",
+        "reading": "かんじ",
+        "meaning": "Kanji characters",
+        "meaningMy": "ခန်ဂျီ စာလုံး"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",

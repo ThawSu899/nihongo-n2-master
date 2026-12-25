@@ -1549,7 +1549,38 @@
       "n5.l09.q025"
     ],
     "difficulty": 1,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "好き",
+        "reading": "すき",
+        "meaning": "Like / Fond of",
+        "meaningMy": "ကြိုက်နှစ်သက်သော"
+      },
+      {
+        "term": "上手",
+        "reading": "じょうず",
+        "meaning": "Skillful / Good at",
+        "meaningMy": "တော်သော / ကျွမ်းကျင်သော"
+      },
+      {
+        "term": "料理",
+        "reading": "りょうり",
+        "meaning": "Cooking / Cuisine",
+        "meaningMy": "ဟင်းချက်ခြင်း / အစားအစာ"
+      },
+      {
+        "term": "映画",
+        "reading": "えいが",
+        "meaning": "Movie / Film",
+        "meaningMy": "ရုပ်ရှင်"
+      },
+      {
+        "term": "から",
+        "reading": "から",
+        "meaning": "Because / Since",
+        "meaningMy": "သောကြောင့် / ဖြစ်သည့်အတွက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (Native Review)",
       "license": "CC-BY-4.0",
