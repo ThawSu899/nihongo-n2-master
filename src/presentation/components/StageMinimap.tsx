@@ -60,11 +60,11 @@ export const StageMinimap: React.FC<StageMinimapProps> = ({
           <span className="p-1.5 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] shrink-0">
             <MapPin className="w-3.5 h-3.5" />
           </span>
-          <div className="flex flex-wrap items-center gap-1.5 font-medium min-w-0">
-            <span className="font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
-              Stage Minimap (အဆင့် ၁ မှ ၁၅ အမြန်သွားရန်)
+          <div className="flex items-center gap-1.5 font-medium min-w-0 flex-wrap">
+            <span className="font-bold text-foreground font-myanmar leading-[1.68] py-0.5 text-[11px] sm:text-xs">
+              Stage Minimap <span className="hidden sm:inline">(အဆင့် ၁ မှ ၁၅ အမြန်သွားရန်)</span>
             </span>
-            <StatusBadge tone="indigo" size="xs" className="font-myanmar font-bold tabular-nums py-0.5">
+            <StatusBadge tone="indigo" size="xs" className="font-myanmar font-bold tabular-nums py-0.5 shrink-0">
               {`${completedCount}/15 ပြီးစီး`}
             </StatusBadge>
           </div>

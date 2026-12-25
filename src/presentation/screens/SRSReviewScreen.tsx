@@ -633,7 +633,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
             <StatusBadge tone="emerald" size="sm" uppercase className="font-mono font-semibold">
               {isLeechDrillMode ? 'အားနည်းချက် အထူးလေ့ကျင့်ခန်း ပြီးပါပြီ' : 'လေ့ကျင့်မှု ပြီးမြောက်ပါပြီ'}
             </StatusBadge>
-            <h2 className="text-2xl font-bold text-foreground tracking-tight leading-snug">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-snug">
               {isLeechDrillMode ? 'Leech Drill Complete! အားနည်းချက်များ အောင်မြင်ပါပြီ' : 'ဒီကနေ့အတွက် အားလုံးပြီးပါပြီ!'}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto py-0.5">
@@ -689,9 +689,9 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               type="button"
               data-testid="srs-empty-cram-btn"
               onClick={toggleCramMode}
-              className="w-full py-3 rounded-2xl bg-[var(--tone-indigo-bg)] hover:brightness-95 border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full py-3 px-4 rounded-2xl bg-[var(--tone-indigo-bg)] hover:brightness-95 border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>⚡ Cram Review Mode (FSRS မပြောင်းဘဲ လေ့ကျင့်မည်)</span>
             </button>
 
@@ -699,9 +699,9 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               type="button"
               data-testid="srs-add-custom-btn"
               onClick={() => setIsCustomModalOpen(true)}
-              className="w-full py-3 rounded-2xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full py-3 px-4 rounded-2xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <Plus className="w-4 h-4 text-primary" />
+              <Plus className="w-4 h-4 text-primary shrink-0" />
               <span>ကိုယ်ပိုင် SRS ကတ်အသစ် ထည့်မည် (+ Add Card)</span>
             </button>
 
