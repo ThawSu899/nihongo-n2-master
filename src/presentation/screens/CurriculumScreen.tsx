@@ -409,12 +409,12 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
         <SegmentedControl
           ariaLabel="Select JLPT Curriculum Level"
           variant="primary"
-          size="md"
+          size="sm"
           layout="wrap"
           options={levelOptions}
           value={selectedLevel}
           onChange={(lvl) => setSelectedLevel(lvl)}
-          className="font-mono self-start xl:self-auto max-w-full"
+          className="font-mono self-start xl:self-auto shrink-0 whitespace-nowrap max-w-full"
         />
       </div>
 

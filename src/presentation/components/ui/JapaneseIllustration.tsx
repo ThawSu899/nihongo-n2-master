@@ -28,7 +28,7 @@ export const JapaneseIllustration: React.FC<JapaneseIllustrationProps> = ({
         <circle cx="57" cy="39" r="3.5" fill="var(--foreground)" />
         <path d="M36 31 Q40 28 43 31" fill="none" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" />
         <path d="M53 31 Q56 28 60 31" fill="none" stroke="var(--foreground)" strokeWidth="2" strokeLinecap="round" />
-        <path d="M40 48 Q48 44 56 48" fill="none" stroke="var(--tone-rose-fg)" strokeWidth="2" strokeLinecap="round" />
+        <path d="M40 47 Q48 53 56 47" fill="none" stroke="var(--tone-rose-fg)" strokeWidth="2.2" strokeLinecap="round" />
         <path d="M41 67 L55 67" stroke="var(--tone-amber-fg)" strokeWidth="3" strokeLinecap="round" />
       </svg>
     );
