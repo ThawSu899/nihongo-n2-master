@@ -1149,7 +1149,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l10.g002"
+      ],
       "commonMistakes": [
         "Trees and plants take あります (not います), because they are rooted and non-motile in Japanese grammar."
       ],
@@ -1187,7 +1189,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l10.g001"
+      ],
       "commonMistakes": [
         "Remember that the reference landmark comes before の: 机の上 (on top of desk), not *上机."
       ],

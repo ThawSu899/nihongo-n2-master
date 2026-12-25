@@ -1174,7 +1174,9 @@
           "note": "It seems what Tanaka said was a joke."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l23.g002"
+      ],
       "commonMistakes": [
         "Do not insert の after nouns (*子どものみたい is wrong; say 子どもみたい).",
         "Remember register: 〜みたいだ is conversational/informal; use 〜ようです in formal interviews or official writing."
@@ -1213,7 +1215,9 @@
           "note": "This incredible true story is like something from a manga."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l23.g001"
+      ],
       "commonMistakes": [
         "Do not use ような in casual slang peer chats, and do not use みたいな in formal academic papers."
       ],

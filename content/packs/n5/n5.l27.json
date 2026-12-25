@@ -1144,7 +1144,9 @@
           "note": "Temporal trigger with request"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l27.g002"
+      ],
       "commonMistakes": [
         "Form it from the た-form, not dictionary form (*行くら is incorrect; say 行ったら)."
       ],
@@ -1182,7 +1184,9 @@
           "note": "Price concession"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l27.g001"
+      ],
       "commonMistakes": [
         "For い-adjectives, change -い to -くても (e.g. 安くても, NOT *安いでも). For nouns/な-adjectives, use 〜でも (e.g. 嫌いでも)."
       ],

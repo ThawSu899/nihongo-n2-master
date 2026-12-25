@@ -1150,7 +1150,9 @@
           "note": "Please let us know whether or not you can participate in the party."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l31.g002"
+      ],
       "commonMistakes": [
         "Do not include だ after nouns or na-adjectives (❌ 雨だかどうか → ⭕️ 雨かどうか; ❌ 暇だかどうか → ⭕️ 暇かどうか).",
         "Do not mark the internal subject with は (❌ 田中さんは来るかどうか → ⭕️ 田中さんが来るかどうか)."
@@ -1189,7 +1191,9 @@
           "note": "I am wondering which color jacket to choose."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l31.g001"
+      ],
       "commonMistakes": [
         "Do not add だ before か in embedded interrogative clauses (❌ 鍵がどこだか知らない → ⭕️ 鍵がどこにあるか知らない / どこか知らない).",
         "Ensure the main clause verb fits inquiry or knowledge (知っている, 分からない, 教える, 調べる, 確かめる)."

@@ -1663,7 +1663,26 @@
       "n3.l10.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "証拠",
+        "reading": "しょうこ",
+        "meaning": "evidence; proof",
+        "meaningMy": "သက်သေအထောက်အထား"
+      },
+      {
+        "term": "事実",
+        "reading": "じじつ",
+        "meaning": "fact; truth; reality",
+        "meaningMy": "အဖြစ်မှန်/အချက်အလက်"
+      },
+      {
+        "term": "分析",
+        "reading": "ぶんせき",
+        "meaning": "Analysis",
+        "meaningMy": "ခွဲခြမ်းစိတ်ဖြာဆန်းစစ်မှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

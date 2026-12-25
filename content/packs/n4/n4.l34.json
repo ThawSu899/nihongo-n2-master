@@ -1162,7 +1162,9 @@
           "note": "Mt. Fuji can be seen clearly across the lake."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l34.g002"
+      ],
       "commonMistakes": [
         "Do not use 見られる when a natural landscape simply enters your eyes without effort (❌ 窓から海が見られます → ⭕️ 窓から海が見えます).",
         "Do not use 聞こえる when choosing to listen to music or classes (❌ インターネットで授業が聞こえます → ⭕️ インターネットで授業が聞けます)."
@@ -1201,7 +1203,9 @@
           "note": "The new president of the university was decided yesterday."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l34.g001"
+      ],
       "commonMistakes": [
         "Be careful with particle assignment: Intransitive spontaneous verbs take が (日程が決まる). Transitive active verbs take を (日程を決める). Passive verbs take が (日程が決められる)."
       ],

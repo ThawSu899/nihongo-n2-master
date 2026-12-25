@@ -1145,7 +1145,9 @@
           "note": "Multiple forms in context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l30.g002"
+      ],
       "commonMistakes": [
         "Pay special attention to Group 1 consonant-stem verbs (e.g. 書く → 書いて/書かない/書いた; 泳ぐ → 泳いで/泳がない/泳いだ; 待つ → 待って/待たない/待った)."
       ],
@@ -1183,7 +1185,9 @@
           "note": "Target and object particles"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l30.g001"
+      ],
       "commonMistakes": [
         "Do not confuse に and で (に is for static existence あります/います; で is for active actions 勉強します/食べます). Do not confuse は and が inside relative clauses (always use が inside noun-modifying clauses)."
       ],

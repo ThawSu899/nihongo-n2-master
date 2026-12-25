@@ -1664,7 +1664,38 @@
       "n3.l06.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "お風呂",
+        "reading": "おふろ",
+        "meaning": "bath; hot bath",
+        "meaningMy": "ရေချိုးကန်/ရေချိုးခြင်း"
+      },
+      {
+        "term": "日常",
+        "reading": "にちじょう",
+        "meaning": "everyday life; daily routine; ordinary days",
+        "meaningMy": "နေ့စဉ်ပုံမှန်ဘဝ"
+      },
+      {
+        "term": "栄養",
+        "reading": "えいよう",
+        "meaning": "nutrition; nourishment",
+        "meaningMy": "အာဟာရ"
+      },
+      {
+        "term": "睡眠",
+        "reading": "すいみん",
+        "meaning": "sleep",
+        "meaningMy": "အိပ်စက်ခြင်း"
+      },
+      {
+        "term": "疲労",
+        "reading": "ひろう",
+        "meaning": "fatigue; exhaustion; weariness",
+        "meaningMy": "မောပန်းနွမ်းနယ်မှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

@@ -1141,7 +1141,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l07.g002"
+      ],
       "commonMistakes": [
         "Contrast: 窓が開いています (Intransitive: The window is open, no human agent implied) vs 窓が開けてあります (Transitive: The window has been opened and left that way intentionally, e.g. for fresh air)."
       ],
@@ -1179,7 +1181,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l07.g001"
+      ],
       "commonMistakes": [
         "Common mistake: Do not confuse with [他動詞-te] おきます (will do in advance). [〜てあります] means the preparation is ALREADY completed and standing."
       ],

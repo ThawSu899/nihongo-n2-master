@@ -1617,7 +1617,20 @@
       "n3.l23.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "疑問",
+        "reading": "ぎもん",
+        "meaning": "question; doubt; query",
+        "meaningMy": "သံသယ/မေးခွန်းထုတ်စရာ"
+      },
+      {
+        "term": "反論",
+        "reading": "はんろん",
+        "meaning": "refutation; counterargument; rebuttal",
+        "meaningMy": "ပြန်လည်ချေပချက်/ဆန့်ကျင်ဆွေးနွေးချက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

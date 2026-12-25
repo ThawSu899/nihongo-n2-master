@@ -1619,7 +1619,32 @@
       "n3.l16.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "整える",
+        "reading": "ととのえる",
+        "meaning": "To arrange / put in order",
+        "meaningMy": "သပ်ရပ်အောင်ပြင်ဆင်သည်"
+      },
+      {
+        "term": "成功",
+        "reading": "せいこう",
+        "meaning": "success; hit",
+        "meaningMy": "အောင်မြင်မှု"
+      },
+      {
+        "term": "失敗",
+        "reading": "しっぱい",
+        "meaning": "failure; mistake; blunder",
+        "meaningMy": "ကျရှုံးမှု/မှားယွင်းမှု"
+      },
+      {
+        "term": "達成",
+        "reading": "たっせい",
+        "meaning": "achievement; attainment; accomplishment",
+        "meaningMy": "ရည်မှန်းချက်အောင်မြင်ပြီးမြောက်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

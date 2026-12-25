@@ -1145,7 +1145,9 @@
           "note": "With な-adjective"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l21.g002"
+      ],
       "commonMistakes": [
         "Do not say *寒いになります (drop the -い and add -く before なります). For な-adjectives do not forget に (*元気なります is wrong)."
       ],
@@ -1183,7 +1185,9 @@
           "note": "Recreation"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l21.g001"
+      ],
       "commonMistakes": [
         "Always end the clause with します or しました. Do not leave the sentence hanging at ~たり."
       ],

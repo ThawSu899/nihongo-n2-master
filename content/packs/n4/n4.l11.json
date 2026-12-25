@@ -1149,7 +1149,9 @@
           "note": "Tanaka was scolded by his mother."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l11.g002"
+      ],
       "commonMistakes": [
         "Confusing the agent and receiver markers: the person doing the action takes に, not を.",
         "Group 1 conjugation mistake: 書かれる (correct) vs 書かされる (this is causative-passive, not direct passive)."
@@ -1188,7 +1190,9 @@
           "note": "He had his bicycle stolen."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l11.g001"
+      ],
       "commonMistakes": [
         "Do not mark the body part or object with に; the victim is は, the agent is に, and the object/body part is を.",
         "Example: 電車で足を踏まれました (My foot was stepped on in the train), NOT 足に踏まれました."

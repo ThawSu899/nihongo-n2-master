@@ -1147,7 +1147,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l06.g002"
+      ],
       "commonMistakes": [
         "Do NOT confuse を with お. The grammatical particle is always written as を."
       ],
@@ -1185,7 +1187,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l06.g001"
+      ],
       "commonMistakes": [
         "Do not use で with existence verbs います/あります; use に for stationary existence."
       ],

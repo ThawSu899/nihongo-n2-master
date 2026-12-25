@@ -1160,7 +1160,9 @@
           "note": "I make it a rule to read for thirty minutes before sleeping."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l17.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with ことになる; ことにする expresses YOUR own will, while ことになる expresses an external or institutional decision."
       ],
@@ -1198,7 +1200,9 @@
           "note": "In Japan, it is an established law that you cannot drink alcohol until you turn 20."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l17.g001"
+      ],
       "commonMistakes": [
         "When your company orders you to transfer to another office, you must use 転勤することになりました (NOT 転勤することにしました unless you voluntarily requested it)."
       ],

@@ -1636,7 +1636,32 @@
       "n3.l02.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "理解する",
+        "reading": "りかいする",
+        "meaning": "to understand; to comprehend; to grasp",
+        "meaningMy": "နားလည်သဘောပေါက်သည်"
+      },
+      {
+        "term": "親切な",
+        "reading": "しんせつな",
+        "meaning": "kind; gentle; caring",
+        "meaningMy": "ကြင်နာသော/ဖော်ရွေသော"
+      },
+      {
+        "term": "態度",
+        "reading": "たいど",
+        "meaning": "attitude; stance; manner; behavior",
+        "meaningMy": "သဘောထား/အပြုအမူ/ဟန်ပန်"
+      },
+      {
+        "term": "相手",
+        "reading": "あいて",
+        "meaning": "companion; partner; opponent; interlocutor",
+        "meaningMy": "တစ်ဖက်လူ/လက်တွဲဖော်/ပြိုင်ဘက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

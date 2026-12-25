@@ -1626,7 +1626,44 @@
       "n3.l21.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "段取り",
+        "reading": "だんどり",
+        "meaning": "step arrangements; procedure planning; setup",
+        "meaningMy": "အဆင့်ဆင့်စီစဉ်ဆောင်ရွက်မှု"
+      },
+      {
+        "term": "順序",
+        "reading": "じゅんじょ",
+        "meaning": "order; sequence; procedure",
+        "meaningMy": "အစီအစဉ်/အဆင့်ဆင့်အစီအမံ"
+      },
+      {
+        "term": "姿勢",
+        "reading": "しせい",
+        "meaning": "posture; attitude; stance",
+        "meaningMy": "ဟန်ပန်/သဘောထားခံယူချက်"
+      },
+      {
+        "term": "並行",
+        "reading": "へいこう",
+        "meaning": "running parallel; simultaneous progression",
+        "meaningMy": "တစ်ပြိုင်နက်တည်းဆောင်ရွက်ခြင်း"
+      },
+      {
+        "term": "隙間",
+        "reading": "すきま",
+        "meaning": "gap; opening; spare moments",
+        "meaningMy": "ကြားလပ်ချိန်/အပေါက်အကြား"
+      },
+      {
+        "term": "確保",
+        "reading": "かくほ",
+        "meaning": "securing; guarantee; reservation",
+        "meaningMy": "သေချာရယူထားခြင်း/လုံခြုံစိတ်ချစေခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

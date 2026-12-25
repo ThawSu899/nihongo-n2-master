@@ -1143,7 +1143,9 @@
           "note": "Negative advice"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l28.g002"
+      ],
       "commonMistakes": [
         "For affirmative advice, use た-form (行ったほうがいい), NOT dictionary form (*行くほうがいい is less natural for specific personal advice). For negative advice, use ない-form (行かないほうがいい), NOT *行かなかったほうがいい."
       ],
@@ -1181,7 +1183,9 @@
           "note": "Mutual proposal"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l28.g001"
+      ],
       "commonMistakes": [
         "Do not use 〜ましょう to a superior when proposing something that requires their effort or permission; use 〜ませんか instead to remain polite."
       ],

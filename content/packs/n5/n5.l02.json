@@ -1141,7 +1141,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l02.g002"
+      ],
       "commonMistakes": [
         "Never attach a noun directly after これ/それ/あれ (e.g. *これ本 is ungrammatical; use この本 instead)."
       ],
@@ -1179,7 +1181,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l02.g001"
+      ],
       "commonMistakes": [
         "Do not use この without a noun. 「*これは本」 is correct, but 「*このは本」 is ungrammatical."
       ],

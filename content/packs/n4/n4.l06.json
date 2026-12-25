@@ -1133,7 +1133,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l06.g002"
+      ],
       "commonMistakes": [
         "Memory tip: Transitive usually involves human volition with を; intransitive describes natural motion or mechanical status with が."
       ],
@@ -1171,7 +1173,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l06.g001"
+      ],
       "commonMistakes": [
         "Contrast: 窓を開けています (Transitive: Someone is in the middle of opening the window) vs 窓が開いています (Intransitive: The window is currently open)."
       ],

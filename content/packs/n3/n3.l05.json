@@ -1623,7 +1623,14 @@
       "n3.l05.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "達する",
+        "reading": "たっする",
+        "meaning": "to reach; to attain; to amount to",
+        "meaningMy": "ရောက်ရှိသည်/ပြည့်မီသည်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

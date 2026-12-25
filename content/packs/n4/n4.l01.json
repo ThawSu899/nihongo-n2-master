@@ -1141,7 +1141,9 @@
           "note": "Example 2 (使えますよ)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l01.g002"
+      ],
       "commonMistakes": [
         "Watch out: in conversational Japanese, Group 2 often drops ら (ら抜き言葉: 食べれる, 見れる), but standard written tests require られる. The particle を sometimes appears with transitive actions, but が is standard in JLPT N4."
       ],
@@ -1179,7 +1181,9 @@
           "note": "Example 2 (景色がはっきり見えます)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l01.g001"
+      ],
       "commonMistakes": [
         "Common mistake: Do not use を with 見える or 聞こえる. Always use が: 窓から富士山が見えます (Correct) / 窓から富士山を見えます (Incorrect)."
       ],

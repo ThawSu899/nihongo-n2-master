@@ -1640,7 +1640,50 @@
       "n3.l01.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "調査",
+        "reading": "ちょうさ",
+        "meaning": "investigation; survey; inquiry",
+        "meaningMy": "စုံစမ်းစစ်ဆေးမှု/စစ်တမ်း"
+      },
+      {
+        "term": "資料",
+        "reading": "しりょう",
+        "meaning": "materials; data; handouts; documents",
+        "meaningMy": "စာရွက်စာတမ်း/အချက်အလက်"
+      },
+      {
+        "term": "結果",
+        "reading": "けっか",
+        "meaning": "result; consequence; outcome",
+        "meaningMy": "ရလဒ်/အကျိုးဆက်"
+      },
+      {
+        "term": "意見",
+        "reading": "いけん",
+        "meaning": "opinion; view; comment",
+        "meaningMy": "ထင်မြင်ယူဆချက်/သဘောထား"
+      },
+      {
+        "term": "傾向",
+        "reading": "けいこう",
+        "meaning": "Tendency / trend",
+        "meaningMy": "ဉာဉ် / လားရာသဘောထား"
+      },
+      {
+        "term": "価値",
+        "reading": "かち",
+        "meaning": "Value / worth",
+        "meaningMy": "တန်ဖိုး"
+      },
+      {
+        "term": "対象",
+        "reading": "たいしょう",
+        "meaning": "Target / subject of action",
+        "meaningMy": "ပစ်မှတ် / ဦးတည်ရာအရာ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

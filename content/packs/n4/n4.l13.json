@@ -1154,7 +1154,9 @@
           "note": "I was made to eat green peppers that I dislike."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l13.g002"
+      ],
       "commonMistakes": [
         "Do not confuse passive (待たれる = someone waits for me) with causative-passive (待たされる = I was made to wait).",
         "For Group 1 ending in す, do not contract to *話さされる; the correct form is 話させられる."
@@ -1193,7 +1195,9 @@
           "note": "The teacher's speech made all of us reflect on our future."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l13.g001"
+      ],
       "commonMistakes": [
         "Remember that 考えさせられる is not an external physical coercion, but an intellectual or emotional prompt by circumstance."
       ],

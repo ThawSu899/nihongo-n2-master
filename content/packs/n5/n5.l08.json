@@ -1145,7 +1145,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l08.g002"
+      ],
       "commonMistakes": [
         "Never say *いくないです. For いい (good), the negative is always よくないです."
       ],
@@ -1183,7 +1185,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l08.g001"
+      ],
       "commonMistakes": [
         "Do NOT say *静かですな部屋. The modifying form is simply 静かな部屋."
       ],

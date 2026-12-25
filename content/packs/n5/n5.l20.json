@@ -1140,7 +1140,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l20.g002"
+      ],
       "commonMistakes": [
         "Do NOT use for recent routine past events (e.g. for \"I ate lunch an hour ago\", say 食べました, NOT *食べたことがあります)."
       ],
@@ -1178,7 +1180,9 @@
           "note": "Negative experience with raw sashimi"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l20.g001"
+      ],
       "commonMistakes": [
         "Always pair 一度も with a negative predicate (ありません). Do not use with あります."
       ],

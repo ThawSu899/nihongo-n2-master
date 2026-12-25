@@ -1627,7 +1627,26 @@
       "n3.l30.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "根本",
+        "reading": "こんぽん",
+        "meaning": "foundation; root; source; origin",
+        "meaningMy": "အခြေခံအုတ်မြစ်/ရင်းမြစ်အစ"
+      },
+      {
+        "term": "避難",
+        "reading": "ひなん",
+        "meaning": "evacuation; taking refuge; shelter",
+        "meaningMy": "ဘေးလွတ်ရာသို့ တိမ်းရှောင်ခြင်း"
+      },
+      {
+        "term": "対策",
+        "reading": "たいさく",
+        "meaning": "countermeasure; step; policy",
+        "meaningMy": "တန်ပြန်အရေးယူဆောင်ရွက်ချက်/ဖြေရှင်းနည်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

@@ -1175,7 +1175,9 @@
           "note": "I am right in the middle of printing the meeting materials."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l35.g002"
+      ],
       "commonMistakes": [
         "Do not use 〜たところ with distant past markers like 先週 or 去年 (❌ 先週パソコンを買ったところです → ⭕️ 先週パソコンを買ったばかりです).",
         "Do not confuse 辞書形＋ところ (about to start) with た形＋ところ (just finished)."
@@ -1214,7 +1216,9 @@
           "note": "The elevator was inspected just last week."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l35.g001"
+      ],
       "commonMistakes": [
         "Do not attach ばかり to dictionary forms when expressing recent completion (❌ 買うばかり → ⭕️ 買ったばかり).",
         "Do not say 去年卒業したところです; must use 去年卒業したばかりです because of the distant past marker."

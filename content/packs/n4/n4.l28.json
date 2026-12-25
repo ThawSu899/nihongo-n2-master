@@ -1153,7 +1153,9 @@
           "note": "Have you ever climbed Mt. Fuji in the summer?"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l28.g002"
+      ],
       "commonMistakes": [
         "Do not use 〜たことがある for everyday recent events (❌ 昨日の朝ご飯を食べたことがある → ⭕️ 昨日の朝ご飯を食べました). It is for life experiences, not recent routine.",
         "Check verb form: Must be past た-form (行ったことがある), never dictionary form (*行くことがある means \"sometimes goes\", which is frequency, not experience)."
@@ -1192,7 +1194,9 @@
           "note": "You must not use a smartphone while driving a car."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l28.g001"
+      ],
       "commonMistakes": [
         "Do not use ながら when two different people are doing the actions (❌ 私が料理しながら、弟が掃除する → ⭕️ 私が料理している間、弟が掃除する using 〜間に).",
         "The primary action goes at the END, not before ながら."

@@ -1151,7 +1151,9 @@
           "note": "Making detailed monthly plans in order to achieve this year’s goal."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l24.g002"
+      ],
       "commonMistakes": [
         "Do not use potential verbs or negative verbs before ために to express a target state (❌ 忘れないために → ⭕️ 忘れないように; ❌ 話せるために → ⭕️ 話せるように). If the action cannot be directly controlled or represents a natural result, use 〜ように.",
         "Do not use ために when the two clauses have different subjects (❌ 息子が大学に合格するために、私が学費を払う → ⭕️ 息子が合格できるように、私が学費を払う)."
@@ -1190,7 +1192,9 @@
           "note": "Taking notes so that important content will not be forgotten."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l24.g001"
+      ],
       "commonMistakes": [
         "Do not use direct volitional action verbs with ように when the subject intentionally acts (❌ 家を買うように貯金する → ⭕️ 家を買うために貯金する / ⭕️ 家が買えるように貯金する using potential form)."
       ],

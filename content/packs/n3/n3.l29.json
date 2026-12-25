@@ -1627,7 +1627,20 @@
       "n3.l29.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "容易",
+        "reading": "ようい",
+        "meaning": "easy; simple; plain",
+        "meaningMy": "လွယ်ကူရိုးရှင်းသော"
+      },
+      {
+        "term": "工夫",
+        "reading": "くふう",
+        "meaning": "device; scheme; inventive thinking; ingenuity",
+        "meaningMy": "တီထွင်ကြံဆမှု/နည်းလမ်းရှာကြံမှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

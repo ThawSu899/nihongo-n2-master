@@ -1143,7 +1143,9 @@
           "note": "Cost of living"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l23.g002"
+      ],
       "commonMistakes": [
         "Do not use polite form before と思います (*高いですと思います is wrong; say 高いと思います). For nouns/な-adj do not forget だ (*便利と思います is wrong; say 便利だと思います)."
       ],
@@ -1181,7 +1183,9 @@
           "note": "Safety"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l23.g001"
+      ],
       "commonMistakes": [
         "Do not confuse どう思いますか with 何と思いますか (*何と思いますか is unnatural when asking an opinion)."
       ],

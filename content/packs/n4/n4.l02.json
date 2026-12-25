@@ -1133,7 +1133,9 @@
           "note": "Example 2 (案内しようと考えています)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l02.g002"
+      ],
       "commonMistakes": [
         "Contrast: [Volitional] と思います indicates a decision formed on the spot (I think I will...), whereas [Volitional] と思っています shows an ongoing intention formed prior to the conversation."
       ],
@@ -1171,7 +1173,9 @@
           "note": "Example 2 (研究する予定です)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l02.g001"
+      ],
       "commonMistakes": [
         "Do not use つもりです when asking a superior about their plans; use ご予定ですか instead to be polite."
       ],

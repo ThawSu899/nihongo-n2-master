@@ -1147,7 +1147,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l05.g002"
+      ],
       "commonMistakes": [
         "Writing particle へ as え is a common beginner error. Always write the hiragana letter へ."
       ],
@@ -1185,7 +1187,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l05.g001"
+      ],
       "commonMistakes": [
         "Do NOT say *歩いてで行きます. Simply say 歩いて行きます."
       ],

@@ -1150,7 +1150,9 @@
           "note": "Subject marked with が inside clause"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l25.g002"
+      ],
       "commonMistakes": [
         "言わない! (မှားယွင်းသုံးစွဲတတ်သော ပုံစံ) - × 帽子を着る မဟုတ်ပါ၊ ○ 帽子をかぶる သာ ဖြစ်ပါသည်။ (Hats take かぶる, upper-body clothes take 着る).",
         "Do not use は for the subject inside the modifying clause (*母は作った料理 is incorrect; use 母が作った料理). Do not put polite form before the noun (*買いました本 is incorrect; say 買った本)."
@@ -1189,7 +1191,9 @@
           "note": "Identifying cake"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l25.g001"
+      ],
       "commonMistakes": [
         "Never place words like \"who\" or \"which\" in Japanese; Japanese attaches the clause directly to the noun."
       ],

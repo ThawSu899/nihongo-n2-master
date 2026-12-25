@@ -1161,7 +1161,9 @@
           "note": "I ate too much dinner and hurt my stomach."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l18.g002"
+      ],
       "commonMistakes": [
         "Do not keep い on i-adjectives (*高いすぎる is incorrect; say 高すぎる).",
         "For いい (good), the form becomes よすぎる (not *いいすぎる)."
@@ -1200,7 +1202,9 @@
           "note": "Glass cups crack easily when dropped."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l18.g001"
+      ],
       "commonMistakes": [
         "〜にくい expresses physical or functional difficulty (読みにくい = hard to read font). Do not confuse with 〜づらい (emotional/psychological resistance) or 〜がたい (formal difficulty)."
       ],

@@ -1179,7 +1179,9 @@
           "note": "Offering advice when someone consults you."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l36.g002"
+      ],
       "commonMistakes": [
         "Do not use ために with potential verbs (❌ 合格できるために → ⭕️ 合格できるように).",
         "Do not confuse らしい (hearsay/typicality) with direct appearance そうだ.",
@@ -1219,7 +1221,9 @@
           "note": "Thanks to the teacher helping me review, I made great progress."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l36.g001"
+      ],
       "commonMistakes": [
         "Do not say 先生が私に教えてあげました (Inappropriate perspective: use 先生が私に教えてくださいました/くれました).",
         "Do not use こと with direct sensory verbs (❌ 赤ちゃんが泣くことを聞いた → ⭕️ 赤ちゃんが泣くのを聞いた).",

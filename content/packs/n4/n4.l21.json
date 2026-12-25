@@ -1149,7 +1149,9 @@
           "note": "I hear that the section manager is getting married next spring."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l21.g002"
+      ],
       "commonMistakes": [
         "Do not add だ before らしい (*病気だらしい is wrong; say 病気らしい).",
         "Distinguish from 〜そうだ (hearsay): 〜そうだ reports what was said as fact (〜と言っていた), while 〜らしい reflects the speaker's belief based on rumor or circumstance."
@@ -1188,7 +1190,9 @@
           "note": "Cherry blossoms blooming feels truly like spring."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l21.g001"
+      ],
       "commonMistakes": [
         "Do not confuse [Noun]らしい (typicality: 男らしい = a man acting manly) with [Noun]のようだ / みたいだ (metaphor/simile: 女の人のようだ = a man looking like a woman). 〜らしい means the entity actually IS that category and embodies its best traits."
       ],

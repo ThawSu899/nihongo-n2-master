@@ -1150,7 +1150,9 @@
           "note": "If you have finished your work, you may go home early."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l27.g002"
+      ],
       "commonMistakes": [
         "Do not confuse permission (〜てもいい) with obligation (〜なければならない) or prohibition (〜てはいけない).",
         "When replying affirmatively to permission questions, saying 「どうぞ」 or 「いいですよ」 is more natural than repeating the whole verb phrase."
@@ -1189,7 +1191,9 @@
           "note": "Admission is free, so you do not have to buy a ticket."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l27.g001"
+      ],
       "commonMistakes": [
         "CRITICAL: Never confuse 〜なくてもいい (lack of obligation: \"you don't have to come tomorrow\") with 〜てはいけない (prohibition: \"you must not come tomorrow\").",
         "Formation check: negative stem + くてもいい (書かない → 書かなくてもいい, not 書かないてもいい)."

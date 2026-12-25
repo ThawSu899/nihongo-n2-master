@@ -1139,7 +1139,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l13.g002"
+      ],
       "commonMistakes": [
         "Do not confuse the order: the one possessing more of the adjective comes before は."
       ],
@@ -1177,7 +1179,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l13.g001"
+      ],
       "commonMistakes": [
         "When asking questions, use 何 (what), 誰 (who), どこ (where), or いつ (when) based on category, not どちら (which of two)."
       ],

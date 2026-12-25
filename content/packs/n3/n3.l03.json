@@ -1638,7 +1638,38 @@
       "n3.l03.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "継続する",
+        "reading": "けいぞくする",
+        "meaning": "to continue; to persist; to carry on",
+        "meaningMy": "ဆက်လက်လုပ်ဆောင်သည်"
+      },
+      {
+        "term": "能力",
+        "reading": "のうりょく",
+        "meaning": "ability; capacity; competence",
+        "meaningMy": "စွမ်းဆောင်ရည်/အရည်အချင်း"
+      },
+      {
+        "term": "習慣",
+        "reading": "しゅうかん",
+        "meaning": "habit; custom; practice",
+        "meaningMy": "အလေ့အကျင့်/ဓလေ့ထုံးစံ"
+      },
+      {
+        "term": "目標",
+        "reading": "もくひょう",
+        "meaning": "goal; target; objective",
+        "meaningMy": "ရည်မှန်းချက်/ပန်းတိုင်"
+      },
+      {
+        "term": "成果",
+        "reading": "せいか",
+        "meaning": "Result / outcome / fruit",
+        "meaningMy": "အောင်မြင်သောအသီးအပွင့်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

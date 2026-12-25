@@ -1128,7 +1128,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l08.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with [他動詞-te] あります. 〜ておきます is an action verb (I will do in advance); 〜てあります is a resultant state (It is already done)."
       ],
@@ -1166,7 +1168,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l08.g001"
+      ],
       "commonMistakes": [
         "When expressing regret, Japanese learners often forget to use 〜てしまいました, resulting in cold/matter-of-fact statements. Adding しまいました conveys emotional regret naturally."
       ],

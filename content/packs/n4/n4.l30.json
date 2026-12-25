@@ -1143,7 +1143,9 @@
           "note": "By the way, have you heard back about tomorrow’s meeting time?"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l30.g002"
+      ],
       "commonMistakes": [
         "Do not confuse それに (additive: \"on top of that\") with それから (temporal sequence: \"and after that\").",
         "Do not use ところで without a clear topic change; it is meant to pivot the conversation."
@@ -1182,7 +1184,9 @@
           "note": "After comparing various travel plans, Kyoto is best after all."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l30.g001"
+      ],
       "commonMistakes": [
         "In formal essays or speeches, prefer やはり instead of the casual geminate form やっぱり."
       ],

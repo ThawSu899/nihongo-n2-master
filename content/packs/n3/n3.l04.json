@@ -1637,7 +1637,38 @@
       "n3.l04.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "発生する",
+        "reading": "はっせいする",
+        "meaning": "to occur; to break out; to arise",
+        "meaningMy": "ဖြစ်ပွားသည်/ပေါ်ပေါက်သည်"
+      },
+      {
+        "term": "被害",
+        "reading": "ひがい",
+        "meaning": "damage; harm; casualty; injury",
+        "meaningMy": "ထိခိုက်နစ်နာမှု/ပျက်စီးဆုံးရှုံးမှု"
+      },
+      {
+        "term": "防ぐ",
+        "reading": "ふせぐ",
+        "meaning": "to prevent; to defend against; to avoid",
+        "meaningMy": "ကာကွယ်သည်/တားဆီးသည်"
+      },
+      {
+        "term": "技術",
+        "reading": "ぎじゅつ",
+        "meaning": "technology; skill; technique",
+        "meaningMy": "နည်းပညာ/ကျွမ်းကျင်မှုအတတ်ပညာ"
+      },
+      {
+        "term": "予測",
+        "reading": "よそく",
+        "meaning": "Prediction / estimation",
+        "meaningMy": "ကြိုတင်ခန့်မှန်းချက်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

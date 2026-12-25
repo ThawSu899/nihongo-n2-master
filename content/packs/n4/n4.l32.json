@@ -1163,7 +1163,9 @@
           "note": "I helped my grandmother carry her heavy shopping bag."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l32.g002"
+      ],
       "commonMistakes": [
         "Do not use こと with sensory perception verbs (❌ 星が輝くことが見える → ⭕️ 星が輝くのが見える).",
         "Do not use こと with direct physical assistance (❌ 荷物を運ぶことを手伝った → ⭕️ 荷物を運ぶのを手伝った)."
@@ -1202,7 +1204,9 @@
           "note": "Please convey to the department manager that tomorrow’s meeting starts at 10."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l32.g001"
+      ],
       "commonMistakes": [
         "Never say *私の趣味は〜のです (❌ 私の趣味は映画を見るのです → ⭕️ 私の趣味は映画を見ることです). Definitional predicates with です require こと.",
         "Never substitute の in fixed grammar patterns like *〜のがある or *〜のができる (❌ 泳ぐのができる → ⭕️ 泳ぐことができる)."

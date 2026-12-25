@@ -1138,7 +1138,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l19.g002"
+      ],
       "commonMistakes": [
         "Do NOT attach ことができます to the ます-form (*話しますことができます is ungrammatical; must be 話すことができます)."
       ],
@@ -1172,7 +1174,9 @@
           "note": "Basic usage"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l19.g001"
+      ],
       "commonMistakes": [
         "Do NOT end with just the verb (*趣味は写真を撮ります is wrong). It must be nominalized with ことです."
       ],

@@ -1611,7 +1611,56 @@
       "n3.l13.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "注意事項",
+        "reading": "ちゅういじこう",
+        "meaning": "cautions; points to note; guidelines",
+        "meaningMy": "သတိပြုရန်အချက်များ"
+      },
+      {
+        "term": "手続き",
+        "reading": "てつづき",
+        "meaning": "procedure; formalities; process",
+        "meaningMy": "လုပ်ထုံးလုပ်နည်း/စာရွက်စာတမ်းလုပ်ငန်းစဉ်"
+      },
+      {
+        "term": "案内",
+        "reading": "あんない",
+        "meaning": "guidance; notice; invitation; information",
+        "meaningMy": "လမ်းညွှန်ချက်/အသိပေးချက်/ဖိတ်ခေါ်ချက်"
+      },
+      {
+        "term": "導入",
+        "reading": "どうにゅう",
+        "meaning": "introduction; installation; bringing in (systems, technology)",
+        "meaningMy": "စတင်မိတ်ဆက်အသုံးပြုခြင်း/ထည့်သွင်းအသုံးချခြင်း"
+      },
+      {
+        "term": "施設",
+        "reading": "しせつ",
+        "meaning": "institution; establishment; facility",
+        "meaningMy": "အဆောက်အအုံ/ဌာန/အသုံးအဆောင်အဖွဲ့အစည်း"
+      },
+      {
+        "term": "利用",
+        "reading": "りよう",
+        "meaning": "use; utilization; application",
+        "meaningMy": "အသုံးပြုခြင်း/အကျိုးရှိစွာသုံးခြင်း"
+      },
+      {
+        "term": "開館",
+        "reading": "かいかん",
+        "meaning": "opening of a hall, museum, or library",
+        "meaningMy": "ပြတိုက်/စာကြည့်တိုက်/ခန်းမ ဖွင့်လှစ်ခြင်း"
+      },
+      {
+        "term": "変更",
+        "reading": "へんこう",
+        "meaning": "change; modification; alteration",
+        "meaningMy": "ပြောင်းလဲခြင်း/ပြင်ဆင်သတ်မှတ်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",
