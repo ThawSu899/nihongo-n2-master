@@ -3,9 +3,16 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import {
   KANJI_CONFUSION_PAIRS,
+  KANJI_CONFUSION_WRONG_KEY,
   KanjiConfusionDrill,
   buildKanjiConfusionMarkdown,
+  loadWrongPairIds,
+  saveWrongPairIds,
 } from '../src/presentation/components/KanjiConfusionDrill';
+import {
+  buildGrammarCompareMarkdown,
+  buildGrammarCompareQuizItems,
+} from '../src/presentation/components/GrammarCompareLab';
 
 describe('Kanji Confusion Pairs Drill', () => {
   it('contains unique well-formed look-alike pairs with pure Unicode Burmese clues', () => {
@@ -36,5 +43,45 @@ describe('Kanji Confusion Pairs Drill', () => {
     expect(html).toContain('待 vs 持');
     expect(html).toContain('保 vs 補');
     expect(html).toContain('kanji-confusion-notebooklm-btn');
+    expect(html).toContain('kanji-confusion-wrong-filter-btn');
+  });
+
+  it('persists wrong-only pair IDs and builds Grammar Compare quiz & NotebookLM markdown', () => {
+    const store = new Map<string, string>();
+    const origLS = (globalThis as any).localStorage;
+    (globalThis as any).localStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v); },
+      removeItem: (k: string) => { store.delete(k); },
+    };
+    try {
+      saveWrongPairIds(['wait-hold', 'wait-hold', 'cow-noon']);
+      expect(JSON.parse(store.get(KANJI_CONFUSION_WRONG_KEY) || '[]')).toEqual(['wait-hold', 'cow-noon']);
+      expect(loadWrongPairIds()).toEqual(['wait-hold', 'cow-noon']);
+    } finally {
+      (globalThis as any).localStorage = origLS;
+    }
+
+    const fakeA = {
+      grammar: { id: 'gA', pattern: '〜ほど', meaning: 'to the extent', meaningMy: 'လောက်', formation: 'V + ほど' },
+      lessonId: 'n3.l41',
+      level: 'N3' as const,
+      examples: [{ id: 's1', ja: '涙が出るほど笑った。', my: 'မျက်ရည်ထွက်လောက်အောင် ရယ်ခဲ့သည်။', en: 'Laughed to tears.' }],
+    };
+    const fakeB = {
+      grammar: { id: 'gB', pattern: '〜くらい', meaning: 'about / degree', meaningMy: 'ခန့်', formation: 'N + くらい' },
+      lessonId: 'n3.l41',
+      level: 'N3' as const,
+      examples: [{ id: 's2', ja: '10分くらい歩いた。', my: '၁၀ မိနစ်ခန့် လမ်းလျှောက်ခဲ့သည်။', en: 'Walked about 10 min.' }],
+    };
+    const quiz = buildGrammarCompareQuizItems(fakeA as any, fakeB as any);
+    expect(quiz).toHaveLength(2);
+    expect(quiz[0].answerSide).toBe('A');
+    expect(quiz[1].answerSide).toBe('B');
+
+    const compareMd = buildGrammarCompareMarkdown(fakeA as any, fakeB as any);
+    expect(compareMd).toContain('TAK PDF OCR');
+    expect(compareMd).toContain('〜ほど vs 〜くらい');
+    expect(compareMd).toContain('涙が出るほど笑った。');
   });
 });

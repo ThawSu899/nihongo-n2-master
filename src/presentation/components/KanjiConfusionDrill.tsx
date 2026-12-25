@@ -1112,12 +1112,37 @@ export function buildKanjiConfusionMarkdown(pairs: readonly KanjiConfusionPair[]
   return lines.join('\n').trim() + '\n';
 }
 
+export const KANJI_CONFUSION_WRONG_KEY = 'nihongo_kanji_confusion_wrong_v1';
+
+export function loadWrongPairIds(): string[] {
+  if (typeof globalThis.localStorage === 'undefined') return [];
+  try {
+    const raw = globalThis.localStorage.getItem(KANJI_CONFUSION_WRONG_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveWrongPairIds(ids: string[]): void {
+  if (typeof globalThis.localStorage === 'undefined') return;
+  try {
+    globalThis.localStorage.setItem(KANJI_CONFUSION_WRONG_KEY, JSON.stringify(Array.from(new Set(ids))));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export interface KanjiConfusionDrillProps {
   onExit?: () => void;
 }
 
 export const KanjiConfusionDrill: React.FC<KanjiConfusionDrillProps> = ({ onExit }) => {
   const [levelFilter, setLevelFilter] = useState<'ALL' | 'N5-N4' | 'N3' | 'N2'>('ALL');
+  const [wrongOnly, setWrongOnly] = useState<boolean>(false);
+  const [wrongPairIds, setWrongPairIds] = useState<string[]>(() => loadWrongPairIds());
   const [mode, setMode] = useState<'study' | 'quiz'>('study');
   const [quizIdx, setQuizIdx] = useState<number>(0);
   const [askRightSide, setAskRightSide] = useState<boolean>(false);
@@ -1126,13 +1151,15 @@ export const KanjiConfusionDrill: React.FC<KanjiConfusionDrillProps> = ({ onExit
   const [answeredCount, setAnsweredCount] = useState<number>(0);
   const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
 
-  const filteredPairs = useMemo(
-    () =>
+  const wrongSet = useMemo(() => new Set(wrongPairIds), [wrongPairIds]);
+
+  const filteredPairs = useMemo(() => {
+    const byLevel =
       levelFilter === 'ALL'
         ? KANJI_CONFUSION_PAIRS
-        : KANJI_CONFUSION_PAIRS.filter((p) => p.level === levelFilter),
-    [levelFilter]
-  );
+        : KANJI_CONFUSION_PAIRS.filter((p) => p.level === levelFilter);
+    return wrongOnly ? byLevel.filter((p) => wrongSet.has(p.id)) : byLevel;
+  }, [levelFilter, wrongOnly, wrongSet]);
 
   const activePair = filteredPairs[quizIdx % Math.max(1, filteredPairs.length)] || KANJI_CONFUSION_PAIRS[0];
   const targetSide = askRightSide ? activePair.right : activePair.left;
@@ -1160,7 +1187,27 @@ export const KanjiConfusionDrill: React.FC<KanjiConfusionDrillProps> = ({ onExit
     setAnsweredCount((c) => c + 1);
     if (char === targetSide.char) {
       setCorrectCount((c) => c + 1);
+      if (wrongSet.has(activePair.id)) {
+        const nextWrong = wrongPairIds.filter((id) => id !== activePair.id);
+        setWrongPairIds(nextWrong);
+        saveWrongPairIds(nextWrong);
+        if (wrongOnly && nextWrong.length === 0) {
+          setWrongOnly(false);
+        }
+      }
+    } else if (!wrongSet.has(activePair.id)) {
+      const nextWrong = [...wrongPairIds, activePair.id];
+      setWrongPairIds(nextWrong);
+      saveWrongPairIds(nextWrong);
     }
+  };
+
+  const handleClearWrong = () => {
+    setWrongPairIds([]);
+    saveWrongPairIds([]);
+    setWrongOnly(false);
+    setQuizIdx(0);
+    setPickedChar(null);
   };
 
   const handleNextQuiz = () => {
@@ -1227,6 +1274,32 @@ export const KanjiConfusionDrill: React.FC<KanjiConfusionDrillProps> = ({ onExit
                 {lvl}
               </button>
             ))}
+            <button
+              type="button"
+              data-testid="kanji-confusion-wrong-filter-btn"
+              onClick={() => {
+                setWrongOnly((prev) => !prev);
+                setQuizIdx(0);
+                setPickedChar(null);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer transition ${
+                wrongOnly
+                  ? 'bg-[var(--tone-rose-bg)] text-[var(--tone-rose-fg)] border-[var(--tone-rose-border)] font-bold'
+                  : 'bg-[var(--surface-subtle)] text-foreground border-border hover:bg-muted'
+              }`}
+            >
+              Wrong Only ({wrongPairIds.length})
+            </button>
+            {wrongPairIds.length > 0 && (
+              <button
+                type="button"
+                data-testid="kanji-confusion-clear-wrong-btn"
+                onClick={handleClearWrong}
+                className="px-2 py-1 rounded-lg text-[11px] font-mono text-muted-foreground hover:text-foreground cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -1253,7 +1326,16 @@ export const KanjiConfusionDrill: React.FC<KanjiConfusionDrillProps> = ({ onExit
         </div>
       </PaperCard>
 
-      {mode === 'study' ? (
+      {filteredPairs.length === 0 ? (
+        <PaperCard variant="default" radius="2xl" padding="md" className="text-center space-y-2">
+          <p className="text-sm font-semibold text-foreground font-myanmar leading-[1.68] py-0.5">
+            မှားယွင်းခဲ့သော ခန်းဂျီးအတွဲ မရှိသေးပါ။
+          </p>
+          <Button type="button" variant="secondary" size="xs" onClick={() => setWrongOnly(false)}>
+            Show All Pairs
+          </Button>
+        </PaperCard>
+      ) : mode === 'study' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {filteredPairs.map((pair) => (
             <PaperCard
@@ -1399,9 +1481,11 @@ export const KanjiConfusionDrill: React.FC<KanjiConfusionDrillProps> = ({ onExit
         isOpen={isNotebookLmOpen}
         onClose={() => setIsNotebookLmOpen(false)}
         customSource={{
-          title: `Kanji Confusion Pairs (${filteredPairs.length} pairs)`,
+          title: wrongOnly
+            ? `Kanji Confusion Wrong-Only Clinic (${filteredPairs.length} pairs)`
+            : `Kanji Confusion Pairs (${filteredPairs.length} pairs)`,
           level: levelFilter === 'ALL' ? 'N2' : levelFilter === 'N5-N4' ? 'N4' : levelFilter,
-          filename: 'kanji-confusion-pairs.md',
+          filename: wrongOnly ? 'kanji-confusion-wrong-only.md' : 'kanji-confusion-pairs.md',
           markdown: buildKanjiConfusionMarkdown(filteredPairs),
           defaultMode: 'kanji',
         }}

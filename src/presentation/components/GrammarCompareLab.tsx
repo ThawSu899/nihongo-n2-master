@@ -1,7 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeftRight, BookOpen, GitCompare, Search } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  BookOpen,
+  CheckCircle2,
+  GitCompare,
+  Headphones,
+  RotateCcw,
+  Search,
+  Sparkles,
+  XCircle,
+} from 'lucide-react';
 import { ContentLoader } from '../../data/content/content-loader';
 import { Grammar, Sentence } from '../../domain/models/types';
+import { NotebookLmBridgeModal } from './NotebookLmBridgeModal';
+import { NOTEBOOKLM_OCR_GUARDRAIL_MY } from '../../services/notebooklm-bridge';
 import { Button } from './ui/Button';
 import { EmptyStateCard } from './ui/EmptyStateCard';
 import { LoadingState } from './ui/LoadingState';
@@ -32,6 +44,83 @@ interface GrammarCompareLabProps {
 
 const LEVELS: Array<'N5' | 'N4' | 'N3' | 'N2'> = ['N5', 'N4', 'N3', 'N2'];
 
+export interface GrammarCompareQuizItem {
+  id: string;
+  answerSide: 'A' | 'B';
+  pattern: string;
+  promptMy?: string;
+  promptEn?: string;
+  sentenceJa: string;
+  sentenceKana?: string;
+}
+
+export function buildGrammarCompareQuizItems(
+  itemA: GrammarCatalogItem | null,
+  itemB: GrammarCatalogItem | null
+): GrammarCompareQuizItem[] {
+  if (!itemA || !itemB || itemA.grammar.id === itemB.grammar.id) return [];
+  const list: GrammarCompareQuizItem[] = [];
+  const maxPerSide = 2;
+  const exA = itemA.examples.slice(0, maxPerSide);
+  const exB = itemB.examples.slice(0, maxPerSide);
+  const len = Math.max(exA.length, exB.length);
+  for (let i = 0; i < len; i += 1) {
+    if (exA[i] && (exA[i].my || exA[i].en)) {
+      list.push({
+        id: `A-${exA[i].id}`,
+        answerSide: 'A',
+        pattern: itemA.grammar.pattern,
+        promptMy: exA[i].my,
+        promptEn: exA[i].en,
+        sentenceJa: exA[i].ja,
+        sentenceKana: exA[i].kana,
+      });
+    }
+    if (exB[i] && (exB[i].my || exB[i].en)) {
+      list.push({
+        id: `B-${exB[i].id}`,
+        answerSide: 'B',
+        pattern: itemB.grammar.pattern,
+        promptMy: exB[i].my,
+        promptEn: exB[i].en,
+        sentenceJa: exB[i].ja,
+        sentenceKana: exB[i].kana,
+      });
+    }
+  }
+  return list;
+}
+
+export function buildGrammarCompareMarkdown(
+  itemA: GrammarCatalogItem | null,
+  itemB: GrammarCatalogItem | null
+): string {
+  const lines: string[] = [
+    `# Grammar Comparison: ${itemA?.grammar.pattern || 'A'} vs ${itemB?.grammar.pattern || 'B'}`,
+    '',
+    `> ⚠️ ${NOTEBOOKLM_OCR_GUARDRAIL_MY}`,
+    '',
+  ];
+  for (const [label, item] of [
+    ['Pattern A', itemA],
+    ['Pattern B', itemB],
+  ] as const) {
+    if (!item) continue;
+    const meaningMy = item.grammar.meaningMy || item.grammar.meaningMyanmar || '';
+    lines.push(`## ${label}: [${item.level} · ${item.lessonId}] ${item.grammar.pattern}`);
+    if (meaningMy) lines.push(`- **Burmese:** ${meaningMy}`);
+    if (item.grammar.meaning) lines.push(`- **English:** ${item.grammar.meaning}`);
+    if (item.grammar.formation) lines.push(`- **Formation:** ${item.grammar.formation}`);
+    for (const ex of item.examples) {
+      lines.push(`  - **JP:** ${ex.ja}`);
+      if (ex.my) lines.push(`    - MY: ${ex.my}`);
+      if (ex.en) lines.push(`    - EN: ${ex.en}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n').trim() + '\n';
+}
+
 export const GrammarCompareLab: React.FC<GrammarCompareLabProps> = ({
   initialLevel = 'N3',
   onExit,
@@ -43,6 +132,11 @@ export const GrammarCompareLab: React.FC<GrammarCompareLabProps> = ({
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedAId, setSelectedAId] = useState<string>('');
   const [selectedBId, setSelectedBId] = useState<string>('');
+  const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
+  const [quizIdx, setQuizIdx] = useState<number>(0);
+  const [pickedSide, setPickedSide] = useState<'A' | 'B' | null>(null);
+  const [quizCorrect, setQuizCorrect] = useState<number>(0);
+  const [quizAnswered, setQuizAnswered] = useState<number>(0);
 
   useEffect(() => {
     let isCancelled = false;
@@ -142,6 +236,16 @@ export const GrammarCompareLab: React.FC<GrammarCompareLabProps> = ({
 
   const itemA = itemById.get(selectedAId) || null;
   const itemB = itemById.get(selectedBId) || null;
+
+  const quizItems = useMemo(() => buildGrammarCompareQuizItems(itemA, itemB), [itemA, itemB]);
+  const activeQuizItem = quizItems.length > 0 ? quizItems[quizIdx % quizItems.length] : null;
+
+  useEffect(() => {
+    setQuizIdx(0);
+    setPickedSide(null);
+    setQuizCorrect(0);
+    setQuizAnswered(0);
+  }, [selectedAId, selectedBId]);
 
   const relatedForA = useMemo(() => {
     if (!itemA?.grammar.similarGrammarIds?.length) return [];
@@ -310,11 +414,25 @@ export const GrammarCompareLab: React.FC<GrammarCompareLabProps> = ({
           subtitle="ရှိပြီးသား သင်ခန်းစာ ၁၇၄ ခုမှ သဒ္ဒါပုံစံ ၂ ခုကို ရွေးချယ်ပြီး အဓိပ္ပာယ်၊ ဖွဲ့စည်းပုံနှင့် ဥပမာဝါကျများကို ဘေးချင်းယှဉ် နှိုင်းယှဉ်ပါ။"
           icon={<GitCompare className="w-4 h-4 text-primary" />}
           actions={
-            onExit ? (
-              <Button variant="secondary" size="xs" onClick={onExit}>
-                <span className="font-myanmar leading-[1.68] py-0.5">နောက်သို့</span>
-              </Button>
-            ) : undefined
+            <div className="flex flex-wrap items-center gap-2">
+              {itemA && itemB && (
+                <Button
+                  type="button"
+                  variant="tint-indigo"
+                  size="xs"
+                  data-testid="grammar-compare-notebooklm-btn"
+                  onClick={() => setIsNotebookLmOpen(true)}
+                  leftIcon={<Headphones className="w-3.5 h-3.5" />}
+                >
+                  NotebookLM
+                </Button>
+              )}
+              {onExit && (
+                <Button variant="secondary" size="xs" onClick={onExit}>
+                  <span className="font-myanmar leading-[1.68] py-0.5">နောက်သို့</span>
+                </Button>
+              )}
+            </div>
           }
         />
 
@@ -455,6 +573,156 @@ export const GrammarCompareLab: React.FC<GrammarCompareLabProps> = ({
           {renderColumn(itemB, 'B')}
         </div>
       )}
+
+      {/* 3B: Side-by-Side Comparison Mini-Quiz */}
+      {!isLoading && !loadError && itemA && itemB && activeQuizItem && (
+        <PaperCard
+          data-testid="grammar-compare-mini-quiz"
+          variant="default"
+          padding="md"
+          radius="2xl"
+          className="space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[var(--tone-indigo-fg)]" />
+              <h3 className="text-sm font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
+                ဘယ်သဒ္ဒါပုံစံ မှန်သလဲ (Mini-Quiz)
+              </h3>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-mono">
+              <StatusBadge tone="indigo" size="xs">
+                {(quizIdx % quizItems.length) + 1} / {quizItems.length}
+              </StatusBadge>
+              <span className="text-muted-foreground">
+                Score: <strong className="text-foreground">{quizCorrect}/{quizAnswered}</strong>
+              </span>
+              <button
+                type="button"
+                aria-label="Reset grammar compare quiz"
+                onClick={() => {
+                  setQuizIdx(0);
+                  setPickedSide(null);
+                  setQuizCorrect(0);
+                  setQuizAnswered(0);
+                }}
+                className="p-1 rounded-lg border border-border bg-[var(--surface-subtle)] hover:bg-muted cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs text-muted-foreground font-myanmar leading-[1.68] py-0.5">
+              အောက်ပါ အဓိပ္ပာယ်နှင့် ကိုက်ညီသော သဒ္ဒါပုံစံ (A သို့မဟုတ် B) ကို ရွေးပါ။
+            </p>
+            {activeQuizItem.promptMy && (
+              <p className="text-sm font-semibold text-foreground font-myanmar leading-[1.68] py-0.5">
+                {activeQuizItem.promptMy}
+              </p>
+            )}
+            {activeQuizItem.promptEn && (
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {activeQuizItem.promptEn}
+              </p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {([
+              { side: 'A' as const, item: itemA },
+              { side: 'B' as const, item: itemB },
+            ]).map(({ side, item }) => {
+              const isPicked = pickedSide === side;
+              const isCorrect = activeQuizItem.answerSide === side;
+              let cls = 'bg-card border-border text-foreground hover:bg-[var(--surface-subtle)]';
+              if (pickedSide !== null && isCorrect) {
+                cls = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]';
+              } else if (isPicked && !isCorrect) {
+                cls = 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]';
+              }
+              return (
+                <button
+                  key={side}
+                  type="button"
+                  data-testid={`grammar-compare-quiz-choice-${side}`}
+                  disabled={pickedSide !== null}
+                  onClick={() => {
+                    if (pickedSide !== null) return;
+                    setPickedSide(side);
+                    setQuizAnswered((c) => c + 1);
+                    if (side === activeQuizItem.answerSide) {
+                      setQuizCorrect((c) => c + 1);
+                    }
+                  }}
+                  className={`p-3 rounded-xl border text-left transition cursor-pointer disabled:cursor-default ${cls}`}
+                >
+                  <div className="text-[10px] font-mono opacity-75 mb-0.5">Option {side}</div>
+                  <div className="text-sm font-bold font-japanese break-words">
+                    {item.grammar.pattern}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {pickedSide !== null && (
+            <div className="rounded-xl border border-border bg-[var(--surface-subtle)] p-3 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-semibold font-myanmar leading-[1.68] py-0.5">
+                {pickedSide === activeQuizItem.answerSide ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4 text-[var(--tone-emerald-fg)] shrink-0" />
+                    <span className="text-[var(--tone-emerald-fg)]">မှန်ကန်ပါသည်!</span>
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="w-4 h-4 text-[var(--tone-rose-fg)] shrink-0" />
+                    <span className="text-[var(--tone-rose-fg)]">
+                      အဖြေမှန်: {activeQuizItem.answerSide} ({activeQuizItem.pattern})
+                    </span>
+                  </>
+                )}
+              </div>
+              <div className="text-sm font-japanese text-foreground leading-relaxed">
+                {activeQuizItem.sentenceJa}
+              </div>
+              {activeQuizItem.sentenceKana && (
+                <div className="text-[11px] font-japanese text-muted-foreground">
+                  {activeQuizItem.sentenceKana}
+                </div>
+              )}
+              <Button
+                type="button"
+                variant="primary"
+                size="xs"
+                onClick={() => {
+                  setPickedSide(null);
+                  setQuizIdx((i) => (i + 1) % quizItems.length);
+                }}
+              >
+                Next Question →
+              </Button>
+            </div>
+          )}
+        </PaperCard>
+      )}
+
+      <NotebookLmBridgeModal
+        isOpen={isNotebookLmOpen}
+        onClose={() => setIsNotebookLmOpen(false)}
+        customSource={{
+          title: `Grammar Compare: ${itemA?.grammar.pattern || 'A'} vs ${itemB?.grammar.pattern || 'B'}`,
+          level: itemA?.level || 'N3',
+          filename: 'grammar-compare-recap.md',
+          markdown: buildGrammarCompareMarkdown(itemA, itemB),
+          defaultMode: 'deep',
+          defaultFocusNote:
+            itemA && itemB
+              ? `${itemA.grammar.pattern} နဲ့ ${itemB.grammar.pattern} ကွာခြားချက်ကို အဓိကထားရှင်းပြပေးပါ`
+              : undefined,
+        }}
+      />
     </div>
   );
 };
