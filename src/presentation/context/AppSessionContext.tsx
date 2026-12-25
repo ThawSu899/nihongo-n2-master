@@ -62,6 +62,7 @@ export interface TestsFilterState {
     | 'pitch'
     | 'conjugation'
     | 'compare'
+    | 'kanji_confusion'
     | 'dictation'
     | 'recall';
 }
