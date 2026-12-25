@@ -435,7 +435,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="text-primary hover:underline font-sans font-semibold text-xs cursor-pointer"
+                  className="text-[var(--tone-indigo-fg)] hover:underline font-sans font-semibold text-xs cursor-pointer"
                 >
                   Skip →
                 </button>
