@@ -4,12 +4,15 @@ import {
   Copy,
   Download,
   ExternalLink,
+  HardDrive,
   Headphones,
   AlertTriangle,
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
 import { LessonPack } from '../../domain/models/types';
+import { isGoogleConnected } from '../../integrations/auth/firebase-auth';
+import { GoogleDriveService } from '../../integrations/drive/google-drive-service';
 import {
   NOTEBOOKLM_MODES,
   NOTEBOOKLM_OCR_GUARDRAIL_MY,
@@ -28,6 +31,7 @@ import {
   isValidWebhookUrl,
   loadNotebookLmSlots,
   loadNotebookLmSyncConfig,
+  saveNotebookLmSyncConfig,
   syncLessonToOneNotebookHub,
 } from '../../services/notebooklm-bridge';
 import { getWeakestItems, loadWeaknessStore } from '../../services/learning-loop';
@@ -35,6 +39,8 @@ import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import { ModalShell } from './ui/ModalShell';
 import { Button } from './ui/Button';
 import { StatusBadge } from './ui/StatusBadge';
+
+const DRIVE_HUB_DOC_URL_KEY = 'google_drive_notebooklm_hub_doc_url';
 
 export interface NotebookLmBridgeModalProps {
   isOpen: boolean;
@@ -62,6 +68,16 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
     isValidWebhookUrl(loadNotebookLmSyncConfig().syncWebhookUrl)
   );
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [isDriveConnected, setIsDriveConnected] = useState<boolean>(() => isGoogleConnected());
+  const [isSavingDriveDoc, setIsSavingDriveDoc] = useState<boolean>(false);
+  const [driveDocUrl, setDriveDocUrl] = useState<string | null>(() => {
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      return localStorage.getItem(DRIVE_HUB_DOC_URL_KEY);
+    } catch {
+      return null;
+    }
+  });
 
   const effectiveTitle = customSource?.title || pack?.title || 'Study Session';
   const effectiveLevel = customSource?.level || pack?.level || 'N2';
@@ -75,6 +91,14 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
       setMode(customSource?.defaultMode || cfg.defaultMode);
       setFocusNote(customSource?.defaultFocusNote || '');
       setSyncWebhookConfigured(isValidWebhookUrl(cfg.syncWebhookUrl));
+      setIsDriveConnected(isGoogleConnected());
+      if (typeof localStorage !== 'undefined') {
+        try {
+          setDriveDocUrl(localStorage.getItem(DRIVE_HUB_DOC_URL_KEY));
+        } catch {
+          // ignore
+        }
+      }
       setCopiedAction(null);
       setManualCopyKind(null);
     }
@@ -184,6 +208,67 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
   const handleOpenNotebookLm = () => {
     if (typeof window !== 'undefined') {
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const handleSaveToDriveDoc = async () => {
+    const connected = isGoogleConnected();
+    setIsDriveConnected(connected);
+    if (!connected) {
+      feedback?.showToast(
+        'Settings → Cloud & Sync တွင် Google Sign In အရင်လုပ်ပြီး Drive Doc တိုက်ရိုက်သိမ်းနိုင်ပါသည်။',
+        'info',
+        5500
+      );
+      return;
+    }
+
+    setIsSavingDriveDoc(true);
+    try {
+      const cfg = loadNotebookLmSyncConfig();
+      let hubText = '';
+      let updatedHistory = cfg.rollingHistory;
+
+      if (pack) {
+        const built = buildLessonSyncPayload(pack, cfg, {
+          mode,
+          focusNote,
+          missedItems,
+        });
+        updatedHistory = built.updatedHistory;
+        hubText = `${built.payload.lessonMarkdown}\n\n---\n\n## Audio Overview Prompt (${mode})\n\n${built.payload.audioPrompt}`;
+      } else {
+        hubText = `${sourceMarkdown.trim()}\n\n---\n\n${formatRollingHubMarkdown(cfg.rollingHistory)}\n\n---\n\n## Audio Overview Prompt (${mode})\n\n${audioPrompt}`;
+      }
+
+      const result = await GoogleDriveService.upsertNotebookLmHubDoc(hubText);
+      const nowIso = new Date().toISOString();
+      saveNotebookLmSyncConfig({
+        ...cfg,
+        rollingHistory: updatedHistory,
+        lastSyncedAt: nowIso,
+      });
+      setDriveDocUrl(result.webViewLink);
+      if (typeof localStorage !== 'undefined') {
+        try {
+          localStorage.setItem(DRIVE_HUB_DOC_URL_KEY, result.webViewLink);
+        } catch {
+          // ignore
+        }
+      }
+      feedback?.showToast(
+        `"${result.name}" Google Doc ကို တိုက်ရိုက် အပ်ဒိတ်လုပ်ပြီးပါပြီ — NotebookLM တွင် Drive Source အဖြစ် တစ်ကြိမ်ချိတ်ထားနိုင်ပါသည်။`,
+        'success',
+        6000
+      );
+    } catch (err: any) {
+      feedback?.showToast(
+        `Google Drive Doc သိမ်းမရပါ: ${err?.message || 'Unknown error'}`,
+        'warning',
+        6000
+      );
+    } finally {
+      setIsSavingDriveDoc(false);
     }
   };
 
@@ -414,12 +499,47 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
           </Button>
         </div>
 
-        {/* Optional One-Click Auto-Sync to Rolling Google Doc Hub */}
+        {/* Direct Google Drive Doc Sync (Reuses existing drive.file OAuth login — no Apps Script needed) */}
+        <div className="rounded-2xl border border-border bg-[var(--surface-subtle)] p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="space-y-0.5 min-w-0">
+            <p className="text-[11px] text-foreground font-myanmar leading-[1.68] py-0.5 break-words">
+              {isDriveConnected
+                ? 'Apps Script မလိုဘဲ "Nihongo-N2-Master Active Lesson Hub" Google Doc သို့ တိုက်ရိုက် Update လုပ်နိုင်ပါသည်။'
+                : 'Settings → Cloud & Sync တွင် Google Sign In ဝင်ထားပါက Google Doc သို့ တိုက်ရိုက် Update လုပ်နိုင်ပါသည်။'}
+            </p>
+            {driveDocUrl && (
+              <a
+                href={driveDocUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="notebooklm-drive-doc-link"
+                className="inline-flex items-center gap-1 text-[10px] font-mono text-[var(--tone-indigo-fg)] hover:underline"
+              >
+                <span>Open Active Lesson Hub Doc</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+            )}
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            data-testid="notebooklm-drive-direct-btn"
+            loading={isSavingDriveDoc}
+            onClick={handleSaveToDriveDoc}
+            leftIcon={<HardDrive className="w-3.5 h-3.5" />}
+            className="shrink-0 w-full sm:w-auto"
+          >
+            Save to Drive Doc
+          </Button>
+        </div>
+
+        {/* Optional One-Click Auto-Sync to Rolling Google Doc Hub via Webhook */}
         <div className="rounded-2xl border border-border bg-[var(--surface-subtle)] p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 min-w-0">
             {syncWebhookConfigured
-              ? 'Google Doc Hub သို့ နောက်ဆုံး သင်ခန်းစာ ၅ ခု Rolling Sync ပို့နိုင်ပါသည်။'
-              : 'Auto-Sync သုံးရန် Settings → NotebookLM Bridge တွင် Webhook URL ထည့်ပါ။'}
+              ? 'Webhook ဖြင့် Google Doc Hub သို့ နောက်ဆုံး သင်ခန်းစာ ၅ ခု Rolling Sync ပို့နိုင်ပါသည်။'
+              : 'Auto-Sync Webhook သုံးလိုပါက Settings → NotebookLM Bridge တွင် URL ထည့်ပါ။'}
           </p>
           <Button
             type="button"

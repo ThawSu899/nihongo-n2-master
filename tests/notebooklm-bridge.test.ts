@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { GoogleDriveService } from '../src/integrations/drive/google-drive-service';
 import {
   DEFAULT_NOTEBOOKLM_URL,
   MAX_ROLLING_HISTORY,
@@ -314,5 +315,90 @@ describe('NotebookLM One-Click Bridge Service', () => {
     const notesMd = buildNotesHubSourceMarkdown('# My Note\nHello');
     expect(notesMd).toContain('TAK PDF OCR');
     expect(notesMd).toContain('# My Note');
+  });
+
+  it('GoogleDriveService.upsertNotebookLmHubDoc creates via multipart POST, updates via PATCH, and recreates on 404', async () => {
+    const store = new Map<string, string>();
+    const origLocalStorage = (globalThis as any).localStorage;
+    const origFetch = globalThis.fetch;
+    (globalThis as any).localStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v); },
+      removeItem: (k: string) => { store.delete(k); },
+    };
+
+    const calls: Array<{ url: string; method: string; body?: string; contentType?: string }> = [];
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const method = (init?.method || 'GET').toUpperCase();
+      const headers = (init?.headers || {}) as Record<string, string>;
+      calls.push({
+        url,
+        method,
+        body: typeof init?.body === 'string' ? init.body : undefined,
+        contentType: headers['Content-Type'],
+      });
+
+      if (url.includes('/drive/v3/files/folder-1?fields=id,name,trashed')) {
+        return new Response(JSON.stringify({ id: 'folder-1', name: 'Japanese-N2-Master', trashed: false }), { status: 200 });
+      }
+      if (url.includes('uploadType=multipart') && method === 'POST') {
+        const id = calls.filter((c) => c.method === 'POST').length === 1 ? 'doc-1' : 'doc-2';
+        return new Response(
+          JSON.stringify({
+            id,
+            name: GoogleDriveService.NOTEBOOKLM_HUB_DOC_NAME,
+            webViewLink: `https://docs.google.com/document/d/${id}/edit`,
+          }),
+          { status: 200 }
+        );
+      }
+      if (url.includes('/upload/drive/v3/files/doc-1?uploadType=media') && method === 'PATCH') {
+        if (store.get('__simulate_404__') === 'true') {
+          return new Response(JSON.stringify({ error: { message: 'File not found' } }), { status: 404 });
+        }
+        return new Response(
+          JSON.stringify({
+            id: 'doc-1',
+            name: GoogleDriveService.NOTEBOOKLM_HUB_DOC_NAME,
+            webViewLink: 'https://docs.google.com/document/d/doc-1/edit',
+          }),
+          { status: 200 }
+        );
+      }
+      return new Response(JSON.stringify({ files: [{ id: 'folder-1', name: 'Japanese-N2-Master' }] }), { status: 200 });
+    });
+    globalThis.fetch = fetchMock as typeof fetch;
+
+    try {
+      // Missing token throws clearly
+      await expect(GoogleDriveService.upsertNotebookLmHubDoc('# Test')).rejects.toThrow(/Not authenticated/i);
+
+      // 1. First save creates a native Google Doc via multipart POST
+      store.set('google_drive_app_folder_id', 'folder-1');
+      const created = await GoogleDriveService.upsertNotebookLmHubDoc('# Lesson 1', 'tok-123');
+      expect(created.id).toBe('doc-1');
+      expect(created.webViewLink).toBe('https://docs.google.com/document/d/doc-1/edit');
+      expect(store.get(GoogleDriveService.NOTEBOOKLM_HUB_DOC_ID_KEY)).toBe('doc-1');
+      const postCall = calls.find((c) => c.method === 'POST');
+      expect(postCall?.body).toContain('application/vnd.google-apps.document');
+      expect(postCall?.body).toContain('text/plain;charset=utf-8');
+      expect(postCall?.body).toContain('# Lesson 1');
+
+      // 2. Second save updates existing doc in-place via PATCH (no second POST)
+      const updated = await GoogleDriveService.upsertNotebookLmHubDoc('# Lesson 2', 'tok-123');
+      expect(updated.id).toBe('doc-1');
+      expect(calls.filter((c) => c.method === 'PATCH')).toHaveLength(1);
+      expect(calls.filter((c) => c.method === 'POST')).toHaveLength(1);
+
+      // 3. If cached doc was deleted remotely (404), recreate cleanly
+      store.set('__simulate_404__', 'true');
+      const recreated = await GoogleDriveService.upsertNotebookLmHubDoc('# Lesson 3', 'tok-123');
+      expect(recreated.id).toBe('doc-2');
+      expect(store.get(GoogleDriveService.NOTEBOOKLM_HUB_DOC_ID_KEY)).toBe('doc-2');
+    } finally {
+      globalThis.fetch = origFetch;
+      (globalThis as any).localStorage = origLocalStorage;
+    }
   });
 });

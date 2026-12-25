@@ -33,6 +33,14 @@ import { ReminderBanner } from '../components/ReminderBanner';
 import { DailyLoopCard } from '../components/DailyLoopCard';
 import { LevelMasteryWidget } from '../components/LevelMasteryWidget';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
+import {
+  DAILY_TARGET_PRESET_STORAGE_KEY,
+  DailyTargetPreset,
+  getNextIncompleteLessonInfo,
+  getStoredDailyTargetPreset,
+  isValidDailyTargetPreset,
+  saveStoredDailyTargetPreset,
+} from '../utils/mission-control-planner';
 import { PageContainer } from '../components/ui/PageContainer';
 import { PaperCard } from '../components/ui/PaperCard';
 import { getJlptLevelStyle } from '../../services/level-styles';
@@ -67,6 +75,7 @@ interface HomeScreenProps {
   todayCompletedWords?: number;
   trueRetention?: number | null;
   onOpenPlacement?: () => void;
+  onUpdateDailyTarget?: (minutes: DailyTargetPreset) => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -91,8 +100,43 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   streakDays,
   trueRetention,
   onOpenPlacement,
+  onUpdateDailyTarget,
 }) => {
-  const goalMinutes = profile.dailyTargetMinutes || 90;
+  const [plannerDailyTarget, setPlannerDailyTarget] = useState<number>(
+    () => getStoredDailyTargetPreset() ?? (profile.dailyTargetMinutes || 90)
+  );
+
+  useEffect(() => {
+    const stored = getStoredDailyTargetPreset();
+    if (stored === null && profile.dailyTargetMinutes) {
+      setPlannerDailyTarget(profile.dailyTargetMinutes);
+    }
+  }, [profile.dailyTargetMinutes]);
+
+  useEffect(() => {
+    const handlePresetEvent = (e: Event) => {
+      const custom = e as CustomEvent<number>;
+      if (isValidDailyTargetPreset(custom.detail)) {
+        setPlannerDailyTarget(custom.detail);
+      }
+    };
+    const handleStorageEvent = (e: StorageEvent) => {
+      if (e.key === DAILY_TARGET_PRESET_STORAGE_KEY && e.newValue) {
+        const parsed = Number(e.newValue);
+        if (isValidDailyTargetPreset(parsed)) {
+          setPlannerDailyTarget(parsed);
+        }
+      }
+    };
+    window.addEventListener('nihongo_planner_target_updated', handlePresetEvent);
+    window.addEventListener('storage', handleStorageEvent);
+    return () => {
+      window.removeEventListener('nihongo_planner_target_updated', handlePresetEvent);
+      window.removeEventListener('storage', handleStorageEvent);
+    };
+  }, []);
+
+  const goalMinutes = plannerDailyTarget;
   const goalLabel =
     goalMinutes >= 60 && goalMinutes % 60 === 0 ? `${goalMinutes / 60}h` : `${goalMinutes}m`;
   const goalTitlePeriod =
@@ -201,6 +245,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const allCurriculum = ContentLoader.getCurriculumMap();
   const currentLessonId = profile.currentLessonId || 'n5.l01';
+  const nextIncompleteInfo = useMemo(
+    () => getNextIncompleteLessonInfo(allCurriculum, masteryRecords, currentLessonId),
+    [allCurriculum, masteryRecords, currentLessonId]
+  );
   const activeLesson: CurriculumMapItem =
     focusedLesson ||
     allCurriculum.find((m) => m.id === currentLessonId) ||
@@ -359,6 +407,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         radius="3xl"
         padding="lg"
         accent={lvlStyle.accent}
+        data-testid="start-today-cta-card"
         aria-label="Continue Learning Hero Section"
         className={`relative overflow-hidden transition-colors duration-300 ${lvlStyle.heroBorderClass} ${lvlStyle.heroWashClass}`}
       >
@@ -390,7 +439,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
             {/* Lesson Title */}
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight flex items-baseline gap-2 flex-wrap">
+              <h1
+                data-testid="start-today-lesson-name"
+                className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight flex items-baseline gap-2 flex-wrap"
+              >
                 <span>{mainTitle}</span>
                 {jaTitle && (
                   <span className="text-muted-foreground font-japanese text-sm sm:text-base font-normal">
@@ -411,6 +463,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <StatusBadge tone="neutral" size="xs" className="font-mono whitespace-nowrap shrink-0">
                 {activeLesson.targetKanjiCount} Kanji
               </StatusBadge>
+              <StatusBadge
+                tone="neutral"
+                size="xs"
+                icon={<Clock className="w-3 h-3" />}
+                className="font-mono whitespace-nowrap shrink-0"
+              >
+                <span data-testid="start-today-estimated-minutes">
+                  ~{nextIncompleteInfo.estimatedMinutes} min
+                </span>
+              </StatusBadge>
               {activeLesson.grammarTopics?.length > 0 && (
                 <StatusBadge tone="neutral" size="xs" className="font-mono whitespace-nowrap shrink-0">
                   {activeLesson.grammarTopics.length} Patterns
@@ -424,6 +486,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <Button
               variant="primary"
               size="lg"
+              data-testid="start-today-lesson-btn"
               onClick={() => onStartStudy(activeLesson.id)}
               leftIcon={<Play className="w-4 h-4 fill-current" />}
             >
@@ -702,6 +765,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         profile={profile}
         onNavigate={onNavigate}
         onSelectLevel={onSelectLevel}
+        onDailyTargetChange={(minutes) => {
+          setPlannerDailyTarget(minutes);
+          saveStoredDailyTargetPreset(minutes);
+          onUpdateDailyTarget?.(minutes);
+        }}
       />
 
       {/* =========================================================================

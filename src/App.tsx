@@ -28,6 +28,11 @@ import { get14DayRollingAccuracy, Rolling14DayMetrics } from './domain/analytics
 import { SystemClock } from './domain/common/clock';
 import { BackupManager } from './data/backup/backup-manager';
 import { useTimer } from './presentation/hooks/useTimer';
+import {
+  DAILY_TARGET_PRESET_STORAGE_KEY,
+  getStoredDailyTargetPreset,
+  isValidDailyTargetPreset,
+} from './presentation/utils/mission-control-planner';
 import { ankiSyncService } from './services/anki-sync';
 import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
 import { initTheme, getStoredTheme, applyTheme, getAnimationsEnabled } from './services/theme';
@@ -407,7 +412,7 @@ function AppShell() {
   const refreshAppData = useCallback(async () => {
     // Bust stale IndexedDB lesson_packs cache (ONLY lesson_packs, never learner records)
     // when bundled pack content (e.g. N3 L41 listening kana/en/questions or N5 L14 glossary) is updated.
-    const CURRICULUM_CACHE_REV = '2026-12-24-qa2';
+    const CURRICULUM_CACHE_REV = '2026-12-25-promptmy-v3';
     if (typeof localStorage !== 'undefined') {
       try {
         if (localStorage.getItem('nihongo_curriculum_cache_rev') !== CURRICULUM_CACHE_REV) {
@@ -557,13 +562,50 @@ function AppShell() {
     };
   }, [refreshAppData]);
 
+  // Track planner daily-target preset in presentation layer (synced with Mission Control & Settings)
+  const [plannerDailyTarget, setPlannerDailyTarget] = useState<number>(
+    () => getStoredDailyTargetPreset() ?? (profile?.dailyTargetMinutes || 90)
+  );
+
+  useEffect(() => {
+    const syncPreset = (e: Event) => {
+      const custom = e as CustomEvent<number>;
+      if (isValidDailyTargetPreset(custom.detail)) {
+        setPlannerDailyTarget(custom.detail);
+      }
+    };
+    const syncStorage = (e: StorageEvent) => {
+      if (e.key === DAILY_TARGET_PRESET_STORAGE_KEY && e.newValue) {
+        const parsed = Number(e.newValue);
+        if (isValidDailyTargetPreset(parsed)) {
+          setPlannerDailyTarget(parsed);
+        }
+      }
+    };
+    window.addEventListener('nihongo_planner_target_updated', syncPreset);
+    window.addEventListener('storage', syncStorage);
+    return () => {
+      window.removeEventListener('nihongo_planner_target_updated', syncPreset);
+      window.removeEventListener('storage', syncStorage);
+    };
+  }, []);
+
+  useEffect(() => {
+    const stored = getStoredDailyTargetPreset();
+    if (stored !== null) {
+      setPlannerDailyTarget(stored);
+    } else if (profile?.dailyTargetMinutes) {
+      setPlannerDailyTarget(profile.dailyTargetMinutes);
+    }
+  }, [profile?.dailyTargetMinutes]);
+
   // Compute adaptive daily plan
   const dailyPlan: DailyPlan = useMemo(() => {
     return buildDailyPlan(
       {
         level: profile?.level || 'N5',
         currentLessonId: profile?.currentLessonId || 'n5.l01',
-        targetDailyMinutes: profile?.dailyTargetMinutes || 90,
+        targetDailyMinutes: plannerDailyTarget,
         srsDueCount: dueSrsCount,
         srsAvgSecondsPerReview: 15,
         srsDailyCap: profile?.dailyReviewCap || 200,
@@ -574,7 +616,7 @@ function AppShell() {
       },
       clock
     );
-  }, [profile, dueSrsCount, rollingMetrics, clock]);
+  }, [profile, plannerDailyTarget, dueSrsCount, rollingMetrics, clock]);
 
   // Local client-side daily study & SRS-due browser/PWA reminders (never requests permission automatically)
   useEffect(() => {
@@ -815,8 +857,8 @@ function AppShell() {
         isTestActive={hideBottomDock}
         focusMode={isAITutorView}
         todayMinutes={todayStudiedMinutes}
-        goalMinutes={profile.dailyTargetMinutes || 90}
-        profile={profile}
+        goalMinutes={plannerDailyTarget}
+        profile={{ ...profile, dailyTargetMinutes: plannerDailyTarget }}
         activeLevel={focusedLesson?.level}
         onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
         onOpenSearch={() => setIsCommandPaletteOpen(true)}
@@ -831,7 +873,7 @@ function AppShell() {
             {!isAITutorView && (
               <>
                 <Header
-                  profile={profile}
+                  profile={{ ...profile, dailyTargetMinutes: plannerDailyTarget }}
                   activeLevel={focusedLesson?.level}
                   todayMinutes={todayStudiedMinutes}
                   onNavigate={navigateToView}
@@ -1120,6 +1162,15 @@ function AppShell() {
                       streakDays={studyStreak}
                       trueRetention={trueRetentionRate}
                       onOpenPlacement={() => setIsPlacementOpen(true)}
+                      onUpdateDailyTarget={(minutes) => {
+                        setPlannerDailyTarget(minutes);
+                        setProfile((prev) => {
+                          if (!prev) return prev;
+                          const updated = { ...prev, dailyTargetMinutes: minutes };
+                          db.profile.put({ ...updated, id: 'current_user' }).catch(console.error);
+                          return updated;
+                        });
+                      }}
                     />
                   )}
 
