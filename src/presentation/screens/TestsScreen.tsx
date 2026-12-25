@@ -79,6 +79,9 @@ const ConjugationKeigoLab = lazy(() =>
 const GrammarCompareLab = lazy(() =>
   import('../components/GrammarCompareLab').then((m) => ({ default: m.GrammarCompareLab }))
 );
+const KanjiConfusionDrill = lazy(() =>
+  import('../components/KanjiConfusionDrill').then((m) => ({ default: m.KanjiConfusionDrill }))
+);
 const DictationLab = lazy(() =>
   import('../components/DictationLab').then((m) => ({ default: m.DictationLab }))
 );
@@ -128,6 +131,7 @@ export type TestsScreenTab =
   | 'pitch'
   | 'conjugation'
   | 'compare'
+  | 'kanji_confusion'
   | 'dictation'
   | 'recall';
 
@@ -775,6 +779,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                 { id: 'pitch' as const, label: 'Pitch Trainer (アクセント)', icon: <Volume2 className="w-3.5 h-3.5" /> },
                 { id: 'conjugation' as const, label: '動詞・敬語 Conjugation & Keigo', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
                 { id: 'compare' as const, label: 'သဒ္ဒါ နှိုင်းယှဉ် (Compare)', icon: <GitCompare className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" /> },
+                { id: 'kanji_confusion' as const, label: 'ခန်းဂျီး တူအတွဲ (Look-alike)', icon: <Sparkles className="w-3.5 h-3.5 text-[var(--tone-rose-fg)]" /> },
               ],
             },
             {
@@ -1268,6 +1273,15 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
               initialLevel={profile.level}
               onExit={() => setActiveTab('tests')}
             />
+          </Suspense>
+        </div>
+      )}
+
+      {/* TAB CONTENT: Look-Alike Kanji Confusion Pairs */}
+      {activeTab === 'kanji_confusion' && (
+        <div className="space-y-4">
+          <Suspense fallback={<TestsTabFallback />}>
+            <KanjiConfusionDrill onExit={() => setActiveTab('tests')} />
           </Suspense>
         </div>
       )}
