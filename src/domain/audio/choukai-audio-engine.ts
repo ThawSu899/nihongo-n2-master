@@ -9,6 +9,16 @@ export interface ChoukaiAudioCallbacks {
   onWaveformTick?: (amplitude: number) => void;
 }
 
+function dispatchAudioWarning(message: string): void {
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+    try {
+      window.dispatchEvent(new CustomEvent('nihongo-audio-warning', { detail: { message } }));
+    } catch {
+      // Ignore CustomEvent failures in restricted environments
+    }
+  }
+}
+
 export class ChoukaiAudioEngine {
   private synth: SpeechSynthesis | null = null;
   private currentUtterance: SpeechSynthesisUtterance | null = null;
@@ -97,7 +107,11 @@ export class ChoukaiAudioEngine {
   }
 
   public play(startLineIndex = 0): void {
-    if (!this.synth || !this.scenario) return;
+    if (!this.synth) {
+      dispatchAudioWarning('ဤဘရောက်ဇာတွင် အသံဖတ်စနစ် (TTS) မပံ့ပိုးပါ။');
+      return;
+    }
+    if (!this.scenario) return;
 
     if (this.isPaused && this.synth.paused) {
       this.synth.resume();
@@ -187,6 +201,13 @@ export class ChoukaiAudioEngine {
       this.stopWaveformSimulation();
       this.isPlaying = false;
       this.notifyState();
+      if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        dispatchAudioWarning(
+          e.error === 'not-allowed'
+            ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့်ကို ပိတ်ထားပါသည်။ ထပ်မံနှိပ်၍ ဖွင့်ပါ။'
+            : 'အသံဖွင့်ရာတွင် အခက်အခဲရှိနေပါသည်။ ဂျပန်အသံ (Japanese Voice) ကို စစ်ဆေးပါ။'
+        );
+      }
     };
 
     this.currentUtterance = utterance;

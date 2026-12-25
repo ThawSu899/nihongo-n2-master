@@ -8,13 +8,20 @@ import {
   NOTEBOOKLM_MODES,
   NotebookLmAudioMode,
   NotebookLmRollingEntry,
+  addNotebookLmSlot,
+  buildAutoFocusNote,
+  buildExamMistakesMarkdown,
+  buildGhostClinicMarkdown,
   buildNotebookLmAudioPrompt,
   buildNotebookLmSourceMarkdown,
+  buildNotesHubSourceMarkdown,
   formatRollingHubMarkdown,
   getNotebookLmDisplayLabel,
   getNotebookLmFilename,
   isValidNotebookLmUrl,
   isValidWebhookUrl,
+  loadNotebookLmSlots,
+  removeNotebookLmSlot,
   sanitizeNotebookLmUrl,
   sanitizeWebhookUrl,
   upsertRollingHistory,
@@ -248,5 +255,64 @@ describe('NotebookLM One-Click Bridge Service', () => {
     expect(connectSrc).toContain('https://script.google.com');
     expect(connectSrc).toContain('https://script.googleusercontent.com');
     expect(connectSrc).toContain('https://*.n8n.cloud');
+  });
+
+  it('supports multi-notebook URL slots (preserving default TAK book Only and rejecting unsafe URLs)', () => {
+    const store = new Map<string, string>();
+    const origWindow = (globalThis as any).window;
+    const origLocalStorage = (globalThis as any).localStorage;
+    (globalThis as any).window = {};
+    (globalThis as any).localStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => { store.set(k, v); },
+      removeItem: (k: string) => { store.delete(k); },
+    };
+    try {
+      expect(loadNotebookLmSlots()).toHaveLength(1);
+      expect(loadNotebookLmSlots()[0].label).toBe('TAK book Only');
+
+      // Unsafe slot rejected
+      expect(addNotebookLmSlot('Bad', 'javascript:alert(1)')).toBeNull();
+      // Valid custom slot added
+      const added = addNotebookLmSlot('JLPT N2 Master', 'https://notebooklm.google.com/notebook/n2-demo');
+      expect(added).toHaveLength(2);
+      const customSlot = added?.[1];
+      expect(customSlot?.label).toBe('JLPT N2 Master');
+      expect(getNotebookLmDisplayLabel(customSlot!.url)).toBe('JLPT N2 Master');
+
+      // Default slot cannot be removed; custom slot can
+      expect(removeNotebookLmSlot('tak-book')).toHaveLength(2);
+      expect(removeNotebookLmSlot(customSlot!.id)).toHaveLength(1);
+    } finally {
+      (globalThis as any).window = origWindow;
+      (globalThis as any).localStorage = origLocalStorage;
+    }
+  });
+
+  it('builds auto focus note and clinic markdown exports cleanly without duplicates', () => {
+    const note = buildAutoFocusNote([
+      { label: '〜ほど', wrongCount: 3 },
+      { label: '〜くらい', wrongCount: 2 },
+    ]);
+    expect(note).toContain('〜ほど (3x)');
+    expect(note).toContain('〜くらい (2x)');
+
+    const examMd = buildExamMistakesMarkdown('N2', [
+      { sectionTitleJa: '文法', prompt: 'テスト文', correctAnswer: 'A', explanation: 'Because A' },
+      { sectionTitleJa: '文法', prompt: 'テスト文', correctAnswer: 'A', explanation: 'Duplicate' },
+    ]);
+    expect(examMd).toContain('TAK PDF OCR');
+    expect(examMd.split('テスト文').length - 1).toBe(1);
+
+    const ghostMd = buildGhostClinicMarkdown([
+      { clozeSentence: '今日は雨（　）行く。', clozeTarget: 'なのに', nuanceExplanationEn: 'despite', nuanceExplanationMy: 'သော်လည်း', stage: 2 },
+    ]);
+    expect(ghostMd).toContain('Ghost Quarantine');
+    expect(ghostMd).toContain('なのに');
+    expect(ghostMd).toContain('သော်လည်း');
+
+    const notesMd = buildNotesHubSourceMarkdown('# My Note\nHello');
+    expect(notesMd).toContain('TAK PDF OCR');
+    expect(notesMd).toContain('# My Note');
   });
 });

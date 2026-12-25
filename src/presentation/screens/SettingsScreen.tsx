@@ -61,14 +61,18 @@ import {
   DEFAULT_NOTEBOOKLM_URL,
   NOTEBOOKLM_MODES,
   NotebookLmAudioMode,
+  NotebookLmSlot,
   NotebookLmSyncConfig,
+  addNotebookLmSlot,
   buildNotebookLmAudioPrompt,
   formatRollingHubMarkdown,
   getNotebookLmDisplayLabel,
   getNotebookLmUrl,
   isValidNotebookLmUrl,
   isValidWebhookUrl,
+  loadNotebookLmSlots,
   loadNotebookLmSyncConfig,
+  removeNotebookLmSlot,
   resetNotebookLmUrl,
   saveNotebookLmSyncConfig,
   saveNotebookLmUrl,
@@ -260,6 +264,41 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   });
   const [notebookLmUrlInput, setNotebookLmUrlInput] = useState<string>(() => getNotebookLmUrl());
   const [notebookLmError, setNotebookLmError] = useState<string | null>(null);
+  const [notebookLmSlots, setNotebookLmSlots] = useState<NotebookLmSlot[]>(() => loadNotebookLmSlots());
+  const [newSlotLabel, setNewSlotLabel] = useState<string>('');
+  const [newSlotUrl, setNewSlotUrl] = useState<string>('');
+
+  const handleAddNotebookLmSlot = () => {
+    const label = newSlotLabel.trim();
+    const url = newSlotUrl.trim();
+    if (!label) {
+      feedback?.showToast('Notebook Slot နာမည်ကို ထည့်ပေးပါ (ဥပမာ JLPT N2 Master)။', 'warning');
+      return;
+    }
+    const next = addNotebookLmSlot(label, url);
+    if (!next) {
+      feedback?.showToast('HTTPS NotebookLM သို့မဟုတ် Gemini Notebook URL မှန်ကန်စွာ ထည့်ပါ။', 'warning');
+      return;
+    }
+    setNotebookLmSlots(next);
+    setNewSlotLabel('');
+    setNewSlotUrl('');
+    feedback?.showToast(`"${label}" slot ကို ထည့်ပြီးပါပြီ။`, 'success');
+  };
+
+  const handleActivateNotebookLmSlot = (slot: NotebookLmSlot) => {
+    const saved = saveNotebookLmUrl(slot.url);
+    setNotebookLmUrlInput(saved);
+    setNotebookLmError(null);
+    feedback?.showToast(`Active NotebookLM ကို "${slot.label}" သို့ ပြောင်းပြီးပါပြီ။`, 'success');
+  };
+
+  const handleDeleteNotebookLmSlot = (slotId: string) => {
+    const next = removeNotebookLmSlot(slotId);
+    setNotebookLmSlots(next);
+    setNotebookLmUrlInput(getNotebookLmUrl());
+    feedback?.showToast('Custom NotebookLM slot ကို ဖျက်ပြီးပါပြီ။', 'info');
+  };
   const [notebookLmSync, setNotebookLmSync] = useState<NotebookLmSyncConfig>(() =>
     loadNotebookLmSyncConfig()
   );
@@ -1650,6 +1689,77 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             >
               Reset Default
             </Button>
+          </div>
+
+          {/* Multi-Notebook Quick Slots */}
+          <div className="pt-3 border-t border-border/70 space-y-2">
+            <div className="text-[11px] font-semibold text-foreground font-mono uppercase tracking-wider">
+              Saved Notebook Slots ({notebookLmSlots.length})
+            </div>
+            <div className="space-y-1.5">
+              {notebookLmSlots.map((slot) => {
+                const isActive = slot.url === notebookLmUrlInput;
+                return (
+                  <div
+                    key={slot.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-[var(--surface-subtle)] px-2.5 py-1.5"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-semibold text-foreground truncate">{slot.label}</div>
+                      <div className="text-[10px] font-mono text-muted-foreground truncate">{slot.url}</div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <Button
+                        type="button"
+                        variant={isActive ? 'tint-emerald' : 'secondary'}
+                        size="xs"
+                        onClick={() => handleActivateNotebookLmSlot(slot)}
+                      >
+                        {isActive ? 'Active' : 'Use'}
+                      </Button>
+                      {slot.id !== 'tak-book' && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="xs"
+                          onClick={() => handleDeleteNotebookLmSlot(slot.id)}
+                          aria-label={`Remove ${slot.label}`}
+                        >
+                          Remove
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <input
+                type="text"
+                data-testid="notebooklm-slot-label-input"
+                value={newSlotLabel}
+                onChange={(e) => setNewSlotLabel(e.target.value)}
+                placeholder="Slot label (e.g. N2 Master)"
+                className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
+              />
+              <input
+                type="url"
+                data-testid="notebooklm-slot-url-input"
+                value={newSlotUrl}
+                onChange={(e) => setNewSlotUrl(e.target.value)}
+                placeholder="https://notebooklm.google.com/notebook/..."
+                className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-2.5 py-1.5 text-xs font-mono text-foreground focus:outline-none focus:border-primary"
+              />
+              <Button
+                type="button"
+                variant="secondary"
+                size="xs"
+                data-testid="notebooklm-slot-add-btn"
+                onClick={handleAddNotebookLmSlot}
+              >
+                + Add Slot
+              </Button>
+            </div>
           </div>
         </div>
 

@@ -7,23 +7,30 @@ import {
   Headphones,
   AlertTriangle,
   RefreshCw,
+  Sparkles,
 } from 'lucide-react';
 import { LessonPack } from '../../domain/models/types';
 import {
   NOTEBOOKLM_MODES,
   NOTEBOOKLM_OCR_GUARDRAIL_MY,
   NotebookLmAudioMode,
+  NotebookLmCustomSource,
   NotebookLmMissedItem,
+  NotebookLmSlot,
+  buildAutoFocusNote,
   buildLessonSyncPayload,
   buildNotebookLmAudioPrompt,
   buildNotebookLmSourceMarkdown,
+  formatRollingHubMarkdown,
   getNotebookLmDisplayLabel,
   getNotebookLmFilename,
   getNotebookLmUrl,
   isValidWebhookUrl,
+  loadNotebookLmSlots,
   loadNotebookLmSyncConfig,
   syncLessonToOneNotebookHub,
 } from '../../services/notebooklm-bridge';
+import { getWeakestItems, loadWeaknessStore } from '../../services/learning-loop';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import { ModalShell } from './ui/ModalShell';
 import { Button } from './ui/Button';
@@ -32,8 +39,9 @@ import { StatusBadge } from './ui/StatusBadge';
 export interface NotebookLmBridgeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  pack: LessonPack;
+  pack?: LessonPack;
   missedItems?: NotebookLmMissedItem[];
+  customSource?: NotebookLmCustomSource;
 }
 
 export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
@@ -41,10 +49,12 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
   onClose,
   pack,
   missedItems = [],
+  customSource,
 }) => {
   const feedback = useUIFeedbackOptional();
-  const [mode, setMode] = useState<NotebookLmAudioMode>('deep');
-  const [focusNote, setFocusNote] = useState<string>('');
+  const [mode, setMode] = useState<NotebookLmAudioMode>(customSource?.defaultMode || 'deep');
+  const [focusNote, setFocusNote] = useState<string>(customSource?.defaultFocusNote || '');
+  const [slots, setSlots] = useState<NotebookLmSlot[]>(() => loadNotebookLmSlots());
   const [targetUrl, setTargetUrl] = useState<string>(() => getNotebookLmUrl());
   const [copiedAction, setCopiedAction] = useState<'source' | 'prompt' | null>(null);
   const [manualCopyKind, setManualCopyKind] = useState<'source' | 'prompt' | null>(null);
@@ -53,16 +63,22 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
   );
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
+  const effectiveTitle = customSource?.title || pack?.title || 'Study Session';
+  const effectiveLevel = customSource?.level || pack?.level || 'N2';
+  const effectiveFilename = customSource?.filename || (pack ? getNotebookLmFilename(pack) : 'notebooklm-study.md');
+
   useEffect(() => {
     if (isOpen) {
+      setSlots(loadNotebookLmSlots());
       setTargetUrl(getNotebookLmUrl());
       const cfg = loadNotebookLmSyncConfig();
-      setMode(cfg.defaultMode);
+      setMode(customSource?.defaultMode || cfg.defaultMode);
+      setFocusNote(customSource?.defaultFocusNote || '');
       setSyncWebhookConfigured(isValidWebhookUrl(cfg.syncWebhookUrl));
       setCopiedAction(null);
       setManualCopyKind(null);
     }
-  }, [isOpen]);
+  }, [isOpen, customSource?.defaultMode, customSource?.defaultFocusNote]);
 
   useEffect(() => {
     if (!copiedAction) return;
@@ -70,17 +86,41 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
     return () => window.clearTimeout(timer);
   }, [copiedAction]);
 
-  const notebookLabel = useMemo(() => getNotebookLmDisplayLabel(targetUrl), [targetUrl]);
+  const notebookLabel = useMemo(() => {
+    const matched = slots.find((s) => s.url === targetUrl);
+    return matched ? matched.label : getNotebookLmDisplayLabel(targetUrl);
+  }, [slots, targetUrl]);
 
   const sourceMarkdown = useMemo(
-    () => buildNotebookLmSourceMarkdown(pack, missedItems),
-    [pack, missedItems]
+    () =>
+      customSource
+        ? customSource.markdown
+        : pack
+          ? buildNotebookLmSourceMarkdown(pack, missedItems)
+          : '',
+    [customSource, pack, missedItems]
   );
 
   const audioPrompt = useMemo(
-    () => buildNotebookLmAudioPrompt(pack.title, pack.level, mode, focusNote),
-    [pack.title, pack.level, mode, focusNote]
+    () => buildNotebookLmAudioPrompt(effectiveTitle, effectiveLevel, mode, focusNote),
+    [effectiveTitle, effectiveLevel, mode, focusNote]
   );
+
+  const handleAutoFillWeakSpots = () => {
+    const weak = getWeakestItems(loadWeaknessStore(), 4).map((w) => ({
+      label: w.label,
+      section: w.section,
+      wrongCount: w.wrongCount,
+    }));
+    const note = buildAutoFocusNote(weak, effectiveTitle);
+    setFocusNote(note);
+    feedback?.showToast(
+      weak.length > 0
+        ? `အားနည်းချက် ${weak.length} ခုကို Focus Note ထဲသို့ ဖြည့်သွင်းပြီးပါပြီ။`
+        : 'Weakness record မရှိသေးသဖြင့် default study focus ဖြည့်ပေးထားပါသည်။',
+      'info'
+    );
+  };
 
   const copyWithFallback = async (
     text: string,
@@ -124,7 +164,7 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
 
   const handleDownloadMarkdown = () => {
     try {
-      const filename = getNotebookLmFilename(pack);
+      const filename = effectiveFilename;
       const blob = new Blob([sourceMarkdown], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -158,15 +198,29 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
     }
     setIsSyncing(true);
     try {
-      const { payload, updatedHistory } = buildLessonSyncPayload(pack, cfg, {
-        mode,
-        focusNote,
-        missedItems,
-      });
-      await syncLessonToOneNotebookHub(payload, cfg, {
-        updatedHistory,
-        onNotify: (msg, tone) => feedback?.showToast(msg, tone),
-      });
+      if (pack) {
+        const { payload, updatedHistory } = buildLessonSyncPayload(pack, cfg, {
+          mode,
+          focusNote,
+          missedItems,
+        });
+        await syncLessonToOneNotebookHub(payload, cfg, {
+          updatedHistory,
+          onNotify: (msg, tone) => feedback?.showToast(msg, tone),
+        });
+      } else {
+        const payload = {
+          ...(cfg.syncToken ? { secretToken: cfg.syncToken } : {}),
+          title: effectiveTitle,
+          notebookMode: mode,
+          lessonMarkdown: `${sourceMarkdown.trim()}\n\n---\n\n${formatRollingHubMarkdown(cfg.rollingHistory)}`,
+          audioPrompt,
+          updatedAt: new Date().toISOString(),
+        };
+        await syncLessonToOneNotebookHub(payload, cfg, {
+          onNotify: (msg, tone) => feedback?.showToast(msg, tone),
+        });
+      }
     } finally {
       setIsSyncing(false);
     }
@@ -182,7 +236,7 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
       title="NotebookLM Audio Bridge"
       subtitle={
         <span className="font-myanmar leading-[1.68] py-0.5 block">
-          {pack.level} • {pack.title}
+          {effectiveLevel} • {effectiveTitle}
         </span>
       }
       bodyClassName="p-4 sm:p-5 space-y-4 overflow-y-auto"
@@ -191,7 +245,7 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
         data-testid="notebooklm-bridge-modal"
         className="space-y-4 w-full min-w-0"
       >
-        {/* Target Notebook Info & OCR Reminder */}
+        {/* Target Notebook Info, Slot Switcher & OCR Reminder */}
         <div className="rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] p-3 space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--tone-amber-fg)] min-w-0">
@@ -207,6 +261,28 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
           <p className="text-[11px] text-foreground font-myanmar leading-[1.68] py-0.5 break-words">
             {NOTEBOOKLM_OCR_GUARDRAIL_MY}
           </p>
+          {slots.length > 1 && (
+            <div className="pt-1 flex flex-wrap items-center gap-1.5">
+              {slots.map((slot) => {
+                const active = slot.url === targetUrl;
+                return (
+                  <button
+                    key={slot.id}
+                    type="button"
+                    data-testid={`notebooklm-slot-pill-${slot.id}`}
+                    onClick={() => setTargetUrl(slot.url)}
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-mono border cursor-pointer transition ${
+                      active
+                        ? 'bg-primary text-primary-foreground border-primary'
+                        : 'bg-card text-foreground border-border hover:bg-muted'
+                    }`}
+                  >
+                    {slot.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* 6 Mode Pills */}
@@ -247,12 +323,23 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
 
         {/* Optional Focus Note */}
         <div className="space-y-1.5">
-          <label
-            htmlFor="notebooklm-focus-note"
-            className="text-xs font-medium text-foreground font-myanmar leading-[1.68] py-0.5 block"
-          >
-            ဦးစားပေး မှတ်ချက် (Optional Focus Note)
-          </label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="notebooklm-focus-note"
+              className="text-xs font-medium text-foreground font-myanmar leading-[1.68] py-0.5 block"
+            >
+              ဦးစားပေး မှတ်ချက် (Optional Focus Note)
+            </label>
+            <button
+              type="button"
+              data-testid="notebooklm-autofill-focus-btn"
+              onClick={handleAutoFillWeakSpots}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)] hover:brightness-95 cursor-pointer"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Auto-fill Weak Spots</span>
+            </button>
+          </div>
           <input
             id="notebooklm-focus-note"
             type="text"
@@ -382,7 +469,7 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
             </div>
             <div className="space-y-1">
               <div className="text-[10px] font-mono uppercase text-muted-foreground">
-                Source Markdown ({getNotebookLmFilename(pack)})
+                Source Markdown ({effectiveFilename})
               </div>
               <pre className="whitespace-pre-wrap break-words text-[11px] leading-relaxed font-mono bg-card border border-border rounded-xl p-2.5 text-foreground max-h-40 overflow-y-auto">
                 {sourceMarkdown}
