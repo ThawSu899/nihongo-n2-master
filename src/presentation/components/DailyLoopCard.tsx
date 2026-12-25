@@ -3,6 +3,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Circle,
+  Copy,
+  ExternalLink,
   GitCompare,
   Headphones,
   Keyboard,
@@ -11,6 +13,13 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
+import {
+  buildNotebookLmAudioPrompt,
+  getNotebookLmDisplayLabel,
+  getNotebookLmUrl,
+  loadNotebookLmSyncConfig,
+} from '../../services/notebooklm-bridge';
+import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 import {
   DAILY_TASK_META,
   DAILY_TASK_ORDER,
@@ -46,10 +55,39 @@ export const DailyLoopCard: React.FC<DailyLoopCardProps> = ({
   onNavigate,
   onOpenTestsTab,
 }) => {
+  const feedback = useUIFeedbackOptional();
   const [loopState, setLoopState] = useState<DailyLoopState>(() => loadDailyLoopState());
   const [weakItemCount, setWeakItemCount] = useState<number>(
     () => getWeakestItems(loadWeaknessStore(), 20).length
   );
+  const notebookUrl = getNotebookLmUrl();
+  const notebookLabel = getNotebookLmDisplayLabel(notebookUrl);
+
+  const handleCopyRecapPrompt = async () => {
+    const cfg = loadNotebookLmSyncConfig();
+    const levelMatch = activeLessonId.toUpperCase().match(/^(N[2345])/);
+    const prompt = buildNotebookLmAudioPrompt(
+      activeLessonLabel,
+      levelMatch ? levelMatch[1] : 'N3',
+      cfg.defaultMode
+    );
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(prompt);
+        feedback?.showToast('ယနေ့ NotebookLM Audio Recap Prompt ကို ကူးယူပြီးပါပြီ။', 'success');
+        return;
+      }
+    } catch {
+      // Fallback toast below
+    }
+    feedback?.showToast('Clipboard အလိုအလျောက် ကူးမရပါ — Lesson ထဲက NotebookLM မှ ကူးယူပါ။', 'warning');
+  };
+
+  const handleOpenNotebookLm = () => {
+    if (typeof window !== 'undefined') {
+      window.open(notebookUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   // Refresh state when calendar day rolls over or tab regains focus
   useEffect(() => {
@@ -276,6 +314,41 @@ export const DailyLoopCard: React.FC<DailyLoopCardProps> = ({
             </div>
           );
         })}
+      </div>
+
+      {/* Optional NotebookLM Daily Recap Chip */}
+      <div
+        data-testid="daily-loop-notebooklm-chip"
+        className="pt-3 border-t border-border/70 flex flex-wrap items-center justify-between gap-2"
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          <Headphones className="w-4 h-4 text-[var(--tone-indigo-fg)] shrink-0" />
+          <span className="text-[11px] font-myanmar leading-[1.68] py-0.5 text-muted-foreground min-w-0 break-words">
+            သင်ခန်းစာ ပြီးပါက <strong className="text-foreground">{notebookLabel}</strong> တွင် Audio Recap နားထောင်ရန်
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Button
+            type="button"
+            variant="secondary"
+            size="xs"
+            data-testid="daily-loop-copy-prompt-btn"
+            onClick={handleCopyRecapPrompt}
+            leftIcon={<Copy className="w-3 h-3" />}
+          >
+            Copy Prompt
+          </Button>
+          <Button
+            type="button"
+            variant="tint-indigo"
+            size="xs"
+            data-testid="daily-loop-open-notebooklm-btn"
+            onClick={handleOpenNotebookLm}
+            rightIcon={<ExternalLink className="w-3 h-3" />}
+          >
+            Open
+          </Button>
+        </div>
       </div>
     </PaperCard>
   );
