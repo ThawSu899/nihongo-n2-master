@@ -1399,7 +1399,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         </div>
 
         {/* Global Controls: Provider, Key Toggle, Level, Lesson, Language, Clear */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 max-w-full">
           {/* Provider Option Toggle */}
           <div data-testid="aitutor-provider-selector" className="shrink-0">
             <SegmentedControl<AITutorProvider>
@@ -1721,7 +1721,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           {/* 2. Combined Compact Mode Tabs + Lesson Context Single Row */}
           <div
             data-testid="aitutor-mode-context-bar"
-            className="px-3 sm:px-4 py-1 bg-card border-b border-border flex flex-nowrap items-center justify-between gap-2 overflow-hidden shrink-0"
+            className="px-3 sm:px-4 py-1.5 bg-card border-b border-border flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 overflow-hidden shrink-0"
           >
             <div
               data-testid="aitutor-mode-tabs"
@@ -1765,7 +1765,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             >
               <BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)] shrink-0" />
               <span className="font-semibold text-[var(--tone-indigo-fg)] whitespace-nowrap">
-                {level} {selectedLessonId.toUpperCase()}
+                {selectedLessonId.toUpperCase()}
               </span>
               <span className="truncate hidden md:inline text-muted-foreground">
                 {lessonPack?.title ? lessonPack.title : 'Loading...'}
