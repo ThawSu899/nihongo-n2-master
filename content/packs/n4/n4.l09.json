@@ -1133,7 +1133,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l09.g002"
+      ],
       "commonMistakes": [
         "Do not use with obvious visual facts (e.g. *赤いそうです for a red apple is incorrect; use 赤いリンゴ)."
       ],
@@ -1171,7 +1173,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l09.g001"
+      ],
       "commonMistakes": [
         "Crucial contrast: おいしそうです (Looks delicious - appearance) vs おいしいそうです (I heard it is delicious - hearsay)."
       ],

@@ -1159,7 +1159,9 @@
           "note": "Please enjoy the hot green tea."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l14.g002"
+      ],
       "commonMistakes": [
         "Never use 尊敬語 for yourself (e.g. *私が召し上がります is a severe mistake; say いただきます).",
         "Conjugation: おっしゃる becomes おっしゃいます (not *おっしゃります)."
@@ -1198,7 +1200,9 @@
           "note": "Please feel free to contact us at any time."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l14.g001"
+      ],
       "commonMistakes": [
         "Do not use this formula with verbs that have dedicated special honorific forms (e.g. do not say *お食べになる; say 召し上がる).",
         "Single-mora stem verbs like 見る, 寝る are generally not used with お〜になる (use dedicated forms like ご覧になる, お休みになる)."

@@ -1143,7 +1143,9 @@
           "note": "Subjective reason with から"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l29.g002"
+      ],
       "commonMistakes": [
         "Before ので, for な-adjectives and nouns, use な, NOT だ (暇なので, NOT *暇だので; 雨なので, NOT *雨だので)."
       ],
@@ -1181,7 +1183,9 @@
           "note": "Inquiring with んですか"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l29.g001"
+      ],
       "commonMistakes": [
         "Do not use んです for stating simple bare facts with no context (*私は田中なんです is unnatural unless answering \"Who are you?\"). For nouns and な-adjectives, remember な (病気なんです, NOT *病気んです)."
       ],

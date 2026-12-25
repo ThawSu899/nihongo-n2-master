@@ -1145,7 +1145,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l09.g002"
+      ],
       "commonMistakes": [
         "Do NOT say *日本語を好きです. The target of 好き must be marked with が (日本語が好きです)."
       ],
@@ -1183,7 +1185,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l09.g001"
+      ],
       "commonMistakes": [
         "Remember the order: Reason comes BEFORE から. (時間がありませんから、タクシーで行きます = Because I have no time, I will go by taxi)."
       ],

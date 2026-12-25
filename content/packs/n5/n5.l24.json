@@ -1154,7 +1154,9 @@
           "note": "Reporting boss statement"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l24.g002"
+      ],
       "commonMistakes": [
         "When quoting indirectly, remember to convert the clause to plain form: 行きます → 行くと言いました."
       ],
@@ -1192,7 +1194,9 @@
           "note": "Seeking agreement on game"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l24.g001"
+      ],
       "commonMistakes": [
         "Do not put だ before でしょう (*雨だでしょう is wrong; say 雨でしょう)."
       ],

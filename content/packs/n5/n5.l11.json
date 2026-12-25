@@ -1140,7 +1140,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l11.g002"
+      ],
       "commonMistakes": [
         "Do NOT attach を after the counter. Say 「りんごを二つください」, NOT *「りんご二つをください」 in standard beginner grammar."
       ],
@@ -1174,7 +1176,9 @@
           "note": "Basic usage"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l11.g001"
+      ],
       "commonMistakes": [
         "Do not omit に. 「1週間に3回」 is correct; 「*1週間3回」 lacks the rate particle."
       ],

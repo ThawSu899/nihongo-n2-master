@@ -1162,7 +1162,9 @@
           "note": "Living in Japan, I have come to enjoy eating natto."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l19.g002"
+      ],
       "commonMistakes": [
         "Do not use with instantaneous single actions. It represents a sustained change of condition/habit.",
         "To express your own deliberate decision on a single day, use 〜ことにする (not 〜ようになる)."
@@ -1201,7 +1203,9 @@
           "note": "As I grew older, I became unable to overstrain my body."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l19.g001"
+      ],
       "commonMistakes": [
         "Conjugation: ない becomes なくなる (not *ないになる)."
       ],

@@ -1142,7 +1142,9 @@
           "note": "A kind senior kindly guided me around the station transfer."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l33.g002"
+      ],
       "commonMistakes": [
         "Do not say 〜てあげる directly to superiors or teachers (❌ 先生、荷物を持ってあげます → ⭕️ 先生、お持ちしましょうか).",
         "The subject of 〜てくれる must always be the giver, and the recipient must be the speaker or in-group (❌ 私は友達に教えてくれた → ⭕️ 友達が私に教えてくれた)."
@@ -1181,7 +1183,9 @@
           "note": "I had my classmate teach me difficult grammar."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l33.g001"
+      ],
       "commonMistakes": [
         "The benefactor takes particle に, never を or で (❌ 先生を直してもらった → ⭕️ 先生に直してもらった).",
         "Distinguish perspective: In 〜てくれる, the giver is the subject (先生が). In 〜てもらう, the receiver is the subject (私は)."

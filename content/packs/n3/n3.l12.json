@@ -1613,7 +1613,20 @@
       "n3.l12.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "確認",
+        "reading": "かくにん",
+        "meaning": "confirmation; verification",
+        "meaningMy": "အတည်ပြုခြင်း/စစ်ဆေးအတည်ပြုခြင်း"
+      },
+      {
+        "term": "直後",
+        "reading": "ちょくご",
+        "meaning": "immediately after",
+        "meaningMy": "ချက်ချင်းနောက်ပိုင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

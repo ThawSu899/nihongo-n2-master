@@ -1618,7 +1618,32 @@
       "n3.l28.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "客観的",
+        "reading": "きゃっかんてき",
+        "meaning": "objective; impartial",
+        "meaningMy": "ဓမ္မဓိဋ္ဌာန်ကျသော/ဘက်လိုက်မှုကင်းသော"
+      },
+      {
+        "term": "基本",
+        "reading": "きほん",
+        "meaning": "foundation; basis; standard; basic",
+        "meaningMy": "အခြေခံ/အခြေခံသဘောတရား"
+      },
+      {
+        "term": "柔軟",
+        "reading": "じゅうなん",
+        "meaning": "flexible; pliant; supple; adaptable",
+        "meaningMy": "ပျော့ပျောင်းလျော့ရဲသော/အလိုက်သင့်ပြောင်းလဲနိုင်သော"
+      },
+      {
+        "term": "待遇",
+        "reading": "たいぐう",
+        "meaning": "treatment; working conditions; compensation",
+        "meaningMy": "ဆက်ဆံမှု/လုပ်ခလစာနှင့်ခံစားခွင့်များ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

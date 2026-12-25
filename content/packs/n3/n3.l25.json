@@ -1626,7 +1626,20 @@
       "n3.l25.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "節目",
+        "reading": "ふしめ",
+        "meaning": "turning point; milestone; juncture",
+        "meaningMy": "မှတ်တိုင်/ဘဝ၏အရေးပါသောအခိုက်အတန့်"
+      },
+      {
+        "term": "再会",
+        "reading": "さいかい",
+        "meaning": "reunion; meeting again",
+        "meaningMy": "ပြန်လည်တွေ့ဆုံခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

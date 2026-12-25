@@ -1612,7 +1612,38 @@
       "n3.l15.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "視点",
+        "reading": "してん",
+        "meaning": "point of view; visual angle; perspective",
+        "meaningMy": "ရှုထောင့်/အမြင်"
+      },
+      {
+        "term": "立場",
+        "reading": "たちば",
+        "meaning": "standpoint; position; situation",
+        "meaningMy": "ရပ်တည်ချက်/အခြေအနေ"
+      },
+      {
+        "term": "評価",
+        "reading": "ひょうか",
+        "meaning": "valuation; evaluation; assessment",
+        "meaningMy": "အကဲဖြတ်ခြင်း/တန်ဖိုးသတ်မှတ်ခြင်း"
+      },
+      {
+        "term": "本人",
+        "reading": "ほんにん",
+        "meaning": "the person in question; the person themselves",
+        "meaningMy": "ကာယကံရှင်/သူကိုယ်တိုင်"
+      },
+      {
+        "term": "事情",
+        "reading": "じじょう",
+        "meaning": "circumstances; consideration; reasons",
+        "meaningMy": "အခြေအနေ/အကြောင်းရင်းကိစ္စ"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

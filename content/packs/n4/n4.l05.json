@@ -1132,7 +1132,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l05.g002"
+      ],
       "commonMistakes": [
         "Key difference: 日本に着いたら、電話してください (Temporal sequence: arrive first, call later = たら). 日本へ行くなら、お土産を買っておいてください (Action happens before going = なら)."
       ],
@@ -1170,7 +1172,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l05.g001"
+      ],
       "commonMistakes": [
         "JLPT N4 questions frequently test whether a request (〜てください) or suggestion (〜たらどうですか) is grammatically allowed in the main clause."
       ],

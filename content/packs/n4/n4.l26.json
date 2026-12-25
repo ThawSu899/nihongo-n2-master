@@ -1142,7 +1142,9 @@
           "note": "Must pay utility fees by the end of this month."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l26.g002"
+      ],
       "commonMistakes": [
         "Do not confuse with Prohibition: 〜なければならない means \"must DO\" (obligation), whereas 〜てはいけない means \"must NOT do\" (prohibition).",
         "Formation check: Conjugate to standard negative first, drop い, then add ければならない (行く → 行かなければならない, not 行きなければならない)."
@@ -1181,7 +1183,9 @@
           "note": "Must not enter this construction area."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l26.g001"
+      ],
       "commonMistakes": [
         "Pronunciation note: Even though spelled は, it is pronounced as the topic particle [wa] (te-wa-ikemasen).",
         "Do not soften to 〜ないでください when stating an absolute legal or official regulation; 〜てはいけません states the rule objectively."

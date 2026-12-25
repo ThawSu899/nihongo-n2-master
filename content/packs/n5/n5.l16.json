@@ -1143,7 +1143,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l16.g002"
+      ],
       "commonMistakes": [
         "言わない! (မှားယွင်းသုံးစွဲတတ်သော ပုံစံ) - × 知っていません မဟုတ်ပါ၊ ○ 知りません သာ ဖြစ်ပါသည်။ (The negative form of 知っています is always 知りません).",
         "Do NOT say *撮るもいいですか. The verb must be in its て-form.",
@@ -1183,7 +1185,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l16.g001"
+      ],
       "commonMistakes": [
         "Writing particle は as わ is an error. Always write hiragana は."
       ],

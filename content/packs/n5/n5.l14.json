@@ -1139,7 +1139,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l14.g002"
+      ],
       "commonMistakes": [
         "Do NOT use ほしいです or 〜たいです directly to describe a 3rd person's desire (e.g. *田中さんは本がほしいです is unnatural; use たがっています for 3rd party)."
       ],
@@ -1177,7 +1179,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l14.g001"
+      ],
       "commonMistakes": [
         "Remember to drop ます from the verb: 買いに行きます (correct), NOT *買いますに行きます."
       ],

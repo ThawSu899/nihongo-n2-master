@@ -1137,7 +1137,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l12.g002"
+      ],
       "commonMistakes": [
         "言わない! (မှားယွင်းသုံးစွဲတတ်သော ပုံစံ) - × 寒いでした မဟုတ်ပါ၊ ○ 寒かったです သာ ဖြစ်ပါသည်။ (Never say *寒いでした or *暑いでした; i-adjectives conjugate internally into かったです).",
         "Never say *暑いでした. i-adjectives conjugate internally into かったです."
@@ -1176,7 +1178,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l12.g001"
+      ],
       "commonMistakes": [
         "Do NOT add かったです to na-adjectives (e.g. *静かかったです is WRONG; use 静かでした)."
       ],

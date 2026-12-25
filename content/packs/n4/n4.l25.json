@@ -1143,7 +1143,9 @@
           "note": "If you want to view autumn foliage, Kyoto in late November is recommended."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l25.g002"
+      ],
       "commonMistakes": [
         "Do not insert だ between a noun and なら (❌ 日本だなら → ⭕️ 日本なら).",
         "Do not use 〜と when giving advice, making requests, or expressing personal volition (❌ 日本へ行くなら、京都へ行け / ❌ 日本へ行くと、京都へ行ってください is ungrammatical; use 〜なら: 日本へ行くなら、京都がおすすめです)."
@@ -1182,7 +1184,9 @@
           "note": "If you want to save money, cooking at home is effective."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l25.g001"
+      ],
       "commonMistakes": [
         "Never put requests, invitations, or volitions after 〜と (❌ 窓を開けると、涼しくしましょう → ⭕️ 窓を開けたら、涼しくなりますよ / 窓を開けると涼しいです).",
         "To suggest something based on what someone just asked, always prefer 〜なら over 〜たら."

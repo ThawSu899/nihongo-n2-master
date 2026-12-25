@@ -1147,7 +1147,9 @@
           "note": "Casual question and answer"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l22.g002"
+      ],
       "commonMistakes": [
         "Do not use plain form with seniors, teachers, or strangers. Use polite ます/です style instead."
       ],
@@ -1185,7 +1187,9 @@
           "note": "Negative past"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l22.g001"
+      ],
       "commonMistakes": [
         "Remember that the plain past of だ (is) is だった, not *でしただ. For negative past of い-adjectives, it is 〜くなかった."
       ],

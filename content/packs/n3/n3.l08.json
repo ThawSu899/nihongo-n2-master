@@ -1668,7 +1668,14 @@
       "n3.l08.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "反省",
+        "reading": "はんせい",
+        "meaning": "reflection; reconsideration; remorse",
+        "meaningMy": "ကိုယ်တိုင်ပြန်လည်ဆင်ခြင်သုံးသပ်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

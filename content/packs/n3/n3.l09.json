@@ -1664,7 +1664,38 @@
       "n3.l09.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "調整",
+        "reading": "ちょうせい",
+        "meaning": "adjustment; coordination; tuning",
+        "meaningMy": "ညှိနှိုင်းချိန်ညှိခြင်း"
+      },
+      {
+        "term": "不足",
+        "reading": "ふそく",
+        "meaning": "shortage; insufficiency; lack; deficit",
+        "meaningMy": "မလုံလောက်မှု/လိုအပ်ချက်"
+      },
+      {
+        "term": "風邪",
+        "reading": "かぜ",
+        "meaning": "cold; influenza",
+        "meaningMy": "အအေးမိနှာစေးခြင်း"
+      },
+      {
+        "term": "運動",
+        "reading": "うんどう",
+        "meaning": "exercise; physical activity",
+        "meaningMy": "လေ့ကျင့်ခန်း/ကိုယ်လက်လှုပ်ရှားမှု"
+      },
+      {
+        "term": "無理",
+        "reading": "むり",
+        "meaning": "unreasonable; impossible; overdoing it",
+        "meaningMy": "မဖြစ်နိုင်သော/အတင်းအဓမ္မလုပ်ဆောင်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

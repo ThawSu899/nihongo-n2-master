@@ -1626,7 +1626,44 @@
       "n3.l26.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "設備",
+        "reading": "せつび",
+        "meaning": "equipment; facilities; installations",
+        "meaningMy": "ပစ္စည်းကိရိယာတန်ဆာပလာ/အဆောက်အအုံအသုံးအဆောင်"
+      },
+      {
+        "term": "体験",
+        "reading": "たいけん",
+        "meaning": "personal experience; practical experience",
+        "meaningMy": "ကိုယ်တွေ့အတွေ့အကြုံ"
+      },
+      {
+        "term": "交流",
+        "reading": "こうりゅう",
+        "meaning": "cultural exchange; interaction; networking",
+        "meaningMy": "အပြန်အလှန်ကူးလူးဆက်ဆံမှု/မိတ်ဖွဲ့ဖလှယ်ခြင်း"
+      },
+      {
+        "term": "窓口",
+        "reading": "まどぐち",
+        "meaning": "service window; ticket window; inquiry desk",
+        "meaningMy": "ဝန်ဆောင်မှုကောင်တာ/ဆက်သွယ်ရန်ဌာန"
+      },
+      {
+        "term": "催し",
+        "reading": "もよおし",
+        "meaning": "event; gathering; festivities",
+        "meaningMy": "အခမ်းအနား/ပွဲလမ်းသဘင်"
+      },
+      {
+        "term": "閲覧",
+        "reading": "えつらん",
+        "meaning": "inspection; reading; browsing (documents/web)",
+        "meaningMy": "ကြည့်ရှုစစ်ဆေးခြင်း/ဖတ်ရှုလေ့လာခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

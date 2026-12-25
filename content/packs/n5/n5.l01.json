@@ -1117,7 +1117,10 @@
           "note": "他者の紹介 (Introducing another person)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l01.g002",
+        "n5.l01.g003"
+      ],
       "commonMistakes": [
         "Writing は as わ (even though pronounced \"wa\", write particle は).",
         "Forgetting です at the end of polite statements."
@@ -1193,7 +1196,10 @@
           "note": "わたしのなまえ (My name)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l01.g001",
+        "n5.l01.g002"
+      ],
       "commonMistakes": [
         "Reversing the order: saying Y の X instead of X の Y."
       ],

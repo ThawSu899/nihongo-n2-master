@@ -1174,7 +1174,9 @@
           "note": "Therefore, taking this countermeasure is essential."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l20.g002"
+      ],
       "commonMistakes": [
         "Do not assume the first sentence is always the main point; in Japanese essays, the thesis is frequently stated at the end after しかし or したがって.",
         "Check the immediate preceding sentence when tracking what これ or そのこと refers to."
@@ -1213,7 +1215,9 @@
           "note": "We need to create a society where all generations can live happily."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l20.g001"
+      ],
       "commonMistakes": [
         "〜のではないか is not an ordinary inquiry looking for an answer; it is the author's strong rhetorical assertion."
       ],

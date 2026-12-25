@@ -1156,7 +1156,9 @@
           "note": "The supervisor had Tanaka carry the heavy luggage."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l12.g002"
+      ],
       "commonMistakes": [
         "Do not use double を (*先生は学生を作文を書かせた is incorrect; use 学生に).",
         "Remember that Group 1 verbs change to a-row: 読ませる, NOT 読まさせる."
@@ -1195,7 +1197,9 @@
           "note": "The mother lets her children play freely outside."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l12.g001"
+      ],
       "commonMistakes": [
         "Do not mark the causee with に for intransitive emotional verbs: 弟を泣かせた (correct), not 弟に泣かせた.",
         "To express polite permission (\"please allow me to do\"), use 〜させてください / 〜させていただけますか."

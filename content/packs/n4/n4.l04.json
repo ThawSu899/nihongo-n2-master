@@ -1133,7 +1133,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l04.g002"
+      ],
       "commonMistakes": [
         "Important restriction: If both clauses have the same human subject, the main clause cannot be a request, invitation, or command (e.g. *日本へ行けば、お土産を買ってください is wrong; use 日本へ行ったら instead)."
       ],
@@ -1171,7 +1173,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l04.g001"
+      ],
       "commonMistakes": [
         "Example: 考えれば考えるほど分からなくなる (The more I think, the less I understand)."
       ],

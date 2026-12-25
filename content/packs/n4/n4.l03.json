@@ -1133,7 +1133,9 @@
           "note": "Example 2 (止まれ)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l03.g002"
+      ],
       "commonMistakes": [
         "Do not use imperative or prohibitive forms with colleagues or superiors; it sounds blunt and rude. For polite requests, use 〜てください or 〜ないでください."
       ],
@@ -1171,7 +1173,9 @@
           "note": "Example 2 (という意味です)"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l03.g001"
+      ],
       "commonMistakes": [
         "Common pattern: あの漢字は何と読むんですか。→「きんえん」と読みます。タバコを吸ってはいけないという意味です。"
       ],

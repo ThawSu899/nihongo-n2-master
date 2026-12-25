@@ -1136,7 +1136,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l10.g002"
+      ],
       "commonMistakes": [
         "Common mistake: Never say *山田さんは私に本をあげました. If the recipient is \"me\" or my in-group, you MUST use くれました."
       ],
@@ -1174,7 +1176,9 @@
           "note": "Example 2"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l10.g001"
+      ],
       "commonMistakes": [
         "Key nuance: 〜てくれる highlights the kindness of the doer; 〜てもらう emphasizes that the receiver initiated or arranged the action."
       ],

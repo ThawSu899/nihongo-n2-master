@@ -1637,7 +1637,44 @@
       "n3.l22.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "積極的",
+        "reading": "せっきょくてき",
+        "meaning": "positive; proactive; assertive",
+        "meaningMy": "တက်ကြွသောအပြုသဘောဆောင်သော"
+      },
+      {
+        "term": "恐れ",
+        "reading": "おそれ",
+        "meaning": "fear; risk; danger; apprehension",
+        "meaningMy": "စိုးရိမ်ဖွယ်ရာ/အန္တရာယ်ဖြစ်နိုင်ခြေ"
+      },
+      {
+        "term": "極端",
+        "reading": "きょくたん",
+        "meaning": "extreme; radical",
+        "meaningMy": "အစွန်းရောက်သော/လွန်ကဲသော"
+      },
+      {
+        "term": "蓄積",
+        "reading": "ちくせき",
+        "meaning": "accumulation; piling up; store",
+        "meaningMy": "စုဆောင်းမိခြင်း/စုပုံလာခြင်း"
+      },
+      {
+        "term": "兆候",
+        "reading": "ちょうこう",
+        "meaning": "sign; indication; symptom; omen",
+        "meaningMy": "ရှေ့ပြေးလက္ခဏာ/အရိပ်အယောင်"
+      },
+      {
+        "term": "油断",
+        "reading": "ゆだん",
+        "meaning": "negligence; carelessness; inattention",
+        "meaningMy": "ပေါ့ဆမှု/သတိလက်လွတ်ဖြစ်မှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

@@ -1621,7 +1621,32 @@
       "n3.l20.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "利便性",
+        "reading": "りべんせい",
+        "meaning": "convenience; user-friendliness",
+        "meaningMy": "အဆင်ပြေလွယ်ကူမှု/အသုံးဝင်မှု"
+      },
+      {
+        "term": "格差",
+        "reading": "かくさ",
+        "meaning": "disparity; gap; difference",
+        "meaningMy": "ကွာဟချက်/မညီမျှမှု"
+      },
+      {
+        "term": "享受",
+        "reading": "きょうじゅ",
+        "meaning": "enjoyment; receipt; benefit from",
+        "meaningMy": "ခံစားစံစားခြင်း/လက်ခံရရှိခြင်း"
+      },
+      {
+        "term": "共存",
+        "reading": "きょうぞん",
+        "meaning": "coexistence",
+        "meaningMy": "အတူတကွယှဉ်တွဲနေထိုင်ခြင်း"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

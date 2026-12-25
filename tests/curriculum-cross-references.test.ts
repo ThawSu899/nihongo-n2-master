@@ -303,7 +303,7 @@ describe('Curriculum Cross-References & Referential Integrity Suite', () => {
         }
       }
 
-      expect(totalSimilarChecked).toBe(515);
+      expect(totalSimilarChecked).toBe(649);
 
       if (brokenSimilarRefs.length > 0) {
         const errorDetails = brokenSimilarRefs

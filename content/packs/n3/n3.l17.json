@@ -1616,7 +1616,20 @@
       "n3.l17.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "天候",
+        "reading": "てんこう",
+        "meaning": "weather; climate conditions",
+        "meaningMy": "ရာသီဥတုအခြေအနေ"
+      },
+      {
+        "term": "支援",
+        "reading": "しえん",
+        "meaning": "support; backing; aid",
+        "meaningMy": "ထောက်ပံ့ကူညီမှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

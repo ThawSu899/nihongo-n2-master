@@ -1620,7 +1620,32 @@
       "n3.l19.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "世代",
+        "reading": "せだい",
+        "meaning": "generation; age group",
+        "meaningMy": "မျိုးဆက်/အသက်အရွယ်အပိုင်းအခြား"
+      },
+      {
+        "term": "普及",
+        "reading": "ふきゅう",
+        "meaning": "spread; diffusion; popularization",
+        "meaningMy": "ပျံ့နှံ့ခေတ်စားလာခြင်း"
+      },
+      {
+        "term": "唯一",
+        "reading": "ゆいいつ",
+        "meaning": "only; sole; unique",
+        "meaningMy": "တစ်ခုတည်းသော/တစ်မျိုးတည်းသော"
+      },
+      {
+        "term": "伝統",
+        "reading": "でんとう",
+        "meaning": "tradition; convention; heritage",
+        "meaningMy": "ရိုးရာဓလေ့ထုံးတမ်း/အမွေအနှစ်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

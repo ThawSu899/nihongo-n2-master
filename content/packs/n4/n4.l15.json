@@ -1161,7 +1161,9 @@
           "note": "I have looked at the project proposal."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l15.g002"
+      ],
       "commonMistakes": [
         "Never use 謙譲語 to describe the listener or customer's actions (e.g. *社長が参りました is incorrect; say いらっしゃいました).",
         "When speaking to an outside client about your boss, treat your boss as in-group (ウチ) and use humble speech: 「部長の鈴木はただいま席を外しております。」 (Do NOT use 部長様 or いらっしゃいます)."
@@ -1200,7 +1202,9 @@
           "note": "Allow me to carry your heavy luggage."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l15.g001"
+      ],
       "commonMistakes": [
         "Do not use this formula for actions that have no connection to another person (e.g. *毎朝パンをお食べします is incorrect).",
         "For the humble form, never add になる (that would create respectful 尊敬語 instead)."

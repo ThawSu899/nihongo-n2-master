@@ -1139,7 +1139,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l03.g002"
+      ],
       "commonMistakes": [
         "Do not confuse どこ (where) with どれ (which one). Use どこ to ask for physical location."
       ],
@@ -1177,7 +1179,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l03.g001"
+      ],
       "commonMistakes": [
         "Remember that polite conversations (reception, department stores) prefer どちら/こちら/そちら/あちら over どこ/ここ/そこ/あそこ."
       ],

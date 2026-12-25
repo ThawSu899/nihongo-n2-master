@@ -1617,7 +1617,20 @@
       "n3.l11.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "重大な",
+        "reading": "じゅうだいな",
+        "meaning": "grave; serious; significant",
+        "meaningMy": "ကြီးလေးသောအရေးပါသော"
+      },
+      {
+        "term": "苦渋",
+        "reading": "くじゅう",
+        "meaning": "bitterness; hard struggle; painful reluctance",
+        "meaningMy": "ခါးသီးသောအခက်အခဲ/စိတ်ဆင်းရဲစွာရွေးချယ်ရမှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

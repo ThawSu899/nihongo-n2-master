@@ -1152,7 +1152,9 @@
           "note": "Could you help me move these heavy boxes?"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l29.g002"
+      ],
       "commonMistakes": [
         "Never say 「先生、推薦状を書いてください」 when asking a teacher for a letter of recommendation. It sounds like an order. Say: 「先生、推薦状を書いていただけませんか」.",
         "To make an even softer approach, preface with: すみませんが… or お忙しいところ申し訳ありませんが…"
@@ -1191,7 +1193,9 @@
           "note": "Please do not hesitate to ask any questions."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l29.g001"
+      ],
       "commonMistakes": [
         "Do not say *なくてください (❌ 忘れないてください → ⭕️ 忘れないでください). The particle after ない is always で in this pattern."
       ],

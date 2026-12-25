@@ -1137,7 +1137,9 @@
           "note": "Action with とき"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l26.g002"
+      ],
       "commonMistakes": [
         "言わない! (မှားယွင်းသုံးစွဲတတ်သော ပုံစံ) - × この道に行ってください မဟုတ်ပါ၊ ○ この道を行ってください သာ ဖြစ်ပါသည်။ (A traversed path takes particle を, while に indicates destination).",
         "Do not forget な for な-adjectives (暇なとき, NOT *暇とき) and の for nouns (子供のとき, NOT *子供とき)."
@@ -1176,7 +1178,9 @@
           "note": "Bridge navigation"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l26.g001"
+      ],
       "commonMistakes": [
         "The main clause following と cannot contain requests like 〜てください (*まっすぐ行くと、右に曲がってください is incorrect; use たら for requests)."
       ],

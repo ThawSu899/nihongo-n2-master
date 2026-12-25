@@ -1632,7 +1632,44 @@
       "n3.l27.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "環境",
+        "reading": "かんきょう",
+        "meaning": "environment; surroundings; circumstances",
+        "meaningMy": "သဘာဝပတ်ဝန်းကျင်/အခြေအနေပတ်ဝန်းကျင်"
+      },
+      {
+        "term": "循環",
+        "reading": "じゅんかん",
+        "meaning": "circulation; cycle; rotation",
+        "meaningMy": "လည်ပတ်မှု/သံသရာလည်ခြင်း"
+      },
+      {
+        "term": "拡大",
+        "reading": "かくだい",
+        "meaning": "expansion; magnification; enlargement",
+        "meaningMy": "တိုးချဲ့ခြင်း/ကျယ်ပြန့်လာခြင်း"
+      },
+      {
+        "term": "指針",
+        "reading": "ししん",
+        "meaning": "guideline; beacon; guiding principle",
+        "meaningMy": "လမ်းညွှန်ချက်/ဦးတည်ချက်မူဝါဒ"
+      },
+      {
+        "term": "見解",
+        "reading": "けんかい",
+        "meaning": "opinion; point of view; perspective",
+        "meaningMy": "အမြင်သဘောထား/ရှုထောင့်"
+      },
+      {
+        "term": "方針",
+        "reading": "ほうしん",
+        "meaning": "policy; course; objective; plan",
+        "meaningMy": "မူဝါဒ/ချမှတ်ထားသောလမ်းစဉ်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

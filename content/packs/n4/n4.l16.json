@@ -1169,7 +1169,9 @@
           "note": "Tanaka might not be able to attend due to scheduling."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l16.g002"
+      ],
       "commonMistakes": [
         "Never put だ before かもしれない (*雨だかもしれない is a mistake; say 雨かもしれない).",
         "Distinguish from でしょう (higher probability ~70-80%) and はずだ (objective expectation based on reason)."
@@ -1208,7 +1210,9 @@
           "note": "The train should arrive on schedule according to the timetable."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l16.g001"
+      ],
       "commonMistakes": [
         "Nouns must take の (e.g. 今日は休みの we write 休みの irony/rule: 休みの休日 -> 休みの+はずだ, NOT *休みはずだ).",
         "Na-adjectives must take な (e.g. 簡単なはずだ, NOT *簡単はずだ)."

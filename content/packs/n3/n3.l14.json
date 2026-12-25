@@ -1616,7 +1616,32 @@
       "n3.l14.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "議論",
+        "reading": "ぎろん",
+        "meaning": "discussion; debate; argument",
+        "meaningMy": "ဆွေးနွေးငြင်းခုံခြင်း/အချေအတင်ဆွေးနွေးခြင်း"
+      },
+      {
+        "term": "焦点",
+        "reading": "しょうてん",
+        "meaning": "focus; focal point; core subject",
+        "meaningMy": "အဓိကအာရုံစိုက်ရာအချက်/ဗဟိုချက်"
+      },
+      {
+        "term": "主張",
+        "reading": "しゅちょう",
+        "meaning": "claim; assertion; advocacy",
+        "meaningMy": "အခိုင်အမာပြောဆိုချက်/ရပ်တည်ချက်"
+      },
+      {
+        "term": "専門",
+        "reading": "せんもん",
+        "meaning": "specialty; specialty field; area of expertise",
+        "meaningMy": "အထူးပြုဘာသာရပ်/ကျွမ်းကျင်နယ်ပယ်"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

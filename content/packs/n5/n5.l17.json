@@ -1139,7 +1139,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l17.g002"
+      ],
       "commonMistakes": [
         "Do not use と to connect verbs (*食べると飲みます is incorrect). Always use the て-form: 食べて、飲みます."
       ],
@@ -1177,7 +1179,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l17.g001"
+      ],
       "commonMistakes": [
         "Do not confuse [V-te] から (after doing) with [Noun/Clause] から (because/from). The meaning depends on whether it follows the て-form."
       ],

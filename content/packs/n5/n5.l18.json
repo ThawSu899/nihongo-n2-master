@@ -1143,7 +1143,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l18.g002"
+      ],
       "commonMistakes": [
         "言わない! (မှားယွင်းသုံးစွဲတတ်သော ပုံစံ) - × 来ない (きない) မဟုတ်ပါ၊ ○ 来ない (こない) သာ ဖြစ်ပါသည်။ (The negative nai-form of 来る is こない, never きない).",
         "Do NOT say *撮るないでください or *撮らないてください. The form is strictly [ない-form] + で + ください."
@@ -1182,7 +1184,9 @@
           "note": "Conversational context"
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n5.l18.g001"
+      ],
       "commonMistakes": [
         "Notice the double negative structure (if you don't do it, it won't do). Do not omit ければ."
       ],

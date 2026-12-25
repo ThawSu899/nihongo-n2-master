@@ -1635,7 +1635,32 @@
       "n3.l24.q027"
     ],
     "difficulty": 2,
-    "glossary": [],
+    "glossary": [
+      {
+        "term": "法律",
+        "reading": "ほうりつ",
+        "meaning": "law; statute; legislation",
+        "meaningMy": "ဥပဒေ/တရားဥပဒေ"
+      },
+      {
+        "term": "違法",
+        "reading": "いほう",
+        "meaning": "illegal; unlawful; illicit",
+        "meaningMy": "တရားမဝင်သော/ဥပဒေနှင့်မညီသော"
+      },
+      {
+        "term": "順守",
+        "reading": "じゅんしゅ",
+        "meaning": "compliance; adherence; observance",
+        "meaningMy": "လိုက်နာစောင့်ထိန်းခြင်း"
+      },
+      {
+        "term": "制約",
+        "reading": "せいやく",
+        "meaning": "constraint; condition; limitation",
+        "meaningMy": "ကန့်သတ်ထိန်းချုပ်မှု/စည်းနှောင်မှု"
+      }
+    ],
     "prov": {
       "source": "Nihongo N2 Master Editorial Team (AI-Assisted Editorial Authoring)",
       "license": "CC-BY-4.0",

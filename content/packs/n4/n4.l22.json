@@ -1148,7 +1148,9 @@
           "note": "Judging by the smell from the kitchen, it seems dinner is ready."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l22.g002"
+      ],
       "commonMistakes": [
         "Nouns must take の (留守のようだ, NOT *留守ようだ).",
         "Na-adjectives must take な (静かなようだ, NOT *静かようだ).",
@@ -1188,7 +1190,9 @@
           "note": "Passing the exam felt like a dream."
         }
       ],
-      "similarGrammarIds": [],
+      "similarGrammarIds": [
+        "n4.l22.g001"
+      ],
       "commonMistakes": [
         "Do not forget の between Noun and ような (e.g. まるで夢のような時間, NOT *夢ような時間)."
       ],
