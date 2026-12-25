@@ -178,6 +178,11 @@ describe('Audit-10E Suite (SRS Undo/Scope, Exam Retry Missed, Settings Caps, Ski
     );
     expect(html).toContain('mock-exam-retry-missed-btn');
     expect(html).toContain('Retry Missed (1)');
+    expect(html).toContain('data-testid="mock-exam-weakest-section-card"');
+    expect(html).toContain('data-testid="mock-exam-weakest-filter-btn"');
+    expect(html).toContain('data-testid="mock-exam-weakest-drill-btn"');
+    expect(html).toContain('data-testid="mock-exam-weakest-notebooklm-btn"');
+    expect(html).toContain('Priority Fix (&lt;19/60)');
   });
 
   it('Item 3 & Item 5 & Item 10: Settings caps, App skip-link landmark, Lesson Stage 15 weak recap exist', () => {

@@ -89,6 +89,59 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   const [selectedKanjiContext, setSelectedKanjiContext] = useState<string | undefined>(undefined);
   const [srsSentCount, setSrsSentCount] = useState<number | null>(null);
   const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
+  const [notebookLmFocusSection, setNotebookLmFocusSection] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'listening'>('all');
+
+  const scoredSectionList =
+    report.scoredSections && report.scoredSections.length > 0
+      ? report.scoredSections
+      : [
+          {
+            id: 'vocabulary',
+            labelJa: '文字・語彙',
+            labelMy: 'ဝေါဟာရ',
+            correct: report.sections.vocabulary.correct,
+            total: report.sections.vocabulary.total,
+            scaledScore: report.sections.vocabulary.scaledScore,
+            passedMin:
+              report.sections.vocabulary.total === 0 ||
+              report.sections.vocabulary.scaledScore >= 19,
+          },
+          {
+            id: 'grammar',
+            labelJa: '文法',
+            labelMy: 'သဒ္ဒါ',
+            correct: report.sections.grammar.correct,
+            total: report.sections.grammar.total,
+            scaledScore: report.sections.grammar.scaledScore,
+            passedMin:
+              report.sections.grammar.total === 0 ||
+              report.sections.grammar.scaledScore >= 19,
+          },
+          {
+            id: 'reading',
+            labelJa: '読解',
+            labelMy: 'ဖတ်ရှု',
+            correct: report.sections.reading.correct,
+            total: report.sections.reading.total,
+            scaledScore: report.sections.reading.scaledScore,
+            passedMin:
+              report.sections.reading.total === 0 ||
+              report.sections.reading.scaledScore >= 19,
+          },
+        ];
+
+  const weakestBand = scoredSectionList
+    .map((band) => {
+      const missedCount = report.missedQuestions.filter((q) => q.section === band.id).length;
+      return { ...band, missedCount };
+    })
+    .filter((b) => b.total > 0 && b.missedCount > 0)
+    .sort((a, b) => a.scaledScore - b.scaledScore || b.missedCount - a.missedCount)[0];
+
+  const notebookLmTargetQuestions =
+    notebookLmFocusSection === 'all'
+      ? report.missedQuestions
+      : report.missedQuestions.filter((q) => q.section === notebookLmFocusSection);
 
   const handleInspectKanji = (char: string, contextText: string) => {
     if (!isKanjiChar(char)) return;
@@ -288,6 +341,75 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
         </div>
       </div>
 
+      {/* Weakest Section One-Click Drill / Audio Recap Bar */}
+      {weakestBand && (
+        <div
+          data-testid="mock-exam-weakest-section-card"
+          className="rounded-2xl border border-[var(--tone-indigo-border)] bg-[var(--tone-indigo-bg)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge tone={weakestBand.passedMin ? 'indigo' : 'rose'} size="xs" uppercase>
+                {weakestBand.passedMin ? 'Weakest Section' : 'Priority Fix (<19/60)'}
+              </StatusBadge>
+              <span className="text-xs font-bold text-foreground font-japanese">
+                {weakestBand.labelJa}
+              </span>
+              <span className="text-[11px] font-myanmar leading-[1.68] py-0.5 text-muted-foreground">
+                ({weakestBand.labelMy})
+              </span>
+            </div>
+            <p className="text-[11px] text-foreground font-myanmar leading-[1.68] py-0.5">
+              အားနည်းဆုံးအပိုင်း: <strong className="font-mono">{weakestBand.scaledScore}/60</strong> • မှားယွင်းမှု{' '}
+              <strong className="font-mono">{weakestBand.missedCount}</strong> ခု — ချက်ချင်း ပြန်လေ့ကျင့် သို့မဟုတ် Audio Recap ဖွင့်နိုင်ပါသည်။
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="secondary"
+              size="xs"
+              data-testid="mock-exam-weakest-filter-btn"
+              onClick={() => {
+                setMissedSectionFilter(weakestBand.id as typeof missedSectionFilter);
+                setShowReview(true);
+              }}
+            >
+              Filter Missed
+            </Button>
+            {onRetryMissed && (
+              <Button
+                type="button"
+                variant="tint-amber"
+                size="xs"
+                data-testid="mock-exam-weakest-drill-btn"
+                leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+                onClick={onRetryMissed}
+              >
+                Drill Missed
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="primary"
+              size="xs"
+              data-testid="mock-exam-weakest-notebooklm-btn"
+              leftIcon={<Headphones className="w-3.5 h-3.5" />}
+              onClick={() => {
+                setNotebookLmFocusSection(
+                  (['vocabulary', 'grammar', 'reading', 'listening'].includes(weakestBand.id)
+                    ? weakestBand.id
+                    : 'all') as typeof notebookLmFocusSection
+                );
+                setIsNotebookLmOpen(true);
+              }}
+            >
+              Audio Recap
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* FSRS Quarantine Feedback Banner */}
       {quarantinedCount > 0 ? (
         <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-4 flex items-start space-x-3 text-xs text-[var(--tone-amber-fg)]">
@@ -379,7 +501,10 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
                 variant="tint-indigo"
                 size="xs"
                 leftIcon={<Headphones className="w-3.5 h-3.5" />}
-                onClick={() => setIsNotebookLmOpen(true)}
+                onClick={() => {
+                  setNotebookLmFocusSection('all');
+                  setIsNotebookLmOpen(true);
+                }}
               >
                 NotebookLM
               </Button>
@@ -477,17 +602,25 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
         isOpen={isNotebookLmOpen}
         onClose={() => setIsNotebookLmOpen(false)}
         customSource={{
-          title: `JLPT ${report.level} Mock Exam Mistakes (${report.missedQuestions.length})`,
+          title:
+            notebookLmFocusSection === 'all'
+              ? `JLPT ${report.level} Mock Exam Mistakes (${notebookLmTargetQuestions.length})`
+              : `JLPT ${report.level} ${notebookLmFocusSection.toUpperCase()} Weakness Recap (${notebookLmTargetQuestions.length})`,
           level: report.level,
-          filename: `jlpt-${report.level.toLowerCase()}-missed-clinic.md`,
-          markdown: buildExamMistakesMarkdown(report.level, report.missedQuestions),
+          filename:
+            notebookLmFocusSection === 'all'
+              ? `jlpt-${report.level.toLowerCase()}-missed-clinic.md`
+              : `jlpt-${report.level.toLowerCase()}-${notebookLmFocusSection}-recap.md`,
+          markdown: buildExamMistakesMarkdown(report.level, notebookLmTargetQuestions),
           defaultMode: 'exam',
           defaultFocusNote: buildAutoFocusNote(
-            report.missedQuestions.slice(0, 4).map((q) => ({
+            notebookLmTargetQuestions.slice(0, 4).map((q) => ({
               label: q.wordOrPattern || q.sectionTitleJa || q.prompt,
               section: q.section,
             })),
-            `JLPT ${report.level} Mock Exam Mistakes`
+            notebookLmFocusSection === 'all'
+              ? `JLPT ${report.level} Mock Exam Mistakes`
+              : `JLPT ${report.level} ${notebookLmFocusSection} Weakness`
           ),
         }}
       />

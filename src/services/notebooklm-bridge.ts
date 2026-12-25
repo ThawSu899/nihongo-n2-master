@@ -73,6 +73,7 @@ export interface NotebookLmSyncPayload {
 
 export interface NotebookLmSyncConfig {
   enabled: boolean;
+  autoDriveSyncOnComplete?: boolean;
   syncWebhookUrl: string;
   syncToken?: string;
   defaultMode: NotebookLmAudioMode;
@@ -465,6 +466,7 @@ export function sanitizeWebhookUrl(rawUrl: string): string {
 export function getDefaultSyncConfig(): NotebookLmSyncConfig {
   return {
     enabled: false,
+    autoDriveSyncOnComplete: false,
     syncWebhookUrl: '',
     syncToken: '',
     defaultMode: DEFAULT_NOTEBOOKLM_MODE,
@@ -490,6 +492,7 @@ export function loadNotebookLmSyncConfig(): NotebookLmSyncConfig {
     const parsed = JSON.parse(raw) as Partial<NotebookLmSyncConfig>;
     return {
       enabled: Boolean(parsed.enabled),
+      autoDriveSyncOnComplete: Boolean(parsed.autoDriveSyncOnComplete),
       syncWebhookUrl: sanitizeWebhookUrl(parsed.syncWebhookUrl || ''),
       syncToken: typeof parsed.syncToken === 'string' ? parsed.syncToken : '',
       defaultMode: isValidMode(parsed.defaultMode) ? parsed.defaultMode : DEFAULT_NOTEBOOKLM_MODE,
