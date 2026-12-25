@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   AlertOctagon,
   Trash2,
+  Headphones,
 } from 'lucide-react';
 import { GhostCardRecord } from '../../domain/models/types';
 import { GhostScheduler, GHOST_STAGE_INTERVALS_HOURS } from '../../domain/srs/ghost-scheduler';
@@ -16,6 +17,8 @@ import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { EmptyStateCard } from './ui/EmptyStateCard';
 import { LoadingState } from './ui/LoadingState';
+import { NotebookLmBridgeModal } from './NotebookLmBridgeModal';
+import { buildAutoFocusNote, buildGhostClinicMarkdown } from '../../services/notebooklm-bridge';
 
 export interface GhostQuarantineHubProps {
   onStartGhostReview?: (ghost: GhostCardRecord) => void;
@@ -30,6 +33,7 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
   const [conqueredCount, setConqueredCount] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
   const actionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -139,7 +143,7 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
           </div>
 
           {/* Quick Counter Pills */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <div className="px-4 py-2.5 rounded-2xl bg-[var(--surface-subtle)] border border-border text-center">
               <span className="block text-xl font-bold font-mono text-[var(--tone-rose-fg)] leading-none tabular-nums">
                 {ghosts.length}
@@ -152,6 +156,17 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
               </span>
               <span className="text-[10px] uppercase font-mono text-muted-foreground tracking-wider">Conquered</span>
             </div>
+            {ghosts.length > 0 && (
+              <button
+                type="button"
+                data-testid="ghost-notebooklm-btn"
+                onClick={() => setIsNotebookLmOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border border-[var(--tone-indigo-border)] hover:brightness-95 cursor-pointer"
+              >
+                <Headphones className="w-3.5 h-3.5" />
+                <span>NotebookLM</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -312,6 +327,22 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
           })}
         </div>
       )}
+
+      <NotebookLmBridgeModal
+        isOpen={isNotebookLmOpen}
+        onClose={() => setIsNotebookLmOpen(false)}
+        customSource={{
+          title: `Ghost Quarantine Leech Clinic (${ghosts.length})`,
+          level: 'N2',
+          filename: 'ghost-leech-clinic.md',
+          markdown: buildGhostClinicMarkdown(ghosts),
+          defaultMode: 'vocab',
+          defaultFocusNote: buildAutoFocusNote(
+            ghosts.slice(0, 4).map((g) => ({ label: g.clozeTarget, wrongCount: g.stage })),
+            'Ghost Quarantine Leech Cards'
+          ),
+        }}
+      />
     </div>
   );
 };

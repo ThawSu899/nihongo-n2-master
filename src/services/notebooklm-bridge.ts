@@ -27,9 +27,31 @@ export const DEFAULT_NOTEBOOKLM_URL =
   'https://notebooklm.google.com/notebook/95ff88f3-9350-4657-9e5b-eb80b3747058';
 export const DEFAULT_NOTEBOOKLM_LABEL = 'TAK book Only';
 export const NOTEBOOKLM_URL_STORAGE_KEY = 'nihongo_notebooklm_url_v1';
+export const NOTEBOOKLM_SLOTS_STORAGE_KEY = 'nihongo_notebooklm_slots_v1';
 export const NOTEBOOKLM_SYNC_STORAGE_KEY = 'nihongo_notebooklm_sync_v1';
 export const MAX_ROLLING_HISTORY = 5;
 export const DEFAULT_NOTEBOOKLM_MODE: NotebookLmAudioMode = 'deep';
+
+export interface NotebookLmSlot {
+  id: string;
+  label: string;
+  url: string;
+}
+
+export interface NotebookLmCustomSource {
+  title: string;
+  level: string;
+  filename: string;
+  markdown: string;
+  defaultMode?: NotebookLmAudioMode;
+  defaultFocusNote?: string;
+}
+
+export interface NotebookLmWeakItemLike {
+  label: string;
+  section?: string;
+  wrongCount?: number;
+}
 
 export interface NotebookLmRollingEntry {
   lessonKey: string;
@@ -158,12 +180,208 @@ export function getNotebookLmDisplayLabel(url: string): string {
   if (safe === DEFAULT_NOTEBOOKLM_URL) {
     return DEFAULT_NOTEBOOKLM_LABEL;
   }
+  const slots = loadNotebookLmSlots();
+  const matched = slots.find((s) => s.url === safe);
+  if (matched) return matched.label;
   try {
     const parsed = new URL(safe);
     return `Custom (${parsed.hostname})`;
   } catch {
     return DEFAULT_NOTEBOOKLM_LABEL;
   }
+}
+
+export function getDefaultNotebookLmSlot(): NotebookLmSlot {
+  return {
+    id: 'tak-book',
+    label: DEFAULT_NOTEBOOKLM_LABEL,
+    url: DEFAULT_NOTEBOOKLM_URL,
+  };
+}
+
+export function loadNotebookLmSlots(): NotebookLmSlot[] {
+  const defaultSlot = getDefaultNotebookLmSlot();
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
+    return [defaultSlot];
+  }
+  try {
+    const raw = localStorage.getItem(NOTEBOOKLM_SLOTS_STORAGE_KEY);
+    if (!raw) return [defaultSlot];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [defaultSlot];
+    const seen = new Set<string>([defaultSlot.url]);
+    const list: NotebookLmSlot[] = [defaultSlot];
+    for (const item of parsed) {
+      if (!item || typeof item.label !== 'string' || typeof item.url !== 'string') continue;
+      if (!isValidNotebookLmUrl(item.url)) continue;
+      const safeUrl = sanitizeNotebookLmUrl(item.url);
+      if (seen.has(safeUrl)) continue;
+      seen.add(safeUrl);
+      const label = cleanText(item.label).slice(0, 40) || 'Custom Notebook';
+      list.push({
+        id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : `slot_${list.length}`,
+        label,
+        url: safeUrl,
+      });
+    }
+    return list;
+  } catch {
+    return [defaultSlot];
+  }
+}
+
+export function saveNotebookLmSlots(slots: NotebookLmSlot[]): NotebookLmSlot[] {
+  const defaultSlot = getDefaultNotebookLmSlot();
+  const seen = new Set<string>([defaultSlot.url]);
+  const clean: NotebookLmSlot[] = [defaultSlot];
+  for (const s of slots) {
+    if (!s || !isValidNotebookLmUrl(s.url)) continue;
+    const safeUrl = sanitizeNotebookLmUrl(s.url);
+    if (seen.has(safeUrl)) continue;
+    seen.add(safeUrl);
+    clean.push({
+      id: s.id?.trim() || `slot_${clean.length}`,
+      label: cleanText(s.label).slice(0, 40) || 'Custom Notebook',
+      url: safeUrl,
+    });
+  }
+  if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+    try {
+      localStorage.setItem(NOTEBOOKLM_SLOTS_STORAGE_KEY, JSON.stringify(clean));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return clean;
+}
+
+export function addNotebookLmSlot(label: string, rawUrl: string): NotebookLmSlot[] | null {
+  if (!isValidNotebookLmUrl(rawUrl)) return null;
+  const safeUrl = sanitizeNotebookLmUrl(rawUrl);
+  const existing = loadNotebookLmSlots();
+  const trimmedLabel = cleanText(label).slice(0, 40) || 'Custom Notebook';
+  const next = saveNotebookLmSlots([
+    ...existing,
+    {
+      id: `slot_${Date.now().toString(36)}`,
+      label: trimmedLabel,
+      url: safeUrl,
+    },
+  ]);
+  return next;
+}
+
+export function removeNotebookLmSlot(slotId: string): NotebookLmSlot[] {
+  if (slotId === 'tak-book') return loadNotebookLmSlots();
+  const remaining = loadNotebookLmSlots().filter((s) => s.id !== slotId);
+  const saved = saveNotebookLmSlots(remaining);
+  const activeUrl = getNotebookLmUrl();
+  if (!saved.some((s) => s.url === activeUrl)) {
+    resetNotebookLmUrl();
+  }
+  return saved;
+}
+
+export function buildAutoFocusNote(
+  weakItems: NotebookLmWeakItemLike[] = [],
+  fallbackLabel?: string
+): string {
+  const top = weakItems
+    .filter((w) => w && cleanText(w.label))
+    .slice(0, 4)
+    .map((w) => {
+      const label = cleanText(w.label).slice(0, 32);
+      return w.wrongCount && w.wrongCount > 0 ? `${label} (${w.wrongCount}x)` : label;
+    });
+  if (top.length > 0) {
+    return `အားနည်းနေသော အချက်များ (${top.join('၊ ')}) ကို အဓိကထား၍ လွယ်ကူစွာ ခွဲခြားရှင်းပြပေးပါ။`;
+  }
+  if (fallbackLabel) {
+    return `${cleanText(fallbackLabel)} မှ အရေးကြီးသော ထောင်ချောက်များနှင့် အသုံးများသော ဥပမာများကို ဦးစားပေးပါ။`;
+  }
+  return '';
+}
+
+export function buildExamMistakesMarkdown(
+  level: string,
+  missedQuestions: Array<{
+    sectionTitleJa?: string;
+    prompt: string;
+    promptMy?: string;
+    correctAnswer: string;
+    explanation?: string;
+    explanationMy?: string;
+  }>
+): string {
+  const lines: string[] = [
+    `# JLPT ${cleanText(level) || 'N2'} Mock Exam — Missed Questions Clinic`,
+    `- **Total Missed Items:** ${missedQuestions.length}`,
+    '',
+    `> ⚠️ ${NOTEBOOKLM_OCR_GUARDRAIL_MY}`,
+    '',
+  ];
+  const seen = new Set<string>();
+  let idx = 0;
+  for (const q of missedQuestions) {
+    const key = normalizeDedupKey(q.prompt, q.correctAnswer);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    idx += 1;
+    lines.push(`### ${idx}. ${q.sectionTitleJa ? `[${cleanText(q.sectionTitleJa)}] ` : ''}${cleanText(q.prompt)}`);
+    if (cleanText(q.promptMy)) lines.push(`- **Prompt (MY):** ${cleanText(q.promptMy)}`);
+    if (cleanText(q.correctAnswer)) lines.push(`- **Correct Answer:** ${cleanText(q.correctAnswer)}`);
+    const en = cleanText(q.explanation);
+    const my = pickDistinctBurmese(en, q.explanationMy);
+    if (en) lines.push(`- **Explanation (EN):** ${en}`);
+    if (my) lines.push(`- **Explanation (MY):** ${my}`);
+    lines.push('');
+  }
+  return lines.join('\n').trim() + '\n';
+}
+
+export function buildGhostClinicMarkdown(
+  ghosts: Array<{
+    clozeSentence: string;
+    clozeTarget: string;
+    nuanceExplanationEn: string;
+    nuanceExplanationMy?: string;
+    stage: number;
+  }>
+): string {
+  const lines: string[] = [
+    '# Ghost Quarantine — Leech Rescue Clinic',
+    `- **Active Leech Cards:** ${ghosts.length}`,
+    '',
+    `> ⚠️ ${NOTEBOOKLM_OCR_GUARDRAIL_MY}`,
+    '',
+  ];
+  const seen = new Set<string>();
+  let idx = 0;
+  for (const g of ghosts) {
+    const key = normalizeDedupKey(g.clozeSentence, g.clozeTarget);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    idx += 1;
+    lines.push(`### ${idx}. ${cleanText(g.clozeTarget)} (Stage ${g.stage}/4)`);
+    if (cleanText(g.clozeSentence)) lines.push(`- **Context (JP):** ${cleanText(g.clozeSentence)}`);
+    const en = cleanText(g.nuanceExplanationEn);
+    const my = pickDistinctBurmese(en, g.nuanceExplanationMy);
+    if (en) lines.push(`- **Nuance (EN):** ${en}`);
+    if (my) lines.push(`- **Nuance (MY):** ${my}`);
+    lines.push('');
+  }
+  return lines.join('\n').trim() + '\n';
+}
+
+export function buildNotesHubSourceMarkdown(notesMarkdown: string): string {
+  return [
+    '# Nihongo-N2-Master — Personal Notes & Bookmarks Hub',
+    '',
+    `> ⚠️ ${NOTEBOOKLM_OCR_GUARDRAIL_MY}`,
+    '',
+    cleanText(notesMarkdown) ? notesMarkdown.trim() : '_No saved notes yet._',
+    '',
+  ].join('\n');
 }
 
 export function getNotebookLmFilename(pack: Pick<LessonPack, 'id'>): string {

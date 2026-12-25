@@ -15,7 +15,10 @@ import {
   X,
   Download,
   Printer,
+  Headphones,
 } from 'lucide-react';
+import { NotebookLmBridgeModal } from './NotebookLmBridgeModal';
+import { buildNotesHubSourceMarkdown } from '../../services/notebooklm-bridge';
 import { db, AINoteRecord } from '../../data/db/dexie-db';
 import {
   getUserNotes,
@@ -89,6 +92,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
   const [lessonNotes, setLessonNotes] = useState<UserLessonNote[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
   const [pendingDeleteConfirm, setPendingDeleteConfirm] = useState<{
     type: 'ai' | 'lesson';
     id: string;
@@ -321,6 +325,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
   };
 
   return (
+    <>
     <ModalShell
       isOpen={isOpen}
       onClose={onClose}
@@ -331,7 +336,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
       bodyClassName="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[75vh]"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-2 w-full">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               data-testid="notes-hub-export-md-btn"
               type="button"
@@ -353,6 +358,17 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
               leftIcon={<Printer className="w-3.5 h-3.5" />}
             >
               Print Study Sheet
+            </Button>
+            <Button
+              data-testid="notes-hub-notebooklm-btn"
+              type="button"
+              variant="tint-indigo"
+              size="sm"
+              disabled={aiNotes.length + lessonNotes.length === 0}
+              onClick={() => setIsNotebookLmOpen(true)}
+              leftIcon={<Headphones className="w-3.5 h-3.5" />}
+            >
+              NotebookLM
             </Button>
           </div>
           <Button type="button" variant="primary" size="sm" onClick={onClose}>
@@ -649,5 +665,17 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
         </div>
       )}
     </ModalShell>
+    <NotebookLmBridgeModal
+      isOpen={isNotebookLmOpen}
+      onClose={() => setIsNotebookLmOpen(false)}
+      customSource={{
+        title: `Personal Notes & Bookmarks (${aiNotes.length + lessonNotes.length})`,
+        level: 'N2',
+        filename: 'nihongo-notes-notebooklm.md',
+        markdown: buildNotesHubSourceMarkdown(formatNotesHubMarkdown(aiNotes, lessonNotes)),
+        defaultMode: 'deep',
+      }}
+    />
+    </>
   );
 };

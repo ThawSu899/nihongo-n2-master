@@ -4,6 +4,17 @@
  * and frozen SpeechSynthesis queue recovery for Chrome/Edge/Safari.
  */
 
+function dispatchTtsAudioWarning(message: string): void {
+  const win = typeof window !== 'undefined' ? window : null;
+  if (win && typeof win.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+    try {
+      win.dispatchEvent(new CustomEvent('nihongo-audio-warning', { detail: { message } }));
+    } catch {
+      // Ignore CustomEvent failures in restricted environments
+    }
+  }
+}
+
 export const AUDIO_SPEED_STORAGE_KEY = 'nihongo_audio_speed';
 export const BLIND_LISTENING_STORAGE_KEY = 'nihongo_blind_listening_mode';
 
@@ -265,6 +276,7 @@ export function speakDirectJapanese(
     (typeof speechSynthesis !== 'undefined' ? speechSynthesis : null);
 
   if (!synth) {
+    dispatchTtsAudioWarning('ဤဘရောက်ဇာတွင် အသံဖတ်စနစ် (TTS) မပံ့ပိုးပါ။');
     options.onError?.(new Error('SpeechSynthesis unavailable in this environment'));
     return null;
   }
@@ -294,6 +306,7 @@ export function speakDirectJapanese(
         : null);
 
     if (!UtteranceConstructor) {
+      dispatchTtsAudioWarning('ဤဘရောက်ဇာတွင် အသံဖတ်စနစ် (TTS) မပံ့ပိုးပါ။');
       options.onError?.(new Error('SpeechSynthesisUtterance unavailable'));
       return null;
     }
@@ -341,6 +354,11 @@ export function speakDirectJapanese(
 
     utterance.onerror = (e: any) => {
       if (e.error !== 'canceled' && e.error !== 'interrupted') {
+        dispatchTtsAudioWarning(
+          e.error === 'not-allowed'
+            ? 'ဘရောက်ဇာက အသံအလိုအလျောက်ဖွင့်ခွင့်ကို ပိတ်ထားပါသည်။ ထပ်မံနှိပ်၍ ဖွင့်ပါ။'
+            : 'အသံဖွင့်ရာတွင် အခက်အခဲရှိနေပါသည်။ ဂျပန်အသံ (Japanese Voice) ကို စစ်ဆေးပါ။'
+        );
         options.onError?.(e);
       } else {
         options.onEnd?.();
@@ -351,6 +369,7 @@ export function speakDirectJapanese(
     return utterance;
   } catch (err) {
     console.warn('[speakDirectJapanese] Error speaking:', err);
+    dispatchTtsAudioWarning('အသံဖွင့်ရာတွင် အခက်အခဲရှိနေပါသည်။ ဂျပန်အသံ (Japanese Voice) ကို စစ်ဆေးပါ။');
     options.onError?.(err);
     return null;
   }

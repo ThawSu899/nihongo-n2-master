@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   Download,
   Printer,
+  Headphones,
 } from 'lucide-react';
 import { ExamScoreReport } from '../../domain/exam/exam-engine';
 import { Button } from './ui/Button';
@@ -23,6 +24,8 @@ import { triggerCelebrationConfetti } from '../../services/celebration';
 import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import { InteractiveKanjiText } from './InteractiveKanjiText';
 import { KanjiDrawer } from './KanjiDrawer';
+import { NotebookLmBridgeModal } from './NotebookLmBridgeModal';
+import { buildAutoFocusNote, buildExamMistakesMarkdown } from '../../services/notebooklm-bridge';
 
 /**
  * Generates clean Markdown summary of JLPT mock exam scores & missed questions.
@@ -85,6 +88,7 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
   const [selectedKanji, setSelectedKanji] = useState<KanjiDetail | null>(null);
   const [selectedKanjiContext, setSelectedKanjiContext] = useState<string | undefined>(undefined);
   const [srsSentCount, setSrsSentCount] = useState<number | null>(null);
+  const [isNotebookLmOpen, setIsNotebookLmOpen] = useState<boolean>(false);
 
   const handleInspectKanji = (char: string, contextText: string) => {
     if (!isKanjiChar(char)) return;
@@ -370,6 +374,16 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
                 Export .md
               </Button>
               <Button
+                data-testid="mock-exam-notebooklm-btn"
+                type="button"
+                variant="tint-indigo"
+                size="xs"
+                leftIcon={<Headphones className="w-3.5 h-3.5" />}
+                onClick={() => setIsNotebookLmOpen(true)}
+              >
+                NotebookLM
+              </Button>
+              <Button
                 data-testid="mock-exam-print-btn"
                 type="button"
                 variant="secondary"
@@ -457,6 +471,25 @@ export const ExamResultModal: React.FC<ExamResultModalProps> = ({
         isOpen={Boolean(selectedKanji)}
         onClose={() => setSelectedKanji(null)}
         sentenceContext={selectedKanjiContext}
+      />
+
+      <NotebookLmBridgeModal
+        isOpen={isNotebookLmOpen}
+        onClose={() => setIsNotebookLmOpen(false)}
+        customSource={{
+          title: `JLPT ${report.level} Mock Exam Mistakes (${report.missedQuestions.length})`,
+          level: report.level,
+          filename: `jlpt-${report.level.toLowerCase()}-missed-clinic.md`,
+          markdown: buildExamMistakesMarkdown(report.level, report.missedQuestions),
+          defaultMode: 'exam',
+          defaultFocusNote: buildAutoFocusNote(
+            report.missedQuestions.slice(0, 4).map((q) => ({
+              label: q.wordOrPattern || q.sectionTitleJa || q.prompt,
+              section: q.section,
+            })),
+            `JLPT ${report.level} Mock Exam Mistakes`
+          ),
+        }}
       />
     </>
   );
