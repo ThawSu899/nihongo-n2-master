@@ -143,6 +143,11 @@ import { StatusBadge, StatusTone } from '../components/ui/StatusBadge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
+import {
+  DAILY_TARGET_PRESET_STORAGE_KEY,
+  isValidDailyTargetPreset,
+  saveStoredDailyTargetPreset,
+} from '../utils/mission-control-planner';
 import { useUIFeedbackOptional } from '../context/UIFeedbackContext';
 
 const SettingSwitch: React.FC<{
@@ -1278,8 +1283,21 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground block">Daily Study Target</label>
             <select
+              data-testid="settings-daily-target-select"
               value={profile.dailyTargetMinutes}
-              onChange={(e) => handleChange('dailyTargetMinutes', Number(e.target.value))}
+              onChange={(e) => {
+                const nextMinutes = Number(e.target.value);
+                if (isValidDailyTargetPreset(nextMinutes)) {
+                  saveStoredDailyTargetPreset(nextMinutes);
+                } else if (typeof globalThis.localStorage !== 'undefined') {
+                  try {
+                    globalThis.localStorage.removeItem(DAILY_TARGET_PRESET_STORAGE_KEY);
+                  } catch {
+                    // ignore storage errors
+                  }
+                }
+                handleChange('dailyTargetMinutes', nextMinutes);
+              }}
               className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
             >
               <option value={360}>6 Hours (360 min) — Standard Full-Day Immersion</option>

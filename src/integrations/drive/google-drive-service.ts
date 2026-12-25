@@ -59,6 +59,8 @@ export class GoogleDriveService {
   public static readonly AUTO_BACKUP_FILENAME = 'nihongo-n2-master-auto-backup.json';
   public static readonly BACKUP_FILE_ID_KEY = 'google_drive_backup_file_id';
   public static readonly AUTO_BACKUP_FILE_ID_KEY = 'google_drive_auto_backup_file_id';
+  public static readonly NOTEBOOKLM_HUB_DOC_NAME = 'Nihongo-N2-Master Active Lesson Hub';
+  public static readonly NOTEBOOKLM_HUB_DOC_ID_KEY = 'google_drive_notebooklm_hub_doc_id';
 
   /**
    * Helper to format human-readable error messages for network/offline and Google API issues
@@ -531,6 +533,122 @@ export class GoogleDriveService {
       return await res.json();
     } catch (err: any) {
       throw this.formatError(err, 'upload curriculum export to Google Drive');
+    }
+  }
+
+  /**
+   * Create or overwrite the single rolling Google Doc hub for NotebookLM directly
+   * using the existing `drive.file` OAuth token (no Apps Script webhook required).
+   */
+  static async upsertNotebookLmHubDoc(
+    textContent: string,
+    customToken?: string
+  ): Promise<{ id: string; name: string; webViewLink: string }> {
+    const token = customToken || getDriveAccessToken();
+    if (!token) {
+      throw new Error('Not authenticated with Google Drive. Please sign in with Google first.');
+    }
+
+    try {
+      const folderId = await this.ensureAppFolder(token);
+      const cachedDocId =
+        typeof localStorage !== 'undefined'
+          ? localStorage.getItem(this.NOTEBOOKLM_HUB_DOC_ID_KEY)
+          : null;
+
+      if (cachedDocId) {
+        try {
+          const patchRes = await fetch(
+            `${this.API_BASE}/upload/drive/v3/files/${cachedDocId}?uploadType=media&fields=id,name,webViewLink`,
+            {
+              method: 'PATCH',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'text/plain;charset=utf-8',
+              },
+              body: textContent,
+            }
+          );
+
+          if (patchRes.ok) {
+            const updated = await patchRes.json();
+            const docId = updated.id || cachedDocId;
+            return {
+              id: docId,
+              name: updated.name || this.NOTEBOOKLM_HUB_DOC_NAME,
+              webViewLink:
+                updated.webViewLink || `https://docs.google.com/document/d/${docId}/edit`,
+            };
+          } else if (patchRes.status === 404) {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.removeItem(this.NOTEBOOKLM_HUB_DOC_ID_KEY);
+            }
+          } else if (patchRes.status === 401 || patchRes.status === 403) {
+            throw await parseGoogleApiError(patchRes, 'Failed to update NotebookLM Drive Doc');
+          } else {
+            throw await parseGoogleApiError(patchRes, 'Failed to update NotebookLM Drive Doc');
+          }
+        } catch (patchErr: any) {
+          if (/401|403|permission denied|expired|failed/i.test(patchErr?.message)) {
+            throw patchErr;
+          }
+          // Transient unknown error: fall through to create
+        }
+      }
+
+      const metadata = {
+        name: this.NOTEBOOKLM_HUB_DOC_NAME,
+        mimeType: 'application/vnd.google-apps.document',
+        parents: [folderId],
+        description: 'Nihongo-N2-Master Rolling Lesson Hub for Google NotebookLM',
+      };
+
+      const boundary = '-------314159265358979323846';
+      const delimiter = `\r\n--${boundary}\r\n`;
+      const closeDelimiter = `\r\n--${boundary}--`;
+
+      const multipartRequestBody =
+        delimiter +
+        'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+        JSON.stringify(metadata) +
+        delimiter +
+        'Content-Type: text/plain;charset=utf-8\r\n\r\n' +
+        textContent +
+        closeDelimiter;
+
+      const createRes = await fetch(
+        `${this.API_BASE}/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`,
+          },
+          body: multipartRequestBody,
+        }
+      );
+
+      if (!createRes.ok) {
+        throw await parseGoogleApiError(createRes, 'Failed to create NotebookLM Drive Doc');
+      }
+
+      const uploaded = await createRes.json();
+      if (!uploaded?.id) {
+        throw new Error('Google Drive returned an invalid document response.');
+      }
+
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(this.NOTEBOOKLM_HUB_DOC_ID_KEY, uploaded.id);
+      }
+
+      return {
+        id: uploaded.id,
+        name: uploaded.name || this.NOTEBOOKLM_HUB_DOC_NAME,
+        webViewLink:
+          uploaded.webViewLink || `https://docs.google.com/document/d/${uploaded.id}/edit`,
+      };
+    } catch (err: any) {
+      throw this.formatError(err, 'save NotebookLM Hub Doc to Google Drive');
     }
   }
 }
