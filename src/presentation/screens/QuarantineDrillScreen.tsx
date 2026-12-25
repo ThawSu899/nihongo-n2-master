@@ -289,8 +289,8 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
           </div>
 
           {/* Global Progress Pill */}
-          <div className="flex items-center space-x-2 bg-[var(--surface-subtle)] px-3.5 py-1.5 rounded-2xl border border-border self-start sm:self-auto font-mono text-xs shadow-xs">
-            <ShieldAlert className="w-4 h-4 text-[var(--tone-rose-fg)]" />
+          <div className="flex items-center flex-wrap sm:flex-nowrap gap-x-2 gap-y-1 bg-[var(--surface-subtle)] px-3.5 py-1.5 rounded-2xl border border-border self-start sm:self-auto shrink-0 sm:whitespace-nowrap font-mono text-xs shadow-xs">
+            <ShieldAlert className="w-4 h-4 shrink-0 text-[var(--tone-rose-fg)]" />
             <span className="text-muted-foreground">Active Quarantined:</span>
             <span className="text-[var(--tone-rose-fg)] font-bold">{stats.activeCount}</span>
             <span className="text-muted-foreground/40">|</span>

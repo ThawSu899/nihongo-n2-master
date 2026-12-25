@@ -1101,70 +1101,75 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
   return (
     <PageContainer size="full" className={`pb-28 ${className}`}>
       {/* Top Header & Breadcrumb */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="flex items-center space-x-3">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={onBack}
-            title="Back to Dashboard"
-            aria-label="Back to Dashboard"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </Button>
-          <div>
-            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-              <StatusBadge tone="indigo" size="xs" icon={<BookOpen className="w-3.5 h-3.5" />} className="font-bold">
-                Level Decks (単語帳)
-              </StatusBadge>
-              <span className="text-xs font-mono text-muted-foreground">
-                {`JLPT ${selectedLevel} Bulk Study`}
-              </span>
+      <div className="flex flex-col gap-3 border-b border-border pb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center space-x-3 min-w-0">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={onBack}
+              title="Back to Dashboard"
+              aria-label="Back to Dashboard"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </Button>
+            <div className="min-w-0">
+              <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                <StatusBadge tone="indigo" size="xs" icon={<BookOpen className="w-3.5 h-3.5" />} className="font-bold">
+                  Level Decks (単語帳)
+                </StatusBadge>
+                <span className="text-xs font-mono text-muted-foreground">
+                  {`JLPT ${selectedLevel} Bulk Study`}
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight mt-0.5">
+                {bulkTab === 'vocab'
+                  ? `${selectedLevel} Comprehensive Vocabulary Deck`
+                  : `${selectedLevel} Kanji Deck & Stroke Visualizer`}
+              </h1>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight mt-0.5">
-              {bulkTab === 'vocab'
-                ? `${selectedLevel} Comprehensive Vocabulary Deck`
-                : `${selectedLevel} Kanji Deck & Stroke Visualizer`}
-            </h1>
           </div>
+
+          {/* Primary Segmented Mode Selector: Vocabulary vs Kanji */}
+          <SegmentedControl
+            variant="primary"
+            size="md"
+            layout="wrap"
+            ariaLabel="Deck category"
+            value={bulkTab}
+            onChange={setBulkTab}
+            className="font-myanmar self-start md:self-auto shrink-0"
+            options={[
+              { value: 'vocab', label: '📖 ဝေါဟာရ (Vocabulary)' },
+              { value: 'kanji', label: '🈁 ခန်းဂျီး (Kanji Deck)' },
+            ]}
+          />
         </div>
 
-        {/* Primary Segmented Mode Selector: Vocabulary vs Kanji */}
-        <SegmentedControl
-          variant="primary"
-          size="md"
-          ariaLabel="Deck category"
-          value={bulkTab}
-          onChange={setBulkTab}
-          className="font-myanmar self-start sm:self-auto"
-          options={[
-            { value: 'vocab', label: '📖 ဝေါဟာရ (Vocabulary)' },
-            { value: 'kanji', label: '🈁 ခန်းဂျီး (Kanji Deck)' },
-          ]}
-        />
-
-        {/* Header Right: Total Count Badge & Segmented 3-Mode Switcher */}
+        {/* Row 2: Total Count Badge, Star Puzzle & Segmented 3-Mode Switcher */}
         {bulkTab === 'vocab' ? (
-          <div className="flex items-center flex-wrap gap-2.5">
-            <StatusBadge tone="neutral" size="md" icon={<Layers className="w-3.5 h-3.5 text-primary" />} className="font-mono">
-              {`${selectedLevel} Deck: ${words.length} words`}
-            </StatusBadge>
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center flex-wrap gap-2">
+              <StatusBadge tone="neutral" size="md" icon={<Layers className="w-3.5 h-3.5 text-primary" />} className="font-mono">
+                {`${selectedLevel} Deck: ${words.length} words`}
+              </StatusBadge>
 
-            <Button
-              variant="tint-amber"
-              size="xs"
-              onClick={() => setIsStarScrambleOpen(true)}
-              leftIcon={<Star className="w-3.5 h-3.5" />}
-              title="★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
-            >
-              <span className="font-myanmar">★ Star Puzzle (ဝါကျစီ)</span>
-            </Button>
+              <Button
+                variant="tint-amber"
+                size="xs"
+                onClick={() => setIsStarScrambleOpen(true)}
+                leftIcon={<Star className="w-3.5 h-3.5" />}
+                title="★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">Star Puzzle (ဝါကျစီ)</span>
+              </Button>
+            </div>
 
             {/* 3-Mode Segmented Switcher */}
             <SegmentedControl
               variant="primary"
-              size="md"
-              layout="scroll"
+              size="sm"
+              layout="wrap"
               ariaLabel="Vocabulary study mode"
               value={studyMode}
               onChange={(nextMode) => {
@@ -1184,26 +1189,28 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
             />
           </div>
         ) : (
-          <div className="flex items-center flex-wrap gap-2.5">
-            <StatusBadge tone="neutral" size="md" icon={<Sparkles className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />} className="font-mono">
-              {`${selectedLevel} Kanji: ${kanjiList.length} 字`}
-            </StatusBadge>
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center flex-wrap gap-2">
+              <StatusBadge tone="neutral" size="md" icon={<Sparkles className="w-3.5 h-3.5 text-[var(--tone-amber-fg)]" />} className="font-mono">
+                {`${selectedLevel} Kanji: ${kanjiList.length} 字`}
+              </StatusBadge>
 
-            <Button
-              variant="tint-amber"
-              size="xs"
-              onClick={() => setIsStarScrambleOpen(true)}
-              leftIcon={<Star className="w-3.5 h-3.5" />}
-              title="★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
-            >
-              <span className="font-myanmar">★ Star Puzzle (ဝါကျစီ)</span>
-            </Button>
+              <Button
+                variant="tint-amber"
+                size="xs"
+                onClick={() => setIsStarScrambleOpen(true)}
+                leftIcon={<Star className="w-3.5 h-3.5" />}
+                title="★ JLPT Star Grammar Puzzle (ကြယ်ပွင့် ဝါကျစီ လေ့ကျင့်ခန်း)"
+              >
+                <span className="font-myanmar leading-[1.68] py-0.5">Star Puzzle (ဝါကျစီ)</span>
+              </Button>
+            </div>
 
             {/* Kanji 3-Mode Segmented Switcher */}
             <SegmentedControl
               variant="primary"
-              size="md"
-              layout="scroll"
+              size="sm"
+              layout="wrap"
               ariaLabel="Kanji view mode"
               value={kanjiViewMode}
               onChange={(nextView) => {
