@@ -75,8 +75,10 @@ describe('Phase 1 Lifecycle & Audio Leak Fixes', () => {
     expect(progressSrc).toContain('if (!isMountedRef.current) return;');
 
     const settingsSrc = readRel('presentation/screens/SettingsScreen.tsx');
-    expect(settingsSrc).toContain('clearTimeout(shortcutTimerRef.current)');
     expect(settingsSrc).toContain('if (!isCancelled)');
+
+    const shortcutsSrc = readRel('presentation/components/settings/SettingsShortcutsSection.tsx');
+    expect(shortcutsSrc).toContain('clearTimeout(shortcutTimerRef.current)');
   });
 
   it('renders modified screens and trainers cleanly during SSR without runtime hook errors', () => {
