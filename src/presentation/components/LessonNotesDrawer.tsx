@@ -55,6 +55,18 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
     }
   }, [isOpen, lessonId]);
 
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const bookmarked =
     externalIsBookmarked !== undefined ? externalIsBookmarked : internalBookmarked;
 
@@ -127,6 +139,7 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
             transition={{ type: 'spring', damping: 28, stiffness: 300 }}
             className="fixed right-0 top-0 bottom-0 z-50 w-full sm:w-[460px] bg-card border-l border-border shadow-2xl flex flex-col"
             role="dialog"
+            aria-modal="true"
             aria-label="Personal Lesson Notes"
           >
             {/* Header */}

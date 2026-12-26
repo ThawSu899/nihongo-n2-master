@@ -221,6 +221,9 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
 
         {/* Slide-Over Drawer Container */}
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Kanji details for ${kanji.char}`}
           initial={{ x: '100%' }}
           animate={{ x: 0 }}
           exit={{ x: '100%' }}

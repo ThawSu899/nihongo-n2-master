@@ -1,4 +1,4 @@
-import React, { useEffect, useId } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
 export type ModalShellSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -32,6 +32,9 @@ const SIZE_CLASSES: Record<ModalShellSize, string> = {
   full: 'max-w-6xl',
 };
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 /**
  * Accessible dialog & mobile bottom-sheet container with consistent Stone & Paper framing.
  */
@@ -55,6 +58,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   children,
 }) => {
   const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen || !closeOnEscape || typeof window === 'undefined') return;
@@ -67,6 +71,53 @@ export const ModalShell: React.FC<ModalShellProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, closeOnEscape, onClose]);
+
+  useEffect(() => {
+    if (!isOpen || typeof document === 'undefined') return;
+    const prevFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = panelRef.current;
+
+    if (panel && !panel.contains(document.activeElement)) {
+      const firstFocusable = panel.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+      (firstFocusable || panel).focus();
+    }
+
+    const handleTabTrap = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+
+      if (focusables.length === 0) {
+        event.preventDefault();
+        panelRef.current.focus();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey) {
+        if (active === first || !panelRef.current.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !panelRef.current.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleTabTrap);
+    return () => {
+      document.removeEventListener('keydown', handleTabTrap);
+      if (prevFocused && prevFocused.isConnected) {
+        prevFocused.focus();
+      }
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -93,7 +144,9 @@ export const ModalShell: React.FC<ModalShellProps> = ({
       />
 
       <div
-        className={`relative z-10 flex flex-col bg-popover text-popover-foreground border border-border shadow-2xl overflow-hidden ${panelShape} ${panelClassName}`.trim()}
+        ref={panelRef}
+        tabIndex={-1}
+        className={`relative z-10 flex flex-col bg-popover text-popover-foreground border border-border shadow-2xl overflow-hidden focus:outline-none ${panelShape} ${panelClassName}`.trim()}
       >
         {(title || headerExtra) && (
           <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-border shrink-0">
