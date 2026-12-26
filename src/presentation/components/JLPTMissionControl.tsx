@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { MasteryRecord, UserProfile } from '../../domain/models/types';
-import { ContentLoader } from '../../data/content/content-loader';
+import { getPublishedCurriculumMap } from '../utils/curriculum-map';
 import { db } from '../../data/db/dexie-db';
 import {
   calculateMissionControlReadiness,
@@ -272,7 +272,7 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
   }, []);
 
   // Curriculum map items for the target level
-  const curriculumMap = useMemo(() => ContentLoader.getCurriculumMap(), []);
+  const curriculumMap = useMemo(() => getPublishedCurriculumMap(), []);
   const levelLessons = useMemo(
     () => curriculumMap.filter((item) => item.level === examTarget.targetLevel),
     [curriculumMap, examTarget.targetLevel]
