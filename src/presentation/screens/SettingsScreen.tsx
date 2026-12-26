@@ -15,27 +15,12 @@ import {
   Zap,
   Activity,
   Keyboard,
-  Volume2,
   Cloud,
   LogIn,
   LogOut,
   User,
   Clock,
-  Palette,
-  Sparkles,
 } from 'lucide-react';
-import {
-  getStoredPalette,
-  applyPalette,
-  getStoredTheme,
-  applyTheme,
-  getAnimationsEnabled,
-  applyAnimationsPreference,
-  PALETTE_CATALOG,
-  VALID_PALETTES,
-  ColorPalette,
-  ThemeMode,
-} from '../../services/theme';
 import {
   analyzeBackupJsonPreview,
   saveRollbackSnapshot,
@@ -52,6 +37,9 @@ import { SettingsNotificationsSection } from '../components/settings/SettingsNot
 import { SettingsNotebookLmSection } from '../components/settings/SettingsNotebookLmSection';
 import { SettingsShortcutsSection } from '../components/settings/SettingsShortcutsSection';
 import { SettingsOfflineCachePanel } from '../components/settings/SettingsOfflineCachePanel';
+import { SettingsAppearanceSection } from '../components/settings/SettingsAppearanceSection';
+import { SettingsAnkiExportCard } from '../components/settings/SettingsAnkiExportCard';
+import { SettingsTtsVoiceSection } from '../components/settings/SettingsTtsVoiceSection';
 import {
   signInWithGoogle,
   signOutUser,
@@ -77,7 +65,6 @@ import {
   restoreFullBackupSnapshot,
 } from '../../services/bulk-study-backup';
 import { resetApplicationData } from '../../data/db/reset-app';
-import { AnkiExporter, AnkiExportScope } from '../../data/backup/anki-exporter';
 import {
   OfflineSyncManager,
   OfflineStorageDiagnostics,
@@ -165,18 +152,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [pendingBackupPreview, setPendingBackupPreview] = useState<BackupRestorePreview | null>(null);
-  const [ankiScope, setAnkiScope] = useState<AnkiExportScope>('all');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { registerModal, unregisterModal } = useGlobalShortcuts();
 
   const [defaultFurigana, setDefaultFuriganaState] = useState<boolean>(() =>
     getDefaultShowFurigana()
-  );
-  const [selectedPalette, setSelectedPalette] = useState<ColorPalette>(() => getStoredPalette());
-  const [themeMode, setThemeMode] = useState<ThemeMode>(() => getStoredTheme());
-  const [animationsEnabled, setAnimationsEnabled] = useState<boolean>(() =>
-    getAnimationsEnabled()
   );
 
   // Reset App / New Game state
@@ -430,22 +411,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       }
     } catch {
       setBackupStatus({ type: 'error', message: 'Failed to restore backup file.' });
-    } finally {
-      setActionLoading(null);
-    }
-  };
-
-  const handleExportAnki = async () => {
-    try {
-      setActionLoading('anki');
-      const result = await AnkiExporter.downloadStandard5ColTsv({ scope: ankiScope });
-      setBackupStatus({
-        type: 'success',
-        message: `Successfully exported ${result.count} cards to Anki TSV (${result.filename}). Clean UTF-8 TSV ready for import.`,
-      });
-      fetchDiagnostics();
-    } catch (err: any) {
-      setBackupStatus({ type: 'error', message: err.message || 'Anki export failed.' });
     } finally {
       setActionLoading(null);
     }
@@ -768,92 +733,13 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       </PaperCard>
 
       {/* Speech & Japanese Audio Resiliency Section */}
-      <PaperCard className="space-y-4">
-        <SectionHeader
-          title="Japanese Speech Synthesis (TTS) & Voice Health"
-          titleAs="h2"
-          icon={<Volume2 className="w-4 h-4 text-primary" />}
-          actions={
-            <span className="text-xs text-muted-foreground font-myanmar leading-relaxed">
-              အသံထွက် အခြေအနေ
-            </span>
-          }
-        />
-
-        <PaperCard variant="subtle" padding="sm" className="space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center space-x-2">
-                <span
-                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                    ttsDiag?.hasJaVoice ? 'bg-success' : 'bg-warning'
-                  }`}
-                />
-                <span className="text-xs font-bold text-foreground font-mono">
-                  {ttsDiag?.hasJaVoice
-                    ? `Native Japanese Voice Detected: ${ttsDiag.defaultVoiceName || 'Default ja-JP'}`
-                    : 'No Native Japanese Voice Found — Fallback Visual Phonetics Active'}
-                </span>
-              </div>
-              <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
-                {ttsDiag?.hasJaVoice
-                  ? `စက်အတွင်း ဂျပန်အသံထွက် (${ttsDiag.japaneseVoices.length} ခု) အဆင်သင့်ရှိပါသည်။ Shadowing နှင့် Listening များတွင် အလိုအလျောက် သုံးစွဲမည်။`
-                  : 'စက်တွင် ဂျပန်အသံထွက် မရှိသေးပါသဖြင့် Romaji ဖတ်နည်းနှင့် Pitch Accent အသံအတက်အကျ မျဉ်းကွေးများဖြင့် အထောက်အကူပြုထားပါသည်။'}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0 flex-wrap">
-              <Button
-                data-testid="settings-voice-guide-btn"
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setIsVoiceGuideOpen(true)}
-                leftIcon={<BookOpen className="w-3.5 h-3.5 text-[var(--tone-indigo-fg)]" />}
-              >
-                <span className="font-myanmar">Voice Setup Guide</span>
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleTestVoice}
-                disabled={ttsTesting}
-                leftIcon={<Volume2 className="w-3.5 h-3.5" />}
-              >
-                <span className="font-myanmar leading-[1.68] py-0.5">
-                  {ttsTesting ? 'စမ်းသပ်နေသည်...' : 'Test Voice (အသံ စမ်းသပ်မည်)'}
-                </span>
-              </Button>
-            </div>
-          </div>
-
-          {ttsDiag && !ttsDiag.hasJaVoice && (
-            <div
-              data-testid="tts-missing-voice-guide-callout"
-              className="p-3 rounded-xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-xs text-[var(--tone-amber-fg)] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-            >
-              <span className="font-myanmar leading-[1.68] py-0.5">
-                စက်တွင် Native Japanese Voice မတွေ့ရသေးပါ — Windows / macOS / Android / iOS တွင် ဂျပန်အသံထွက် ထည့်သွင်းနည်းကို ကြည့်ရှုနိုင်ပါသည်။
-              </span>
-              <Button
-                type="button"
-                variant="tint-amber"
-                size="xs"
-                onClick={() => setIsVoiceGuideOpen(true)}
-                className="shrink-0 self-start sm:self-auto"
-              >
-                Open Voice Guide
-              </Button>
-            </div>
-          )}
-
-          {ttsTestResult && (
-            <div className="text-xs font-myanmar leading-relaxed p-2.5 rounded-lg bg-card border border-border text-foreground">
-              {ttsTestResult}
-            </div>
-          )}
-        </PaperCard>
-      </PaperCard>
+      <SettingsTtsVoiceSection
+        ttsDiag={ttsDiag}
+        ttsTesting={ttsTesting}
+        ttsTestResult={ttsTestResult}
+        onOpenVoiceGuide={() => setIsVoiceGuideOpen(true)}
+        onTestVoice={handleTestVoice}
+      />
 
       {/* Daily Schedule & Rollover Settings */}
       <PaperCard className="space-y-4">
@@ -968,97 +854,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       </PaperCard>
 
       {/* Appearance: Japanese Color Theme & Motion Accessibility */}
-      <PaperCard className="space-y-4">
-        <SectionHeader
-          title="Color Theme & Motion Accessibility"
-          titleAs="h2"
-          subtitle="Choose a vibrant Japanese palette (WCAG AA compliant) or toggle UI motion for comfort."
-          icon={<Palette className="w-4 h-4 text-primary" />}
-        />
-
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-          {VALID_PALETTES.map((pid) => {
-            const pMeta = PALETTE_CATALOG[pid];
-            const isSelected = selectedPalette === pid;
-            return (
-              <button
-                key={pid}
-                type="button"
-                data-testid={`settings-palette-${pid}`}
-                aria-pressed={isSelected}
-                onClick={() => {
-                  setSelectedPalette(pid);
-                  applyPalette(pid);
-                }}
-                className={`p-3 rounded-xl border text-left transition cursor-pointer flex flex-col gap-1.5 ${
-                  isSelected
-                    ? 'bg-[var(--surface-subtle)] border-primary ring-2 ring-ring/20 shadow-xs'
-                    : 'bg-card border-border hover:border-[var(--border-strong)]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span
-                    className="w-4 h-4 rounded-full border border-black/15 shrink-0"
-                    style={{ backgroundColor: pMeta.swatchHex }}
-                  />
-                  {isSelected && (
-                    <span className="text-[10px] font-mono font-bold text-primary">ACTIVE</span>
-                  )}
-                </div>
-                <div className="text-xs font-bold text-foreground truncate">{pMeta.label}</div>
-                <div className="text-[10px] text-muted-foreground font-myanmar leading-[1.68] py-0.5 break-words">
-                  {pMeta.labelMy}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
-            <div className="space-y-0.5">
-              <span className="text-xs font-semibold text-foreground block">
-                Dark Mode (Obsidian / Night)
-              </span>
-              <span className="text-[11px] text-muted-foreground block">
-                Applies dark surface contrast for your active palette
-              </span>
-            </div>
-            <SettingSwitch
-              data-testid="settings-darkmode-toggle"
-              checked={themeMode === 'dark'}
-              label="Toggle Dark Mode"
-              onToggle={() => {
-                const nextTheme: ThemeMode = themeMode === 'dark' ? 'light' : 'dark';
-                setThemeMode(nextTheme);
-                applyTheme(nextTheme);
-              }}
-            />
-          </div>
-
-          <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-subtle)] border border-border">
-            <div className="space-y-0.5">
-              <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <span>Animations &amp; Motion</span>
-              </span>
-              <span className="text-[11px] text-muted-foreground block font-myanmar">
-                Animation များ ပိတ်ထားလိုပါက OFF လုပ်နိုင်ပါသည် (Low-end mobile / motion sensitivity)
-              </span>
-            </div>
-            <SettingSwitch
-              data-testid="settings-animations-toggle"
-              checked={animationsEnabled}
-              label="Toggle UI Animations"
-              onToggle={() => {
-                const next = !animationsEnabled;
-                setAnimationsEnabled(next);
-                applyAnimationsPreference(next);
-              }}
-            />
-          </div>
-        </div>
-      </PaperCard>
+      <SettingsAppearanceSection />
 
       {/* Notification Preferences & Quiet Hours */}
       <SettingsNotificationsSection
@@ -1620,64 +1416,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <AnkiSyncManager className="mt-2" />
 
         {/* Anki Flashcard Deck Exporter Card */}
-        <PaperCard variant="subtle" padding="sm" className="space-y-3 mt-2">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                <span className="text-sm font-bold text-foreground font-myanmar leading-relaxed">
-                  📤 Export to Anki (.tsv) — Weak Items / Level Deck
-                </span>
-                <StatusBadge tone="indigo" size="xs" className="font-mono font-bold">
-                  Anki 2.1+ / AnkiDroid
-                </StatusBadge>
-              </div>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                Generate clean UTF-8 tab-separated values (<strong>Japanese_Kanji</strong>, <strong>Reading_Furigana</strong>, <strong>Burmese_Meaning</strong>, <strong>Example_Sentence</strong>, <strong>JLPT_Level_Tag</strong>) ready for 1-click import into Anki Desktop or AnkiDroid.
-              </p>
-            </div>
-
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleExportAnki}
-              disabled={!!actionLoading}
-              leftIcon={<Download className="w-4 h-4" />}
-              className="shrink-0"
-            >
-              {actionLoading === 'anki' ? 'Exporting...' : 'Download Anki (.tsv)'}
-            </Button>
-          </div>
-
-          {/* Scope Selector Filter Pills */}
-          <div className="flex items-center gap-1.5 flex-wrap pt-1">
-            <span className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider font-semibold">
-              Deck Scope:
-            </span>
-            {[
-              { id: 'weak_items' as const, label: '🔥 Weak Items (အားနည်းချက်များ)', isRose: true },
-              { id: 'n2' as const, label: 'N2 Level', isRose: false },
-              { id: 'n3' as const, label: 'N3 Level', isRose: false },
-              { id: 'n4' as const, label: 'N4 Level', isRose: false },
-              { id: 'n5' as const, label: 'N5 Level', isRose: false },
-              { id: 'all' as const, label: `All Saved (${diag?.tables.srsCards ?? 0})`, isRose: false },
-              { id: 'mined' as const, label: 'Mined Only', isRose: false },
-            ].map((scopeItem) => {
-              const active = ankiScope === scopeItem.id;
-              return (
-                <Button
-                  key={scopeItem.id}
-                  type="button"
-                  size="xs"
-                  variant={active ? (scopeItem.isRose ? 'danger' : 'primary') : 'secondary'}
-                  onClick={() => setAnkiScope(scopeItem.id)}
-                  className="font-mono"
-                >
-                  {scopeItem.label}
-                </Button>
-              );
-            })}
-          </div>
-        </PaperCard>
+        <SettingsAnkiExportCard
+          savedSrsCardCount={diag?.tables.srsCards ?? 0}
+          disabled={!!actionLoading}
+          isExporting={actionLoading === 'anki'}
+          onExportStateChange={(loading) => setActionLoading(loading ? 'anki' : null)}
+          onStatusMessage={setBackupStatus}
+          onExportSuccess={fetchDiagnostics}
+        />
       </PaperCard>
 
       </div>
