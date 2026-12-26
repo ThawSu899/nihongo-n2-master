@@ -2,6 +2,15 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.6] — 2026-12-27
+
+### Refactored
+- **`LessonPlayerScreen.tsx` Modularization (Batch 1):** Extracted `Stage9ListeningPanel.tsx` (`180` lines), `Stage12SrsCreationCard.tsx` (`44` lines), and `Stage14OutcomeSection.tsx` (`141` lines) under `src/presentation/components/lesson/`, trimming `LessonPlayerScreen.tsx` from `2,414` → `2,164` lines (**`-250` net lines**) while preserving static `9/9` and dynamic `3/3` `data-testid` parity, audio/TTS cleanups, and keyboard shortcuts.
+
+### Fixed & Accessibility
+- **Form Input Labels (Batch 1):** Linked `htmlFor`/`id` and added `aria-label` across **22** unlabelled inputs, selects, and textareas in 10 files (`SettingsScreen`, `SettingsNotificationsSection`, `SettingsNotebookLmSection`, `CustomSrsCardModal`, `LessonNotesDrawer`, `CommandPaletteModal`, `NotebookLmBridgeModal`, `NotesHubModal`, `AITutorSidebar`, `AITutorScreen`) with zero visual changes.
+- **Mobile Tap Targets & Micro-Label Readability:** Added invisible `after:-inset-*` hit-area expansions on 6 compact icon/checkbox buttons (`DailyLoopCard`, `KanjiDrawer`, `UIFeedbackContext`, `TimerWidget` × 2, `AITutorScreen`) plus 3 bonus `aria-label` fixes (`KanjiDrawer:421`, `TimerWidget:125,228`), and upgraded 11 safe `text-[9px]` micro-labels to `text-[10px]` (keeping tight SVG/bar-axis labels intact).
+
 ## [1.3.5] — 2026-12-27
 
 ### Performance
