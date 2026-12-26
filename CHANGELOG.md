@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to **Nihongo N2 Master** are documented in this file.
+
+## [1.3.0] — 2026-12-26
+
+### Content & Burmese Localization (174 / 174 Lessons Complete)
+- Filled **100%** of Burmese metadata across all 174 lessons (`N5` 30, `N4` 36, `N3` 48, `N2` 60): `titleMy` (+ `titleMyanmar`, 96 packs filled), `descriptionMy` (78 packs filled), `reading.translationMy` (N5 30 + N4 26 boilerplate replaced), and `listening.translationMy` (N5 30 boilerplate replaced), all pure Unicode with `0` Zawgyi.
+- Populated `reading.glossary` for **174/174** packs (`0` empty) with verified passage vocabulary and tap-to-save SRS mining.
+- Completed `similarGrammarIds` for **427/427** grammar points (`649/649` valid cross-references, `0` broken) and linked 60 same-pack grammar examples.
+- Cleared all content validation errors and warnings (`validate:content` 0 errors / 0 warnings; baseline ratchet 0/0), refined generic N3/N2 `promptMy` strings, stripped `(မြန်မာဘာသာပြန်)` suffixes, and rebuilt `n3.l41–l48`.
+- Added VOICEVOX Japanese listening MP3 audio for **174/174** lessons (`47.30 MB`, `0` broken, `0` orphan) with transcript fallback.
+
+### Features & Learning Loop
+- **NotebookLM Bridge & Direct Drive Hub:** One-click source Markdown export (`.md`), 6-mode Audio Overview prompt generator, Apps Script / webhook auto-sync, Direct Google Drive Hub Doc update (`autoDriveSyncOnComplete`), and consolidated master compiler (`npm run export:notebooklm`).
+- **JLPT Timed Mock Exam (N5–N2):** Authentic section timings, question counts (`65/70/80/90`), `19/60` section minimums, paused quit/exit resume checkpoint, and weakest-section `Filter Missed` / `Drill Missed` / `Audio Recap`.
+- **Active Learning Suite:** Daily Loop card, Active Recall production drills, Context Cloze, Interleaving, Weakness Practice, Grammar Compare lab (with Mini-Quiz & NotebookLM export), Listen-and-Write Dictation lab, 42 Kanji Confusion Pairs (with `Wrong Only` filter), and Choukai hard-line bookmarks (`★`).
+- **Offline & PWA:** Local PC & Android PWA daily/SRS reminders, per-level MP3 cache warming, trimmed legacy `.woff` fonts (`dist/` reduced `86.74 MB → 77.37 MB`), dynamic `kanji-catalog` lazy loading, and `CURRICULUM_CACHE_REV` invalidation (`2026-12-25-all-174-meta-v9`).
+
+### UI, Accessibility & Security
+- Visual polish pass across desktop (`1280x800`) and mobile (`375x812`) with `0px` horizontal overflow: `Header`, `Home`, `Curriculum`, `SRS`, `Settings`, `StageMinimap`, `MockExam`, `AITutor`, `LevelBulkStudy`, `Quarantine`, `LessonHeaderBar`, `CommandPaletteModal`, and `ModalShell` (`bottom-sheet` desktop max-width fix).
+- WCAG AA contrast tuning across default light/dark palettes, seasonal palette visual verification (`sakura`, `matcha`, `fuji`, `yuzu`), and dark-mode modal checks.
+- Fixed Stage 9 listening multi-question progression, Stage-skip completion guard, audio failure warnings, lesson number search, and `vercel.json` CSP origins for Apps Script / n8n sync.
+- Applied non-breaking `npm audit fix` patches resolving critical/high vulnerabilities in `vite`, `cross-spawn`, and `body-parser`.
+
+## [1.2.0]
+- Initial JLPT mission-control velocity planner, leech drill, blind listening, recall masking, and Anki export milestone.
