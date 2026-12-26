@@ -26,6 +26,9 @@ import {
   ChevronDown,
   Volume2,
   VolumeX,
+  Mic,
+  MicOff,
+  Headphones,
 } from 'lucide-react';
 import {
   useAppSessionOptional,
@@ -352,6 +355,12 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const activeAbortControllerRef = useRef<AbortController | null>(null);
   const streamingTextRef = useRef<string>('');
   const copyTimerRef = useRef<number | null>(null);
+  const recognitionRef = useRef<any>(null);
+  const [isListeningVoice, setIsListeningVoice] = useState<boolean>(false);
+  const [copiedNotebookLm, setCopiedNotebookLm] = useState<boolean>(false);
+  const speechRecognitionSupported =
+    typeof window !== 'undefined' &&
+    Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
   const lastAppliedInitialLessonRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
@@ -360,11 +369,71 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
         window.clearTimeout(copyTimerRef.current);
         copyTimerRef.current = null;
       }
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.abort();
+        } catch {}
+        recognitionRef.current = null;
+      }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
     };
   }, []);
+
+  const handleToggleVoiceInput = () => {
+    if (typeof window === 'undefined') return;
+    if (isListeningVoice && recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch {}
+      setIsListeningVoice(false);
+      return;
+    }
+    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRec) return;
+    try {
+      const rec = new SpeechRec();
+      rec.lang = 'ja-JP';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = (event: any) => {
+        const transcript = event?.results?.[0]?.[0]?.transcript || '';
+        if (transcript) {
+          setInput((prev) => (prev ? `${prev} ${transcript}` : transcript).slice(0, 1000));
+        }
+      };
+      rec.onerror = () => setIsListeningVoice(false);
+      rec.onend = () => {
+        setIsListeningVoice(false);
+        recognitionRef.current = null;
+      };
+      recognitionRef.current = rec;
+      setIsListeningVoice(true);
+      rec.start();
+    } catch {
+      setIsListeningVoice(false);
+    }
+  };
+
+  const handleCopyNotebookLmMarkdown = async () => {
+    if (messages.length === 0) return;
+    const lines = [
+      `# AI Tutor Study Notes — ${level}${selectedLessonId ? ` (${selectedLessonId.toUpperCase()})` : ''}`,
+      '',
+      ...messages.map((m) =>
+        m.role === 'user' ? `## Q: ${m.content}` : `${m.content}\n`
+      ),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopiedNotebookLm(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedNotebookLm(false), 2000);
+    } catch {
+      // ignore clipboard errors gracefully
+    }
+  };
 
   useEffect(() => {
     if (!isViewActive && typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -2069,6 +2138,18 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               data-testid="aitutor-prompt-presets"
               className="w-full flex flex-nowrap items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5"
             >
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  data-testid="aitutor-copy-notebooklm-btn"
+                  onClick={handleCopyNotebookLmMarkdown}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-[11px] font-mono whitespace-nowrap cursor-pointer shrink-0 hover:brightness-95"
+                  title="Copy this conversation as Markdown for NotebookLM"
+                >
+                  <Headphones className="w-3 h-3 shrink-0" />
+                  <span>{copiedNotebookLm ? 'Copied ✓' : 'NotebookLM'}</span>
+                </button>
+              )}
               <span className="text-[10px] uppercase font-mono text-muted-foreground shrink-0 font-semibold">
                 Presets:
               </span>
@@ -2125,7 +2206,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           {/* 7. Bottom Fixed Input Form Area (full-width w-full px-6) */}
           <div
             data-testid="aitutor-input-footer"
-            className="w-full px-6 py-2 sm:py-2.5 bg-[var(--surface-subtle)] border-t border-border shrink-0"
+            className="w-full px-3 sm:px-6 py-2 sm:py-2.5 bg-[var(--surface-subtle)] border-t border-border shrink-0"
           >
             <div className="w-full">
               {isStreaming && (
@@ -2174,10 +2255,29 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                     maxLength={1000}
                     className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition resize-none disabled:opacity-60 shadow-xs"
                   />
-                  <div className="absolute bottom-2 right-2 text-[10px] font-mono text-muted-foreground">
-                    {input.length}/1000
-                  </div>
+                  {input.length > 0 && (
+                    <div className="absolute bottom-1.5 right-2 text-[10px] font-mono text-muted-foreground bg-card/90 px-1 rounded">
+                      {input.length}/1000
+                    </div>
+                  )}
                 </div>
+
+                {speechRecognitionSupported && (
+                  <Button
+                    type="button"
+                    data-testid="aitutor-voice-input-btn"
+                    variant={isListeningVoice ? 'tint-rose' : 'secondary'}
+                    size="md"
+                    onClick={handleToggleVoiceInput}
+                    disabled={isLoading || isStreaming || isOffline}
+                    aria-label={isListeningVoice ? 'Stop Japanese voice input' : 'Start Japanese voice input'}
+                    aria-pressed={isListeningVoice}
+                    title={isListeningVoice ? 'Listening (ja-JP)... tap to stop' : 'Speak Japanese prompt (ja-JP)'}
+                    className={`shrink-0 h-[46px] px-3 ${isListeningVoice ? 'animate-pulse' : ''}`}
+                  >
+                    {isListeningVoice ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                  </Button>
+                )}
 
                 <Button
                   type="submit"

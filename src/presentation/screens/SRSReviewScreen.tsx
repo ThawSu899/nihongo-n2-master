@@ -155,6 +155,23 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
   const [isReverseMode, setIsReverseMode] = useState<boolean>(false);
   const [isContextClozeMode, setIsContextClozeMode] = useState<boolean>(false);
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
+  const [jpFontSize, setJpFontSize] = useState<'sm' | 'base' | 'lg'>(() => {
+    if (typeof window === 'undefined' || typeof localStorage === 'undefined') return 'base';
+    try {
+      const saved = localStorage.getItem('nihongo_srs_jp_font_v1');
+      return saved === 'sm' || saved === 'base' || saved === 'lg' ? saved : 'base';
+    } catch {
+      return 'base';
+    }
+  });
+  const handleSelectJpFontSize = (sz: 'sm' | 'base' | 'lg') => {
+    setJpFontSize(sz);
+    try {
+      localStorage.setItem('nihongo_srs_jp_font_v1', sz);
+    } catch {
+      // ignore storage errors
+    }
+  };
   const [levelScope, setLevelScope] = useState<SrsLevelScope>('all');
   const [itemTypeScope, setItemTypeScope] = useState<SrsItemTypeScope>('all');
   const [suspendedIds, setSuspendedIds] = useState<Set<string>>(() => getSuspendedSrsCardIds());
@@ -833,10 +850,19 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
             className="font-mono"
           />
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
             <span className="font-mono text-primary font-bold text-xs tabular-nums">
               {currentIndex + 1} / {cards.length}
             </span>
+            {cards.length > currentIndex && (
+              <span
+                data-testid="srs-eta-pill"
+                className="font-mono text-[10px] text-muted-foreground tabular-nums bg-[var(--surface-subtle)] border border-border px-1.5 py-0.5 rounded-md"
+                title="Estimated remaining session time (~8s per card)"
+              >
+                ~{Math.max(1, Math.ceil(((cards.length - currentIndex) * 8) / 60))}m
+              </span>
+            )}
             <StatusBadge tone="neutral" size="xs" className="font-mono">
               {ladderBand}
             </StatusBadge>
@@ -927,6 +953,30 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               <RotateCcw className="w-3 h-3" />
               <span>{isReverseMode ? 'Reverse: MY→JP' : 'Normal: JP→MY'}</span>
             </button>
+
+            <div
+              data-testid="srs-jp-font-toggle"
+              className="flex items-center bg-card rounded-xl border border-border text-[11px] font-mono overflow-hidden"
+              role="group"
+              aria-label="Japanese card font size"
+            >
+              {(['sm', 'base', 'lg'] as const).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  aria-pressed={jpFontSize === sz}
+                  onClick={() => handleSelectJpFontSize(sz)}
+                  className={`px-2 py-1 transition cursor-pointer ${
+                    jpFontSize === sz
+                      ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] font-bold'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                  }`}
+                  title={sz === 'sm' ? 'Smaller Japanese text' : sz === 'base' ? 'Default Japanese text' : 'Larger Japanese text'}
+                >
+                  {sz === 'sm' ? 'A-' : sz === 'base' ? 'A' : 'A+'}
+                </button>
+              ))}
+            </div>
 
             <button
               type="button"
@@ -1286,7 +1336,15 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                       </span>
                     </div>
                   ) : (
-                    <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-japanese text-foreground tracking-tight leading-normal break-words">
+                    <div
+                      className={`${
+                        jpFontSize === 'sm'
+                          ? 'text-2xl sm:text-3xl md:text-4xl'
+                          : jpFontSize === 'lg'
+                          ? 'text-5xl sm:text-6xl md:text-7xl'
+                          : 'text-4xl sm:text-5xl md:text-6xl'
+                      } font-bold font-japanese text-foreground tracking-tight leading-normal break-words`}
+                    >
                       <InteractiveKanjiText
                         text={currentCard.prompt}
                         sentenceContext={currentCard.exampleSentence || currentCard.prompt}

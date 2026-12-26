@@ -728,6 +728,19 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
 }
 
+/* Mobile Native Touch & Pull-to-Refresh Guardrails */
+html,
+body {
+  overscroll-behavior-y: contain;
+}
+
+button,
+a,
+[role="tab"],
+[role="button"] {
+  touch-action: manipulation;
+}
+
 /* ==========================================================================
    Clean Study Sheet Print Layout (@media print)
    ========================================================================== */
