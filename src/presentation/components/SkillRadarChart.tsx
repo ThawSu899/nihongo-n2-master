@@ -95,6 +95,8 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
   return (
     <div className="relative flex flex-col items-center justify-center">
       <svg
+        role="img"
+        aria-label="Skill readiness radar chart"
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}

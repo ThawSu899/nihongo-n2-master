@@ -220,6 +220,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
                 <input
                   ref={inputRef}
                   type="text"
+                  aria-label="Type grammar pattern in hiragana"
                   value={inputVal}
                   onChange={handleInputChange}
                   placeholder="文法パターンをひらがなで入力..."

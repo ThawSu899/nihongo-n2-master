@@ -251,6 +251,7 @@ export const GrammarContrastModal: React.FC<GrammarContrastModalProps> = ({
             <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               data-testid="grammar-contrast-search"
+              aria-label="Search grammar pattern or meaning"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

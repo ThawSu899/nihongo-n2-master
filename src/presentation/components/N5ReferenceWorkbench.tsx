@@ -276,8 +276,9 @@ export const N5ReferenceWorkbench: React.FC<N5ReferenceWorkbenchProps> = ({
 
                       {/* Select Counter Type */}
                       <div className="flex items-center space-x-2">
-                        <label className="text-xs text-muted-foreground font-myanmar py-0.5">ရေတွက်နည်း:</label>
+                        <label htmlFor="n5-counter-tester-select" className="text-xs text-muted-foreground font-myanmar py-0.5">ရေတွက်နည်း:</label>
                         <select
+                          id="n5-counter-tester-select"
                           value={testerCounterKey}
                           onChange={(e) => setTesterCounterKey(e.target.value)}
                           className="bg-card border border-border rounded-xl px-3 py-1.5 text-xs text-foreground font-mono focus:outline-none focus:border-primary"
@@ -546,6 +547,7 @@ export const N5ReferenceWorkbench: React.FC<N5ReferenceWorkbenchProps> = ({
                   <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
+                    aria-label="Search situational expressions and greetings"
                     value={expressionSearch}
                     onChange={(e) => setExpressionSearch(e.target.value)}
                     placeholder="နှုတ်ဆက်စကား ရှာဖွေရန် (ဂျပန်၊ အင်္ဂလိပ်၊ မြန်မာ)..."
@@ -670,6 +672,7 @@ export const N5ReferenceWorkbench: React.FC<N5ReferenceWorkbenchProps> = ({
                   <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
+                    aria-label="Search common mistakes and learner traps"
                     value={mistakeSearch}
                     onChange={(e) => setMistakeSearch(e.target.value)}
                     placeholder="သတိပြုရန် အမှားများ ရှာဖွေရန် (ဥပမာ 寒い, 知っ, 帽子, きれい)..."

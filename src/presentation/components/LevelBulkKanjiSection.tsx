@@ -230,6 +230,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                       : 'text-muted-foreground/40 hover:text-amber-400'
                   }`}
                   title={masteredKanji.has(currentKanjiDrill.literal) ? 'တတ်မြောက်ပြီး (Mastered)' : 'လေ့လာဆဲ (Unmastered)'}
+                  aria-label={masteredKanji.has(currentKanjiDrill.literal) ? 'တတ်မြောက်ပြီး (Mastered)' : 'လေ့လာဆဲ (Unmastered)'}
                 >
                   <CheckCircle2 className="w-5 h-5 fill-current" />
                 </button>
@@ -299,6 +300,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                             }}
                             className="p-1 text-muted-foreground hover:text-primary shrink-0 cursor-pointer transition rounded"
                             title={`TTS: ${ex.word}`}
+                            aria-label={`Play pronunciation for ${ex.word}`}
                           >
                             <Volume2 className="w-3.5 h-3.5" />
                           </button>
@@ -642,6 +644,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                       : 'text-muted-foreground/40 hover:text-[var(--tone-amber-fg)]'
                   }`}
                   title={masteredKanji.has(k.literal) ? 'တတ်မြောက်ပြီး (Mastered)' : 'လေ့လာဆဲ (Unmastered)'}
+                  aria-label={masteredKanji.has(k.literal) ? 'တတ်မြောက်ပြီး (Mastered)' : 'လေ့လာဆဲ (Unmastered)'}
                 >
                   <CheckCircle2 className="w-4 h-4 fill-current" />
                 </button>
@@ -692,6 +695,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                       }}
                       className="p-1 text-muted-foreground hover:text-primary shrink-0 cursor-pointer transition rounded"
                       title={`TTS: ${ex.word}`}
+                      aria-label={`Play pronunciation for ${ex.word}`}
                     >
                       <Volume2 className="w-3 h-3" />
                     </button>

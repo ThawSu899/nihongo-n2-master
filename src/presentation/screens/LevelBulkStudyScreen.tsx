@@ -1286,6 +1286,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
+            aria-label={bulkTab === 'vocab' ? `Search ${selectedLevel} vocabulary` : `Search ${selectedLevel} kanji`}
             value={bulkTab === 'vocab' ? searchQuery : kanjiSearchQuery}
             onChange={(e) => {
               if (bulkTab === 'vocab') {
@@ -1356,6 +1357,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
               <div className="flex items-center gap-2 flex-wrap font-sans">
                 {availableLessons.length > 0 && (
                   <select
+                    aria-label="Filter kanji by lesson"
                     value={selectedLessonFilter}
                     onChange={(e) => setSelectedLessonFilter(e.target.value)}
                     className="bg-[var(--surface-subtle)] border border-border text-foreground rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring/20 cursor-pointer shadow-2xs"
@@ -1370,6 +1372,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
                 )}
 
                 <select
+                  aria-label="Sort kanji order"
                   value={kanjiSort}
                   onChange={(e) => setKanjiSort(e.target.value as KanjiSort)}
                   className="bg-[var(--surface-subtle)] border border-border text-foreground rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-ring/20 cursor-pointer shadow-2xs"

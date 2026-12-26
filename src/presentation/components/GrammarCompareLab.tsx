@@ -461,6 +461,7 @@ export const GrammarCompareLab: React.FC<GrammarCompareLabProps> = ({
             <input
               type="text"
               data-testid="grammar-compare-search"
+              aria-label="Search grammar pattern, meaning, or lesson ID"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="သဒ္ဒါပုံစံ၊ အဓိပ္ပာယ် သို့မဟုတ် lesson id ရှာဖွေပါ..."

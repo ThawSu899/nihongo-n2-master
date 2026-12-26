@@ -442,6 +442,7 @@ export const ActiveRecallLab: React.FC<ActiveRecallLabProps> = ({
           <div className="space-y-2.5">
             <input
               data-testid="recall-input"
+              aria-label="Type Japanese answer (Kanji or Kana)"
               type="text"
               value={userInput}
               disabled={Boolean(feedback)}

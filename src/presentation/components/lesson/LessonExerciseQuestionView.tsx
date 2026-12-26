@@ -107,6 +107,7 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
                 : 'bg-card hover:bg-muted border border-border text-foreground shadow-2xs'
             }`}
             title="Play question audio [Space]"
+            aria-label="Play question audio"
           >
             <Volume2 className="w-4 h-4" />
             <kbd className="text-[10px] px-1 rounded bg-muted border border-border font-mono text-muted-foreground">

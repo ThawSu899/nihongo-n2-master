@@ -1374,6 +1374,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
               onClick={() => setViewState('setup')}
               className="p-1.5 rounded-lg bg-card hover:bg-muted/50 text-muted-foreground hover:text-foreground border border-border transition cursor-pointer"
               title="Cancel drill"
+              aria-label="Cancel drill"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -1469,6 +1470,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                       <input
                         ref={clozeInputRef}
                         type="text"
+                        aria-label="Fill in grammar blank"
                         value={clozeInput}
                         onChange={handleClozeInputChange}
                         placeholder="〜"
@@ -1855,6 +1857,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                     }
                     className="p-1.5 rounded-lg bg-card hover:bg-muted/50 border border-border text-muted-foreground hover:text-foreground transition cursor-pointer"
                     title="Pronounce Japanese sentence"
+                    aria-label="Pronounce Japanese sentence"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>

@@ -534,6 +534,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
           <div className="pt-1">
             <input
               type="text"
+              aria-label="Type romaji or kana character"
               value={userTyped}
               onChange={(e) => setUserTyped(e.target.value)}
               onKeyDown={(e) => {
@@ -617,6 +618,7 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
                 >
                   <input
                     data-testid="kana-loanword-input"
+                    aria-label="Type katakana loanword romaji"
                     type="text"
                     value={loanTyped}
                     onChange={(e) => setLoanTyped(e.target.value)}
