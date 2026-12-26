@@ -8,6 +8,10 @@ import {
   STORAGE_LAST_SYNC_KEY,
   STORAGE_TARGET_DECK_KEY,
 } from './anki-sync';
+import {
+  collectLearnerStateBackup,
+  restoreLearnerStateBackup,
+} from './learner-state-backup';
 
 export const BULK_KANJI_MASTERY_LEVELS = ['N5', 'N4', 'N3', 'N2'] as const;
 export type BulkMasteryLevel = (typeof BULK_KANJI_MASTERY_LEVELS)[number];
@@ -128,6 +132,7 @@ export function appendBulkMasteryToBackupJson(rawJson: string): string {
     if (ankiState) {
       parsed.ankiSyncState = ankiState;
     }
+    parsed.learnerStateBackup = collectLearnerStateBackup();
     return JSON.stringify(parsed, null, 2);
   } catch {
     return rawJson;
@@ -145,6 +150,9 @@ export function extractAndRestoreBulkMasteryFromBackupJson(rawJson: string): num
       }
       if ('ankiSyncState' in parsed) {
         restoreAnkiSyncState((parsed as Record<string, unknown>).ankiSyncState);
+      }
+      if ('learnerStateBackup' in parsed) {
+        restoreLearnerStateBackup((parsed as Record<string, unknown>).learnerStateBackup);
       }
     }
   } catch {

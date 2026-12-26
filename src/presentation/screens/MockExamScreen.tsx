@@ -1147,7 +1147,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
     return (
       <div className="min-h-screen bg-background text-foreground flex flex-col pb-16">
         {/* Sticky Top Bar */}
-        <header className="sticky top-0 z-40 bg-card/95 backdrop-blur-xl border-b border-border px-3 sm:px-4 py-3 shadow-xs">
+        <header className="sticky top-0 z-40 bg-card border-b border-border px-3 sm:px-4 py-3 shadow-xs">
           <div className="max-w-4xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
             {/* Left: Quit button + Exam tag + Progress */}
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
