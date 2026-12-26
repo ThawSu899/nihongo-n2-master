@@ -1846,6 +1846,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               >
                 <input
                   type="checkbox"
+                  aria-label="Attach active lesson context"
                   checked={attachContext}
                   onChange={(e) => setAttachContext(e.target.checked)}
                   className="rounded text-indigo-600 focus:ring-0 w-3 h-3 cursor-pointer"

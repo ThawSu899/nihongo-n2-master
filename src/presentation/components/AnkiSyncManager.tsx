@@ -415,6 +415,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                 <div className="relative">
                   <input
                     type="text"
+                    aria-label="Search Anki decks"
                     value={deckSearchQuery}
                     onChange={(e) => setDeckSearchQuery(e.target.value)}
                     placeholder="Deck အမည် ရှာဖွေရန် (Search decks)..."
@@ -470,6 +471,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
             <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
               <input
                 type="text"
+                aria-label="Custom Anki deck name"
                 value={customDeckInput}
                 onChange={(e) => setCustomDeckInput(e.target.value)}
                 onKeyDown={(e) => {

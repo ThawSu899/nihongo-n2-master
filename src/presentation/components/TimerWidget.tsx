@@ -97,7 +97,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
           {/* Left: Mini Ring + Time + Title */}
           <div className="flex items-center space-x-2.5 min-w-0">
             <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
-              <svg className="w-7 h-7 transform -rotate-90" viewBox="0 0 36 36">
+              <svg aria-hidden="true" className="w-7 h-7 transform -rotate-90" viewBox="0 0 36 36">
                 <circle
                   cx="18"
                   cy="18"
@@ -200,7 +200,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
           {/* Left: Progress Ring + Time + Block Info */}
           <div className="flex items-center space-x-3 min-w-0">
             <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
-              <svg className="w-8 h-8 transform -rotate-90" viewBox="0 0 36 36">
+              <svg aria-hidden="true" className="w-8 h-8 transform -rotate-90" viewBox="0 0 36 36">
                 <circle
                   cx="18"
                   cy="18"
@@ -268,6 +268,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
               onClick={handleFinish}
               className="py-1 px-2.5 rounded-lg bg-[var(--tone-emerald-bg)] hover:brightness-95 border border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] text-xs font-semibold flex items-center gap-1 transition cursor-pointer active:scale-95"
               title="Complete Study Block"
+              aria-label="Complete Study Block"
             >
               <CheckCircle className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Complete</span>
@@ -288,6 +289,8 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
               onClick={() => setIsExpanded(!isExpanded)}
               className="p-1 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition cursor-pointer"
               title={isExpanded ? 'Collapse Details' : 'Expand Details'}
+              aria-label={isExpanded ? 'Collapse Details' : 'Expand Details'}
+              aria-expanded={isExpanded}
             >
               {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
             </button>
@@ -297,6 +300,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
               onClick={() => setIsMinimized(true)}
               className="p-1 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition cursor-pointer"
               title="Minimize to Compact Bar"
+              aria-label="Minimize to Compact Bar"
             >
               <Minimize2 className="w-3.5 h-3.5" />
             </button>

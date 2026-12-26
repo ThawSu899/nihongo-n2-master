@@ -426,6 +426,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       : 'bg-primary hover:brightness-95'
                   }`}
                   title={isPlaying ? 'Pause Audio' : 'Play Audio Scenario'}
+                  aria-label={isPlaying ? 'Pause Audio' : 'Play Audio Scenario'}
                 >
                   {isPlaying ? (
                     <Pause className="w-5 h-5 fill-white" />

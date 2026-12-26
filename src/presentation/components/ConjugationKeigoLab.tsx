@@ -530,6 +530,7 @@ export const ConjugationKeigoLab: React.FC<ConjugationKeigoLabProps> = ({
             <form onSubmit={evaluateTyping} className="max-w-md mx-auto flex items-center gap-2">
               <input
                 type="text"
+                aria-label="Type hiragana or kanji form"
                 disabled={evaluated}
                 value={typedInput}
                 onChange={(e) => setTypedInput(e.target.value)}

@@ -462,6 +462,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
                     <div className="flex items-center space-x-3 min-w-0 flex-1">
                       <input
                         type="checkbox"
+                        aria-label={`Mark "${act.title}" as completed`}
                         checked={act.completed}
                         onChange={() => handleToggleActivity(act.id)}
                         className="rounded text-indigo-600 w-4 h-4 cursor-pointer"
