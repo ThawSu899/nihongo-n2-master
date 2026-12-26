@@ -91,7 +91,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
     return (
       <aside
         aria-label="Active Study Timer Dock (Minimized)"
-        className="w-full bg-surface/95 backdrop-blur-md border-b border-border shadow-2xs z-20 transition-all select-none"
+        className="w-full bg-surface md:bg-surface/95 md:backdrop-blur-md border-b border-border shadow-2xs z-20 transition-all select-none"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-3">
           {/* Left: Mini Ring + Time + Title */}

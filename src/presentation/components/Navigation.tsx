@@ -554,7 +554,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           ========================================================================= */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-border px-2 pt-1.5 safe-area-bottom flex items-center justify-around select-none shadow-lg text-foreground"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-border px-2 pt-1.5 safe-area-bottom flex items-center justify-around select-none shadow-lg text-foreground"
       >
         {mobileBottomTabs.map((item) => {
           const Icon = item.icon;
