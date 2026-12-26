@@ -1663,7 +1663,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setShowFreeModelKey((prev) => !prev)}
-                className="absolute right-2 text-muted-foreground hover:text-foreground cursor-pointer p-0.5"
+                className="absolute right-2 text-muted-foreground hover:text-foreground cursor-pointer p-0.5 after:content-[''] after:absolute after:-inset-2.5"
                 title={showFreeModelKey ? 'Hide API Key' : 'Show API Key'}
                 aria-label={showFreeModelKey ? 'Hide API Key' : 'Show API Key'}
               >

@@ -1503,7 +1503,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                         strokeWidth={3}
                         tone="indigo"
                       >
-                        <span className="text-[9px] font-mono font-bold text-foreground tabular-nums">
+                        <span className="text-[10px] font-mono font-bold text-foreground tabular-nums">
                           {readiness.overallReadinessPct}%
                         </span>
                       </ProgressRing>

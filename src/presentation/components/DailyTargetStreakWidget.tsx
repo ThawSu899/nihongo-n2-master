@@ -352,7 +352,7 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
                     )}
                   </div>
                   <span
-                    className={`text-[9px] font-mono ${
+                    className={`text-[10px] font-mono ${
                       item.isToday ? 'text-[var(--tone-amber-fg)] font-bold' : 'text-muted-foreground'
                     }`}
                   >

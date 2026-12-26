@@ -1305,7 +1305,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                     ကွက်လပ် ရိုက်ထည့်ခြင်း
                   </p>
                 </div>
-                <span className="text-[9px] font-mono text-muted-foreground mt-2 block">
+                <span className="text-[10px] font-mono text-muted-foreground mt-2 block">
                   Hiragana Typing + Nuance Shield
                 </span>
               </button>
@@ -1328,7 +1328,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                     ၄ ခုရွေး မေးခွန်း
                   </p>
                 </div>
-                <span className="text-[9px] font-mono text-muted-foreground mt-2 block">
+                <span className="text-[10px] font-mono text-muted-foreground mt-2 block">
                   Keys 1-4 • Rapid Sprint
                 </span>
               </button>

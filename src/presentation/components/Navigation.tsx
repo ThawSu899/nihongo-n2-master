@@ -587,7 +587,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               <div className="relative">
                 <Icon className="w-[18px] h-[18px]" />
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-2 px-1 py-0.5 leading-none rounded-full bg-primary text-primary-foreground text-[9px] font-bold font-mono tabular-nums">
+                  <span className="absolute -top-1.5 -right-2 px-1 py-0.5 leading-none rounded-full bg-primary text-primary-foreground text-[10px] font-bold font-mono tabular-nums">
                     {item.badge}
                   </span>
                 )}
