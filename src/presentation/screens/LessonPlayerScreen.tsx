@@ -7,8 +7,6 @@ import {
   AlertCircle,
   HelpCircle,
   Headphones,
-  Award,
-  Layers,
   ArrowRight,
   ArrowLeft,
 } from 'lucide-react';
@@ -43,6 +41,9 @@ import {
   cycleActiveRecallMask,
 } from '../components/ActiveRecallMaskingBar';
 import { LessonNotesDrawer } from '../components/LessonNotesDrawer';
+import { Stage9ListeningPanel } from '../components/lesson/Stage9ListeningPanel';
+import { Stage12SrsCreationCard } from '../components/lesson/Stage12SrsCreationCard';
+import { Stage14OutcomeSection } from '../components/lesson/Stage14OutcomeSection';
 import { NotebookLmBridgeModal } from '../components/NotebookLmBridgeModal';
 import {
   buildLessonSyncPayload,
@@ -1695,146 +1696,21 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
               {/* Listening audio control if Stage 9 */}
               {currentStage === 9 && (
-                <PaperCard variant="subtle" radius="2xl" padding="md" className="text-center space-y-3 mb-4">
-                  <span className="text-[11px] text-muted-foreground uppercase font-mono block">
-                    စကားပြောခန်း: {pack.listening.titleMy || pack.listening.title}
-                  </span>
-                  <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (isPlaying && currentPlayingText === pack.listening.transcript) {
-                          stop();
-                        } else {
-                          play(pack.listening.transcript, pack.listening.audio);
-                        }
-                      }}
-                      className={`px-6 py-3 rounded-2xl text-primary-foreground text-xs font-semibold inline-flex items-center gap-2 transition shadow-2xs cursor-pointer font-myanmar ${
-                        isPlaying && currentPlayingText === pack.listening.transcript
-                          ? 'bg-primary ring-4 ring-primary/30 animate-pulse'
-                          : 'bg-primary hover:bg-primary/90'
-                      }`}
-                      title="စကားပြောအသံ ဖွင့်မည် [Space]"
-                    >
-                      <Headphones className="w-4 h-4" />
-                      <span>
-                        {isPlaying && currentPlayingText === pack.listening.transcript
-                          ? 'စကားပြောအသံ ဖွင့်နေသည်...'
-                          : 'စကားပြောအသံ ဖွင့်မည်'}
-                      </span>
-                      <kbd className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
-                        Space
-                      </kbd>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (isShadowing3x && currentPlayingText === pack.listening.transcript) {
-                          stop();
-                        } else {
-                          play3xShadowingLoop(pack.listening.transcript, pack.listening.audio);
-                        }
-                      }}
-                      className={`px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer border font-myanmar ${
-                        isShadowing3x && currentPlayingText === pack.listening.transcript
-                          ? 'bg-warning text-warning-foreground border-warning ring-4 ring-warning/30 animate-pulse'
-                          : 'bg-[var(--tone-amber-bg)] hover:brightness-95 text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
-                      }`}
-                      title="🔁 3x Shadowing Loop (1.5-second pause between repetitions)"
-                    >
-                      <span aria-hidden="true">🔁</span>
-                      <span>
-                        {isShadowing3x && currentPlayingText === pack.listening.transcript
-                          ? `3x Loop (${shadowing3xIteration}/3)`
-                          : '🔁 3x Shadowing Loop'}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="listening-transcript-toggle"
-                      onClick={() => setShowListeningTranscript((prev) => !prev)}
-                      className="px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer border bg-card hover:bg-muted text-foreground border-border font-myanmar"
-                      title="စကားပြောစာသား၊ Kana နှင့် English ဘာသာပြန် ကြည့်မည်"
-                    >
-                      <span>
-                        {showListeningTranscript || hasAnsweredListening
-                          ? 'စာသား/Kana/EN ပိတ်မည်'
-                          : 'စာသား/Kana/EN ပြရန်'}
-                      </span>
-                    </button>
-                  </div>
-                  {(hasAnsweredListening || showListeningTranscript) && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      className="mt-4 pt-3 border-t border-border text-left text-xs bg-card p-4 rounded-xl border shadow-2xs space-y-3"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[10px] text-muted-foreground uppercase font-mono font-sans">
-                          စကားပြောစာသား (ဖွင့်ပြထားသည်):
-                        </span>
-                        {Array.isArray(pack.listening.turns) && pack.listening.turns.length > 0 && (
-                          <button
-                            type="button"
-                            data-testid="listening-kana-toggle"
-                            onClick={() => setShowListeningKana((prev) => !prev)}
-                            className="px-2 py-0.5 rounded-lg border border-border bg-[var(--surface-subtle)] hover:bg-muted text-[10px] font-mono text-foreground cursor-pointer transition"
-                          >
-                            {showListeningKana ? 'Kana: ON' : 'Kana: OFF'}
-                          </button>
-                        )}
-                      </div>
-
-                      {Array.isArray(pack.listening.turns) && pack.listening.turns.length > 0 ? (
-                        <div className="space-y-2.5">
-                          {pack.listening.turns.map((turn, tIdx) => {
-                            const turnMy = turn.myanmar || turn.translationMy || turn.my;
-                            return (
-                              <div
-                                key={tIdx}
-                                data-testid={`listening-turn-${tIdx}`}
-                                className="rounded-lg bg-[var(--surface-subtle)] border border-border p-2.5 space-y-1"
-                              >
-                                <div className="font-mono text-[10px] font-bold text-primary">
-                                  {turn.speaker}
-                                </div>
-                                <div className="font-japanese text-xs sm:text-sm text-foreground leading-relaxed">
-                                  {turn.ja}
-                                </div>
-                                {showListeningKana && turn.kana && turn.kana !== turn.ja && (
-                                  <div
-                                    data-testid={`listening-turn-kana-${tIdx}`}
-                                    className="font-japanese text-[11px] text-[var(--tone-indigo-fg)] leading-relaxed"
-                                  >
-                                    {turn.kana}
-                                  </div>
-                                )}
-                                {turn.en && (
-                                  <div
-                                    data-testid={`listening-turn-en-${tIdx}`}
-                                    className="font-sans text-[11px] text-muted-foreground leading-relaxed"
-                                  >
-                                    {turn.en}
-                                  </div>
-                                )}
-                                {turnMy && (
-                                  <div className="font-myanmar text-[11px] text-muted-foreground leading-[1.68] py-0.5">
-                                    {turnMy}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        <div className="font-japanese text-foreground whitespace-pre-line leading-relaxed">
-                          {pack.listening.transcript}
-                        </div>
-                      )}
-                    </motion.div>
-                  )}
-                </PaperCard>
+                <Stage9ListeningPanel
+                  listening={pack.listening}
+                  isPlaying={isPlaying}
+                  isShadowing3x={isShadowing3x}
+                  shadowing3xIteration={shadowing3xIteration}
+                  currentPlayingText={currentPlayingText}
+                  hasAnsweredListening={hasAnsweredListening}
+                  showTranscript={showListeningTranscript}
+                  showKana={showListeningKana}
+                  onToggleTranscript={() => setShowListeningTranscript((prev) => !prev)}
+                  onToggleKana={() => setShowListeningKana((prev) => !prev)}
+                  onPlay={(text, audio) => play(text, audio)}
+                  onPlay3xLoop={(text, audio) => play3xShadowingLoop(text, audio)}
+                  onStop={stop}
+                />
               )}
 
               {/* Question Box */}
@@ -2135,161 +2011,35 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
           {/* STAGE 12: SRS CARD CREATION */}
           {currentStage === 12 && (
-            <PaperCard variant="default" radius="3xl" padding="lg" accent="indigo" className="space-y-6 text-center font-myanmar">
-              <div className="w-20 h-20 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] mx-auto flex items-center justify-center text-[var(--tone-indigo-fg)] shadow-2xs">
-                <Layers className="w-10 h-10" />
-              </div>
-
-              <div className="space-y-2.5">
-                <StatusBadge tone="indigo" size="sm" uppercase className="font-mono font-semibold">
-                  အဆင့် ၁၂ • SRS စနစ်သို့ ထည့်သွင်းခြင်း
-                </StatusBadge>
-                <h2 className="text-2xl font-bold text-foreground tracking-tight">
-                  SRS ကတ်များ ထုတ်ယူခြင်း
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed py-0.5">
-                  ရေရှည်မှတ်မိစေရန်အတွက် ဝေါဟာရနှင့် ခန်ဂျီတစ်ခုချင်းစီကို မှတ်မိစစ်ဆေးခြင်း၊ ရိုက်ထည့်ဖြေဆိုခြင်း နှင့် အသံထွက်ဖတ်ရှုခြင်း SRS ကတ်များအဖြစ် အလိုအလျောက် ခွဲခြမ်းထည့်သွင်းပေးမည် ဖြစ်ပါသည်။
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={generateLessonCards}
-                className="px-8 py-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition shadow-2xs inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>SRS ကတ်များ ထုတ်ယူပြီး စာမေးပွဲ စတင်မည် →</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-primary-foreground">
-                  Enter ↵
-                </kbd>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </PaperCard>
+            <Stage12SrsCreationCard onGenerateCards={generateLessonCards} />
           )}
 
           {/* STAGE 14: REMEDIATION / OUTCOME */}
           {currentStage === 14 && (
-            <PaperCard variant="default" radius="3xl" padding="lg" accent={lastTestResult?.passed ? 'emerald' : 'amber'} className="space-y-6 font-myanmar">
-              <div className="text-center space-y-2.5">
-                <div
-                  className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center shadow-2xs border ${
-                    lastTestResult?.passed
-                      ? 'bg-[var(--tone-emerald-bg)] text-[var(--tone-emerald-fg)] border-[var(--tone-emerald-border)]'
-                      : 'bg-[var(--tone-amber-bg)] text-[var(--tone-amber-fg)] border-[var(--tone-amber-border)]'
-                  }`}
-                >
-                  <Award className="w-10 h-10" />
-                </div>
-
-                <h2 className="text-2xl font-bold text-foreground tracking-tight font-myanmar leading-[1.68] py-0.5">
-                  {lastTestResult?.passed
-                    ? `${pack.titleMyanmar || pack.title} အောင်မြင်ပါပြီ!`
-                    : 'စာမေးပွဲ ပြီးဆုံးပါပြီ — အားနည်းချက်များကို ပြန်လည်လေ့လာပါ'}
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed py-0.5">
-                  {lastTestResult?.summary}
-                </p>
-              </div>
-
-              {/* Score breakdown across all 5 skills */}
-              <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-2.5">
-                <span className="text-xs uppercase font-semibold text-muted-foreground block mb-2 font-mono">
-                  ဘာသာရပ်စွမ်းရည် ၅ မျိုး ရလဒ်ခွဲခြမ်းစိတ်ဖြာချက်
-                </span>
-                {(['vocab', 'kanji', 'grammar', 'reading', 'listening'] as QuestionSkill[]).map((skill) => {
-                  const data = testScores[skill];
-                  const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
-                  const threshold = skill === 'vocab' ? 90 : skill === 'reading' || skill === 'listening' ? 80 : 85;
-                  const passed = pct >= threshold;
-
-                  const skillLabelMap: Record<QuestionSkill, string> = {
-                    vocab: 'ဝေါဟာရ (Vocab)',
-                    kanji: 'ခန်ဂျီ (Kanji)',
-                    grammar: 'သဒ္ဒါ (Grammar)',
-                    reading: 'စာဖတ် (Reading)',
-                    listening: 'နားထောင် (Listening)'
-                  };
-
-                  return (
-                    <div
-                      key={skill}
-                      className="flex items-center justify-between text-xs py-2 border-b border-border last:border-0"
-                    >
-                      <span className="text-foreground font-medium">{skillLabelMap[skill]}</span>
-                      <div className="flex items-center gap-3">
-                        <span className="text-muted-foreground font-mono text-xs tabular-nums">
-                          {data.correct}/{data.total} ({pct}%)
-                        </span>
-                        <StatusBadge
-                          tone={passed ? 'emerald' : 'rose'}
-                          size="xs"
-                          className="font-bold font-mono"
-                        >
-                          {passed ? 'အောင်မြင် (PASS)' : `ကျရှုံး (< ${threshold}%)`}
-                        </StatusBadge>
-                      </div>
-                    </div>
-                  );
-                })}
-              </PaperCard>
-
-              {/* Review of incorrect test questions */}
-              {testIncorrectQuestions.length > 0 && (
-                <PaperCard variant="subtle" radius="2xl" padding="md" className="space-y-3 text-left">
-                  <span className="text-xs uppercase font-semibold text-[var(--tone-rose-fg)] block font-mono">
-                    ပြန်လည်သုံးသပ်ရမည့် မေးခွန်းများ ({testIncorrectQuestions.length})
-                  </span>
-                  <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
-                    {testIncorrectQuestions.map((q, idx) => (
-                      <div
-                        key={idx}
-                        className="border-b border-border pb-2.5 last:border-0 text-xs space-y-1"
-                      >
-                        <p className="text-foreground font-medium font-japanese leading-relaxed">{q.promptMy || q.questionMy || q.prompt}</p>
-                        <p className="text-[var(--tone-rose-fg)] text-[11px]">အဖြေမှန်: {q.answer}</p>
-                        {(q.explanationMy || q.explanation) && (
-                          <p className="text-muted-foreground text-[11px] leading-relaxed">{q.explanationMy || q.explanation}</p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </PaperCard>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                {!lastTestResult?.passed && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTestScores({
-                        vocab: { correct: 0, total: 0 },
-                        kanji: { correct: 0, total: 0 },
-                        grammar: { correct: 0, total: 0 },
-                        reading: { correct: 0, total: 0 },
-                        listening: { correct: 0, total: 0 },
-                      });
-                      setTestFailedItemIds([]);
-                      setTestIncorrectQuestions([]);
-                      setExerciseIndex(0);
-                      setAssessmentSession(new AssessmentSession());
-                      setCurrentStage(13);
-                    }}
-                    className="flex-1 py-3.5 rounded-2xl bg-warning hover:brightness-95 text-warning-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer"
-                  >
-                    🔄 မေးခွန်းအသစ်များဖြင့် ပြန်လည်ဖြေဆိုမည်
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    markStageComplete(14);
-                    setCurrentStage(15);
-                  }}
-                  className="flex-1 py-3.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs tracking-wide transition shadow-2xs cursor-pointer"
-                >
-                  အဆင့် ၁၅ တိုးတက်မှုရလဒ် ကြည့်မည် →
-                </button>
-              </div>
-            </PaperCard>
+            <Stage14OutcomeSection
+              lessonTitle={pack.titleMyanmar || pack.title}
+              lastTestResult={lastTestResult}
+              testScores={testScores}
+              testIncorrectQuestions={testIncorrectQuestions}
+              onRetryTest={() => {
+                setTestScores({
+                  vocab: { correct: 0, total: 0 },
+                  kanji: { correct: 0, total: 0 },
+                  grammar: { correct: 0, total: 0 },
+                  reading: { correct: 0, total: 0 },
+                  listening: { correct: 0, total: 0 },
+                });
+                setTestFailedItemIds([]);
+                setTestIncorrectQuestions([]);
+                setExerciseIndex(0);
+                setAssessmentSession(new AssessmentSession());
+                setCurrentStage(13);
+              }}
+              onContinueToStage15={() => {
+                markStageComplete(14);
+                setCurrentStage(15);
+              }}
+            />
           )}
 
           {/* STAGE 15: PROGRESS UPDATE */}
