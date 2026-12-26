@@ -510,9 +510,9 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                   <div className="w-16 h-16 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] flex items-center justify-center text-[var(--tone-emerald-fg)]">
                     <Award className="w-9 h-9 animate-bounce" />
                   </div>
-                  <h3 className="text-xl font-bold font-myanmar text-[var(--tone-emerald-fg)] leading-[1.68] py-0.5">
+                  <h2 className="text-xl font-bold font-myanmar text-[var(--tone-emerald-fg)] leading-[1.68] py-0.5">
                     ဂုဏ်ယူပါသည်! ကတ်ကို အောင်မြင်စွာ ပြန်လည်ဆယ်တင်ပြီးပါပြီ
-                  </h3>
+                  </h2>
                   <p className="text-xs font-mono text-muted-foreground max-w-sm">
                     3/3 Recovery Streak Achieved • Card stability boosted and returned to regular SRS review rotation.
                   </p>

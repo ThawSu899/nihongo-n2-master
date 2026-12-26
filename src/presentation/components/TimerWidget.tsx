@@ -276,6 +276,7 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
               onClick={onSkip}
               className="py-1 px-2 rounded-lg bg-muted hover:bg-muted/80 border border-border text-foreground text-xs font-medium flex items-center transition cursor-pointer active:scale-95"
               title="Skip Block"
+              aria-label="Skip Block"
             >
               <SkipForward className="w-3.5 h-3.5" />
             </button>
