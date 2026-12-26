@@ -56,6 +56,13 @@ export default defineConfig(() => {
             '**/assets/shard-*.js',
             '**/assets/n[2345].l*.js',
             '**/assets/noto-serif-jp-*.woff2',
+            // Heavy secondary lazy screens & post-paint serif CSS — cached on first visit via CacheFirst Rule 4
+            '**/assets/TestsScreen-*.js',
+            '**/assets/GrammarCramLab-*.js',
+            '**/assets/LevelBulkStudyScreen-*.js',
+            '**/assets/SettingsScreen-*.js',
+            '**/assets/AITutorScreen-*.js',
+            '**/assets/lazy-fonts-*.css',
           ],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MiB cap; large packs & kanji shards cache at runtime
           cleanupOutdatedCaches: true,
