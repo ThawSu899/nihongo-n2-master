@@ -2,6 +2,19 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.5] — 2026-12-27
+
+### Performance
+- **Client Bundle Cleanup (`src/services/ai-tutor-prompt.ts`, `src/services/ai-tutor-client.ts`, `server/gemini-tutor-service.ts`):** Extracted pure `FREEMODEL_ENDPOINT` and `assembleSystemInstruction` to remove the server-only `@google/genai` SDK (`vendor-genai`, ~`123.7 KiB` JS / ~`26.58 KiB` gzip) from the browser bundle and initial `modulepreload`.
+- **Lazy Font Loading (`src/services/lazy-fonts.ts`, `src/main.tsx`):** Moved sliced `@fontsource/noto-serif-jp` (`400`/`700`) imports to a post-paint async chunk via `requestIdleCallback`, reducing initial render-blocking CSS from `350.9 KiB` (`95.7 KiB` gzip) to `165.4 KiB` (`31.9 KiB` gzip, **`-66.7%`** gzip).
+
+### Refactored
+- **`SettingsScreen.tsx` Modularization:** Extracted 8 self-contained child components under `src/presentation/components/settings/` (`SettingSwitch`, `SettingsNotificationsSection`, `SettingsNotebookLmSection`, `SettingsShortcutsSection`, `SettingsOfflineCachePanel`, `SettingsAppearanceSection`, `SettingsAnkiExportCard`, `SettingsTtsVoiceSection`), trimming `SettingsScreen.tsx` from `2,856` → `1,472` lines (**`-48.5%`**) with `35/35` `data-testid` parity.
+
+### Fixed & Accessibility
+- **Modal & Drawer Accessibility (`ModalShell.tsx`, `KanjiDrawer.tsx`, `LessonNotesDrawer.tsx`, `TimerWidget.tsx`, `QuarantineDrillScreen.tsx`):** Added `Tab`/`Shift+Tab` focus trap and `document.activeElement` restore in `ModalShell`, `role="dialog"` / `aria-modal="true"` / `aria-label` on `KanjiDrawer`, `aria-modal="true"` and `Escape` close on `LessonNotesDrawer`, `aria-label="Skip Block"` on `TimerWidget`, and fixed the `h1 → h3` heading skip to `h2` in `QuarantineDrillScreen`.
+- **Mobile Scroll Readability (`OfficialMockExamScreen.tsx`, `ActiveRecallMaskingBar.tsx`, `TimerWidget.tsx`, `Navigation.tsx`):** Switched sticky headers, masking bar, minimized timer dock, and mobile bottom nav to solid surfaces on mobile to eliminate blur bleed-through during scroll.
+
 ## [1.3.4] — 2026-12-26
 
 ### Added
