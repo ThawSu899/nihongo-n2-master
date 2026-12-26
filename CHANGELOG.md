@@ -2,6 +2,14 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.2] — 2026-12-26
+
+### Added
+- **SRS Review (`SRSReviewScreen.tsx`):** Added estimated session remaining time pill (`~Xm`) and persistent `A- / A / A+` Japanese prompt font-size switcher (`nihongo_srs_jp_font_v1`).
+- **Mock Exam (`MockExamScreen.tsx`):** Added persistent `A- / A / A+` text-size toggle (`nihongo_mock_jp_font_v1`) scaling passages and prompts, plus `All / Unanswered / Flagged` filter pills inside the Question Navigator modal.
+- **AI Tutor (`AITutorScreen.tsx`):** Added progressive-enhancement Japanese voice mic input (`SpeechRecognition` / `webkitSpeechRecognition`, `ja-JP`, safely hidden when unsupported) and one-click `NotebookLM` Markdown copy button for chat Q&A.
+- **Mobile Native UX (`index.html`, `src/index.css`):** Added `viewport-fit=cover`, `overscroll-behavior-y: contain` (prevent accidental pull-to-refresh), and `touch-action: manipulation` (eliminate 300ms tap delay).
+
 ## [1.3.1] — 2026-12-26
 
 ### Fixed

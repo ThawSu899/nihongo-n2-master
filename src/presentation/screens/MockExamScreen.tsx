@@ -268,6 +268,24 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
   // Modals & Drawers
   const [isMatrixOpen, setIsMatrixOpen] = useState<boolean>(false);
+  const [matrixFilter, setMatrixFilter] = useState<'all' | 'unanswered' | 'flagged'>('all');
+  const [examFontSize, setExamFontSize] = useState<'sm' | 'base' | 'lg'>(() => {
+    if (typeof window === 'undefined' || typeof localStorage === 'undefined') return 'base';
+    try {
+      const saved = localStorage.getItem('nihongo_mock_jp_font_v1');
+      return saved === 'sm' || saved === 'base' || saved === 'lg' ? saved : 'base';
+    } catch {
+      return 'base';
+    }
+  });
+  const handleSelectExamFontSize = (sz: 'sm' | 'base' | 'lg') => {
+    setExamFontSize(sz);
+    try {
+      localStorage.setItem('nihongo_mock_jp_font_v1', sz);
+    } catch {
+      // ignore storage errors
+    }
+  };
   const [showSubmitConfirm, setShowSubmitConfirm] = useState<boolean>(false);
   const [showQuitConfirm, setShowQuitConfirm] = useState<boolean>(false);
   const [scoreReport, setScoreReport] = useState<ExamScoreReport | null>(null);
@@ -1235,21 +1253,47 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               <span className="text-muted-foreground font-myanmar">({currentQ.sectionTitleMy})</span>
             </div>
 
-            <Button
-              variant={currentAnswer?.isFlagged ? 'tint-amber' : 'secondary'}
-              size="xs"
-              onClick={() => handleToggleFlag(currentQ.id)}
-              leftIcon={
-                <Flag
-                  className={`w-3.5 h-3.5 ${currentAnswer?.isFlagged ? 'fill-current' : ''}`}
-                />
-              }
-            >
-              <span>{currentAnswer?.isFlagged ? 'အလံပြထားသည်' : 'အလံပြရန်'}</span>
-              <kbd className="hidden sm:inline text-[9px] bg-[var(--surface-subtle)] px-1 py-0.2 rounded text-muted-foreground border border-border">
-                F
-              </kbd>
-            </Button>
+            <div className="flex items-center gap-2 shrink-0">
+              <div
+                data-testid="mock-exam-jp-font-toggle"
+                className="flex items-center bg-card rounded-lg border border-border text-[11px] font-mono overflow-hidden"
+                role="group"
+                aria-label="Exam text size"
+              >
+                {(['sm', 'base', 'lg'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    aria-pressed={examFontSize === sz}
+                    onClick={() => handleSelectExamFontSize(sz)}
+                    className={`px-2 py-1 transition cursor-pointer ${
+                      examFontSize === sz
+                        ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] font-bold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                    }`}
+                    title={sz === 'sm' ? 'Smaller text' : sz === 'base' ? 'Default text' : 'Larger text'}
+                  >
+                    {sz === 'sm' ? 'A-' : sz === 'base' ? 'A' : 'A+'}
+                  </button>
+                ))}
+              </div>
+
+              <Button
+                variant={currentAnswer?.isFlagged ? 'tint-amber' : 'secondary'}
+                size="xs"
+                onClick={() => handleToggleFlag(currentQ.id)}
+                leftIcon={
+                  <Flag
+                    className={`w-3.5 h-3.5 ${currentAnswer?.isFlagged ? 'fill-current' : ''}`}
+                  />
+                }
+              >
+                <span>{currentAnswer?.isFlagged ? 'အလံပြထားသည်' : 'အလံပြရန်'}</span>
+                <kbd className="hidden sm:inline text-[9px] bg-[var(--surface-subtle)] px-1 py-0.2 rounded text-muted-foreground border border-border">
+                  F
+                </kbd>
+              </Button>
+            </div>
           </div>
 
           {/* Question Card */}
@@ -1338,7 +1382,9 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
             {currentQ.passageText && (
               <div
                 data-testid="mock-exam-passage-card"
-                className="p-4 rounded-2xl bg-[var(--surface-subtle)] border border-border text-sm font-japanese text-foreground leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto"
+                className={`p-4 rounded-2xl bg-[var(--surface-subtle)] border border-border ${
+                  examFontSize === 'sm' ? 'text-xs' : examFontSize === 'lg' ? 'text-base sm:text-lg' : 'text-sm'
+                } font-japanese text-foreground leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto`}
               >
                 {currentQ.passageText}
               </div>
@@ -1346,7 +1392,15 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
 
             {/* Prompt */}
             <div className="space-y-2">
-              <div className="text-lg sm:text-2xl font-bold text-foreground font-japanese tracking-wide leading-relaxed whitespace-pre-wrap">
+              <div
+                className={`${
+                  examFontSize === 'sm'
+                    ? 'text-base sm:text-lg'
+                    : examFontSize === 'lg'
+                    ? 'text-xl sm:text-3xl'
+                    : 'text-lg sm:text-2xl'
+                } font-bold text-foreground font-japanese tracking-wide leading-relaxed whitespace-pre-wrap`}
+              >
                 {currentQ.prompt}
               </div>
               {currentQ.promptMy && (
@@ -1500,45 +1554,76 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
             </div>
           }
         >
-          <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5 py-1">
-            {questions.map((q, idx) => {
-              const ans = answers[q.id];
-              const isAnswered = ans?.selectedChoice !== null;
-              const isFlagged = ans?.isFlagged;
-              const isCurrent = idx === currentIndex;
-              const inCurrentSection = currentSectionQuestionIndices.includes(idx);
-
-              let bgClass = 'bg-[var(--surface-subtle)] border-border text-muted-foreground';
-              if (isFlagged) {
-                bgClass = 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-bold';
-              } else if (isAnswered) {
-                bgClass = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold';
-              }
-
-              return (
+          <div className="space-y-3">
+            <div
+              data-testid="mock-matrix-filter"
+              className="flex flex-wrap items-center gap-1.5 font-myanmar"
+            >
+              {(
+                [
+                  { id: 'all', label: `အားလုံး (${questions.length})` },
+                  { id: 'unanswered', label: `မဖြေရသေး (${Math.max(0, questions.length - answeredCount)})` },
+                  { id: 'flagged', label: `အလံပြ (${flaggedCount})` },
+                ] as const
+              ).map((tab) => (
                 <button
-                  key={q.id}
+                  key={tab.id}
                   type="button"
-                  disabled={!inCurrentSection}
-                  title={inCurrentSection ? undefined : 'Locked outside active timed section'}
-                  onClick={() => {
-                    if (!inCurrentSection) return;
-                    setCurrentIndex(idx);
-                    setIsMatrixOpen(false);
-                  }}
-                  className={`p-3 rounded-xl border text-xs font-mono flex flex-col items-center justify-center transition relative ${bgClass} ${
-                    inCurrentSection ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'
-                  } ${
-                    isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2 ring-offset-card' : ''
+                  aria-pressed={matrixFilter === tab.id}
+                  onClick={() => setMatrixFilter(tab.id)}
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] leading-[1.68] transition cursor-pointer ${
+                    matrixFilter === tab.id
+                      ? 'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] font-bold'
+                      : 'bg-[var(--surface-subtle)] border-border text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  <span>{idx + 1}</span>
-                  {isFlagged && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 absolute top-1.5 right-1.5" />
-                  )}
+                  {tab.label}
                 </button>
-              );
-            })}
+              ))}
+            </div>
+
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2.5 py-1">
+              {questions.map((q, idx) => {
+                const ans = answers[q.id];
+                const isAnswered = ans?.selectedChoice !== null;
+                const isFlagged = ans?.isFlagged;
+                if (matrixFilter === 'unanswered' && isAnswered) return null;
+                if (matrixFilter === 'flagged' && !isFlagged) return null;
+                const isCurrent = idx === currentIndex;
+                const inCurrentSection = currentSectionQuestionIndices.includes(idx);
+
+                let bgClass = 'bg-[var(--surface-subtle)] border-border text-muted-foreground';
+                if (isFlagged) {
+                  bgClass = 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] font-bold';
+                } else if (isAnswered) {
+                  bgClass = 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)] font-bold';
+                }
+
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    disabled={!inCurrentSection}
+                    title={inCurrentSection ? undefined : 'Locked outside active timed section'}
+                    onClick={() => {
+                      if (!inCurrentSection) return;
+                      setCurrentIndex(idx);
+                      setIsMatrixOpen(false);
+                    }}
+                    className={`p-3 rounded-xl border text-xs font-mono flex flex-col items-center justify-center transition relative ${bgClass} ${
+                      inCurrentSection ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'
+                    } ${
+                      isCurrent ? 'ring-2 ring-indigo-600 ring-offset-2 ring-offset-card' : ''
+                    }`}
+                  >
+                    <span>{idx + 1}</span>
+                    {isFlagged && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 absolute top-1.5 right-1.5" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </ModalShell>
 
