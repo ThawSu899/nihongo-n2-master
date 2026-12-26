@@ -106,4 +106,31 @@ describe('Content Integrity Validator', () => {
     expect(missingCodes).toContain('MISSING_LISTENING_TRANSLATION_MY');
     expect(missingCodes).toContain('MISSING_LISTENING_TURNS');
   });
+
+  it('flags fake placeholder text and English leaks in listening turn Burmese fields', () => {
+    const packWithBadTurns = {
+      id: 'n5.l99',
+      level: 'N5',
+      title: 'Bad Turns',
+      titleMy: 'မကောင်းသော အလှည့်များ',
+      listening: {
+        title: 'Listening',
+        translation: 'Dialogue',
+        translationMy: 'စကားပြော အကျဉ်းချုပ်။',
+        turns: [
+          {
+            speaker: 'A',
+            ja: 'こんにちは。',
+            my: 'A: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)',
+            translationMy: 'Hello.',
+            myanmar: 'Hello.',
+          },
+        ],
+      },
+    };
+
+    const codes = validateLessonPack(packWithBadTurns).map((i: { code: string }) => i.code);
+    expect(codes).toContain('TURNS_MY_PLACEHOLDER');
+    expect(codes).toContain('TURNS_MY_NON_MYANMAR');
+  });
 });

@@ -258,6 +258,8 @@ describe('NotebookLM One-Click Bridge Service', () => {
     expect(connectSrc).toContain('https://script.google.com');
     expect(connectSrc).toContain('https://script.googleusercontent.com');
     expect(connectSrc).toContain('https://*.n8n.cloud');
+    expect(cspHeader?.value || '').not.toContain('https://fonts.googleapis.com');
+    expect(cspHeader?.value || '').not.toContain('https://fonts.gstatic.com');
   });
 
   it('supports multi-notebook URL slots (preserving default TAK book Only and rejecting unsafe URLs)', () => {
