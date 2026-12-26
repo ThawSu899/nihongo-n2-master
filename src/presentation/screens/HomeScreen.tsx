@@ -26,7 +26,7 @@ import {
   CurriculumMapItem,
   SRSCard,
 } from '../../domain/models/types';
-import { ContentLoader } from '../../data/content/content-loader';
+import { getPublishedCurriculumMap } from '../utils/curriculum-map';
 import { db } from '../../data/db/dexie-db';
 import { detectLeechCards } from '../../domain/srs/srs-scheduler';
 import { ReminderBanner } from '../components/ReminderBanner';
@@ -243,7 +243,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     return stats;
   }, [masteryRecords, srsCards]);
 
-  const allCurriculum = ContentLoader.getCurriculumMap();
+  const allCurriculum = useMemo(() => getPublishedCurriculumMap(), []);
   const currentLessonId = profile.currentLessonId || 'n5.l01';
   const nextIncompleteInfo = useMemo(
     () => getNextIncompleteLessonInfo(allCurriculum, masteryRecords, currentLessonId),

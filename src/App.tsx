@@ -8,7 +8,7 @@ import {
   SRSCard,
 } from './domain/models/types';
 import { ensureInitialProfile, db } from './data/db/dexie-db';
-import { ContentLoader } from './data/content/content-loader';
+import { getPublishedCurriculumMap } from './presentation/utils/curriculum-map';
 import { buildDailyPlan } from './domain/scheduler/daily-scheduler';
 import { getCardsDueToday, calculateTrueRetention } from './domain/srs/srs-scheduler';
 import { logger } from './utils/logger';
@@ -26,17 +26,13 @@ const PlacementDiagnosticModal = lazy(() =>
 import { syncUserStudyStreak } from './domain/analytics/streak-calculator';
 import { get14DayRollingAccuracy, Rolling14DayMetrics } from './domain/analytics/rolling-accuracy';
 import { SystemClock } from './domain/common/clock';
-import { BackupManager } from './data/backup/backup-manager';
+import { isGoogleConnected } from './integrations/auth/firebase-auth';
 import { useTimer } from './presentation/hooks/useTimer';
 import {
   DAILY_TARGET_PRESET_STORAGE_KEY,
   getStoredDailyTargetPreset,
   isValidDailyTargetPreset,
 } from './presentation/utils/mission-control-planner';
-import { ankiSyncService } from './services/anki-sync';
-import { googleDriveAutoBackup } from './services/google-drive-auto-backup';
-import { isGoogleConnected } from './integrations/auth/firebase-auth';
-import { GoogleDriveService } from './integrations/drive/google-drive-service';
 import {
   buildLessonSyncPayload,
   loadNotebookLmSyncConfig,
@@ -417,6 +413,10 @@ function AppShell() {
 
   // Load database state & integrity check
   const refreshAppData = useCallback(async () => {
+    const [{ ContentLoader }, { BackupManager }] = await Promise.all([
+      import('./data/content/content-loader'),
+      import('./data/backup/backup-manager'),
+    ]);
     // Bust stale IndexedDB lesson_packs cache (ONLY lesson_packs, never learner records)
     // when bundled pack content (e.g. N3 L41 listening kana/en/questions or N5 L14 glossary) is updated.
     const CURRICULUM_CACHE_REV = '2026-12-26-n5-turns-v10';
@@ -491,7 +491,6 @@ function AppShell() {
 
     setLoading(false);
     hasBootedRef.current = true;
-    ankiSyncService.refreshCounts().catch(() => {});
 
     // Check IndexedDB for interrupted exam or lesson session across page refresh
     Promise.all([loadExamCheckpoint(), loadLessonCheckpoint()])
@@ -559,13 +558,47 @@ function AppShell() {
 
   useEffect(() => {
     refreshAppData();
-    if (ankiSyncService.config.autoSyncEnabled) {
-      ankiSyncService.startAutoSync();
+    let cancelled = false;
+    let cleanupAnki: (() => void) | undefined;
+    let cleanupDrive: (() => void) | undefined;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    const initBackgroundServices = () => {
+      if (cancelled) return;
+      void Promise.all([
+        import('./services/anki-sync'),
+        import('./services/google-drive-auto-backup'),
+      ])
+        .then(([{ ankiSyncService }, { googleDriveAutoBackup }]) => {
+          if (cancelled) return;
+          ankiSyncService.refreshCounts().catch(() => {});
+          if (ankiSyncService.config.autoSyncEnabled) {
+            ankiSyncService.startAutoSync();
+          }
+          cleanupAnki = () => ankiSyncService.stopAutoSync();
+          googleDriveAutoBackup.init();
+          cleanupDrive = () => googleDriveAutoBackup.destroy();
+        })
+        .catch(() => {});
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(initBackgroundServices, { timeout: 2500 });
+    } else {
+      timeoutId = setTimeout(initBackgroundServices, 1200);
     }
-    googleDriveAutoBackup.init();
+
     return () => {
-      ankiSyncService.stopAutoSync();
-      googleDriveAutoBackup.destroy();
+      cancelled = true;
+      if (idleId !== undefined && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+      cleanupAnki?.();
+      cleanupDrive?.();
     };
   }, [refreshAppData]);
 
@@ -659,7 +692,7 @@ function AppShell() {
     dueSrsCount,
   ]);
 
-  const curriculumMap = useMemo(() => ContentLoader.getCurriculumMap(), []);
+  const curriculumMap = useMemo(() => getPublishedCurriculumMap(), []);
   const activeLessonId = profile?.currentLessonId || 'n5.l01';
   const focusedLesson = useMemo(() => {
     return curriculumMap.find((m) => m.id === activeLessonId) || curriculumMap[0];
@@ -671,6 +704,7 @@ function AppShell() {
     const targetId = lessonId || profile?.currentLessonId || 'n5.l01';
     let targetPack = pack;
     if (!targetPack || targetPack.id !== targetId) {
+      const { ContentLoader } = await import('./data/content/content-loader');
       let loaded = await ContentLoader.getLessonPack(targetId);
       if (!loaded) {
         loaded = await ContentLoader.getLessonPack(targetId, { forceRefresh: true });
@@ -693,6 +727,7 @@ function AppShell() {
   }, [profile, pack, timerState.state, startBlock, navigateToView]);
 
   const handleSelectLesson = useCallback(async (lessonId: string) => {
+    const { ContentLoader } = await import('./data/content/content-loader');
     let loaded = await ContentLoader.getLessonPack(lessonId);
     if (!loaded) {
       loaded = await ContentLoader.getLessonPack(lessonId, { forceRefresh: true });
@@ -749,6 +784,7 @@ function AppShell() {
   }, []);
 
   const handleLessonCompleted = useCallback(async (lessonId: string) => {
+    const { ContentLoader } = await import('./data/content/content-loader');
     const curriculum = ContentLoader.getCurriculumMap();
     const currentIndex = curriculum.findIndex((m) => m.id === lessonId);
     let nextLessonId: string | null = null;
@@ -796,6 +832,7 @@ function AppShell() {
       try {
         const syncCfg = loadNotebookLmSyncConfig();
         if (!syncCfg.autoDriveSyncOnComplete || !isGoogleConnected()) return;
+        const { GoogleDriveService } = await import('./integrations/drive/google-drive-service');
         const completedPack = await ContentLoader.getLessonPack(lessonId);
         if (!completedPack) return;
         const built = buildLessonSyncPayload(completedPack, syncCfg, { mode: syncCfg.defaultMode });
