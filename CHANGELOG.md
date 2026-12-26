@@ -2,6 +2,20 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.4] — 2026-12-26
+
+### Added
+- **Standalone Dokkai Burmese Translation Toggle (`DokkaiReaderWorkbench.tsx`, `TestsScreen.tsx`, `dokkai-translations-my.ts`):** Added optional `passageTranslationsMyById` support and pure-Unicode Burmese translations (`0` Zawgyi) for all **19/19** standalone Dokkai passages (`3` curated N2 + `16` N5–N2 supplements), defaulting to collapsed with zero edits to protected content/domain paths.
+
+## [1.3.3] — 2026-12-26
+
+### Added
+- **Portable Learner State Backup (`src/services/learner-state-backup.ts`, `src/services/bulk-study-backup.ts`):** Export/restore 26 allowlisted non-secret `localStorage` keys (plus `nihongo_drill_stats_` prefix) with union-merge for bookmarks, kanji confusion wrong IDs, and suspended SRS IDs.
+
+### Changed
+- **PWA Workbox Config (`vite.config.ts`):** Removed dead Google Fonts `runtimeCaching` rules and duplicate comment after self-hosting fonts.
+- **Mock Exam Header (`MockExamScreen.tsx`):** Updated the active sticky header surface to solid `bg-card`.
+
 ## [1.3.2] — 2026-12-26
 
 ### Added
