@@ -2,6 +2,17 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.7] — 2026-12-27
+
+### Performance
+- **PWA Precache Slimming (`vite.config.ts`):** Moved heavy lazy-loaded secondary screens (`TestsScreen`, `GrammarCramLab`, `LevelBulkStudyScreen`, `SettingsScreen`, `AITutorScreen`) and post-paint `lazy-fonts-*.css` out of Day-1 install precache into runtime `CacheFirst` (`nihongo-assets-cache`), reducing precache from `117` → **`111` entries** (`~−877.86 KiB` / **`−24.6%`**) while keeping `Home`, `Curriculum`, `SRS`, `LessonPlayer`, `DokkaiReaderWorkbench`, and `ShadowingPracticeScreen` 100% offline-ready.
+
+### Refactored
+- **`LessonPlayerScreen.tsx` Modularization (Batch 2):** Extracted `LessonExerciseQuestionView.tsx` (`311` lines), `LessonAudioToolbar.tsx` (`118` lines), and `lesson-speakable-text.ts` (`123` lines) under `src/presentation/components/lesson/`, bringing `LessonPlayerScreen.tsx` from `2,414` → **`1,761` lines** (**`−653` lines / `−27.1%`** total across Batches 1 & 2) with full static/dynamic `data-testid` parity.
+
+### Fixed & Accessibility
+- **Accessibility Batch 2 (17 files):** Added missing `id`/`htmlFor`/`aria-label` across **11** learning-lab files (`17` form controls, completing form-label coverage across `src/presentation/`), **3** `<svg>` semantics (`SkillRadarChart` `role="img"`, `TimerWidget` × 2 `aria-hidden="true"`), **10** icon-only button `aria-label`s (`ChoukaiWorkbench`, `GrammarCramLab` × 2, `LessonExerciseQuestionView`, `LevelBulkKanjiSection` × 4, `TimerWidget` × 2 incl. `aria-expanded`), and **2** mobile-only `< sm` labels (`TimerWidget` Complete button, `AITutorScreen` Context checkbox).
+
 ## [1.3.6] — 2026-12-27
 
 ### Refactored
