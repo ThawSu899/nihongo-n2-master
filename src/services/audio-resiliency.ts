@@ -124,13 +124,6 @@ export function checkJapaneseVoiceSupport(
 }
 
 /**
- * Synchronous accessor for cached Japanese TTS diagnostics.
- */
-export function getJapaneseVoiceSupportSync(): JapaneseVoiceDiagnostics | null {
-  return cachedDiagnostics;
-}
-
-/**
  * Tests audio output by triggering a short Japanese diagnostic utterance.
  */
 export function testJapaneseVoiceSpeech(
