@@ -1651,45 +1651,45 @@
         "ja": "山田さん、お薬の準備ができました。こちらへどうぞ。",
         "kana": "やまださん、おくすりのじゅんびができました。こちらへどうぞ。",
         "en": "Yamada-san, your medicine is ready. Please step over here.",
-        "my": "薬剤師: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Yamada-san, your medicine is ready. Please step over here.",
-        "myanmar": "Yamada-san, your medicine is ready. Please step over here."
+        "my": "ယာမဒါစံ၊ ဆေးအဆင်သင့်ဖြစ်ပါပြီ။ ဒီဘက်ကို ကြွပါ။",
+        "translationMy": "ယာမဒါစံ၊ ဆေးအဆင်သင့်ဖြစ်ပါပြီ။ ဒီဘက်ကို ကြွပါ။",
+        "myanmar": "ယာမဒါစံ၊ ဆေးအဆင်သင့်ဖြစ်ပါပြီ။ ဒီဘက်ကို ကြွပါ။"
       },
       {
         "speaker": "山田",
         "ja": "はい、よろしくお願いします。",
         "kana": "はい、よろしくおねがいします。",
         "en": "Yes, thank you.",
-        "my": "山田: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Yes, thank you.",
-        "myanmar": "Yes, thank you."
+        "my": "ဟုတ်ကဲ့၊ ကျေးဇူးပြုပြီး လမ်းညွှန်ပေးပါ။",
+        "translationMy": "ဟုတ်ကဲ့၊ ကျေးဇူးပြုပြီး လမ်းညွှန်ပေးပါ။",
+        "myanmar": "ဟုတ်ကဲ့၊ ကျေးဇူးပြုပြီး လမ်းညွှန်ပေးပါ။"
       },
       {
         "speaker": "薬剤師",
         "ja": "この白い薬は熱を下げる薬です。一日三回、毎食後必ず飲んでください。空腹の時には飲まないでください。",
         "kana": "このしろいくすりはねつをさげるくすりです。いちにちさんかい、まいしょくごかならずのんでください。くうふくのときにはのまないでください。",
         "en": "This white tablet lowers fever. Please be sure to take it three times a day after meals. Do not take it on an empty stomach.",
-        "my": "薬剤師: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "This white tablet lowers fever. Please be sure to take it three times a day after meals. Do not take it on an empty stomach.",
-        "myanmar": "This white tablet lowers fever. Please be sure to take it three times a day after meals. Do not take it on an empty stomach."
+        "my": "ဒီအဖြူရောင်ဆေးက အဖျားကျဆေးပါ။ တစ်နေ့ ၃ ကြိမ် ထမင်းစားပြီးတိုင်း မဖြစ်မနေ သောက်ပေးပါ။ ဗိုက်ဟောင်းလောင်းနဲ့ မသောက်ပါနဲ့။",
+        "translationMy": "ဒီအဖြူရောင်ဆေးက အဖျားကျဆေးပါ။ တစ်နေ့ ၃ ကြိမ် ထမင်းစားပြီးတိုင်း မဖြစ်မနေ သောက်ပေးပါ။ ဗိုက်ဟောင်းလောင်းနဲ့ မသောက်ပါနဲ့။",
+        "myanmar": "ဒီအဖြူရောင်ဆေးက အဖျားကျဆေးပါ။ တစ်နေ့ ၃ ကြိမ် ထမင်းစားပြီးတိုင်း မဖြစ်မနေ သောက်ပေးပါ။ ဗိုက်ဟောင်းလောင်းနဲ့ မသောက်ပါနဲ့။"
       },
       {
         "speaker": "山田",
         "ja": "分かりました。眠くなりますか。",
         "kana": "わかりました。ねむくなりますか。",
         "en": "Understood. Does it make one sleepy?",
-        "my": "山田: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Understood. Does it make one sleepy?",
-        "myanmar": "Understood. Does it make one sleepy?"
+        "my": "နားလည်ပါပြီ။ အိပ်ငိုက်တတ်ပါသလား။",
+        "translationMy": "နားလည်ပါပြီ။ အိပ်ငိုက်တတ်ပါသလား။",
+        "myanmar": "နားလည်ပါပြီ။ အိပ်ငိုက်တတ်ပါသလား။"
       },
       {
         "speaker": "薬剤師",
         "ja": "少し眠くなりますから、車の運転は絶対にしないでください。",
         "kana": "すこしねむくなりますから、くるまのうんてんはぜったいにしないでください。",
         "en": "It makes you a little sleepy, so you must absolutely not drive a car.",
-        "my": "薬剤師: အခြေခံစကားပြော လေ့ကျင့်ခန်း (5)",
-        "translationMy": "It makes you a little sleepy, so you must absolutely not drive a car.",
-        "myanmar": "It makes you a little sleepy, so you must absolutely not drive a car."
+        "my": "နည်းနည်း အိပ်ငိုက်တတ်လို့ ကားလုံးဝ မမောင်းပါနဲ့။",
+        "translationMy": "နည်းနည်း အိပ်ငိုက်တတ်လို့ ကားလုံးဝ မမောင်းပါနဲ့။",
+        "myanmar": "နည်းနည်း အိပ်ငိုက်တတ်လို့ ကားလုံးဝ မမောင်းပါနဲ့။"
       }
     ],
     "questionIds": [

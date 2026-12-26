@@ -73,6 +73,7 @@ interface DokkaiReaderWorkbenchProps {
   availablePassages?: DokkaiPassageModel[];
   isViewActive?: boolean;
   extraGlossary?: DokkaiGlossaryItem[];
+  passageTranslationMy?: string;
 }
 
 export type DokkaiLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
@@ -95,6 +96,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   availablePassages = CURATED_DOKKAI_CATALOG,
   isViewActive = true,
   extraGlossary = [],
+  passageTranslationMy,
 }) => {
   const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>('ALL');
 
@@ -131,6 +133,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
 
   // Typography & Reader display settings
   const [showFurigana, setShowFurigana] = useState<boolean>(() => getDefaultShowFurigana());
+  const [showBurmeseTranslation, setShowBurmeseTranslation] = useState<boolean>(false);
   const [fontFamily, setFontFamily] = useState<'mincho' | 'gothic'>('mincho');
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
 
@@ -247,6 +250,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     setMinerPopover(null);
     setSelectedKanji(null);
     setSelectedKanjiContext(undefined);
+    setShowBurmeseTranslation(false);
   }, [activePassage.id]);
 
   // Timer tick (pause reading CPM timer & stop TTS when view is inactive)
@@ -921,6 +925,33 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                   </div>
                 </div>
               )}
+
+              {passageTranslationMy &&
+                initialPassage?.id === activePassage.id && (
+                  <div className="pt-3 border-t border-border/60 font-myanmar space-y-2">
+                    <button
+                      type="button"
+                      data-testid="dokkai-burmese-translation-toggle"
+                      aria-expanded={showBurmeseTranslation}
+                      onClick={() => setShowBurmeseTranslation((prev) => !prev)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-border bg-[var(--surface-subtle)] hover:bg-muted text-foreground transition cursor-pointer leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <span>
+                        {showBurmeseTranslation
+                          ? 'မြန်မာဘာသာပြန် ပိတ်မည်'
+                          : 'မြန်မာဘာသာပြန် ပြရန်'}
+                      </span>
+                    </button>
+                    {showBurmeseTranslation && (
+                      <div
+                        data-testid="dokkai-burmese-translation-body"
+                        className="p-4 rounded-xl bg-[var(--surface-subtle)] border border-border text-sm text-foreground leading-[1.68] whitespace-pre-line"
+                      >
+                        {passageTranslationMy}
+                      </div>
+                    )}
+                  </div>
+                )}
             </div>
           </div>
         </div>

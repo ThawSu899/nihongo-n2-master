@@ -144,6 +144,32 @@ export function validateLessonPack(pack) {
               field: `listening.turns[${tIdx}].my`,
               message: `Listening turn #${tIdx + 1} is missing Burmese translation.`,
             });
+          } else {
+            for (const [k, v] of [
+              ['my', turn?.my],
+              ['translationMy', turn?.translationMy],
+              ['myanmar', turn?.myanmar],
+            ]) {
+              if (typeof v === 'string' && v.trim() !== '') {
+                if (v.includes('အခြေခံစကားပြော လေ့ကျင့်ခန်း')) {
+                  issues.push({
+                    lessonId,
+                    severity: 'error',
+                    code: 'TURNS_MY_PLACEHOLDER',
+                    field: `listening.turns[${tIdx}].${k}`,
+                    message: `Listening turn #${tIdx + 1} ${k} still contains placeholder text.`,
+                  });
+                } else if (!MYANMAR_RE.test(v)) {
+                  issues.push({
+                    lessonId,
+                    severity: 'error',
+                    code: 'TURNS_MY_NON_MYANMAR',
+                    field: `listening.turns[${tIdx}].${k}`,
+                    message: `Listening turn #${tIdx + 1} ${k} does not contain Myanmar script.`,
+                  });
+                }
+              }
+            }
           }
         }
       }

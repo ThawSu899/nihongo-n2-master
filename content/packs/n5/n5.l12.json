@@ -1551,36 +1551,36 @@
         "ja": "カリナさん、先週の長野旅行はどうでしたか。",
         "kana": "かりなさん、せんしゅうのながのりょこうはどうでしたか。",
         "en": "Karina-san, how was your trip to Nagano last week?",
-        "my": "松本: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Karina-san, how was your trip to Nagano last week?",
-        "myanmar": "Karina-san, how was your trip to Nagano last week?"
+        "my": "ခါရီနာစံ၊ ပြီးခဲ့တဲ့အပတ်က နာဂါနိုခရီးစဉ် ဘယ်လိုနေလဲ။",
+        "translationMy": "ခါရီနာစံ၊ ပြီးခဲ့တဲ့အပတ်က နာဂါနိုခရီးစဉ် ဘယ်လိုနေလဲ။",
+        "myanmar": "ခါရီနာစံ၊ ပြီးခဲ့တဲ့အပတ်က နာဂါနိုခရီးစဉ် ဘယ်လိုနေလဲ။"
       },
       {
         "speaker": "カリナ",
         "ja": "とても楽しかったです！雪がたくさん降って、白くてきれいでした。",
         "kana": "とてもたのしかったです！ゆきがたくさんふって、しろくてきれいでした。",
         "en": "It was very fun! A lot of snow fell, and it was white and beautiful.",
-        "my": "カリナ: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "It was very fun! A lot of snow fell, and it was white and beautiful.",
-        "myanmar": "It was very fun! A lot of snow fell, and it was white and beautiful."
+        "my": "အရမ်းပျော်ခဲ့ပါတယ်! နှင်းတွေအများကြီးကျပြီး ဖြူဖွေးလှပနေခဲ့တယ်။",
+        "translationMy": "အရမ်းပျော်ခဲ့ပါတယ်! နှင်းတွေအများကြီးကျပြီး ဖြူဖွေးလှပနေခဲ့တယ်။",
+        "myanmar": "အရမ်းပျော်ခဲ့ပါတယ်! နှင်းတွေအများကြီးကျပြီး ဖြူဖွေးလှပနေခဲ့တယ်။"
       },
       {
         "speaker": "松本",
         "ja": "寒くなかったですか。",
         "kana": "さむくなかったですか。",
         "en": "Wasn't it cold?",
-        "my": "松本: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "Wasn't it cold?",
-        "myanmar": "Wasn't it cold?"
+        "my": "မအေးဘူးလား။",
+        "translationMy": "မအေးဘူးလား။",
+        "myanmar": "မအေးဘူးလား။"
       },
       {
         "speaker": "カリナ",
         "ja": "ええ、とても寒かったです。でも、ホテルの温泉が温かくて気持ちよかったです。",
         "kana": "ええ、とてもさむかったです。でも、ほてるのおんせんがあたたかくてきもちよかったです。",
         "en": "Yes, it was very cold! But the hotel's hot spring was warm and felt wonderful.",
-        "my": "カリナ: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Yes, it was very cold! But the hotel's hot spring was warm and felt wonderful.",
-        "myanmar": "Yes, it was very cold! But the hotel's hot spring was warm and felt wonderful."
+        "my": "ဟုတ်ကဲ့၊ အရမ်းအေးခဲ့တယ်။ ဒါပေမဲ့ ဟိုတယ်က ရေပူစမ်း နွေးနွေးလေးမို့ အရမ်းနေလို့ကောင်းခဲ့တယ်။",
+        "translationMy": "ဟုတ်ကဲ့၊ အရမ်းအေးခဲ့တယ်။ ဒါပေမဲ့ ဟိုတယ်က ရေပူစမ်း နွေးနွေးလေးမို့ အရမ်းနေလို့ကောင်းခဲ့တယ်။",
+        "myanmar": "ဟုတ်ကဲ့၊ အရမ်းအေးခဲ့တယ်။ ဒါပေမဲ့ ဟိုတယ်က ရေပူစမ်း နွေးနွေးလေးမို့ အရမ်းနေလို့ကောင်းခဲ့တယ်။"
       }
     ],
     "questionIds": [

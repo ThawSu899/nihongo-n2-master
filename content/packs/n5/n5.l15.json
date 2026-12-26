@@ -1709,36 +1709,36 @@
         "ja": "アンさん、この荷物は重いですね。ちょっと手伝ってください。",
         "kana": "あんさん、このにもつはおもいですね。ちょっとてつだってください。",
         "en": "Ann-san, this package is heavy. Please help me for a moment!",
-        "my": "ケン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Ann-san, this package is heavy. Please help me for a moment!",
-        "myanmar": "Ann-san, this package is heavy. Please help me for a moment!"
+        "my": "အန်းစံ၊ ဒီအထုပ်က လေးလိုက်တာ။ ခဏလောက် ကူညီပေးပါဦး။",
+        "translationMy": "အန်းစံ၊ ဒီအထုပ်က လေးလိုက်တာ။ ခဏလောက် ကူညီပေးပါဦး။",
+        "myanmar": "အန်းစံ၊ ဒီအထုပ်က လေးလိုက်တာ။ ခဏလောက် ကူညီပေးပါဦး။"
       },
       {
         "speaker": "アン",
         "ja": "はい、いいですよ。どこへ運びましょうか。",
         "kana": "はい、いいですよ。どこへはこびましょうか。",
         "en": "Yes, sure! Where shall we carry it?",
-        "my": "アン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Yes, sure! Where shall we carry it?",
-        "myanmar": "Yes, sure! Where shall we carry it?"
+        "my": "ဟုတ်ကဲ့၊ ရပါတယ်။ ဘယ်ကို သယ်သွားကြမလဲ။",
+        "translationMy": "ဟုတ်ကဲ့၊ ရပါတယ်။ ဘယ်ကို သယ်သွားကြမလဲ။",
+        "myanmar": "ဟုတ်ကဲ့၊ ရပါတယ်။ ဘယ်ကို သယ်သွားကြမလဲ။"
       },
       {
         "speaker": "ケン",
         "ja": "あそこの机の上に置いてください。それから、ドアを開けておいてください。",
         "kana": "あそこのつくえのうえにおいてください。それから、どあをあけておいてください。",
         "en": "Please put it on top of that desk over there. And then, please leave the door open.",
-        "my": "ケン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "Please put it on top of that desk over there. And then, please leave the door open.",
-        "myanmar": "Please put it on top of that desk over there. And then, please leave the door open."
+        "my": "ဟိုစားပွဲပေါ် တင်ထားပေးပါ။ ပြီးတော့ တံခါးကို ဖွင့်ထားပေးပါ။",
+        "translationMy": "ဟိုစားပွဲပေါ် တင်ထားပေးပါ။ ပြီးတော့ တံခါးကို ဖွင့်ထားပေးပါ။",
+        "myanmar": "ဟိုစားပွဲပေါ် တင်ထားပေးပါ။ ပြီးတော့ တံခါးကို ဖွင့်ထားပေးပါ။"
       },
       {
         "speaker": "アン",
         "ja": "分かりました。よいしょ...置きましたよ。ドアも開けました！",
         "kana": "わかりました。よいしょ...おきましたよ。どあもあけました！",
         "en": "Understood. Heave-ho... I placed it! I also opened the door.",
-        "my": "アン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Understood. Heave-ho... I placed it! I also opened the door.",
-        "myanmar": "Understood. Heave-ho... I placed it! I also opened the door."
+        "my": "နားလည်ပါပြီ။ ဟူး… တင်လိုက်ပါပြီ! တံခါးလည်း ဖွင့်ပြီးပါပြီ။",
+        "translationMy": "နားလည်ပါပြီ။ ဟူး… တင်လိုက်ပါပြီ! တံခါးလည်း ဖွင့်ပြီးပါပြီ။",
+        "myanmar": "နားလည်ပါပြီ။ ဟူး… တင်လိုက်ပါပြီ! တံခါးလည်း ဖွင့်ပြီးပါပြီ။"
       }
     ],
     "questionIds": [

@@ -1517,36 +1517,36 @@
         "ja": "すみません、それはあなたの傘ですか。",
         "kana": "すみません、それはあなたのかさですか。",
         "en": "Excuse me, is that umbrella yours?",
-        "my": "A: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Excuse me, is that umbrella yours?",
-        "myanmar": "Excuse me, is that umbrella yours?"
+        "my": "တဆိတ်လောက်၊ အဲဒါ မင်းရဲ့ထီးလား။",
+        "translationMy": "တဆိတ်လောက်၊ အဲဒါ မင်းရဲ့ထီးလား။",
+        "myanmar": "တဆိတ်လောက်၊ အဲဒါ မင်းရဲ့ထီးလား။"
       },
       {
         "speaker": "B",
         "ja": "いいえ、違います。私のはあれです。あの青い傘です。",
         "kana": "いいえ、ちがいます。わたしのはあれです。あのあおいかさです。",
         "en": "No, it isn't. Mine is that one over there. That blue umbrella.",
-        "my": "B: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "No, it isn't. Mine is that one over there. That blue umbrella.",
-        "myanmar": "No, it isn't. Mine is that one over there. That blue umbrella."
+        "my": "ဟင့်အင်း၊ မဟုတ်ပါဘူး။ ကျွန်တော့်ဟာက ဟိုဟာပါ။ ဟိုအပြာရောင်ထီးပါ။",
+        "translationMy": "ဟင့်အင်း၊ မဟုတ်ပါဘူး။ ကျွန်တော့်ဟာက ဟိုဟာပါ။ ဟိုအပြာရောင်ထီးပါ။",
+        "myanmar": "ဟင့်အင်း၊ မဟုတ်ပါဘူး။ ကျွန်တော့်ဟာက ဟိုဟာပါ။ ဟိုအပြာရောင်ထီးပါ။"
       },
       {
         "speaker": "A",
         "ja": "そうですか。では、この黒い傘は誰のですか。",
         "kana": "そうですか。では、このくろいかさはだれのですか。",
         "en": "I see. Then whose black umbrella is this?",
-        "my": "A: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "I see. Then whose black umbrella is this?",
-        "myanmar": "I see. Then whose black umbrella is this?"
+        "my": "ဪ၊ ဟုတ်လား။ ဒါဆို ဒီအနက်ရောင်ထီးက ဘယ်သူ့ဟာလဲ။",
+        "translationMy": "ဪ၊ ဟုတ်လား။ ဒါဆို ဒီအနက်ရောင်ထီးက ဘယ်သူ့ဟာလဲ။",
+        "myanmar": "ဪ၊ ဟုတ်လား။ ဒါဆို ဒီအနက်ရောင်ထီးက ဘယ်သူ့ဟာလဲ။"
       },
       {
         "speaker": "B",
         "ja": "あ、それは田中さんのですよ。",
         "kana": "あ、それはたなかさんのですよ。",
         "en": "Ah, that belongs to Tanaka-san.",
-        "my": "B: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Ah, that belongs to Tanaka-san.",
-        "myanmar": "Ah, that belongs to Tanaka-san."
+        "my": "အာ၊ အဲဒါ တာနာကာစံရဲ့ ထီးပါ။",
+        "translationMy": "အာ၊ အဲဒါ တာနာကာစံရဲ့ ထီးပါ။",
+        "myanmar": "အာ၊ အဲဒါ တာနာကာစံရဲ့ ထီးပါ။"
       }
     ],
     "questionIds": [

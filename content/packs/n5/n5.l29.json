@@ -1591,63 +1591,63 @@
         "ja": "おはようございます。スミスです。田中課長はいらっしゃいますか。",
         "kana": "おはようございます。すみすです。たなかかちょうはいらっしゃいますか。",
         "en": "Good morning, this is Smith. Is Section Chief Tanaka there?",
-        "my": "スミス: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Good morning, this is Smith. Is Section Chief Tanaka there?",
-        "myanmar": "Good morning, this is Smith. Is Section Chief Tanaka there?"
+        "my": "မင်္ဂလာနံနက်ခင်းပါ၊ စမစ်ပါ။ ဌာနမှူး တာနာကာ ရှိပါသလား။",
+        "translationMy": "မင်္ဂလာနံနက်ခင်းပါ၊ စမစ်ပါ။ ဌာနမှူး တာနာကာ ရှိပါသလား။",
+        "myanmar": "မင်္ဂလာနံနက်ခင်းပါ၊ စမစ်ပါ။ ဌာနမှူး တာနာကာ ရှိပါသလား။"
       },
       {
         "speaker": "田中課長",
         "ja": "はい、田中です。スミスさん、どうしたんですか。",
         "kana": "はい、たなかです。すみすさん、どうしたんですか。",
         "en": "Yes, this is Tanaka. Smith, what happened?",
-        "my": "田中課長: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Yes, this is Tanaka. Smith, what happened?",
-        "myanmar": "Yes, this is Tanaka. Smith, what happened?"
+        "my": "ဟုတ်ကဲ့၊ တာနာကာပါ။ စမစ်စံ၊ ဘာဖြစ်လို့လဲ။",
+        "translationMy": "ဟုတ်ကဲ့၊ တာနာကာပါ။ စမစ်စံ၊ ဘာဖြစ်လို့လဲ။",
+        "myanmar": "ဟုတ်ကဲ့၊ တာနာကာပါ။ စမစ်စံ၊ ဘာဖြစ်လို့လဲ။"
       },
       {
         "speaker": "スミス",
         "ja": "すみません、今乗っている電車が信号の故障で止まってしまったんです。",
         "kana": "すみません、いまのっているでんしゃがしんごうのこしょうでとまってしまったんです。",
         "en": "I am sorry, the fact is that the train I am currently on has stopped due to a signal malfunction.",
-        "my": "スミス: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "I am sorry, the fact is that the train I am currently on has stopped due to a signal malfunction.",
-        "myanmar": "I am sorry, the fact is that the train I am currently on has stopped due to a signal malfunction."
+        "my": "တောင်းပန်ပါတယ်၊ အခု စီးလာတဲ့ရထားက အချက်ပြမီးစက် ချို့ယွင်းမှုကြောင့် ရပ်သွားလို့ပါ။",
+        "translationMy": "တောင်းပန်ပါတယ်၊ အခု စီးလာတဲ့ရထားက အချက်ပြမီးစက် ချို့ယွင်းမှုကြောင့် ရပ်သွားလို့ပါ။",
+        "myanmar": "တောင်းပန်ပါတယ်၊ အခု စီးလာတဲ့ရထားက အချက်ပြမီးစက် ချို့ယွင်းမှုကြောင့် ရပ်သွားလို့ပါ။"
       },
       {
         "speaker": "田中課長",
         "ja": "そうなんですか。事故ではないんですね。",
         "kana": "そうなんですか。じこではないんですね。",
         "en": "Is that so? It wasn't an accident, then.",
-        "my": "田中課長: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Is that so? It wasn't an accident, then.",
-        "myanmar": "Is that so? It wasn't an accident, then."
+        "my": "ဟုတ်လား။ မတော်တဆမှု (accident) တော့ မဟုတ်ဘူးနော်။",
+        "translationMy": "ဟုတ်လား။ မတော်တဆမှု (accident) တော့ မဟုတ်ဘူးနော်။",
+        "myanmar": "ဟုတ်လား။ မတော်တဆမှု (accident) တော့ မဟုတ်ဘူးနော်။"
       },
       {
         "speaker": "スミス",
         "ja": "はい、怪我人はいません。運転はあと十五分くらいで再開するそうですが、九時の朝礼には間に合わないんです。",
         "kana": "はい、けがにんはいません。うんてんはあとじゅうごふんくらいでさいかいするそうですが、くじのちょうれいにはまにあわないんです。",
         "en": "Yes, there are no injured people. Operations are said to resume in about 15 minutes, but I won't make it in time for the 9:00 AM morning assembly.",
-        "my": "スミス: အခြေခံစကားပြော လေ့ကျင့်ခန်း (5)",
-        "translationMy": "Yes, there are no injured people. Operations are said to resume in about 15 minutes, but I won't make it in time for the 9:00 AM morning assembly.",
-        "myanmar": "Yes, there are no injured people. Operations are said to resume in about 15 minutes, but I won't make it in time for the 9:00 AM morning assembly."
+        "my": "ဟုတ်ကဲ့၊ ဒဏ်ရာရသူ မရှိပါဘူး။ ၁၅ မိနစ်လောက်နေရင် ပြန်ပြေးဆွဲမယ်လို့ ပြောပေမဲ့ မနက် ၉ နာရီ အစည်းအဝေး အမီမရောက်နိုင်တော့ပါဘူး။",
+        "translationMy": "ဟုတ်ကဲ့၊ ဒဏ်ရာရသူ မရှိပါဘူး။ ၁၅ မိနစ်လောက်နေရင် ပြန်ပြေးဆွဲမယ်လို့ ပြောပေမဲ့ မနက် ၉ နာရီ အစည်းအဝေး အမီမရောက်နိုင်တော့ပါဘူး။",
+        "myanmar": "ဟုတ်ကဲ့၊ ဒဏ်ရာရသူ မရှိပါဘူး။ ၁၅ မိနစ်လောက်နေရင် ပြန်ပြေးဆွဲမယ်လို့ ပြောပေမဲ့ မနက် ၉ နာရီ အစည်းအဝေး အမီမရောက်နိုင်တော့ပါဘူး။"
       },
       {
         "speaker": "田中課長",
         "ja": "わかりました。気をつけて来てください。遅延証明書をもらってきてくださいね。",
         "kana": "わかりました。きをつけてきてください。ちえんしょうめいしょをもらってきてくださいね。",
         "en": "Understood. Please come carefully. Be sure to pick up a delay certificate, okay?",
-        "my": "田中課長: အခြေခံစကားပြော လေ့ကျင့်ခန်း (6)",
-        "translationMy": "Understood. Please come carefully. Be sure to pick up a delay certificate, okay?",
-        "myanmar": "Understood. Please come carefully. Be sure to pick up a delay certificate, okay?"
+        "my": "နားလည်ပါပြီ။ ဂရုတစိုက် လာပါနော်။ နောက်ကျကြောင်းထောက်ခံစာလေး ယူခဲ့ပေးပါ။",
+        "translationMy": "နားလည်ပါပြီ။ ဂရုတစိုက် လာပါနော်။ နောက်ကျကြောင်းထောက်ခံစာလေး ယူခဲ့ပေးပါ။",
+        "myanmar": "နားလည်ပါပြီ။ ဂရုတစိုက် လာပါနော်။ နောက်ကျကြောင်းထောက်ခံစာလေး ယူခဲ့ပေးပါ။"
       },
       {
         "speaker": "スミス",
         "ja": "承知いたしました。失礼いたします。",
         "kana": "しょうちいたしました。しつれいいたします。",
         "en": "Understood. Excuse me.",
-        "my": "スミス: အခြေခံစကားပြော လေ့ကျင့်ခန်း (7)",
-        "translationMy": "Understood. Excuse me.",
-        "myanmar": "Understood. Excuse me."
+        "my": "ဟုတ်ကဲ့၊ နားလည်ပါပြီ။ ခွင့်ပြုပါဦးခင်ဗျာ။",
+        "translationMy": "ဟုတ်ကဲ့၊ နားလည်ပါပြီ။ ခွင့်ပြုပါဦးခင်ဗျာ။",
+        "myanmar": "ဟုတ်ကဲ့၊ နားလည်ပါပြီ။ ခွင့်ပြုပါဦးခင်ဗျာ။"
       }
     ],
     "questionIds": [
