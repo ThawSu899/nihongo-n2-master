@@ -8,6 +8,7 @@ import kanjiSupplementJson from '../content/supplements/kanji-supplements.json';
 import { CURATED_DOKKAI_CATALOG, DokkaiPassageModel } from '../src/domain/assessment/dokkai-catalog';
 import { DokkaiReaderWorkbench } from '../src/presentation/components/DokkaiReaderWorkbench';
 import { ALL_DOKKAI_PASSAGES, SUPPLEMENT_DOKKAI_PASSAGES } from '../src/presentation/screens/TestsScreen';
+import { DOKKAI_TRANSLATIONS_MY } from '../src/presentation/components/tests/dokkai-translations-my';
 import {
   SUPPLEMENT_KANJIS,
   SUPPLEMENT_VOCABULARIES,
@@ -94,6 +95,37 @@ describe('Batch 4 Dokkai, Vocab, and Missing Everyday Kanji Supplements', () => 
     expect(html).toContain('မြန်မာဘာသာပြန် ပြရန်');
     expect(html).not.toContain('data-testid="dokkai-burmese-translation-body"');
     expect(html).not.toContain('စမ်းသပ် မြန်မာဘာသာပြန် စာပိုဒ်။');
+  });
+
+  it('provides pure-Unicode Burmese translations for all 19 standalone Dokkai passages and renders the toggle in standalone mode', () => {
+    const allIds = ALL_DOKKAI_PASSAGES.map((p) => p.id);
+    const mapIds = Object.keys(DOKKAI_TRANSLATIONS_MY);
+    expect(allIds).toHaveLength(19);
+    expect(mapIds).toHaveLength(19);
+    expect(new Set(mapIds)).toEqual(new Set(allIds));
+
+    for (const id of allIds) {
+      const text = DOKKAI_TRANSLATIONS_MY[id];
+      expect(text, `Missing translation for ${id}`).toBeTruthy();
+      expect(HAS_MYANMAR.test(text), `Non-Myanmar text for ${id}`).toBe(true);
+      expect(HAS_ZAWGYI.test(text), `Zawgyi detected in ${id}`).toBe(false);
+    }
+
+    const html = renderToString(
+      React.createElement(
+        GlobalShortcutProvider,
+        null,
+        React.createElement(DokkaiReaderWorkbench, {
+          availablePassages: ALL_DOKKAI_PASSAGES,
+          passageTranslationsMyById: DOKKAI_TRANSLATIONS_MY,
+        })
+      )
+    );
+
+    expect(html).toContain('data-testid="dokkai-burmese-translation-toggle"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('မြန်မာဘာသာပြန် ပြရန်');
+    expect(html).not.toContain('data-testid="dokkai-burmese-translation-body"');
   });
 
   it('loads 43 missing everyday Kanji and 69 net-new N4-N2 vocab entries with deduplication', () => {

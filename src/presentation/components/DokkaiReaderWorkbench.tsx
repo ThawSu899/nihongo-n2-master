@@ -74,6 +74,7 @@ interface DokkaiReaderWorkbenchProps {
   isViewActive?: boolean;
   extraGlossary?: DokkaiGlossaryItem[];
   passageTranslationMy?: string;
+  passageTranslationsMyById?: Record<string, string>;
 }
 
 export type DokkaiLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
@@ -97,6 +98,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   isViewActive = true,
   extraGlossary = [],
   passageTranslationMy,
+  passageTranslationsMyById,
 }) => {
   const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>('ALL');
 
@@ -926,8 +928,13 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                 </div>
               )}
 
-              {passageTranslationMy &&
-                initialPassage?.id === activePassage.id && (
+              {(() => {
+                const activeTranslationMy =
+                  (initialPassage?.id === activePassage.id
+                    ? passageTranslationMy
+                    : undefined) ?? passageTranslationsMyById?.[activePassage.id];
+                if (!activeTranslationMy) return null;
+                return (
                   <div className="pt-3 border-t border-border/60 font-myanmar space-y-2">
                     <button
                       type="button"
@@ -947,11 +954,12 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                         data-testid="dokkai-burmese-translation-body"
                         className="p-4 rounded-xl bg-[var(--surface-subtle)] border border-border text-sm text-foreground leading-[1.68] whitespace-pre-line"
                       >
-                        {passageTranslationMy}
+                        {activeTranslationMy}
                       </div>
                     )}
                   </div>
-                )}
+                );
+              })()}
             </div>
           </div>
         </div>

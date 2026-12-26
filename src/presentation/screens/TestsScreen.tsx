@@ -104,6 +104,7 @@ import {
   SUPPLEMENT_DOKKAI_PASSAGES,
   ALL_DOKKAI_PASSAGES,
 } from '../components/tests/dokkai-supplements';
+import { DOKKAI_TRANSLATIONS_MY } from '../components/tests/dokkai-translations-my';
 
 export { SUPPLEMENT_DOKKAI_PASSAGES, ALL_DOKKAI_PASSAGES };
 import { PageContainer } from '../components/ui/PageContainer';
@@ -1101,6 +1102,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
           <Suspense fallback={<TestsTabFallback />}>
             <DokkaiReaderWorkbench
               availablePassages={ALL_DOKKAI_PASSAGES}
+              passageTranslationsMyById={DOKKAI_TRANSLATIONS_MY}
               isViewActive={isViewActive && activeTab === 'dokkai'}
               onExit={() => setActiveTab('tests')}
               onComplete={async (summary) => {
