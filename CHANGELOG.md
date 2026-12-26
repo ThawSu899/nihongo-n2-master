@@ -2,6 +2,14 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.8] — 2026-12-27
+
+### Performance
+- **FCP Initial HTML Graph Optimization (`src/App.tsx`, `HomeScreen.tsx`, `JLPTMissionControl.tsx`, `src/presentation/utils/curriculum-map.ts`):** Replaced static `ContentLoader` and `BackupManager` imports in `App.tsx` with dynamic `import()`, added a lightweight zero-`zod` `getPublishedCurriculumMap()` helper for `HomeScreen` and `JLPTMissionControl`, and idle-deferred `ankiSyncService` and `googleDriveAutoBackup` via `requestIdleCallback` (`setTimeout` fallback) with unmount cleanup (keeping `isGoogleConnected` static to eliminate Rolldown's `[INEFFECTIVE_DYNAMIC_IMPORT]` warning). Initial HTML graph dropped from `1,141.85` → **`993.93 KiB` raw** (**`−147.92 KiB` / `−13.0%`**) and `311.59` → **`271.99 KiB` gzip** (**`−39.60 KiB` / `−12.7%`**), removing `vendor-validation`, `content-loader`, `dexie-db`, and `preload-helper` from initial `modulepreload`.
+
+### Chore
+- **Dead Exports Cleanup (`src/services/audio-resiliency.ts`, `src/services/audio-warning.ts`, `src/services/srs-preferences.ts`):** Removed 3 confirmed zero-reference exports (`getJapaneseVoiceSupportSync`, `attachTtsWarningHandler`, `unsuspendSrsCardId`; **−37 lines**).
+
 ## [1.3.7] — 2026-12-27
 
 ### Performance
