@@ -1678,36 +1678,36 @@
         "ja": "すみません、こちらの席でパソコンを使ってもいいですか。",
         "kana": "すみません、こちらのせきでぱそこんをつかってもいいですか。",
         "en": "Excuse me, may I use a laptop at this desk?",
-        "my": "学生: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Excuse me, may I use a laptop at this desk?",
-        "myanmar": "Excuse me, may I use a laptop at this desk?"
+        "my": "တဆိတ်လောက်၊ ဒီထိုင်ခုံမှာ ကွန်ပျူတာသုံးလို့ ရပါသလား။",
+        "translationMy": "တဆိတ်လောက်၊ ဒီထိုင်ခုံမှာ ကွန်ပျူတာသုံးလို့ ရပါသလား။",
+        "myanmar": "တဆိတ်လောက်၊ ဒီထိုင်ခုံမှာ ကွန်ပျူတာသုံးလို့ ရပါသလား။"
       },
       {
         "speaker": "司書",
         "ja": "ええ、どうぞ。電源も自由に使ってください。",
         "kana": "ええ、どうぞ。でんげんもじゆうにつかってください。",
         "en": "Yes, please go ahead. Feel free to use the electrical power outlets too.",
-        "my": "司書: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Yes, please go ahead. Feel free to use the electrical power outlets too.",
-        "myanmar": "Yes, please go ahead. Feel free to use the electrical power outlets too."
+        "my": "ဟုတ်ကဲ့၊ သုံးပါရှင်။ မီးပလပ်လည်း လွတ်လပ်စွာ သုံးနိုင်ပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့၊ သုံးပါရှင်။ မီးပလပ်လည်း လွတ်လပ်စွာ သုံးနိုင်ပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့၊ သုံးပါရှင်။ မီးပလပ်လည်း လွတ်လပ်စွာ သုံးနိုင်ပါတယ်။"
       },
       {
         "speaker": "学生",
         "ja": "ありがとうございます。あと、お茶を飲んでもいいですか。",
         "kana": "ありがとうございます。あと、おちゃをのんでもいいですか。",
         "en": "Thank you very much. Also, may I drink tea?",
-        "my": "学生: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "Thank you very much. Also, may I drink tea?",
-        "myanmar": "Thank you very much. Also, may I drink tea?"
+        "my": "ကျေးဇူးအများကြီးတင်ပါတယ်။ ပြီးတော့ လက်ဖက်ရည် သောက်လို့ရပါသလား။",
+        "translationMy": "ကျေးဇူးအများကြီးတင်ပါတယ်။ ပြီးတော့ လက်ဖက်ရည် သောက်လို့ရပါသလား။",
+        "myanmar": "ကျေးဇူးအများကြီးတင်ပါတယ်။ ပြီးတော့ လက်ဖက်ရည် သောက်လို့ရပါသလား။"
       },
       {
         "speaker": "司書",
         "ja": "ペットボトルなど蓋がある飲み物は大丈夫ですが、食べ物は食べてはいけません。",
         "kana": "ぺっとぼとるなどふたがあるのみものはだいじょうぶですが、たべものはたべてはいけません。",
         "en": "Drinks with lids such as plastic bottles are fine, but you must not eat food.",
-        "my": "司書: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Drinks with lids such as plastic bottles are fine, but you must not eat food.",
-        "myanmar": "Drinks with lids such as plastic bottles are fine, but you must not eat food."
+        "my": "ပလပ်စတစ်ဘူးလို အဖုံးပါတဲ့ အချိုရည်တွေတော့ ရပေမဲ့ အစားအစာ မစားရပါဘူး။",
+        "translationMy": "ပလပ်စတစ်ဘူးလို အဖုံးပါတဲ့ အချိုရည်တွေတော့ ရပေမဲ့ အစားအစာ မစားရပါဘူး။",
+        "myanmar": "ပလပ်စတစ်ဘူးလို အဖုံးပါတဲ့ အချိုရည်တွေတော့ ရပေမဲ့ အစားအစာ မစားရပါဘူး။"
       }
     ],
     "questionIds": [

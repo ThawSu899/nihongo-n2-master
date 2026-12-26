@@ -1589,36 +1589,36 @@
         "ja": "すみません、このはがきをアメリカへ送りたいです。いくらですか。",
         "kana": "すみません、このはがきをあめりかへおくりたいです。いくらですか。",
         "en": "Excuse me, I would like to send this postcard to America. How much is it?",
-        "my": "客: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Excuse me, I would like to send this postcard to America. How much is it?",
-        "myanmar": "Excuse me, I would like to send this postcard to America. How much is it?"
+        "my": "တဆိတ်လောက်၊ ဒီပို့စကတ်ကို အမေရိကန်ဆီ ပို့ချင်လို့ပါ။ ဘယ်လောက်ကျပါသလဲ။",
+        "translationMy": "တဆိတ်လောက်၊ ဒီပို့စကတ်ကို အမေရိကန်ဆီ ပို့ချင်လို့ပါ။ ဘယ်လောက်ကျပါသလဲ။",
+        "myanmar": "တဆိတ်လောက်၊ ဒီပို့စကတ်ကို အမေရိကန်ဆီ ပို့ချင်လို့ပါ။ ဘယ်လောက်ကျပါသလဲ။"
       },
       {
         "speaker": "局員",
         "ja": "エアメールですね。百円切手を二枚貼ってください。二百円です。",
         "kana": "えあめーるですね。ひゃくえんきってをにまいはってください。にひゃくえんです。",
         "en": "Airmail, right? Please attach two 100-yen stamps. That will be 200 yen.",
-        "my": "局員: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Airmail, right? Please attach two 100-yen stamps. That will be 200 yen.",
-        "myanmar": "Airmail, right? Please attach two 100-yen stamps. That will be 200 yen."
+        "my": "လေကြောင်းစာပို့ပါနော်။ ယန်း ၁၀၀ တံဆိပ်ခေါင်း ၂ စောင် ကပ်ပေးပါ။ ယန်း ၂၀၀ ကျပါတယ်။",
+        "translationMy": "လေကြောင်းစာပို့ပါနော်။ ယန်း ၁၀၀ တံဆိပ်ခေါင်း ၂ စောင် ကပ်ပေးပါ။ ယန်း ၂၀၀ ကျပါတယ်။",
+        "myanmar": "လေကြောင်းစာပို့ပါနော်။ ယန်း ၁၀၀ တံဆိပ်ခေါင်း ၂ စောင် ကပ်ပေးပါ။ ယန်း ၂၀၀ ကျပါတယ်။"
       },
       {
         "speaker": "客",
         "ja": "アメリカまでどのくらいかかりますか。",
         "kana": "あめりかまでどのくらいかかりますか。",
         "en": "About how long does it take to reach America?",
-        "my": "客: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "About how long does it take to reach America?",
-        "myanmar": "About how long does it take to reach America?"
+        "my": "အမေရိကန်အထိ ဘယ်လောက်ကြာပါသလဲ။",
+        "translationMy": "အမေရိကန်အထိ ဘယ်လောက်ကြာပါသလဲ။",
+        "myanmar": "အမေရိကန်အထိ ဘယ်လောက်ကြာပါသလဲ။"
       },
       {
         "speaker": "局員",
         "ja": "だいたい一週間から十日くらいかかりますよ。",
         "kana": "だいたいいっしゅうかんからとおかくらいかかりますよ。",
         "en": "It takes about one week to ten days.",
-        "my": "局員: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "It takes about one week to ten days.",
-        "myanmar": "It takes about one week to ten days."
+        "my": "ခန့်မှန်း ၁ ပတ်ကနေ ၁၀ ရက်လောက် ကြာပါတယ်။",
+        "translationMy": "ခန့်မှန်း ၁ ပတ်ကနေ ၁၀ ရက်လောက် ကြာပါတယ်။",
+        "myanmar": "ခန့်မှန်း ၁ ပတ်ကနေ ၁၀ ရက်လောက် ကြာပါတယ်။"
       }
     ],
     "questionIds": [

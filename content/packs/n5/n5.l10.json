@@ -1555,45 +1555,45 @@
         "ja": "マナさん、私の車の鍵を見ませんでしたか。どこにもありません。",
         "kana": "まなさん、わたしのくるまのかぎをみませんでしたか。どこにもありません。",
         "en": "Mana-san, have you seen my car keys? They are nowhere.",
-        "my": "ケン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Mana-san, have you seen my car keys? They are nowhere.",
-        "myanmar": "Mana-san, have you seen my car keys? They are nowhere."
+        "my": "မာနာစံ၊ ကျွန်တော့်ကားသော့ မြင်မိသေးလား။ ဘယ်မှာမှ ရှာမတွေ့ဘူး။",
+        "translationMy": "မာနာစံ၊ ကျွန်တော့်ကားသော့ မြင်မိသေးလား။ ဘယ်မှာမှ ရှာမတွေ့ဘူး။",
+        "myanmar": "မာနာစံ၊ ကျွန်တော့်ကားသော့ မြင်မိသေးလား။ ဘယ်မှာမှ ရှာမတွေ့ဘူး။"
       },
       {
         "speaker": "マナ",
         "ja": "机の上にはありませんか。",
         "kana": "つくえのうえにはありませんか。",
         "en": "Aren't they on the desk?",
-        "my": "マナ: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Aren't they on the desk?",
-        "myanmar": "Aren't they on the desk?"
+        "my": "စားပွဲပေါ်မှာ မရှိဘူးလား။",
+        "translationMy": "စားပွဲပေါ်မှာ မရှိဘူးလား။",
+        "myanmar": "စားပွဲပေါ်မှာ မရှိဘူးလား။"
       },
       {
         "speaker": "ケン",
         "ja": "机の上には本とパソコンしかありません。",
         "kana": "つくえのうえにはほんとぱそこんしかありません。",
         "en": "On the desk there are only books and a computer.",
-        "my": "ケン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "On the desk there are only books and a computer.",
-        "myanmar": "On the desk there are only books and a computer."
+        "my": "စားပွဲပေါ်မှာ စာအုပ်နဲ့ ကွန်ပျူတာပဲ ရှိတယ်။",
+        "translationMy": "စားပွဲပေါ်မှာ စာအုပ်နဲ့ ကွန်ပျူတာပဲ ရှိတယ်။",
+        "myanmar": "စားပွဲပေါ်မှာ စာအုပ်နဲ့ ကွန်ပျူတာပဲ ရှိတယ်။"
       },
       {
         "speaker": "マナ",
         "ja": "あ、テレビの後ろを見てください。ほら、棚の下に落ちていますよ！",
         "kana": "あ、てれびのうしろをみてください。ほら、たなのしたにおちていますよ！",
         "en": "Ah, look behind the TV. See, they have fallen under the shelf!",
-        "my": "マナ: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Ah, look behind the TV. See, they have fallen under the shelf!",
-        "myanmar": "Ah, look behind the TV. See, they have fallen under the shelf!"
+        "my": "အာ၊ တီဗီနောက်ဘက် ကြည့်ကြည့်ပါ။ ဟော၊ စင်အောက်မှာ ကျနေတယ်။",
+        "translationMy": "အာ၊ တီဗီနောက်ဘက် ကြည့်ကြည့်ပါ။ ဟော၊ စင်အောက်မှာ ကျနေတယ်။",
+        "myanmar": "အာ၊ တီဗီနောက်ဘက် ကြည့်ကြည့်ပါ။ ဟော၊ စင်အောက်မှာ ကျနေတယ်။"
       },
       {
         "speaker": "ケン",
         "ja": "あ、ありました！助かりました、ありがとうございます！",
         "kana": "あ、ありました！たすかりました、ありがとうございます！",
         "en": "Ah, here they are! You saved me, thank you very much!",
-        "my": "ケン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (5)",
-        "translationMy": "Ah, here they are! You saved me, thank you very much!",
-        "myanmar": "Ah, here they are! You saved me, thank you very much!"
+        "my": "အာ၊ တွေ့ပြီ! ကယ်တင်လိုက်တာပဲ၊ ကျေးဇူးအများကြီးတင်ပါတယ်။",
+        "translationMy": "အာ၊ တွေ့ပြီ! ကယ်တင်လိုက်တာပဲ၊ ကျေးဇူးအများကြီးတင်ပါတယ်။",
+        "myanmar": "အာ၊ တွေ့ပြီ! ကယ်တင်လိုက်တာပဲ၊ ကျေးဇူးအများကြီးတင်ပါတယ်။"
       }
     ],
     "questionIds": [

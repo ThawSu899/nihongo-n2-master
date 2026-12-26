@@ -1647,36 +1647,36 @@
         "ja": "マイクさん、土曜日は何をしたいですか。",
         "kana": "まいくさん、どようびはなにをしたいですか。",
         "en": "Mike-san, what do you want to do on Saturday?",
-        "my": "キム: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Mike-san, what do you want to do on Saturday?",
-        "myanmar": "Mike-san, what do you want to do on Saturday?"
+        "my": "မိုက်စံ၊ စနေနေ့မှာ ဘာလုပ်ချင်လဲ။",
+        "translationMy": "မိုက်စံ၊ စနေနေ့မှာ ဘာလုပ်ချင်လဲ။",
+        "myanmar": "မိုက်စံ၊ စနေနေ့မှာ ဘာလုပ်ချင်လဲ။"
       },
       {
         "speaker": "マイク",
         "ja": "日本のラーメンをまだ食べたことがありませんから、おいしいラーメンを食べに行きたいです。",
         "kana": "にほんのらーめんをまだたべたことがありませんから、おいしいらーめんをたべにいきたいです。",
         "en": "Because I haven't eaten Japanese ramen yet, I want to go eat delicious ramen!",
-        "my": "マイク: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Because I haven't eaten Japanese ramen yet, I want to go eat delicious ramen!",
-        "myanmar": "Because I haven't eaten Japanese ramen yet, I want to go eat delicious ramen!"
+        "my": "ဂျပန်ရာမင် မစားဖူးသေးလို့ အရသာရှိတဲ့ ရာမင် သွားစားချင်တယ်။",
+        "translationMy": "ဂျပန်ရာမင် မစားဖူးသေးလို့ အရသာရှိတဲ့ ရာမင် သွားစားချင်တယ်။",
+        "myanmar": "ဂျပန်ရာမင် မစားဖူးသေးလို့ အရသာရှိတဲ့ ရာမင် သွားစားချင်တယ်။"
       },
       {
         "speaker": "キム",
         "ja": "いいですね！新宿に有名でおいしい店がありますよ。その後、買い物に行きませんか。",
         "kana": "いいですね！しんじゅくにゆうめいでおいしいみせがありますよ。そのあと、かいものにいきませんか。",
         "en": "Sounds great! There is a famous and delicious shop in Shinjuku. Shall we go shopping after that?",
-        "my": "キム: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "Sounds great! There is a famous and delicious shop in Shinjuku. Shall we go shopping after that?",
-        "myanmar": "Sounds great! There is a famous and delicious shop in Shinjuku. Shall we go shopping after that?"
+        "my": "ကောင်းသားပဲ! ရှင်ဂျူကူမှာ နာမည်ကြီးပြီး အရသာရှိတဲ့ဆိုင် ရှိတယ်။ ပြီးရင် ဈေးဝယ်သွားကြမလား။",
+        "translationMy": "ကောင်းသားပဲ! ရှင်ဂျူကူမှာ နာမည်ကြီးပြီး အရသာရှိတဲ့ဆိုင် ရှိတယ်။ ပြီးရင် ဈေးဝယ်သွားကြမလား။",
+        "myanmar": "ကောင်းသားပဲ! ရှင်ဂျူကူမှာ နာမည်ကြီးပြီး အရသာရှိတဲ့ဆိုင် ရှိတယ်။ ပြီးရင် ဈေးဝယ်သွားကြမလား။"
       },
       {
         "speaker": "マイク",
         "ja": "賛成です！新しい靴がほしいですから、一緒に行きましょう。",
         "kana": "さんせいです！あたらしいくつがほしいですから、いっしょにいきましょう。",
         "en": "Agreed! Because I want new shoes, let's go together.",
-        "my": "マイク: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Agreed! Because I want new shoes, let's go together.",
-        "myanmar": "Agreed! Because I want new shoes, let's go together."
+        "my": "သဘောတူတယ်! ဖိနပ်အသစ်လိုချင်နေလို့ အတူတူ သွားကြစို့။",
+        "translationMy": "သဘောတူတယ်! ဖိနပ်အသစ်လိုချင်နေလို့ အတူတူ သွားကြစို့။",
+        "myanmar": "သဘောတူတယ်! ဖိနပ်အသစ်လိုချင်နေလို့ အတူတူ သွားကြစို့။"
       }
     ],
     "questionIds": [

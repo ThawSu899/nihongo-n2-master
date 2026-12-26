@@ -1588,36 +1588,36 @@
         "ja": "すみません、お金を下ろしたいんですが、どうすればいいですか。",
         "kana": "すみません、おかねをおろしたいんですが、どうすればいいですか。",
         "en": "Excuse me, I would like to withdraw money. What should I do?",
-        "my": "客: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Excuse me, I would like to withdraw money. What should I do?",
-        "myanmar": "Excuse me, I would like to withdraw money. What should I do?"
+        "my": "တဆိတ်လောက်၊ ပိုက်ဆံထုတ်ချင်လို့ ဘယ်လိုလုပ်ရမလဲ။",
+        "translationMy": "တဆိတ်လောက်၊ ပိုက်ဆံထုတ်ချင်လို့ ဘယ်လိုလုပ်ရမလဲ။",
+        "myanmar": "တဆိတ်လောက်၊ ပိုက်ဆံထုတ်ချင်လို့ ဘယ်လိုလုပ်ရမလဲ။"
       },
       {
         "speaker": "行員",
         "ja": "まず、こちらの機械にキャッシュカードを入れてください。",
         "kana": "まず、こちらのきかいにきゃっしゅかーどをいれてください。",
         "en": "First, please insert your cash card into this machine.",
-        "my": "行員: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "First, please insert your cash card into this machine.",
-        "myanmar": "First, please insert your cash card into this machine."
+        "my": "အရင်ဆုံး ဒီစက်ထဲကို ဘဏ်ကတ် (cash card) ထည့်ပေးပါ။",
+        "translationMy": "အရင်ဆုံး ဒီစက်ထဲကို ဘဏ်ကတ် (cash card) ထည့်ပေးပါ။",
+        "myanmar": "အရင်ဆုံး ဒီစက်ထဲကို ဘဏ်ကတ် (cash card) ထည့်ပေးပါ။"
       },
       {
         "speaker": "客",
         "ja": "入れました。次はどうしますか。",
         "kana": "いれました。つぎはどうしますか。",
         "en": "I inserted it. What do I do next?",
-        "my": "客: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "I inserted it. What do I do next?",
-        "myanmar": "I inserted it. What do I do next?"
+        "my": "ထည့်လိုက်ပါပြီ။ နောက်တစ်ဆင့် ဘာလုပ်ရမလဲ။",
+        "translationMy": "ထည့်လိုက်ပါပြီ။ နောက်တစ်ဆင့် ဘာလုပ်ရမလဲ။",
+        "myanmar": "ထည့်လိုက်ပါပြီ။ နောက်တစ်ဆင့် ဘာလုပ်ရမလဲ။"
       },
       {
         "speaker": "行員",
         "ja": "暗証番号を押してから、引き出し金額のボタンを押してください。最後にお金とカードを受け取ってください。",
         "kana": "あんしょうばんごうをおしてから、ひきだしきんがくのぼたんをおしてください。さいごにおかねとかーどをうけとってください。",
         "en": "After entering your PIN, press the withdrawal amount button. Finally, take your cash and card.",
-        "my": "行員: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "After entering your PIN, press the withdrawal amount button. Finally, take your cash and card.",
-        "myanmar": "After entering your PIN, press the withdrawal amount button. Finally, take your cash and card."
+        "my": "လျှို့ဝှက်နံပါတ်နှိပ်ပြီးမှ ထုတ်မယ့်ငွေပမာဏခလုတ်ကို နှိပ်ပါ။ နောက်ဆုံးမှာ ငွေနဲ့ ကတ်ကို ပြန်ယူပါ။",
+        "translationMy": "လျှို့ဝှက်နံပါတ်နှိပ်ပြီးမှ ထုတ်မယ့်ငွေပမာဏခလုတ်ကို နှိပ်ပါ။ နောက်ဆုံးမှာ ငွေနဲ့ ကတ်ကို ပြန်ယူပါ။",
+        "myanmar": "လျှို့ဝှက်နံပါတ်နှိပ်ပြီးမှ ထုတ်မယ့်ငွေပမာဏခလုတ်ကို နှိပ်ပါ။ နောက်ဆုံးမှာ ငွေနဲ့ ကတ်ကို ပြန်ယူပါ။"
       }
     ],
     "questionIds": [

@@ -2,6 +2,13 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.1] — 2026-12-26
+
+### Fixed
+- **N5 Listening Turns (124 turns / 26 packs):** Replaced fake placeholder `turn.my` (`အခြေခံစကားပြော လေ့ကျင့်ခန်း (N)`) and duplicated English strings inside `turn.translationMy` / `turn.myanmar` with natural pure-Unicode Burmese translations matching each Japanese line (`n5.l02, l04, l07–l30`). Added `TURNS_MY_PLACEHOLDER` and `TURNS_MY_NON_MYANMAR` rules to `scripts/validate-content.mjs`.
+- **Stage 8 Dokkai Burmese Translation Toggle:** Added a collapsible `မြန်မာဘာသာပြန် ပြရန် / ပိတ်မည်` toggle (`data-testid="dokkai-burmese-translation-toggle"`, default hidden) inside `DokkaiReaderWorkbench.tsx` wired to `pack.reading.translationMy` so learners can view the real Burmese passage translation across all 174 lessons.
+- Bumped `CURRICULUM_CACHE_REV` to `2026-12-26-n5-turns-v10`.
+
 ## [1.3.0] — 2026-12-26
 
 ### Content & Burmese Localization (174 / 174 Lessons Complete)

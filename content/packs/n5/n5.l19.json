@@ -1638,36 +1638,36 @@
         "ja": "すみません、チェックアウトの後で荷物を預けることができますか。",
         "kana": "すみません、ちぇっくあうとのあとでにもつをあずけることができますか。",
         "en": "Excuse me, is it possible to leave my luggage after checkout?",
-        "my": "宿泊客: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Excuse me, is it possible to leave my luggage after checkout?",
-        "myanmar": "Excuse me, is it possible to leave my luggage after checkout?"
+        "my": "တဆိတ်လောက်၊ check-out လုပ်ပြီးနောက်ပိုင်း အိတ်တွေ ခဏအပ်ထားလို့ ရနိုင်ပါသလား။",
+        "translationMy": "တဆိတ်လောက်၊ check-out လုပ်ပြီးနောက်ပိုင်း အိတ်တွေ ခဏအပ်ထားလို့ ရနိုင်ပါသလား။",
+        "myanmar": "တဆိတ်လောက်၊ check-out လုပ်ပြီးနောက်ပိုင်း အိတ်တွေ ခဏအပ်ထားလို့ ရနိုင်ပါသလား။"
       },
       {
         "speaker": "フロント",
         "ja": "はい、夕方六時までフロントで無料でお預かりすることができますよ。",
         "kana": "はい、ゆうがたろくじまでふろんとでむりょうでおあずかりすることができますよ。",
         "en": "Yes, we can hold it for you for free at the front desk until 6:00 PM.",
-        "my": "フロント: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Yes, we can hold it for you for free at the front desk until 6:00 PM.",
-        "myanmar": "Yes, we can hold it for you for free at the front desk until 6:00 PM."
+        "my": "ဟုတ်ကဲ့၊ ညနေ ၆ နာရီအထိ ဧည့်ကြိုကောင်တာမှာ အခမဲ့ ထိန်းသိမ်းပေးနိုင်ပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့၊ ညနေ ၆ နာရီအထိ ဧည့်ကြိုကောင်တာမှာ အခမဲ့ ထိန်းသိမ်းပေးနိုင်ပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့၊ ညနေ ၆ နာရီအထိ ဧည့်ကြိုကောင်တာမှာ အခမဲ့ ထိန်းသိမ်းပေးနိုင်ပါတယ်။"
       },
       {
         "speaker": "宿泊客",
         "ja": "よかったです！支払いはクレジットカードを使うことができますか。",
         "kana": "よかったです！しはらいはくれじっとかーどをつかうことができますか。",
         "en": "That's great! Can I use a credit card for payment?",
-        "my": "宿泊客: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "That's great! Can I use a credit card for payment?",
-        "myanmar": "That's great! Can I use a credit card for payment?"
+        "my": "တော်သေးတာပေါ့! ငွေရှင်းတာကို ခရက်ဒစ်ကတ်နဲ့ သုံးလို့ရပါသလား။",
+        "translationMy": "တော်သေးတာပေါ့! ငွေရှင်းတာကို ခရက်ဒစ်ကတ်နဲ့ သုံးလို့ရပါသလား။",
+        "myanmar": "တော်သေးတာပေါ့! ငွေရှင်းတာကို ခရက်ဒစ်ကတ်နဲ့ သုံးလို့ရပါသလား။"
       },
       {
         "speaker": "フロント",
         "ja": "はい、各種クレジットカードや電子マネーをお使いいただけます。",
         "kana": "はい、かくしゅくれじっとかーどやでんしまねーをおつかいいただけます。",
         "en": "Yes, various credit cards and electronic money can be used.",
-        "my": "フロント: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Yes, various credit cards and electronic money can be used.",
-        "myanmar": "Yes, various credit cards and electronic money can be used."
+        "my": "ဟုတ်ကဲ့၊ ခရက်ဒစ်ကတ်အမျိုးမျိုးနဲ့ အီလက်ထရွန်းနစ်ငွေပေးချေမှုတွေ အသုံးပြုနိုင်ပါတယ်။",
+        "translationMy": "ဟုတ်ကဲ့၊ ခရက်ဒစ်ကတ်အမျိုးမျိုးနဲ့ အီလက်ထရွန်းနစ်ငွေပေးချေမှုတွေ အသုံးပြုနိုင်ပါတယ်။",
+        "myanmar": "ဟုတ်ကဲ့၊ ခရက်ဒစ်ကတ်အမျိုးမျိုးနဲ့ အီလက်ထရွန်းနစ်ငွေပေးချေမှုတွေ အသုံးပြုနိုင်ပါတယ်။"
       }
     ],
     "questionIds": [

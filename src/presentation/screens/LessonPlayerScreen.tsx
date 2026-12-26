@@ -1629,6 +1629,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             <div className="space-y-4">
               <DokkaiReaderWorkbench
                 passage={dokkaiPassage}
+                passageTranslationMy={pack.reading.translationMy}
                 extraGlossary={dokkaiExtraGlossary}
                 availablePassages={dokkaiAvailablePassages}
                 embeddedMode={true}

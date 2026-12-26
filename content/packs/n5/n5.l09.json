@@ -1615,36 +1615,36 @@
         "ja": "ワンさん、今日の放課後、カラオケへ行きませんか。",
         "kana": "わんさん、きょうのほうかご、からおけへいきませんか。",
         "en": "Wang-san, won't you go to karaoke after school today?",
-        "my": "タナカ: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Wang-san, won't you go to karaoke after school today?",
-        "myanmar": "Wang-san, won't you go to karaoke after school today?"
+        "my": "ဝမ်စံ၊ ဒီနေ့ ကျောင်းဆင်းရင် ကာရာအိုကေ သွားကြမလား။",
+        "translationMy": "ဝမ်စံ၊ ဒီနေ့ ကျောင်းဆင်းရင် ကာရာအိုကေ သွားကြမလား။",
+        "myanmar": "ဝမ်စံ၊ ဒီနေ့ ကျောင်းဆင်းရင် ကာရာအိုကေ သွားကြမလား။"
       },
       {
         "speaker": "ワン",
         "ja": "カラオケですか。うーん、私は歌があまり上手じゃありませんから...。",
         "kana": "からおけですか。うーん、わたしはうたがあまりじょうずじゃありませんから...。",
         "en": "Karaoke? Well, because I am not very good at singing...",
-        "my": "ワン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "Karaoke? Well, because I am not very good at singing...",
-        "myanmar": "Karaoke? Well, because I am not very good at singing..."
+        "my": "ကာရာအိုကေလား။ အင်း… ကျွန်တော်က သီချင်းဆို သိပ်မကျွမ်းလို့…။",
+        "translationMy": "ကာရာအိုကေလား။ အင်း… ကျွန်တော်က သီချင်းဆို သိပ်မကျွမ်းလို့…။",
+        "myanmar": "ကာရာအိုကေလား။ အင်း… ကျွန်တော်က သီချင်းဆို သိပ်မကျွမ်းလို့…။"
       },
       {
         "speaker": "タナカ",
         "ja": "大丈夫ですよ！私も下手ですから。ただ音楽を聴いて楽しみましょう。",
         "kana": "だいじょうぶですよ！わたしもへたですから。ただおんがくをきいてたのしみましょう。",
         "en": "Don't worry! I'm poor at it too. Let's just enjoy listening to music.",
-        "my": "タナカ: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "Don't worry! I'm poor at it too. Let's just enjoy listening to music.",
-        "myanmar": "Don't worry! I'm poor at it too. Let's just enjoy listening to music."
+        "my": "ရပါတယ်! ကျွန်တော်လည်း မကျွမ်းပါဘူး။ ဂီတလေးနားထောင်ရင်း ပျော်ကြတာပေါ့။",
+        "translationMy": "ရပါတယ်! ကျွန်တော်လည်း မကျွမ်းပါဘူး။ ဂီတလေးနားထောင်ရင်း ပျော်ကြတာပေါ့။",
+        "myanmar": "ရပါတယ်! ကျွန်တော်လည်း မကျွမ်းပါဘူး။ ဂီတလေးနားထောင်ရင်း ပျော်ကြတာပေါ့။"
       },
       {
         "speaker": "ワン",
         "ja": "そうですか。日本の歌を聴くのは大好きですから、行きます！",
         "kana": "そうですか。にほんのうたをきくのはだいすきですから、いきます！",
         "en": "Really? I love listening to Japanese songs, so I will come along!",
-        "my": "ワン: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "Really? I love listening to Japanese songs, so I will come along!",
-        "myanmar": "Really? I love listening to Japanese songs, so I will come along!"
+        "my": "ဟုတ်လား။ ဂျပန်သီချင်းနားထောင်ရတာ အရမ်းကြိုက်လို့ လိုက်ခဲ့မယ်။",
+        "translationMy": "ဟုတ်လား။ ဂျပန်သီချင်းနားထောင်ရတာ အရမ်းကြိုက်လို့ လိုက်ခဲ့မယ်။",
+        "myanmar": "ဟုတ်လား။ ဂျပန်သီချင်းနားထောင်ရတာ အရမ်းကြိုက်လို့ လိုက်ခဲ့မယ်။"
       }
     ],
     "questionIds": [

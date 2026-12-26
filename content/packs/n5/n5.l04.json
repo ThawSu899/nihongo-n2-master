@@ -1549,36 +1549,36 @@
         "ja": "すみません、こちらの図書館は何時から何時までですか。",
         "kana": "すみません、こちらのとしょかんはなんじからなんじまでですか。",
         "en": "Excuse me, what are the library's hours from opening to closing?",
-        "my": "利用者: အခြေခံစကားပြော လေ့ကျင့်ခန်း (1)",
-        "translationMy": "Excuse me, what are the library's hours from opening to closing?",
-        "myanmar": "Excuse me, what are the library's hours from opening to closing?"
+        "my": "တဆိတ်လောက်၊ ဒီစာကြည့်တိုက်က ဘယ်အချိန်ကနေ ဘယ်အချိန်အထိ ဖွင့်ပါသလဲ။",
+        "translationMy": "တဆိတ်လောက်၊ ဒီစာကြည့်တိုက်က ဘယ်အချိန်ကနေ ဘယ်အချိန်အထိ ဖွင့်ပါသလဲ။",
+        "myanmar": "တဆိတ်လောက်၊ ဒီစာကြည့်တိုက်က ဘယ်အချိန်ကနေ ဘယ်အချိန်အထိ ဖွင့်ပါသလဲ။"
       },
       {
         "speaker": "職員",
         "ja": "平日は午前九時から午後八時までです。",
         "kana": "へいじつはごぜんくじからごごはちじまでです。",
         "en": "On weekdays, it is open from 9:00 AM to 8:00 PM.",
-        "my": "職員: အခြေခံစကားပြော လေ့ကျင့်ခန်း (2)",
-        "translationMy": "On weekdays, it is open from 9:00 AM to 8:00 PM.",
-        "myanmar": "On weekdays, it is open from 9:00 AM to 8:00 PM."
+        "my": "ကြားရက်တွေမှာ မနက် ၉ နာရီကနေ ည ၈ နာရီအထိ ဖွင့်ပါတယ်။",
+        "translationMy": "ကြားရက်တွေမှာ မနက် ၉ နာရီကနေ ည ၈ နာရီအထိ ဖွင့်ပါတယ်။",
+        "myanmar": "ကြားရက်တွေမှာ မနက် ၉ နာရီကနေ ည ၈ နာရီအထိ ဖွင့်ပါတယ်။"
       },
       {
         "speaker": "利用者",
         "ja": "土曜日はどうですか。",
         "kana": "どようびはどうですか。",
         "en": "How about Saturdays?",
-        "my": "利用者: အခြေခံစကားပြော လေ့ကျင့်ခန်း (3)",
-        "translationMy": "How about Saturdays?",
-        "myanmar": "How about Saturdays?"
+        "my": "စနေနေ့တွေကျတော့ ဘယ်လိုလဲ။",
+        "translationMy": "စနေနေ့တွေကျတော့ ဘယ်လိုလဲ။",
+        "myanmar": "စနေနေ့တွေကျတော့ ဘယ်လိုလဲ။"
       },
       {
         "speaker": "職員",
         "ja": "土曜日は午前九時から午後五時までです。日曜日は休みです。",
         "kana": "どようびはごぜんくじからごごごじまでです。にちようびはやすみです。",
         "en": "On Saturdays, it is open from 9:00 AM to 5:00 PM. We are closed on Sundays.",
-        "my": "職員: အခြေခံစကားပြော လေ့ကျင့်ခန်း (4)",
-        "translationMy": "On Saturdays, it is open from 9:00 AM to 5:00 PM. We are closed on Sundays.",
-        "myanmar": "On Saturdays, it is open from 9:00 AM to 5:00 PM. We are closed on Sundays."
+        "my": "စနေနေ့မှာ မနက် ၉ နာရီကနေ ညနေ ၅ နာရီအထိပါ။ တနင်္ဂနွေနေ့ ပိတ်ပါတယ်။",
+        "translationMy": "စနေနေ့မှာ မနက် ၉ နာရီကနေ ညနေ ၅ နာရီအထိပါ။ တနင်္ဂနွေနေ့ ပိတ်ပါတယ်။",
+        "myanmar": "စနေနေ့မှာ မနက် ၉ နာရီကနေ ညနေ ၅ နာရီအထိပါ။ တနင်္ဂနွေနေ့ ပိတ်ပါတယ်။"
       }
     ],
     "questionIds": [
