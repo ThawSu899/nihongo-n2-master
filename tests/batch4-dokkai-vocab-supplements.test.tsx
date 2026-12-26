@@ -76,6 +76,26 @@ describe('Batch 4 Dokkai, Vocab, and Missing Everyday Kanji Supplements', () => 
     expect(html).toContain('N2 (7)');
   });
 
+  it('renders collapsible Burmese passage translation toggle collapsed by default when passageTranslationMy is provided', () => {
+    const sample = CURATED_DOKKAI_CATALOG[0];
+    const html = renderToString(
+      React.createElement(
+        GlobalShortcutProvider,
+        null,
+        React.createElement(DokkaiReaderWorkbench, {
+          passage: sample,
+          passageTranslationMy: 'စမ်းသပ် မြန်မာဘာသာပြန် စာပိုဒ်။',
+        })
+      )
+    );
+
+    expect(html).toContain('data-testid="dokkai-burmese-translation-toggle"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('မြန်မာဘာသာပြန် ပြရန်');
+    expect(html).not.toContain('data-testid="dokkai-burmese-translation-body"');
+    expect(html).not.toContain('စမ်းသပ် မြန်မာဘာသာပြန် စာပိုဒ်။');
+  });
+
   it('loads 43 missing everyday Kanji and 69 net-new N4-N2 vocab entries with deduplication', () => {
     expect(kanjiSupplementJson.kanjis.length).toBe(43);
     expect(SUPPLEMENT_KANJIS.length).toBe(43);
