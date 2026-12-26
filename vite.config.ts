@@ -64,37 +64,7 @@ export default defineConfig(() => {
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
-            // 1. Google Fonts stylesheets (Cache-First)
-            {
-              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'google-fonts-stylesheets',
-                expiration: {
-                  maxEntries: 20,
-                  maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            // 2. Google Fonts webfonts (Cache-First)
-            {
-              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-              handler: 'CacheFirst',
-              options: {
-                cacheName: 'gstatic-fonts-webfonts',
-                expiration: {
-                  maxEntries: 50,
-                  maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
-                },
-                cacheableResponse: {
-                  statuses: [0, 200],
-                },
-              },
-            },
-            // 2. Local self-hosted fonts including Noto Serif JP CJK subsets (Cache-First)
+            // 1. Local self-hosted fonts including Noto Serif JP CJK subsets (Cache-First)
             {
               urlPattern: /\.(?:woff2|woff)$/i,
               handler: 'CacheFirst',
@@ -109,7 +79,7 @@ export default defineConfig(() => {
                 },
               },
             },
-            // 3. Audio files - Choukai, Vocab & Kana sound files (Cache-First)
+            // 2. Audio files - Choukai, Vocab & Kana sound files (Cache-First)
             {
               urlPattern: /\.(?:mp3|wav|ogg|m4a|aac)$/i,
               handler: 'CacheFirst',
@@ -125,7 +95,7 @@ export default defineConfig(() => {
                 rangeRequests: true,
               },
             },
-            // 4. Curriculum JSON Packs & Chunks (N5, N4, N3, N2) (Cache-First)
+            // 3. Curriculum JSON Packs & Chunks (N5, N4, N3, N2) (Cache-First)
             {
               urlPattern: ({ url }) =>
                 url.pathname.includes('/content/') ||
@@ -143,7 +113,7 @@ export default defineConfig(() => {
                 },
               },
             },
-            // 5. App UI Assets - Scripts, Stylesheets, Workers (Cache-First for production hashed bundles only)
+            // 4. App UI Assets - Scripts, Stylesheets, Workers (Cache-First for production hashed bundles only)
             {
               urlPattern: ({ request, url }) =>
                 (request.destination === 'script' ||
@@ -164,7 +134,7 @@ export default defineConfig(() => {
                 },
               },
             },
-            // 6. Static UI Images and Icons (Cache-First)
+            // 5. Static UI Images and Icons (Cache-First)
             {
               urlPattern: ({ request, url }) =>
                 request.destination === 'image' ||
