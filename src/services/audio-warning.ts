@@ -37,26 +37,3 @@ export function formatAudioFileErrorMessage(reason?: 'missing' | 'autoplay' | 'r
   }
   return 'အသံဖိုင် ဖွင့်မရပါ (မရှိသေးခြင်း သို့မဟုတ် ကွန်ရက်ချို့ယွင်းမှု) — TTS ဖြင့် ပြောင်းဖွင့်နေပါသည်။';
 }
-
-/**
- * Attaches safe error reporting to a SpeechSynthesisUtterance so failures
- * never vanish silently.
- */
-export function attachTtsWarningHandler(
-  utterance: SpeechSynthesisUtterance,
-  onErrorDone?: () => void
-): void {
-  const prevOnError = utterance.onerror;
-  utterance.onerror = (event) => {
-    const wasCanceled = event.error === 'canceled' || event.error === 'interrupted';
-    if (!wasCanceled) {
-      console.warn('SpeechSynthesis error:', event.error);
-      emitAudioWarning(formatTtsErrorMessage(event.error));
-    }
-    if (typeof prevOnError === 'function') {
-      prevOnError.call(utterance, event);
-    } else if (!wasCanceled) {
-      onErrorDone?.();
-    }
-  };
-}
