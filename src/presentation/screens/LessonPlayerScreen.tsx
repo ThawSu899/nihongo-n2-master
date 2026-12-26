@@ -1,12 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Volume2,
   Check,
-  X,
-  AlertCircle,
-  HelpCircle,
-  Headphones,
   ArrowRight,
   ArrowLeft,
 } from 'lucide-react';
@@ -24,12 +19,9 @@ import { KanjiDrawer } from '../components/KanjiDrawer';
 import { InteractiveKanjiText } from '../components/InteractiveKanjiText';
 import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import {
-  TTS_SPEED_PRESETS,
   BLIND_LISTENING_STORAGE_KEY,
   AUDIO_SPEED_STORAGE_KEY,
   speakDirectJapanese,
-  extractPureJapaneseText,
-  extractSpeakableJapaneseFromQuestion,
   play3xLoopTts,
   Shadowing3xController,
 } from '../../domain/audio/tts-engine';
@@ -44,6 +36,9 @@ import { LessonNotesDrawer } from '../components/LessonNotesDrawer';
 import { Stage9ListeningPanel } from '../components/lesson/Stage9ListeningPanel';
 import { Stage12SrsCreationCard } from '../components/lesson/Stage12SrsCreationCard';
 import { Stage14OutcomeSection } from '../components/lesson/Stage14OutcomeSection';
+import { LessonAudioToolbar } from '../components/lesson/LessonAudioToolbar';
+import { LessonExerciseQuestionView } from '../components/lesson/LessonExerciseQuestionView';
+import { extractSpeakableJapaneseForStage } from '../components/lesson/lesson-speakable-text';
 import { NotebookLmBridgeModal } from '../components/NotebookLmBridgeModal';
 import {
   buildLessonSyncPayload,
@@ -529,103 +524,15 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
   // Smart Japanese Text Extractor Across All Stages 1–15
   const getCurrentSpeakableJapanese = useCallback((): string => {
-    // Stage 1: Goals & Introduction
-    if (currentStage === 1) {
-      const fromTitle = extractPureJapaneseText(pack.title);
-      if (fromTitle) return fromTitle;
-      const firstGrammar = pack.grammars?.[0]?.pattern;
-      if (firstGrammar) return extractPureJapaneseText(firstGrammar);
-      const firstVocab = pack.vocabularies?.[0];
-      return firstVocab ? (firstVocab.kana || firstVocab.ja) : '日本語';
-    }
-
-    // Stage 2: Vocabulary
-    if (currentStage === 2) {
-      const v = pack.vocabularies[vocabIndex] || pack.vocabularies[0];
-      return v ? (v.kana || v.ja) : '';
-    }
-
-    // Stage 3: Kanji
-    if (currentStage === 3) {
-      const k = pack.kanjis?.[0];
-      if (k) {
-        const reading = k.onyomi?.[0] || k.kunyomi?.[0] || '';
-        return reading ? `${k.char}、${reading}` : k.char;
-      }
-      return '';
-    }
-
-    // Stage 4: Grammar
-    if (currentStage === 4) {
-      const g = pack.grammars?.[0];
-      if (g) {
-        if (g.examples?.[0]?.sentenceId) {
-          const sent = pack.sentences.find((s) => s.id === g.examples[0].sentenceId);
-          if (sent) return sent.kana || sent.ja;
-        }
-        return extractPureJapaneseText(g.pattern) || g.pattern;
-      }
-      return '';
-    }
-
-    // Stage 5: Example Sentences
-    if (currentStage === 5) {
-      const s = pack.sentences[exerciseIndex % Math.max(1, pack.sentences.length)] || pack.sentences[0];
-      return s ? (s.kana || s.ja) : '';
-    }
-
-    // Stages with questions: Guided Practice (6), Active Recall (7), Mastery Questions (11), Lesson Test (13)
-    if ([6, 7, 11, 13].includes(currentStage)) {
-      const q = getCurrentQuestion();
-      const extracted = extractSpeakableJapaneseFromQuestion(q);
-      if (extracted) return extracted;
-    }
-
-    // Stage 8: Reading Comprehension
-    if (currentStage === 8) {
-      const q = getCurrentQuestion();
-      const qText = extractSpeakableJapaneseFromQuestion(q);
-      if (qText) return qText;
-      return extractPureJapaneseText(dokkaiPassage?.fullText || pack.reading?.text || '') || pack.reading?.kanaText || '';
-    }
-
-    // Stage 9: Listening Comprehension
-    if (currentStage === 9) {
-      const q = getCurrentQuestion();
-      const qText = extractSpeakableJapaneseFromQuestion(q);
-      if (qText) return qText;
-      return pack.listening?.transcript || '';
-    }
-
-    // Stage 10: Shadowing
-    if (currentStage === 10) {
-      const s = pack.sentences?.[0];
-      return s ? (s.kana || s.ja) : pack.listening?.transcript || '';
-    }
-
-    // Stage 12: SRS Cards
-    if (currentStage === 12) {
-      const v = pack.vocabularies[0];
-      return v ? (v.kana || v.ja) : '';
-    }
-
-    // Stage 14: Remediation
-    if (currentStage === 14) {
-      if (testIncorrectQuestions.length > 0) {
-        const q = testIncorrectQuestions[0];
-        const extracted = extractPureJapaneseText(q.prompt || q.promptMy || q.questionMy || '') || extractPureJapaneseText(q.answer);
-        if (extracted) return extracted;
-      }
-      return extractPureJapaneseText(pack.title) || '復習しましょう';
-    }
-
-    // Stage 15: Progress Update
-    if (currentStage === 15) {
-      return extractPureJapaneseText(pack.title) || 'お疲れ様でした';
-    }
-
-    const fallbackQ = getCurrentQuestion();
-    return extractSpeakableJapaneseFromQuestion(fallbackQ) || pack.vocabularies?.[0]?.ja || '';
+    return extractSpeakableJapaneseForStage({
+      currentStage,
+      pack,
+      vocabIndex,
+      exerciseIndex,
+      currentQuestion: getCurrentQuestion(),
+      dokkaiFullText: dokkaiPassage?.fullText,
+      testIncorrectQuestions,
+    });
   }, [currentStage, pack, vocabIndex, exerciseIndex, dokkaiPassage, testIncorrectQuestions]);
 
   const clearSentenceAutoTimer = useCallback(() => {
@@ -1437,94 +1344,17 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         />
 
         {/* Audio Toolbar: Multi-Speed TTS & Blind Listening Mode */}
-        <div className="pt-2.5 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center flex-wrap gap-1.5">
-            {/* Blind Listening Mode Toggle */}
-            <button
-              type="button"
-              onClick={toggleBlindListeningMode}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                blindListeningMode
-                  ? 'bg-primary text-primary-foreground border-primary shadow-2xs font-semibold'
-                  : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
-              }`}
-              title="Blind Listening Mode: Blurs/hides Japanese and Burmese text until audio completes or clicked"
-            >
-              <span aria-hidden="true">🎧</span>
-              <span>Blind Listening Mode (အသံအရင်နားထောင်မည်)</span>
-              {blindListeningMode && (
-                <span className="ml-1 text-[10px] bg-black/25 text-white px-1.5 py-0.5 rounded-md font-sans">
-                  ON
-                </span>
-              )}
-            </button>
-
-            {/* Play Button */}
-            <button
-              type="button"
-              onClick={() => speakCurrentSpeech()}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isSpeakingTts && !isLooping3x
-                  ? 'bg-primary text-primary-foreground border-primary shadow-2xs animate-pulse'
-                  : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
-              }`}
-              title="🔊 Play Japanese Audio for current stage (Keyboard shortcut: R)"
-            >
-              <span aria-hidden="true">🔊</span>
-              <span>အသံနားထောင်မည် (Play)</span>
-              <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-muted text-foreground border border-border font-mono text-[10px]">
-                R
-              </kbd>
-            </button>
-
-            {/* 3x Loop Button */}
-            <button
-              type="button"
-              onClick={handleToggle3xLoop}
-              className={`px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer font-myanmar leading-[1.68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                isLooping3x
-                  ? 'bg-success text-success-foreground border-success shadow-2xs animate-pulse'
-                  : 'bg-[var(--surface-subtle)] hover:bg-muted text-foreground border-border'
-              }`}
-              title="🔁 3x Loop: Plays Japanese text 3 times with a 1200ms pause between repetitions"
-            >
-              <span className={isLooping3x ? 'animate-spin' : ''} aria-hidden="true">🔁</span>
-              <span>{isLooping3x ? '3x Looping...' : '3x Loop'}</span>
-            </button>
-
-            {/* NotebookLM One-Click Bridge Button */}
-            <button
-              type="button"
-              data-testid="open-notebooklm-bridge"
-              onClick={() => setIsNotebookLmOpen(true)}
-              className="px-3 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition cursor-pointer bg-[var(--tone-indigo-bg)] hover:brightness-95 text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              title="Open NotebookLM Audio Overview Bridge"
-            >
-              <Headphones className="w-3.5 h-3.5 shrink-0" />
-              <span>NotebookLM</span>
-            </button>
-          </div>
-
-          {/* Speed Presets */}
-          <div className="flex items-center gap-1 bg-[var(--surface-subtle)] px-2 py-1 rounded-xl border border-border">
-            <span className="text-[10px] text-muted-foreground font-mono mr-1">Speed:</span>
-            {TTS_SPEED_PRESETS.map((preset) => (
-              <button
-                key={preset.rate}
-                type="button"
-                onClick={() => handleSelectSpeed(preset.rate)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] transition cursor-pointer font-myanmar leading-[1.68] whitespace-nowrap ${
-                  playbackRate === preset.rate
-                    ? 'bg-primary text-primary-foreground font-bold shadow-2xs'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
-                title={preset.labelBurmese}
-              >
-                {preset.labelBurmese}
-              </button>
-            ))}
-          </div>
-        </div>
+        <LessonAudioToolbar
+          blindListeningMode={blindListeningMode}
+          isSpeakingTts={isSpeakingTts}
+          isLooping3x={isLooping3x}
+          playbackRate={playbackRate}
+          onToggleBlindMode={toggleBlindListeningMode}
+          onPlayCurrent={() => speakCurrentSpeech()}
+          onToggle3xLoop={handleToggle3xLoop}
+          onOpenNotebookLm={() => setIsNotebookLmOpen(true)}
+          onSelectSpeed={handleSelectSpeed}
+        />
       </PaperCard>
 
       {/* Sticky Multi-Layer Active Recall Masking Bar */}
@@ -1716,267 +1546,34 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               {/* Question Box */}
               {(() => {
                 const q = getCurrentQuestion();
-                if (!q) {
-                  return (
-                    <div className="text-center py-8 space-y-3">
-                      <p className="text-muted-foreground text-xs font-myanmar leading-relaxed">
-                        အဆင့်ပြီးဆုံးပါပြီ — နောက်ထပ်မေးခွန်း မရှိတော့ပါ။
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handleNextQuestion}
-                        className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold cursor-pointer shadow-2xs font-myanmar"
-                      >
-                        နောက်တစ်ဆင့်သို့ ဆက်သွားမည် →
-                      </button>
-                    </div>
-                  );
-                }
-
                 return (
-                  <div className="space-y-4">
-                    <div className="text-base font-semibold text-foreground flex items-start justify-between gap-3">
-                      <div className="space-y-1.5 min-w-0">
-                        <span className="leading-relaxed font-myanmar block py-0.5">
-                          {q.promptMy || q.questionMy || q.prompt}
-                        </span>
-                        {q.promptMy && q.prompt !== q.promptMy && (
-                          <span className="text-xs sm:text-sm text-muted-foreground font-japanese block leading-relaxed">
-                            {q.prompt}
-                          </span>
-                        )}
-                      </div>
-                      {q.audio && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const hasJaInPrompt = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(q.prompt);
-                            const targetText = hasJaInPrompt
-                              ? q.prompt
-                              : (q.explanation && /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(q.explanation)
-                                  ? q.explanation
-                                  : (q.choices?.find((c) => /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(c)) || q.prompt));
-
-                            if (isPlaying && currentPlayingText === targetText) {
-                              stop();
-                            } else {
-                              play(targetText, q.audio);
-                            }
-                          }}
-                          className={`p-2 rounded-xl transition shrink-0 cursor-pointer flex items-center gap-1.5 ${
-                            isPlaying && (currentPlayingText === q.prompt || (q.explanation && currentPlayingText === q.explanation))
-                              ? 'bg-primary text-primary-foreground ring-2 ring-primary/40 shadow-xs animate-pulse'
-                              : 'bg-card hover:bg-muted border border-border text-foreground shadow-2xs'
-                          }`}
-                          title="Play question audio [Space]"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                          <kbd className="text-[10px] px-1 rounded bg-muted border border-border font-mono text-muted-foreground">
-                            {getDisplayBadge('PLAY_AUDIO')}
-                          </kbd>
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Multiple choice options (2×2 tactile tiles) */}
-                    {q.choices && q.choices.length > 0 ? (
-                      <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
-                        {assessmentSession.getOptions(q).map((opt, i) => {
-                          const isSelected = selectedOption?.id === opt.id;
-                          const isCorrectTile = Boolean(
-                            feedback && (opt.text === q.answer || (isSelected && feedback.isCorrect))
-                          );
-                          const isWrongSelectedTile = Boolean(
-                            feedback && isSelected && !feedback.isCorrect
-                          );
-
-                          let tileClass =
-                            'bg-card border-border border-b-[var(--border-strong)] text-foreground hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] shadow-2xs';
-                          if (isCorrectTile) {
-                            tileClass =
-                              'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] border-b-emerald-600 text-[var(--tone-emerald-fg)] ring-1 ring-emerald-500/25 shadow-2xs';
-                          } else if (isWrongSelectedTile) {
-                            tileClass =
-                              'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] border-b-rose-600 text-[var(--tone-rose-fg)] shadow-2xs';
-                          } else if (feedback) {
-                            tileClass =
-                              'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-60';
-                          } else if (isSelected) {
-                            tileClass =
-                              'bg-[var(--tone-indigo-bg)] border-[var(--tone-indigo-border)] border-b-indigo-600 text-[var(--tone-indigo-fg)] ring-1 ring-indigo-500/30 shadow-xs';
-                          }
-
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              onClick={() => !feedback && setSelectedOption(opt)}
-                              disabled={Boolean(feedback)}
-                              className={`min-h-[72px] sm:min-h-[80px] p-3.5 sm:p-4 rounded-2xl border border-b-[3px] text-left text-xs font-medium transition-all flex items-center justify-between gap-2 cursor-pointer active:translate-y-[1px] active:border-b-2 disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${tileClass}`}
-                            >
-                              <span className="flex items-center min-w-0">
-                                <kbd
-                                  className={`w-6 h-6 rounded-lg border text-[11px] flex items-center justify-center mr-2.5 font-mono font-bold shrink-0 ${
-                                    isSelected && !feedback
-                                      ? 'bg-primary border-primary text-primary-foreground'
-                                      : isCorrectTile
-                                      ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
-                                      : isWrongSelectedTile
-                                      ? 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
-                                      : 'bg-[var(--surface-subtle)] border-border text-muted-foreground'
-                                  }`}
-                                >
-                                  {i + 1}
-                                </kbd>
-                                <span className="font-japanese text-sm leading-relaxed break-words">
-                                  {opt.text}
-                                </span>
-                              </span>
-                              {isCorrectTile && <Check className="w-4 h-4 shrink-0" />}
-                              {isWrongSelectedTile && <X className="w-4 h-4 shrink-0" />}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      /* Typed Recall input with romaji -> kana assistance */
-                      <div className="space-y-2">
-                        <input
-                          type="text"
-                          value={userTypedInput}
-                          onChange={(e) => setUserTypedInput(e.target.value)}
-                          placeholder="ဂျပန်ဘာသာဖြင့် ရိုက်ထည့်ပါ (Romaji ရိုက်လျှင် Kana သို့ ပြောင်းလဲပေးပါမည်)..."
-                          disabled={Boolean(feedback)}
-                          autoFocus
-                          className="w-full bg-[var(--surface-subtle)] border border-border rounded-2xl px-4 py-3.5 text-sm text-foreground font-japanese focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary shadow-2xs"
-                        />
-                        <span className="text-[10px] text-muted-foreground block font-myanmar leading-relaxed">
-                          အကြံပြုချက်: Romaji တိုက်ရိုက်ရိုက်နိုင်ပါသည် (ဥပမာ &quot;watashi&quot; -&gt; &quot;わたし&quot;)။
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Hint option if guided practice */}
-                    {currentStage === 6 && !usedHint && !feedback && (
-                      <button
-                        type="button"
-                        onClick={() => setUsedHint(true)}
-                        className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition cursor-pointer font-myanmar"
-                      >
-                        <HelpCircle className="w-3.5 h-3.5" />
-                        <span>အရိပ်အမြွက် ကြည့်မည် (အမှတ်လျော့နိုင်ပါသည်)</span>
-                      </button>
-                    )}
-                    {usedHint && (q.hintMy || q.hint || q.explanationMy) && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-xs text-[var(--tone-amber-fg)] bg-[var(--tone-amber-bg)] p-3.5 rounded-xl border border-[var(--tone-amber-border)] font-myanmar leading-relaxed"
-                      >
-                        {q.hintMy || (q.hint ? `အရိပ်အမြွက်: ${q.hint}` : q.explanationMy || q.explanation)}
-                      </motion.div>
-                    )}
-
-                    {/* Matching Learner Trap Warning Card (言わない!) */}
-                    {(() => {
-                      const matchingTrap = getMatchingMistakeForQuestion(q);
-                      if (!matchingTrap) return null;
-                      return (
-                        <div className="bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] rounded-2xl p-3.5 space-y-1.5 text-xs font-myanmar">
-                          <div className="flex items-center justify-between text-[var(--tone-amber-fg)] font-bold">
-                            <span className="flex items-center gap-1.5">
-                              <AlertCircle className="w-4 h-4 shrink-0" />
-                              <span>⚠️ သတိပြုရန် (Common Learner Trap / 言わない!)</span>
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setReferenceTab('mistakes');
-                                setIsReferenceOpen(true);
-                              }}
-                              className="text-[11px] text-[var(--tone-amber-fg)] hover:underline font-mono flex items-center gap-0.5 cursor-pointer"
-                            >
-                              <span>Rule</span>
-                              <ArrowRight className="w-3 h-3" />
-                            </button>
-                          </div>
-                          <div className="text-foreground font-medium leading-relaxed py-0.5">
-                            {matchingTrap.warningBurmese}
-                          </div>
-                          <p className="text-[11px] text-muted-foreground leading-relaxed py-0.5">
-                            {matchingTrap.detailedExplanationMy}
-                          </p>
-                        </div>
-                      );
-                    })()}
-
-                    {/* Submit / Docked Full-Width Feedback Bar */}
-                    <AnimatePresence mode="wait">
-                      {!feedback ? (
-                        <div key="check-cta" className="pt-2">
-                          <button
-                            type="button"
-                            onClick={handleCheckAnswer}
-                            disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
-                            className="w-full py-3.5 rounded-2xl bg-primary hover:brightness-95 disabled:opacity-40 text-primary-foreground font-semibold text-xs tracking-wide transition border border-b-[3px] border-black/20 active:translate-y-[1px] active:border-b-2 shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            <span>အဖြေစစ်ဆေးမည် (Check)</span>
-                            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
-                              {getDisplayBadge('SUBMIT_ANSWER')}
-                            </kbd>
-                          </button>
-                        </div>
-                      ) : (
-                        <motion.div
-                          key="docked-feedback-bar"
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-4 px-6 sm:px-8 py-4 sm:py-5 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                            feedback.isCorrect
-                              ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
-                              : 'bg-[var(--tone-rose-bg)] border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)]'
-                          }`}
-                        >
-                          <div className="space-y-1 min-w-0 flex-1">
-                            <div className="font-bold flex items-center gap-2 text-sm font-myanmar">
-                              {feedback.isCorrect ? (
-                                <>
-                                  <Check className="w-4 h-4 shrink-0" />
-                                  <span>အဖြေမှန် (Correct!)</span>
-                                </>
-                              ) : (
-                                <>
-                                  <X className="w-4 h-4 shrink-0" />
-                                  <span>အဖြေမှား (အဖြေမှန်: {q.answer})</span>
-                                </>
-                              )}
-                            </div>
-                            <p className="text-xs leading-relaxed font-myanmar py-0.5 text-foreground">
-                              {q.explanationMy || feedback.explanation}
-                            </p>
-                          </div>
-
-                          <Button
-                            type="button"
-                            data-testid="exercise-next-btn"
-                            variant={feedback.isCorrect ? 'primary' : 'urgent'}
-                            size="md"
-                            onClick={handleNextQuestion}
-                            className="shrink-0 w-full sm:w-auto font-myanmar"
-                          >
-                            <span>
-                              {currentStage === 9
-                                ? getStage9NextButtonLabel(exerciseIndex, listeningQuestions.length)
-                                : 'နောက်မေးခွန်းသို့ (Next) →'}
-                            </span>
-                            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/20 border border-white/25 font-mono text-white">
-                              {getDisplayBadge('NEXT_ITEM')}
-                            </kbd>
-                          </Button>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                  <LessonExerciseQuestionView
+                    question={q}
+                    currentStage={currentStage}
+                    stage9NextLabel={getStage9NextButtonLabel(exerciseIndex, listeningQuestions.length)}
+                    options={q ? assessmentSession.getOptions(q) : []}
+                    selectedOption={selectedOption}
+                    userTypedInput={userTypedInput}
+                    usedHint={usedHint}
+                    feedback={feedback}
+                    isPlaying={isPlaying}
+                    currentPlayingText={currentPlayingText}
+                    matchingTrap={q ? getMatchingMistakeForQuestion(q) : null}
+                    playAudioBadge={getDisplayBadge('PLAY_AUDIO')}
+                    submitBadge={getDisplayBadge('SUBMIT_ANSWER')}
+                    nextBadge={getDisplayBadge('NEXT_ITEM')}
+                    onSelectOption={setSelectedOption}
+                    onTypedInputChange={setUserTypedInput}
+                    onShowHint={() => setUsedHint(true)}
+                    onOpenMistakesRef={() => {
+                      setReferenceTab('mistakes');
+                      setIsReferenceOpen(true);
+                    }}
+                    onPlayQuestionAudio={(targetText, audio) => play(targetText, audio)}
+                    onStopAudio={stop}
+                    onCheckAnswer={handleCheckAnswer}
+                    onNextQuestion={handleNextQuestion}
+                  />
                 );
               })()}
             </PaperCard>
