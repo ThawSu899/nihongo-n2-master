@@ -1533,6 +1533,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
           {/* Lesson Selector */}
           <select
+            aria-label="Select lesson context"
             value={selectedLessonId}
             onChange={(e) => setSelectedLessonId(e.target.value)}
             className="text-[11px] bg-card border border-border rounded-xl px-2 py-2 text-foreground focus:outline-none focus:border-indigo-500 shadow-xs max-w-[130px] sm:max-w-[165px] shrink-0 font-myanmar leading-[1.68]"
@@ -1926,6 +1927,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                         <div className="space-y-2 min-w-[240px]">
                           <textarea
                             data-testid="aitutor-edit-textarea"
+                            aria-label="Edit message"
                             rows={2}
                             value={editingMessageDraft}
                             onChange={(e) => setEditingMessageDraft(e.target.value)}
@@ -2233,6 +2235,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 <div className="relative flex-1">
                   <textarea
                     ref={textareaRef}
+                    aria-label="Ask AI Tutor message"
                     rows={2}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}

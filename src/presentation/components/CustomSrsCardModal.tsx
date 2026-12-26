@@ -154,8 +154,9 @@ export const CustomSrsCardModal: React.FC<CustomSrsCardModalProps> = ({
       {mode === 'single' ? (
         <div className="space-y-3 text-xs">
           <div>
-            <label className="block font-medium text-foreground mb-1">Japanese (Word / Kanji) *</label>
+            <label htmlFor="custom-srs-prompt-input" className="block font-medium text-foreground mb-1">Japanese (Word / Kanji) *</label>
             <input
+              id="custom-srs-prompt-input"
               data-testid="custom-srs-prompt-input"
               type="text"
               value={prompt}
@@ -165,8 +166,9 @@ export const CustomSrsCardModal: React.FC<CustomSrsCardModalProps> = ({
             />
           </div>
           <div>
-            <label className="block font-medium text-foreground mb-1">Reading (Kana)</label>
+            <label htmlFor="custom-srs-reading-input" className="block font-medium text-foreground mb-1">Reading (Kana)</label>
             <input
+              id="custom-srs-reading-input"
               data-testid="custom-srs-reading-input"
               type="text"
               value={reading}
@@ -176,10 +178,11 @@ export const CustomSrsCardModal: React.FC<CustomSrsCardModalProps> = ({
             />
           </div>
           <div>
-            <label className="block font-medium text-foreground mb-1 font-myanmar leading-[1.68] py-0.5">
+            <label htmlFor="custom-srs-meaning-input" className="block font-medium text-foreground mb-1 font-myanmar leading-[1.68] py-0.5">
               မြန်မာ / English အဓိပ္ပာယ် *
             </label>
             <input
+              id="custom-srs-meaning-input"
               data-testid="custom-srs-meaning-input"
               type="text"
               value={meaningMy}
@@ -189,8 +192,9 @@ export const CustomSrsCardModal: React.FC<CustomSrsCardModalProps> = ({
             />
           </div>
           <div>
-            <label className="block font-medium text-foreground mb-1">Example Sentence (Optional)</label>
+            <label htmlFor="custom-srs-example-input" className="block font-medium text-foreground mb-1">Example Sentence (Optional)</label>
             <input
+              id="custom-srs-example-input"
               type="text"
               value={exampleSentence}
               onChange={(e) => setExampleSentence(e.target.value)}
@@ -206,6 +210,7 @@ export const CustomSrsCardModal: React.FC<CustomSrsCardModalProps> = ({
           </p>
           <textarea
             data-testid="custom-srs-tsv-input"
+            aria-label="Bulk TSV cards input"
             rows={5}
             value={tsvText}
             onChange={(e) => setTsvText(e.target.value)}

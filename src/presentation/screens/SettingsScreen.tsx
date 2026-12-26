@@ -691,8 +691,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground block">Furigana Display Policy</label>
+            <label htmlFor="settings-furigana-policy-select" className="text-xs font-medium text-foreground block">Furigana Display Policy</label>
             <select
+              id="settings-furigana-policy-select"
               value={profile.furiganaMode}
               onChange={(e) => handleChange('furiganaMode', e.target.value)}
               className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
@@ -704,8 +705,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground block">Explanation Language</label>
+            <label htmlFor="settings-explanation-lang-select" className="text-xs font-medium text-foreground block">Explanation Language</label>
             <select
+              id="settings-explanation-lang-select"
               value={profile.explanationLang}
               onChange={(e) => handleChange('explanationLang', e.target.value)}
               className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
@@ -751,8 +753,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground block">Daily Study Target</label>
+            <label htmlFor="settings-daily-target-select" className="text-xs font-medium text-foreground block">Daily Study Target</label>
             <select
+              id="settings-daily-target-select"
               data-testid="settings-daily-target-select"
               value={profile.dailyTargetMinutes}
               onChange={(e) => {
@@ -780,8 +783,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-foreground block">Daily Rollover Hour</label>
+            <label htmlFor="settings-rollover-hour-select" className="text-xs font-medium text-foreground block">Daily Rollover Hour</label>
             <select
+              id="settings-rollover-hour-select"
               value={profile.dayRolloverHour}
               onChange={(e) => handleChange('dayRolloverHour', Number(e.target.value))}
               className="w-full bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"

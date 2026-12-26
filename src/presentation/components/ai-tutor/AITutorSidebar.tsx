@@ -74,6 +74,7 @@ export const AITutorSidebar: React.FC<AITutorSidebarProps> = React.memo(
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-muted-foreground" />
             <input
               type="text"
+              aria-label="Search conversations"
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="စကားပြောဆိုမှု ရှာဖွေမည်..."
@@ -121,6 +122,7 @@ export const AITutorSidebar: React.FC<AITutorSidebarProps> = React.memo(
                         >
                           <input
                             type="text"
+                            aria-label="Rename conversation title"
                             value={editingTitle}
                             onChange={(e) => onEditingTitleChange(e.target.value)}
                             onKeyDown={(e) => {

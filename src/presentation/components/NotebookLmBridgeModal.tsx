@@ -567,6 +567,7 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
             <textarea
               readOnly
               rows={6}
+              aria-label="NotebookLM manual copy text"
               value={manualCopyKind === 'source' ? sourceMarkdown : audioPrompt}
               onFocus={(e) => e.currentTarget.select()}
               className="w-full bg-card border border-border rounded-xl p-2.5 text-[11px] font-mono text-foreground resize-y"
