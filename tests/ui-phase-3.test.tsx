@@ -98,12 +98,15 @@ describe('UI Phase 3: Hanko Stamp, Confetti Guard, Noto Serif JP (400/700) & Duo
     expect(ran).toBe(false);
   });
 
-  it('src/main.tsx imports only weights 400 and 700 of @fontsource/noto-serif-jp', () => {
-    const mainSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/main.tsx'), 'utf8');
-    expect(mainSrc).toContain("@fontsource/noto-serif-jp/400.css");
-    expect(mainSrc).toContain("@fontsource/noto-serif-jp/700.css");
-    expect(mainSrc).not.toContain("@fontsource/noto-serif-jp/500.css");
-    expect(mainSrc).not.toContain("@fontsource/noto-serif-jp/900.css");
+  it('src/services/lazy-fonts.ts imports only weights 400 and 700 of @fontsource/noto-serif-jp', () => {
+    const lazyFontsSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/services/lazy-fonts.ts'),
+      'utf8'
+    );
+    expect(lazyFontsSrc).toContain("@fontsource/noto-serif-jp/400.css");
+    expect(lazyFontsSrc).toContain("@fontsource/noto-serif-jp/700.css");
+    expect(lazyFontsSrc).not.toContain("@fontsource/noto-serif-jp/500.css");
+    expect(lazyFontsSrc).not.toContain("@fontsource/noto-serif-jp/900.css");
   });
 
   it('Duotone JapaneseIllustration SVGs render across Daruma, Fuji, Scroll & EmptyStateCard', () => {

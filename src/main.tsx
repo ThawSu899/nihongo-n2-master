@@ -5,8 +5,6 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/noto-sans-myanmar/400.css';
 import '@fontsource/noto-sans-myanmar/500.css';
 import '@fontsource/noto-sans-myanmar/600.css';
-import '@fontsource/noto-serif-jp/400.css';
-import '@fontsource/noto-serif-jp/700.css';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
@@ -43,4 +41,17 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </GlobalShortcutProvider>
 );
+
+// Load sliced Noto Serif JP (400/700) asynchronously after first paint so
+// ~185.5 KiB of @font-face rules never block initial render.
+if (typeof window !== 'undefined') {
+  const loadSerifFonts = () => {
+    void import('./services/lazy-fonts');
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadSerifFonts, { timeout: 2000 });
+  } else {
+    globalThis.setTimeout(loadSerifFonts, 1500);
+  }
+}
 
