@@ -216,6 +216,7 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
 
               <textarea
                 ref={textareaRef}
+                aria-label="Personal lesson notes"
                 value={notes}
                 onChange={handleNotesChange}
                 onKeyDown={(e) => {

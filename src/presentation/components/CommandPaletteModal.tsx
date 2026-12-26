@@ -493,6 +493,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         <input
           ref={inputRef}
           type="text"
+          aria-label="Search commands, lessons, and items"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search Kanji, Vocabulary, N2 Grammar, or Leeches (e.g. 契, 把握, 契機, わけには)..."

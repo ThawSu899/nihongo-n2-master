@@ -247,8 +247,9 @@ export const SettingsNotificationsSection: React.FC<SettingsNotificationsSection
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-foreground block">Quiet Hours Start</label>
+          <label htmlFor="settings-quiet-hours-start" className="text-xs font-medium text-foreground block">Quiet Hours Start</label>
           <input
+            id="settings-quiet-hours-start"
             type="time"
             value={notificationSettings.quietHoursStart || '22:00'}
             onChange={(e) =>
@@ -262,8 +263,9 @@ export const SettingsNotificationsSection: React.FC<SettingsNotificationsSection
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-foreground block">Quiet Hours End</label>
+          <label htmlFor="settings-quiet-hours-end" className="text-xs font-medium text-foreground block">Quiet Hours End</label>
           <input
+            id="settings-quiet-hours-end"
             type="time"
             value={notificationSettings.quietHoursEnd || '07:00'}
             onChange={(e) =>

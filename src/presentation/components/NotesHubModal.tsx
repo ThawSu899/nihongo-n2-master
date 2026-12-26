@@ -448,6 +448,7 @@ export const NotesHubModal: React.FC<NotesHubModalProps> = ({
           <input
             data-testid="notes-hub-search"
             type="text"
+            aria-label="Search saved lesson notes"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search notes, topics, lesson ID..."

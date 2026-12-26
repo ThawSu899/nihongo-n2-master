@@ -319,6 +319,7 @@ export const SettingsNotebookLmSection: React.FC<SettingsNotebookLmSectionProps>
             <input
               type="text"
               data-testid="notebooklm-slot-label-input"
+              aria-label="New NotebookLM slot label"
               value={newSlotLabel}
               onChange={(e) => setNewSlotLabel(e.target.value)}
               placeholder="Slot label (e.g. N2 Master)"
@@ -327,6 +328,7 @@ export const SettingsNotebookLmSection: React.FC<SettingsNotebookLmSectionProps>
             <input
               type="url"
               data-testid="notebooklm-slot-url-input"
+              aria-label="New NotebookLM slot URL"
               value={newSlotUrl}
               onChange={(e) => setNewSlotUrl(e.target.value)}
               placeholder="https://notebooklm.google.com/notebook/..."
