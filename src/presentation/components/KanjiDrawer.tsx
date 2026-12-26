@@ -421,7 +421,8 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedComponent(null)}
-                        className="text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
+                        aria-label="Clear selected component"
+                        className="relative text-muted-foreground hover:text-foreground p-0.5 cursor-pointer after:content-[''] after:absolute after:-inset-2.5"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>

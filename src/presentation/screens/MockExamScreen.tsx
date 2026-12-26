@@ -1289,7 +1289,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                 }
               >
                 <span>{currentAnswer?.isFlagged ? 'အလံပြထားသည်' : 'အလံပြရန်'}</span>
-                <kbd className="hidden sm:inline text-[9px] bg-[var(--surface-subtle)] px-1 py-0.2 rounded text-muted-foreground border border-border">
+                <kbd className="hidden sm:inline text-[10px] bg-[var(--surface-subtle)] px-1 py-0.2 rounded text-muted-foreground border border-border">
                   F
                 </kbd>
               </Button>

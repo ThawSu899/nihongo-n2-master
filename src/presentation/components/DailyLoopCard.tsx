@@ -257,7 +257,7 @@ export const DailyLoopCard: React.FC<DailyLoopCardProps> = ({
                 onClick={() => handleToggle(taskId)}
                 aria-label={`${meta.titleMy} ပြီးစီးကြောင်း မှတ်သားမည်`}
                 aria-pressed={isDone}
-                className="shrink-0 cursor-pointer text-muted-foreground hover:text-primary transition p-0.5"
+                className="relative shrink-0 cursor-pointer text-muted-foreground hover:text-primary transition p-0.5 after:content-[''] after:absolute after:-inset-2.5"
               >
                 {isDone ? (
                   <CheckCircle2 className="w-5 h-5 text-[var(--tone-emerald-fg)]" />

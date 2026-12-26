@@ -169,7 +169,7 @@ export const UIFeedbackProvider: React.FC<{ children: ReactNode }> = ({ children
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Dismiss notification"
-              className="p-0.5 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
+              className="relative p-0.5 rounded-lg text-muted-foreground hover:text-foreground cursor-pointer shrink-0 after:content-[''] after:absolute after:-inset-2.5"
             >
               <X className="w-3.5 h-3.5" />
             </button>

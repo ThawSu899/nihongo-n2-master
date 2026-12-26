@@ -294,15 +294,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </code>
         ), question formation, and kanji in context (
         <ruby>
-          学<rt className="text-[9px]">がく</rt>
+          学<rt className="text-[10px]">がく</rt>
         </ruby>
         ,{' '}
         <ruby>
-          生<rt className="text-[9px]">せい</rt>
+          生<rt className="text-[10px]">せい</rt>
         </ruby>
         ,{' '}
         <ruby>
-          先<rt className="text-[9px]">せん</rt>
+          先<rt className="text-[10px]">せん</rt>
         </ruby>
         ).
       </>

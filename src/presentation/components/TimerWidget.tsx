@@ -122,8 +122,9 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
               <button
                 type="button"
                 onClick={isRunning ? onPause : onResume}
-                className="absolute inset-0 m-auto w-5 h-5 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground transition cursor-pointer"
+                className="absolute inset-0 m-auto w-5 h-5 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground transition cursor-pointer after:content-[''] after:absolute after:-inset-3"
                 title={isRunning ? 'Pause Timer' : 'Resume Timer'}
+                aria-label={isRunning ? 'Pause Timer' : 'Resume Timer'}
               >
                 {isRunning ? (
                   <Pause className="w-2.5 h-2.5 fill-current" />
@@ -225,8 +226,9 @@ export const TimerWidget: React.FC<TimerWidgetProps> = ({
               <button
                 type="button"
                 onClick={isRunning ? onPause : onResume}
-                className="absolute inset-0 m-auto w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground transition cursor-pointer"
+                className="absolute inset-0 m-auto w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground transition cursor-pointer after:content-[''] after:absolute after:-inset-2.5"
                 title={isRunning ? 'Pause Timer' : 'Resume Timer'}
+                aria-label={isRunning ? 'Pause Timer' : 'Resume Timer'}
               >
                 {isRunning ? (
                   <Pause className="w-3 h-3 fill-current" />

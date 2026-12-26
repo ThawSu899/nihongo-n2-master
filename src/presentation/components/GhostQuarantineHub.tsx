@@ -279,7 +279,7 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
                             title={`Stage ${s}: +${intervalHours}h`}
                           >
                             <span>S{s}</span>
-                            <span className="text-[9px] font-normal opacity-80">
+                            <span className="text-[10px] font-normal opacity-80">
                               {intervalHours}h
                             </span>
                           </div>

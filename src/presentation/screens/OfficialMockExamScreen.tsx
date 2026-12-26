@@ -554,7 +554,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
           >
             <Clock className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <div className="text-right">
-              <div className="text-[9px] uppercase tracking-wider text-muted-foreground leading-tight">
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground leading-tight">
                 Section Left
               </div>
               <div className="text-xs sm:text-sm font-bold leading-none">
