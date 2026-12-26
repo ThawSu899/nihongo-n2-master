@@ -86,7 +86,7 @@ export const ActiveRecallMaskingBar: React.FC<ActiveRecallMaskingBarProps> = ({
     <div
       className={`${
         sticky
-          ? 'sticky top-[53px] z-10 backdrop-blur-md bg-card/95'
+          ? 'sticky top-[53px] z-10 bg-card md:bg-card/95 md:backdrop-blur-md'
           : 'bg-card'
       } border border-border rounded-2xl p-2.5 sm:p-3 shadow-2xs transition-colors ${className}`}
       role="region"

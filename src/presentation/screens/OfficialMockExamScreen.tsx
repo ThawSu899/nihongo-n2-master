@@ -509,7 +509,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
       {/* =========================================================================
           TOP FORMAL EXAM HEADER
          ========================================================================= */}
-      <header className="sticky top-0 z-40 bg-card/95 backdrop-blur border-b border-border px-3 sm:px-4 py-2.5 shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+      <header className="sticky top-0 z-40 bg-card border-b border-border px-3 sm:px-4 py-2.5 shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
         {/* Left: Exam branding & Active Section Badge */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 sm:flex-initial">
           <Button
