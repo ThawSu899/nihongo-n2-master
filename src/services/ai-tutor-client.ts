@@ -1,10 +1,12 @@
-import {
+import type {
   AITutorRequest,
   AITutorResponse,
   CompactLessonContext,
+} from '../../server/gemini-tutor-service';
+import {
   FREEMODEL_ENDPOINT,
   assembleSystemInstruction,
-} from '../../server/gemini-tutor-service';
+} from './ai-tutor-prompt';
 import { LessonPack } from '../domain/models/types';
 
 export { FREEMODEL_ENDPOINT };
