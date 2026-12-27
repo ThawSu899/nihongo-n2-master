@@ -2,6 +2,11 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.10] — 2026-12-27
+
+### Fixed
+- **Mobile `SegmentedControl` Scrollbar (`src/presentation/components/ui/SegmentedControl.tsx`):** Added `no-scrollbar` to `layout === 'scroll'` so `Ask AI | Grammar Tutor` and other scrollable tab strips hide visible scrollbar chrome cleanly on Windows and mobile (verified live on Vercel `index-D-zgu48P.js` at `375x812`: tablist height `53.81px → 43.81px`, zero visible scrollbars, zero console errors).
+
 ## [1.3.9] — 2026-12-27
 
 ### Performance
