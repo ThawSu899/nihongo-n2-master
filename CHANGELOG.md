@@ -2,6 +2,12 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.13] — 2026-12-27
+
+### Added
+- **Official Mock Exam `A- / A / A+` Japanese Font-Size Switcher (`OfficialMockExamScreen.tsx`):** Added persistent text-size controls sharing `nihongo_mock_jp_font_v1` with `MockExamScreen.tsx`, scaling passages, prompts, and choices across Dokkai, Choukai, and Language Knowledge sections.
+- **`SuspendedCardsModal` Level Filter & Batch Unsuspend (`SuspendedCardsModal.tsx`, `SRSReviewScreen.tsx`, `srs-preferences.ts`, `tests/suspended-cards-manager.test.tsx`):** Added `ALL / N5 / N4 / N3 / N2` level filtering, per-row selection checkboxes, `Select visible` toggle, and atomic `unsuspendSrsCardIds` batch restore without touching FSRS scheduling or IndexedDB learner records.
+
 ## [1.3.12] — 2026-12-27
 
 ### Fixed & Accessibility
