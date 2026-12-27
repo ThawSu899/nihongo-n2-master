@@ -99,6 +99,15 @@ export function unsuspendSrsCardId(cardId: string): Set<string> {
   return next;
 }
 
+export function unsuspendSrsCardIds(cardIds: string[]): Set<string> {
+  const next = getSuspendedSrsCardIds();
+  for (const id of cardIds) {
+    next.delete(id);
+  }
+  writeSuspendedIds(next);
+  return next;
+}
+
 export function clearSuspendedSrsCardIds(): Set<string> {
   const empty = new Set<string>();
   writeSuspendedIds(empty);

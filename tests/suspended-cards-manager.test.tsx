@@ -6,6 +6,7 @@ import {
   getSuspendedSrsCardIds,
   suspendSrsCardId,
   unsuspendSrsCardId,
+  unsuspendSrsCardIds,
   clearSuspendedSrsCardIds,
 } from '../src/services/srs-preferences';
 import { SuspendedCardsModal } from '../src/presentation/components/SuspendedCardsModal';
@@ -47,6 +48,18 @@ describe('Per-card SRS Suspend / Unsuspend Manager', () => {
     const persisted = getSuspendedSrsCardIds();
     expect(Array.from(persisted).sort()).toEqual(['n5.l01.v1:recog', 'n5.l01.v3:recall']);
 
+    const afterBatch = unsuspendSrsCardIds(['n5.l01.v1:recog', 'n5.l01.v3:recall']);
+    expect(afterBatch.size).toBe(0);
+    expect(getSuspendedSrsCardIds().size).toBe(0);
+  });
+
+  it('unsuspendSrsCardIds leaves unselected cards suspended', () => {
+    suspendSrsCardId('n5.l01.v1:recog');
+    suspendSrsCardId('n4.l02.v1:recog');
+    suspendSrsCardId('n2.l05.v1:recall');
+
+    const remaining = unsuspendSrsCardIds(['n5.l01.v1:recog', 'n2.l05.v1:recall']);
+    expect(Array.from(remaining)).toEqual(['n4.l02.v1:recog']);
     clearSuspendedSrsCardIds();
     expect(getSuspendedSrsCardIds().size).toBe(0);
   });
