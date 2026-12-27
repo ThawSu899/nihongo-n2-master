@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   RefreshCw,
   Layers,
@@ -158,7 +158,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
   }[connectionStatus];
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       className={`rounded-2xl border ${cardTheme.border} ${cardTheme.bg} ${cardTheme.glow} p-4 sm:p-5 transition-all duration-300 ${className}`}
@@ -520,7 +520,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
         {/* Sync Success Notification Banner */}
         <AnimatePresence>
           {recentSyncMessage && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
@@ -528,14 +528,14 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
             >
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{recentSyncMessage}</span>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* Retry / Error Banner with Exponential Backoff Indicator */}
         <AnimatePresence>
           {syncStatus.error && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
@@ -543,13 +543,13 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span className="break-words leading-relaxed">{syncStatus.error}</span>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
         {/* Connected View: Deck Count & Expandable Deck List */}
         {connectionStatus === 'connected' && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             className="p-3 rounded-xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] space-y-2 text-xs"
@@ -582,7 +582,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
             {/* Expandable Deck Names Pill List */}
             <AnimatePresence>
               {showDeckList && syncStatus.availableDecks.length > 0 && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
@@ -593,10 +593,10 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                       {deck}
                     </StatusBadge>
                   ))}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         )}
 
         {/* Dry-Run Payload & Model Field Compatibility Preview */}
@@ -660,7 +660,7 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
 
         {/* Disconnected View: Troubleshooting Instructions */}
         {connectionStatus === 'disconnected' && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             className="p-3.5 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] space-y-2 text-xs"
@@ -683,9 +683,9 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
                 Local Port <code className="font-mono text-foreground bg-card border border-border px-1 py-0.5 rounded">8765</code> (<code className="font-mono">http://localhost:8765</code>) ပွင့်နေပြီး AnkiConnect Config (<code className="font-mono">webCorsOriginList</code>) တွင် <code className="font-mono">"http://localhost:3000"</code> (သို့မဟုတ် <code className="font-mono">"*"</code>) ထည့်ထားကြောင်း စစ်ဆေးပါ။
               </li>
             </ul>
-          </motion.div>
+          </m.div>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   Flame,
@@ -381,7 +381,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                   <span className="text-3xl sm:text-5xl font-japanese font-bold text-foreground tracking-wide">
                     {currentCard.wordOrPattern}
                   </span>
-                  <motion.button
+                  <m.button
                     whileHover={{ scale: 1.06 }}
                     whileTap={{ scale: 0.94 }}
                     onClick={() => {
@@ -406,7 +406,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                     aria-label="Play Japanese pronunciation"
                   >
                     <Volume2 className="w-4 h-4" />
-                  </motion.button>
+                  </m.button>
                 </div>
                 {currentCard.reading && currentCard.reading !== currentCard.wordOrPattern && (
                   <div className="text-sm sm:text-base font-japanese text-[var(--tone-indigo-fg)] font-semibold font-mono">
@@ -418,7 +418,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
               {/* Revealable Section: Pitch Accent, Burmese Meaning, English Meaning */}
               <AnimatePresence>
                 {isRevealed ? (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -453,7 +453,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                       <span className="font-mono text-muted-foreground mr-2">EN:</span>
                       {currentCard.meaningEn}
                     </div>
-                  </motion.div>
+                  </m.div>
                 ) : null}
               </AnimatePresence>
 
@@ -501,7 +501,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
             {/* Graduation Feedback Overlay */}
             <AnimatePresence>
               {graduatedFeedback && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
@@ -516,7 +516,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                   <p className="text-xs font-mono text-muted-foreground max-w-sm">
                     3/3 Recovery Streak Achieved • Card stability boosted and returned to regular SRS review rotation.
                   </p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

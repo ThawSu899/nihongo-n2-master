@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   Search,
@@ -1523,7 +1523,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
       {/* Subtle Floating Toast Notification for Ghost Card Quarantine */}
       <AnimatePresence>
         {toastMessage && (
-          <motion.div
+          <m.div
             key={toastMessage.id}
             initial={{ opacity: 0, y: 16, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -1533,7 +1533,7 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
           >
             <span className="text-base">👻</span>
             <span className="font-myanmar leading-relaxed">{toastMessage.text}</span>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </PageContainer>

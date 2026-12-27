@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   Home,
   BookOpen,
@@ -281,7 +281,7 @@ export const Navigation: React.FC<NavigationProps> = ({
       >
         {active &&
           (hasDomEvents ? (
-            <motion.span
+            <m.span
               layoutId="desktop-nav-active-pill"
               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               aria-hidden="true"
@@ -331,7 +331,7 @@ export const Navigation: React.FC<NavigationProps> = ({
         )}
 
         {active && (
-          <motion.div
+          <m.div
             layoutId="activeDesktopNavBorder"
             className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-r-full"
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
@@ -594,7 +594,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               </div>
               <span className="mt-0.5 tracking-tight">{item.label}</span>
               {active && (
-                <motion.div
+                <m.div
                   layoutId="activeMobileDot"
                   className="w-1 h-1 rounded-full bg-primary mt-0.5"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}

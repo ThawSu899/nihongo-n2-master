@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   X,
   Volume2,
@@ -210,7 +210,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex justify-end select-none">
         {/* Semi-translucent dark glass backdrop */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -220,7 +220,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
         />
 
         {/* Slide-Over Drawer Container */}
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-label={`Kanji details for ${kanji.char}`}
@@ -259,7 +259,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
             {/* Visual Success Toast Indicator with Emerald Glow */}
             <AnimatePresence>
               {toastMessage && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -10, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.95 }}
@@ -287,7 +287,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   >
                     <X className="w-3.5 h-3.5" />
                   </Button>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -407,7 +407,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
               {/* Active Selected Radical Spotlight Card */}
               <AnimatePresence>
                 {selectedComponent && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
@@ -433,7 +433,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                     <p className="text-[11px] text-muted-foreground font-japanese">
                       この構成要素は「{kanji.char}」の成り立ちにおいて重要な意味的・表音的役割を果たしています。
                     </p>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -616,7 +616,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
               </Button>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>
   );

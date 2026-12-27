@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Headphones } from 'lucide-react';
 import { LessonPack } from '../../../domain/models/types';
 import { PaperCard } from '../ui/PaperCard';
@@ -106,7 +106,7 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
         </button>
       </div>
       {(hasAnsweredListening || showTranscript) && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           className="mt-4 pt-3 border-t border-border text-left text-xs bg-card p-4 rounded-xl border shadow-2xs space-y-3"
@@ -173,7 +173,7 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
               {listening.transcript}
             </div>
           )}
-        </motion.div>
+        </m.div>
       )}
     </PaperCard>
   );

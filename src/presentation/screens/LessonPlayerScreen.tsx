@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Check,
   ArrowRight,
@@ -1371,7 +1371,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
 
       {/* STAGE CONTAINER WITH ANIMATED TRANSITIONS */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={currentStage}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -1717,7 +1717,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               </div>
             </PaperCard>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
 
       {/* N5 Reference Workbench Modal */}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Headphones,
   Volume2,
@@ -386,7 +386,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
       {/* MINING STATUS TOAST */}
       <AnimatePresence>
         {miningStatus && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -397,7 +397,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
               <span>{miningStatus}</span>
             </div>
             <span className="text-[10px] font-mono font-semibold">SRS သို့ ထည့်ပြီးပါပြီ</span>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -803,7 +803,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
                     {/* Clue Rationale Box (Visible in Clue mode for the clue line) */}
                     {isClue && (line.clueRationaleEn || line.clueRationaleMy) && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         className="mt-2 p-3 bg-card border border-[var(--tone-emerald-border)] rounded-xl space-y-1.5 text-xs text-foreground font-myanmar"
@@ -828,7 +828,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                             <p className="leading-relaxed font-sans">{line.clueRationaleEn}</p>
                           )
                         )}
-                      </motion.div>
+                      </m.div>
                     )}
                   </div>
                 );
@@ -935,7 +935,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
               </div>
             ) : (
               /* POST-SUBMISSION ANALYSIS CARD */
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-4 pt-2"
@@ -1053,7 +1053,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                     နောက်မေးခွန်းသို့ (Next)
                   </Button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Flame,
   Clock,
@@ -173,7 +173,7 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
         {/* Action toast message */}
         <AnimatePresence>
           {actionMessage && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -181,7 +181,7 @@ export const GhostQuarantineHub: React.FC<GhostQuarantineHubProps> = ({
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{actionMessage}</span>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </PaperCard>

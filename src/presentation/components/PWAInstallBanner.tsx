@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Download, X, Smartphone, Share, PlusSquare, Sparkles } from 'lucide-react';
 import { StatusBadge } from './ui/StatusBadge';
 
@@ -121,7 +121,7 @@ export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({ isHidden = f
 
   return (
     <AnimatePresence>
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 30, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -219,7 +219,7 @@ export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({ isHidden = f
             </div>
           )}
         </div>
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

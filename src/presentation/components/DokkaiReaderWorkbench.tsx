@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Clock,
   Check,
@@ -685,7 +685,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
       {/* MINING STATUS NOTIFICATION */}
       <AnimatePresence>
         {miningStatus && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -696,7 +696,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
               <span>{miningStatus}</span>
             </div>
             <span className="text-[10px] font-mono">SRS သို့ ထည့်ပြီးပါပြီ</span>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -1127,7 +1127,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
 
                 {/* Evidence Linking & Explanation Card */}
                 {submittedQuestions[activeQuestion.id] && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="space-y-4 pt-2"
@@ -1183,7 +1183,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                         </div>
                       )}
                     </PaperCard>
-                  </motion.div>
+                  </m.div>
                 )}
 
                 {/* Question Action Bottom Bar */}
@@ -1218,7 +1218,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
               </div>
             ) : (
               /* Dokkai Session Summary */
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="space-y-5"
@@ -1316,7 +1316,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
                     နောက်တစ်ကြိမ် ပြန်ဖြေမည် (Retry Passage)
                   </Button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
         </div>

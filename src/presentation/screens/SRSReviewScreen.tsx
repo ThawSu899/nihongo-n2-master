@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   RotateCcw,
   Volume2,
@@ -1140,7 +1140,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
           aria-label="SRS Review Queue Progress"
           className="w-full bg-muted h-2 rounded-full overflow-hidden border border-border"
         >
-          <motion.div
+          <m.div
             className="h-full bg-primary rounded-full"
             initial={false}
             animate={{ width: `${progressPct}%` }}
@@ -1152,7 +1152,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       {/* Leech Flag Notice */}
       <AnimatePresence>
         {currentCard.isLeech && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0, y: -6 }}
             animate={{ opacity: 1, height: 'auto', y: 0 }}
             exit={{ opacity: 0, height: 0 }}
@@ -1167,7 +1167,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                 ဤအချက်သည် အကြိမ်ကြိမ် မှားယွင်းဖူးပါသည်။ အလွတ်ကျက်မည့်အစား နမူနာဝါကျ သို့မဟုတ် မှတ်သားနည်း အထောက်အကူများဖြင့် တွဲစပ်မှတ်သားပါ။
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -1185,7 +1185,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         <>
           {/* Tactile 3D Flip Flashcard Surface */}
           <div className="perspective-1000 w-full" style={{ perspective: 1000 }}>
-            <motion.div
+            <m.div
               key={currentCard.id}
               data-testid="srs-3d-flip-stage"
               initial={{ opacity: 0, y: 10, scale: 0.99 }}
@@ -1357,7 +1357,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                   {/* Flipped content reveal */}
                   <AnimatePresence mode="wait">
                     {isFlipped ? (
-                      <motion.div
+                      <m.div
                         key="answer"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -1434,9 +1434,9 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                             &rdquo;
                           </div>
                         )}
-                      </motion.div>
+                      </m.div>
                     ) : (
-                      <motion.div
+                      <m.div
                         key="prompt-hint"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -1450,7 +1450,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                           </kbd>{' '}
                           ကို နှိပ်ပါ · Mobile Swipe: ← Again / → Good / ↑ Easy
                         </span>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1540,13 +1540,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                   </div>
                 )}
               </PaperCard>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Action Controls & Tactile Rating Bar */}
           <AnimatePresence mode="wait">
             {isFlipped ? (
-              <motion.div
+              <m.div
                 key="ratings"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1636,9 +1636,9 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                     <span>Swipe: ← Again · → Good · ↑ Easy</span>
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key="reveal-button"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -1655,7 +1655,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
                     {getDisplayBadge('FLIP_CARD')}
                   </kbd>
                 </button>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </>

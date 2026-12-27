@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import * as wanakana from 'wanakana';
 import {
   HelpCircle,
@@ -280,7 +280,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
           {/* Progressive Hint Drawer */}
           <AnimatePresence>
             {showHint && !isEvaluated && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
@@ -295,7 +295,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
                 {card.facet && (
                   <p className="text-[11px] text-muted-foreground font-mono">Facet: {card.facet}</p>
                 )}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -322,7 +322,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
             </button>
           </div>
         ) : (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-4 px-6 sm:px-8 py-4 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left ${
@@ -347,13 +347,13 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
             <span className="text-[11px] font-sans text-foreground/85">
               Rate your recall difficulty below to advance the FSRS schedule
             </span>
-          </motion.div>
+          </m.div>
         )}
       </PaperCard>
 
       {/* Post-evaluation Tactile Rating Controls with Stone & Paper Contrast Parity */}
       {isEvaluated && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}
@@ -419,7 +419,7 @@ export const ClozeSentenceCard: React.FC<ClozeSentenceCardProps> = ({
           <p className="text-[10px] text-center text-muted-foreground font-mono">
             Press numeric keys [1], [2], [3], [4] on your keyboard
           </p>
-        </motion.div>
+        </m.div>
       )}
     </div>
   );

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   Volume2,
   ArrowRight,
@@ -878,7 +878,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 {/* Turn Actions: Play Original, Mic Record, Play Recorded Voice */}
                 <div className="flex items-center space-x-2">
                   {/* Play Target Audio */}
-                  <motion.button
+                  <m.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => handlePlaySingleTurn(turn, i)}
@@ -892,10 +892,10 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                     <span className="font-myanmar leading-[1.68] py-0.5">
                       {isHighlighted ? 'ဖွင့်နေသည်...' : 'မူရင်းအသံ'}
                     </span>
-                  </motion.button>
+                  </m.button>
 
                   {/* Mic Record Toggle */}
-                  <motion.button
+                  <m.button
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => {
@@ -923,11 +923,11 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                         <span className="font-myanmar leading-[1.68] py-0.5">အသံဖမ်းမည်</span>
                       </>
                     )}
-                  </motion.button>
+                  </m.button>
 
                   {/* Play User Recording */}
                   {hasUserRecording && (
-                    <motion.button
+                    <m.button
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={() => handlePlayUserRecording(i)}
@@ -942,7 +942,7 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                       <span className="font-myanmar leading-[1.68] py-0.5">
                         {isPlayingUser ? 'ဖွင့်နေသည်...' : 'မိမိအသံ'}
                       </span>
-                    </motion.button>
+                    </m.button>
                   )}
 
                   {/* SpeechRecognition Live Check */}

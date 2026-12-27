@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export interface SegmentedOption<T extends string = string> {
   value: T;
@@ -79,7 +79,7 @@ export function SegmentedControl<T extends string = string>({
           >
             {isActive &&
               (hasDomEvents ? (
-                <motion.span
+                <m.span
                   layoutId={`seg-pill-${pillId}`}
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   aria-hidden="true"

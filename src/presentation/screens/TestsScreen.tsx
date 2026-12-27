@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   CheckSquare,
   AlertCircle,
@@ -813,7 +813,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                       }`}
                     >
                       {isActive && (
-                        <motion.div
+                        <m.div
                           layoutId="activeTestTab"
                           className="absolute inset-0 bg-primary rounded-xl shadow-xs"
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
