@@ -1,4 +1,5 @@
 import { CurriculumMapItem, MasteryRecord } from '../../domain/models/types';
+import { formatLocalDateKey } from '../../services/date-utils';
 
 export const DAILY_TARGET_PRESETS = [30, 60, 90, 180, 360] as const;
 export type DailyTargetPreset = (typeof DAILY_TARGET_PRESETS)[number];
@@ -33,10 +34,7 @@ export interface NextIncompleteLessonSummary {
  * Formats a Date into local YYYY-MM-DD ISO string.
  */
 export function formatLocalIsoDate(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return formatLocalDateKey(date);
 }
 
 /**

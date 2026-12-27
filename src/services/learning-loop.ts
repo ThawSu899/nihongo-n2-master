@@ -6,6 +6,7 @@
  *  4. Active Recall & Words-in-Context exercise builder from existing lesson packs
  */
 import type { LessonPack } from '../domain/models/types';
+import { formatLocalDateKey } from './date-utils';
 
 export type DailyTaskId =
   | 'srs_due'
@@ -62,10 +63,7 @@ export const DAILY_TASK_META: Record<
 };
 
 export function getLocalDateKey(date: Date = new Date()): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  return formatLocalDateKey(date);
 }
 
 export function createEmptyDailyLoopState(date: Date = new Date()): DailyLoopState {
