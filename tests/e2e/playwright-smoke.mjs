@@ -216,16 +216,29 @@ async function runSmoke() {
       await page.waitForSelector('[role="dialog"]', { state: 'detached', timeout: 5000 });
     }
 
-    // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks
+    // 5e. Tests -> Dokkai Burmese translation toggle check
+    await page.goto(`${BASE_URL}/#/tests`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('button:has-text("Dokkai Workbench")', { timeout: 10000 });
+    await page.click('button:has-text("Dokkai Workbench")');
+    await page.waitForSelector('button:has-text("မြန်မာဘာသာပြန် ပြရန်")', { timeout: 10000 });
+    await page.click('button:has-text("မြန်မာဘာသာပြန် ပြရန်")');
+    await page.waitForSelector('button:has-text("မြန်မာဘာသာပြန် ပိတ်မည်")', { timeout: 5000 });
+
+    // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks (all 13 routes)
     await page.setViewportSize({ width: 375, height: 812 });
     const mobileRoutes = [
       '#/home',
       '#/curriculum',
+      '#/kana',
       '#/srs',
       '#/tests',
       '#/progress',
       '#/shadowing',
+      '#/quarantine',
+      '#/level-bulk-study',
+      '#/mock-exam',
       '#/ai-tutor',
+      '#/my-learning',
       '#/settings',
     ];
     for (const hash of mobileRoutes) {

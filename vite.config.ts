@@ -39,13 +39,7 @@ export default defineConfig(() => {
         registerType: 'prompt',
         injectRegister: 'script',
         manifest: false,
-        includeAssets: [
-          'favicon.ico',
-          'apple-touch-icon.png',
-          'icon.svg',
-          'manifest.webmanifest',
-          'sw-notifications.js',
-        ],
+        includeAssets: ['manifest.webmanifest'],
         workbox: {
           importScripts: ['/sw-notifications.js'],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
