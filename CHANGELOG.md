@@ -2,6 +2,18 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.11] — 2026-12-27
+
+### Added
+- **Per-Card Suspended SRS Manager (`SuspendedCardsModal.tsx`, `SRSReviewScreen.tsx`, `srs-preferences.ts`, `tests/suspended-cards-manager.test.tsx`):** Added `SuspendedCardsModal` using shared Stone & Paper primitives (`ModalShell`, `Button`, `StatusBadge`, `EmptyStateCard`) to search, inspect, and unsuspend individual cards via `unsuspendSrsCardId` (or restore all) without modifying FSRS scheduling or IndexedDB learner records.
+
+### Fixed
+- **Active SRS Review Header Layout (`SRSReviewScreen.tsx`):** Replaced misplaced `w-full` `+ Add Card` / `Restore Suspended Cards` buttons inside Row 1 of the active review bar with compact `+ Card` and `Suspended (N)` pills, and added a `Manage (N)` button on the empty-state screen.
+
+### Refactored & Docs
+- **Shared Date Helper (`src/services/date-utils.ts`):** Consolidated duplicate local `YYYY-MM-DD` formatters from `mission-control-planner.ts`, `learning-loop.ts`, and `notifications.ts` while preserving existing exported names.
+- **README Sync (`README.md`):** Aligned 15-Stage progression list with `STAGE_NAMES` and updated test counts (`120` files, `1,582` tests) and verification commands.
+
 ## [1.3.10] — 2026-12-27
 
 ### Fixed
