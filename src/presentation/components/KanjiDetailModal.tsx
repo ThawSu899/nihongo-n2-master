@@ -44,18 +44,22 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
     setActiveAudioReading(null);
   }, [kanji]);
 
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   // Handle ESC key to close modal
   useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
       }
     };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   // TTS speak handler
   const handleSpeak = useCallback((text: string, reading?: string) => {
