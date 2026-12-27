@@ -208,6 +208,13 @@ async function runSmoke() {
     }
     await page.goto(`${BASE_URL}/#/srs`, { waitUntil: 'networkidle' });
     await page.waitForSelector('main#main-content', { timeout: 10000 });
+    const addCardBtn = page.locator('[data-testid="srs-add-custom-btn"]').first();
+    if (await addCardBtn.isVisible().catch(() => false)) {
+      await addCardBtn.click();
+      await page.waitForSelector('[role="dialog"]', { timeout: 5000 });
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('[role="dialog"]', { state: 'detached', timeout: 5000 });
+    }
 
     // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks
     await page.setViewportSize({ width: 375, height: 812 });
