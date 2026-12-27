@@ -2,6 +2,13 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.12] — 2026-12-27
+
+### Fixed & Accessibility
+- **Modal/Drawer `Escape` Close Reliability (`ModalShell.tsx`, `KanjiDrawer.tsx`, `LessonNotesDrawer.tsx`, `KanjiDetailModal.tsx`, `N5ReferenceWorkbench.tsx`):** Fixed a mid-dispatch DOM event bug where inline `onClose={() => ...}` references caused `useEffect` to tear down and re-register `keydown` listeners during parent re-renders (`App.tsx` / `useTimer`), silently dropping `Escape` closes. All 5 modal/drawer components now stabilize `onClose` via `onCloseRef`.
+- **Duplicate `srs-add-custom-btn` Removed (`SRSReviewScreen.tsx`):** Removed the redundant Row 1 `+ Card` button during active review while keeping the existing `Add Card` toolbar button (with TSV/CSV tooltip) and `Suspended (N)` manager pill.
+- **E2E Regression Coverage (`tests/e2e/playwright-smoke.mjs`):** Added automated `CustomSrsCardModal` open → `Escape` → detached assertion.
+
 ## [1.3.11] — 2026-12-27
 
 ### Added
