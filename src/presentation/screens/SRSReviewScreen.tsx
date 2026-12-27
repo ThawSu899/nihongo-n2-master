@@ -52,6 +52,7 @@ import {
   getSuspendedSrsCardIds,
   suspendSrsCardId,
   unsuspendSrsCardId,
+  unsuspendSrsCardIds,
   clearSuspendedSrsCardIds,
   getHiddenSrsCardIds,
   burySrsCardForToday,
@@ -352,6 +353,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
 
   const handleUnsuspendCard = (cardId: string) => {
     const nextSuspended = unsuspendSrsCardId(cardId);
+    setSuspendedIds(new Set(nextSuspended));
+    loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope, nextSuspended);
+    onReviewsCompleted();
+  };
+
+  const handleUnsuspendCards = (cardIds: string[]) => {
+    const nextSuspended = unsuspendSrsCardIds(cardIds);
     setSuspendedIds(new Set(nextSuspended));
     loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope, nextSuspended);
     onReviewsCompleted();
@@ -776,6 +784,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
           onClose={() => setIsSuspendedModalOpen(false)}
           suspendedIds={suspendedIds}
           onUnsuspendCard={handleUnsuspendCard}
+          onUnsuspendCards={handleUnsuspendCards}
           onRestoreAll={handleRestoreSuspendedCards}
         />
       </PageContainer>
@@ -1698,6 +1707,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         onClose={() => setIsSuspendedModalOpen(false)}
         suspendedIds={suspendedIds}
         onUnsuspendCard={handleUnsuspendCard}
+        onUnsuspendCards={handleUnsuspendCards}
         onRestoreAll={handleRestoreSuspendedCards}
       />
     </PageContainer>
