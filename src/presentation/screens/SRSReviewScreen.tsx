@@ -47,9 +47,11 @@ import { MetricCard } from '../components/ui/MetricCard';
 import { JapaneseIllustration } from '../components/ui/JapaneseIllustration';
 import { LoadingState } from '../components/ui/LoadingState';
 import { CustomSrsCardModal } from '../components/CustomSrsCardModal';
+import { SuspendedCardsModal } from '../components/SuspendedCardsModal';
 import {
   getSuspendedSrsCardIds,
   suspendSrsCardId,
+  unsuspendSrsCardId,
   clearSuspendedSrsCardIds,
   getHiddenSrsCardIds,
   burySrsCardForToday,
@@ -180,6 +182,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     () => (profile?.furiganaMode ?? 'always') !== 'never'
   );
   const [isCustomModalOpen, setIsCustomModalOpen] = useState<boolean>(false);
+  const [isSuspendedModalOpen, setIsSuspendedModalOpen] = useState<boolean>(false);
   const [showShortcutLegend, setShowShortcutLegend] = useState<boolean>(false);
   const [ankiQueuedIds, setAnkiQueuedIds] = useState<Set<string>>(() => new Set());
   const dailyReviewCap = profile?.dailyReviewCap ?? 200;
@@ -344,6 +347,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     setCards(remaining);
     setCurrentIndex((prev) => Math.min(prev, Math.max(0, remaining.length - 1)));
     setIsFlipped(false);
+    onReviewsCompleted();
+  };
+
+  const handleUnsuspendCard = (cardId: string) => {
+    const nextSuspended = unsuspendSrsCardId(cardId);
+    setSuspendedIds(new Set(nextSuspended));
+    loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope, nextSuspended);
     onReviewsCompleted();
   };
 
@@ -723,14 +733,24 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
             </button>
 
             {suspendedIds.size > 0 && (
-              <button
-                type="button"
-                data-testid="srs-restore-suspended-btn"
-                onClick={handleRestoreSuspendedCards}
-                className="w-full py-2.5 rounded-2xl bg-[var(--surface-subtle)] hover:bg-muted border border-border text-muted-foreground text-xs font-mono transition cursor-pointer"
-              >
-                Restore Suspended Cards ({suspendedIds.size})
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-testid="srs-manage-suspended-btn"
+                  onClick={() => setIsSuspendedModalOpen(true)}
+                  className="flex-1 py-2.5 px-3 rounded-2xl bg-[var(--surface-subtle)] hover:bg-muted border border-border text-foreground text-xs font-mono transition cursor-pointer"
+                >
+                  Manage ({suspendedIds.size})
+                </button>
+                <button
+                  type="button"
+                  data-testid="srs-restore-suspended-btn"
+                  onClick={handleRestoreSuspendedCards}
+                  className="flex-1 py-2.5 px-3 rounded-2xl bg-[var(--surface-subtle)] hover:bg-muted border border-border text-muted-foreground text-xs font-mono transition cursor-pointer"
+                >
+                  Restore Suspended Cards ({suspendedIds.size})
+                </button>
+              </div>
             )}
 
             <button
@@ -750,6 +770,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
           onSaved={() => {
             loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope);
           }}
+        />
+        <SuspendedCardsModal
+          isOpen={isSuspendedModalOpen}
+          onClose={() => setIsSuspendedModalOpen(false)}
+          suspendedIds={suspendedIds}
+          onUnsuspendCard={handleUnsuspendCard}
+          onRestoreAll={handleRestoreSuspendedCards}
         />
       </PageContainer>
     );
@@ -783,28 +810,7 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
       <PaperCard variant="default" radius="2xl" padding="sm" className="space-y-3 font-myanmar">
         {/* Row 1: Exit, Queue/Ghost SegmentedControl, Card Index & Band */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              data-testid="srs-add-custom-btn"
-              onClick={() => setIsCustomModalOpen(true)}
-              className="w-full py-3 rounded-2xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold tracking-wide transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Plus className="w-4 h-4 text-primary" />
-              <span>ကိုယ်ပိုင် SRS ကတ်အသစ် ထည့်မည် (+ Add Card)</span>
-            </button>
-
-            {suspendedIds.size > 0 && (
-              <button
-                type="button"
-                data-testid="srs-restore-suspended-btn"
-                onClick={handleRestoreSuspendedCards}
-                className="w-full py-2.5 rounded-2xl bg-[var(--surface-subtle)] hover:bg-muted border border-border text-muted-foreground text-xs font-mono transition cursor-pointer"
-              >
-                Restore Suspended Cards ({suspendedIds.size})
-              </button>
-            )}
-
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             <button
               type="button"
               data-testid="srs-exit-btn"
@@ -814,6 +820,27 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="font-semibold font-myanmar leading-[1.68] py-0.5">ထွက်မည် (Exit)</span>
             </button>
+            <button
+              type="button"
+              data-testid="srs-add-custom-btn"
+              onClick={() => setIsCustomModalOpen(true)}
+              title="Add custom SRS card"
+              aria-label="Add custom SRS card"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-card hover:bg-muted border border-border text-foreground text-[11px] font-semibold transition cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Plus className="w-3.5 h-3.5 text-primary shrink-0" />
+              <span>Card</span>
+            </button>
+            {suspendedIds.size > 0 && (
+              <button
+                type="button"
+                data-testid="srs-manage-suspended-btn"
+                onClick={() => setIsSuspendedModalOpen(true)}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--tone-amber-bg)] hover:brightness-95 border border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)] text-[11px] font-mono font-semibold transition cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>Suspended ({suspendedIds.size})</span>
+              </button>
+            )}
             {onToggleFocusMode && (
               <button
                 type="button"
@@ -1676,6 +1703,13 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
         onSaved={() => {
           loadCards(isLeechDrillMode, isCramMode, levelScope, itemTypeScope);
         }}
+      />
+      <SuspendedCardsModal
+        isOpen={isSuspendedModalOpen}
+        onClose={() => setIsSuspendedModalOpen(false)}
+        suspendedIds={suspendedIds}
+        onUnsuspendCard={handleUnsuspendCard}
+        onRestoreAll={handleRestoreSuspendedCards}
       />
     </PageContainer>
   );
