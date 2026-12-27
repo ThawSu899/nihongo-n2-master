@@ -116,6 +116,37 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
   const [strictOnePlayAudio, setStrictOnePlayAudio] = useState<boolean>(false);
   const [playedScenarioIds, setPlayedScenarioIds] = useState<Record<string, number>>({});
   const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
+  const [examFontSize, setExamFontSize] = useState<'sm' | 'base' | 'lg'>(() => {
+    if (typeof window === 'undefined' || typeof localStorage === 'undefined') return 'base';
+    try {
+      const saved = localStorage.getItem('nihongo_mock_jp_font_v1');
+      return saved === 'sm' || saved === 'base' || saved === 'lg' ? saved : 'base';
+    } catch {
+      return 'base';
+    }
+  });
+  const handleSelectExamFontSize = (sz: 'sm' | 'base' | 'lg') => {
+    setExamFontSize(sz);
+    try {
+      localStorage.setItem('nihongo_mock_jp_font_v1', sz);
+    } catch {
+      // ignore storage errors
+    }
+  };
+  const passageTextClass =
+    examFontSize === 'sm'
+      ? 'text-xs sm:text-sm'
+      : examFontSize === 'lg'
+      ? 'text-base sm:text-lg'
+      : 'text-sm sm:text-base';
+  const promptTextClass =
+    examFontSize === 'sm'
+      ? 'text-sm sm:text-base'
+      : examFontSize === 'lg'
+      ? 'text-lg sm:text-xl'
+      : 'text-base sm:text-lg';
+  const choiceTextClass =
+    examFontSize === 'sm' ? 'text-xs' : examFontSize === 'lg' ? 'text-base' : 'text-sm';
 
   // Timers: Wall-clock section countdown & total elapsed (never pauses when inactive)
   const [sectionTimeRemaining, setSectionTimeRemaining] = useState<number>(
@@ -570,8 +601,33 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
           </div>
         </div>
 
-        {/* Right: Actions (Navigator Drawer, Flag, Submit) */}
+        {/* Right: Actions (Font Size, Navigator Drawer, Submit) */}
         <div className="flex items-center justify-end gap-2 w-full sm:w-auto pt-1 sm:pt-0 border-t border-border/60 sm:border-t-0">
+          {/* Shared Japanese Font-Size Switcher (A- / A / A+) */}
+          <div
+            data-testid="official-mock-font-size"
+            role="group"
+            aria-label="Japanese text size"
+            className="inline-flex items-center rounded-xl border border-border bg-[var(--surface-subtle)] overflow-hidden text-[11px] font-mono shrink-0"
+          >
+            {(['sm', 'base', 'lg'] as const).map((sz) => (
+              <button
+                key={sz}
+                type="button"
+                aria-pressed={examFontSize === sz}
+                onClick={() => handleSelectExamFontSize(sz)}
+                className={`px-2 py-1 transition cursor-pointer ${
+                  examFontSize === sz
+                    ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] font-bold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                }`}
+                title={sz === 'sm' ? 'Smaller text' : sz === 'base' ? 'Default text' : 'Larger text'}
+              >
+                {sz === 'sm' ? 'A-' : sz === 'base' ? 'A' : 'A+'}
+              </button>
+            ))}
+          </div>
+
           {/* Question Navigator Drawer Button */}
           <Button
             variant={isNavigatorOpen ? 'tint-indigo' : 'secondary'}
@@ -768,7 +824,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                       </div>
 
                       {/* Passage Text Body */}
-                      <div className="space-y-4 max-h-[500px] overflow-y-auto pr-2 text-foreground leading-relaxed font-japanese text-sm sm:text-base">
+                      <div className={`space-y-4 max-h-[500px] overflow-y-auto pr-2 text-foreground leading-relaxed font-japanese ${passageTextClass}`}>
                         {passage.paragraphs.map((p, pIdx) => {
                           const hasClaim = dokkaiHighlightClaims && p.sentences.some((s) => s.isAuthorClaim);
                           return (
@@ -798,7 +854,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                     {/* Right Pane: Question & Choices */}
                     <div className="lg:col-span-5 space-y-4">
                       <PaperCard variant="default" padding="md" radius="2xl" className="space-y-4">
-                        <div className="text-sm font-bold text-foreground font-japanese leading-relaxed whitespace-pre-wrap">
+                        <div className={`${passageTextClass} font-bold text-foreground font-japanese leading-relaxed whitespace-pre-wrap`}>
                           {activeQuestionMeta.question.prompt}
                         </div>
 
@@ -827,7 +883,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                                 >
                                   {cIdx + 1}
                                 </span>
-                                <span className="text-xs sm:text-sm font-japanese leading-relaxed">
+                                <span className={`${choiceTextClass} font-japanese leading-relaxed`}>
                                   {choice}
                                 </span>
                               </button>
@@ -937,7 +993,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
 
                     {/* Question Prompt and Choices */}
                     <PaperCard variant="default" padding="lg" radius="2xl" className="space-y-4">
-                      <div className="text-sm sm:text-base font-bold text-foreground font-japanese leading-relaxed">
+                      <div className={`${passageTextClass} font-bold text-foreground font-japanese leading-relaxed`}>
                         {activeQuestionMeta.question.prompt}
                       </div>
 
@@ -966,7 +1022,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                               >
                                 {cIdx + 1}
                               </span>
-                              <span className="text-sm font-japanese leading-relaxed">{choice}</span>
+                              <span className={`${choiceTextClass} font-japanese leading-relaxed`}>{choice}</span>
                             </button>
                           );
                         })}
@@ -982,7 +1038,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
               <div className="max-w-3xl mx-auto space-y-5">
                 <PaperCard variant="default" padding="lg" radius="2xl" className="space-y-5">
                   {/* Prompt Text with HTML <u> formatting */}
-                  <div className="text-base sm:text-lg font-bold text-foreground font-japanese leading-relaxed">
+                  <div className={`${promptTextClass} font-bold text-foreground font-japanese leading-relaxed`}>
                     {renderFormattedPrompt(activeQuestionMeta.question.prompt)}
                   </div>
 
@@ -1033,7 +1089,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
                           >
                             {cIdx + 1}
                           </span>
-                          <span className="text-sm font-japanese leading-relaxed">{choice}</span>
+                          <span className={`${choiceTextClass} font-japanese leading-relaxed`}>{choice}</span>
                         </button>
                       );
                     })}
