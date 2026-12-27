@@ -55,17 +55,22 @@ export const LessonNotesDrawer: React.FC<LessonNotesDrawerProps> = ({
     }
   }, [isOpen, lessonId]);
 
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen || typeof window === 'undefined') return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   const bookmarked =
     externalIsBookmarked !== undefined ? externalIsBookmarked : internalBookmarked;

@@ -820,17 +820,6 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="font-semibold font-myanmar leading-[1.68] py-0.5">ထွက်မည် (Exit)</span>
             </button>
-            <button
-              type="button"
-              data-testid="srs-add-custom-btn"
-              onClick={() => setIsCustomModalOpen(true)}
-              title="Add custom SRS card"
-              aria-label="Add custom SRS card"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-card hover:bg-muted border border-border text-foreground text-[11px] font-semibold transition cursor-pointer shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Plus className="w-3.5 h-3.5 text-primary shrink-0" />
-              <span>Card</span>
-            </button>
             {suspendedIds.size > 0 && (
               <button
                 type="button"
