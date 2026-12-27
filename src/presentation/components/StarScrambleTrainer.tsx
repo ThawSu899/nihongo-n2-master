@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Star,
   RotateCcw,
@@ -496,7 +496,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
         {/* Post-Submission Chain Explanation Details (above docked feedback footer) */}
         <AnimatePresence>
           {evaluation && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
@@ -583,7 +583,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
                 </span>
                 <p>{currentPuzzle.detailedExplanation}</p>
               </PaperCard>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -614,7 +614,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
             </Button>
           </div>
         ) : (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             className={`-mx-6 -mb-6 sm:-mx-8 sm:-mb-8 mt-2 px-6 sm:px-8 py-5 border-t rounded-b-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-myanmar ${
@@ -704,7 +704,7 @@ export const StarScrambleTrainer: React.FC<StarScrambleTrainerProps> = ({
                   : 'ရလဒ်ကို ကြည့်မည် (View Results)'}
               </Button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </PaperCard>
     </div>

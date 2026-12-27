@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowRight,
@@ -155,7 +155,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
     return (
       <div className="space-y-6 max-w-2xl mx-auto">
         {isQuizCompleted ? (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.25 }}
@@ -213,7 +213,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                 </Button>
               </div>
             </PaperCard>
-          </motion.div>
+          </m.div>
         ) : currentQuizQ ? (
           <div className="space-y-4">
             <PaperCard padding="sm" className="space-y-2">
@@ -235,7 +235,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
               />
             </PaperCard>
 
-            <motion.div
+            <m.div
               key={currentQuizQ.vocab.id}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -257,7 +257,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                   </h2>
 
                   {isQuizSubmitted && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       className="space-y-2 pt-1"
@@ -280,7 +280,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                           />
                         </div>
                       )}
-                    </motion.div>
+                    </m.div>
                   )}
                 </div>
 
@@ -304,7 +304,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                   </button>
                 </div>
               </PaperCard>
-            </motion.div>
+            </m.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {currentQuizQ.options.map((option, optIdx) => {
@@ -355,7 +355,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
             </div>
 
             {isQuizSubmitted && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-3 pt-2"
@@ -398,7 +398,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                     {quizCurrentIndex < quizQuestions.length - 1 ? 'Next Question' : 'View Results'}
                   </Button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             <div className="text-center text-[11px] font-mono text-muted-foreground pt-1">
@@ -471,7 +471,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
         {currentDrillWord && (
           <div className="perspective-1000" style={{ perspective: 1000 }}>
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={`${currentDrillWord.id}-${isRevealed ? 'revealed' : 'hidden'}`}
                 initial={{ opacity: 0, rotateY: isRevealed ? -14 : 14, scale: 0.98 }}
                 animate={{ opacity: 1, rotateY: 0, scale: 1 }}
@@ -636,7 +636,7 @@ export const LevelBulkVocabSection: React.FC<LevelBulkVocabSectionProps> = ({
                 <span>{isRevealed ? 'Answer revealed' : 'Card hidden'}</span>
                 <span>Click card to {isRevealed ? 'hide' : 'flip'}</span>
               </div>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
           </div>
         )}

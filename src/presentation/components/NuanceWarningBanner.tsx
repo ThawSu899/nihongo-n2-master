@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { StatusBadge } from './ui/StatusBadge';
 
@@ -28,7 +28,7 @@ export const NuanceWarningBanner: React.FC<NuanceWarningBannerProps> = ({
   nuanceMessageMy = nuanceMessageMy || warningMessageMy;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, scale: 0.96, y: -6 }}
       animate={{
         opacity: 1,
@@ -83,6 +83,6 @@ export const NuanceWarningBanner: React.FC<NuanceWarningBannerProps> = ({
         <RefreshCw className="w-3 h-3" />
         <span>ပြန်လည်ကြိုးစားရန်</span>
       </button>
-    </motion.div>
+    </m.div>
   );
 };

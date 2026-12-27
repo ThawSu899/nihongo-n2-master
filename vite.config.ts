@@ -176,7 +176,6 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
-              if (id.includes('framer-motion')) return 'vendor-motion';
               if (id.includes('lucide-react')) return 'vendor-icons';
               if (id.includes('dexie') || id.includes('ts-fsrs')) return 'vendor-data';
               if (id.includes('zod')) return 'vendor-validation';

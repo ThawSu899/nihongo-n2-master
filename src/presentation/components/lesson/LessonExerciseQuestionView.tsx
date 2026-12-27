@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { AlertCircle, ArrowRight, Check, HelpCircle, Volume2, X } from 'lucide-react';
 import { Question } from '../../../domain/models/types';
 import { ShuffledOption } from '../../../domain/assessment/shuffler';
@@ -208,13 +208,13 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
         </button>
       )}
       {usedHint && (q.hintMy || q.hint || q.explanationMy) && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-xs text-[var(--tone-amber-fg)] bg-[var(--tone-amber-bg)] p-3.5 rounded-xl border border-[var(--tone-amber-border)] font-myanmar leading-relaxed"
         >
           {q.hintMy || (q.hint ? `အရိပ်အမြွက်: ${q.hint}` : q.explanationMy || q.explanation)}
-        </motion.div>
+        </m.div>
       )}
 
       {/* Matching Learner Trap Warning Card (言わない!) */}
@@ -260,7 +260,7 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
             </button>
           </div>
         ) : (
-          <motion.div
+          <m.div
             key="docked-feedback-bar"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -304,7 +304,7 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
                 {nextBadge}
               </kbd>
             </Button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

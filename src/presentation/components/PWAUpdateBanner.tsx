@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { RefreshCw, X } from 'lucide-react';
 import { pwaUpdateManager, PWAUpdateManager } from '../../services/pwa-update-manager';
 import { Button } from './ui/Button';
@@ -43,7 +43,7 @@ export const PWAUpdateBanner: React.FC<PWAUpdateBannerProps> = ({
 
   return (
     <AnimatePresence>
-      <motion.div
+      <m.div
         role="alert"
         aria-live="polite"
         initial={{ opacity: 0, y: -20, scale: 0.96 }}
@@ -109,7 +109,7 @@ export const PWAUpdateBanner: React.FC<PWAUpdateBannerProps> = ({
             </Button>
           </div>
         </PaperCard>
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

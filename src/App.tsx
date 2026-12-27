@@ -1,5 +1,8 @@
 import React, { Suspense, lazy, useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+import { m, AnimatePresence, MotionConfig, LazyMotion } from 'framer-motion';
+
+const loadMotionFeatures = () =>
+  import('./services/motion-features').then((res) => res.default);
 import {
   UserProfile,
   MasteryRecord,
@@ -1059,7 +1062,7 @@ function AppShell() {
             <Suspense fallback={<ViewLoadingFallback />}>
             {/* Selective Lazy Keep-Alive Layer: mounts only on first entry / while active */}
             {shouldMountAITutor && (
-              <motion.div
+              <m.div
                 data-testid="keepalive-ai-tutor"
                 data-view-active={currentView === 'ai-tutor'}
                 hidden={currentView !== 'ai-tutor'}
@@ -1080,11 +1083,11 @@ function AppShell() {
                     isViewActive={currentView === 'ai-tutor'}
                   />
                 </ErrorBoundary>
-              </motion.div>
+              </m.div>
             )}
 
             {shouldMountPlayer && (
-              <motion.div
+              <m.div
                 data-testid="keepalive-player"
                 data-view-active={currentView === 'player'}
                 hidden={currentView !== 'player'}
@@ -1107,11 +1110,11 @@ function AppShell() {
                     isViewActive={currentView === 'player'}
                   />
                 </ErrorBoundary>
-              </motion.div>
+              </m.div>
             )}
 
             {shouldMountMockExam && (
-              <motion.div
+              <m.div
                 data-testid="keepalive-mock-exam"
                 data-view-active={currentView === 'mock-exam'}
                 hidden={currentView !== 'mock-exam'}
@@ -1134,11 +1137,11 @@ function AppShell() {
                     isViewActive={currentView === 'mock-exam'}
                   />
                 </ErrorBoundary>
-              </motion.div>
+              </m.div>
             )}
 
             {shouldMountTests && (
-              <motion.div
+              <m.div
                 data-testid="keepalive-tests"
                 data-view-active={currentView === 'tests'}
                 hidden={currentView !== 'tests'}
@@ -1157,11 +1160,11 @@ function AppShell() {
                     isViewActive={currentView === 'tests'}
                   />
                 </ErrorBoundary>
-              </motion.div>
+              </m.div>
             )}
 
             {shouldMountSrs && (
-              <motion.div
+              <m.div
                 data-testid="keepalive-srs"
                 data-view-active={currentView === 'srs'}
                 hidden={currentView !== 'srs'}
@@ -1180,14 +1183,14 @@ function AppShell() {
                     isViewActive={currentView === 'srs'}
                   />
                 </ErrorBoundary>
-              </motion.div>
+              </m.div>
             )}
 
             {/* Regular non-keep-alive views */}
             {!isKeepAliveView && (
               <ErrorBoundary componentName={`View:${currentView}`} onReset={handleBackToHome}>
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={currentView}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1311,7 +1314,7 @@ function AppShell() {
                       onOpenLesson={handleStartStudy}
                     />
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
               </ErrorBoundary>
             )}
@@ -1466,11 +1469,13 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={animationsEnabled ? 'user' : 'always'}>
-      <UIFeedbackProvider>
-        <AppSessionProvider>
-          <AppShell />
-        </AppSessionProvider>
-      </UIFeedbackProvider>
+      <LazyMotion features={loadMotionFeatures} strict>
+        <UIFeedbackProvider>
+          <AppSessionProvider>
+            <AppShell />
+          </AppSessionProvider>
+        </UIFeedbackProvider>
+      </LazyMotion>
     </MotionConfig>
   );
 }

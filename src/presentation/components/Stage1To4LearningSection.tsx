@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Volume2, Check, AlertCircle, Award, ArrowRight } from 'lucide-react';
 import { LessonPack, UserProfile } from '../../domain/models/types';
 import { AudioRef } from '../../domain/models/types';
@@ -215,7 +215,7 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
             const v = pack.vocabularies[vocabIndex];
             return (
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={v.id}
                   initial={{ opacity: 0, x: 16 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -409,7 +409,7 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                       စကားပြောအပိုင်း: {v.pos}
                     </StatusBadge>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             );
           })()}

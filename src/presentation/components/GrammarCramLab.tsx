@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import * as wanakana from 'wanakana';
 import {
   Flame,
@@ -1421,7 +1421,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
         <ProgressBar value={progressPct} tone="indigo" size="sm" />
 
         {/* Question Card Container */}
-        <motion.div
+        <m.div
           key={currentQ.id}
           initial={{ opacity: 0, y: 12, scale: 0.99 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -1534,7 +1534,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
             {/* Progressive Hint Drawer */}
             <AnimatePresence>
               {showHint && !isEvaluated && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
@@ -1545,7 +1545,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   </span>
                   <p className="font-mono text-foreground font-semibold">{currentQ.formation}</p>
                   <p className="text-amber-700 font-myanmar text-xs">{currentQ.hint}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -1690,7 +1690,7 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
               </>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export interface HankoStampProps {
   label: string;
@@ -43,7 +43,7 @@ export const HankoStamp: React.FC<HankoStampProps> = ({
   }
 
   return (
-    <motion.div
+    <m.div
       data-testid="hanko-stamp-badge"
       initial={{ opacity: 0, scale: 1.45, rotate: -14 }}
       animate={{ opacity: 1, scale: 1, rotate: -5 }}
@@ -51,6 +51,6 @@ export const HankoStamp: React.FC<HankoStampProps> = ({
       className={classes}
     >
       {sealContent}
-    </motion.div>
+    </m.div>
   );
 };

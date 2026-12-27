@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -195,7 +195,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
         {currentKanjiDrill && (
           <div className="perspective-1000" style={{ perspective: 1000 }}>
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={`${currentKanjiDrill.literal}-${isKanjiRevealed ? 'revealed' : 'hidden'}`}
                 initial={{ opacity: 0, rotateY: isKanjiRevealed ? -14 : 14, scale: 0.98 }}
                 animate={{ opacity: 1, rotateY: 0, scale: 1 }}
@@ -248,7 +248,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                   <span>နှိပ်၍ အဖြေနှင့် ရှင်းလင်းချက်ကြည့်ပါ (Click to Flip)</span>
                 </div>
               ) : (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-3 w-full text-left bg-muted/50/60 p-4 rounded-2xl border border-border"
@@ -308,7 +308,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                       ))}
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               )}
             </div>
 
@@ -328,7 +328,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                 Space / Click to Flip
               </span>
             </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         )}
@@ -369,7 +369,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
     return (
       <div className="space-y-6 max-w-2xl mx-auto">
         {isKanjiQuizCompleted ? (
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+          <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
             <PaperCard accent="indigo" padding="lg" radius="3xl" className="text-center space-y-6">
               <div className="w-16 h-16 rounded-full bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] flex items-center justify-center mx-auto shadow-2xs">
                 <Trophy className="w-8 h-8" />
@@ -429,7 +429,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                 </Button>
               </div>
             </PaperCard>
-          </motion.div>
+          </m.div>
         ) : currentKanjiQuizQ ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs font-mono text-muted-foreground px-1">
@@ -538,7 +538,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
             </div>
 
             {isKanjiQuizSubmitted && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-4 pt-2"
@@ -583,7 +583,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
                     </span>
                   </Button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
         ) : null}
