@@ -41,7 +41,7 @@ export function SegmentedControl<T extends string = string>({
     typeof window !== 'undefined' && typeof window.addEventListener === 'function';
   const layoutClasses =
     layout === 'scroll'
-      ? 'flex-nowrap overflow-x-auto max-w-full'
+      ? 'flex-nowrap overflow-x-auto no-scrollbar max-w-full'
       : 'flex-wrap';
 
   const sizeClasses =
