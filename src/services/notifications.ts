@@ -9,6 +9,10 @@
  *   falls back to `new Notification()` on desktop browsers without an active SW.
  */
 
+import { formatLocalDateKey } from './date-utils';
+
+export { formatLocalDateKey };
+
 export type BrowserNotificationPermission = 'granted' | 'denied' | 'default' | 'unsupported';
 
 export interface NotificationPrefs {
@@ -225,13 +229,6 @@ export async function sendBrowserNotification(
   } catch {
     return { sent: false, reason: 'failed' };
   }
-}
-
-export function formatLocalDateKey(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
 }
 
 export function formatLocalHHmm(date: Date): string {
