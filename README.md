@@ -18,21 +18,21 @@
   - Compound vocabulary examples with native Web Speech TTS audio playback.
   - 3 interactive study modes: `一覧 (Grid View)`, `フラッシュカード (Flashcards)`, and `クイズ (Kanji Quiz)`.
 - **15-Stage Lesson Progression Pipeline**:
-  - Stage 1: Lesson Orientation & Target Objectives
-  - Stage 2: Target Vocabulary Mastery & Pronunciation
-  - Stage 3: Kanji Stroke Order & Compound Formation
-  - Stage 4: Grammar Formations & Nuance Analysis
-  - Stage 5: Sentence Parsing & Particle Analysis
-  - Stage 6: Spaced Repetition Flashcard Induction
-  - Stage 7: Reading Comprehension with Furigana Toggles (Dokkai Workbench)
-  - Stage 8: Listening Audio Simulation & Transcript Breakdown
-  - Stage 9: Sentence Scramble & Construction Practice
-  - Stage 10: Cloze Fill-in-the-Blank Practice
-  - Stage 11: Particle Drill Challenge
-  - Stage 12: Contextual Dialogue Simulation
-  - Stage 13: 30-Question Rigorous Mastery Assessment (80% Passing Gate)
-  - Stage 14: Dynamic Remediation Flow (Targeted Retry for Missed Items)
-  - Stage 15: Mastery Completion & Ladder Promotion
+  - Stage 1: Goals & Lesson Orientation (`မိတ်ဆက်နှင့် ရည်မှန်းချက်`)
+  - Stage 2: Vocabulary (`ဝေါဟာရ လေ့လာခြင်း`)
+  - Stage 3: Kanji (`အကြောင်းအရာနှင့် ကန်ဂျီ`)
+  - Stage 4: Grammar (`သဒ္ဒါပုံစံများ`)
+  - Stage 5: Example Sentences (`နမူနာဝါကျများ`)
+  - Stage 6: Guided Practice (`လမ်းညွှန် လေ့ကျင့်ခန်း`)
+  - Stage 7: Active Recall (`အလွတ်ပြန်လည်မှတ်မိခြင်း`)
+  - Stage 8: Reading Comprehension — Dokkai Workbench (`စာဖတ်စွမ်းရည် လေ့ကျင့်ခန်း`)
+  - Stage 9: Listening Comprehension (`နားထောင်စွမ်းရည် လေ့ကျင့်ခန်း`)
+  - Stage 10: Shadowing Practice (`လိုက်ဆိုလေ့ကျင့်ခြင်း`)
+  - Stage 11: Mastery Questions (`ကျွမ်းကျင်မှု စစ်ဆေးမေးခွန်းများ`)
+  - Stage 12: SRS Cards Generation (`SRS ကတ်များ ထုတ်ယူခြင်း`)
+  - Stage 13: Mastery Test (`ကျွမ်းကျင်မှု စာမေးပွဲ`)
+  - Stage 14: Remediation / Outcome (`အားနည်းချက် ပြန်လည်ကုစားခြင်း`)
+  - Stage 15: Progress Update & Completion (`တိုးတက်မှု အခြေအနေ`)
 - **Adaptive Spaced Repetition (SRS)**:
   - Modern FSRS (Free Spaced Repetition Scheduler) algorithm via `ts-fsrs` (`^5.4.2`) with calibrated 90% target retention rate (`request_retention: 0.90`) and deterministic interval ladder fallback.
   - Real-time rating options (*Again, Hard, Good, Easy*) with interval projection chips and keyboard shortcut support (`1`–`4`).
