@@ -2,6 +2,17 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.9] — 2026-12-27
+
+### Performance
+- **LazyMotion Strict Migration (`src/services/motion-features.ts`, `vite.config.ts`, `src/App.tsx`, + 26 presentation files):** Replaced `motion` with `m` across all 27 files importing `framer-motion`, wrapped the app root in `<LazyMotion features={loadMotionFeatures} strict>`, and removed the forced `vendor-motion` manual chunk so `domMax` splits cleanly into an async chunk (`motion-features-*.js`, `81.11 KiB` raw / `26.31 KiB` gzip, `inHtml=false`) while preserving all `layoutId` spring pill animations. Initial HTML graph dropped from `993.43` → **`915.47 KiB` raw** (**`−77.96 KiB` / `−7.8%`**) and `271.73` → **`248.49 KiB` gzip** (**`−23.24 KiB` / `−8.6%`**; **`−20.3%` gz cumulative since `v1.3.7`**).
+
+### Fixed
+- **Missing `.no-scrollbar` Utility (`src/index.css`):** Defined `.no-scrollbar` (`scrollbar-width: none` + `::-webkit-scrollbar { display: none; }`) used across `AITutorScreen`, `JLPTMissionControl`, `Navigation`, and `MockExamScreen` so horizontal chip/tab bars scroll cleanly on Windows and mobile without visible scrollbar chrome.
+
+### Verified
+- Passed `tsc --noEmit`, `oxlint src` (`0` warnings/errors), `vitest` (`119/119` files, `1,580/1,580` tests), `vite build`, `check:bundle` (`269` JS chunks ≤ `500 KiB`), `validate:content` (`174` packs, `0` issues), `playwright-smoke.mjs` (desktop + 8 mobile `375px` routes, `0` page errors), and interactive browser QA (`0` `LazyMotion strict` errors, Dokkai Burmese toggle, Settings 4 tabs, `Ctrl+K`/`Escape`, `0` `vendor-genai` requests).
+
 ## [1.3.8] — 2026-12-27
 
 ### Performance
