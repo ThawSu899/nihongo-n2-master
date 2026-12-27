@@ -2,6 +2,13 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.14] — 2026-12-27
+
+### Fixed & Verified
+- **SW Precache Deduplication (`vite.config.ts`):** Trimmed `includeAssets` to `['manifest.webmanifest']` since `globPatterns` already covers `favicon.ico`, `apple-touch-icon.png`, `icon.svg`, and `sw-notifications.js` (`116 → 113` precache entries, `dups=0`).
+- **Expanded Playwright E2E Coverage (`tests/e2e/playwright-smoke.mjs`):** Expanded mobile `375x812` sweep from `8 → 13` routes and added the `Tests → Dokkai` Burmese translation toggle check.
+- **13-Route Dark-Mode & `375px` Mobile Audit:** Confirmed `0px` horizontal overflow, `0` unlabeled buttons, `0` bright/white surface leaks in dark mode (`nihongo-theme = 'dark'`), and `0` runtime console/page errors across all 13 routes.
+
 ## [1.3.13] — 2026-12-27
 
 ### Added
