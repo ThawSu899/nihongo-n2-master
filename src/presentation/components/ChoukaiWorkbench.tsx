@@ -43,6 +43,13 @@ import { SoundEqualizer } from './ui/SoundEqualizer';
 
 export type VisibilityMode = 'blind' | 'script' | 'clue';
 
+const CHOUKAI_SPEED_ORDER: readonly ChoukaiSpeed[] = [0.75, 1.0, 1.25, 1.5];
+
+export function getNextChoukaiSpeed(current: ChoukaiSpeed): ChoukaiSpeed {
+  const idx = CHOUKAI_SPEED_ORDER.indexOf(current);
+  return CHOUKAI_SPEED_ORDER[(idx + 1) % CHOUKAI_SPEED_ORDER.length];
+}
+
 export const CHOUKAI_BOOKMARKS_STORAGE_KEY = 'nihongo_choukai_bookmarks_v1';
 
 export function loadChoukaiBookmarks(): string[] {
@@ -231,12 +238,24 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
     }
   };
 
-  // Centralized scoped keyboard shortcuts (1-4 for choices, Enter to submit)
+  // Centralized scoped keyboard shortcuts (1-4 choices, Enter submit, Space play/pause, R replay line, S cycle speed)
   useScopedShortcuts({
     scopeId: 'choukai_workbench',
     priority: 20,
     enabled: isViewActive,
     handlers: {
+      PLAY_AUDIO: (e) => {
+        if (e.code === 'KeyR' || e.key.toLowerCase() === 'r') {
+          playSingleLine(Math.max(0, currentLineIndex));
+          return;
+        }
+        if (isPlaying) pause();
+        else if (isPaused) resume();
+        else play(0);
+      },
+      SPEED_CYCLE: () => {
+        setSpeed(getNextChoukaiSpeed(playbackRate));
+      },
       SELECT_CHOICE_1: () => {
         if (!isAnswerSubmitted && scenario.choices.length > 0) setSelectedChoiceIndex(0);
       },
@@ -425,7 +444,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       ? 'bg-destructive hover:brightness-95 ring-2 ring-destructive/35'
                       : 'bg-primary hover:brightness-95'
                   }`}
-                  title={isPlaying ? 'Pause Audio' : 'Play Audio Scenario'}
+                  title={isPlaying ? 'Pause Audio [Space]' : 'Play Audio Scenario [Space]'}
                   aria-label={isPlaying ? 'Pause Audio' : 'Play Audio Scenario'}
                 >
                   {isPlaying ? (
@@ -478,21 +497,26 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                   data-testid="choukai-replay-line-btn"
                   onClick={() => playSingleLine(Math.max(0, currentLineIndex))}
                   leftIcon={<RotateCcw className="w-3 h-3" />}
-                  title="Replay active dialogue line"
+                  title="Replay active dialogue line [R]"
                 >
-                  Replay Line
+                  <span>Replay Line</span>
+                  <kbd className="hidden sm:inline ml-1 px-1 py-0.2 rounded bg-[var(--surface-subtle)] border border-border text-[10px] font-mono text-muted-foreground">
+                    R
+                  </kbd>
                 </Button>
 
                 {/* Speed Selection */}
                 <div
                   data-testid="choukai-speed-controls"
+                  title="Cycle playback speed [S]"
                   className="flex items-center bg-card p-1 rounded-lg border border-border text-xs font-mono"
                 >
-                  {([0.75, 1.0, 1.25, 1.5] as ChoukaiSpeed[]).map((spd) => (
+                  {CHOUKAI_SPEED_ORDER.map((spd) => (
                     <button
                       key={spd}
                       type="button"
                       onClick={() => setSpeed(spd)}
+                      aria-pressed={playbackRate === spd}
                       className={`px-2 py-0.5 rounded transition cursor-pointer ${
                         playbackRate === spd
                           ? 'bg-primary text-primary-foreground font-bold shadow-xs'
@@ -502,6 +526,9 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       {spd}x
                     </button>
                   ))}
+                  <kbd className="hidden sm:inline ml-1 mr-0.5 px-1 py-0.2 rounded bg-[var(--surface-subtle)] border border-border text-[10px] font-mono text-muted-foreground">
+                    S
+                  </kbd>
                 </div>
 
                 {/* Shadowing Loop (Continuous Echo) Button */}
