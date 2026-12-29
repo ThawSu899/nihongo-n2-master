@@ -505,7 +505,7 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="absolute inset-0 bg-card/95 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center text-center p-6 space-y-3 z-30 border border-[var(--tone-emerald-border)] shadow-xl"
+                  className="absolute inset-0 bg-card md:bg-card/95 md:backdrop-blur-md rounded-3xl flex flex-col items-center justify-center text-center p-4 sm:p-6 space-y-3 z-30 border border-[var(--tone-emerald-border)] shadow-xl"
                 >
                   <div className="w-16 h-16 rounded-2xl bg-[var(--tone-emerald-bg)] border border-[var(--tone-emerald-border)] flex items-center justify-center text-[var(--tone-emerald-fg)]">
                     <Award className="w-9 h-9 animate-bounce" />
