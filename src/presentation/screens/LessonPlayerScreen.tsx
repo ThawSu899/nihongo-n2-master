@@ -1422,6 +1422,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
               setIsReferenceOpen(true);
             }}
             onOpenGrammarContrast={(pairId) => setContrastPairId(pairId)}
+            onSelectKanji={handleInspectKanji}
           />
 
           {/* STAGE 5: EXAMPLE SENTENCES */}

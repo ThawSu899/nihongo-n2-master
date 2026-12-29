@@ -713,7 +713,7 @@ export class AnkiSyncService {
       await this.refreshCounts();
       if (this.queuedCardIds.size > 0 && this.status.isConnected) {
         await this.syncNow();
-      } else if (!this.status.isConnected) {
+      } else if (!this.status.isConnected && !isRemoteHttpsContext()) {
         await this.checkConnection();
       }
     }, intervalMs);

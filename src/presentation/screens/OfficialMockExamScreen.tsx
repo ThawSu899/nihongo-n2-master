@@ -742,7 +742,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
       {/* =========================================================================
           MAIN TEST CONTENT AREA
          ========================================================================= */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-between">
+      <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-between">
         {activeQuestionMeta ? (
           <div className="space-y-4">
             {/* Mondai Instruction Banner */}
@@ -1129,7 +1129,7 @@ export const OfficialMockExamScreen: React.FC<OfficialMockExamScreenProps> = ({
             次の問題 (Next)
           </Button>
         </div>
-      </main>
+      </div>
 
       {/* =========================================================================
           SUBMIT CONFIRMATION MODAL
