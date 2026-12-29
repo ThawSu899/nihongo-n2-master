@@ -2,6 +2,22 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.17] — 2026-12-29
+
+### Added
+- **Stage 9 Listening Speed Shortcut (`Stage9ListeningPanel.tsx`, `LessonPlayerScreen.tsx`, `tests/stage9-listening-shortcuts.test.tsx`):** Added `getNextLessonAudioSpeed` (`0.75 → 1.0 → 1.2 → 0.75`), ref-stabilized `S` keyboard shortcut, `listening-speed-cycle-btn`, and `Space / R / S` shortcut hint bar.
+- **Stage 3 Kanji Inspection (`Stage1To4LearningSection.tsx`, `LessonPlayerScreen.tsx`):** Made Stage 3 Kanji glyphs interactive buttons wired to `handleInspectKanji` / `KanjiDrawer` for instant stroke-order lookup inside lessons.
+- **E2E Regression Protection (`tests/e2e/playwright-smoke.mjs`):** Verified single `<main>` landmark across `OfficialMockExamScreen` & `MockExamScreen`, non-sticky `#/level-bulk-study` filter bar, and `KanjiDrawer` card click + `Escape` close.
+
+### Fixed & Hardened
+- **CSP AnkiConnect & SW Denylist (`vercel.json`, `vite.config.ts`, `tests/notebooklm-bridge.test.ts`):** Added `http://127.0.0.1:8765` and `http://localhost:8765` to CSP `connect-src` and added `/^\/assets\//` + `/^\/sw\.js$/` to `navigateFallbackDenylist`.
+- **HTTPS AnkiConnect Auto-Probe Guard (`AnkiSyncManager.tsx`, `src/services/anki-sync.ts`):** Guarded mount and interval auto-probes with `!isRemoteHttpsContext()` so production HTTPS origins avoid noisy `ERR_CONNECTION_REFUSED` probes (manual Test Connection and local dev remain unchanged).
+- **Nested `<main>` Landmarks (`MockExamScreen.tsx`, `OfficialMockExamScreen.tsx`):** Replaced inner `<main>` elements with `<div>` keeping identical classes.
+- **Bulk Study & Stage 2–4 Polish (`LevelBulkStudyScreen.tsx`, `SegmentedControl.tsx`, `Stage1To4LearningSection.tsx`):** Removed `sticky top-0 z-30` from the tall bulk-study filter card, raised `SegmentedControl` inactive text contrast to `text-foreground/75`, aligned Stage 2 speed presets to `TTS_SPEED_PRESETS` (`0.75/1.0/1.2x`), and suppressed duplicate Stage 4 `nuanceExplanationMy` text matching the primary explanation.
+
+### Docs
+- **README Sync (`README.md`):** Updated automated test counts to `122` files / `1,587` tests.
+
 ## [1.3.16] — 2026-12-29
 
 ### Fixed
