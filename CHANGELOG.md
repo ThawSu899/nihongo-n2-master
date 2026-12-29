@@ -2,6 +2,22 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.15] — 2026-12-29
+
+### Added
+- **Choukai Audio Keyboard Shortcuts (`ChoukaiWorkbench.tsx`, `tests/choukai-keyboard-shortcuts.test.tsx`):** Added `Space` (play/pause), `R` (replay line), and `S` (cycle speed via `getNextChoukaiSpeed`) shortcuts with `aria-pressed` states and `<kbd>` hints.
+- **Expanded E2E Regression Coverage (`tests/e2e/playwright-smoke.mjs`):** Added automated checks for `OfficialMockExamScreen` `A+ / A- / A` font-size switcher + `localStorage` persistence and `SuspendedCardsModal` `N5` filter + `Select visible` + batch unsuspend.
+
+### Fixed & Accessibility
+- **Solid Mobile Overlays (`ChoukaiWorkbench.tsx`, `QuarantineDrillScreen.tsx`):** Replaced unconditional mobile `bg-card/95 backdrop-blur-md` with solid `bg-card md:bg-card/95 md:backdrop-blur-md` on the Blind Exam and Graduation Feedback overlays, plus wrapped scenario tabs and overlay buttons cleanly on `375px` viewports.
+- **Hidden Backup File Input Labels (`StorageDiagnosticsModal.tsx`, `ProgressScreen.tsx`, `SettingsScreen.tsx`):** Added matching `aria-label` attributes to the 3 un-wrapped hidden `<input type="file">` controls (verified all 8 static `DUP_TESTID` regex hits across 6 components are mutually exclusive conditional branches).
+
+### Performance
+- **Deferred `MockExamScreen` SW Precache (`vite.config.ts`):** Added `**/assets/MockExamScreen-*.js` (`78.09 KiB`) to `globIgnores` so it caches on first visit via runtime `CacheFirst` Rule 4 (`113 → 112` entries, `2711.46 → 2633.37 KiB`, `dups=0`; `OfficialMockExamScreen` remains precached).
+
+### Docs
+- **README Sync (`README.md`):** Updated automated test counts to `121` files / `1,585` tests.
+
 ## [1.3.14] — 2026-12-27
 
 ### Fixed & Verified
