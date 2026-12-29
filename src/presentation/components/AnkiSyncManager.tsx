@@ -54,8 +54,8 @@ export const AnkiSyncManager: React.FC<AnkiSyncManagerProps> = ({
       onStatusChange?.(conn);
     });
 
-    // Initial check on mount only if auto-sync is explicitly opted-in
-    if (ankiSyncService.config.autoSyncEnabled) {
+    // Initial check on mount only if auto-sync is explicitly opted-in and not on remote HTTPS
+    if (ankiSyncService.config.autoSyncEnabled && !isRemoteHttpsContext()) {
       ankiSyncService.checkConnection();
     }
     ankiSyncService.refreshCounts();

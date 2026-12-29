@@ -1244,7 +1244,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
         </header>
 
         {/* Main Exam Content Container */}
-        <main className="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-6 space-y-6">
+        <div className="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-6 space-y-6">
           {/* Section Indicator Bar */}
           <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border pb-3 gap-2 flex-wrap">
             <div className="flex items-center space-x-2">
@@ -1517,7 +1517,7 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               </Button>
             )}
           </div>
-        </main>
+        </div>
 
         {/* Question Matrix Drawer / Modal */}
         <ModalShell

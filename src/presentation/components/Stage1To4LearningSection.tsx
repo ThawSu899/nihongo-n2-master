@@ -12,6 +12,7 @@ import { PitchAccentVisualizer } from './PitchAccentVisualizer';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { findMatchingGrammarContrastPair } from './GrammarContrastModal';
+import { TTS_SPEED_PRESETS } from '../../domain/audio/tts-engine';
 
 export interface Stage1To4LearningSectionProps {
   currentStage: number;
@@ -44,6 +45,7 @@ export interface Stage1To4LearningSectionProps {
   getMatchingMistakes: (pack: LessonPack) => N5CommonMistake[];
   onOpenTrapsReference: () => void;
   onOpenGrammarContrast?: (pairId: string) => void;
+  onSelectKanji?: (char: string, contextSentence: string) => void;
 }
 
 export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> = ({
@@ -77,6 +79,7 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
   getMatchingMistakes,
   onOpenTrapsReference,
   onOpenGrammarContrast,
+  onSelectKanji,
 }) => {
   return (
     <>
@@ -152,18 +155,18 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
             </div>
             <div className="flex items-center gap-1.5 bg-[var(--surface-subtle)] px-2.5 py-1.5 rounded-xl border border-border shrink-0">
               <span className="text-xs text-muted-foreground font-myanmar whitespace-nowrap mr-1">အမြန်နှုန်း:</span>
-              {[0.75, 1.0, 1.25, 1.5].map((spd) => (
+              {TTS_SPEED_PRESETS.map((preset) => (
                 <button
-                  key={spd}
+                  key={preset.rate}
                   type="button"
-                  onClick={() => setPlaybackRate(spd)}
+                  onClick={() => setPlaybackRate(preset.rate)}
                   className={`px-2 py-0.5 rounded-lg text-xs font-mono transition cursor-pointer ${
-                    playbackRate === spd
+                    playbackRate === preset.rate
                       ? 'bg-primary text-primary-foreground font-bold shadow-2xs'
                       : 'bg-card text-muted-foreground hover:text-foreground hover:bg-muted border border-border'
                   }`}
                 >
-                  {spd}x
+                  {preset.label}
                 </button>
               ))}
             </div>
@@ -489,9 +492,21 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                 className="space-y-3.5 transition-colors hover:border-[var(--border-strong)]"
               >
                 <div className="text-center space-y-1.5">
-                  <div className="text-5xl font-bold font-japanese text-primary leading-none py-1">
-                    {k.char}
-                  </div>
+                  {onSelectKanji ? (
+                    <button
+                      type="button"
+                      onClick={() => onSelectKanji(k.char, k.exampleVocab[0]?.word || k.char)}
+                      aria-label={`Inspect Kanji ${k.char} stroke order`}
+                      title="Click to inspect stroke order & details"
+                      className="text-5xl font-bold font-japanese text-primary leading-none py-1 px-2 rounded-2xl hover:bg-[var(--tone-indigo-bg)] transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {k.char}
+                    </button>
+                  ) : (
+                    <div className="text-5xl font-bold font-japanese text-primary leading-none py-1">
+                      {k.char}
+                    </div>
+                  )}
                   <div className="text-sm font-semibold text-foreground font-myanmar leading-relaxed">
                     {k.meaningMyanmar || k.meaningMy || k.meaning}
                   </div>
@@ -580,14 +595,24 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                   {g.formation}
                 </div>
 
-                <p className="text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5">
-                  {g.explanation.my || g.explanationMy || g.explanation.en}
-                </p>
-                {g.nuanceExplanationMy && (
-                  <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
-                    {g.nuanceExplanationMy}
-                  </p>
-                )}
+                {(() => {
+                  const primaryExplanation = g.explanation.my || g.explanationMy || g.explanation.en;
+                  const showNuance =
+                    Boolean(g.nuanceExplanationMy) &&
+                    g.nuanceExplanationMy!.trim() !== primaryExplanation.trim();
+                  return (
+                    <>
+                      <p className="text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5">
+                        {primaryExplanation}
+                      </p>
+                      {showNuance && (
+                        <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
+                          {g.nuanceExplanationMy}
+                        </p>
+                      )}
+                    </>
+                  );
+                })()}
 
                 {(() => {
                   const contrastMatch = findMatchingGrammarContrastPair(g.pattern);

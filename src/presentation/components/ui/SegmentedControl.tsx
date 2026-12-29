@@ -62,7 +62,7 @@ export function SegmentedControl<T extends string = string>({
             ? 'text-primary-foreground font-semibold'
             : 'text-foreground font-semibold';
         const inactiveTextClass =
-          'text-muted-foreground hover:text-foreground font-medium';
+          'text-foreground/75 hover:text-foreground font-medium';
 
         return (
           <button

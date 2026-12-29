@@ -1231,8 +1231,8 @@ export const LevelBulkStudyScreen: React.FC<LevelBulkStudyScreenProps> = ({
         )}
       </div>
 
-      {/* Header Controls: Level Selector & Sticky Search Bar */}
-      <PaperCard variant="default" radius="2xl" padding="sm" className="sticky top-0 z-30 space-y-3">
+      {/* Header Controls: Level Selector & Search Bar */}
+      <PaperCard variant="default" radius="2xl" padding="sm" className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Level Selector Pills */}
           <SegmentedControl
