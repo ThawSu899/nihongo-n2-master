@@ -52,6 +52,7 @@ export default defineConfig(() => {
             '**/assets/noto-serif-jp-*.woff2',
             // Heavy secondary lazy screens & post-paint serif CSS — cached on first visit via CacheFirst Rule 4
             '**/assets/TestsScreen-*.js',
+            '**/assets/MockExamScreen-*.js',
             '**/assets/GrammarCramLab-*.js',
             '**/assets/LevelBulkStudyScreen-*.js',
             '**/assets/SettingsScreen-*.js',
