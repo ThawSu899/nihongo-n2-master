@@ -1377,6 +1377,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               ref={fileInputRef}
               type="file"
               accept=".json"
+              aria-label="Import JSON Backup"
               onChange={handleImportBackup}
               className="hidden"
             />
