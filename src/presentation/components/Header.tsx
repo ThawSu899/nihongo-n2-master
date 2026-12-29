@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, ShieldCheck, Flame, Database, Search, Sun, Moon, Cloud, CloudOff, Wifi, WifiOff, Palette } from 'lucide-react';
+import { Clock, ShieldCheck, Flame, Database, Search, Sun, Moon, Cloud, CloudOff, Wifi, WifiOff } from 'lucide-react';
 import { UserProfile } from '../../domain/models/types';
 import {
   getStoredTheme,
@@ -119,8 +119,8 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-surface md:bg-surface/95 md:backdrop-blur-md border-b border-border px-3 sm:px-6 lg:px-8 py-2.5 transition-colors text-foreground">
-      <div className="flex items-center justify-between gap-2 sm:gap-3 max-w-7xl mx-auto">
+    <header className="sticky top-0 z-20 bg-surface md:bg-surface/95 md:backdrop-blur-md border-b border-border px-2.5 sm:px-6 lg:px-8 py-2.5 transition-colors text-foreground">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-3 max-w-7xl mx-auto">
         {/* Left: Mobile Brand Mon / Desktop Breadcrumb */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Mobile Only Brand Mon */}
@@ -230,7 +230,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onOpenSearch}
               title="Global Quick Search (Ctrl+K or /)"
-              className="h-8 flex items-center space-x-1.5 px-2 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs whitespace-nowrap"
+              className="h-8 flex items-center space-x-1.5 px-1.5 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs whitespace-nowrap"
             >
               <Search className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="hidden sm:inline text-muted-foreground group-hover:text-foreground">Search</span>
@@ -252,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={onOpenDiagnostics}
               title="Inspect PWA Offline Storage & Dexie Sync Diagnostics"
               aria-label="Inspect Offline Storage Diagnostics"
-              className="h-8 flex items-center space-x-1.5 px-2 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs shrink-0"
+              className="h-8 flex items-center space-x-1 sm:space-x-1.5 px-1.5 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs shrink-0"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
@@ -271,7 +271,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'Google Account Disconnected (Local Offline Only) - Click to connect in Settings'
             }
             aria-label="Google Account Connection Status"
-            className="h-8 flex items-center space-x-1.5 px-2 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs whitespace-nowrap shrink-0"
+            className="h-8 flex items-center space-x-1 sm:space-x-1.5 px-1.5 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs whitespace-nowrap shrink-0"
           >
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
               {isGoogleAuthConnected && (
@@ -296,14 +296,13 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={handleCyclePalette}
             title={`Color Palette: ${PALETTE_CATALOG[palette].label} — Click to switch theme color`}
             aria-label={`Color Palette ${PALETTE_CATALOG[palette].label}`}
-            className="h-8 flex items-center space-x-1.5 px-2 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs shrink-0"
+            className="h-8 flex items-center justify-center px-2 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs shrink-0"
           >
             <span
               aria-hidden="true"
-              className="w-3 h-3 rounded-full shrink-0 border border-black/10 dark:border-white/20"
+              className="w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-full shrink-0 border border-black/10 dark:border-white/20"
               style={{ backgroundColor: PALETTE_CATALOG[palette].swatchHex }}
             />
-            <Palette className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors sm:hidden" />
           </button>
 
           {/* Light / Dark Theme Switch Button */}
@@ -312,7 +311,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={handleToggleTheme}
             title={theme === 'dark' ? 'Switch to Light Theme (Modern Academic Paper)' : 'Switch to Dark Theme (Obsidian Glass)'}
             aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-            className="h-8 flex items-center space-x-1.5 px-2 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs whitespace-nowrap shrink-0"
+            className="h-8 flex items-center space-x-1.5 px-1.5 sm:px-2.5 rounded-xl bg-card hover:bg-muted border border-border text-xs text-card-foreground font-medium transition-colors cursor-pointer active:scale-95 group shadow-2xs whitespace-nowrap shrink-0"
           >
             {theme === 'dark' ? (
               <>
