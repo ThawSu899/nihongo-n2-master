@@ -346,7 +346,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
       }`}
     >
       {/* 1. TOP HEADER & SCENARIO SELECTOR */}
-      <header className="px-5 py-3 border-b border-border bg-card/95 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <header className="px-3.5 sm:px-5 py-3 border-b border-border bg-card flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
@@ -365,7 +365,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
         </div>
 
         {/* Scenario Switcher Tabs */}
-        <div className="flex items-center gap-1 bg-[var(--surface-subtle)] p-1 rounded-xl border border-border text-xs font-myanmar">
+        <div className="flex flex-wrap items-center gap-1 max-w-full bg-[var(--surface-subtle)] p-1 rounded-xl border border-border text-xs font-myanmar">
           {CHOUKAI_SCENARIOS.map((s) => (
             <button
               key={s.id}
@@ -579,7 +579,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
           </div>
 
           {/* 3-Stage Visibility Segmented Control Bar */}
-          <div className="px-5 py-2 bg-[var(--surface-subtle)] border-b border-border flex items-center justify-between gap-3 flex-wrap text-xs font-myanmar">
+          <div className="px-3.5 sm:px-5 py-2 bg-[var(--surface-subtle)] border-b border-border flex items-center justify-between gap-3 flex-wrap text-xs font-myanmar">
             <span className="text-muted-foreground font-medium">စာသား ပြသမည့် ပုံစံ:</span>
             <div className="flex items-center bg-card p-1 rounded-xl border border-border text-xs flex-wrap gap-1">
               {/* 1. Blind Exam Mode */}
@@ -652,7 +652,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 relative">
             {/* 1. BLIND EXAM OVERLAY */}
             {visibilityMode === 'blind' && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-card/95 backdrop-blur-md p-6 text-center space-y-4 font-myanmar">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-card md:bg-card/95 md:backdrop-blur-md p-4 sm:p-6 text-center space-y-4 font-myanmar">
                 <div className="w-16 h-16 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] flex items-center justify-center shadow-xs">
                   <Headphones className="w-8 h-8" />
                 </div>
@@ -664,7 +664,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                     အမှန်တကယ် JLPT စာမေးပွဲပုံစံအတိုင်း စာသားကို မကြည့်ဘဲ နားထောင်လေ့ကျင့်ပါ။ ညာဘက်ရှိ မေးခွန်းကို ဖြေဆိုနိုင်သလို၊ အောက်ပါခလုတ်ဖြင့် စာသားကို ဖွင့်ကြည့်နိုင်ပါသည်။
                   </p>
                 </div>
-                <div className="flex items-center gap-3 pt-2">
+                <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
                   <Button
                     variant="urgent"
                     size="sm"
@@ -946,9 +946,9 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
             {/* Submit Action Button */}
             {!isAnswerSubmitted ? (
-              <div className="pt-2 flex items-center justify-between gap-3">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2.5">
                 <span className="text-[11px] text-muted-foreground font-mono">
-                  ကီးဘုတ်: <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">1-4</kbd> / <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">Enter</kbd>
+                  ကီးဘုတ်: <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">Space</kbd> / <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">R</kbd> / <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">S</kbd> · <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">1-4</kbd> / <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">Enter</kbd>
                 </span>
                 <Button
                   variant="urgent"
