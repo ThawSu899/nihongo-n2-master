@@ -216,13 +216,66 @@ async function runSmoke() {
       await page.waitForSelector('[role="dialog"]', { state: 'detached', timeout: 5000 });
     }
 
-    // 5e. Tests -> Dokkai Burmese translation toggle check
+    // 5e. Tests -> Dokkai Burmese translation toggle check & OfficialMockExam A-/A/A+ font-size switcher
     await page.goto(`${BASE_URL}/#/tests`, { waitUntil: 'networkidle' });
     await page.waitForSelector('button:has-text("Dokkai Workbench")', { timeout: 10000 });
     await page.click('button:has-text("Dokkai Workbench")');
     await page.waitForSelector('button:has-text("မြန်မာဘာသာပြန် ပြရန်")', { timeout: 10000 });
     await page.click('button:has-text("မြန်မာဘာသာပြန် ပြရန်")');
     await page.waitForSelector('button:has-text("မြန်မာဘာသာပြန် ပိတ်မည်")', { timeout: 5000 });
+
+    await page.click('button:has-text("Tests & Blueprints")');
+    await page.waitForSelector('button:has-text("Start Full Simulation")', { timeout: 10000 });
+    await page.click('button:has-text("Start Full Simulation")');
+    await page.waitForSelector('[data-testid="official-mock-font-size"]', { timeout: 15000 });
+    await page.click('[data-testid="official-mock-font-size"] button:has-text("A+")');
+    await page.waitForSelector('[data-testid="official-mock-font-size"] button:has-text("A+")[aria-pressed="true"]', { timeout: 5000 });
+    await page.waitForFunction(() => localStorage.getItem('nihongo_mock_jp_font_v1') === 'lg', { timeout: 5000 });
+    await page.click('[data-testid="official-mock-font-size"] button:has-text("A-")');
+    await page.waitForSelector('[data-testid="official-mock-font-size"] button:has-text("A-")[aria-pressed="true"]', { timeout: 5000 });
+    await page.waitForFunction(() => localStorage.getItem('nihongo_mock_jp_font_v1') === 'sm', { timeout: 5000 });
+    await page.click('[data-testid="official-mock-font-size"] button:text-is("A")');
+    await page.waitForSelector('[data-testid="official-mock-font-size"] button:text-is("A")[aria-pressed="true"]', { timeout: 5000 });
+    await page.click('button[aria-label="Quit Mock Exam"]');
+    await page.waitForSelector('button:has-text("Abandon Exam")', { timeout: 5000 });
+    await page.click('button:has-text("Abandon Exam")');
+    await page.waitForSelector('button:has-text("Start Full Simulation")', { timeout: 10000 });
+
+    // 5f. SuspendedCardsModal JLPT level filter + batch unsuspend + Restore All regression check
+    await page.goto(`${BASE_URL}/#/srs`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => {
+      localStorage.setItem(
+        'nihongo_srs_suspended_ids_v1',
+        JSON.stringify(['n5.l01.v1:recog', 'n4.l02.v1:recog'])
+      );
+    });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-testid="srs-manage-suspended-btn"]', { timeout: 10000 });
+    await page.click('[data-testid="srs-manage-suspended-btn"]');
+    await page.waitForSelector('[data-testid="srs-suspended-modal"]', { timeout: 5000 });
+    await page.waitForFunction(
+      () => document.querySelectorAll('[data-testid="srs-suspended-row"]').length === 2,
+      { timeout: 5000 }
+    );
+    await page.locator('[data-testid="srs-suspended-modal"] [role="tab"]', { hasText: /^N5$/ }).click();
+    await page.waitForFunction(
+      () => document.querySelectorAll('[data-testid="srs-suspended-row"]').length === 1,
+      { timeout: 5000 }
+    );
+    await page.click('[data-testid="srs-suspended-select-all-btn"]');
+    await page.waitForSelector('[data-testid="srs-unsuspend-selected-btn"]', { timeout: 5000 });
+    await page.click('[data-testid="srs-unsuspend-selected-btn"]');
+    await page.locator('[data-testid="srs-suspended-modal"] [role="tab"]', { hasText: /^ALL$/ }).click();
+    await page.waitForFunction(
+      () => document.querySelectorAll('[data-testid="srs-suspended-row"]').length === 1,
+      { timeout: 5000 }
+    );
+    await page.click('[data-testid="srs-modal-restore-all-btn"]');
+    await page.waitForSelector('[data-testid="srs-suspended-modal"]', { state: 'detached', timeout: 5000 });
+    await page.waitForFunction(
+      () => JSON.parse(localStorage.getItem('nihongo_srs_suspended_ids_v1') || '[]').length === 0,
+      { timeout: 5000 }
+    );
 
     // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks (all 13 routes)
     await page.setViewportSize({ width: 375, height: 812 });
