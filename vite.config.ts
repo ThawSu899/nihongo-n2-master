@@ -64,7 +64,7 @@ export default defineConfig(() => {
           clientsClaim: true,
           skipWaiting: false,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/assets\//, /^\/sw\.js$/],
           runtimeCaching: [
             // 1. Local self-hosted fonts including Noto Serif JP CJK subsets (Cache-First)
             {

@@ -258,6 +258,8 @@ describe('NotebookLM One-Click Bridge Service', () => {
     expect(connectSrc).toContain('https://script.google.com');
     expect(connectSrc).toContain('https://script.googleusercontent.com');
     expect(connectSrc).toContain('https://*.n8n.cloud');
+    expect(connectSrc).toContain('http://127.0.0.1:8765');
+    expect(connectSrc).toContain('http://localhost:8765');
     expect(cspHeader?.value || '').not.toContain('https://fonts.googleapis.com');
     expect(cspHeader?.value || '').not.toContain('https://fonts.gstatic.com');
   });
