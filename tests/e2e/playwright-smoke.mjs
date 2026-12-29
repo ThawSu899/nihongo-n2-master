@@ -228,6 +228,7 @@ async function runSmoke() {
     await page.waitForSelector('button:has-text("Start Full Simulation")', { timeout: 10000 });
     await page.click('button:has-text("Start Full Simulation")');
     await page.waitForSelector('[data-testid="official-mock-font-size"]', { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('main main').length === 0, { timeout: 5000 });
     await page.click('[data-testid="official-mock-font-size"] button:has-text("A+")');
     await page.waitForSelector('[data-testid="official-mock-font-size"] button:has-text("A+")[aria-pressed="true"]', { timeout: 5000 });
     await page.waitForFunction(() => localStorage.getItem('nihongo_mock_jp_font_v1') === 'lg', { timeout: 5000 });
@@ -276,6 +277,37 @@ async function runSmoke() {
       () => JSON.parse(localStorage.getItem('nihongo_srs_suspended_ids_v1') || '[]').length === 0,
       { timeout: 5000 }
     );
+
+    // 5g. Bulk Study non-sticky filter bar + KanjiDrawer click/Escape + MockExamScreen single <main> landmark
+    await page.goto(`${BASE_URL}/#/level-bulk-study`, { waitUntil: 'networkidle' });
+    await page.locator('[role="tab"]', { hasText: /Kanji Deck/ }).click();
+    const firstKanjiCard = page.locator('main#main-content .grid .group', { hasText: '画数:' }).first();
+    await firstKanjiCard.waitFor({ state: 'visible', timeout: 15000 });
+    const hasTallStickyCard = await page.evaluate(() => {
+      const main = document.querySelector('main#main-content');
+      if (!main) return false;
+      return Array.from(main.querySelectorAll('*')).some((el) => {
+        const st = getComputedStyle(el);
+        return st.position === 'sticky' && st.top === '0px' && el.getBoundingClientRect().height > 100;
+      });
+    });
+    if (hasTallStickyCard) {
+      throw new Error('Found tall sticky top-0 card occluding #/level-bulk-study content.');
+    }
+    await firstKanjiCard.click();
+    await page.waitForSelector('[role="dialog"]', { timeout: 5000 });
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('[role="dialog"]', { state: 'detached', timeout: 5000 });
+
+    await page.goto(`${BASE_URL}/#/mock-exam`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('button:has-text("Start Exam")', { timeout: 10000 });
+    await page.click('button:has-text("Start Exam")');
+    await page.waitForSelector('button[aria-label="ထွက်မည်"]', { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('main main').length === 0, { timeout: 5000 });
+    await page.click('button[aria-label="ထွက်မည်"]');
+    await page.waitForSelector('button:has-text("စာမေးပွဲ ဖျက်သိမ်းပြီး ထွက်မည်")', { timeout: 5000 });
+    await page.click('button:has-text("စာမေးပွဲ ဖျက်သိမ်းပြီး ထွက်မည်")');
+    await page.waitForSelector('button:has-text("Start Exam")', { timeout: 10000 });
 
     // 6. Mobile 375x812 responsive overflow + interactive button accessibility checks (all 13 routes)
     await page.setViewportSize({ width: 375, height: 812 });
