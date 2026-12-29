@@ -713,6 +713,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   ref={fileInputRef}
                   type="file"
                   accept=".json"
+                  aria-label="Import JSON Backup"
                   onChange={handleImportBackup}
                   className="hidden"
                 />

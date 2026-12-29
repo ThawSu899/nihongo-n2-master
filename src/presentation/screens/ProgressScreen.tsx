@@ -414,6 +414,7 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
             ref={restoreInputRef}
             type="file"
             accept=".json"
+            aria-label="Restore from JSON File"
             onChange={handleImportJson}
             className="hidden"
           />
