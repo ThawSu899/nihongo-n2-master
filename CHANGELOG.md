@@ -2,6 +2,12 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.16] — 2026-12-29
+
+### Fixed
+- **Vercel SPA Rewrite Asset Poisoning (`vercel.json`):** Excluded `api/`, `assets/`, `content/`, `sw.js`, `sw-notifications.js`, `registerSW.js`, `workbox-`, `manifest.webmanifest`, `favicon.ico`, `apple-touch-icon.png`, `icon.svg`, and `pwa-` from the catch-all `/index.html` rewrite so missing hashed chunks during deployment rollouts return clean `404` responses instead of `200 text/html` cached as `immutable` for 1 year.
+- **Mobile `365px` Header Overflow (`Header.tsx`):** Tightened mobile padding/gaps and removed the redundant `<Palette>` icon beside the color swatch dot on `< sm` viewports (`~48px` saved, keeping all header buttons visible and accessible without clipping the Light/Dark theme toggle when a `10px` classic scrollbar and streak pill are shown).
+
 ## [1.3.15] — 2026-12-29
 
 ### Added
