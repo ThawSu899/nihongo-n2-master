@@ -3,6 +3,7 @@ import { AlertTriangle, RotateCcw, Home, Copy, Check } from 'lucide-react';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { logger } from '../../utils/logger';
+import { attemptGuardedChunkReload, isStaleChunkError } from '../../services/chunk-recovery';
 
 export interface ErrorBoundaryProps {
   children?: ReactNode;
@@ -42,6 +43,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       error,
       errorInfo.componentStack
     );
+    if (isStaleChunkError(error)) {
+      attemptGuardedChunkReload();
+    }
   }
 
   componentWillUnmount() {

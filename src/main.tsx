@@ -12,6 +12,7 @@ import './presentation/styles/dark-theme-harmony.css';
 import { registerSW } from 'virtual:pwa-register';
 import { GlobalShortcutProvider } from './presentation/context/GlobalShortcutContext';
 import { pwaUpdateManager } from './services/pwa-update-manager';
+import { attemptGuardedChunkReload } from './services/chunk-recovery';
 
 // Register PWA service worker with update lifecycle detection
 const updateSW = registerSW({
@@ -45,6 +46,12 @@ createRoot(document.getElementById('root')!).render(
 // Load sliced Noto Serif JP (400/700) asynchronously after first paint so
 // ~185.5 KiB of @font-face rules never block initial render.
 if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', (event) => {
+    if (attemptGuardedChunkReload()) {
+      event.preventDefault();
+    }
+  });
+
   const loadSerifFonts = () => {
     void import('./services/lazy-fonts');
   };
