@@ -1,8 +1,15 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { m } from 'framer-motion';
 import { Headphones } from 'lucide-react';
 import { LessonPack } from '../../../domain/models/types';
+import { TTS_SPEED_PRESETS } from '../../../domain/audio/tts-engine';
 import { PaperCard } from '../ui/PaperCard';
+
+export function getNextLessonAudioSpeed(currentRate: number): number {
+  const idx = TTS_SPEED_PRESETS.findIndex((p) => p.rate === currentRate);
+  if (idx === -1) return TTS_SPEED_PRESETS[0].rate;
+  return TTS_SPEED_PRESETS[(idx + 1) % TTS_SPEED_PRESETS.length].rate;
+}
 
 export interface Stage9ListeningPanelProps {
   listening: LessonPack['listening'];
@@ -13,6 +20,8 @@ export interface Stage9ListeningPanelProps {
   hasAnsweredListening: boolean;
   showTranscript: boolean;
   showKana: boolean;
+  playbackRate?: number;
+  onCycleSpeed?: () => void;
   onToggleTranscript: () => void;
   onToggleKana: () => void;
   onPlay: (text: string, audio?: LessonPack['listening']['audio']) => void;
@@ -29,12 +38,34 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
   hasAnsweredListening,
   showTranscript,
   showKana,
+  playbackRate,
+  onCycleSpeed,
   onToggleTranscript,
   onToggleKana,
   onPlay,
   onPlay3xLoop,
   onStop,
 }) => {
+  const onCycleSpeedRef = useRef(onCycleSpeed);
+  onCycleSpeedRef.current = onCycleSpeed;
+  const hasCycleSpeed = Boolean(onCycleSpeed);
+
+  useEffect(() => {
+    if (!hasCycleSpeed) return;
+    const handleKeyS = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key !== 's' && e.key !== 'S') return;
+      const target = document.activeElement as HTMLElement | null;
+      const tag = (target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
+        return;
+      }
+      e.preventDefault();
+      onCycleSpeedRef.current?.();
+    };
+    window.addEventListener('keydown', handleKeyS);
+    return () => window.removeEventListener('keydown', handleKeyS);
+  }, [hasCycleSpeed]);
   return (
     <PaperCard variant="subtle" radius="2xl" padding="md" className="text-center space-y-3 mb-4">
       <span className="text-[11px] text-muted-foreground uppercase font-mono block">
@@ -91,6 +122,21 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
               : '🔁 3x Shadowing Loop'}
           </span>
         </button>
+        {onCycleSpeed && (
+          <button
+            type="button"
+            data-testid="listening-speed-cycle-btn"
+            onClick={onCycleSpeed}
+            title="Cycle playback speed [S]"
+            aria-label={`Cycle playback speed, current ${playbackRate ?? 1}x`}
+            className="px-3.5 py-3 rounded-2xl text-xs font-mono font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer border bg-card hover:bg-muted text-foreground border-border"
+          >
+            <span>{playbackRate ?? 1}x</span>
+            <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-foreground">
+              S
+            </kbd>
+          </button>
+        )}
         <button
           type="button"
           data-testid="listening-transcript-toggle"
@@ -104,6 +150,18 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
               : 'စာသား/Kana/EN ပြရန်'}
           </span>
         </button>
+      </div>
+      <div className="text-[11px] text-muted-foreground font-mono flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
+        <span className="font-myanmar">ကီးဘုတ်:</span>
+        <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">Space</kbd>
+        <span>/</span>
+        <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">R</kbd>
+        {onCycleSpeed && (
+          <>
+            <span>/</span>
+            <kbd className="bg-card px-1.5 py-0.5 rounded border border-border text-foreground">S</kbd>
+          </>
+        )}
       </div>
       {(hasAnsweredListening || showTranscript) && (
         <m.div

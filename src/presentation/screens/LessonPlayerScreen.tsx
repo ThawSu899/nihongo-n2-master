@@ -33,7 +33,7 @@ import {
   cycleActiveRecallMask,
 } from '../components/ActiveRecallMaskingBar';
 import { LessonNotesDrawer } from '../components/LessonNotesDrawer';
-import { Stage9ListeningPanel } from '../components/lesson/Stage9ListeningPanel';
+import { Stage9ListeningPanel, getNextLessonAudioSpeed } from '../components/lesson/Stage9ListeningPanel';
 import { Stage12SrsCreationCard } from '../components/lesson/Stage12SrsCreationCard';
 import { Stage14OutcomeSection } from '../components/lesson/Stage14OutcomeSection';
 import { LessonAudioToolbar } from '../components/lesson/LessonAudioToolbar';
@@ -1535,6 +1535,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   hasAnsweredListening={hasAnsweredListening}
                   showTranscript={showListeningTranscript}
                   showKana={showListeningKana}
+                  playbackRate={playbackRate}
+                  onCycleSpeed={() => handleSelectSpeed(getNextLessonAudioSpeed(playbackRate))}
                   onToggleTranscript={() => setShowListeningTranscript((prev) => !prev)}
                   onToggleKana={() => setShowListeningKana((prev) => !prev)}
                   onPlay={(text, audio) => play(text, audio)}
