@@ -5,7 +5,7 @@ JLPT N5→N2 learning web app. React 19 + TypeScript (strict) + Vite + Tailwind 
 
 ## Commands
 - Dev: `npm run dev` → http://localhost:3000
-- Full check — must pass before every commit: `npx tsc --noEmit` (0 errors) → `npm test` (vitest) → `npm run build`
+- Full check — must pass before every commit: `npm run lint` (`tsc --noEmit && oxlint src`, 0 errors) → `npm test` (vitest) → `npm run build` → `npm run check:bundle` / `npm run test:e2e`
 - npm only. Never run two vitest runs at once.
 
 ## Hard rules — never break
