@@ -13,6 +13,7 @@ import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { findMatchingGrammarContrastPair } from './GrammarContrastModal';
 import { TTS_SPEED_PRESETS } from '../../domain/audio/tts-engine';
+import { InteractiveKanjiText } from './InteractiveKanjiText';
 
 export interface Stage1To4LearningSectionProps {
   currentStage: number;
@@ -583,7 +584,16 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
               >
                 <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-1.5 md:gap-4">
                   <h3 className="text-lg sm:text-xl font-bold font-japanese text-primary shrink-0 break-words">
-                    {g.pattern}
+                    {onSelectKanji ? (
+                      <InteractiveKanjiText
+                        text={g.pattern}
+                        sentenceContext={g.pattern}
+                        onInspectKanji={onSelectKanji}
+                        kanjiClassName="hover:underline"
+                      />
+                    ) : (
+                      g.pattern
+                    )}
                   </h3>
                   <span className="text-xs sm:text-sm text-foreground font-semibold font-myanmar leading-relaxed py-0.5 md:text-right">
                     {g.meaningMyanmar || g.meaningMy || g.meaning}
