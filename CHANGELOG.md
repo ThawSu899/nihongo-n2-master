@@ -2,6 +2,18 @@
 
 All notable changes to **Nihongo N2 Master** are documented in this file.
 
+## [1.3.18] — 2026-12-30
+
+### Added
+- **Stale Lazy-Chunk Auto-Recovery (`src/services/chunk-recovery.ts`, `src/main.tsx`, `ErrorBoundary.tsx`, `tests/chunk-recovery.test.ts`):** Added `vite:preloadError` listener and `ErrorBoundary` stale-chunk detection with a `30s` `sessionStorage`-guarded single reload / `pwaUpdateManager.applyUpdate()` fallback so returning tabs recover cleanly from deployment chunk hash changes without infinite reload loops.
+- **Stage 4 & Stage 9 `KanjiDrawer` Lookup (`Stage1To4LearningSection.tsx`, `Stage9ListeningPanel.tsx`, `LessonPlayerScreen.tsx`, `tests/stage9-listening-shortcuts.test.tsx`):** Wired `InteractiveKanjiText` into Stage 4 grammar pattern headings (`g.pattern`) and Stage 9 dialogue turns / fallback transcript (`turn.ja`, `listening.transcript`) so learners can inspect stroke order across Stages 3, 4, 5, and 9.
+
+### Fixed
+- **`ErrorBoundary` Reload Icon (`ErrorBoundary.tsx`):** Replaced `<Home />` icon on the `Reload Page` button with `<RefreshCw />`.
+
+### Docs
+- **README Sync (`README.md`):** Updated automated test counts to `123` files / `1,591` tests.
+
 ## [1.3.17] — 2026-12-29
 
 ### Added
