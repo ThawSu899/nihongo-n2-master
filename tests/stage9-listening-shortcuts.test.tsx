@@ -77,4 +77,28 @@ describe('Stage9ListeningPanel keyboard shortcuts', () => {
     expect(html).toContain('data-testid="listening-turn-kana-0"');
     expect(html).toContain('data-testid="listening-turn-en-0"');
   });
+
+  it('wires InteractiveKanjiText on Stage 9 dialogue turns when onInspectKanji is provided', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(Stage9ListeningPanel, {
+        listening: SAMPLE_LISTENING,
+        isPlaying: false,
+        isShadowing3x: false,
+        shadowing3xIteration: 0,
+        currentPlayingText: null,
+        hasAnsweredListening: false,
+        showTranscript: true,
+        showKana: true,
+        onToggleTranscript: () => {},
+        onToggleKana: () => {},
+        onPlay: () => {},
+        onPlay3xLoop: () => {},
+        onStop: () => {},
+        onInspectKanji: () => {},
+      })
+    );
+
+    expect(html).toContain('title="漢字: 資 (長押し/ダブルクリック/右クリックで詳細)"');
+    expect(html).toContain('data-testid="listening-turn-0"');
+  });
 });

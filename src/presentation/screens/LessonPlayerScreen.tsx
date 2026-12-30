@@ -1543,6 +1543,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   onPlay={(text, audio) => play(text, audio)}
                   onPlay3xLoop={(text, audio) => play3xShadowingLoop(text, audio)}
                   onStop={stop}
+                  onInspectKanji={handleInspectKanji}
                 />
               )}
 

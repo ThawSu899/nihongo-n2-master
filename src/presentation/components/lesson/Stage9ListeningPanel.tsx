@@ -4,6 +4,7 @@ import { Headphones } from 'lucide-react';
 import { LessonPack } from '../../../domain/models/types';
 import { TTS_SPEED_PRESETS } from '../../../domain/audio/tts-engine';
 import { PaperCard } from '../ui/PaperCard';
+import { InteractiveKanjiText } from '../InteractiveKanjiText';
 
 export function getNextLessonAudioSpeed(currentRate: number): number {
   const idx = TTS_SPEED_PRESETS.findIndex((p) => p.rate === currentRate);
@@ -27,6 +28,7 @@ export interface Stage9ListeningPanelProps {
   onPlay: (text: string, audio?: LessonPack['listening']['audio']) => void;
   onPlay3xLoop: (text: string, audio?: LessonPack['listening']['audio']) => void;
   onStop: () => void;
+  onInspectKanji?: (char: string, contextText: string) => void;
 }
 
 export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
@@ -45,6 +47,7 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
   onPlay,
   onPlay3xLoop,
   onStop,
+  onInspectKanji,
 }) => {
   const onCycleSpeedRef = useRef(onCycleSpeed);
   onCycleSpeedRef.current = onCycleSpeed;
@@ -199,7 +202,16 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
                       {turn.speaker}
                     </div>
                     <div className="font-japanese text-xs sm:text-sm text-foreground leading-relaxed">
-                      {turn.ja}
+                      {onInspectKanji ? (
+                        <InteractiveKanjiText
+                          text={turn.ja}
+                          sentenceContext={turn.ja}
+                          onInspectKanji={onInspectKanji}
+                          kanjiClassName="hover:text-primary"
+                        />
+                      ) : (
+                        turn.ja
+                      )}
                     </div>
                     {showKana && turn.kana && turn.kana !== turn.ja && (
                       <div
@@ -228,7 +240,16 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
             </div>
           ) : (
             <div className="font-japanese text-foreground whitespace-pre-line leading-relaxed">
-              {listening.transcript}
+              {onInspectKanji ? (
+                <InteractiveKanjiText
+                  text={listening.transcript}
+                  sentenceContext={listening.transcript}
+                  onInspectKanji={onInspectKanji}
+                  kanjiClassName="hover:text-primary"
+                />
+              ) : (
+                listening.transcript
+              )}
             </div>
           )}
         </m.div>
