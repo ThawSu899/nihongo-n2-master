@@ -56,9 +56,9 @@
   - [Noto Sans JP](https://fonts.google.com/specimen/Noto+Sans+JP)
   - [Noto Sans Myanmar](https://fonts.google.com/specimen/Noto+Sans+Myanmar)
 
-**CSS Import & Font Utility Rules:**
+**CSS Import & Font Utility Rules (self-hosted offline via `@fontsource` — no runtime Google Fonts CDN `@import`):**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+/* Bundled locally via @fontsource/plus-jakarta-sans, @fontsource/noto-sans-myanmar (src/main.tsx), and deferred @fontsource/noto-serif-jp (src/services/lazy-fonts.ts) */
 
 .font-japanese {
   font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
