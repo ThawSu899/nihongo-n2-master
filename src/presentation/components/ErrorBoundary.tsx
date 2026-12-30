@@ -1,5 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, RotateCcw, Home, Copy, Check } from 'lucide-react';
+import { AlertTriangle, RotateCcw, RefreshCw, Home, Copy, Check } from 'lucide-react';
 import { Button } from './ui/Button';
 import { PaperCard } from './ui/PaperCard';
 import { logger } from '../../utils/logger';
@@ -174,7 +174,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 variant="secondary"
                 size="sm"
                 onClick={this.handleReload}
-                leftIcon={<Home className="w-3.5 h-3.5" />}
+                leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
               >
                 Reload Page
               </Button>
