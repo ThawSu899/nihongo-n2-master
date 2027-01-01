@@ -31,6 +31,7 @@ import { db } from '../../data/db/dexie-db';
 import { detectLeechCards } from '../../domain/srs/srs-scheduler';
 import { ReminderBanner } from '../components/ReminderBanner';
 import { DailyLoopCard } from '../components/DailyLoopCard';
+import { TodayJlptPlanCard } from '../components/TodayJlptPlanCard';
 import { LevelMasteryWidget } from '../components/LevelMasteryWidget';
 import { JLPTMissionControl } from '../components/JLPTMissionControl';
 import {
@@ -531,6 +532,17 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         onStartStudy={onStartStudy}
         onOpenSrs={onOpenSrs}
         onNavigate={onNavigate}
+        onOpenTestsTab={onOpenTestsTab}
+      />
+
+      {/* Focused 30-minute JLPT Countdown & Weakest-Skill Plan */}
+      <TodayJlptPlanCard
+        masteryRecords={masteryRecords}
+        dueSrsCount={dueSrsCount}
+        activeLevel={activeLesson.level}
+        onStartStudy={() => onStartStudy(activeLesson.id)}
+        onOpenSrs={onOpenSrs}
+        onOpenTests={onOpenTests}
         onOpenTestsTab={onOpenTestsTab}
       />
 
