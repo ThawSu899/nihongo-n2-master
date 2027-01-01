@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { BarChart2, Download, Upload, Database, CheckCircle } from 'lucide-react';
+import { BarChart2, Download, Upload, Database, CheckCircle, Printer } from 'lucide-react';
 import { db } from '../../data/db/dexie-db';
 import {
   exportFullBackupSnapshot,
@@ -8,6 +8,8 @@ import {
 import { getHiddenSrsCardIds } from '../../services/srs-preferences';
 import { SrsForecastCard } from '../components/SrsForecastCard';
 import { buildLevelCheatSheetMarkdown } from '../../services/cheat-sheet-export';
+import { buildPrintableWeakSpotHtml } from '../../services/printable-review-sheet';
+import { getUserNotes } from '../../domain/notes/lesson-notes';
 import { ContentLoader } from '../../data/content/content-loader';
 import { extractKanjiForLevel } from '../../domain/curriculum/kanji-extractor';
 import { SRSCard } from '../../domain/models/types';
@@ -400,6 +402,60 @@ export const ProgressScreen: React.FC<ProgressScreenProps> = ({
             leftIcon={<Download className="w-4 h-4 text-primary" />}
           >
             Export {profile?.level || 'N5'} Cheat Sheet
+          </Button>
+
+          <Button
+            data-testid="progress-print-weak-sheet-btn"
+            variant="secondary"
+            size="sm"
+            onClick={async () => {
+              const lvl =
+                profile?.level === 'N2' ||
+                profile?.level === 'N3' ||
+                profile?.level === 'N4' ||
+                profile?.level === 'N5'
+                  ? profile.level
+                  : 'N5';
+              try {
+                const [allCards, allMastery, allNotesMap] = await Promise.all([
+                  db.srs_cards.toArray(),
+                  db.mastery_records.toArray(),
+                  Promise.resolve(getUserNotes()),
+                ]);
+                const weakCards = allCards
+                  .filter((c) => c.isLeech || c.lapses > 0)
+                  .sort((a, b) => b.lapses - a.lapses)
+                  .slice(0, 40);
+                const failedLessons = allMastery
+                  .filter((m) => Array.isArray(m.failedSkills) && m.failedSkills.length > 0)
+                  .map((m) => ({ lessonId: m.lessonId, failedSkills: m.failedSkills }));
+                const notes = Object.values(allNotesMap).filter(
+                  (n) => n.bookmarked || Boolean(n.notes?.trim())
+                );
+                const html = buildPrintableWeakSpotHtml({
+                  level: lvl,
+                  generatedDate: new Date().toISOString().slice(0, 10),
+                  weakCards,
+                  failedLessons,
+                  notes,
+                });
+                const printWin = window.open?.('', '_blank', 'width=900,height=700');
+                if (printWin) {
+                  printWin.document.write(html);
+                  printWin.document.close();
+                  printWin.focus();
+                  printWin.print();
+                  setBackupStatus(`Opened A4 weak-spot review sheet for ${lvl}.`);
+                } else {
+                  setBackupStatus('Pop-up blocked — allow pop-ups to print your A4 review sheet.');
+                }
+              } catch (err: any) {
+                setBackupStatus(`Review sheet failed: ${err?.message || 'Error'}`);
+              }
+            }}
+            leftIcon={<Printer className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
+          >
+            Print A4 Weak-Spot Sheet
           </Button>
 
           <Button
