@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  PenTool,
   RotateCcw,
   Shuffle,
   Sparkles,
@@ -22,6 +23,7 @@ import { Button } from './ui/Button';
 import { ProgressBar } from './ui/ProgressBar';
 import { EmptyStateCard } from './ui/EmptyStateCard';
 import { LoadingState } from './ui/LoadingState';
+import { KanjiRecallQuizModal } from './KanjiRecallQuizModal';
 
 export interface LevelBulkKanjiQuizItem {
   kanji: KanjiCardItem;
@@ -116,6 +118,7 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
   onNextKanjiQuizQuestion,
   onPlayAudio,
 }) => {
+  const [isRecallQuizOpen, setIsRecallQuizOpen] = useState(false);
   if (kanjiLoading) {
     return (
       <LoadingState
@@ -593,23 +596,36 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      {onStartUnmasteredSprint && (
-        <div className="flex items-center justify-between gap-2 px-1">
-          <span className="text-[11px] font-mono text-muted-foreground">
-            Flashcards support Space (Flip) &amp; Arrow keys (←/→)
-          </span>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <span className="text-[11px] font-mono text-muted-foreground">
+          Flashcards support Space (Flip) &amp; Arrow keys (←/→)
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
-            data-testid="bulk-unmastered-sprint-btn"
-            variant="tint-indigo"
+            data-testid="bulk-kanji-recall-quiz-btn"
+            variant="secondary"
             size="xs"
-            onClick={onStartUnmasteredSprint}
-            leftIcon={<Shuffle className="w-3.5 h-3.5" />}
+            disabled={kanjiList.length === 0}
+            onClick={() => setIsRecallQuizOpen(true)}
+            leftIcon={<PenTool className="w-3.5 h-3.5" />}
           >
-            Shuffle Unmastered 10
+            Writing Quiz
           </Button>
+          {onStartUnmasteredSprint && (
+            <Button
+              type="button"
+              data-testid="bulk-unmastered-sprint-btn"
+              variant="tint-indigo"
+              size="xs"
+              onClick={onStartUnmasteredSprint}
+              leftIcon={<Shuffle className="w-3.5 h-3.5" />}
+            >
+              Shuffle Unmastered 10
+            </Button>
+          )}
         </div>
-      )}
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
         {filteredKanji.map((k) => (
           <PaperCard
@@ -706,6 +722,13 @@ export const LevelBulkKanjiSection: React.FC<LevelBulkKanjiSectionProps> = ({
           </PaperCard>
         ))}
       </div>
+
+      <KanjiRecallQuizModal
+        isOpen={isRecallQuizOpen}
+        onClose={() => setIsRecallQuizOpen(false)}
+        kanjiPool={filteredKanji.length > 0 ? filteredKanji : kanjiList}
+        level={selectedLevel}
+      />
     </div>
   );
 };
