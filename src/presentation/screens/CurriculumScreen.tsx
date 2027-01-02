@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   BookOpen,
   Lock,
@@ -116,6 +116,10 @@ interface CurriculumScreenProps {
   currentLessonId?: string;
   initialLevel?: 'N5' | 'N4' | 'N3' | 'N2';
   srsCards?: SRSCard[];
+  deepLinkLessonId?: string | null;
+  deepLinkKanji?: string | null;
+  onInspectKanji?: (char: string) => void;
+  onClearDeepLink?: () => void;
 }
 
 export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
@@ -124,6 +128,10 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
   currentLessonId,
   initialLevel = 'N5',
   srsCards,
+  deepLinkLessonId = null,
+  deepLinkKanji = null,
+  onInspectKanji,
+  onClearDeepLink,
 }) => {
   const appSession = useAppSessionOptional();
   const [localSelectedLevel, setLocalSelectedLevel] = useState<'N5' | 'N4' | 'N3' | 'N2'>(initialLevel);
@@ -203,6 +211,27 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
       status: 'published' as const,
     }));
   }, []);
+
+  const deepLinkLesson = useMemo(() => {
+    if (!deepLinkLessonId) return null;
+    const targetId = deepLinkLessonId.toLowerCase();
+    return allItems.find((item) => item.id.toLowerCase() === targetId) ?? null;
+  }, [allItems, deepLinkLessonId]);
+
+  const lastAppliedDeepLinkRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!deepLinkLesson || lastAppliedDeepLinkRef.current === deepLinkLesson.id) return;
+    lastAppliedDeepLinkRef.current = deepLinkLesson.id;
+    if (appSession) {
+      appSession.setCurriculumFilter((prev) =>
+        prev.selectedLevel === deepLinkLesson.level
+          ? prev
+          : { ...prev, selectedLevel: deepLinkLesson.level }
+      );
+    } else {
+      setLocalSelectedLevel(deepLinkLesson.level);
+    }
+  }, [deepLinkLesson, appSession]);
 
   // Personal Notes, Mastery & Weakness Filtering
   const [userNotes, setUserNotes] = useState<UserNotesMap>(() => getUserNotes());
@@ -506,6 +535,64 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
         </div>
       </PaperCard>
 
+      {/* Deep-Link Arrival Banner from Kanji Stroke Studio */}
+      {(deepLinkLesson || deepLinkKanji) && (
+        <PaperCard
+          data-testid="curriculum-deeplink-banner"
+          variant="subtle"
+          radius="2xl"
+          padding="sm"
+          className="border-[var(--tone-indigo-border)] bg-[var(--tone-indigo-bg)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="space-y-0.5 min-w-0">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--tone-indigo-fg)] block">
+              KANJI STROKE STUDIO DEEP-LINK
+            </span>
+            <p className="text-xs sm:text-sm font-medium text-foreground truncate">
+              {deepLinkKanji ? `Kanji: 「${deepLinkKanji}」` : ''}
+              {deepLinkKanji && deepLinkLesson ? ' · ' : ''}
+              {deepLinkLesson ? `${deepLinkLesson.id.toUpperCase()} — ${deepLinkLesson.title}` : ''}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
+            {deepLinkKanji && onInspectKanji && (
+              <Button
+                type="button"
+                size="xs"
+                variant="secondary"
+                data-testid="deeplink-inspect-kanji-btn"
+                onClick={() => onInspectKanji(deepLinkKanji)}
+              >
+                {`Inspect Kanji 「${deepLinkKanji}」`}
+              </Button>
+            )}
+            {deepLinkLesson && (
+              <Button
+                type="button"
+                size="xs"
+                variant="primary"
+                data-testid="deeplink-open-lesson-btn"
+                onClick={() => onSelectLesson(deepLinkLesson.id)}
+              >
+                {`Open Lesson (${deepLinkLesson.id.toUpperCase()})`}
+              </Button>
+            )}
+            {onClearDeepLink && (
+              <Button
+                type="button"
+                size="xs"
+                variant="ghost"
+                data-testid="deeplink-dismiss-btn"
+                onClick={onClearDeepLink}
+                aria-label="Dismiss deep-link banner"
+              >
+                <X className="w-3.5 h-3.5" />
+              </Button>
+            )}
+          </div>
+        </PaperCard>
+      )}
+
       {/* Search & Filter Controls */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
         {/* Search Input */}
@@ -575,7 +662,8 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
               mastery?.state === 'mastered' ||
               mastery?.state === 'retained' ||
               Boolean(mastery?.passedThresholds);
-            const isCurrentFocus = Boolean(currentLessonId && item.id === currentLessonId);
+            const effectiveFocusId = deepLinkLesson?.id || currentLessonId;
+            const isCurrentFocus = Boolean(effectiveFocusId && item.id === effectiveFocusId);
             const isInProgress = !isMastered && (mastery?.state === 'learning' || mastery?.state === 'familiar');
 
             // SRS card calculations

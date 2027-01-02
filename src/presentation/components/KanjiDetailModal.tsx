@@ -4,6 +4,7 @@ import {
   RotateCcw,
   Edit3,
   Eye,
+  ExternalLink,
   CheckCircle2,
   BookOpen,
   Sparkles,
@@ -15,6 +16,7 @@ import { ModalShell } from './ui/ModalShell';
 import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { KanjiStrokePlayer } from './KanjiStrokePlayer';
+import { buildKanjiStrokeStudioUrl } from '../utils/app-routing';
 
 export interface KanjiDetailModalProps {
   kanji: KanjiCardItem | null;
@@ -235,6 +237,22 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                   </Button>
                 )}
               </div>
+
+              <a
+                href={buildKanjiStrokeStudioUrl({
+                  kanji: kanji.literal,
+                  lessonId: kanji.lessonId,
+                  mode: 'quiz',
+                  lang: 'my',
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="kanji-detail-stroke-studio-link"
+                className="mt-2.5 px-3 py-2 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-semibold flex items-center justify-center gap-1.5 hover:brightness-95 transition"
+              >
+                <span>Practice Writing in Kanji Stroke Studio</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
             </div>
 
             {/* Right: Character Meaning, Burmese Definition & Stroke Stepper */}

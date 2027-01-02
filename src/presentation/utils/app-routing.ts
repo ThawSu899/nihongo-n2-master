@@ -40,10 +40,54 @@ export function resolveInitialAppView(): string {
 export function persistActiveViewLocation(view: string): void {
   if (typeof window === 'undefined') return;
   safeWriteSession(ACTIVE_VIEW_STORAGE_KEY, view);
+  const currentHash = window.location.hash || '';
+  if (parseViewFromLocationHash(currentHash) === view && currentHash.includes('?')) {
+    return;
+  }
   const expectedHash = `#/${view}`;
-  if (window.location.hash !== expectedHash) {
+  if (currentHash !== expectedHash) {
     window.location.hash = expectedHash;
   }
+}
+
+export const KANJI_STROKE_STUDIO_BASE_URL = 'https://kanji-stroke-studio.vercel.app';
+
+export interface CurriculumDeepLinkParams {
+  lessonId: string | null;
+  kanji: string | null;
+}
+
+export function parseCurriculumDeepLinkFromHash(hashStr: string): CurriculumDeepLinkParams {
+  if (!hashStr) return { lessonId: null, kanji: null };
+  const qIdx = hashStr.indexOf('?');
+  if (qIdx === -1) return { lessonId: null, kanji: null };
+  const params = new URLSearchParams(hashStr.slice(qIdx + 1));
+  const rawLesson = (params.get('lesson') ?? '').trim().toLowerCase();
+  const rawKanji = (params.get('kanji') ?? '').trim();
+  return {
+    lessonId: rawLesson || null,
+    kanji: rawKanji || null,
+  };
+}
+
+export function buildKanjiStrokeStudioUrl(options: {
+  kanji: string;
+  lessonId?: string | null;
+  mode?: 'animate' | 'trace' | 'quiz';
+  lang?: 'en' | 'my';
+}): string {
+  const params = new URLSearchParams();
+  const cleanKanji = options.kanji.trim();
+  if (cleanKanji) {
+    params.set('kanji', cleanKanji);
+  }
+  const cleanLesson = options.lessonId?.trim().toLowerCase();
+  if (cleanLesson) {
+    params.set('lesson', cleanLesson);
+  }
+  params.set('mode', options.mode ?? 'quiz');
+  params.set('lang', options.lang ?? 'my');
+  return `${KANJI_STROKE_STUDIO_BASE_URL}/?${params.toString()}`;
 }
 
 export function getNextActiveLessonId(

@@ -150,9 +150,11 @@ import {
   ACTIVE_VIEW_STORAGE_KEY,
   VALID_APP_VIEWS,
   parseViewFromLocationHash,
+  parseCurriculumDeepLinkFromHash,
   resolveInitialAppView,
   persistActiveViewLocation,
   getNextActiveLessonId,
+  type CurriculumDeepLinkParams,
 } from './presentation/utils/app-routing';
 
 export {
@@ -185,6 +187,11 @@ function AppShell() {
   const feedback = useUIFeedbackOptional();
   const clock = useMemo(() => new SystemClock(), []);
   const [currentView, setCurrentView] = useState<string>(() => resolveInitialAppView());
+  const [curriculumDeepLink, setCurriculumDeepLink] = useState<CurriculumDeepLinkParams>(() =>
+    typeof window !== 'undefined'
+      ? parseCurriculumDeepLinkFromHash(window.location.hash || '')
+      : { lessonId: null, kanji: null }
+  );
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [pack, setPack] = useState<LessonPack | null>(null);
   const [masteryRecords, setMasteryRecords] = useState<Record<string, MasteryRecord>>({});
@@ -262,7 +269,11 @@ function AppShell() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleHashChange = () => {
-      const nextFromHash = parseViewFromLocationHash(window.location.hash || '');
+      const rawHash = window.location.hash || '';
+      const nextFromHash = parseViewFromLocationHash(rawHash);
+      if (nextFromHash === 'curriculum') {
+        setCurriculumDeepLink(parseCurriculumDeepLinkFromHash(rawHash));
+      }
       if (nextFromHash && nextFromHash !== currentViewRef.current) {
         if (currentViewRef.current !== 'ai-tutor') {
           scrollPositionsRef.current[currentViewRef.current] = window.scrollY;
@@ -1260,6 +1271,18 @@ function AppShell() {
                       masteryRecords={masteryRecords}
                       currentLessonId={profile?.currentLessonId}
                       srsCards={srsCards}
+                      deepLinkLessonId={curriculumDeepLink.lessonId}
+                      deepLinkKanji={curriculumDeepLink.kanji}
+                      onInspectKanji={async (char) => {
+                        const { getOrDecomposeKanji } = await import('./domain/dictionary/kanji-catalog');
+                        setPaletteSelectedKanji(getOrDecomposeKanji(char));
+                      }}
+                      onClearDeepLink={() => {
+                        setCurriculumDeepLink({ lessonId: null, kanji: null });
+                        if (typeof window !== 'undefined' && window.location.hash.includes('?')) {
+                          window.location.hash = '#/curriculum';
+                        }
+                      }}
                     />
                   )}
 
@@ -1379,6 +1402,7 @@ function AppShell() {
             kanji={paletteSelectedKanji}
             isOpen={Boolean(paletteSelectedKanji)}
             onClose={() => setPaletteSelectedKanji(null)}
+            lessonId={curriculumDeepLink.lessonId ?? profile?.currentLessonId}
           />
         </Suspense>
       )}

@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   Info,
 } from 'lucide-react';
 import {
@@ -23,12 +24,14 @@ import { PaperCard } from './ui/PaperCard';
 import { StatusBadge } from './ui/StatusBadge';
 import { emitAudioWarning, formatTtsErrorMessage } from '../../services/audio-warning';
 import { KanjiHandwritingPad } from './KanjiHandwritingPad';
+import { buildKanjiStrokeStudioUrl } from '../utils/app-routing';
 
 export interface KanjiDrawerProps {
   kanji: KanjiDetail | null;
   isOpen?: boolean;
   onClose: () => void;
   sentenceContext?: string;
+  lessonId?: string;
   onMined?: (kanjiChar: string, deckId?: string) => void;
 }
 
@@ -37,6 +40,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
   isOpen = true,
   onClose,
   sentenceContext,
+  lessonId,
   onMined,
 }) => {
   // 1. Explicit State for Radical Decomposition
@@ -358,6 +362,21 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                 strokeCount={kanji.strokes}
                 size="md"
               />
+              <a
+                href={buildKanjiStrokeStudioUrl({
+                  kanji: kanji.char,
+                  lessonId,
+                  mode: 'quiz',
+                  lang: 'my',
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="kanji-drawer-stroke-studio-link"
+                className="w-full min-h-10 px-3 py-2 rounded-xl bg-[var(--tone-indigo-bg)] border border-[var(--tone-indigo-border)] text-[var(--tone-indigo-fg)] text-xs font-semibold flex items-center justify-center gap-1.5 hover:brightness-95 transition"
+              >
+                <span>Practice Stroke Order in Kanji Stroke Studio</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
             </PaperCard>
 
             {/* ------------------------------------------------------------- */}

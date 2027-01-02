@@ -1752,6 +1752,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         isOpen={isKanjiDrawerOpen}
         onClose={() => setSelectedKanji(null)}
         sentenceContext={selectedKanjiContext}
+        lessonId={pack?.id}
       />
 
       <NotebookLmBridgeModal
