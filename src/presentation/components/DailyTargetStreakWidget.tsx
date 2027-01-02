@@ -164,19 +164,28 @@ export const DailyTargetStreakWidget: React.FC<DailyTargetStreakWidgetProps> = (
   const percent = Math.min(100, Math.round((effectiveCompleted / target) * 100));
   const isGoalAchieved = effectiveCompleted >= target;
 
-  // Fallback 7-day matrix if history not yet populated
+  // Fallback 7-day matrix if history not yet populated (anchored to today's actual date)
   const displayWeekly: WeeklyHabitDay[] = useMemo(() => {
     if (dbWeeklyHistory && dbWeeklyHistory.length === 7) {
       return dbWeeklyHistory;
     }
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return days.map((d, i) => ({
-      day: d,
-      date: `2026-11-0${i + 1}`,
-      completed: i < effectiveStreak,
-      isToday: i === 6,
-      count: i < effectiveStreak ? 1 : 0,
-    }));
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const today = new Date();
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (6 - i));
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const isToday = i === 6;
+      const daysBack = 6 - i;
+      return {
+        day: dayNames[d.getDay()],
+        date: `${yyyy}-${mm}-${dd}`,
+        completed: effectiveStreak > daysBack,
+        isToday,
+        count: effectiveStreak > daysBack ? 1 : 0,
+      };
+    });
   }, [dbWeeklyHistory, effectiveStreak]);
 
   return (

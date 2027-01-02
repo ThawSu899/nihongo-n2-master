@@ -47,7 +47,7 @@ export const OfflineStatusPill: React.FC<OfflineStatusPillProps> = ({
       data-testid="global-offline-status-pill"
       role="status"
       aria-live="polite"
-      className={`fixed top-3 right-3 z-50 px-3 py-1.5 rounded-full border text-xs font-mono shadow-sm flex items-center gap-1.5 ${
+      className={`fixed bottom-20 md:bottom-4 right-3 z-30 px-3 py-1.5 rounded-full border text-xs font-mono shadow-sm flex items-center gap-1.5 ${
         isOnline
           ? 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] text-[var(--tone-emerald-fg)]'
           : 'bg-[var(--tone-amber-bg)] border-[var(--tone-amber-border)] text-[var(--tone-amber-fg)]'

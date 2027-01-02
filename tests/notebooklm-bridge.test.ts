@@ -40,8 +40,9 @@ const n3l08 = JSON.parse(
 
 describe('NotebookLM One-Click Bridge Service', () => {
   it('sanitizeNotebookLmUrl accepts valid NotebookLM / Gemini notebook URLs and blocks unsafe inputs', () => {
-    expect(isValidNotebookLmUrl(DEFAULT_NOTEBOOKLM_URL)).toBe(true);
-    expect(sanitizeNotebookLmUrl(DEFAULT_NOTEBOOKLM_URL)).toBe(DEFAULT_NOTEBOOKLM_URL);
+    expect(DEFAULT_NOTEBOOKLM_URL).toBe('');
+    expect(isValidNotebookLmUrl(DEFAULT_NOTEBOOKLM_URL)).toBe(false);
+    expect(sanitizeNotebookLmUrl(DEFAULT_NOTEBOOKLM_URL)).toBe('');
 
     const geminiUrl = 'https://gemini.google.com/notebook/abc-123';
     expect(isValidNotebookLmUrl(geminiUrl)).toBe(true);
@@ -49,26 +50,18 @@ describe('NotebookLM One-Click Bridge Service', () => {
 
     const customNotebook = 'https://notebooklm.google.com/notebook/custom-id-42';
     expect(sanitizeNotebookLmUrl(customNotebook)).toBe(customNotebook);
-    expect(getNotebookLmDisplayLabel(DEFAULT_NOTEBOOKLM_URL)).toBe('TAK book Only');
+    expect(getNotebookLmDisplayLabel('')).toBe('NotebookLM (Not Configured)');
     expect(getNotebookLmDisplayLabel(customNotebook)).toBe('Custom (notebooklm.google.com)');
 
     // Reject javascript:, http:, unknown origins, deceptive subdomains, malformed/empty
-    expect(sanitizeNotebookLmUrl('javascript:alert(1)')).toBe(DEFAULT_NOTEBOOKLM_URL);
-    expect(sanitizeNotebookLmUrl('http://notebooklm.google.com/notebook/123')).toBe(
-      DEFAULT_NOTEBOOKLM_URL
-    );
-    expect(sanitizeNotebookLmUrl('https://evil.example.com/notebook/123')).toBe(
-      DEFAULT_NOTEBOOKLM_URL
-    );
-    expect(sanitizeNotebookLmUrl('https://notebooklm.google.com.evil.com/abc')).toBe(
-      DEFAULT_NOTEBOOKLM_URL
-    );
-    expect(sanitizeNotebookLmUrl('https://gemini.google.com/app')).toBe(DEFAULT_NOTEBOOKLM_URL);
-    expect(sanitizeNotebookLmUrl('https://user:pass@notebooklm.google.com/notebook/1')).toBe(
-      DEFAULT_NOTEBOOKLM_URL
-    );
-    expect(sanitizeNotebookLmUrl('   ')).toBe(DEFAULT_NOTEBOOKLM_URL);
-    expect(sanitizeNotebookLmUrl('not a url')).toBe(DEFAULT_NOTEBOOKLM_URL);
+    expect(sanitizeNotebookLmUrl('javascript:alert(1)')).toBe('');
+    expect(sanitizeNotebookLmUrl('http://notebooklm.google.com/notebook/123')).toBe('');
+    expect(sanitizeNotebookLmUrl('https://evil.example.com/notebook/123')).toBe('');
+    expect(sanitizeNotebookLmUrl('https://notebooklm.google.com.evil.com/abc')).toBe('');
+    expect(sanitizeNotebookLmUrl('https://gemini.google.com/app')).toBe('');
+    expect(sanitizeNotebookLmUrl('https://user:pass@notebooklm.google.com/notebook/1')).toBe('');
+    expect(sanitizeNotebookLmUrl('   ')).toBe('');
+    expect(sanitizeNotebookLmUrl('not a url')).toBe('');
   });
 
   it('buildNotebookLmSourceMarkdown deduplicates entries, preserves JP/kana/EN/Burmese, includes textbook reminder, and omits raw JSON/IDs', () => {
@@ -264,7 +257,7 @@ describe('NotebookLM One-Click Bridge Service', () => {
     expect(cspHeader?.value || '').not.toContain('https://fonts.gstatic.com');
   });
 
-  it('supports multi-notebook URL slots (preserving default TAK book Only and rejecting unsafe URLs)', () => {
+  it('supports multi-notebook URL slots (empty by default and rejecting unsafe URLs)', () => {
     const store = new Map<string, string>();
     const origWindow = (globalThis as any).window;
     const origLocalStorage = (globalThis as any).localStorage;
@@ -275,21 +268,19 @@ describe('NotebookLM One-Click Bridge Service', () => {
       removeItem: (k: string) => { store.delete(k); },
     };
     try {
-      expect(loadNotebookLmSlots()).toHaveLength(1);
-      expect(loadNotebookLmSlots()[0].label).toBe('TAK book Only');
+      expect(loadNotebookLmSlots()).toHaveLength(0);
 
       // Unsafe slot rejected
       expect(addNotebookLmSlot('Bad', 'javascript:alert(1)')).toBeNull();
       // Valid custom slot added
       const added = addNotebookLmSlot('JLPT N2 Master', 'https://notebooklm.google.com/notebook/n2-demo');
-      expect(added).toHaveLength(2);
-      const customSlot = added?.[1];
+      expect(added).toHaveLength(1);
+      const customSlot = added?.[0];
       expect(customSlot?.label).toBe('JLPT N2 Master');
       expect(getNotebookLmDisplayLabel(customSlot!.url)).toBe('JLPT N2 Master');
 
-      // Default slot cannot be removed; custom slot can
-      expect(removeNotebookLmSlot('tak-book')).toHaveLength(2);
-      expect(removeNotebookLmSlot(customSlot!.id)).toHaveLength(1);
+      // Custom slot can be removed
+      expect(removeNotebookLmSlot(customSlot!.id)).toHaveLength(0);
     } finally {
       (globalThis as any).window = origWindow;
       (globalThis as any).localStorage = origLocalStorage;

@@ -475,7 +475,7 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
                   size="xs"
                   className="font-mono"
                 >
-                  Offline: {levelCacheStat.cachedPacks}/{levelCacheStat.totalPacks}
+                  Cached: {levelCacheStat.cachedPacks}/{levelCacheStat.totalPacks} Packs · MP3: {levelCacheStat.cachedAudio}/{levelCacheStat.totalAudio}
                 </StatusBadge>
               )}
               <Button
@@ -527,7 +527,7 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
               <div className="w-full h-2 bg-muted border border-border rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary rounded-full transition-all duration-500"
-                  style={{ width: `${Math.max(levelPercent > 0 ? 3 : 0, levelPercent)}%` }}
+                  style={{ width: `${Math.min(100, Math.max(0, levelPercent))}%` }}
                 />
               </div>
             </div>
@@ -657,6 +657,14 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredItems.map((item) => {
             const isPlayable = item.status === 'published';
+            const sameTitlePeers = allItems.filter(
+              (peer) => peer.level === item.level && peer.title.trim() === item.title.trim()
+            );
+            const peerIdx = sameTitlePeers.findIndex((peer) => peer.id === item.id);
+            const displayTitle =
+              sameTitlePeers.length > 1 && peerIdx >= 0
+                ? `${item.title} (Part ${peerIdx + 1}/${sameTitlePeers.length})`
+                : item.title;
             const mastery = masteryRecords[item.id];
             const isMastered =
               mastery?.state === 'mastered' ||
@@ -788,7 +796,7 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
                   {/* Title & Grammar Topics */}
                   <div className="space-y-1.5">
                     <h3 className={`text-sm sm:text-base font-bold leading-snug ${isPlayable ? 'text-foreground' : 'text-muted-foreground'}`}>
-                      {item.title}
+                      {displayTitle}
                     </h3>
                     <p className="text-xs text-muted-foreground leading-relaxed font-japanese">
                       {item.grammarTopics.join(' • ')}
@@ -796,10 +804,15 @@ export const CurriculumScreen: React.FC<CurriculumScreenProps> = ({
                   </div>
 
                   {/* Target Counts */}
-                  <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono">
+                  <div
+                    className="flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground font-mono"
+                    title="Each vocabulary adds 2 SRS facets (Meaning + Reading) plus 1 facet per Kanji"
+                  >
                     <span>Target Kanji: {item.targetKanjiCount}</span>
                     <span aria-hidden="true">•</span>
                     <span>Target Vocab: {item.targetVocabCount}</span>
+                    <span aria-hidden="true">•</span>
+                    <span>{targetCardsCount} SRS Cards (Vocab×2 + Kanji)</span>
                   </div>
 
                   {/* Visual Progress Bar & Mastery Percentage */}

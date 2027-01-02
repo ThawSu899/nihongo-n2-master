@@ -154,6 +154,8 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     return false;
   });
   const [leechCount, setLeechCount] = useState<number>(0);
+  const [totalPoolCount, setTotalPoolCount] = useState<number>(0);
+  const [nextDueCountdownLabel, setNextDueCountdownLabel] = useState<string>('');
   const [isCramMode, setIsCramMode] = useState<boolean>(false);
   const [isReverseMode, setIsReverseMode] = useState<boolean>(false);
   const [isContextClozeMode, setIsContextClozeMode] = useState<boolean>(false);
@@ -297,15 +299,103 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
     const activePool = allCards.filter(
       (c) => !activeSuspendedIds.has(c.id) && !hiddenSet.has(c.id)
     );
+    setTotalPoolCount(activePool.length);
+
+    // Compute accurate next due countdown label when future scheduled cards exist
+    const nowMs = clock.now().getTime();
+    const futureDueTimes = activePool
+      .map((c) => new Date(c.due).getTime())
+      .filter((t) => Number.isFinite(t) && t > nowMs)
+      .sort((a, b) => a - b);
+    if (futureDueTimes.length > 0) {
+      const diffHours = Math.max(1, Math.round((futureDueTimes[0] - nowMs) / 3_600_000));
+      setNextDueCountdownLabel(
+        diffHours < 24
+          ? `နောက် ~${diffHours} နာရီအတွင်း`
+          : `နောက် ~${Math.round(diffHours / 24)} ရက်အတွင်း`
+      );
+    } else {
+      setNextDueCountdownLabel('');
+    }
+
     const leeches = detectLeechCards(activePool);
     setLeechCount(leeches.length);
 
     if (cramMode) {
-      // Cram Mode: unranked review of saved cards without altering FSRS schedule
+      // Cram Mode: unranked review of saved cards, or synthesize from lesson packs if DB is empty
       const sortedForCram = filterSrsCardsByScope([...allCards], lvlScope, typeScope).sort(
         (a, b) => (b.lapses || 0) - (a.lapses || 0)
       );
-      setCards(sortedForCram.slice(0, 40));
+      if (sortedForCram.length > 0) {
+        setCards(sortedForCram.slice(0, 40));
+      } else {
+        const targetLvl: 'N5' | 'N4' | 'N3' | 'N2' =
+          lvlScope === 'all'
+            ? (profile?.level === 'N2' || profile?.level === 'N3' || profile?.level === 'N4' || profile?.level === 'N5'
+                ? profile.level
+                : 'N5')
+            : lvlScope;
+        try {
+          const { ContentLoader } = await import('../../data/content/content-loader');
+          const packs = await ContentLoader.getPacksForLevel(targetLvl);
+          const synthetic: SRSCard[] = [];
+          const nowIso = clock.nowIso();
+          for (const p of packs.slice(0, 6)) {
+            if (typeScope === 'all' || typeScope === 'vocab') {
+              for (const v of (p.vocabularies || []).slice(0, 6)) {
+                const linkedSentence = v.exampleSentenceId
+                  ? p.sentences?.find((s) => s.id === v.exampleSentenceId)?.ja
+                  : p.sentences?.[0]?.ja;
+                synthetic.push({
+                  id: `cram_v_${p.id}_${v.id || v.ja}`,
+                  itemId: v.id || v.ja,
+                  lessonId: p.id,
+                  itemType: 'vocab',
+                  facet: 'meaning',
+                  prompt: v.ja,
+                  reading: v.kana,
+                  meaning: v.my || v.en,
+                  audio: v.audio,
+                  exampleSentence: linkedSentence,
+                  state: 'review',
+                  intervalDays: 1,
+                  repetition: 1,
+                  stability: 2,
+                  difficulty: 5,
+                  lapses: 0,
+                  isLeech: false,
+                  due: nowIso,
+                });
+              }
+            }
+            if (typeScope === 'all' || typeScope === 'kanji') {
+              for (const k of (p.kanjis || []).slice(0, 3)) {
+                synthetic.push({
+                  id: `cram_k_${p.id}_${k.id || k.char}`,
+                  itemId: k.id || k.char,
+                  lessonId: p.id,
+                  itemType: 'kanji',
+                  facet: 'reading',
+                  prompt: k.char,
+                  reading: [...(k.onyomi || []), ...(k.kunyomi || [])].join(' / '),
+                  meaning: k.meaningMy || k.meaning,
+                  state: 'review',
+                  intervalDays: 1,
+                  repetition: 1,
+                  stability: 2,
+                  difficulty: 5,
+                  lapses: 0,
+                  isLeech: false,
+                  due: nowIso,
+                });
+              }
+            }
+          }
+          setCards(synthetic.slice(0, 40));
+        } catch {
+          setCards([]);
+        }
+      }
     } else if (leechDrill) {
       // Leech Drill Mode: isolate high-failure items immediately without waiting for standard schedule intervals
       const sortedLeeches = filterSrsCardsByScope([...leeches], lvlScope, typeScope).sort((a, b) => {
@@ -665,16 +755,34 @@ export const SRSReviewScreen: React.FC<SRSReviewScreenProps> = ({
           <JapaneseIllustration kind="daruma" />
 
           <div className="space-y-2.5">
-            <StatusBadge tone="emerald" size="sm" uppercase className="font-mono font-semibold">
-              {isLeechDrillMode ? 'အားနည်းချက် အထူးလေ့ကျင့်ခန်း ပြီးပါပြီ' : 'လေ့ကျင့်မှု ပြီးမြောက်ပါပြီ'}
+            <StatusBadge tone={totalPoolCount === 0 ? 'indigo' : 'emerald'} size="sm" uppercase className="font-mono font-semibold">
+              {isCramMode
+                ? 'Cram Review Ready'
+                : isLeechDrillMode
+                ? 'အားနည်းချက် အထူးလေ့ကျင့်ခန်း ပြီးပါပြီ'
+                : totalPoolCount === 0
+                ? 'SRS Deck Empty'
+                : 'လေ့ကျင့်မှု ပြီးမြောက်ပါပြီ'}
             </StatusBadge>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight leading-snug">
-              {isLeechDrillMode ? 'Leech Drill Complete! အားနည်းချက်များ အောင်မြင်ပါပြီ' : 'ဒီကနေ့အတွက် အားလုံးပြီးပါပြီ!'}
+              {isCramMode
+                ? 'ဤ Filter အတွက် Cram ကတ် မရှိသေးပါ'
+                : isLeechDrillMode
+                ? 'Leech Drill Complete! အားနည်းချက်များ အောင်မြင်ပါပြီ'
+                : totalPoolCount === 0
+                ? 'SRS ကတ်များ မထည့်သွင်းရသေးပါ'
+                : 'ဒီကနေ့အတွက် အားလုံးပြီးပါပြီ!'}
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto py-0.5">
-              {isLeechDrillMode
+            <p className="text-xs sm:text-sm text-muted-foreground leading-[1.78] max-w-sm mx-auto py-1">
+              {isCramMode
+                ? 'Level သို့မဟုတ် Category ပြောင်း၍ သို့မဟုတ် ကိုယ်ပိုင်ကတ်ထည့်၍ လေ့ကျင့်နိုင်ပါသည်။'
+                : isLeechDrillMode
                 ? 'အမှားများသော ဝေါဟာရနှင့် သဒ္ဒါများကို သီးသန့်လေ့ကျင့်ပြီးပါပြီ။ အခြေခံမှတ်မိနှုန်း ပြန်လည်မြင့်တက်လာပါပြီ။'
-                : 'မနက် ၄:၀၀ မတိုင်မီ ပြန်လည်လေ့ကျင့်ရန် ကျန်ရှိသော ကတ်များ မရှိတော့ပါ။ ခေတ္တအနားယူပါ သို့မဟုတ် သင်ခန်းစာများကို ဆက်လက်လေ့လာနိုင်ပါသည်။'}
+                : totalPoolCount === 0
+                ? 'သင်ခန်းစာများ လေ့လာခြင်း သို့မဟုတ် အောက်ပါ Cram Review Mode / + Add Card ဖြင့် စတင်လေ့ကျင့်နိုင်ပါသည်။'
+                : nextDueCountdownLabel
+                ? `လောလောဆယ် ပြန်လှန်စစ်ဆေးရန် ကတ်မရှိတော့ပါ (${nextDueCountdownLabel} ပြန်စစ်ဆေးရန်ရှိသည်)။`
+                : 'ယနေ့အတွက် Due ဖြစ်သော ကတ်အားလုံး ပြီးမြောက်ပါပြီ (နေ့စဉ် မနက် ၄:၀၀ နာရီတွင် ကတ်အသစ်များ စစ်ဆေးပေးပါသည်)။'}
             </p>
           </div>
 

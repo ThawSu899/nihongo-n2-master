@@ -343,13 +343,14 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
     return calculateMissionControlReadiness({
       remainingLessons,
       daysRemaining,
+      completedLessons: completedLessonsCount,
       targetMinutesPerLesson: 60,
       configuredDailyTargetMinutes: Math.min(
         MAX_DAILY_PACE_MINUTES,
         dailyTargetPreset || MAX_DAILY_PACE_MINUTES
       ),
     });
-  }, [remainingLessons, daysRemaining, dailyTargetPreset]);
+  }, [remainingLessons, daysRemaining, completedLessonsCount, dailyTargetPreset]);
 
   const requiredDailyVelocity = readinessResult.requiredDailyVelocity;
   const rawEstimatedDailyStudyMinutes = readinessResult.estimatedDailyStudyMinutes;
@@ -774,61 +775,66 @@ export const JLPTMissionControl: React.FC<JLPTMissionControlProps> = ({
         </PaperCard>
 
         {/* Metric 4: Readiness Status Indicator */}
-        <PaperCard
-          variant="subtle"
-          radius="2xl"
-          padding="md"
-          accent={isOnTrack ? 'emerald' : 'amber'}
-          className="space-y-1.5 transition min-w-0"
-        >
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span
-              className={`flex items-center font-semibold font-sans whitespace-nowrap shrink-0 ${
-                isOnTrack ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-amber-fg)]'
-              }`}
+        {(() => {
+          const isNotStarted = readinessResult.status === 'NOT_STARTED';
+          const badgeTone = isOnTrack ? 'emerald' : isNotStarted ? 'neutral' : 'amber';
+          const toneText = isOnTrack
+            ? 'text-[var(--tone-emerald-fg)]'
+            : isNotStarted
+            ? 'text-muted-foreground'
+            : 'text-[var(--tone-amber-fg)]';
+          return (
+            <PaperCard
+              variant="subtle"
+              radius="2xl"
+              padding="md"
+              accent={isOnTrack ? 'emerald' : isNotStarted ? 'indigo' : 'amber'}
+              className="space-y-1.5 transition min-w-0"
             >
-              {isOnTrack ? (
-                <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
-              ) : (
-                <AlertTriangle className="w-3.5 h-3.5 mr-1.5" />
-              )}
-              Readiness Status
-            </span>
-            <StatusBadge
-              tone={isOnTrack ? 'emerald' : 'amber'}
-              size="xs"
-              uppercase
-              className="font-mono font-bold whitespace-nowrap"
-            >
-              {readinessResult.status}
-            </StatusBadge>
-          </div>
-          <div
-            aria-label={readinessTextCombined}
-            className={`space-y-0.5 tracking-tight ${
-              isOnTrack ? 'text-[var(--tone-emerald-fg)]' : 'text-[var(--tone-amber-fg)]'
-            }`}
-          >
-            <span
-              aria-hidden="true"
-              className="block text-lg font-bold font-sans leading-tight whitespace-nowrap"
-            >
-              {readinessResult.readinessStatusEn}
-            </span>
-            <span
-              aria-hidden="true"
-              className="block text-xs font-semibold font-myanmar leading-[1.68] py-0.5 whitespace-nowrap"
-            >
-              {readinessResult.readinessStatusMy}
-            </span>
-          </div>
-          <p
-            className="text-xs leading-relaxed py-0.5 text-muted-foreground"
-            title={readinessResult.explanationMy}
-          >
-            {calmStatusExplanation}
-          </p>
-        </PaperCard>
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className={`flex items-center font-semibold font-sans whitespace-nowrap shrink-0 ${toneText}`}>
+                  {isOnTrack ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" />
+                  ) : (
+                    <AlertTriangle className="w-3.5 h-3.5 mr-1.5" />
+                  )}
+                  Readiness Status
+                </span>
+                <StatusBadge
+                  tone={badgeTone}
+                  size="xs"
+                  uppercase
+                  className="font-mono font-bold whitespace-nowrap"
+                >
+                  {readinessResult.status}
+                </StatusBadge>
+              </div>
+              <div
+                aria-label={readinessTextCombined}
+                className={`space-y-0.5 tracking-tight ${toneText}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="block text-lg font-bold font-sans leading-tight whitespace-nowrap"
+                >
+                  {readinessResult.readinessStatusEn}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="block text-xs font-semibold font-myanmar leading-[1.68] py-0.5 whitespace-nowrap"
+                >
+                  {readinessResult.readinessStatusMy}
+                </span>
+              </div>
+              <p
+                className="text-xs leading-relaxed py-0.5 text-muted-foreground"
+                title={readinessResult.explanationMy}
+              >
+                {calmStatusExplanation}
+              </p>
+            </PaperCard>
+          );
+        })()}
       </div>
 
       {/* Visual Burn-Down Progress Bar */}

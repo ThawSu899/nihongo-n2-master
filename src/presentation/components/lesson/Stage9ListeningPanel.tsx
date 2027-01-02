@@ -18,6 +18,7 @@ export interface Stage9ListeningPanelProps {
   isShadowing3x: boolean;
   shadowing3xIteration: number;
   currentPlayingText: string | null;
+  hasPlayedAudio?: boolean;
   hasAnsweredListening: boolean;
   showTranscript: boolean;
   showKana: boolean;
@@ -37,6 +38,7 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
   isShadowing3x,
   shadowing3xIteration,
   currentPlayingText,
+  hasPlayedAudio = true,
   hasAnsweredListening,
   showTranscript,
   showKana,
@@ -49,6 +51,7 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
   onStop,
   onInspectKanji,
 }) => {
+  const canViewTranscript = hasPlayedAudio || hasAnsweredListening;
   const onCycleSpeedRef = useRef(onCycleSpeed);
   onCycleSpeedRef.current = onCycleSpeed;
   const hasCycleSpeed = Boolean(onCycleSpeed);
@@ -143,12 +146,19 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
         <button
           type="button"
           data-testid="listening-transcript-toggle"
+          disabled={!canViewTranscript}
           onClick={onToggleTranscript}
-          className="px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer border bg-card hover:bg-muted text-foreground border-border font-myanmar"
-          title="စကားပြောစာသား၊ Kana နှင့် English ဘာသာပြန် ကြည့်မည်"
+          className="px-4 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border bg-card hover:bg-muted text-foreground border-border font-myanmar"
+          title={
+            canViewTranscript
+              ? 'စကားပြောစာသား၊ Kana နှင့် English ဘာသာပြန် ကြည့်မည်'
+              : 'စာသားကြည့်ရန် အသံကို အရင်နားထောင်ပါ (Audio first)'
+          }
         >
           <span>
-            {showTranscript || hasAnsweredListening
+            {!canViewTranscript
+              ? '🔒 စာသား/Kana/EN ပြရန် (ဦးစွာနားထောင်ပါ)'
+              : showTranscript || hasAnsweredListening
               ? 'စာသား/Kana/EN ပိတ်မည်'
               : 'စာသား/Kana/EN ပြရန်'}
           </span>
@@ -166,7 +176,7 @@ export const Stage9ListeningPanel: React.FC<Stage9ListeningPanelProps> = ({
           </>
         )}
       </div>
-      {(hasAnsweredListening || showTranscript) && (
+      {canViewTranscript && (hasAnsweredListening || showTranscript) && (
         <m.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}

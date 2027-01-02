@@ -33,7 +33,6 @@ import { InteractiveKanjiSpan, renderTextWithKanji, InteractiveKanjiText } from 
 import { isKanjiChar, getOrDecomposeKanji, KanjiDetail } from '../../domain/dictionary/kanji-catalog';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
-import { inferPitchAccent } from '../../domain/audio/pitch-accent';
 import { VoiceMissingBanner } from './VoiceMissingBanner';
 import { Button } from './ui/Button';
 import { ModalShell } from './ui/ModalShell';
@@ -107,6 +106,7 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
 
   // 3-Stage Visibility Toggle: 'blind' | 'script' | 'clue'
   const [visibilityMode, setVisibilityMode] = useState<VisibilityMode>('blind');
+  const [blindQuestionsRevealed, setBlindQuestionsRevealed] = useState<boolean>(false);
   const [bookmarkedLineIds, setBookmarkedLineIds] = useState<string[]>(() => loadChoukaiBookmarks());
   const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(false);
 
@@ -569,13 +569,15 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
               </div>
             </div>
 
-            {/* Situation Context Banner */}
-            <div className="bg-card border border-border rounded-xl px-3.5 py-2 text-xs text-foreground flex items-center gap-2 font-myanmar">
-              <span className="text-[10px] font-mono text-[var(--tone-rose-fg)] uppercase font-semibold shrink-0">
-                အခြေအနေ အကြောင်းအရာ:
-              </span>
-              <p className="font-japanese truncate">{scenario.situation}</p>
-            </div>
+            {/* Situation Context Banner (hidden in Blind mode to keep listening authentic) */}
+            {visibilityMode !== 'blind' && (
+              <div className="bg-card border border-border rounded-xl px-3.5 py-2 text-xs text-foreground flex items-center gap-2 font-myanmar">
+                <span className="text-[10px] font-mono text-[var(--tone-rose-fg)] uppercase font-semibold shrink-0">
+                  အခြေအနေ အကြောင်းအရာ:
+                </span>
+                <p className="font-japanese truncate">{scenario.situation}</p>
+              </div>
+            )}
           </div>
 
           {/* 3-Stage Visibility Segmented Control Bar */}
@@ -798,17 +800,19 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
                       )}
                     </div>
 
-                    {/* Pitch Accent Badge (Script & Clue Visibility Modes) */}
-                    <div className="pt-0.5">
-                      <PitchAccentVisualizer
-                        text={line.reading || line.japanese}
-                        pattern={line.pitchAccent || inferPitchAccent(line.japanese)}
-                        dropMora={line.dropMora}
-                        compact={true}
-                        showBadge={true}
-                        showContour={false}
-                      />
-                    </div>
+                    {/* Pitch Accent Badge (only shown when explicit word/turn metadata exists) */}
+                    {line.pitchAccent && (
+                      <div className="pt-0.5">
+                        <PitchAccentVisualizer
+                          text={line.reading || line.japanese}
+                          pattern={line.pitchAccent}
+                          dropMora={line.dropMora}
+                          compact={true}
+                          showBadge={true}
+                          showContour={false}
+                        />
+                      </div>
+                    )}
 
                     {/* English & Burmese Subtitles */}
                     <div className="space-y-1 text-xs pt-1 border-t border-border/60 font-myanmar">
@@ -867,7 +871,32 @@ export const ChoukaiWorkbench: React.FC<ChoukaiWorkbenchProps> = ({
         {/* ========================================================= */}
         {/* RIGHT PANE: QUESTION PANEL & DISTRACTOR TRAP ANALYSIS      */}
         {/* ========================================================= */}
-        <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col bg-[var(--surface-subtle)] overflow-hidden shrink-0 font-myanmar">
+        <div className="w-full lg:w-[480px] xl:w-[520px] flex flex-col bg-[var(--surface-subtle)] overflow-hidden shrink-0 font-myanmar relative">
+          {visibilityMode === 'blind' && !blindQuestionsRevealed && !isAnswerSubmitted && (
+            <div
+              data-testid="choukai-blind-question-shield"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-card/98 md:backdrop-blur-md p-6 text-center space-y-4"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] text-[var(--tone-rose-fg)] flex items-center justify-center">
+                <Headphones className="w-6 h-6" />
+              </div>
+              <div className="space-y-1 max-w-sm">
+                <h3 className="text-sm font-bold text-foreground">Blind Listening First</h3>
+                <p className="text-xs text-muted-foreground leading-[1.78]">
+                  အသံကို အရင်နားထောင်ပြီးမှ မေးခွန်းနှင့် ရွေးချယ်စရာများကို ဖွင့်ကြည့်ပါ။
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setBlindQuestionsRevealed(true)}
+                leftIcon={<Eye className="w-4 h-4" />}
+              >
+                မေးခွန်း ကြည့်မည် (Show Question)
+              </Button>
+            </div>
+          )}
           <div className="p-5 border-b border-border bg-card space-y-1 shrink-0">
             <span className="text-[10px] font-mono text-[var(--tone-rose-fg)] uppercase font-semibold">
               JLPT N2 မေးခွန်း

@@ -1102,6 +1102,7 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
           <Suspense fallback={<TestsTabFallback />}>
             <DokkaiReaderWorkbench
               availablePassages={ALL_DOKKAI_PASSAGES}
+              initialLevel={profile.level}
               passageTranslationsMyById={DOKKAI_TRANSLATIONS_MY}
               isViewActive={isViewActive && activeTab === 'dokkai'}
               onExit={() => setActiveTab('tests')}
@@ -1516,17 +1517,17 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
                   <StatusBadge tone="indigo" size="md" icon={<Award className="w-3.5 h-3.5" />} uppercase className="font-mono font-bold">
                     HONBAN SIMULATION · 本番模試
                   </StatusBadge>
-                  <StatusBadge tone="neutral" size="sm" className="font-mono">
-                    Official JLPT N2 Standard
+                  <StatusBadge tone="indigo" size="sm" className="font-mono">
+                    {`Current Level: ${profile.level}`}
                   </StatusBadge>
                 </div>
 
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight font-japanese">
-                    Official JLPT N2 Mock Exam Simulator (本番シミュレーション)
+                    Official JLPT N2 Full Mock Exam Simulator (本番シミュレーション)
                   </h2>
                   <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                    Test your authentic exam stamina in strict dual sessions: <strong>Section 1 (105 min)</strong> Language Knowledge &amp; split-pane Dokkai reading passages, followed by <strong>Section 2 (50 min)</strong> non-stop Choukai listening tape track. Evaluated under official 180-point scaled algorithms with sectional 19/60 benchmark verification.
+                    Test your exam stamina in N2-format dual sessions (your study track: <strong>{profile.level}</strong>): <strong>Section 1 (105 min)</strong> Language Knowledge &amp; split-pane Dokkai reading passages, followed by <strong>Section 2 (50 min)</strong> non-stop Choukai listening tape track. Evaluated under official 180-point scaled algorithms with sectional 19/60 benchmark verification.
                   </p>
                 </div>
 
@@ -1598,8 +1599,8 @@ export const TestsScreen: React.FC<TestsScreenProps> = ({
             </div>
           </PaperCard>
 
-          {/* Quick Weak-Point Action Banner */}
-          {weaknessReport && (
+          {/* Quick Weak-Point Action Banner (only shown when actual assessment/mastery data exists) */}
+          {weaknessReport && weaknessReport.hasPerformanceData && (
             <PaperCard padding="sm" radius="xl" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center space-x-3">
                 <div className="w-9 h-9 rounded-xl bg-[var(--tone-rose-bg)] border border-[var(--tone-rose-border)] flex items-center justify-center shrink-0 text-[var(--tone-rose-fg)]">

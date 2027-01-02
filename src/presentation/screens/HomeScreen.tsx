@@ -535,11 +535,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         onOpenTestsTab={onOpenTestsTab}
       />
 
-      {/* Focused 30-minute JLPT Countdown & Weakest-Skill Plan */}
+      {/* Focused Daily JLPT Countdown & Weakest-Skill Plan */}
       <TodayJlptPlanCard
         masteryRecords={masteryRecords}
         dueSrsCount={dueSrsCount}
         activeLevel={activeLesson.level}
+        dailyTargetMinutes={goalMinutes}
         onStartStudy={() => onStartStudy(activeLesson.id)}
         onOpenSrs={onOpenSrs}
         onOpenTests={onOpenTests}

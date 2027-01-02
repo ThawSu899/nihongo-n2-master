@@ -67,7 +67,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   isTestActive = false,
   focusMode = false,
   todayMinutes = 0,
-  goalMinutes = 360,
+  goalMinutes = 90,
   profile,
   activeLevel,
   onOpenDiagnostics,
@@ -480,7 +480,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                   type="button"
                   onClick={onOpenDiagnostics}
                   className="text-muted-foreground hover:text-foreground transition-colors p-2 hover:bg-muted rounded-lg cursor-pointer"
-                  title="Offline DB Primed — Open Storage & Sync Diagnostics"
+                  title="Local DB & Sync Diagnostics"
                   aria-label="Open Storage and Sync Diagnostics"
                 >
                   <Database className="w-3.5 h-3.5" />
@@ -530,7 +530,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
                   </span>
-                  <span className="text-[11px] text-muted-foreground">Offline DB Primed</span>
+                  <span className="text-[11px] text-muted-foreground">Local DB Ready</span>
                 </div>
                 {onOpenDiagnostics && (
                   <button

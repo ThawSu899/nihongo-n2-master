@@ -52,7 +52,6 @@ import {
   fetchFreeModelModels,
   testCustomEndpointConnection,
   CustomEndpointDiagnostic,
-  FREEMODEL_ENDPOINT,
 } from '../../services/ai-tutor-client';
 import { safeReadStorage, safeWriteStorage } from '../../services/storage';
 import {
@@ -126,7 +125,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
   const [freeModelApiKey, setFreeModelApiKey] = useState<string>(initialFreeModel.apiKey);
   const [freeModelId, setFreeModelId] = useState<string>(initialFreeModel.modelId);
   const [freeModelEndpoint, setFreeModelEndpoint] = useState<string>(
-    initialFreeModel.customEndpoint || FREEMODEL_ENDPOINT
+    initialFreeModel.customEndpoint || ''
   );
   const [showFreeModelKey, setShowFreeModelKey] = useState<boolean>(false);
 
@@ -218,12 +217,16 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
   const handleTestFreeModelEndpoint = async () => {
     setFreeModelListError(null);
+    const activeEp = freeModelEndpoint.trim();
+    if (!activeEp) {
+      const msg = 'Endpoint URL ကို အရင်ထည့်သွင်းပေးပါ (Enter endpoint URL first).';
+      setEndpointDiagnostic({ status: 'cors_or_network', message: msg, latencyMs: 0 });
+      setFreeModelListError(msg);
+      return;
+    }
     setIsTestingEndpoint(true);
     try {
-      const diag = await testCustomEndpointConnection(
-        freeModelApiKey,
-        freeModelEndpoint.trim() || FREEMODEL_ENDPOINT
-      );
+      const diag = await testCustomEndpointConnection(freeModelApiKey, activeEp);
       setEndpointDiagnostic(diag);
       if (diag.status !== 'ok') {
         setFreeModelListError(diag.message);
@@ -235,7 +238,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
 
   const handleLoadFreeModelModels = async () => {
     setFreeModelListError(null);
-    const activeEp = freeModelEndpoint.trim() || FREEMODEL_ENDPOINT;
+    const activeEp = freeModelEndpoint.trim();
+    if (!activeEp) {
+      setFreeModelListError('Endpoint URL ကို အရင်ထည့်သွင်းပေးပါ (Enter endpoint URL first).');
+      return;
+    }
     const isLocalEp = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(activeEp);
     if (!freeModelApiKey.trim() && !isLocalEp) {
       setFreeModelListError('FreeModel API Key ကို အရင်ထည့်သွင်းပေးပါ (Enter your API key first).');
@@ -640,27 +647,11 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
           await loadSessionMessages(initialSession.id, initialSession.mode, initialSession.level);
           appSession?.markTutorInitialized();
         } else {
-          // Create initial default session
-          const now = new Date().toISOString();
+          // Keep fresh state empty in Dexie so new visitors have zero seeded chat sessions
+          setSessions([]);
+          setActiveSessionId('');
           const defaultLevel = (profile?.level as JLPTLevel) || 'N5';
-          const defaultLesson = initialLessonId || profile?.currentLessonId || 'n5.l01';
-          const defaultSession: AIChatSession = {
-            id: `session_${Date.now()}`,
-            title: 'စကားပြောဆိုမှုအသစ် (New Chat)',
-            mode: 'ask',
-            level: defaultLevel,
-            lessonId: defaultLesson,
-            createdAt: now,
-            updatedAt: now,
-          };
-          await db.ai_sessions.put(defaultSession);
-          if (isCancelled) return;
-          setSessions([defaultSession]);
-          setActiveSessionId(defaultSession.id);
-          setMode(defaultSession.mode);
-          setLevel(defaultSession.level);
-          setSelectedLessonId(defaultLesson);
-          setMessages([getWelcomeMessage(defaultSession.mode, defaultSession.level)], defaultSession.id);
+          setLocalMessages([getWelcomeMessage('ask', defaultLevel)]);
           appSession?.markTutorInitialized();
         }
       } catch (err) {
@@ -1046,7 +1037,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
       ...(provider === 'freemodel'
         ? {
             provider: 'freemodel' as const,
-            customEndpoint: freeModelEndpoint.trim() || FREEMODEL_ENDPOINT,
+            customEndpoint: freeModelEndpoint.trim(),
             customApiKey: freeModelApiKey.trim(),
             customModel: freeModelId.trim(),
           }
@@ -1460,8 +1451,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
               </h1>
               <StatusBadge tone="indigo" size="xs" className="font-mono text-[10px]">
                 {provider === 'freemodel'
-                  ? `FreeModel · ${freeModelId.trim() || 'freemodel.in/v1'}`
-                  : 'Gemini 3.8 Flash Streaming'}
+                  ? `FreeModel · ${freeModelId.trim() || 'Custom'}`
+                  : 'Gemini 2.5 Flash Streaming'}
               </StatusBadge>
             </div>
           </div>
@@ -1610,7 +1601,7 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
                 type="url"
                 value={freeModelEndpoint}
                 onChange={(e) => setFreeModelEndpoint(e.target.value)}
-                placeholder={FREEMODEL_ENDPOINT}
+                placeholder="https://api.example.com/v1"
                 aria-label="Custom OpenAI-Compatible Endpoint URL"
                 className="px-2.5 py-1 text-[11px] font-mono bg-[var(--surface-subtle)] border border-border rounded-lg text-foreground w-60 sm:w-72"
               />
@@ -2127,8 +2118,8 @@ export const AITutorScreen: React.FC<AITutorScreenProps> = ({
             </div>
           </div>
 
-          {/* 6. Prompt Suggestion Chips & Custom Presets (full-width w-full px-6) */}
-          <div className="w-full px-6 py-1.5 bg-card border-t border-border shrink-0 space-y-1">
+          {/* 6. Prompt Suggestion Chips & Custom Presets (full-width responsive px-3 sm:px-6, no overflow) */}
+          <div className="w-full max-w-full overflow-x-hidden px-3 sm:px-6 py-1.5 bg-card border-t border-border shrink-0 space-y-1">
             {copiedId && (
               <div
                 data-testid="aitutor-copied-pill"

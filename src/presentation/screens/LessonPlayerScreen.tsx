@@ -278,7 +278,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     [pack]
   );
 
-  // Listening state: transcript hidden until answered
+  // Listening state: audio-first gating + transcript hidden until played/answered
+  const [hasPlayedListeningAudio, setHasPlayedListeningAudio] = useState(false);
   const [hasAnsweredListening, setHasAnsweredListening] = useState(false);
 
   // Vocabulary view index & sub-batch pagination
@@ -446,8 +447,8 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
   );
 
   const dokkaiAvailablePassages = useMemo(
-    () => [dokkaiPassage, ...CURATED_DOKKAI_CATALOG],
-    [dokkaiPassage]
+    () => [dokkaiPassage, ...CURATED_DOKKAI_CATALOG.filter((p) => p.level === pack.level)],
+    [dokkaiPassage, pack.level]
   );
 
   const handleDokkaiComplete = useCallback(({ accuracy }: { accuracy: number }) => {
@@ -470,6 +471,9 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     setVocabIndex(0);
     setActivePartIndex(0);
     setExerciseIndex(0);
+    setHasPlayedListeningAudio(false);
+    setHasAnsweredListening(false);
+    setShowListeningTranscript(false);
   }, [pack.id]);
 
   // Reset exercise state when stage changes
@@ -482,6 +486,11 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
     setQuestionStartTime(Date.now());
     setAssessmentSession(new AssessmentSession());
     setTestIncorrectQuestions([]);
+    if (currentStage === 9) {
+      setHasPlayedListeningAudio(false);
+      setHasAnsweredListening(false);
+      setShowListeningTranscript(false);
+    }
     EventRepository.record('stage_completed', { stage: currentStage }, pack.id, currentStage);
   }, [currentStage, pack.id]);
 
@@ -1202,7 +1211,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
       clearLessonCheckpoint().catch(() => {});
       return;
     }
-    if (currentStage > 1 || vocabIndex > 0 || exerciseIndex > 0) {
+    if (currentStage > 1 || vocabIndex > 0 || exerciseIndex > 0 || restoredFromStage !== null) {
       saveLessonCheckpoint({
         lessonId: pack.id,
         lessonTitle: pack.title,
@@ -1212,7 +1221,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
         exerciseIndex,
       }).catch(() => {});
     }
-  }, [pack.id, pack.title, currentStage, vocabIndex, activePartIndex, exerciseIndex]);
+  }, [pack.id, pack.title, currentStage, vocabIndex, activePartIndex, exerciseIndex, restoredFromStage]);
 
   const handlePrevCard = useCallback(() => {
     if (currentStage === 2) {
@@ -1461,6 +1470,7 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
             <div className="space-y-4">
               <DokkaiReaderWorkbench
                 passage={dokkaiPassage}
+                initialLevel={pack.level}
                 passageTranslationMy={pack.reading.translationMy}
                 extraGlossary={dokkaiExtraGlossary}
                 availablePassages={dokkaiAvailablePassages}
@@ -1533,15 +1543,26 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                   isShadowing3x={isShadowing3x}
                   shadowing3xIteration={shadowing3xIteration}
                   currentPlayingText={currentPlayingText}
+                  hasPlayedAudio={hasPlayedListeningAudio}
                   hasAnsweredListening={hasAnsweredListening}
                   showTranscript={showListeningTranscript}
                   showKana={showListeningKana}
                   playbackRate={playbackRate}
                   onCycleSpeed={() => handleSelectSpeed(getNextLessonAudioSpeed(playbackRate))}
-                  onToggleTranscript={() => setShowListeningTranscript((prev) => !prev)}
+                  onToggleTranscript={() => {
+                    if (hasPlayedListeningAudio || hasAnsweredListening) {
+                      setShowListeningTranscript((prev) => !prev);
+                    }
+                  }}
                   onToggleKana={() => setShowListeningKana((prev) => !prev)}
-                  onPlay={(text, audio) => play(text, audio)}
-                  onPlay3xLoop={(text, audio) => play3xShadowingLoop(text, audio)}
+                  onPlay={(text, audio) => {
+                    setHasPlayedListeningAudio(true);
+                    play(text, audio);
+                  }}
+                  onPlay3xLoop={(text, audio) => {
+                    setHasPlayedListeningAudio(true);
+                    play3xShadowingLoop(text, audio);
+                  }}
                   onStop={stop}
                   onInspectKanji={handleInspectKanji}
                 />
@@ -1562,6 +1583,11 @@ export const LessonPlayerScreen: React.FC<LessonPlayerScreenProps> = ({
                     feedback={feedback}
                     isPlaying={isPlaying}
                     currentPlayingText={currentPlayingText}
+                    audioFirstLocked={currentStage === 9 && !hasPlayedListeningAudio && !hasAnsweredListening}
+                    onPlayAudioFirst={() => {
+                      setHasPlayedListeningAudio(true);
+                      play(pack.listening.transcript, pack.listening.audio);
+                    }}
                     matchingTrap={q ? getMatchingMistakeForQuestion(q) : null}
                     playAudioBadge={getDisplayBadge('PLAY_AUDIO')}
                     submitBadge={getDisplayBadge('SUBMIT_ANSWER')}

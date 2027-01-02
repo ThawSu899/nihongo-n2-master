@@ -4,7 +4,6 @@ import { UserProfile } from '../../../domain/models/types';
 import { ToastTone } from '../../context/UIFeedbackContext';
 import {
   DEFAULT_NOTEBOOKLM_LABEL,
-  DEFAULT_NOTEBOOKLM_URL,
   NOTEBOOKLM_MODES,
   NotebookLmAudioMode,
   NotebookLmSlot,
@@ -236,7 +235,7 @@ export const SettingsNotebookLmSection: React.FC<SettingsNotebookLmSectionProps>
             setNotebookLmUrlInput(e.target.value);
             if (notebookLmError) setNotebookLmError(null);
           }}
-          placeholder={DEFAULT_NOTEBOOKLM_URL}
+          placeholder="https://notebooklm.google.com/notebook/..."
           className="w-full min-w-0 bg-[var(--surface-subtle)] border border-border rounded-xl px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 shadow-2xs"
         />
 
@@ -247,7 +246,7 @@ export const SettingsNotebookLmSection: React.FC<SettingsNotebookLmSectionProps>
         )}
 
         <p className="text-[11px] text-muted-foreground font-myanmar leading-[1.68] py-0.5">
-          Default: <span className="font-mono text-foreground">{DEFAULT_NOTEBOOKLM_LABEL}</span> •
+          Status: <span className="font-mono text-foreground">{DEFAULT_NOTEBOOKLM_LABEL}</span> •
           ခွင့်ပြုသော URL မှာ <span className="font-mono">https://notebooklm.google.com/...</span> သို့မဟုတ်{' '}
           <span className="font-mono">https://gemini.google.com/notebook/...</span> ဖြစ်ရပါမည်။
         </p>

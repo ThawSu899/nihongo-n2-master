@@ -71,14 +71,16 @@ describe('Global Custom Keyboard Shortcut System', () => {
     });
 
     it('has non-conflicting default bindings for core navigation and choices', () => {
-      expect(DEFAULT_KEY_BINDINGS.PLAY_AUDIO).toContain('Space');
-      expect(DEFAULT_KEY_BINDINGS.NEXT_ITEM).toContain('Enter');
+      expect(DEFAULT_KEY_BINDINGS.PLAY_AUDIO).toContain('KeyR');
+      expect(DEFAULT_KEY_BINDINGS.NEXT_ITEM).toContain('ArrowRight');
+      expect(DEFAULT_KEY_BINDINGS.SUBMIT_ANSWER).toContain('Enter');
       expect(DEFAULT_KEY_BINDINGS.PREV_ITEM).toContain('ArrowLeft');
       expect(DEFAULT_KEY_BINDINGS.SELECT_CHOICE_1).toContain('Digit1');
       expect(DEFAULT_KEY_BINDINGS.SELECT_CHOICE_2).toContain('Digit2');
       expect(DEFAULT_KEY_BINDINGS.SELECT_CHOICE_3).toContain('Digit3');
       expect(DEFAULT_KEY_BINDINGS.SELECT_CHOICE_4).toContain('Digit4');
       expect(DEFAULT_KEY_BINDINGS.FLIP_CARD).toContain('Space');
+      expect(DEFAULT_KEY_BINDINGS.TOGGLE_LOOP).toContain('KeyL');
       expect(DEFAULT_KEY_BINDINGS.SRS_AGAIN).toContain('Digit1');
       expect(DEFAULT_KEY_BINDINGS.SRS_EASY).toContain('Digit4');
     });
@@ -108,8 +110,9 @@ describe('Global Custom Keyboard Shortcut System', () => {
       };
       renderToString(React.createElement(TestConsumer));
 
-      expect(capturedCtx.getDisplayBadge('PLAY_AUDIO')).toBe('Space');
-      expect(capturedCtx.getDisplayBadge('NEXT_ITEM')).toBe('Enter ↵');
+      expect(capturedCtx.getDisplayBadge('PLAY_AUDIO')).toBe('R');
+      expect(capturedCtx.getDisplayBadge('NEXT_ITEM')).toBe('→');
+      expect(capturedCtx.getDisplayBadge('SUBMIT_ANSWER')).toBe('Enter ↵');
       expect(capturedCtx.getDisplayBadge('PREV_ITEM')).toBe('←');
       expect(capturedCtx.getDisplayBadge('SELECT_CHOICE_1')).toBe('1');
       expect(capturedCtx.getDisplayBadge('COMMAND_PALETTE')).toBe('/');

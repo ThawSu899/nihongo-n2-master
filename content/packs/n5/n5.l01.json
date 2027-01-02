@@ -1573,11 +1573,11 @@
     "kanaText": "はじめまして。わたしの なまえは ケンです。わたしは がくせいです。たなかさんは せんせいです。たなかさんは にほんじんです。よろしく おねがいします。",
     "translation": "Nice to meet you. My name is Ken. I am a student. Mr. Tanaka is a teacher. Mr. Tanaka is Japanese. Pleased to make your acquaintance.",
     "questionIds": [
-      "n5.l01.q027",
-      "n5.l01.q028",
-      "n5.l01.q029",
-      "n5.l01.q030",
-      "n5.l01.q031"
+      "n5.l01.q034",
+      "n5.l01.q035",
+      "n5.l01.q036",
+      "n5.l01.q037",
+      "n5.l01.q038"
     ],
     "difficulty": 1,
     "glossary": [
@@ -1703,11 +1703,11 @@
       }
     ],
     "questionIds": [
-      "n5.l01.q032",
-      "n5.l01.q033",
-      "n5.l01.q034",
-      "n5.l01.q035",
-      "n5.l01.q036"
+      "n5.l01.q039",
+      "n5.l01.q040",
+      "n5.l01.q041",
+      "n5.l01.q042",
+      "n5.l01.q043"
     ],
     "difficulty": 1,
     "prov": {

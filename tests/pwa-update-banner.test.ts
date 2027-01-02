@@ -74,7 +74,7 @@ describe('PWA Service Worker Update Notification & Lifecycle Suite', () => {
       expect(html).toContain('border-border');
     });
 
-    it('renders top floating container preventing overlap with bottom-floating PWAInstallBanner', () => {
+    it('renders bottom floating container preventing overlap with top Header and recovery banners', () => {
       const mockWorker = {
         postMessage: vi.fn(),
       } as unknown as ServiceWorker;
@@ -82,9 +82,9 @@ describe('PWA Service Worker Update Notification & Lifecycle Suite', () => {
       manager.setWaitingWorker(mockWorker);
       const html = renderToString(React.createElement(PWAUpdateBanner, { customManager: manager }));
 
-      // Floating top positioning
-      expect(html).toContain('fixed top-4');
-      expect(html).toContain('z-50');
+      // Floating bottom positioning (never overlays Header or top recovery bar)
+      expect(html).toContain('fixed bottom-24');
+      expect(html).toContain('z-40');
     });
   });
 

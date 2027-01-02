@@ -498,7 +498,7 @@ export const KanjiDrawer: React.FC<KanjiDrawerProps> = ({
                   </span>
                   <div className="text-sm font-bold text-foreground font-japanese mt-0.5">
                     {kanji.kunyomi.length > 0
-                      ? kanji.kunyomi.map((k) => k.replace('・', '')).join('、 ')
+                      ? kanji.kunyomi.join('、 ')
                       : '—'}
                   </div>
                 </div>

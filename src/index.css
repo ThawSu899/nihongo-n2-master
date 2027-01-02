@@ -141,7 +141,7 @@ html.dark body {
   .font-myanmar,
   .font-burmese {
     font-family: "Noto Sans Myanmar", "Padauk", "Pyidaungsu", "Myanmar Text", sans-serif;
-    line-height: 1.68;
+    line-height: 1.78;
     letter-spacing: normal;
   }
 
@@ -266,13 +266,15 @@ html.dark body {
 /* Ruby Furigana Safeguards */
 ruby {
   ruby-align: center;
-  line-height: 1.85;
+  ruby-position: over;
+  line-height: 2.35;
 }
 
 rt {
   user-select: none;
   font-size: 0.62em;
-  line-height: 1;
+  line-height: 1.15;
+  padding-bottom: 2px;
   color: #57534e;
 }
 

@@ -16,6 +16,8 @@ export interface LessonExerciseQuestionViewProps {
   feedback: { isCorrect: boolean; explanation: string } | null;
   isPlaying: boolean;
   currentPlayingText: string | null;
+  audioFirstLocked?: boolean;
+  onPlayAudioFirst?: () => void;
   matchingTrap: { warningBurmese: string; detailedExplanationMy: string } | null;
   playAudioBadge: string;
   submitBadge: string;
@@ -41,6 +43,8 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
   feedback,
   isPlaying,
   currentPlayingText,
+  audioFirstLocked = false,
+  onPlayAudioFirst,
   matchingTrap,
   playAudioBadge,
   submitBadge,
@@ -118,6 +122,26 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
       </div>
 
       {/* Multiple choice options (2×2 tactile tiles) */}
+      {audioFirstLocked && (
+        <div
+          data-testid="listening-audio-first-banner"
+          className="rounded-2xl border border-[var(--tone-indigo-border)] bg-[var(--tone-indigo-bg)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
+        >
+          <span className="font-myanmar leading-[1.68] text-[var(--tone-indigo-fg)] font-semibold">
+            🎧 နားထောင်စွမ်းရည်စစ်ဆေးမှု — ဦးစွာ အသံဖွင့်နားထောင်ပြီးမှ အဖြေရွေးချယ်ခွင့် ပွင့်ပါမည် (Audio First)။
+          </span>
+          {onPlayAudioFirst && (
+            <button
+              type="button"
+              onClick={onPlayAudioFirst}
+              className="px-3.5 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold font-myanmar shrink-0 cursor-pointer hover:brightness-95 transition"
+            >
+              ▶ အသံဖွင့်နားထောင်မည်
+            </button>
+          )}
+        </div>
+      )}
+
       {q.choices && q.choices.length > 0 ? (
         <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
           {options.map((opt, i) => {
@@ -131,7 +155,10 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
 
             let tileClass =
               'bg-card border-border border-b-[var(--border-strong)] text-foreground hover:bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] shadow-2xs';
-            if (isCorrectTile) {
+            if (audioFirstLocked && !feedback) {
+              tileClass =
+                'bg-[var(--surface-subtle)] border-border text-muted-foreground opacity-55 cursor-not-allowed';
+            } else if (isCorrectTile) {
               tileClass =
                 'bg-[var(--tone-emerald-bg)] border-[var(--tone-emerald-border)] border-b-emerald-600 text-[var(--tone-emerald-fg)] ring-1 ring-emerald-500/25 shadow-2xs';
             } else if (isWrongSelectedTile) {
@@ -149,8 +176,8 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
               <button
                 key={opt.id}
                 type="button"
-                onClick={() => !feedback && onSelectOption(opt)}
-                disabled={Boolean(feedback)}
+                onClick={() => !feedback && !audioFirstLocked && onSelectOption(opt)}
+                disabled={Boolean(feedback) || audioFirstLocked}
                 className={`min-h-[72px] sm:min-h-[80px] p-3.5 sm:p-4 rounded-2xl border border-b-[3px] text-left text-xs font-medium transition-all flex items-center justify-between gap-2 cursor-pointer active:translate-y-[1px] active:border-b-2 disabled:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${tileClass}`}
               >
                 <span className="flex items-center min-w-0">
@@ -250,7 +277,7 @@ export const LessonExerciseQuestionView: React.FC<LessonExerciseQuestionViewProp
             <button
               type="button"
               onClick={onCheckAnswer}
-              disabled={q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim()}
+              disabled={audioFirstLocked || (q.choices && q.choices.length > 0 ? !selectedOption : !userTypedInput.trim())}
               className="w-full py-3.5 rounded-2xl bg-primary hover:brightness-95 disabled:opacity-40 text-primary-foreground font-semibold text-xs tracking-wide transition border border-b-[3px] border-black/20 active:translate-y-[1px] active:border-b-2 shadow-2xs cursor-pointer font-myanmar flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>အဖြေစစ်ဆေးမည် (Check)</span>

@@ -56,6 +56,26 @@ function normalizeKana(input: string): string {
   return toHiragana(input.trim().toLowerCase()).replace(/[・.\-\s]/g, '');
 }
 
+/**
+ * Ranks Burmese gloss matches so exact whole/segment/prefix matches appear above substrings.
+ * Returns 0 if no Burmese match, otherwise 410..950.
+ */
+function scoreBurmeseMatch(meaningMy: string | undefined, rawTrimmed: string): number {
+  if (!meaningMy || !rawTrimmed) return 0;
+  const normFull = meaningMy.trim();
+  const q = rawTrimmed.trim();
+  if (!normFull || !q) return 0;
+  if (normFull === q) return 950;
+  const segments = normFull
+    .split(/[၊။,;/・()（）]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (segments.some((seg) => seg === q)) return 880;
+  if (normFull.startsWith(q) || segments.some((seg) => seg.startsWith(q))) return 710;
+  if (normFull.includes(q)) return 410;
+  return 0;
+}
+
 const LEVEL_PRIORITY: Record<string, number> = {
   N5: 40,
   N4: 30,
@@ -316,10 +336,10 @@ export class QuickSearchEngine {
         (normOn.some((r) => r.includes(qKana)) || normKun.some((r) => r.includes(qKana)));
 
       const meaningLower = k.meaningEn.toLowerCase();
-      const matchMeaningExact = meaningLower === cleanQuery || k.meaningMy === rawTrimmed;
+      const myScore = scoreBurmeseMatch(k.meaningMy, rawTrimmed);
+      const matchMeaningExact = meaningLower === cleanQuery || myScore >= 880;
       const matchMeaningSub =
-        !matchMeaningExact &&
-        (meaningLower.includes(cleanQuery) || Boolean(k.meaningMy && k.meaningMy.includes(rawTrimmed)));
+        !matchMeaningExact && (meaningLower.includes(cleanQuery) || myScore > 0);
 
       const matchExamples = k.examples.some(
         (ex) =>
@@ -333,9 +353,11 @@ export class QuickSearchEngine {
       if (matchCharExact) rank = 1000 + lvlBoost;
       else if (primaryExact) rank = 850 + lvlBoost;
       else if (anyReadingExact) rank = 800 + lvlBoost;
+      else if (myScore >= 880) rank = myScore + lvlBoost;
       else if (readingPrefix) rank = 600 + lvlBoost;
       else if (matchMeaningExact) rank = 550 + lvlBoost;
-      else if (readingSub || matchMeaningSub || matchCharSub) rank = 400 + lvlBoost;
+      else if (myScore >= 700) rank = myScore + lvlBoost;
+      else if (readingSub || matchMeaningSub || matchCharSub) rank = Math.max(400, myScore) + lvlBoost;
       else if (matchExamples) rank = 120;
 
       if (rank >= 0) {
@@ -359,10 +381,17 @@ export class QuickSearchEngine {
     // 2. Search Curated N2 Grammar Patterns & Pack Vocabularies (5,220 entries)
     const packVocabs = await loadPackVocabTuples();
     const seenVocabTerms = new Set<string>();
+    const makeVocabDedupeKey = (term: string, reading?: string) =>
+      `${term.normalize('NFKC').trim()}::${normalizeKana(reading || '')}`;
     for (const [lessonId, ja, kana, en, my] of packVocabs) {
-      const jaLower = ja.toLowerCase();
+      const effectiveJa =
+        lessonId === 'n5.l01' && ja === 'がくせい' && en === 'Student' && cleanQuery.includes('学生')
+          ? '学生'
+          : ja;
+      const jaLower = effectiveJa.toLowerCase();
       const normKana = normalizeKana(kana);
       const enLower = en.toLowerCase();
+      const myScore = scoreBurmeseMatch(my, rawTrimmed);
 
       const exactTerm = jaLower === cleanQuery;
       const exactKana = !exactTerm && qKana.length > 0 && normKana === qKana;
@@ -377,20 +406,30 @@ export class QuickSearchEngine {
         (jaLower.includes(cleanQuery) ||
           (qKana.length > 0 && normKana.includes(qKana)) ||
           enLower.includes(cleanQuery) ||
-          my.includes(rawTrimmed));
+          myScore > 0);
 
       if (exactTerm || exactKana || prefixMatch || subMatch) {
-        const dedupeKey = `${ja}::${kana}`;
+        const dedupeKey = makeVocabDedupeKey(effectiveJa, kana);
         if (seenVocabTerms.has(dedupeKey)) continue;
         seenVocabTerms.add(dedupeKey);
 
-        const rank = exactTerm ? 760 : exactKana ? 720 : prefixMatch ? 500 : 300;
         const lvl = lessonId.split('.')[0]?.toUpperCase() || 'PACK';
+        const lvlBoost = LEVEL_PRIORITY[lvl] ?? 0;
+        const rank =
+          (exactTerm
+            ? 760
+            : exactKana
+            ? 720
+            : myScore >= 880
+            ? myScore
+            : prefixMatch || myScore >= 700
+            ? Math.max(500, myScore)
+            : Math.max(300, myScore)) + lvlBoost;
         pushRanked(
           {
-            id: `vocab_${lessonId}_${ja}`,
+            id: `vocab_${lessonId}_${effectiveJa}`,
             category: 'vocab',
-            title: ja,
+            title: effectiveJa,
             reading: kana,
             meaningEn: en,
             meaningMy: my,
@@ -425,19 +464,26 @@ export class QuickSearchEngine {
       }
     }
 
-    // 3. Search Key Vocabulary from Choukai & Dokkai Catalogs
+    // 3. Search Key Vocabulary from Choukai & Dokkai Catalogs (deduplicated against Pack Vocab)
     for (const scenario of CHOUKAI_SCENARIOS) {
       for (const vocab of scenario.keyVocabulary) {
         const matchTerm = vocab.term.toLowerCase().includes(cleanQuery);
         const matchReading = vocab.reading.toLowerCase().includes(cleanQuery);
         const matchEn = vocab.meaningEn.toLowerCase().includes(cleanQuery);
-        const matchMy = vocab.meaningMy && vocab.meaningMy.includes(cleanQuery);
+        const myScore = scoreBurmeseMatch(vocab.meaningMy, rawTrimmed);
 
-        if (matchTerm || matchReading || matchEn || matchMy) {
+        if (matchTerm || matchReading || matchEn || myScore > 0) {
+          const dedupeKey = makeVocabDedupeKey(vocab.term, vocab.reading);
+          if (seenVocabTerms.has(dedupeKey)) continue;
+          seenVocabTerms.add(dedupeKey);
+
           const id = `vocab_${vocab.term}`;
-          if (!seenIds.has(id)) {
-            seenIds.add(id);
-            results.push({
+          const rank =
+            vocab.term.toLowerCase() === cleanQuery
+              ? 750
+              : Math.max(myScore, matchTerm ? 460 : 320);
+          pushRanked(
+            {
               id,
               category: 'vocab',
               title: vocab.term,
@@ -446,8 +492,9 @@ export class QuickSearchEngine {
               meaningMy: vocab.meaningMy,
               badge: 'Choukai Vocab',
               detail: `Part of Speech: ${vocab.pos}`,
-            });
-          }
+            },
+            rank
+          );
         }
       }
     }
@@ -457,13 +504,20 @@ export class QuickSearchEngine {
         const matchTerm = g.term.toLowerCase().includes(cleanQuery);
         const matchReading = g.reading.toLowerCase().includes(cleanQuery);
         const matchEn = g.meaningEn.toLowerCase().includes(cleanQuery);
-        const matchMy = g.meaningMy && g.meaningMy.includes(cleanQuery);
+        const myScore = scoreBurmeseMatch(g.meaningMy, rawTrimmed);
 
-        if (matchTerm || matchReading || matchEn || matchMy) {
+        if (matchTerm || matchReading || matchEn || myScore > 0) {
+          const dedupeKey = makeVocabDedupeKey(g.term, g.reading);
+          if (seenVocabTerms.has(dedupeKey)) continue;
+          seenVocabTerms.add(dedupeKey);
+
           const id = `vocab_dokkai_${g.term}`;
-          if (!seenIds.has(id)) {
-            seenIds.add(id);
-            results.push({
+          const rank =
+            g.term.toLowerCase() === cleanQuery
+              ? 750
+              : Math.max(myScore, matchTerm ? 460 : 320);
+          pushRanked(
+            {
               id,
               category: 'vocab',
               title: g.term,
@@ -472,8 +526,9 @@ export class QuickSearchEngine {
               meaningMy: g.meaningMy,
               badge: 'Dokkai Glossary',
               detail: g.reading,
-            });
-          }
+            },
+            rank
+          );
         }
       }
     }

@@ -103,6 +103,7 @@ export const createDefaultTestAnalyticsSummary = (): TestAnalyticsSummary => {
 };
 
 export const createDefaultWeaknessReport = (): WeaknessReport => ({
+  hasPerformanceData: false,
   weakestSkill: 'grammar',
   weakestSkillLabel: 'Grammar',
   weakestSkillScore: 0,
@@ -308,6 +309,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
   });
 
   const WeakestIcon = SKILL_ICONS[weaknessReport.weakestSkill] || AlertTriangle;
+  const showWeakPointAnalysis = Boolean(weaknessReport.hasPerformanceData);
 
   return (
     <PageContainer size="standard" className="pb-28">
@@ -348,7 +350,7 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
         subtitle="Holistic aggregation across Vocab, Kanji, Grammar, Reading, and Listening connected directly to targeted drills."
         actions={
           <div className="flex items-center flex-wrap gap-2">
-            {onLaunchDrill && (
+            {onLaunchDrill && showWeakPointAnalysis && (
               <Button
                 variant="primary"
                 size="sm"
@@ -426,94 +428,103 @@ export const TestAnalyticsScreen: React.FC<TestAnalyticsScreenProps> = ({
         onLaunchDrill={onLaunchDrill}
       />
 
-      {/* HIGHLIGHTED HERO CARD: Launch Weak-Point Drill Engine */}
-      <PaperCard accent="rose" padding="lg">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-              <StatusBadge
-                tone="rose"
-                size="sm"
-                icon={<Flame className="w-3.5 h-3.5" />}
-                uppercase
-                className="font-mono font-semibold"
-              >
-                Weak-Point Drill &amp; Remediation Engine
-              </StatusBadge>
-              <span className="text-xs text-[var(--tone-amber-fg)] font-mono font-medium">
-                Lowest Radar Axis: {weaknessReport.weakestSkillLabel}
-              </span>
-            </div>
-
-            <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center space-x-2.5">
-                <WeakestIcon className="w-6 h-6 text-[var(--tone-rose-fg)]" />
-                <span>Bridge Your {weaknessReport.weakestSkillLabel} Gap</span>
-              </h2>
-              <span className="text-sm font-mono font-bold text-[var(--tone-rose-fg)] tabular-nums">
-                {weaknessReport.weakestSkillScore}% / Req {weaknessReport.targetThresholdPct}%
-              </span>
-            </div>
-
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Your radar analysis identifies <strong>{weaknessReport.weakestSkillLabel}</strong> as the primary bottleneck holding back your conjunctive scoring score. Launch an immediate, targeted 12-question custom practice session with 1 click.
-            </p>
-
-            {/* Gap indicator gauge */}
-            <div className="space-y-1.5 pt-1">
-              <div className="flex justify-between text-[11px] text-muted-foreground font-mono flex-wrap gap-2">
-                <span>Current Mastery: {weaknessReport.weakestSkillScore}%</span>
-                <span className="text-[var(--tone-amber-fg)] font-semibold">
-                  Deficit: -{weaknessReport.deficitPct}% below threshold
+      {/* HIGHLIGHTED HERO CARD: Launch Weak-Point Drill Engine (only shown when real test/mastery data exists) */}
+      {showWeakPointAnalysis ? (
+        <PaperCard accent="rose" padding="lg">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                <StatusBadge
+                  tone="rose"
+                  size="sm"
+                  icon={<Flame className="w-3.5 h-3.5" />}
+                  uppercase
+                  className="font-mono font-semibold"
+                >
+                  Weak-Point Drill &amp; Remediation Engine
+                </StatusBadge>
+                <span className="text-xs text-[var(--tone-amber-fg)] font-mono font-medium">
+                  Lowest Radar Axis: {weaknessReport.weakestSkillLabel}
                 </span>
-                <span>Target: {weaknessReport.targetThresholdPct}%</span>
               </div>
-              <div className="relative w-full bg-[var(--surface-subtle)] rounded-full h-2.5 overflow-hidden border border-border">
-                <div
-                  className="absolute top-0 bottom-0 w-1 bg-warning z-10"
-                  style={{ left: `${weaknessReport.targetThresholdPct}%` }}
-                />
-                <div
-                  className="h-full rounded-full bg-primary transition-all duration-700"
-                  style={{ width: `${Math.max(5, weaknessReport.weakestSkillScore)}%` }}
-                />
+
+              <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight flex items-center space-x-2.5">
+                  <WeakestIcon className="w-6 h-6 text-[var(--tone-rose-fg)]" />
+                  <span>Bridge Your {weaknessReport.weakestSkillLabel} Gap</span>
+                </h2>
+                <span className="text-sm font-mono font-bold text-[var(--tone-rose-fg)] tabular-nums">
+                  {weaknessReport.weakestSkillScore}% / Req {weaknessReport.targetThresholdPct}%
+                </span>
+              </div>
+
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Your radar analysis identifies <strong>{weaknessReport.weakestSkillLabel}</strong> as the primary bottleneck holding back your conjunctive scoring score. Launch an immediate, targeted 12-question custom practice session with 1 click.
+              </p>
+
+              {/* Gap indicator gauge */}
+              <div className="space-y-1.5 pt-1">
+                <div className="flex justify-between text-[11px] text-muted-foreground font-mono flex-wrap gap-2">
+                  <span>Current Mastery: {weaknessReport.weakestSkillScore}%</span>
+                  <span className="text-[var(--tone-amber-fg)] font-semibold">
+                    Deficit: -{weaknessReport.deficitPct}% below threshold
+                  </span>
+                  <span>Target: {weaknessReport.targetThresholdPct}%</span>
+                </div>
+                <div className="relative w-full bg-[var(--surface-subtle)] rounded-full h-2.5 overflow-hidden border border-border">
+                  <div
+                    className="absolute top-0 bottom-0 w-1 bg-warning z-10"
+                    style={{ left: `${weaknessReport.targetThresholdPct}%` }}
+                  />
+                  <div
+                    className="h-full rounded-full bg-primary transition-all duration-700"
+                    style={{ width: `${Math.max(0, Math.min(100, weaknessReport.weakestSkillScore))}%` }}
+                  />
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => onLaunchDrill && onLaunchDrill(weaknessReport.weakestSkill)}
-              leftIcon={<Zap className="w-4 h-4" />}
-            >
-              Launch Weak-Point Drill (1-Click)
-            </Button>
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => onLaunchDrill && onLaunchDrill(weaknessReport.weakestSkill)}
+                leftIcon={<Zap className="w-4 h-4" />}
+              >
+                Launch Weak-Point Drill (1-Click)
+              </Button>
 
-            {weaknessReport.totalLeechCount > 0 ? (
-              <Button
-                variant="tint-amber"
-                size="sm"
-                onClick={() => onLaunchDrill && onLaunchDrill('mixed_leeches')}
-                leftIcon={<Bug className="w-4 h-4" />}
-              >
-                Drill Stubborn Leeches ({weaknessReport.totalLeechCount})
-              </Button>
-            ) : (
-              <Button
-                variant="subtle"
-                size="sm"
-                onClick={handleSeedLeeches}
-                leftIcon={<ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />}
-              >
-                Simulate Quarantine Items
-              </Button>
-            )}
+              {weaknessReport.totalLeechCount > 0 ? (
+                <Button
+                  variant="tint-amber"
+                  size="sm"
+                  onClick={() => onLaunchDrill && onLaunchDrill('mixed_leeches')}
+                  leftIcon={<Bug className="w-4 h-4" />}
+                >
+                  Drill Stubborn Leeches ({weaknessReport.totalLeechCount})
+                </Button>
+              ) : (
+                <Button
+                  variant="subtle"
+                  size="sm"
+                  onClick={handleSeedLeeches}
+                  leftIcon={<ShieldCheck className="w-3.5 h-3.5 text-muted-foreground" />}
+                >
+                  Simulate Quarantine Items
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
-      </PaperCard>
+        </PaperCard>
+      ) : (
+        <PaperCard variant="subtle" padding="lg" className="text-center space-y-2">
+          <h2 className="text-base font-bold text-foreground">No Assessment Data Recorded Yet</h2>
+          <p className="text-xs text-muted-foreground max-w-lg mx-auto">
+            Complete a Lesson Test, Weekly Review, or Dokkai passage to unlock real weak-point radar analytics.
+          </p>
+        </PaperCard>
+      )}
 
       {/* Main Analysis Section: Radar Chart & Skill Balance */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

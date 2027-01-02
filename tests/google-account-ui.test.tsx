@@ -74,8 +74,8 @@ describe('Google Account & Drive Backup UI', () => {
         })
       );
 
-      expect(html).toContain('Google Offline');
-      expect(html).toContain('Offline');
+      expect(html).toContain('Drive Disconnected');
+      expect(html).toContain('Local Only');
       expect(html).toContain('Google Account Connection Status');
       expect(html).toContain('Google Account Disconnected (Local Offline Only)');
     });
@@ -97,7 +97,7 @@ describe('Google Account & Drive Backup UI', () => {
       expect(html).toContain('Google Account Connected (Cloud Backup Active)');
     });
 
-    it('uses activeLevel over stale profile.level and prevents Google Offline label wrapping', () => {
+    it('uses activeLevel over stale profile.level and prevents Drive status label wrapping', () => {
       const html = renderToString(
         React.createElement(Header, {
           profile: { ...mockProfile, level: 'N5', currentLessonId: 'n3.l01' },
@@ -124,7 +124,7 @@ describe('Google Account & Drive Backup UI', () => {
       );
 
       expect(html).toContain('Google Account &amp; Drive Backup');
-      expect(html).toContain('Offline / Local Only');
+      expect(html).toContain('Not Connected · Local Save');
       expect(html).toContain('Sign in with Google');
       expect(html).toContain('No Google Account Linked');
       expect(html).toContain('Last Cloud Backup:');

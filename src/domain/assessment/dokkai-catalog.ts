@@ -119,10 +119,14 @@ export function convertLessonReadingToDokkai(pack: LessonPack): DokkaiPassageMod
   const reading = pack.reading;
   const paragraphs = parseJapaneseParagraphs(reading.text);
 
-  // Link reading questions from the pack
-  const readingQuestions = pack.questions.filter(
-    (q) => reading.questionIds.includes(q.id) || q.skill === 'reading'
+  // Link reading comprehension questions strictly matching the passage (fallback to skill === 'reading')
+  const explicitReadingQs = pack.questions.filter(
+    (q) => reading.questionIds.includes(q.id) && q.skill === 'reading'
   );
+  const readingQuestions =
+    explicitReadingQs.length > 0
+      ? explicitReadingQs
+      : pack.questions.filter((q) => q.skill === 'reading');
 
   const dokkaiQuestions: DokkaiQuestion[] = readingQuestions.map((q, idx) => {
     // Pick first or last sentence as tentative evidence if none annotated
@@ -133,7 +137,7 @@ export function convertLessonReadingToDokkai(pack: LessonPack): DokkaiPassageMod
     return {
       id: q.id,
       prompt: (q as any).promptMy || (q as any).questionMy || q.prompt,
-      promptJa: `設問 ${idx + 1}：文章の内容と合致するものを一つ選びなさい。`,
+      promptJa: q.prompt,
       choices: q.choices && q.choices.length > 0 ? q.choices : [q.answer, '選択肢 B', '選択肢 C', '選択肢 D'],
       answer: q.answer,
       explanation: q.explanation || '本文の該当箇所と選択肢を照らし合わせて確認しましょう。',

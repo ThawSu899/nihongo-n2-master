@@ -280,7 +280,7 @@ describe('AI Tutor FreeModel (https://freemodel.in/v1) Option', () => {
         React.createElement(AITutorScreen, { profile: mockProfile })
       );
       expect(fmHtml).toContain('data-testid="aitutor-freemodel-panel"');
-      expect(fmHtml).toContain('https://freemodel.in/v1');
+      expect(fmHtml).toContain('data-testid="freemodel-endpoint-input"');
       expect(fmHtml).toContain('data-testid="freemodel-apikey-input"');
       expect(fmHtml).toContain('data-testid="freemodel-model-input"');
       expect(fmHtml).toContain('data-testid="freemodel-load-models-btn"');

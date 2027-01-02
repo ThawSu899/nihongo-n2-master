@@ -953,6 +953,15 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
               {levels.map((lvl) => {
                 const active = selectedLevel === lvl;
                 const lvlConfig = JLPT_EXAM_CONFIGS[lvl];
+                const listeningQs = lvlConfig.sectionDistribution.listening || 0;
+                const effectiveTotalQs = includeListening
+                  ? lvlConfig.totalQuestions
+                  : Math.max(0, lvlConfig.totalQuestions - listeningQs);
+                const listeningMins =
+                  lvlConfig.sectionTimings.find((s) => s.id === 'listening')?.durationMinutes || 0;
+                const effectiveDuration = includeListening
+                  ? lvlConfig.durationMinutes
+                  : Math.max(0, lvlConfig.durationMinutes - listeningMins);
                 return (
                   <button
                     key={lvl}
@@ -975,8 +984,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                       {active && <CheckCircle2 className="w-4 h-4 text-[var(--tone-indigo-fg)]" />}
                     </div>
                     <div className="mt-3 text-[11px] space-y-0.5 text-muted-foreground">
-                      <div>⏱️ {lvlConfig.durationMinutes} mins</div>
-                      <div>📝 {lvlConfig.totalQuestions} questions (incl. Listening)</div>
+                      <div>⏱️ {effectiveDuration} mins</div>
+                      <div>
+                        📝 {effectiveTotalQs} questions ({includeListening ? 'incl. Listening' : 'Listening OFF'})
+                      </div>
                       <div className="text-[var(--tone-emerald-fg)] font-mono font-medium">
                         🎯 Pass: {lvlConfig.passThreshold}/180 (min 19/60)
                       </div>
@@ -1054,12 +1065,16 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                   (sum, s) => sum + (s === 'listening' && !includeListening ? 0 : config.sectionDistribution[s]),
                   0
                 );
-                const toneClass =
-                  idx === 0
-                    ? 'text-[var(--tone-emerald-fg)]'
-                    : idx === 1
-                    ? 'text-[var(--tone-sky-fg)]'
-                    : 'text-[var(--tone-amber-fg)]';
+                const isListeningOnlyExcluded =
+                  !includeListening && sec.sections.every((s) => s === 'listening');
+                const displayedSecMinutes = isListeningOnlyExcluded ? 0 : sec.durationMinutes;
+                const toneClass = isListeningOnlyExcluded
+                  ? 'text-muted-foreground'
+                  : idx === 0
+                  ? 'text-[var(--tone-emerald-fg)]'
+                  : idx === 1
+                  ? 'text-[var(--tone-sky-fg)]'
+                  : 'text-[var(--tone-amber-fg)]';
                 const detailLabel = sec.sections
                   .filter((s) => includeListening || s !== 'listening')
                   .map((s) => `${s}: ${config.sectionDistribution[s]}`)
@@ -1071,10 +1086,10 @@ export const MockExamScreen: React.FC<MockExamScreenProps> = ({
                       အပိုင်း {idx + 1}: {sec.labelMy} ({sec.labelJa})
                     </div>
                     <div className={`text-lg font-bold font-mono mt-1 ${toneClass}`}>
-                      {sec.durationMinutes} min · {secQCount} မေးခွန်း
+                      {displayedSecMinutes} min · {secQCount} မေးခွန်း
                     </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-                      {detailLabel || 'Excluded'}
+                      {detailLabel || 'Excluded (Listening: OFF)'}
                     </div>
                   </PaperCard>
                 );

@@ -68,6 +68,7 @@ export interface TodayJlptPlanCardProps {
   masteryRecords?: Record<string, MasteryRecord>;
   dueSrsCount: number;
   activeLevel: string;
+  dailyTargetMinutes?: number;
   onStartStudy: () => void;
   onOpenSrs: () => void;
   onOpenTests: () => void;
@@ -76,19 +77,22 @@ export interface TodayJlptPlanCardProps {
 }
 
 /**
- * Compact "Today's 30-minute JLPT Plan" card combining the official July/December
+ * Compact Daily JLPT Plan card combining the official July/December
  * JLPT exam countdown, due SRS count, and weakest-skill one-tap drill launcher.
  */
 export const TodayJlptPlanCard: React.FC<TodayJlptPlanCardProps> = ({
   masteryRecords,
   dueSrsCount,
   activeLevel,
+  dailyTargetMinutes = 90,
   onStartStudy,
   onOpenSrs,
   onOpenTests,
   onOpenTestsTab,
   referenceDate,
 }) => {
+  const safeTotalMins = Math.max(30, Math.round(dailyTargetMinutes || 90));
+  const blockMins = Math.max(10, Math.round(safeTotalMins / 3));
   const examDateIso = useMemo(() => getNextJLPTExamDate(referenceDate), [referenceDate]);
   const daysLeft = useMemo(
     () => computeDaysUntilIso(examDateIso, referenceDate),
@@ -124,7 +128,7 @@ export const TodayJlptPlanCard: React.FC<TodayJlptPlanCardProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <Target className="w-4 h-4 text-primary shrink-0" />
           <h2 className="text-sm sm:text-base font-bold text-foreground font-myanmar leading-[1.68] py-0.5">
-            ဒီနေ့ ၃၀ မိနစ် အစီအစဉ် ({activeLevel})
+            ဒီနေ့ {safeTotalMins} မိနစ် အစီအစဉ် ({activeLevel})
           </h2>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -154,7 +158,7 @@ export const TodayJlptPlanCard: React.FC<TodayJlptPlanCardProps> = ({
           leftIcon={<Layers className="w-4 h-4 text-primary" />}
           className="justify-between"
         >
-          <span className="font-myanmar py-0.5">10m SRS ပြန်လည်လေ့ကျင့်</span>
+          <span className="font-myanmar py-0.5">{blockMins}m SRS ပြန်လည်လေ့ကျင့်</span>
           <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
             {dueSrsCount > 0 ? `${dueSrsCount} due` : 'Review'}
           </span>
@@ -169,7 +173,7 @@ export const TodayJlptPlanCard: React.FC<TodayJlptPlanCardProps> = ({
           leftIcon={<BookOpen className="w-4 h-4 text-[var(--tone-emerald-fg)]" />}
           className="justify-between"
         >
-          <span className="font-myanmar py-0.5">10m လက်ရှိ သင်ခန်းစာ</span>
+          <span className="font-myanmar py-0.5">{blockMins}m လက်ရှိ သင်ခန်းစာ</span>
           <span className="font-mono text-[11px] text-muted-foreground">Study</span>
         </Button>
 
@@ -183,7 +187,7 @@ export const TodayJlptPlanCard: React.FC<TodayJlptPlanCardProps> = ({
           className="justify-between"
         >
           <span className="font-myanmar py-0.5">
-            {weakest ? `10m ${SKILL_LABELS[weakest.skill].my}` : '10m Mock / Lab Practice'}
+            {weakest ? `${blockMins}m ${SKILL_LABELS[weakest.skill].my}` : `${blockMins}m Mock / Lab Practice`}
           </span>
           <span className="font-mono text-[11px]">Boost</span>
         </Button>

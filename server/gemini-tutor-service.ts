@@ -175,7 +175,7 @@ export interface AITutorRequest {
   customModel?: string;
 }
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
 
 export interface AITutorResponse {
   success: boolean;

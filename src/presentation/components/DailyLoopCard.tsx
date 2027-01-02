@@ -84,6 +84,13 @@ export const DailyLoopCard: React.FC<DailyLoopCardProps> = ({
   };
 
   const handleOpenNotebookLm = () => {
+    if (!notebookUrl) {
+      feedback?.showToast(
+        'Settings → Cloud & Sync တွင် NotebookLM URL ကို ထည့်သွင်းပါ။',
+        'info'
+      );
+      return;
+    }
     if (typeof window !== 'undefined') {
       window.open(notebookUrl, '_blank', 'noopener,noreferrer');
     }

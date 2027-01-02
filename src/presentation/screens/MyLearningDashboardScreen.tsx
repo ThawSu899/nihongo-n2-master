@@ -103,7 +103,7 @@ export const MyLearningDashboardScreen: React.FC<MyLearningDashboardProps> = ({
 
         // Load or build study plan
         const plan = loadPersistedDailyPlan({
-          targetMinutes: profile?.dailyTargetMinutes || 30,
+          targetMinutes: profile?.dailyTargetMinutes || 90,
           dueSrsCount,
           weaknesses: diag.confirmedWeaknesses,
           currentLessonId: profile?.currentLessonId,

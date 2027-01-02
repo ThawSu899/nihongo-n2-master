@@ -105,7 +105,10 @@ export async function streamAITutor(
 
   try {
     const isFreeModel = sanitizedRequest.provider === 'freemodel';
-    const rawCustomEndpoint = (sanitizedRequest.customEndpoint?.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+    const rawCustomEndpoint = (sanitizedRequest.customEndpoint?.trim() || '').replace(/\/+$/, '');
+    if (isFreeModel && !rawCustomEndpoint) {
+      throw new Error('OpenAI-Compatible Endpoint URL ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (Endpoint URL is required).');
+    }
     if (isFreeModel && rawCustomEndpoint !== FREEMODEL_ENDPOINT) {
       const safeCustom = normalizeUserCustomEndpoint(rawCustomEndpoint);
       if (!safeCustom) {
@@ -312,8 +315,11 @@ async function streamFreeModelDirectFallback(
 ): Promise<void> {
   const apiKey = request.customApiKey?.trim() || '';
   const model = request.customModel?.trim();
-  const endpoint = (request.customEndpoint?.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+  const endpoint = (request.customEndpoint?.trim() || '').replace(/\/+$/, '');
   const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(endpoint);
+  if (!endpoint) {
+    throw new Error('OpenAI-Compatible Endpoint URL ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (Endpoint URL is required).');
+  }
   if (!apiKey && !isLocal) {
     throw new Error('FreeModel API Key ကို ကိုယ်တိုင် ထည့်သွင်းပေးပါ (FreeModel API key is required).');
   }
@@ -411,14 +417,17 @@ async function streamFreeModelDirectFallback(
  */
 export async function fetchFreeModelModels(
   apiKey: string,
-  endpoint: string = FREEMODEL_ENDPOINT,
+  endpoint: string = '',
   signal?: AbortSignal
 ): Promise<string[]> {
   const trimmedKey = apiKey.trim();
-  const cleanEndpoint = (endpoint.trim() || FREEMODEL_ENDPOINT).replace(/\/+$/, '');
+  const cleanEndpoint = endpoint.trim().replace(/\/+$/, '');
   const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(cleanEndpoint);
   if (!trimmedKey && !isLocal) {
     throw new Error('FreeModel API Key ကို အရင်ထည့်သွင်းပေးပါ (Please enter your FreeModel API key first).');
+  }
+  if (!cleanEndpoint) {
+    throw new Error('OpenAI-Compatible Endpoint URL ကို အရင်ထည့်သွင်းပေးပါ (Enter endpoint URL first).');
   }
 
   if (cleanEndpoint !== FREEMODEL_ENDPOINT) {
@@ -497,12 +506,20 @@ export interface CustomEndpointDiagnostic {
  */
 export async function testCustomEndpointConnection(
   apiKey: string,
-  endpoint: string = FREEMODEL_ENDPOINT,
+  endpoint: string = '',
   signal?: AbortSignal
 ): Promise<CustomEndpointDiagnostic> {
   const startedAt = Date.now();
   const trimmedKey = apiKey.trim();
-  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(endpoint.trim());
+  const cleanEndpoint = endpoint.trim().replace(/\/+$/, '');
+  if (!cleanEndpoint) {
+    return {
+      status: 'cors_or_network',
+      message: 'Endpoint URL မရှိသေးပါ (Enter endpoint URL first).',
+      latencyMs: 0,
+    };
+  }
+  const isLocal = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?/i.test(cleanEndpoint);
   if (!trimmedKey && !isLocal) {
     return {
       status: 'missing_key',
@@ -512,7 +529,7 @@ export async function testCustomEndpointConnection(
   }
 
   try {
-    const models = await fetchFreeModelModels(trimmedKey, endpoint, signal);
+    const models = await fetchFreeModelModels(trimmedKey, cleanEndpoint, signal);
     return {
       status: 'ok',
       message: `Connected (${models.length} model${models.length === 1 ? '' : 's'} ready)`,

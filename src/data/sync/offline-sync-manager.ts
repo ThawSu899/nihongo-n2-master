@@ -340,7 +340,7 @@ export class OfflineSyncManager {
       name: 'N/A',
       level: 'N5',
       currentLessonId: 'n5.l01',
-      dailyTargetMinutes: 360,
+      dailyTargetMinutes: 90,
       targetRetention: 0.9,
       furiganaMode: 'always',
       explanationLang: 'en',
@@ -354,7 +354,7 @@ export class OfflineSyncManager {
           name: prof.name || 'Learner',
           level: prof.level || 'N5',
           currentLessonId: prof.currentLessonId || 'n5.l01',
-          dailyTargetMinutes: prof.dailyTargetMinutes ?? 360,
+          dailyTargetMinutes: prof.dailyTargetMinutes ?? 90,
           targetRetention: prof.targetRetention ?? 0.9,
           furiganaMode: prof.furiganaMode || 'always',
           explanationLang: prof.explanationLang || 'en',
@@ -364,20 +364,51 @@ export class OfflineSyncManager {
       console.warn('Error reading profile', e);
     }
 
-    // 4. Cache & Sync Info
+    // 4. Cache & Sync Info (aligned 1:1 with getLevelOfflineCacheStats over published packs union)
     const mapItems = (curriculumMapJson as CurriculumMapItem[]) || [];
     const publishedPacks = mapItems.filter((i) => i.status === 'published');
+    const publishedIds = new Set(publishedPacks.map((i) => i.id));
     const totalPublishedPacks = publishedPacks.length;
+
+    const cachedPackIds = new Set<string>();
+    try {
+      const dbKeys = await db.lesson_packs.toCollection().primaryKeys();
+      for (const k of dbKeys) {
+        if (typeof k === 'string' && publishedIds.has(k)) {
+          cachedPackIds.add(k);
+        }
+      }
+    } catch {
+      // Fallback to raw count if primaryKeys unavailable
+    }
+    if (typeof caches !== 'undefined') {
+      try {
+        const cache = await caches.open('nihongo-curriculum-cache');
+        const keys = await cache.keys();
+        for (const req of keys) {
+          const p = new URL(req.url).pathname;
+          const m =
+            p.match(/^\/assets\/(n[2345]\.l\d{2})-[^/]+\.js$/) ||
+            p.match(/^\/content\/packs\/n[2345]\/(n[2345]\.l\d{2})\.json$/);
+          if (m?.[1] && publishedIds.has(m[1])) {
+            cachedPackIds.add(m[1]);
+          }
+        }
+      } catch {
+        // Ignore restricted CacheStorage errors
+      }
+    }
+    const unifiedCachedCount = cachedPackIds.size > 0 ? cachedPackIds.size : cachedPacks;
 
     const syncPercentage =
       totalPublishedPacks > 0
-        ? Math.min(100, Math.round((cachedPacks / totalPublishedPacks) * 100))
+        ? Math.min(100, Math.round((unifiedCachedCount / totalPublishedPacks) * 100))
         : 100;
 
     let syncStatus: CacheSyncInfo['syncStatus'] = 'pending_cache';
-    if (cachedPacks >= totalPublishedPacks && totalPublishedPacks > 0) {
+    if (unifiedCachedCount >= totalPublishedPacks && totalPublishedPacks > 0) {
       syncStatus = 'synced';
-    } else if (cachedPacks > 0) {
+    } else if (unifiedCachedCount > 0) {
       syncStatus = 'partially_cached';
     }
 
@@ -421,7 +452,7 @@ export class OfflineSyncManager {
       userProfile: userProfileDiag,
       cacheAndSync: {
         totalPublishedPacks,
-        cachedPacksCount: cachedPacks,
+        cachedPacksCount: unifiedCachedCount,
         syncPercentage,
         syncStatus,
         serviceWorkerActive,
@@ -488,7 +519,7 @@ export class OfflineSyncManager {
           name: 'Learner',
           level: 'N5',
           currentLessonId: 'n5.l01',
-          dailyTargetMinutes: 360,
+          dailyTargetMinutes: 90,
           dayRolloverHour: 4,
           showRomaji: true,
           furiganaMode: 'always',

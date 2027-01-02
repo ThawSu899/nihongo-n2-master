@@ -11,10 +11,12 @@ import { Button } from '../ui/Button';
 
 export interface SettingsOfflineCachePanelProps {
   onStatusMessage: (status: { type: 'success' | 'info'; message: string }) => void;
+  onCacheStatsChanged?: () => void;
 }
 
 export const SettingsOfflineCachePanel: React.FC<SettingsOfflineCachePanelProps> = ({
   onStatusMessage,
+  onCacheStatsChanged,
 }) => {
   // Item 5: Per-Level Offline Pack Cache Manager
   const [levelCacheStats, setLevelCacheStats] = useState<LevelOfflineCacheStat[]>([]);
@@ -23,10 +25,17 @@ export const SettingsOfflineCachePanel: React.FC<SettingsOfflineCachePanelProps>
   const refreshLevelCacheStats = async () => {
     const stats = await getLevelOfflineCacheStats();
     setLevelCacheStats(stats);
+    onCacheStatsChanged?.();
   };
 
   useEffect(() => {
-    refreshLevelCacheStats();
+    let cancelled = false;
+    getLevelOfflineCacheStats().then((stats) => {
+      if (!cancelled) setLevelCacheStats(stats);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleWarmLevelCache = async (lvl: CacheableLevel) => {
@@ -46,10 +55,10 @@ export const SettingsOfflineCachePanel: React.FC<SettingsOfflineCachePanelProps>
   const handleClearLevelCache = async (lvl: CacheableLevel) => {
     setActiveLevelCacheOp(lvl);
     try {
-      const removed = await clearLevelPackCache(lvl);
+      const { packsRemoved, audioRemoved } = await clearLevelPackCache(lvl);
       onStatusMessage({
         type: 'info',
-        message: `Cleared ${removed} cached ${lvl} pack(s) from offline cache.`,
+        message: `Cleared ${packsRemoved} pack(s) and ${audioRemoved} MP3 file(s) from ${lvl} offline cache.`,
       });
       await refreshLevelCacheStats();
     } finally {
@@ -81,11 +90,11 @@ export const SettingsOfflineCachePanel: React.FC<SettingsOfflineCachePanelProps>
             <div className="flex items-center justify-between font-mono">
               <span className="font-bold text-foreground">{st.level}</span>
               <span className="text-[10px] text-muted-foreground">
-                {st.cachedPacks}/{st.totalPacks} ({st.percentage}%)
+                Packs: {st.cachedPacks}/{st.totalPacks} ({st.percentage}%)
               </span>
             </div>
             <div className="text-[10px] font-mono text-muted-foreground flex items-center justify-between">
-              <span>MP3: {st.cachedAudio}/{st.totalAudio}</span>
+              <span>MP3: {st.cachedAudio}/{st.totalAudio} cached</span>
               <span>~{st.estimatedAudioMiB.toFixed(1)} MB</span>
             </div>
             <div className="flex items-center gap-1">

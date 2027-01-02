@@ -47,11 +47,11 @@ export type CramCategoryKey =
   | 'all';
 
 export type CramDrillMode = 'cloze' | 'multiple_choice';
-export type CramLevelFilter = 'ALL' | 'N4' | 'N3' | 'N2';
+export type CramLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3' | 'N2';
 
 export interface CramQuestion {
   id: string;
-  level?: 'N4' | 'N3' | 'N2';
+  level?: 'N5' | 'N4' | 'N3' | 'N2';
   trapType?: string;
   grammarPattern: string;
   category: CramCategoryKey;
@@ -727,6 +727,111 @@ const CORE_N2_QUESTION_BANK: CramQuestion[] = [
   },
 ];
 
+export const N5_CORE_GRAMMAR_DRILLS: CramQuestion[] = [
+  {
+    id: 'cram_n5_01',
+    level: 'N5',
+    grammarPattern: '〜ています',
+    category: 'tendencies',
+    sentenceWithBlank: '今、妹は部屋で本を____。',
+    prefix: '今、妹は部屋で本を',
+    suffix: '。',
+    target: '読んでいます',
+    choices: ['読んでいます', '読みます', '読みました', '読みたいです'],
+    meaningEn: 'My younger sister is reading a book in her room right now.',
+    meaningMy: 'အခု ညီမလေးက အခန်းထဲမှာ စာအုပ် ဖတ်နေပါသည်။',
+    formation: 'Verb て-form + います',
+    hint: 'Action in progress right now ("is ...ing")',
+    explanationEn: '「〜ています」 with action verbs describes an ongoing action happening now.',
+    explanationMy: '「〜ています」 သည် လက်ရှိ ဖြစ်ပျက်နေဆဲ လုပ်ဆောင်ချက် ("...နေသည်") ကို ပြသည်။',
+  },
+  {
+    id: 'cram_n5_02',
+    level: 'N5',
+    grammarPattern: '〜てはいけません',
+    category: 'assertions',
+    sentenceWithBlank: '図書館の中で大きい声で____。',
+    prefix: '図書館の中で大きい声で',
+    suffix: '。',
+    target: '話してはいけません',
+    choices: ['話してはいけません', '話してもいいです', '話さなければなりません', '話したことがあります'],
+    meaningEn: 'You must not speak loudly inside the library.',
+    meaningMy: 'စာကြည့်တိုက်ထဲတွင် အသံကျယ်ကျယ် စကားမပြောရပါ။',
+    formation: 'Verb て-form + はいけません',
+    hint: 'Prohibition ("must not / may not")',
+    explanationEn: '「〜てはいけません」 expresses strict rule prohibition.',
+    explanationMy: '「〜てはいけません」 သည် "...မလုပ်ရပါ" ဟု တားမြစ်ချက်ကို ပြသည်။',
+  },
+  {
+    id: 'cram_n5_03',
+    level: 'N5',
+    grammarPattern: '〜なければなりません',
+    category: 'assertions',
+    sentenceWithBlank: '明日早いので、今夜は早く____。',
+    prefix: '明日早いので、今夜は早く',
+    suffix: '。',
+    target: '寝なければなりません',
+    choices: ['寝なければなりません', '寝てもいいです', '寝てはいけません', '寝ないほうがいいです'],
+    meaningEn: 'Since tomorrow is early, I must go to bed early tonight.',
+    meaningMy: 'မနက်ဖြန် စောစောထရမည်ဖြစ်၍ ဒီည စောစော အိပ်ရပါမည်။',
+    formation: 'Verb ない-stem + なければなりません',
+    hint: 'Obligation ("must / have to")',
+    explanationEn: '「〜なければなりません」 states a necessary duty or obligation.',
+    explanationMy: '「〜なければなりません」 သည် "...ရမည်" ဟု မဖြစ်မနေ တာဝန်ကို ပြသည်။',
+  },
+  {
+    id: 'cram_n5_04',
+    level: 'N5',
+    grammarPattern: '〜たことがあります',
+    category: 'tendencies',
+    sentenceWithBlank: '私は一度富士山に____。',
+    prefix: '私は一度富士山に',
+    suffix: '。',
+    target: '登ったことがあります',
+    choices: ['登ったことがあります', '登ることがあります', '登っています', '登るつもりです'],
+    meaningEn: 'I have climbed Mt. Fuji once before.',
+    meaningMy: 'ကျွန်တော် ဖူဂျီတောင်ပေါ် တစ်ကြိမ် တက်ဖူးပါသည်။',
+    formation: 'Verb た-form + ことがあります',
+    hint: 'Past life experience ("have done before")',
+    explanationEn: '「〜たことがあります」 expresses having had an experience in the past.',
+    explanationMy: '「〜たことがあります」 သည် အတိတ်က အတွေ့အကြုံ ("...ဖူးသည်") ကို ပြသည်။',
+  },
+  {
+    id: 'cram_n5_05',
+    level: 'N5',
+    grammarPattern: '〜てもいいです',
+    category: 'conditions',
+    sentenceWithBlank: 'ここで写真を____か。',
+    prefix: 'ここで写真を',
+    suffix: 'か。',
+    target: '撮ってもいいです',
+    choices: ['撮ってもいいです', '撮ってはいけません', '撮らなければなりません', '撮っています'],
+    meaningEn: 'May I take photos here?',
+    meaningMy: 'ဒီနေရာမှာ ဓာတ်ပုံ ရိုက်လို့ရပါသလား။',
+    formation: 'Verb て-form + もいいですか',
+    hint: 'Asking permission ("May I ...?")',
+    explanationEn: '「〜てもいいですか」 politely asks for permission.',
+    explanationMy: '「〜てもいいですか」 သည် "...လို့ရပါသလား" ဟု ခွင့်တောင်းခြင်း ဖြစ်သည်။',
+  },
+  {
+    id: 'cram_n5_06',
+    level: 'N5',
+    grammarPattern: '〜から (Reason)',
+    category: 'particles',
+    sentenceWithBlank: '雨が降っている____、傘を持っていきます。',
+    prefix: '雨が降っている',
+    suffix: '、傘を持っていきます。',
+    target: 'から',
+    choices: ['から', 'まで', 'より', 'しか'],
+    meaningEn: 'Because it is raining, I will take an umbrella.',
+    meaningMy: 'မိုးရွာနေသောကြောင့် ထီးယူသွားပါမည်။',
+    formation: 'Plain/Polite Clause + から',
+    hint: 'Marks reason or cause ("because / since")',
+    explanationEn: 'Clause-ending 「から」 gives the explicit reason for the main clause.',
+    explanationMy: 'ဝါကျနောက်က 「から」 သည် "...သောကြောင့်" ဟု အကြောင်းရင်းကို ဖော်ပြသည်။',
+  },
+];
+
 export const SUPPLEMENT_GRAMMAR_DRILLS: CramQuestion[] = (
   ((grammarDrillsSupplementJson as unknown) as { drills?: CramQuestion[] }).drills ?? []
 );
@@ -734,6 +839,7 @@ export const SUPPLEMENT_GRAMMAR_DRILLS: CramQuestion[] = (
 export const CRAM_QUESTION_BANK: CramQuestion[] = [
   ...CORE_N2_QUESTION_BANK.map((q) => ({ ...q, level: 'N2' as const })),
   ...SUPPLEMENT_GRAMMAR_DRILLS,
+  ...N5_CORE_GRAMMAR_DRILLS,
 ];
 
 interface GrammarCramLabProps {
@@ -1160,6 +1266,11 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
             options={[
               { value: 'ALL', label: 'All Levels', badge: CRAM_QUESTION_BANK.length },
               {
+                value: 'N5',
+                label: 'N5 Basics',
+                badge: CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === 'N5').length,
+              },
+              {
                 value: 'N4',
                 label: 'N4 Traps',
                 badge: CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === 'N4').length,
@@ -1195,6 +1306,16 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {CRAM_CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.key;
+              const scopedBank =
+                selectedLevelFilter === 'ALL'
+                  ? CRAM_QUESTION_BANK
+                  : CRAM_QUESTION_BANK.filter((q) => (q.level ?? 'N2') === selectedLevelFilter);
+              const catDrillCount =
+                cat.key === 'all'
+                  ? scopedBank.length
+                  : cat.key === 'ghosts'
+                  ? quarantinedGhostsCount
+                  : scopedBank.filter((q) => q.category === cat.key).length;
               return (
                 <button
                   key={cat.key}
@@ -1207,12 +1328,12 @@ export const GrammarCramLab: React.FC<GrammarCramLabProps> = ({
                   }`}
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <div className="p-2 rounded-xl bg-muted/50 border border-border shrink-0">
                         {cat.icon}
                       </div>
                       <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${cat.badgeClass}`}>
-                        {cat.patterns.length > 2 ? `${cat.patterns.length} Patterns` : cat.patterns[0]}
+                        {catDrillCount} Qs
                       </span>
                     </div>
 

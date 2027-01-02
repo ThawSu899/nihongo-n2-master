@@ -31,6 +31,7 @@ export interface LeechItem {
 }
 
 export interface WeaknessReport {
+  hasPerformanceData: boolean;
   weakestSkill: QuestionSkill;
   weakestSkillLabel: string;
   weakestSkillScore: number;
@@ -156,6 +157,10 @@ export class WeaknessRemediator {
     // Sort leeches by highest lapses, then highest error count
     leeches.sort((a, b) => b.lapses - a.lapses || b.errorCount - a.errorCount);
 
+    const hasPerformanceData =
+      Boolean(analytics.weakestSkill) &&
+      (analytics.totalTests > 0 || analytics.skills.some((s) => s.testedCount > 0));
+
     // Identify weakest skill from Radar Analytics
     let weakestSkill: QuestionSkill = 'grammar';
     let weakestSkillLabel = 'Grammar';
@@ -168,10 +173,9 @@ export class WeaknessRemediator {
       weakestSkillScore = analytics.weakestSkill.scorePct;
       targetThresholdPct = SKILL_THRESHOLDS[weakestSkill] || 85;
     } else {
-      // Default fallback
       weakestSkill = 'vocab';
       weakestSkillLabel = 'Vocabulary';
-      weakestSkillScore = 70;
+      weakestSkillScore = 0;
       targetThresholdPct = 90;
     }
 
@@ -192,6 +196,7 @@ export class WeaknessRemediator {
     }
 
     return {
+      hasPerformanceData,
       weakestSkill,
       weakestSkillLabel,
       weakestSkillScore,

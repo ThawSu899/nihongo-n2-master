@@ -39,11 +39,12 @@ export function getMatchingMistakes(pack: LessonPack): N5CommonMistake[] {
   const matched = N5_COMMON_MISTAKES_CATALOG.filter((m) => {
     if (
       m.category === 'i_adjective' &&
-      (textCorpus.includes('い') ||
+      (textCorpus.includes('い-adj') ||
+        textCorpus.includes('い形容詞') ||
         textCorpus.includes('寒') ||
-        textCorpus.includes('adjective') ||
-        textCorpus.includes('かった') ||
-        textCorpus.includes('でした'))
+        textCorpus.includes('暑') ||
+        textCorpus.includes('くない') ||
+        textCorpus.includes('かった'))
     ) {
       return true;
     }
@@ -52,13 +53,14 @@ export function getMatchingMistakes(pack: LessonPack): N5CommonMistake[] {
       (textCorpus.includes('きれい') ||
         textCorpus.includes('好き') ||
         textCorpus.includes('綺麗') ||
-        textCorpus.includes('な-adj'))
+        textCorpus.includes('な-adj') ||
+        textCorpus.includes('な形容詞'))
     ) {
       return true;
     }
     if (
       m.category === 'verb_state' &&
-      (textCorpus.includes('知っ') || textCorpus.includes('しって') || textCorpus.includes('てい'))
+      (textCorpus.includes('知っ') || textCorpus.includes('しって'))
     ) {
       return true;
     }
@@ -67,29 +69,27 @@ export function getMatchingMistakes(pack: LessonPack): N5CommonMistake[] {
       (textCorpus.includes('着る') ||
         textCorpus.includes('かぶる') ||
         textCorpus.includes('帽子') ||
-        textCorpus.includes('服'))
+        textCorpus.includes('服を'))
     ) {
       return true;
     }
     if (
       m.category === 'particle_reciprocal' &&
-      (textCorpus.includes('結婚') || textCorpus.includes('と') || textCorpus.includes('particle'))
+      textCorpus.includes('結婚')
     ) {
       return true;
     }
     if (
       m.category === 'particle_motion' &&
-      (textCorpus.includes('道') ||
-        textCorpus.includes('行く') ||
-        textCorpus.includes('ကို') ||
-        textCorpus.includes('သို့'))
+      (textCorpus.includes('道を') ||
+        textCorpus.includes('橋を') ||
+        textCorpus.includes('公園を'))
     ) {
       return true;
     }
     if (
       m.category === 'irregular_verb' &&
       (textCorpus.includes('来る') ||
-        textCorpus.includes('くる') ||
         textCorpus.includes('こない') ||
         textCorpus.includes('きない'))
     ) {
@@ -97,14 +97,14 @@ export function getMatchingMistakes(pack: LessonPack): N5CommonMistake[] {
     }
     if (
       m.category === 'manner_particle' &&
-      (textCorpus.includes('歩い') || textCorpus.includes('で') || textCorpus.includes('manner'))
+      (textCorpus.includes('歩いて') || textCorpus.includes('交通手段'))
     ) {
       return true;
     }
     return false;
   });
 
-  return matched.length > 0 ? matched : [N5_COMMON_MISTAKES_CATALOG[0]];
+  return matched;
 }
 
 export function getMatchingMistakeForQuestion(q?: Question): N5CommonMistake | null {
@@ -115,14 +115,14 @@ export function getMatchingMistakeForQuestion(q?: Question): N5CommonMistake | n
       qText.includes(m.incorrect.replace('× ', '').toLowerCase()) ||
       qText.includes(m.correct.replace('○ ', '').toLowerCase()) ||
       (m.category === 'i_adjective' &&
-        (qText.includes('寒い') || qText.includes('かった') || qText.includes('でした'))) ||
+        (qText.includes('寒い') || qText.includes('かった') || qText.includes('くない'))) ||
       (m.category === 'na_adjective' && (qText.includes('きれい') || qText.includes('好き'))) ||
       (m.category === 'verb_state' && qText.includes('知っ')) ||
       (m.category === 'wear_verb' &&
         (qText.includes('帽子') || qText.includes('かぶる') || qText.includes('着る'))) ||
       (m.category === 'particle_reciprocal' && qText.includes('結婚')) ||
-      (m.category === 'particle_motion' && (qText.includes('道') || qText.includes('橋'))) ||
-      (m.category === 'irregular_verb' && (qText.includes('来ない') || qText.includes('くる'))) ||
+      (m.category === 'particle_motion' && (qText.includes('道を') || qText.includes('橋を'))) ||
+      (m.category === 'irregular_verb' && (qText.includes('来ない') || qText.includes('きない'))) ||
       (m.category === 'manner_particle' && qText.includes('歩いて'))
     ) {
       return m;

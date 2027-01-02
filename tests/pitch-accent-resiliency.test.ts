@@ -452,8 +452,7 @@ describe('Pitch Accent Visualizer & Audio Resiliency Engine', () => {
 
       // Verify Pitch Contour toggle in control bar
       expect(html).toContain('Pitch Contour: ON');
-      // Verify visualizer rendered for dialogue turns
-      expect(html).toContain('data-testid="pitch-accent-visualizer"');
+      // Whole-sentence turns without word-level pitch metadata no longer emit fake inferred pitch badges
       expect(html).toContain('လိုက်ဆိုလေ့ကျင့်ခြင်း (Shadowing)');
     });
 

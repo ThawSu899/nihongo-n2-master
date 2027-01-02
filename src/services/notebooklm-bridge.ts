@@ -23,9 +23,8 @@ export interface NotebookLmMissedItem {
   explanationMy?: string;
 }
 
-export const DEFAULT_NOTEBOOKLM_URL =
-  'https://notebooklm.google.com/notebook/95ff88f3-9350-4657-9e5b-eb80b3747058';
-export const DEFAULT_NOTEBOOKLM_LABEL = 'TAK book Only';
+export const DEFAULT_NOTEBOOKLM_URL = '';
+export const DEFAULT_NOTEBOOKLM_LABEL = 'NotebookLM (Not Configured)';
 export const NOTEBOOKLM_URL_STORAGE_KEY = 'nihongo_notebooklm_url_v1';
 export const NOTEBOOKLM_SLOTS_STORAGE_KEY = 'nihongo_notebooklm_slots_v1';
 export const NOTEBOOKLM_SYNC_STORAGE_KEY = 'nihongo_notebooklm_sync_v1';
@@ -192,9 +191,10 @@ export function getNotebookLmDisplayLabel(url: string): string {
   }
 }
 
-export function getDefaultNotebookLmSlot(): NotebookLmSlot {
+export function getDefaultNotebookLmSlot(): NotebookLmSlot | null {
+  if (!DEFAULT_NOTEBOOKLM_URL) return null;
   return {
-    id: 'tak-book',
+    id: 'default-notebook',
     label: DEFAULT_NOTEBOOKLM_LABEL,
     url: DEFAULT_NOTEBOOKLM_URL,
   };
@@ -202,16 +202,17 @@ export function getDefaultNotebookLmSlot(): NotebookLmSlot {
 
 export function loadNotebookLmSlots(): NotebookLmSlot[] {
   const defaultSlot = getDefaultNotebookLmSlot();
+  const baseList: NotebookLmSlot[] = defaultSlot ? [defaultSlot] : [];
   if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
-    return [defaultSlot];
+    return baseList;
   }
   try {
     const raw = localStorage.getItem(NOTEBOOKLM_SLOTS_STORAGE_KEY);
-    if (!raw) return [defaultSlot];
+    if (!raw) return baseList;
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [defaultSlot];
-    const seen = new Set<string>([defaultSlot.url]);
-    const list: NotebookLmSlot[] = [defaultSlot];
+    if (!Array.isArray(parsed)) return baseList;
+    const seen = new Set<string>(baseList.map((s) => s.url));
+    const list: NotebookLmSlot[] = [...baseList];
     for (const item of parsed) {
       if (!item || typeof item.label !== 'string' || typeof item.url !== 'string') continue;
       if (!isValidNotebookLmUrl(item.url)) continue;
@@ -227,14 +228,14 @@ export function loadNotebookLmSlots(): NotebookLmSlot[] {
     }
     return list;
   } catch {
-    return [defaultSlot];
+    return baseList;
   }
 }
 
 export function saveNotebookLmSlots(slots: NotebookLmSlot[]): NotebookLmSlot[] {
   const defaultSlot = getDefaultNotebookLmSlot();
-  const seen = new Set<string>([defaultSlot.url]);
-  const clean: NotebookLmSlot[] = [defaultSlot];
+  const seen = new Set<string>(defaultSlot ? [defaultSlot.url] : []);
+  const clean: NotebookLmSlot[] = defaultSlot ? [defaultSlot] : [];
   for (const s of slots) {
     if (!s || !isValidNotebookLmUrl(s.url)) continue;
     const safeUrl = sanitizeNotebookLmUrl(s.url);
@@ -273,11 +274,10 @@ export function addNotebookLmSlot(label: string, rawUrl: string): NotebookLmSlot
 }
 
 export function removeNotebookLmSlot(slotId: string): NotebookLmSlot[] {
-  if (slotId === 'tak-book') return loadNotebookLmSlots();
   const remaining = loadNotebookLmSlots().filter((s) => s.id !== slotId);
   const saved = saveNotebookLmSlots(remaining);
   const activeUrl = getNotebookLmUrl();
-  if (!saved.some((s) => s.url === activeUrl)) {
+  if (activeUrl && !saved.some((s) => s.url === activeUrl)) {
     resetNotebookLmUrl();
   }
   return saved;

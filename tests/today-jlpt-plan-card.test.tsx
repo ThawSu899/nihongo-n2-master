@@ -56,6 +56,6 @@ describe('TodayJlptPlanCard', () => {
     expect(html).toContain('14 due');
     expect(html).toContain('Focus: Grammar (45%)');
     expect(html).toContain('JLPT 2027-07-04');
-    expect(html).toContain('10m သဒ္ဒါ');
+    expect(html).toContain('30m သဒ္ဒါ');
   });
 });

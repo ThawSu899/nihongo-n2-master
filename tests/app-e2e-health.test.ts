@@ -139,7 +139,7 @@ describe('Comprehensive Application-Wide Health Check & Mount Verification', () 
 
       expect(html).toBeDefined();
       expect(html).toContain('Current Focus');
-      expect(html).toContain('Daily Target (6h)');
+      expect(html).toContain('Daily Target (90m)');
       expect(html).toContain('Reviews Due Today');
       expect(html).toContain('15'); // dueSrsCount
       expect(html).toContain('45'); // todayMinutes

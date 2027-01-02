@@ -206,6 +206,14 @@ export const NotebookLmBridgeModal: React.FC<NotebookLmBridgeModalProps> = ({
   };
 
   const handleOpenNotebookLm = () => {
+    if (!targetUrl) {
+      feedback?.showToast(
+        'Settings → Cloud & Sync တွင် သင်၏ NotebookLM URL ကို အရင်ဆုံး ထည့်သွင်းသိမ်းဆည်းပါ။',
+        'info',
+        4500
+      );
+      return;
+    }
     if (typeof window !== 'undefined') {
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     }

@@ -356,20 +356,35 @@ export const KanaTrainerScreen: React.FC<KanaTrainerScreenProps> = ({ onBack }) 
       {/* Progress & Category Filter */}
       <PaperCard padding="sm" className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
-          {(['basic', 'dakuten', 'combo', 'all'] as const).map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => handleSwitchCategory(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                selectedCategory === cat
-                  ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)] border-transparent'
-              }`}
-            >
-              {cat === 'basic' ? 'Basic Gojūon (46)' : cat === 'dakuten' ? 'Dakuten / Handakuten' : cat === 'combo' ? 'Combos (Yōon)' : 'All Characters'}
-            </button>
-          ))}
+          {(['basic', 'dakuten', 'combo', 'all'] as const).map((cat) => {
+            const scriptItems = KANA_DATASET.filter((k) => k.script === selectedScript);
+            const catCount =
+              cat === 'all'
+                ? scriptItems.length
+                : cat === 'dakuten'
+                ? scriptItems.filter((k) => k.category === 'dakuten' || k.category === 'handakuten').length
+                : scriptItems.filter((k) => k.category === cat).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleSwitchCategory(cat)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  selectedCategory === cat
+                    ? 'bg-[var(--tone-indigo-bg)] text-[var(--tone-indigo-fg)] border-[var(--tone-indigo-border)] font-semibold shadow-2xs'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-[var(--surface-subtle)] border-transparent'
+                }`}
+              >
+                {cat === 'basic'
+                  ? `Basic Gojūon (${catCount})`
+                  : cat === 'dakuten'
+                  ? `Dakuten / Handakuten (${catCount})`
+                  : cat === 'combo'
+                  ? `Combos (Yōon) (${catCount})`
+                  : `All Characters (${catCount})`}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex items-center flex-wrap gap-2">

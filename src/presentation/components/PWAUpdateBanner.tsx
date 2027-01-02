@@ -46,11 +46,11 @@ export const PWAUpdateBanner: React.FC<PWAUpdateBannerProps> = ({
       <m.div
         role="alert"
         aria-live="polite"
-        initial={{ opacity: 0, y: -20, scale: 0.96 }}
+        initial={{ opacity: 0, y: 20, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: -20, scale: 0.96 }}
+        exit={{ opacity: 0, y: 20, scale: 0.96 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
-        className="fixed top-4 left-3 right-3 sm:left-auto sm:right-6 sm:top-5 z-50 max-w-md mx-auto sm:mx-0 pointer-events-none"
+        className="fixed bottom-24 md:bottom-6 left-3 right-3 sm:left-auto sm:right-6 z-40 max-w-md mx-auto sm:mx-0 pointer-events-none"
       >
         <PaperCard
           variant="elevated"

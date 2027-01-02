@@ -606,18 +606,32 @@ export const Stage1To4LearningSection: React.FC<Stage1To4LearningSectionProps> =
                 </div>
 
                 {(() => {
-                  const primaryExplanation = g.explanation.my || g.explanationMy || g.explanation.en;
+                  const headerMeaning = (g.meaningMyanmar || g.meaningMy || g.meaning || '').trim();
+                  const primaryExplanation = (g.explanation.my || g.explanationMy || g.explanation.en || '').trim();
+                  const englishFallbackExpl = (g.explanation.en || '').trim();
+                  const showPrimary =
+                    Boolean(primaryExplanation) && primaryExplanation !== headerMeaning;
+                  const displayedPrimary = showPrimary
+                    ? primaryExplanation
+                    : (englishFallbackExpl && englishFallbackExpl !== headerMeaning ? englishFallbackExpl : '');
+                  const rawNuance = (g.nuanceExplanationMy || '').trim();
+                  const isBoilerplateNuance =
+                    rawNuance === `${g.pattern} ၏ သဒ္ဒါအသုံးအနှုန်းနှင့် သတိပြုရမည့် အချက်များ။`;
                   const showNuance =
-                    Boolean(g.nuanceExplanationMy) &&
-                    g.nuanceExplanationMy!.trim() !== primaryExplanation.trim();
+                    Boolean(rawNuance) &&
+                    !isBoilerplateNuance &&
+                    rawNuance !== primaryExplanation &&
+                    rawNuance !== headerMeaning;
                   return (
                     <>
-                      <p className="text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5">
-                        {primaryExplanation}
-                      </p>
+                      {displayedPrimary && (
+                        <p className="text-xs sm:text-sm text-foreground font-myanmar leading-relaxed py-0.5">
+                          {displayedPrimary}
+                        </p>
+                      )}
                       {showNuance && (
                         <p className="text-xs text-[var(--tone-amber-fg)] font-myanmar leading-relaxed py-0.5">
-                          {g.nuanceExplanationMy}
+                          {rawNuance}
                         </p>
                       )}
                     </>

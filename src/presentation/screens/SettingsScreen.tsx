@@ -915,7 +915,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <h2 className="text-base font-semibold text-foreground flex items-center flex-wrap gap-2">
                 Google Account &amp; Drive Backup
                 <StatusBadge tone={isGoogleAuthConnected ? 'emerald' : 'neutral'} size="xs" className="font-mono">
-                  {isGoogleAuthConnected ? 'Connected' : 'Offline / Local Only'}
+                  {isGoogleAuthConnected ? 'Connected' : 'Not Connected · Local Save'}
                 </StatusBadge>
               </h2>
               <p className="text-xs text-muted-foreground font-myanmar leading-relaxed py-0.5">
@@ -962,7 +962,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <span className="text-[11px] text-muted-foreground">
                 {isGoogleAuthConnected
                   ? 'Authenticated via Google Identity Services (Drive, Sheets & Calendar Scopes)'
-                  : 'Operating in 100% offline-first mode with IndexedDB local storage.'}
+                  : 'Saving locally in browser IndexedDB (Connect Google Drive above for cloud sync).'}
               </span>
             </div>
           </div>
@@ -1019,15 +1019,15 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   let badgeTone: StatusTone = 'neutral';
                   let labelText = 'Disabled';
                   if (autoBackupStatus.enabled) {
-                    if (autoBackupStatus.state === 'backing_up') {
+                    if (!isGoogleAuthConnected || autoBackupStatus.state === 'auth_required') {
+                      badgeTone = 'amber';
+                      labelText = 'Connect Google Account';
+                    } else if (autoBackupStatus.state === 'backing_up') {
                       badgeTone = 'indigo';
                       labelText = 'Backing up...';
-                    } else if (autoBackupStatus.state === 'auth_required') {
-                      badgeTone = 'rose';
-                      labelText = 'Auth Required';
                     } else if (autoBackupStatus.state === 'offline') {
                       badgeTone = 'amber';
-                      labelText = 'Paused (Offline)';
+                      labelText = 'Paused (Network Down)';
                     } else if (autoBackupStatus.state === 'error') {
                       badgeTone = 'rose';
                       labelText = 'Retry Pending';
@@ -1076,9 +1076,13 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <span className="font-mono font-medium text-foreground text-[11px]">
                 {!autoBackupStatus.enabled
                   ? 'Disabled'
-                  : autoBackupStatus.nextScheduledBackup && !isNaN(Date.parse(autoBackupStatus.nextScheduledBackup))
+                  : !isGoogleAuthConnected
+                  ? 'Not scheduled (Google disconnected)'
+                  : autoBackupStatus.nextScheduledBackup &&
+                    !isNaN(Date.parse(autoBackupStatus.nextScheduledBackup)) &&
+                    Date.parse(autoBackupStatus.nextScheduledBackup) > Date.now()
                   ? new Date(autoBackupStatus.nextScheduledBackup).toLocaleString()
-                  : autoBackupStatus.nextScheduledBackup || 'Every 24 Hours'}
+                  : 'Due now (next online sync)'}
               </span>
             </div>
           </div>
@@ -1183,7 +1187,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 Full Diagnostic Inspector
               </Button>
               <StatusBadge tone="emerald" size="xs" icon={<ShieldCheck className="w-3.5 h-3.5" />}>
-                100% Offline-First
+                Local DB Ready
               </StatusBadge>
             </div>
           }
@@ -1228,7 +1232,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 </span>
               </div>
               <ProgressBar
-                value={Math.max(2, diag?.storage.usagePercentage || 0)}
+                value={Math.min(100, Math.max(0, diag?.storage.usagePercentage || 0))}
                 size="xs"
                 tone="emerald"
                 className="mt-1.5"
@@ -1269,7 +1273,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 className="mt-1.5"
               />
               <div className="flex items-center justify-between text-[10px] text-muted-foreground mt-1">
-                <span>{diag?.cacheAndSync.syncPercentage || 0}% cached offline</span>
+                <span>{diag?.cacheAndSync.syncPercentage || 0}% packs cached offline</span>
                 {diag?.cacheAndSync.syncStatus !== 'synced' && (
                   <button
                     type="button"
@@ -1415,7 +1419,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         )}
 
         {/* Per-Level Offline Lesson Pack Downloader (N5-N2 Selective Runtime Cache) */}
-        <SettingsOfflineCachePanel onStatusMessage={setBackupStatus} />
+        <SettingsOfflineCachePanel
+          onStatusMessage={setBackupStatus}
+          onCacheStatsChanged={fetchDiagnostics}
+        />
 
         {/* Anki Live Connection Status & Bridge */}
         <AnkiSyncManager className="mt-2" />

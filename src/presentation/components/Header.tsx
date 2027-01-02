@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   isPomodoroSprint = false,
 }) => {
   const displayLevel = activeLevel || profile.level;
-  const goalMinutes = profile.dailyTargetMinutes || 360;
+  const goalMinutes = profile.dailyTargetMinutes || 90;
   const progressPercent = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
   const goalLabel =
     goalMinutes >= 60 && goalMinutes % 60 === 0 ? `${goalMinutes / 60}h` : `${goalMinutes}m`;
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
               </StatusBadge>
             )}
             <span className="text-[var(--tone-emerald-fg)] hidden 2xl:inline-flex items-center text-[11px] font-medium shrink-0 whitespace-nowrap">
-              <ShieldCheck className="w-3.5 h-3.5 mr-1 shrink-0" /> Offline DB Synced
+              <ShieldCheck className="w-3.5 h-3.5 mr-1 shrink-0" /> Local DB Ready
             </span>
             <span
               className={`hidden 2xl:inline-flex items-center text-[11px] font-medium shrink-0 whitespace-nowrap ${
@@ -195,7 +195,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </>
               ) : (
                 <>
-                  <CloudOff className="w-3.5 h-3.5 mr-1 shrink-0" /> Google Offline
+                  <CloudOff className="w-3.5 h-3.5 mr-1 shrink-0" /> Drive Disconnected
                 </>
               )}
             </span>
@@ -285,7 +285,7 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
             <Cloud className={`w-3.5 h-3.5 shrink-0 ${isGoogleAuthConnected ? 'text-primary' : 'text-muted-foreground'}`} />
             <span className="hidden xl:inline text-[11px] text-muted-foreground group-hover:text-foreground whitespace-nowrap">
-              {isGoogleAuthConnected ? 'Google Sync' : 'Offline'}
+              {isGoogleAuthConnected ? 'Google Sync' : 'Local Only'}
             </span>
           </button>
 

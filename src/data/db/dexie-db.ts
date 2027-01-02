@@ -215,7 +215,7 @@ export const DEFAULT_USER_PROFILE: UserProfile = {
   name: 'Learner',
   level: 'N5',
   currentLessonId: 'n5.l01',
-  dailyTargetMinutes: 360, // 6 hours
+  dailyTargetMinutes: 90, // 1.5 hours default aligned with Mission Control
   dayRolloverHour: 4,      // 04:00 AM
   showRomaji: true,        // helpful for N5 day 1
   furiganaMode: 'always',

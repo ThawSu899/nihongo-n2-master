@@ -214,7 +214,7 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
     process.env = {
       ...originalEnv,
       GEMINI_API_KEY: 'test-api-key-12345',
-      GEMINI_MODEL: 'gemini-3.8-flash',
+      GEMINI_MODEL: 'gemini-2.5-flash',
     };
     Object.defineProperty(global, 'navigator', {
       value: { ...originalNavigator, onLine: true },
@@ -407,7 +407,7 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
       const result = await callGeminiTutor({ request, apiKey: 'mock_key' });
       expect(result.success).toBe(true);
       expect(result.message).toContain('〜わけではない');
-      expect(result.model).toBe('gemini-3.8-flash');
+      expect(result.model).toBe('gemini-2.5-flash');
       expect(result.usage?.promptTokens).toBe(120);
       expect(result.usage?.totalTokens).toBe(205);
     });
@@ -566,7 +566,7 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
         json: async () => ({
           success: true,
           message: 'Client response from Gemini',
-          model: 'gemini-3.8-flash',
+          model: 'gemini-2.5-flash',
         }),
       });
       global.fetch = mockFetch;
@@ -605,7 +605,7 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
 
       expect(html).toContain('AI Japanese Tutor');
       expect(html).toContain('AI 先生');
-      expect(html).toContain('Gemini 3.8 Flash');
+      expect(html).toContain('Gemini 2.5 Flash');
       expect(html).toContain('Ask AI');
       expect(html).toContain('Grammar Tutor');
       expect(html).toContain('Vocabulary Tutor');
@@ -674,8 +674,8 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
   // 8. Default Model & Override Behavior
   // ============================================================================
   describe('8. Default Model & Environment Override Behavior', () => {
-    it('defaults to gemini-3.6-flash when GEMINI_MODEL is unset while allowing gemini-3.8-flash selection', async () => {
-      expect(DEFAULT_GEMINI_MODEL).toBe('gemini-3.6-flash');
+    it('defaults to gemini-2.5-flash when GEMINI_MODEL is unset while allowing gemini-2.5-pro selection', async () => {
+      expect(DEFAULT_GEMINI_MODEL).toBe('gemini-2.5-flash');
 
       delete process.env.GEMINI_MODEL;
       const defaultResult = await callGeminiTutor({
@@ -688,9 +688,9 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
         apiKey: 'mock_key',
       });
       expect(defaultResult.success).toBe(true);
-      expect(defaultResult.model).toBe('gemini-3.6-flash');
+      expect(defaultResult.model).toBe('gemini-2.5-flash');
 
-      process.env.GEMINI_MODEL = 'gemini-3.8-flash';
+      process.env.GEMINI_MODEL = 'gemini-2.5-pro';
       const overrideResult = await callGeminiTutor({
         request: {
           mode: 'ask',
@@ -701,7 +701,7 @@ describe('Gemini AI Japanese Tutor V1 Test Suite', () => {
         apiKey: 'mock_key',
       });
       expect(overrideResult.success).toBe(true);
-      expect(overrideResult.model).toBe('gemini-3.8-flash');
+      expect(overrideResult.model).toBe('gemini-2.5-pro');
     });
   });
 });

@@ -49,7 +49,7 @@ export function saveStoredWorkHours(config: WorkHoursConfig): void {
 export interface SchedulerInputState {
   level: string;
   currentLessonId: string;
-  targetDailyMinutes: number; // default 360
+  targetDailyMinutes: number; // default 90
   srsDueCount: number;
   srsAvgSecondsPerReview: number; // default 15
   srsDailyCap: number; // default 200
@@ -63,7 +63,7 @@ export function buildDailyPlan(
   state: SchedulerInputState,
   clock: Clock
 ): DailyPlan {
-  const targetMinutes = state.targetDailyMinutes || 360;
+  const targetMinutes = state.targetDailyMinutes || 90;
   const explanations: string[] = [];
   const weakSkills: QuestionSkill[] = [];
   const strongSkills: QuestionSkill[] = [];
@@ -99,15 +99,22 @@ export function buildDailyPlan(
     );
   }
 
-  // Baseline time per skill (6 blocks x 60 min = 360 min)
-  const skillMinutes: Record<QuestionSkill, number> = {
-    vocab: 60,
-    kanji: 60,
-    grammar: 60,
-    reading: 60,
-    listening: 60,
+  // Baseline time per skill scaled cleanly to targetMinutes (exact 6 x 60 = 360 when targetMinutes is 360)
+  const baseBlockMins = Math.floor(targetMinutes / 6);
+  let remainderMins = Math.max(0, targetMinutes - baseBlockMins * 6);
+  const takeBlockMins = () => {
+    const extra = remainderMins > 0 ? 1 : 0;
+    if (remainderMins > 0) remainderMins -= 1;
+    return baseBlockMins + extra;
   };
-  let testBlockMinutes = 60;
+  const skillMinutes: Record<QuestionSkill, number> = {
+    vocab: takeBlockMins(),
+    kanji: takeBlockMins(),
+    grammar: takeBlockMins(),
+    reading: takeBlockMins(),
+    listening: takeBlockMins(),
+  };
+  const testBlockMinutes = takeBlockMins();
 
   // Reserve SRS time within Vocab+SRS block
   const estSrsMins = Math.min(
@@ -124,16 +131,21 @@ export function buildDailyPlan(
     const weakAcc = Math.round((weakData.correct / weakData.total) * 100);
     const weakTarget = Math.round((state.skillThresholds[weakSkill] || 0.85) * 100);
 
-    const shiftMinutes = 15;
-    skillMinutes[strongSkill] = Math.max(30, skillMinutes[strongSkill] - shiftMinutes);
-    skillMinutes[weakSkill] = Math.min(120, skillMinutes[weakSkill] + shiftMinutes);
+    const desiredShift = targetMinutes >= 240 ? 15 : Math.max(5, Math.round(targetMinutes * 0.05));
+    const minBlockFloor = Math.max(5, Math.floor(skillMinutes[strongSkill] * 0.4));
+    const shiftMinutes = Math.min(desiredShift, Math.max(0, skillMinutes[strongSkill] - minBlockFloor));
+    const prevWeakMins = skillMinutes[weakSkill];
+    skillMinutes[strongSkill] = skillMinutes[strongSkill] - shiftMinutes;
+    skillMinutes[weakSkill] = skillMinutes[weakSkill] + shiftMinutes;
 
     explanations.push(
-      `${capitalize(weakSkill)} +${shiftMinutes} min (${60}→${skillMinutes[weakSkill]}): your 14-day ${weakSkill} accuracy is ${weakAcc}% vs. an ${weakTarget}% target (${weakData.total} questions). Time reallocated from ${capitalize(strongSkill)} (−${shiftMinutes} min), which is performing above target.`
+      `${capitalize(weakSkill)} +${shiftMinutes} min (${prevWeakMins}→${skillMinutes[weakSkill]}): your 14-day ${weakSkill} accuracy is ${weakAcc}% vs. an ${weakTarget}% target (${weakData.total} questions). Time reallocated from ${capitalize(strongSkill)} (−${shiftMinutes} min), which is performing above target.`
     );
   } else if (weakSkills.length === 0 && strongSkills.length === 0) {
     explanations.push(
-      `Balanced Baseline Schedule: 6 core 60-minute blocks (360 min total) aligned with JLPT mastery distribution.`
+      targetMinutes === 360
+        ? `Balanced Baseline Schedule: 6 core 60-minute blocks (360 min total) aligned with JLPT mastery distribution.`
+        : `Balanced Baseline Schedule: 6 focused study blocks (${targetMinutes} min total) aligned with your ${targetMinutes}m daily target.`
     );
   }
 
@@ -160,7 +172,7 @@ export function buildDailyPlan(
     const reviewEnd = formatTimeOffset(testEnd, 15); // e.g. 22:45
 
     explanations.push(
-      `Work-Adaptive Schedule: 6 focused study blocks (360 min) are scheduled around your protected work hours (${workStart}–${workEnd}), with ${morningStudyMinutes}m before work and ${
+      `Work-Adaptive Schedule: 6 focused study blocks (${targetMinutes} min) are scheduled around your protected work hours (${workStart}–${workEnd}), with ${morningStudyMinutes}m before work and ${
         skillMinutes.grammar + skillMinutes.reading + skillMinutes.listening + testBlockMinutes
       }m in the evening.`
     );
@@ -276,22 +288,31 @@ export function buildDailyPlan(
       },
     ];
   } else {
-    // Construct the standard immersion schedule blocks (07:30–15:45)
-    // 07:30–07:45 Admin setup (not counted)
-    // 07:45–08:45 Vocab + SRS
-    // 09:00–10:00 Kanji
-    // 10:15–11:15 Grammar
-    // 12:00–13:00 Reading
-    // 13:15–14:15 Listening + Shadowing
-    // 14:30–15:30 Mastery Test
-    // 15:30–15:45 Wrap-up (not counted)
+    // Standard schedule blocks: preserve exact 07:30-15:45 layout at 360m, or pack sequentially for custom daily targets
+    const useStandardTimeline = targetMinutes === 360;
+    const setupStart = '07:30';
+    const setupEnd = '07:45';
+    const vocabStart = setupEnd;
+    const vocabEnd = formatTimeOffset(vocabStart, skillMinutes.vocab);
+    const kanjiStart = useStandardTimeline ? '09:00' : formatTimeOffset(vocabEnd, 5);
+    const kanjiEnd = formatTimeOffset(kanjiStart, skillMinutes.kanji);
+    const grammarStart = useStandardTimeline ? '10:15' : formatTimeOffset(kanjiEnd, 5);
+    const grammarEnd = formatTimeOffset(grammarStart, skillMinutes.grammar);
+    const readingStart = useStandardTimeline ? '12:00' : formatTimeOffset(grammarEnd, 5);
+    const readingEnd = formatTimeOffset(readingStart, skillMinutes.reading);
+    const listeningStart = useStandardTimeline ? '13:15' : formatTimeOffset(readingEnd, 5);
+    const listeningEnd = formatTimeOffset(listeningStart, skillMinutes.listening);
+    const testStart = useStandardTimeline ? '14:30' : formatTimeOffset(listeningEnd, 5);
+    const testEnd = formatTimeOffset(testStart, testBlockMinutes);
+    const reviewStart = useStandardTimeline ? '15:30' : testEnd;
+    const reviewEnd = formatTimeOffset(reviewStart, 15);
 
     blocks = [
       {
         id: 'block_setup',
         title: 'Daily Setup & Goal Setting',
-        startTime: '07:30',
-        endTime: '07:45',
+        startTime: setupStart,
+        endTime: setupEnd,
         plannedMinutes: 15,
         completedMinutes: 0,
         countsTowardGoal: false,
@@ -303,8 +324,8 @@ export function buildDailyPlan(
         id: 'block_vocab_srs',
         title: `Vocabulary + SRS (${estSrsMins > 0 ? `${estSrsMins}m SRS` : 'Study'})`,
         skill: 'vocab',
-        startTime: '07:45',
-        endTime: formatTimeOffset('07:45', skillMinutes.vocab),
+        startTime: vocabStart,
+        endTime: vocabEnd,
         plannedMinutes: skillMinutes.vocab,
         completedMinutes: 0,
         countsTowardGoal: true,
@@ -315,8 +336,8 @@ export function buildDailyPlan(
         id: 'block_kanji',
         title: 'Kanji in Context & Radicals',
         skill: 'kanji',
-        startTime: '09:00',
-        endTime: formatTimeOffset('09:00', skillMinutes.kanji),
+        startTime: kanjiStart,
+        endTime: kanjiEnd,
         plannedMinutes: skillMinutes.kanji,
         completedMinutes: 0,
         countsTowardGoal: true,
@@ -327,8 +348,8 @@ export function buildDailyPlan(
         id: 'block_grammar',
         title: 'Grammar Patterns & Formations',
         skill: 'grammar',
-        startTime: '10:15',
-        endTime: formatTimeOffset('10:15', skillMinutes.grammar),
+        startTime: grammarStart,
+        endTime: grammarEnd,
         plannedMinutes: skillMinutes.grammar,
         completedMinutes: 0,
         countsTowardGoal: true,
@@ -339,8 +360,8 @@ export function buildDailyPlan(
         id: 'block_reading',
         title: 'Reading Comprehension',
         skill: 'reading',
-        startTime: '12:00',
-        endTime: formatTimeOffset('12:00', skillMinutes.reading),
+        startTime: readingStart,
+        endTime: readingEnd,
         plannedMinutes: skillMinutes.reading,
         completedMinutes: 0,
         countsTowardGoal: true,
@@ -351,8 +372,8 @@ export function buildDailyPlan(
         id: 'block_listening',
         title: 'Listening & Shadowing',
         skill: 'listening',
-        startTime: '13:15',
-        endTime: formatTimeOffset('13:15', skillMinutes.listening),
+        startTime: listeningStart,
+        endTime: listeningEnd,
         plannedMinutes: skillMinutes.listening,
         completedMinutes: 0,
         countsTowardGoal: true,
@@ -362,8 +383,8 @@ export function buildDailyPlan(
       {
         id: 'block_test',
         title: 'Mastery Test & Targeted Remediation',
-        startTime: '14:30',
-        endTime: formatTimeOffset('14:30', testBlockMinutes),
+        startTime: testStart,
+        endTime: testEnd,
         plannedMinutes: testBlockMinutes,
         completedMinutes: 0,
         countsTowardGoal: true,
@@ -374,8 +395,8 @@ export function buildDailyPlan(
       {
         id: 'block_review',
         title: 'Daily Review & SRS Rollover Wrap-up',
-        startTime: '15:30',
-        endTime: '15:45',
+        startTime: reviewStart,
+        endTime: reviewEnd,
         plannedMinutes: 15,
         completedMinutes: 0,
         countsTowardGoal: false,

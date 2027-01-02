@@ -164,15 +164,27 @@ export {
   resolveInitialAppView,
 };
 
-const ViewLoadingFallback: React.FC = () => (
-  <div
-    data-testid="lazy-view-fallback"
-    className="min-h-[45vh] w-full flex flex-col items-center justify-center gap-3 text-muted-foreground"
-  >
-    <div className="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-    <span className="text-xs font-mono tracking-wider">LOADING MODULE...</span>
-  </div>
-);
+const ViewLoadingFallback: React.FC = () => {
+  const [showIndicator, setShowIndicator] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowIndicator(true), 220);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!showIndicator) {
+    return <div data-testid="lazy-view-fallback" className="min-h-[45vh] w-full" aria-hidden="true" />;
+  }
+
+  return (
+    <div
+      data-testid="lazy-view-fallback"
+      className="min-h-[45vh] w-full flex flex-col items-center justify-center gap-3 text-muted-foreground"
+    >
+      <div className="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+};
 
 function getKeepAliveTransitionProps(isActive: boolean) {
   return {
@@ -240,7 +252,7 @@ function AppShell() {
   const [referenceWorkbenchTab, setReferenceWorkbenchTab] = useState<'counters' | 'expressions' | 'mistakes'>('counters');
   const [pendingRecoveryExam, setPendingRecoveryExam] = useState<ExamSessionCheckpoint | null>(null);
   const [pendingRecoveryLesson, setPendingRecoveryLesson] = useState<LessonSessionCheckpoint | null>(null);
-  const [isSrsFocusMode, setIsSrsFocusMode] = useState<boolean>(true);
+  const [isSrsFocusMode, setIsSrsFocusMode] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
 
   const { registerModal, unregisterModal } = useGlobalShortcuts();
@@ -560,6 +572,13 @@ function AppShell() {
         .filter((s) => s.startedAt?.startsWith(todayIso))
         .reduce((sum, s) => sum + (s.durationSeconds || 0), 0);
       setTodayStudiedMinutes(Math.round(totalTodaySec / 60));
+
+      const [examCp, lessonCp] = await Promise.all([
+        loadExamCheckpoint(),
+        loadLessonCheckpoint(),
+      ]);
+      setPendingRecoveryExam(examCp);
+      setPendingRecoveryLesson(lessonCp);
     } catch (err) {
       logger.warn('App', 'Lightweight stats refresh failed:', err);
     }
@@ -733,12 +752,9 @@ function AppShell() {
       setProfile(updated);
       await db.profile.put({ ...updated, id: 'current_user' });
     }
-    if (timerState.state === 'idle') {
-      startBlock('block_vocab_srs', 60);
-    }
     setHasActiveLessonSession(true);
     navigateToView('player');
-  }, [profile, pack, timerState.state, startBlock, navigateToView]);
+  }, [profile, pack, navigateToView]);
 
   const handleSelectLesson = useCallback(async (lessonId: string) => {
     const { ContentLoader } = await import('./data/content/content-loader');
@@ -753,15 +769,12 @@ function AppShell() {
         setProfile(updated);
         await db.profile.put({ ...updated, id: 'current_user' });
       }
-      if (timerState.state === 'idle') {
-        startBlock('block_vocab_srs', 60);
-      }
       setHasActiveLessonSession(true);
       navigateToView('player');
     } else {
       console.error(`[App] Failed to load pack for ${lessonId}`);
     }
-  }, [profile, timerState.state, startBlock, navigateToView]);
+  }, [profile, navigateToView]);
 
   const handleMasteryUpdated = useCallback((rec: MasteryRecord) => {
     setMasteryRecords((prev) => {
@@ -888,13 +901,10 @@ function AppShell() {
     if (lessonId) {
       await handleStartStudy(lessonId);
     } else {
-      if (timerState.state === 'idle') {
-        startBlock('block_test', 60);
-      }
       setHasActiveLessonSession(true);
       navigateToView('player');
     }
-  }, [handleStartStudy, timerState.state, startBlock, navigateToView]);
+  }, [handleStartStudy, navigateToView]);
 
   if (loading || !profile || !pack) {
     return (
@@ -917,7 +927,7 @@ function AppShell() {
     (currentView === 'tests' && isTestsFormalActive) ||
     (currentView === 'mock-exam' && isMockExamRunning);
   const isSrsFocusedView = currentView === 'srs' && isSrsFocusMode;
-  const hideBottomDock = isActiveViewTestFocused || currentView === 'player' || isSrsFocusedView;
+  const hideBottomDock = isActiveViewTestFocused || isSrsFocusedView;
 
   const shouldMountAITutor = currentView === 'ai-tutor' || hasVisitedAITutor;
   const shouldMountSrs = currentView === 'srs' || hasVisitedSrs;
@@ -972,7 +982,16 @@ function AppShell() {
                   onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
                   onOpenSearch={() => setIsCommandPaletteOpen(true)}
                   timerRemainingSec={
-                    timerState.state === 'running' || timerState.state === 'paused' ? remainingSec : null
+                    (currentView === 'player' ||
+                      currentView === 'srs' ||
+                      currentView === 'shadowing' ||
+                      currentView === 'level-bulk-study' ||
+                      currentView === 'quarantine' ||
+                      currentView === 'mock-exam' ||
+                      (currentView === 'tests' && (isTestsDrillActive || isTestsFormalActive))) &&
+                    (timerState.state === 'running' || timerState.state === 'paused')
+                      ? remainingSec
+                      : null
                   }
                   isPomodoroRunning={timerState.state === 'running'}
                   isPomodoroSprint={
@@ -980,19 +999,27 @@ function AppShell() {
                   }
                 />
 
-                {/* Dedicated Reserved Timer Dock Bar (Outside Content Flow, Zero Floating Overlap) */}
-                <TimerWidget
-                  timerState={timerState}
-                  elapsedSec={elapsedSec}
-                  remainingSec={remainingSec}
-                  isIdlePaused={isIdlePaused}
-                  onPause={pauseTimer}
-                  onResume={resumeTimer}
-                  onFinish={finishBlock}
-                  onSkip={skipBlock}
-                  todayStudiedMinutes={todayStudiedMinutes}
-                  onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
-                />
+                {/* Dedicated Reserved Timer Dock Bar (Study screens only; hidden on Home/Settings/Curriculum) */}
+                {(currentView === 'player' ||
+                  currentView === 'srs' ||
+                  currentView === 'shadowing' ||
+                  currentView === 'level-bulk-study' ||
+                  currentView === 'quarantine' ||
+                  currentView === 'mock-exam' ||
+                  (currentView === 'tests' && (isTestsDrillActive || isTestsFormalActive))) && (
+                  <TimerWidget
+                    timerState={timerState}
+                    elapsedSec={elapsedSec}
+                    remainingSec={remainingSec}
+                    isIdlePaused={isIdlePaused}
+                    onPause={pauseTimer}
+                    onResume={resumeTimer}
+                    onFinish={finishBlock}
+                    onSkip={skipBlock}
+                    todayStudiedMinutes={todayStudiedMinutes}
+                    onStartPomodoro={(duration = 25) => startBlock('block_pomodoro_sprint', duration)}
+                  />
+                )}
               </>
             )}
           </React.Fragment>
@@ -1013,11 +1040,12 @@ function AppShell() {
           }
         >
           <ErrorBoundary componentName="MainView" onReset={() => navigateToView('home')}>
-            {/* Refresh Recovery Banner when an interrupted Exam or Lesson checkpoint exists in IndexedDB */}
+            {/* Refresh Recovery Banner when an interrupted Exam or Lesson checkpoint exists in IndexedDB (only relevant views) */}
             {!isAITutorView &&
-              currentView !== 'player' &&
-              currentView !== 'mock-exam' &&
-              (pendingRecoveryExam || pendingRecoveryLesson) && (
+              ((pendingRecoveryExam && (currentView === 'home' || currentView === 'tests')) ||
+                (!pendingRecoveryExam &&
+                  pendingRecoveryLesson &&
+                  (currentView === 'home' || currentView === 'curriculum'))) && (
                 <div
                   data-testid="app-recovery-banner"
                   className="mb-4 p-3.5 rounded-2xl bg-[var(--tone-amber-bg)] border border-[var(--tone-amber-border)] text-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs"

@@ -63,8 +63,8 @@ export const SHORTCUT_REGISTRY: Record<ShortcutAction, ShortcutMetadata> = {
     descriptionEn: 'Plays or replays current word, sentence, or question prompt audio',
     descriptionMy: 'လက်ရှိ ဝေါဟာရ၊ ဝါကျ သို့မဟုတ် မေးခွန်း၏ ဂျပန်အသံထွက်ကို ဖွင့်ပြသည်',
     category: 'study',
-    defaultKeys: ['Space', 'KeyR'],
-    defaultBadge: 'Space',
+    defaultKeys: ['KeyR', 'r'],
+    defaultBadge: 'R',
   },
   NEXT_ITEM: {
     id: 'NEXT_ITEM',
@@ -73,8 +73,8 @@ export const SHORTCUT_REGISTRY: Record<ShortcutAction, ShortcutMetadata> = {
     descriptionEn: 'Advances to the next vocabulary card, sentence, or question',
     descriptionMy: 'နောက်ဝေါဟာရ၊ ဝါကျ သို့မဟုတ် မေးခွန်းသို့ ဆက်လက်ကူးပြောင်းသည်',
     category: 'study',
-    defaultKeys: ['Enter', 'ArrowRight'],
-    defaultBadge: 'Enter ↵',
+    defaultKeys: ['ArrowRight'],
+    defaultBadge: '→',
   },
   PREV_ITEM: {
     id: 'PREV_ITEM',
@@ -203,8 +203,8 @@ export const SHORTCUT_REGISTRY: Record<ShortcutAction, ShortcutMetadata> = {
     descriptionEn: 'Starts or pauses continuous shadowing loop studio mode',
     descriptionMy: 'စကားပြောအသံကို ဆက်တိုက် အလှည့်ကျ ဖွင့်ပြသည့်စနစ်ကို စတင်/ခေတ္တရပ်သည်',
     category: 'shadowing',
-    defaultKeys: ['Space', 'KeyL'],
-    defaultBadge: 'Space',
+    defaultKeys: ['KeyL', 'l'],
+    defaultBadge: 'L',
   },
   NEXT_TURN: {
     id: 'NEXT_TURN',

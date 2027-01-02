@@ -157,19 +157,29 @@ export class TestAnalyticsAggregator {
       };
     });
 
-    // Find strongest and weakest skills
+    // Find strongest and weakest skills (null when user has zero assessments and zero mastery records)
+    const hasAnySkillData =
+      assessments.length > 0 ||
+      masteryRecords.length > 0 ||
+      skillsList.some((s) => s.testedCount > 0);
     const sortedSkills = [...skillsList].sort((a, b) => b.scorePct - a.scorePct);
-    const strongestSkill = sortedSkills.length > 0 ? {
-      skill: sortedSkills[0].skill,
-      label: sortedSkills[0].label,
-      scorePct: sortedSkills[0].scorePct,
-    } : null;
+    const strongestSkill =
+      hasAnySkillData && sortedSkills.length > 0
+        ? {
+            skill: sortedSkills[0].skill,
+            label: sortedSkills[0].label,
+            scorePct: sortedSkills[0].scorePct,
+          }
+        : null;
 
-    const weakestSkill = sortedSkills.length > 0 ? {
-      skill: sortedSkills[sortedSkills.length - 1].skill,
-      label: sortedSkills[sortedSkills.length - 1].label,
-      scorePct: sortedSkills[sortedSkills.length - 1].scorePct,
-    } : null;
+    const weakestSkill =
+      hasAnySkillData && sortedSkills.length > 0
+        ? {
+            skill: sortedSkills[sortedSkills.length - 1].skill,
+            label: sortedSkills[sortedSkills.length - 1].label,
+            scorePct: sortedSkills[sortedSkills.length - 1].scorePct,
+          }
+        : null;
 
     // Test metrics calculation
     const totalTests = assessments.length;

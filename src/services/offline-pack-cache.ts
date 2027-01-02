@@ -165,8 +165,13 @@ export async function warmLevelPacks(
  * Removes cached lesson pack entries (CacheStorage + IndexedDB `lesson_packs`) and Listening MP3
  * entries for a single JLPT level without touching learner records.
  */
-export async function clearLevelPackCache(level: CacheableLevel): Promise<number> {
-  let removed = 0;
+export async function clearLevelPackCache(level: CacheableLevel): Promise<{
+  packsRemoved: number;
+  audioRemoved: number;
+  totalRemoved: number;
+}> {
+  let packsRemoved = 0;
+  let audioRemoved = 0;
   const lvl = level.toLowerCase();
   const clearedPackIds = new Set<string>();
 
@@ -181,7 +186,7 @@ export async function clearLevelPackCache(level: CacheableLevel): Promise<number
           const ok = await packCache.delete(req);
           if (ok) {
             clearedPackIds.add(lessonId);
-            removed += 1;
+            packsRemoved += 1;
           }
         }
       }
@@ -196,7 +201,7 @@ export async function clearLevelPackCache(level: CacheableLevel): Promise<number
       for (const req of audioKeys) {
         if (new URL(req.url).pathname.startsWith(audioPrefix)) {
           const ok = await audioCache.delete(req);
-          if (ok) removed += 1;
+          if (ok) audioRemoved += 1;
         }
       }
     } catch {
@@ -212,7 +217,7 @@ export async function clearLevelPackCache(level: CacheableLevel): Promise<number
     if (levelDbIds.length > 0) {
       await db.lesson_packs.bulkDelete(levelDbIds);
       for (const id of levelDbIds) {
-        if (!clearedPackIds.has(id)) removed += 1;
+        if (!clearedPackIds.has(id)) packsRemoved += 1;
       }
     }
     ContentLoader.clearCache();
@@ -220,5 +225,5 @@ export async function clearLevelPackCache(level: CacheableLevel): Promise<number
     // Ignore IndexedDB delete errors in restricted/test contexts
   }
 
-  return removed;
+  return { packsRemoved, audioRemoved, totalRemoved: packsRemoved + audioRemoved };
 }

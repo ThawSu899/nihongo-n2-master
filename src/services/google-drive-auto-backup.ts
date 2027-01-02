@@ -243,7 +243,14 @@ export class GoogleDriveAutoBackupService {
     if (!lastSuccess) {
       return 'Pending initial backup';
     }
-    const nextTime = new Date(lastSuccess).getTime() + this.intervalMs;
+    const lastMs = new Date(lastSuccess).getTime();
+    if (!Number.isFinite(lastMs)) {
+      return 'Pending initial backup';
+    }
+    const nextTime = lastMs + this.intervalMs;
+    if (nextTime <= Date.now()) {
+      return 'Due now (next online sync)';
+    }
     return new Date(nextTime).toISOString();
   }
 

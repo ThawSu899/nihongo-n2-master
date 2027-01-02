@@ -32,7 +32,6 @@ import { KanjiDetail, getOrDecomposeKanji, isKanjiChar } from '../../domain/dict
 import {
   dedupePassageGlossaryChips,
   filterGlossaryForPassage,
-  loadCachedCrossLessonGlossary,
   loadMinedWordTerms,
   mergeGlossaryItems,
   saveWordToSrs,
@@ -59,6 +58,7 @@ interface HighlightRecord {
 
 interface DokkaiReaderWorkbenchProps {
   passage?: DokkaiPassageModel;
+  initialLevel?: DokkaiLevelFilter;
   onExit?: () => void;
   onComplete?: (summary: {
     passageId: string;
@@ -91,6 +91,7 @@ export function formatDokkaiDuration(totalSeconds: number): string {
 
 export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   passage: initialPassage,
+  initialLevel = 'ALL',
   onExit,
   onComplete,
   embeddedMode = false,
@@ -100,7 +101,7 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   passageTranslationMy,
   passageTranslationsMyById,
 }) => {
-  const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>('ALL');
+  const [dokkaiLevelFilter, setDokkaiLevelFilter] = useState<DokkaiLevelFilter>(initialLevel);
 
   const visiblePassages = useMemo(() => {
     if (dokkaiLevelFilter === 'ALL') return availablePassages;
@@ -108,10 +109,15 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     return matched.length > 0 ? matched : availablePassages;
   }, [availablePassages, dokkaiLevelFilter]);
 
-  // Current active passage
-  const [selectedPassageId, setSelectedPassageId] = useState<string>(
-    initialPassage?.id || availablePassages[0]?.id || CURATED_DOKKAI_CATALOG[0].id
-  );
+  // Current active passage (matches initialLevel track when available)
+  const [selectedPassageId, setSelectedPassageId] = useState<string>(() => {
+    if (initialPassage?.id) return initialPassage.id;
+    if (initialLevel !== 'ALL') {
+      const levelFirst = availablePassages.find((p) => p.level === initialLevel);
+      if (levelFirst) return levelFirst.id;
+    }
+    return availablePassages[0]?.id || CURATED_DOKKAI_CATALOG[0].id;
+  });
 
   const handleSelectDokkaiLevel = useCallback(
     (lvl: DokkaiLevelFilter) => {
@@ -166,7 +172,6 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
   const [miningError, setMiningError] = useState<string | null>(null);
   const [isSavingWord, setIsSavingWord] = useState<boolean>(false);
   const miningTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [cachedCrossLessonGlossary, setCachedCrossLessonGlossary] = useState<DokkaiGlossaryItem[]>([]);
 
   const showMiningToast = useCallback((msg: string) => {
     setMiningError(null);
@@ -187,32 +192,16 @@ export const DokkaiReaderWorkbench: React.FC<DokkaiReaderWorkbenchProps> = ({
     };
   }, []);
 
-  // Load previously cached cross-lesson vocabulary locally (zero network)
-  useEffect(() => {
-    let cancelled = false;
-    loadCachedCrossLessonGlossary()
-      .then((items) => {
-        if (!cancelled) setCachedCrossLessonGlossary(items);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [activePassage.id]);
-
-  // Merge curated reading.glossary + lesson vocab + cached cross-lesson vocab,
-  // filtered to this passage and deduplicated so overlapping chips never repeat.
+  // Strictly scope Passage Vocab to terms explicitly belonging to this passage + active lesson,
+  // verified to actually appear in activePassage.fullText (no unrelated cross-lesson pollution).
   const matchedPassageGlossary = useMemo<DokkaiGlossaryItem[]>(() => {
-    const combined = mergeGlossaryItems(
-      extraGlossary,
-      mergeGlossaryItems(activePassage.glossary, cachedCrossLessonGlossary)
-    );
+    const combined = mergeGlossaryItems(extraGlossary, activePassage.glossary);
     const matched = filterGlossaryForPassage(activePassage.fullText, combined);
     const priorityTerms = new Set(
       [...extraGlossary, ...activePassage.glossary].map((g) => g.term.normalize('NFKC').trim())
     );
     return dedupePassageGlossaryChips(matched, priorityTerms);
-  }, [activePassage.fullText, activePassage.glossary, extraGlossary, cachedCrossLessonGlossary]);
+  }, [activePassage.fullText, activePassage.glossary, extraGlossary]);
 
   // Hydrate saved SRS badges from IndexedDB across reloads and passage switches
   useEffect(() => {

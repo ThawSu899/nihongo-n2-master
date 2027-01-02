@@ -29,9 +29,9 @@ export const FuriganaRuby: React.FC<FuriganaRubyProps> = ({
 
   return (
     <span className={`inline-flex flex-col items-center ${className}`}>
-      <ruby className="font-japanese text-foreground">
+      <ruby className="font-japanese text-foreground leading-[2.35]">
         {kanji}
-        <rt className="text-[10px] text-rose-600 dark:text-rose-300 font-japanese select-none font-normal">
+        <rt className="text-[10px] text-rose-600 dark:text-rose-300 font-japanese select-none font-normal leading-tight pb-0.5">
           {kana}
         </rt>
       </ruby>

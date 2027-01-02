@@ -33,82 +33,6 @@ interface QuarantineDrillScreenProps {
   className?: string;
 }
 
-// Built-in Seeded Diagnostic Fallback Cards for zero-state demo
-const SEED_QUARANTINE_CARDS: QuarantinedCard[] = [
-  {
-    id: 'seed-n2-v01',
-    itemType: 'vocabulary',
-    wordOrPattern: '際',
-    reading: 'さい',
-    meaningBurmese: 'အခါ၊ အခွင့်အရေး (〜際（に） ယဉ်ကျေးသောအသုံး)',
-    meaningEn: 'Time / occasion / circumstance (polite)',
-    jlptLevel: 'N2',
-    quarantineReason: 'HIGH_LAPSE_COUNT',
-    quarantinedAt: Date.now() - 86400000 * 2,
-    lapses: 4,
-    currentStability: 0.9,
-    currentDifficulty: 8.8,
-    recoveryStreak: 1,
-    isGraduated: false,
-    pitchPattern: 'atamadaka',
-    dropIndex: 1,
-  },
-  {
-    id: 'seed-n2-v02',
-    itemType: 'vocabulary',
-    wordOrPattern: '契機',
-    reading: 'けいき',
-    meaningBurmese: 'လှုံ့ဆော်မှု၊ အစပျိုးပေးသောအရာ (အပြောင်းအလဲအတွက် အဓိကအကြောင်းအရင်း)',
-    meaningEn: 'Opportunity / turning point / trigger',
-    jlptLevel: 'N2',
-    quarantineReason: 'LOW_STABILITY_PLATEAU',
-    quarantinedAt: Date.now() - 86400000,
-    lapses: 3,
-    currentStability: 1.1,
-    currentDifficulty: 9.0,
-    recoveryStreak: 0,
-    isGraduated: false,
-    pitchPattern: 'atamadaka',
-    dropIndex: 1,
-  },
-  {
-    id: 'seed-n2-g01',
-    itemType: 'grammar',
-    wordOrPattern: '〜に伴って',
-    reading: '〜にともなって',
-    meaningBurmese: 'နှင့်အမျှ / ဖြစ်ပေါ်လာသည်နှင့်အတူ (အချိုးကျ ပြောင်းလဲမှု)',
-    meaningEn: 'Along with / as a result of / as X changes, Y changes',
-    jlptLevel: 'N2',
-    quarantineReason: 'BURMESE_MISALIGNMENT',
-    quarantinedAt: Date.now() - 3600000 * 12,
-    lapses: 2,
-    currentStability: 1.4,
-    currentDifficulty: 8.6,
-    recoveryStreak: 2,
-    isGraduated: false,
-    pitchPattern: 'nakadaka',
-    dropIndex: 3,
-  },
-  {
-    id: 'seed-n3-v01',
-    itemType: 'vocabulary',
-    wordOrPattern: '状況',
-    reading: 'じょうきょう',
-    meaningBurmese: 'အခြေအနေ၊ အခြေအနေအရပ်ရပ်',
-    meaningEn: 'Situation / state of affairs',
-    jlptLevel: 'N3',
-    quarantineReason: 'MOCK_TEST_REPEATED_MISS',
-    quarantinedAt: Date.now() - 3600000 * 6,
-    lapses: 3,
-    currentStability: 1.2,
-    currentDifficulty: 7.9,
-    recoveryStreak: 0,
-    isGraduated: false,
-    pitchPattern: 'heiban',
-    dropIndex: 0,
-  },
-];
-
 const REASON_METADATA: Record<
   GhostCardReason,
   { labelEn: string; labelMy: string; tone: 'rose' | 'amber' | 'indigo' | 'sky' }
@@ -160,29 +84,18 @@ export const QuarantineDrillScreen: React.FC<QuarantineDrillScreenProps> = ({
     };
   }, []);
 
-  // Load from Dexie DB or initialize with seed demo cards
+  // Load from Dexie DB (no pre-seeded ghost/quarantine demo cards for new visitors)
   useEffect(() => {
     let isCancelled = false;
     async function loadQuarantinedCards() {
       try {
         const stored = await db.getAllQuarantinedCards();
         if (isCancelled) return;
-        if (stored.length > 0) {
-          setCards(stored);
-        } else {
-          // Persist seed demo cards so learner can immediately drill
-          for (const seed of SEED_QUARANTINE_CARDS) {
-            if (isCancelled) return;
-            await db.upsertQuarantinedCard(seed);
-          }
-          if (!isCancelled) {
-            setCards(SEED_QUARANTINE_CARDS);
-          }
-        }
+        setCards(stored);
       } catch (err) {
-        console.warn('[QuarantineDrill] IndexedDB read fallback to memory seeds:', err);
+        console.warn('[QuarantineDrill] IndexedDB read failed:', err);
         if (!isCancelled) {
-          setCards(SEED_QUARANTINE_CARDS);
+          setCards([]);
         }
       } finally {
         if (!isCancelled) {

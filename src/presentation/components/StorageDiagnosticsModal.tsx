@@ -416,7 +416,7 @@ export const StorageDiagnosticsModal: React.FC<StorageDiagnosticsModalProps> = (
                   </span>
                 </div>
                 <ProgressBar
-                  value={Math.max(2, Math.min(100, diag?.storage.usagePercentage || 0))}
+                  value={Math.min(100, Math.max(0, diag?.storage.usagePercentage || 0))}
                   tone="indigo"
                   size="xs"
                   className="mt-1.5"

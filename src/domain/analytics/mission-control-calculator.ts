@@ -1,6 +1,7 @@
 export interface MissionControlReadinessParams {
   remainingLessons: number;
   daysRemaining: number;
+  completedLessons?: number;
   targetMinutesPerLesson?: number; // default 60 minutes
   configuredDailyTargetMinutes?: number; // default 360 minutes
 }
@@ -10,9 +11,9 @@ export interface MissionControlReadinessResult {
   estimatedDailyStudyMinutes: number; // e.g. 75 min
   configuredDailyTargetMinutes: number; // e.g. 360 min
   isOnTrack: boolean;
-  status: 'PASSING' | 'BOOST';
-  readinessStatusEn: 'On Track' | 'Accelerate';
-  readinessStatusMy: 'အချိန်မီနေသည်' | 'အရှိန်မြှင့်ရန်လိုသည်';
+  status: 'PASSING' | 'BOOST' | 'NOT_STARTED';
+  readinessStatusEn: 'On Track' | 'Accelerate' | 'Not Started';
+  readinessStatusMy: 'အချိန်မီနေသည်' | 'အရှိန်မြှင့်ရန်လိုသည်' | 'မစတင်ရသေးပါ';
   readinessTextCombined: string;
   explanationEn: string;
   explanationMy: string;
@@ -26,6 +27,7 @@ export interface MissionControlReadinessResult {
  * - estimatedDailyStudyMinutes = round(requiredDailyVelocity * targetMinutesPerLesson)
  *
  * Status Thresholds:
+ * - NOT_STARTED: explicitly at 0% progress (completedLessons === 0 && remainingLessons > 0)
  * - PASSING (On Track): remainingLessons === 0 (all syllabus completed) OR
  *   (daysRemaining > 0 AND requiredDailyVelocity <= 1.0 lesson/day [≤ 60 min/day pacing]).
  * - BOOST (Accelerate): daysRemaining <= 0 with uncompleted lessons, OR
@@ -40,6 +42,7 @@ export function calculateMissionControlReadiness(
   const {
     remainingLessons,
     daysRemaining,
+    completedLessons,
     targetMinutesPerLesson = 60,
     configuredDailyTargetMinutes = 360,
   } = params;
@@ -51,12 +54,25 @@ export function calculateMissionControlReadiness(
     requiredDailyVelocity * targetMinutesPerLesson
   );
 
+  const isNotStarted = completedLessons === 0 && remainingLessons > 0;
   const isOnTrack =
-    remainingLessons === 0 || (safeDays > 0 && requiredDailyVelocity <= 1.0);
+    !isNotStarted && (remainingLessons === 0 || (safeDays > 0 && requiredDailyVelocity <= 1.0));
 
-  const status: 'PASSING' | 'BOOST' = isOnTrack ? 'PASSING' : 'BOOST';
-  const readinessStatusEn = isOnTrack ? 'On Track' : 'Accelerate';
-  const readinessStatusMy = isOnTrack ? 'အချိန်မီနေသည်' : 'အရှိန်မြှင့်ရန်လိုသည်';
+  const status: 'PASSING' | 'BOOST' | 'NOT_STARTED' = isNotStarted
+    ? 'NOT_STARTED'
+    : isOnTrack
+    ? 'PASSING'
+    : 'BOOST';
+  const readinessStatusEn = isNotStarted
+    ? 'Not Started'
+    : isOnTrack
+    ? 'On Track'
+    : 'Accelerate';
+  const readinessStatusMy = isNotStarted
+    ? 'မစတင်ရသေးပါ'
+    : isOnTrack
+    ? 'အချိန်မီနေသည်'
+    : 'အရှိန်မြှင့်ရန်လိုသည်';
   const readinessTextCombined = `${readinessStatusEn} / ${readinessStatusMy}`;
 
   let explanationEn: string;
@@ -67,6 +83,9 @@ export function calculateMissionControlReadiness(
       'All syllabus units completed. You are in final exam revision mode.';
     explanationMy =
       'သင်ရိုးသင်ခန်းစာအားလုံး ပြီးမြောက်ပြီးဖြစ်၍ ပြန်လှန်လေ့ကျင့်မှု အဆင့်သို့ ရောက်ရှိနေပါသည်။';
+  } else if (isNotStarted) {
+    explanationEn = `0% completed yet (${remainingLessons} lessons remaining). Complete Day 1 to establish real baseline pacing (~${estimatedDailyStudyMinutes} min/day needed).`;
+    explanationMy = `သင်ခန်းစာ မစတင်ရသေးပါ (0% · ${remainingLessons} ခု ကျန်ရှိ)။ နေ့စဉ်လေ့လာနှုန်း တိုင်းတာနိုင်ရန် Day 1 ကို စတင်ပါ။`;
   } else if (safeDays === 0) {
     explanationEn = `BOOST Critical: Target exam date reached with ${remainingLessons} uncompleted lessons. Urgent acceleration required.`;
     explanationMy = `အရေးပေါ် အရှိန်မြှင့်ရန်လိုသည် (BOOST): စာမေးပွဲရက်သို့ ရောက်ရှိနေသော်လည်း သင်ခန်းစာ ${remainingLessons} ခု ကျန်ရှိနေသေးပါသည်။`;

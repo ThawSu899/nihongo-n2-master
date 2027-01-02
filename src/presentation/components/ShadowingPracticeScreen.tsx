@@ -19,7 +19,6 @@ import { LessonPack } from '../../domain/models/types';
 import { parseDialogueTranscript, DialogueTurn } from '../hooks/useAudioPlayer';
 import { useScopedShortcuts } from '../context/GlobalShortcutContext';
 import { PitchAccentVisualizer } from './PitchAccentVisualizer';
-import { inferPitchAccent } from '../../domain/audio/pitch-accent';
 import {
   checkJapaneseVoiceSupport,
   JapaneseVoiceDiagnostics,
@@ -993,12 +992,12 @@ export const ShadowingPracticeScreen: React.FC<ShadowingPracticeScreenProps> = (
                 )}
               </div>
 
-              {/* Pitch Accent Contour & Mora Line Graph */}
-              {showPitchContour && (
+              {/* Pitch Accent Contour & Mora Line Graph (shown only when real word/turn pitch metadata exists) */}
+              {showPitchContour && turn.pitchAccent && (
                 <div className="pt-1.5 pb-1">
                   <PitchAccentVisualizer
                     text={turn.kana || turn.ja || turn.text}
-                    pattern={turn.pitchAccent || inferPitchAccent(turn.ja || turn.text)}
+                    pattern={turn.pitchAccent}
                     dropIndex={turn.dropIndex}
                     dropMora={turn.dropMora}
                     showBadge={true}
