@@ -46,7 +46,9 @@ export default defineConfig(() => {
           globIgnores: [
             '**/content/**',
             '**/assets/kanji-catalog-*.js',
+            '**/assets/kanji-pack-index-*.js',
             '**/assets/kanji-gap-*.js',
+            '**/assets/vocab-search-index-*.js',
             '**/assets/shard-*.js',
             '**/assets/n[2345].l*.js',
             '**/assets/noto-serif-jp-*.woff2',
@@ -179,6 +181,9 @@ export default defineConfig(() => {
               if (id.includes('react')) return 'vendor-react';
             }
             if (id.includes('curriculum-map.json')) return 'curriculum-map';
+            if (id.includes('pack-kanji-index')) return 'kanji-pack-index';
+            if (id.includes('vocab-search-index-1')) return 'vocab-search-index-1';
+            if (id.includes('vocab-search-index-2')) return 'vocab-search-index-2';
             if (id.includes('kanji-gap-part1')) return 'kanji-gap-part1';
             if (id.includes('kanji-gap-part2')) return 'kanji-gap-part2';
             if (id.includes('kanji-gap-part3')) return 'kanji-gap-part3';

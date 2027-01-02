@@ -3,7 +3,8 @@
  * Performs fast, fuzzy, offline querying across Kanji, Vocabulary, Grammar, and Dexie SRS cards.
  */
 
-import { CURATED_KANJI_CATALOG, KanjiDetail } from '../dictionary/kanji-catalog';
+import { getAllSearchableKanjiDetails, KanjiDetail } from '../dictionary/kanji-catalog';
+import type { PackVocabSearchTuple } from './vocab-search-index-1';
 import { CHOUKAI_SCENARIOS } from '../assessment/choukai-catalog';
 import { CURATED_DOKKAI_CATALOG } from '../assessment/dokkai-catalog';
 import {
@@ -36,6 +37,42 @@ const BURMESE_DIGITS = '၀၁၂၃၄၅၆၇၈၉';
 
 function normalizeBurmeseDigits(input: string): string {
   return input.replace(/[၀-၉]/g, (ch) => String(BURMESE_DIGITS.indexOf(ch)));
+}
+
+function toHiragana(input: string): string {
+  let out = '';
+  for (let i = 0; i < input.length; i += 1) {
+    const code = input.charCodeAt(i);
+    if (code >= 0x30a1 && code <= 0x30f6) {
+      out += String.fromCharCode(code - 0x60);
+    } else {
+      out += input[i];
+    }
+  }
+  return out;
+}
+
+function normalizeKana(input: string): string {
+  return toHiragana(input.trim().toLowerCase()).replace(/[・.\-\s]/g, '');
+}
+
+const LEVEL_PRIORITY: Record<string, number> = {
+  N5: 40,
+  N4: 30,
+  N3: 20,
+  N2: 10,
+  N1: 0,
+};
+
+let cachedPackVocabTuples: readonly PackVocabSearchTuple[] | null = null;
+async function loadPackVocabTuples(): Promise<readonly PackVocabSearchTuple[]> {
+  if (cachedPackVocabTuples) return cachedPackVocabTuples;
+  const [m1, m2] = await Promise.all([
+    import('./vocab-search-index-1'),
+    import('./vocab-search-index-2'),
+  ]);
+  cachedPackVocabTuples = [...m1.VOCAB_SEARCH_PART1, ...m2.VOCAB_SEARCH_PART2];
+  return cachedPackVocabTuples;
 }
 
 /**
@@ -196,11 +233,30 @@ export class QuickSearchEngine {
    * Search across all dictionaries and user database
    */
   static async search(query: string, maxResults = 25): Promise<QuickSearchResult[]> {
-    const cleanQuery = query.trim().toLowerCase();
+    const rawTrimmed = query.trim();
+    const cleanQuery = rawTrimmed.toLowerCase();
     if (!cleanQuery) return [];
+
+    const qKana = normalizeKana(rawTrimmed);
+    const isLessonNumberQuery =
+      /^(?:n[2345][\s._-]*)?(?:lesson|les|day|အခန်း|သင်ခန်းစာ|l|d)?[\s._-]*\d+$/i.test(
+        normalizeBurmeseDigits(cleanQuery)
+      );
 
     const results: QuickSearchResult[] = [];
     const seenIds = new Set<string>();
+    const rankById = new Map<string, number>();
+
+    const pushRanked = (item: QuickSearchResult, rank: number) => {
+      const prevRank = rankById.get(item.id);
+      if (prevRank !== undefined) {
+        if (rank > prevRank) rankById.set(item.id, rank);
+        return;
+      }
+      seenIds.add(item.id);
+      rankById.set(item.id, rank);
+      results.push(item);
+    };
 
     // 0. Search Curriculum Lessons (all 174 N5-N2 lessons: "Lesson 14", "L14", "14", "n5.l14")
     const lessonItems = curriculumMapJson as Array<{
@@ -214,10 +270,9 @@ export class QuickSearchEngine {
     for (const lesson of lessonItems) {
       if (matchesLessonQuery(lesson, cleanQuery)) {
         const resId = `lesson_${lesson.id}`;
-        if (!seenIds.has(resId)) {
-          seenIds.add(resId);
-          const num = lesson.number ?? Number(lesson.id.match(/\.l0*(\d+)/)?.[1] || 0);
-          results.push({
+        const num = lesson.number ?? Number(lesson.id.match(/\.l0*(\d+)/)?.[1] || 0);
+        pushRanked(
+          {
             id: resId,
             category: 'lesson',
             title: `Lesson ${num}: ${lesson.title}`,
@@ -227,32 +282,66 @@ export class QuickSearchEngine {
             badge: `${lesson.level} L${num}`,
             detail: lesson.id,
             lessonId: lesson.id,
-          });
-        }
+          },
+          isLessonNumberQuery ? 920 : 350
+        );
       }
     }
 
-    // 1. Search Curated Kanji Catalog
-    for (const [char, k] of Object.entries(CURATED_KANJI_CATALOG)) {
-      const matchChar = char === cleanQuery || char.includes(cleanQuery);
-      const matchReading =
-        k.onyomi.some((o) => o.toLowerCase().includes(cleanQuery)) ||
-        k.kunyomi.some((ku) => ku.toLowerCase().includes(cleanQuery));
-      const matchMeaning = k.meaningEn.toLowerCase().includes(cleanQuery);
-      const matchMy = k.meaningMy && k.meaningMy.includes(cleanQuery);
+    // 1. Search ALL Kanji (Curated Catalog + Merged Pack/KANJIDIC Kanji Index = 1,802 kanji)
+    for (const k of getAllSearchableKanjiDetails()) {
+      const char = k.char;
+      const lvlBoost = LEVEL_PRIORITY[k.level] ?? 0;
+
+      const matchCharExact = char === rawTrimmed || char === cleanQuery;
+      const matchCharSub = !matchCharExact && char.includes(cleanQuery);
+
+      const normOn = k.onyomi.map(normalizeKana);
+      const normKun = k.kunyomi.map(normalizeKana);
+
+      const primaryExact =
+        qKana.length > 0 && (normOn[0] === qKana || normKun[0] === qKana);
+      const anyReadingExact =
+        !primaryExact && qKana.length > 0 && (normOn.includes(qKana) || normKun.includes(qKana));
+      const readingPrefix =
+        !primaryExact &&
+        !anyReadingExact &&
+        qKana.length > 0 &&
+        (normOn.some((r) => r.startsWith(qKana)) || normKun.some((r) => r.startsWith(qKana)));
+      const readingSub =
+        !primaryExact &&
+        !anyReadingExact &&
+        !readingPrefix &&
+        qKana.length > 0 &&
+        (normOn.some((r) => r.includes(qKana)) || normKun.some((r) => r.includes(qKana)));
+
+      const meaningLower = k.meaningEn.toLowerCase();
+      const matchMeaningExact = meaningLower === cleanQuery || k.meaningMy === rawTrimmed;
+      const matchMeaningSub =
+        !matchMeaningExact &&
+        (meaningLower.includes(cleanQuery) || Boolean(k.meaningMy && k.meaningMy.includes(rawTrimmed)));
+
       const matchExamples = k.examples.some(
         (ex) =>
           ex.word.includes(cleanQuery) ||
+          (qKana.length > 0 && normalizeKana(ex.reading).includes(qKana)) ||
           ex.reading.includes(cleanQuery) ||
           ex.meaningEn.toLowerCase().includes(cleanQuery)
       );
 
-      if (matchChar || matchReading || matchMeaning || matchMy || matchExamples) {
-        const id = `kanji_${char}`;
-        if (!seenIds.has(id)) {
-          seenIds.add(id);
-          results.push({
-            id,
+      let rank = -1;
+      if (matchCharExact) rank = 1000 + lvlBoost;
+      else if (primaryExact) rank = 850 + lvlBoost;
+      else if (anyReadingExact) rank = 800 + lvlBoost;
+      else if (readingPrefix) rank = 600 + lvlBoost;
+      else if (matchMeaningExact) rank = 550 + lvlBoost;
+      else if (readingSub || matchMeaningSub || matchCharSub) rank = 400 + lvlBoost;
+      else if (matchExamples) rank = 120;
+
+      if (rank >= 0) {
+        pushRanked(
+          {
+            id: `kanji_${char}`,
             category: 'kanji',
             title: char,
             reading: [...k.onyomi, ...k.kunyomi].join(' / '),
@@ -261,12 +350,58 @@ export class QuickSearchEngine {
             badge: `JLPT ${k.level}`,
             detail: `${k.strokes} 画 · 部首: ${k.radical} (${k.radicalName})`,
             kanjiData: k,
-          });
-        }
+          },
+          rank
+        );
       }
     }
 
-    // 2. Search Curated N2 Grammar Patterns
+    // 2. Search Curated N2 Grammar Patterns & Pack Vocabularies (5,220 entries)
+    const packVocabs = await loadPackVocabTuples();
+    const seenVocabTerms = new Set<string>();
+    for (const [lessonId, ja, kana, en, my] of packVocabs) {
+      const jaLower = ja.toLowerCase();
+      const normKana = normalizeKana(kana);
+      const enLower = en.toLowerCase();
+
+      const exactTerm = jaLower === cleanQuery;
+      const exactKana = !exactTerm && qKana.length > 0 && normKana === qKana;
+      const prefixMatch =
+        !exactTerm &&
+        !exactKana &&
+        (jaLower.startsWith(cleanQuery) || (qKana.length > 0 && normKana.startsWith(qKana)));
+      const subMatch =
+        !exactTerm &&
+        !exactKana &&
+        !prefixMatch &&
+        (jaLower.includes(cleanQuery) ||
+          (qKana.length > 0 && normKana.includes(qKana)) ||
+          enLower.includes(cleanQuery) ||
+          my.includes(rawTrimmed));
+
+      if (exactTerm || exactKana || prefixMatch || subMatch) {
+        const dedupeKey = `${ja}::${kana}`;
+        if (seenVocabTerms.has(dedupeKey)) continue;
+        seenVocabTerms.add(dedupeKey);
+
+        const rank = exactTerm ? 760 : exactKana ? 720 : prefixMatch ? 500 : 300;
+        const lvl = lessonId.split('.')[0]?.toUpperCase() || 'PACK';
+        pushRanked(
+          {
+            id: `vocab_${lessonId}_${ja}`,
+            category: 'vocab',
+            title: ja,
+            reading: kana,
+            meaningEn: en,
+            meaningMy: my,
+            badge: `${lvl} Vocab`,
+            detail: lessonId.toUpperCase(),
+            lessonId,
+          },
+          rank
+        );
+      }
+    }
     for (const g of CURATED_N2_GRAMMAR) {
       const matchPattern = g.pattern.toLowerCase().includes(cleanQuery);
       const matchFormation = g.formation.toLowerCase().includes(cleanQuery);
@@ -540,28 +675,18 @@ export class QuickSearchEngine {
       // IndexedDB query error fallback
     }
 
-    // Sorting: exact matches at the top, then startsWith, then general
+    // Sorting: highest relevance rank first (exact kanji -> exact reading -> vocab/grammar/SRS -> substring -> example-only)
     return results
       .sort((a, b) => {
-        const aExact = a.title.toLowerCase() === cleanQuery ? 1 : 0;
-        const bExact = b.title.toLowerCase() === cleanQuery ? 1 : 0;
-        if (aExact !== bExact) return bExact - aExact;
-
-        const aLessonExact = a.category === 'lesson' ? 1 : 0;
-        const bLessonExact = b.category === 'lesson' ? 1 : 0;
-        if (
-          aLessonExact !== bLessonExact &&
-          /^(?:n[2345][\s._-]*)?(?:lesson|les|day|အခန်း|သင်ခန်းစာ|l|d)?[\s._-]*\d+$/i.test(
-            normalizeBurmeseDigits(cleanQuery)
-          )
-        ) {
-          return bLessonExact - aLessonExact;
-        }
-
-        const aStarts = a.title.toLowerCase().startsWith(cleanQuery) ? 1 : 0;
-        const bStarts = b.title.toLowerCase().startsWith(cleanQuery) ? 1 : 0;
-        if (aStarts !== bStarts) return bStarts - aStarts;
-
+        const aExplicitRank = rankById.get(a.id);
+        const bExplicitRank = rankById.get(b.id);
+        const aExact = a.title.toLowerCase() === cleanQuery ? 760 : 0;
+        const bExact = b.title.toLowerCase() === cleanQuery ? 760 : 0;
+        const aStarts = a.title.toLowerCase().startsWith(cleanQuery) ? 450 : 0;
+        const bStarts = b.title.toLowerCase().startsWith(cleanQuery) ? 450 : 0;
+        const aRank = aExplicitRank ?? Math.max(aExact, aStarts, 250);
+        const bRank = bExplicitRank ?? Math.max(bExact, bStarts, 250);
+        if (aRank !== bRank) return bRank - aRank;
         return 0;
       })
       .slice(0, maxResults);

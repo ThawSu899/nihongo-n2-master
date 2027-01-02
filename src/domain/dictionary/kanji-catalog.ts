@@ -7,6 +7,7 @@
 import { KANJI_GAP_PART1 } from './kanji-gap-part1';
 import { KANJI_GAP_PART2 } from './kanji-gap-part2';
 import { KANJI_GAP_PART3 } from './kanji-gap-part3';
+import { PACK_KANJI_TUPLES, type PackKanjiTuple } from './pack-kanji-index';
 
 export interface KanjiRadicalComponent {
   char: string;
@@ -18259,12 +18260,101 @@ export function isKanjiChar(char: string): boolean {
   return (code >= 0x4e00 && code <= 0x9fff) || (code >= 0x3400 && code <= 0x4dbf);
 }
 
+let packKanjiMapCache: Map<string, KanjiDetail> | null = null;
+
+function inflatePackKanjiTuple(tuple: PackKanjiTuple): KanjiDetail {
+  const [
+    char,
+    level,
+    strokes,
+    radical,
+    radicalName,
+    radicalMeaning,
+    onyomiJoined,
+    kunyomiJoined,
+    meaningEn,
+    meaningMy,
+    exWord,
+    exReading,
+    exMeaningEn,
+    exMeaningMy,
+    sentenceJa,
+    sentenceEn,
+  ] = tuple;
+  return {
+    char,
+    level,
+    strokes,
+    radical,
+    radicalName,
+    radicalMeaning,
+    components: [
+      {
+        char: radical,
+        name: radicalName,
+        meaningEn: radicalMeaning,
+      },
+    ],
+    onyomi: onyomiJoined ? onyomiJoined.split('|') : [],
+    kunyomi: kunyomiJoined ? kunyomiJoined.split('|') : [],
+    meaningEn,
+    meaningMy,
+    examples: exWord
+      ? [
+          {
+            word: exWord,
+            reading: exReading,
+            meaningEn: exMeaningEn,
+            meaningMy: exMeaningMy,
+            sentenceJa: sentenceJa || exWord,
+            sentenceEn: sentenceEn || exMeaningEn,
+          },
+        ]
+      : [],
+  };
+}
+
+function getPackKanjiMap(): Map<string, KanjiDetail> {
+  if (packKanjiMapCache) return packKanjiMapCache;
+  const map = new Map<string, KanjiDetail>();
+  for (const tuple of PACK_KANJI_TUPLES) {
+    map.set(tuple[0], inflatePackKanjiTuple(tuple));
+  }
+  packKanjiMapCache = map;
+  return map;
+}
+
 /**
- * Looks up kanji in curated database or decomposes it using standard radical heuristics
+ * Returns every known KanjiDetail across curated dictionary and merged lesson pack indexes.
+ */
+export function getAllSearchableKanjiDetails(): KanjiDetail[] {
+  const seen = new Set<string>();
+  const all: KanjiDetail[] = [];
+  for (const detail of Object.values(CURATED_KANJI_CATALOG)) {
+    if (!seen.has(detail.char)) {
+      seen.add(detail.char);
+      all.push(detail);
+    }
+  }
+  for (const detail of getPackKanjiMap().values()) {
+    if (!seen.has(detail.char)) {
+      seen.add(detail.char);
+      all.push(detail);
+    }
+  }
+  return all;
+}
+
+/**
+ * Looks up kanji in curated/pack databases or decomposes unlisted kanji using standard radical heuristics
  */
 export function getOrDecomposeKanji(char: string, sentenceContext?: string): KanjiDetail {
   if (CURATED_KANJI_CATALOG[char]) {
     return CURATED_KANJI_CATALOG[char];
+  }
+  const packMatch = getPackKanjiMap().get(char);
+  if (packMatch) {
+    return packMatch;
   }
 
   // Heuristic radical detection: search character for known radical components
@@ -18355,6 +18445,10 @@ export async function getOrDecomposeKanjiAsync(
 ): Promise<KanjiDetail> {
   if (CURATED_KANJI_CATALOG[char]) {
     return CURATED_KANJI_CATALOG[char];
+  }
+  const packMatch = getPackKanjiMap().get(char);
+  if (packMatch) {
+    return packMatch;
   }
   const gap = await loadKanjiGapCatalogAsync();
   if (gap[char]) {
